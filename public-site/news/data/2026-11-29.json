@@ -1,0 +1,292 @@
+{
+  "version": "1.2",
+  "report_date": "2026-11-29",
+  "collection_window": {
+    "start": "2026-11-28T09:00:00+09:00",
+    "end": "2026-11-29T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "45주년 병원약사회, 필수의료 강화의 중심에 서다가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 병원약사회 창립 45주년…“병동전담약사 제도화로 필수의료 강화”도 주요 변화로 확인됐습니다. 전체적으로는 의료현장 · 디지털헬스 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "45주년 병원약사회, 필수의료 강화의 중심에 서다 - 약사공론",
+      "title": "45주년 병원약사회, 필수의료 강화의 중심에 서다",
+      "category": [
+        "병원"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-11-28T13:19:45+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "창립 45주년을 맞은 한국병원약사회가 환자안전과 필수의료 강화를 위한 병원약사의 역할을 재조명하고 다학제팀의료 활성화와 병동전담약사 제도 발전을 위한 논의의 장을",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=550140"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550140"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202611/550140_454137_713.jpg",
+      "score": 32,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "병원약사회 창립 45주년…“병동전담약사 제도화로 필수의료 강화” - 의학신문",
+      "title": "병원약사회 창립 45주년…“병동전담약사 제도화로 필수의료 강화”",
+      "category": [
+        "병원"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-11-28T15:35:27+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=유은제 기자] 한국병원약사회 정경주 회장이 창립 45주년을 맞아 병원약사의 전문성과 가치를 강화하고 다학제 팀의료의 핵심 구성원으로서 병원약사",
+        "[의학신문·일간보사=유은제 기자] 한국병원약사회 정경주 회장이 창립 45주년을 맞아 병원약사의 전문성과 가치를 강화하고 다학제 팀의료의 핵심 구성원으로서 병원약사의 위상을 높이겠다고 다짐했다.",
+        "특히 입원환자의 안전과 필수의료 강화를 위한 병동전담약사의 역할을 구체화하고, 적정 인력기준과 합리적인 보상체계 마련 등 실질적인 제도 개선으로 이어질 수 있도록 보건의료계와 협력을 강조했다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3017595"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017595"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017595_418435_5511.png",
+      "score": 19,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "'45주년' 병원약사회, 병동전담약사 통한 환자안전 강화 모색 - 메디파나뉴스",
+      "title": "'45주년' 병원약사회, 병동전담약사 통한 환자안전 강화 모색",
+      "category": [
+        "병원"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-11-28T17:26:16+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "한국병원약사회가 창립 45주년을 맞아 병원약사대회 및 추계학술대회를 열고 병동전담약사를 통한 환자안전과 필수의료 강화 방안을 논의했다. 병원약사회와 정부·국회, 약계 관계자들은 병원약사의 역할을 강조하며 전문성을 뒷받침할 제도와 근무환경 개선의 필요성에 공감을 나타냈다. 한국병원약사회는 28일 서울 코엑",
+        "복사하기 한국병원약사회가 28일 코엑스 마곡 컨벤션센터에서 '입원환자 안전을 위한 다학제팀의료: 병동전담약사를 통한 필수의료 강화'를 주제로 병원약사대회 및 추계학술대회를 개최했다.",
+        "사진=강희재 기자 한국병원약사회가 창립 45주년을 맞아 병원약사대회 및 추계학술대회를 열고 병동전담약사를 통한 환자안전과 필수의료 강화 방안을 논의했다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=422872"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=422872"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202611/422872_331064_739.png",
+      "score": 18,
+      "oncology": null
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "[제약공시 책갈피] 11월 4주차 - 한미사이언스·동국제약 外 - 메디파나뉴스",
+      "title": "[제약공시 책갈피] 11월 4주차 - 한미사이언스·동국제약 外",
+      "category": [
+        "식약처",
+        "3상"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-11-29T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[메디파나뉴스 = 이정수 기자] 2026년 11월 4주차(11.23~11.27)에는 한미사이언스 송영숙 회장과 임주현 부회장이 채무 상환을 목적으로 대규모 주식 거래 계획을 보고했다. 특히 이 과정에서 임 부회장 개인 법인인 윌로엔은 지분율 3.2%를 보유하게 되는데, 4자 연합 간 주주간계약이 걸려있던",
+        "복사하기 [메디파나뉴스 = 이정수 기자] 2026년 11월 4주차(11.23~11.27)에는 한미사이언스 송영숙 회장과 임주현 부회장이 채무 상환을 목적으로 대규모 주식 거래 계획을 보고했다.",
+        "특히 이 과정에서 임 부회장 개인 법인인 윌로엔은 지분율 3.2%를 보유하게 되는데, 4자 연합 간 주주간계약이 걸려있던 주식이 윌로엔에 옮겨지는 상황에서 의결권까지 승계되는지가 변수로 꼽힌다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=422874"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=422874"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202611/422874_331069_131.jpg",
+      "score": 16,
+      "oncology": null
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "의학신문 유은제 기자, ‘2026년도 병원약사대회’ 기자상 수상",
+      "title": "의학신문 유은제 기자, ‘2026년도 병원약사대회’ 기자상 수상",
+      "category": [
+        "병원"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-11-28T17:51:54+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=오인규 기자] 본지 의학신문 유은제 기자가 28일 한국병원약사회(회장 정경주)가 서울 강서구 코엑스 마곡 컨벤션센터에서 개최한 ‘2026년도",
+        "[의학신문·일간보사=오인규 기자] 본지 의학신문 유은제 기자가 28일 한국병원약사회(회장 정경주)가 서울 강서구 코엑스 마곡 컨벤션센터에서 개최한 ‘2026년도 병원약사대회 및 추계학술대회’에서 기자상을 수상했다.",
+        "의학신문 DB 한국병원약사회 창립 45주년을 기념해 열린 이번 대회에서는 병원약제 업무 발전과 국민보건 향상, 학술 발전에 기여한 회원 및 관계자 37명에 대한 시상이 함께 진행되며 그간 노고에 감사를 표했다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3017597"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017597"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017597_418438_5032.jpg",
+      "score": 12,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "의료현장",
+      "count": 4,
+      "change": "4건의 주요 이슈에서 반복적으로 확인",
+      "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+      "examples": [
+        "45주년 병원약사회, 필수의료 강화의 중심에 서다",
+        "병원약사회 창립 45주년…“병동전담약사 제도화로 필수의료 강화”"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "45주년 병원약사회, 필수의료 강화의 중심에 서다"
+      ]
+    },
+    {
+      "title": "정책·급여",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "[제약공시 책갈피] 11월 4주차 - 한미사이언스·동국제약 外"
+      ]
+    },
+    {
+      "title": "신약·임상",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+      "examples": [
+        "[제약공시 책갈피] 11월 4주차 - 한미사이언스·동국제약 外"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": []
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "병원약사회 창립 45주년…“병동전담약사 제도화로 필수의료 강화”",
+          "published_at": "2026-11-28T15:35:27+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017595"
+        },
+        {
+          "title": "의학신문 유은제 기자, ‘2026년도 병원약사대회’ 기자상 수상",
+          "published_at": "2026-11-28T17:51:54+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017597"
+        },
+        {
+          "title": "휴이노 길영준 대표 모친상",
+          "published_at": "2026-11-28T14:54:26+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017596"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "'45주년' 병원약사회, 병동전담약사 통한 환자안전 강화 모색",
+          "published_at": "2026-11-28T17:26:16+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=422872"
+        },
+        {
+          "title": "[제약공시 책갈피] 11월 4주차 - 한미사이언스·동국제약 外",
+          "published_at": "2026-11-29T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=422874"
+        },
+        {
+          "title": "휴이노 길영준 대표 모친상",
+          "published_at": "2026-11-28T14:54:26+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017596"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "45주년 병원약사회, 필수의료 강화의 중심에 서다",
+          "published_at": "2026-11-28T13:19:45+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550140"
+        },
+        {
+          "title": "한국병원약사회 박소영 대구·경북지부장 ㆍ대의원총회 부의장 시부상",
+          "published_at": "2026-11-28T12:24:34+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550137"
+        }
+      ]
+    }
+  ],
+  "insight": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름 동시에 디지털헬스 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}

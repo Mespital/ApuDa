@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "generated_at": "2026-11-28T09:04:51.985842+09:00",
+  "generated_at": "2026-11-29T09:04:50.780850+09:00",
   "window_days": 30,
   "status": "ok",
   "items": [
@@ -195,36 +195,6 @@
       "detail_link_verified": true,
       "attachments": [],
       "summary": "○ 관련근거 - 「국민건강보험법 시행령」제22조제2항 - 「국민건강보험 요양급여의 기준에 관한 규칙」제8조제2항의 규정에 의한「한약제제 급여목록 및 상한금액표」(보건복지부 고시 제2026-124호, 2026.6.1.)",
-      "oncology_related": false,
-      "source_list_url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100",
-      "criteria_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000400"
-    },
-    {
-      "agency": "건강보험심사평가원",
-      "document_type": "공식 고시·공지",
-      "category": "건강보험 기준",
-      "department": "의료행위등재부",
-      "title": "[행위] 고시 제2026-228호 「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정",
-      "published_at": "2026-10-30T00:00:00+09:00",
-      "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12328&brdScnBltNo=4&pgmid=HIRAA020002000100",
-      "detail_link_verified": true,
-      "attachments": [],
-      "summary": "「국민건강보험법 시행령」 제21조제2항·3항 및 「국민건강보험 요양급여의 기준에 관한 규칙」 제8조제2항부터 제5항까지, 제9조제1항, 제11조제1항, 제12조제2항 및 제13조 제1항·제3항에 의한 「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」를 다음과 같이 개정·발령합니다.",
-      "oncology_related": false,
-      "source_list_url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100",
-      "criteria_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000400"
-    },
-    {
-      "agency": "건강보험심사평가원",
-      "document_type": "공식 고시·공지",
-      "category": "건강보험 기준",
-      "department": "평가관리부",
-      "title": "2027년 약제급여 적정성평가 및 가감지급 사업 세부시행계획 안내",
-      "published_at": "2026-10-30T00:00:00+09:00",
-      "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12326&brdScnBltNo=4&pgmid=HIRAA020002000100",
-      "detail_link_verified": true,
-      "attachments": [],
-      "summary": "2027년 약제급여 적정성평가 및 가감지급 사업 세부시행계획을 다음과 같이 안내드리오니 업무에 참고하시기 바랍니다.",
       "oncology_related": false,
       "source_list_url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100",
       "criteria_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000400"
