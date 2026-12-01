@@ -1,7 +1,7 @@
 {
   "slug": "myeloma",
   "name": "다발성골수종",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261108-medical-safety-ai-pass-v2",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -367,14 +367,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.myeloma.021",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-diagnosis"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -860,14 +861,16 @@
       "category": "care",
       "review": {
         "id": "faq.myeloma.050",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-vte-imid",
+          "imid-vte-table"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -877,14 +880,15 @@
       "category": "care",
       "review": {
         "id": "faq.myeloma.051",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-vte-imid"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -894,14 +898,15 @@
       "category": "care",
       "review": {
         "id": "faq.myeloma.052",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-infection-prevention"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -911,14 +916,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.myeloma.053",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-infection-prevention"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -928,14 +934,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.myeloma.054",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-bone-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -945,14 +952,16 @@
       "category": "followup",
       "review": {
         "id": "faq.myeloma.055",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-bone-2013",
+          "imwg-bone-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -962,14 +971,15 @@
       "category": "care",
       "review": {
         "id": "faq.myeloma.056",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-bone-2013"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1098,14 +1108,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.myeloma.064",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-response-2016"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1115,14 +1126,15 @@
       "category": "care",
       "review": {
         "id": "faq.myeloma.065",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-response-2016"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1200,14 +1212,16 @@
       "category": "followup",
       "review": {
         "id": "faq.myeloma.070",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-response-2016",
+          "ash-myeloma-relapse-table"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1217,14 +1231,15 @@
       "category": "followup",
       "review": {
         "id": "faq.myeloma.071",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "ash-myeloma-relapse-table"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1525,14 +1540,16 @@
       "category": "care",
       "review": {
         "id": "faq.myeloma.089",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "emn-vaccination-2020",
+          "imwg-infection-prevention"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1542,14 +1559,15 @@
       "category": "care",
       "review": {
         "id": "faq.myeloma.090",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-myeloma-patient"
+          "nci-myeloma-patient",
+          "imwg-infection-prevention"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1797,6 +1815,54 @@
       "checkedAt": "2026-11-17",
       "scope": "암 산정특례: 급여 진료 본인부담률 5%, 적용기간 5년, 비급여 미적용, 확진일부터 30일 이내 신청 시 확진일부터 적용, 기간 종료 시 계속 치료 중이면 재등록",
       "evidenceType": "primary-official-medical-source"
+    },
+    "imwg-response-2016": {
+      "title": "IMWG response criteria (2016, Kumar et al.) — 요약",
+      "url": "https://radiopaedia.org/articles/international-myeloma-working-group-response-criteria",
+      "checkedAt": "2026-12-01",
+      "scope": "부분반응 ≥50%, 매우 좋은 부분반응 ≥90%, 완전반응(면역고정 음성·형질세포 <5%), 진행: 최저치 대비 25% 이상(절대 0.5g/dL 이상)"
+    },
+    "ash-myeloma-relapse-table": {
+      "title": "ASH Education (2016) · Definitions of disease relapse in myeloma",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6142445/table/T3",
+      "checkedAt": "2026-12-01",
+      "scope": "의미 있는 M단백 재발: 2개월 이내 두 번 연속 측정에서 두 배 등"
+    },
+    "imwg-vte-imid": {
+      "title": "IMWG · Prevention of thalidomide- and lenalidomide-associated thrombosis in myeloma",
+      "url": "https://www.myeloma.org/resource-library/imwg-guidelines-prevention-thalidomide-lenalidomide-associated-thrombosis-myeloma",
+      "checkedAt": "2026-12-01",
+      "scope": "혈전 위험인자에 따라 아스피린 또는 저분자헤파린·와파린"
+    },
+    "imid-vte-table": {
+      "title": "Table · VTE prophylaxis in myeloma patients on IMiDs (NCCN 2018, EMN 2015)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6508081/table/T3",
+      "checkedAt": "2026-12-01",
+      "scope": "위험인자 0~1개 아스피린, 2개 이상·고용량 덱사메타손 병용 시 저분자헤파린"
+    },
+    "imwg-bone-2021": {
+      "title": "Lancet Oncol (2021) · Treatment of myeloma-related bone disease: IMWG Bone Working Group",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33545067/",
+      "checkedAt": "2026-12-01",
+      "scope": "졸레드론산 우선, 신기능 저하 시 데노수맙 고려, 데노수맙 중단 시 반동 효과"
+    },
+    "imwg-bone-2013": {
+      "title": "J Clin Oncol (2013) · IMWG recommendations for myeloma-related bone disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878084",
+      "checkedAt": "2026-12-01",
+      "scope": "턱뼈괴사·신독성 예방 전략, 척추성형술, 저선량 방사선"
+    },
+    "imwg-infection-prevention": {
+      "title": "IMWG · Consensus guidelines for infection prevention in multiple myeloma",
+      "url": "https://www.myeloma.org/resource-library/consensus-guidelines-recommendations-infection-prevention-multiple-myeloma-report",
+      "checkedAt": "2026-12-01",
+      "scope": "대상포진·단순포진 혈청양성 및 일부 항체치료 시 아시클로버 예방, 예방접종·감염 관리"
+    },
+    "emn-vaccination-2020": {
+      "title": "Leukemia (2020) · Recommendations for vaccination in multiple myeloma: EMN consensus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7787974",
+      "checkedAt": "2026-12-01",
+      "scope": "골수종 환자의 예방접종 권고(불활성화 백신, 생백신 주의)"
     }
   },
   "questionsForVisit": [

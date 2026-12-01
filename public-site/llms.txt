@@ -28,7 +28,7 @@
 - [폐암 FAQ](https://apuda.app/library/faq/lung/): 자료 업데이트 2026-11-17
 - [림프종 FAQ](https://apuda.app/library/faq/lymphoma/): 자료 업데이트 2026-11-17
 - [악성 흑색종 FAQ](https://apuda.app/library/faq/melanoma/): 자료 업데이트 2026-11-06
-- [다발성골수종 FAQ](https://apuda.app/library/faq/myeloma/): 자료 업데이트 2026-11-17
+- [다발성골수종 FAQ](https://apuda.app/library/faq/myeloma/): 자료 업데이트 2026-12-01
 - [비인두암 FAQ](https://apuda.app/library/faq/nasopharyngeal/): 자료 업데이트 2026-11-17
 - [구강암 FAQ](https://apuda.app/library/faq/oral/): 자료 업데이트 2026-11-17
 - [난소암 FAQ](https://apuda.app/library/faq/ovarian/): 자료 업데이트 2026-11-17
