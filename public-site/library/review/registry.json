@@ -2501,6 +2501,54 @@
           "checkedAt": "2026-11-17",
           "scope": "암 산정특례: 급여 진료 본인부담률 5%, 적용기간 5년, 비급여 미적용, 확진일부터 30일 이내 신청 시 확진일부터 적용, 기간 종료 시 계속 치료 중이면 재등록",
           "evidenceType": "primary-official-medical-source"
+        },
+        "imwg-vte-imid": {
+          "title": "IMWG · Prevention of thalidomide- and lenalidomide-associated thrombosis in myeloma",
+          "url": "https://www.myeloma.org/resource-library/imwg-guidelines-prevention-thalidomide-lenalidomide-associated-thrombosis-myeloma",
+          "checkedAt": "2026-12-01",
+          "scope": "혈전 위험인자에 따라 아스피린 또는 저분자헤파린·와파린"
+        },
+        "imid-vte-table": {
+          "title": "Table · VTE prophylaxis in myeloma patients on IMiDs (NCCN 2018, EMN 2015)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6508081/table/T3",
+          "checkedAt": "2026-12-01",
+          "scope": "위험인자 0~1개 아스피린, 2개 이상·고용량 덱사메타손 병용 시 저분자헤파린"
+        },
+        "imwg-infection-prevention": {
+          "title": "IMWG · Consensus guidelines for infection prevention in multiple myeloma",
+          "url": "https://www.myeloma.org/resource-library/consensus-guidelines-recommendations-infection-prevention-multiple-myeloma-report",
+          "checkedAt": "2026-12-01",
+          "scope": "대상포진·단순포진 혈청양성 및 일부 항체치료 시 아시클로버 예방, 예방접종·감염 관리"
+        },
+        "imwg-bone-2021": {
+          "title": "Lancet Oncol (2021) · Treatment of myeloma-related bone disease: IMWG Bone Working Group",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33545067/",
+          "checkedAt": "2026-12-01",
+          "scope": "졸레드론산 우선, 신기능 저하 시 데노수맙 고려, 데노수맙 중단 시 반동 효과"
+        },
+        "imwg-bone-2013": {
+          "title": "J Clin Oncol (2013) · IMWG recommendations for myeloma-related bone disease",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878084",
+          "checkedAt": "2026-12-01",
+          "scope": "턱뼈괴사·신독성 예방 전략, 척추성형술, 저선량 방사선"
+        },
+        "imwg-response-2016": {
+          "title": "IMWG response criteria (2016, Kumar et al.) — 요약",
+          "url": "https://radiopaedia.org/articles/international-myeloma-working-group-response-criteria",
+          "checkedAt": "2026-12-01",
+          "scope": "부분반응 ≥50%, 매우 좋은 부분반응 ≥90%, 완전반응(면역고정 음성·형질세포 <5%), 진행: 최저치 대비 25% 이상(절대 0.5g/dL 이상)"
+        },
+        "ash-myeloma-relapse-table": {
+          "title": "ASH Education (2016) · Definitions of disease relapse in myeloma",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6142445/table/T3",
+          "checkedAt": "2026-12-01",
+          "scope": "의미 있는 M단백 재발: 2개월 이내 두 번 연속 측정에서 두 배 등"
+        },
+        "emn-vaccination-2020": {
+          "title": "Leukemia (2020) · Recommendations for vaccination in multiple myeloma: EMN consensus",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7787974",
+          "checkedAt": "2026-12-01",
+          "scope": "골수종 환자의 예방접종 권고(불활성화 백신, 생백신 주의)"
         }
       },
       "additionalDraftItems": 80,
