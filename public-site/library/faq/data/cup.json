@@ -1,7 +1,7 @@
 {
   "slug": "cup",
   "name": "원발불명암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261103-faq100-ai-draft-v1",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -438,14 +438,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.cup.025",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup"
+          "nci-cup",
+          "bmj-acup-subtypes",
+          "nci-cup-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -608,14 +610,15 @@
       "category": "followup",
       "review": {
         "id": "faq.cup.035",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup"
+          "nci-cup",
+          "esmo-open-cup-subsets"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -625,14 +628,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.cup.036",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup"
+          "nci-cup",
+          "esmo-open-cup-subsets",
+          "esmo-cup-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -727,14 +732,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.cup.042",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup"
+          "nci-cup",
+          "esmo-open-cup-subsets",
+          "esmo-cup-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -744,14 +751,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.cup.043",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup"
+          "nci-cup",
+          "esmo-open-cup-subsets"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -761,14 +769,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.cup.044",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup"
+          "nci-cup",
+          "esmo-open-cup-subsets"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -795,14 +804,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.cup.046",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup"
+          "nci-cup",
+          "bmj-acup-subtypes",
+          "cup-subsets-chapter"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -812,14 +823,16 @@
       "category": "care",
       "review": {
         "id": "faq.cup.047",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup"
+          "nci-cup",
+          "bmj-acup-subtypes",
+          "esmo-cup-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -846,14 +859,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.cup.049",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup"
+          "nci-cup",
+          "cup-subsets-chapter"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1084,14 +1098,16 @@
       "category": "followup",
       "review": {
         "id": "faq.cup.063",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-cup-hp"
+          "nci-cup-hp",
+          "esmo-open-cup-subsets",
+          "bmj-acup-subtypes"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1805,6 +1821,30 @@
       "checkedAt": "2026-11-17",
       "scope": "암 산정특례: 급여 진료 본인부담률 5%, 적용기간 5년, 비급여 미적용, 확진일부터 30일 이내 신청 시 확진일부터 적용, 기간 종료 시 계속 치료 중이면 재등록",
       "evidenceType": "primary-official-medical-source"
+    },
+    "esmo-cup-2023": {
+      "title": "Ann Oncol (2023) · Cancer of unknown primary: ESMO Clinical Practice Guideline",
+      "url": "https://esmo.org/guidelines/guidelines-by-topic/esmo-clinical-practice-guidelines-cancers-of-unknown-primary-site/clinical-practice-guideline-cancers-of-unknown-primary-site",
+      "checkedAt": "2026-12-01",
+      "scope": "원발불명암 진단·위험 평가·분류·치료·추적 권고"
+    },
+    "esmo-open-cup-subsets": {
+      "title": "ESMO Open (2016) · CUP favourable vs unfavourable subsets — learning objectives",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5070299/table/ESMOOPEN2016000097TB56",
+      "checkedAt": "2026-12-01",
+      "scope": "유리 아형(약 20%)은 해당 원발암처럼 치료: 겨드랑이 림프절 선암→유방암, 복막 장액성 선암→난소암, 목 림프절 편평세포암→두경부암, 내시경은 증상·징후가 있을 때만"
+    },
+    "bmj-acup-subtypes": {
+      "title": "BMJ Best Practice · Adenocarcinoma of unknown primary site — favorable subtypes",
+      "url": "https://bestpractice.bmj.com/topics/en-gb/791",
+      "checkedAt": "2026-12-01",
+      "scope": "대장형 면역염색 선암, 40세 미만 남성의 종격동·후복막 저분화암(생식세포 기원), 신경내분비 아형"
+    },
+    "cup-subsets-chapter": {
+      "title": "Textbook chapter · Cancer of unknown primary site — favourable subsets",
+      "url": "https://dbpia.nl.go.kr/book/31808/chapter/266428073",
+      "checkedAt": "2026-12-01",
+      "scope": "정중선 저분화암(생식세포 증후군), 경화성 뼈전이+PSA 상승 남성 선암 등 유리 아형"
     }
   },
   "questionsForVisit": [
