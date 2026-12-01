@@ -1,7 +1,7 @@
 {
   "slug": "bladder",
   "name": "방광암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261103-faq100-ai-draft-v1",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -456,14 +456,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.bladder.026",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eau-nmibc-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -541,14 +542,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.bladder.031",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-bladder-stage"
+          "nci-bladder-stage",
+          "eau-nmibc"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -558,14 +560,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.bladder.032",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eau-nmibc-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -575,14 +578,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.bladder.033",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eau-nmibc-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -592,14 +596,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.bladder.034",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eau-nmibc"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -609,14 +614,16 @@
       "category": "followup",
       "review": {
         "id": "faq.bladder.035",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-bladder-stage"
+          "nci-bladder-stage",
+          "eau-nmibc-2021",
+          "eaun-intravesical"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -626,14 +633,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.bladder.036",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eaun-intravesical"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -660,14 +668,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.bladder.038",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eau-nmibc-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -694,14 +703,15 @@
       "category": "followup",
       "review": {
         "id": "faq.bladder.040",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eau-nmibc-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -728,14 +738,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.bladder.042",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "galsky-cisplatin-unfit"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1000,14 +1011,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.bladder.058",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "niddk-diversion",
+          "eau-mibc"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1017,14 +1030,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.bladder.059",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-bladder-treatment"
+          "nci-bladder-treatment",
+          "niddk-diversion",
+          "eau-mibc"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1255,14 +1270,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.bladder.073",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-bladder-treatment"
+          "nci-bladder-treatment",
+          "auc-platinum-review-2024"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1904,6 +1920,30 @@
       "checkedAt": "2026-11-17",
       "scope": "전국 보건소 금연클리닉: 무료, 6개월 금연상담과 니코틴 보조제(12주) 제공",
       "evidenceType": "primary-official-medical-source"
+    },
+    "eau-nmibc-2021": {
+      "title": "Eur Urol (2022) · EAU Guidelines on Non-muscle-invasive Bladder Cancer (Ta, T1, CIS)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34511303/",
+      "checkedAt": "2026-12-01",
+      "scope": "불완전 절제·근육층 없음·T1이면 2~6주 안 재TURB, 위험군별 보조치료(중간위험 BCG 1년, 고위험 1~3년), BCG 무반응 시 방광절제 고려"
+    },
+    "eaun-intravesical": {
+      "title": "EAUN · Intravesical instillation guideline — treatment by risk group & contraindications",
+      "url": "https://nurses.uroweb.org/guidelines/intravesical-instillation/chapter/primary-treatment-by-disease-type",
+      "checkedAt": "2026-12-01",
+      "scope": "고위험 BCG 유도+3·6·12·18·24·30·36개월 유지, 육안적 혈뇨 시 BCG·MMC 금기"
+    },
+    "galsky-cisplatin-unfit": {
+      "title": "J Clin Oncol (2011) · Treatment of metastatic urothelial cancer 'unfit' for cisplatin (Galsky criteria)",
+      "url": "https://synapse.mskcc.org/synapse/works/9433",
+      "checkedAt": "2026-12-01",
+      "scope": "CrCl <60, ECOG 2, 2등급 이상 청력저하·신경병증, NYHA III 심부전이면 시스플라틴 부적합"
+    },
+    "auc-platinum-review-2024": {
+      "title": "Review (2024) · Platinum-based chemotherapy in the evolving treatment landscape for advanced urothelial carcinoma",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11630754",
+      "checkedAt": "2026-12-01",
+      "scope": "엔포투맙 베도틴+펨브롤리주맙이 1차 선호 치료, Galsky 기준"
     }
   },
   "questionsForVisit": [
