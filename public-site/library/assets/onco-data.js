@@ -8,13 +8,13 @@ var CANCERS = {
   biliary:{name:'담도암',vol:9}, liver:{name:'간암',vol:10}, lymphoma:{name:'림프종',vol:11}, cervical:{name:'자궁경부암',vol:12}
 };
 var TYPES = {
-  chemo:{label:'세포독성 항암제',color:'#6B7D90',desc:'빠르게 분열하는 세포를 공격하는 전통적 항암제'},
-  target:{label:'표적치료제',color:'#246BFE',desc:'암세포의 특정 유전자·단백질 변화를 겨냥'},
+  chemo:{label:'세포독성 항암제',color:'#637486',desc:'빠르게 분열하는 세포를 공격하는 전통적 항암제'},
+  target:{label:'표적치료제',color:'#1A64FE',desc:'암세포의 특정 유전자·단백질 변화를 겨냥'},
   io:{label:'면역항암제',color:'#7C3AED',desc:'면역세포의 브레이크를 풀어 내 면역이 암을 공격하게 함'},
-  adc:{label:'항체약물접합체(ADC)',color:'#DB2777',desc:'항체에 항암제를 붙여 표적 세포에 약을 실어 나름'},
-  hormone:{label:'호르몬치료제',color:'#D97706',desc:'암 성장에 쓰이는 호르몬 신호를 차단'},
-  antibody:{label:'항체·혈관신생억제',color:'#0891B2',desc:'특정 수용체나 혈관 생성 신호를 항체로 차단'},
-  cell:{label:'세포·이중항체 치료',color:'#059669',desc:'T세포를 암세포 쪽으로 직접 연결하거나 재설계'},
+  adc:{label:'항체약물접합체(ADC)',color:'#D42372',desc:'항체에 항암제를 붙여 표적 세포에 약을 실어 나름'},
+  hormone:{label:'호르몬치료제',color:'#AA5D05',desc:'암 성장에 쓰이는 호르몬 신호를 차단'},
+  antibody:{label:'항체·혈관신생억제',color:'#077B97',desc:'특정 수용체나 혈관 생성 신호를 항체로 차단'},
+  cell:{label:'세포·이중항체 치료',color:'#04825B',desc:'T세포를 암세포 쪽으로 직접 연결하거나 재설계'},
   radio:{label:'방사성 의약품',color:'#B45309',desc:'방사선을 내는 물질을 몸 안에서 암세포로 보냄'}
 };
 

@@ -36,7 +36,12 @@
     var review = item.review || {};
     var refs = (review.sourceRefs || []).filter(function (id) { return sources[id] && https(sources[id].url); });
     var publicScope = /AI\s*초안|검토\s*대기|실제 전문의|승인\s*대기/.test(review.scope || '') ? '' : (review.scope || '');
-    return '<details class="src"><summary>근거·출처</summary>' +
+    var badge = review.clinicalApproval === 'approved' ? '전문의 검토 완료' :
+      review.aiCheck === 'legacy-text-not-rechecked' ? '이전 원고 · 출처 보강 예정 · 전문의 검토 전' :
+      (review.aiCheck === 'ai-editorial-draft-not-independently-reviewed' || review.aiCheck === 'ai-medical-safety-prechecked-20261108') ? 'AI 정리 초안 · 전문의 검토 전' :
+      '출처 연결 · 전문의 검토 전';
+    return '<p class="rv-badge" style="display:inline-block;margin:12px 0 4px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:650;background:#eef3f8;color:#24506e">검토 상태: ' + esc(badge) + '</p>' +
+      '<details class="src"><summary>근거·출처</summary>' +
       (publicScope ? '<p>' + esc(publicScope) + '</p>' : '') +
       '<p>개정 버전 ' + esc(review.version || '') + '</p>' +
       (refs.length ? '<ul>' + refs.map(function (id) {
