@@ -1,7 +1,7 @@
 {
   "slug": "endometrial",
   "name": "자궁내막암",
-  "updated": "2026-11-08",
+  "updated": "2026-12-01",
   "revision": "20261108-medical-safety-ai-pass-v2",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -491,14 +491,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.028",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "figo-2023-endometrial"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -525,14 +526,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.030",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "esgo-estro-esp-2025"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -542,14 +544,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.031",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "esgo-estro-esp-2025",
+          "figo-2023-endometrial"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -593,14 +597,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.endometrial.034",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "figo-2023-endometrial",
+          "ec-molecular-position-2026"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -610,14 +616,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.endometrial.035",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "ruby-2023",
+          "nrg-gy018-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -627,14 +635,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.036",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "figo-2023-endometrial",
+          "ec-molecular-position-2026"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -644,14 +654,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.037",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "ec-molecular-position-2026"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -661,14 +672,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.038",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "gy018-mmr-mechanism"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -695,14 +707,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.040",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "esgo-estro-esp-2025"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -814,14 +827,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.endometrial.047",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "esgo-estro-esp-2025"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -848,14 +862,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.endometrial.049",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "nrg-gy018-2023",
+          "ruby-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1849,6 +1865,42 @@
       "scope": "많은 출혈·질식 등 생명 위협 응급상황의 응급 평가. 영국 번호는 인용하지 않고 한국 119 경로로 현지화",
       "evidenceType": "official-patient-guidance",
       "sourceUpdated": "2025-11-25"
+    },
+    "esgo-estro-esp-2025": {
+      "title": "Lancet Oncol (2025) · ESGO–ESTRO–ESP guidelines for the management of patients with endometrial carcinoma: update 2025",
+      "url": "https://www.bgcs.org.uk/wp-content/uploads/2025/08/ESGO-guidelines-2025.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "FIGO 2023 병기와 분자분류(POLEmut·MMRd·NSMP·p53abn)를 반영한 위험군별 보조치료"
+    },
+    "figo-2023-endometrial": {
+      "title": "J Gynecol Oncol (2023) · FIGO staging of endometrial cancer: 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10482588",
+      "checkedAt": "2026-12-01",
+      "scope": "조직형·LVSI·분자분류 반영, 1·2기에서 p53abn은 상향(IICm), POLEmut은 하향(IAm)"
+    },
+    "ec-molecular-position-2026": {
+      "title": "Position paper · Molecular classification in endometrial cancer and ESGO 2025",
+      "url": "https://www.binasss.sa.cr/abr26/21.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "분자아형이 등급·조직형보다 예후 구분력 높음, NSMP는 ER·등급으로 세분, 분자아형으로 보조치료 감량 판단"
+    },
+    "nrg-gy018-2023": {
+      "title": "N Engl J Med (2023) · Pembrolizumab plus chemotherapy in advanced endometrial cancer (NRG-GY018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10351614",
+      "checkedAt": "2026-12-01",
+      "scope": "카보플라틴·파클리탁셀+펨브롤리주맙 후 유지, 무진행생존 연장"
+    },
+    "ruby-2023": {
+      "title": "N Engl J Med (2023) · Dostarlimab for Primary Advanced or Recurrent Endometrial Cancer (RUBY)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36972026/",
+      "checkedAt": "2026-12-01",
+      "scope": "3~4기·첫 재발에서 항암+도스탈리맙 후 최대 3년 유지, dMMR에서 이득 큼"
+    },
+    "gy018-mmr-mechanism": {
+      "title": "ESMO 2023 LBA43 · NRG-GY018 response by mechanism of MMR loss",
+      "url": "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2023/updated-response-data-and-analysis-of-progression-free-survival-by-mechanism-of-mismatch-repair-loss-in-endometrial-cancer-ec-patients-pts-trea",
+      "checkedAt": "2026-12-01",
+      "scope": "dMMR 중 72%가 MLH1 프로모터 과메틸화(후천적), 13%가 유전자 변이"
     }
   },
   "questionsForVisit": [
