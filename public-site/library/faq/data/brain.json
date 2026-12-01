@@ -1,7 +1,7 @@
 {
   "slug": "brain",
   "name": "성인 악성 뇌종양",
-  "updated": "2026-11-08",
+  "updated": "2026-12-01",
   "revision": "20261108-medical-safety-ai-pass-v2",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -373,14 +373,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.brain.021",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "eano-glioma",
+          "eano-molecular"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -390,14 +392,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.brain.022",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "eano-glioma"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -407,14 +410,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.brain.023",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "eano-glioma",
+          "eano-molecular"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -441,14 +446,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.brain.025",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "eano-glioma"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -539,18 +545,20 @@
     {
       "n": 31,
       "q": "수술 후 빠른 시기에 MRI를 찍는 이유는 무엇인가요?",
-      "a": "수술 후 보통 48~72시간 안에 MRI를 찍으면, 수술로 인한 염증·흉터 변화가 생기기 전에 남은 종양 범위를 가장 정확하게 확인할 수 있어서예요. 이 영상이 이후 방사선 계획과 추적 MRI 비교의 기준점이 돼요. 시간이 지나면 수술 부위 변화가 종양처럼 보여 구분이 어려워질 수 있어요. 수술 직후 MRI 결과와 남은 범위를 확인하세요.",
+      "a": "수술 후 보통 72시간 안에(가능하면 더 일찍) MRI를 찍으면, 수술로 인한 염증·흉터 변화가 생기기 전에 남은 종양 범위를 가장 정확하게 확인할 수 있어서예요. 이 영상이 이후 방사선 계획과 추적 MRI 비교의 기준점이 돼요. 시간이 지나면 수술 부위 변화가 종양처럼 보여 구분이 어려워질 수 있어요. 수술 직후 MRI 결과와 남은 범위를 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.brain.031",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "epmri-timing-review-2021",
+          "smw-glioma-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -662,14 +670,16 @@
       "category": "care",
       "review": {
         "id": "faq.brain.038",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "gbm-psp-2025",
+          "eano-glioma"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -679,14 +689,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.brain.039",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "fda-temozolomide-pjp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -727,18 +738,19 @@
     {
       "n": 42,
       "q": "가성진행은 언제 의심하나요?",
-      "a": "주로 방사선·테모졸로마이드 치료를 마친 뒤 첫 3개월(대개 12주) 안에 MRI에서 조영증강 병변이 커졌을 때 의심해요. 특히 MGMT 메틸화가 있는 경우 더 흔하다고 알려져 있어요. 증상이 없거나 가벼우면 치료를 이어가며 4~8주 뒤 다시 찍어 확인하는 경우가 많아요. 실제 진행이면 계속 커지고, 가성진행이면 안정되거나 줄어요. 다음 MRI 일정을 확인하세요.",
+      "a": "주로 방사선·테모졸로마이드 치료를 마친 뒤 몇 달 안(특히 첫 12주, 대개 6개월 이내)에 MRI에서 조영증강 병변이 커졌을 때 의심해요. 특히 MGMT 메틸화가 있는 경우 더 흔하다고 알려져 있어요. 증상이 없거나 가벼우면 치료를 이어가며 4~8주 뒤 다시 찍어 확인하는 경우가 많아요. 실제 진행이면 계속 커지고, 가성진행이면 안정되거나 줄어요. 다음 MRI 일정을 확인하세요.",
       "category": "treatment",
       "review": {
         "id": "faq.brain.042",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "gbm-psp-2025"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1428,14 +1440,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.brain.083",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "perry-nejm-2017"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1462,14 +1475,15 @@
       "category": "care",
       "review": {
         "id": "faq.brain.085",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 신경종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-brain"
+          "nci-brain",
+          "eano-glioma"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1800,6 +1814,30 @@
       "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",
       "evidenceType": "official-patient-guidance",
       "checkedAt": "2026-11-02"
+    },
+    "epmri-timing-review-2021": {
+      "title": "Cancers (2021) · Surgically induced contrast enhancement on early postoperative MRI after high-grade glioma resection",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8392564",
+      "checkedAt": "2026-12-01",
+      "scope": "조기 수술 후 MRI는 72시간 안 권고, 그 전에도 수술 유발 조영증강 가능"
+    },
+    "smw-glioma-2020": {
+      "title": "Swiss Med Wkly (2020) · A contemporary perspective on diagnosis and treatment of diffuse gliomas in adults",
+      "url": "https://smw.ch/index.php/smw/article/download/2806/4547?inline=1",
+      "checkedAt": "2026-12-01",
+      "scope": "절제 범위는 수술 후 24~72시간 MRI로 판단"
+    },
+    "gbm-psp-2025": {
+      "title": "Study (2025) · Pseudoprogression after chemoradiotherapy in glioblastoma: predictive factors and MGMT",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12552241",
+      "checkedAt": "2026-12-01",
+      "scope": "표준 60Gy/30회+테모졸로마이드 후 보조 6주기, 가성진행은 주로 6개월 이내"
+    },
+    "perry-nejm-2017": {
+      "title": "N Engl J Med (2017) · Short-Course Radiation plus Temozolomide in Elderly Patients with Glioblastoma",
+      "url": "https://experts.mcmaster.ca/scholarly-works/1074217",
+      "checkedAt": "2026-12-01",
+      "scope": "65세 이상: 40Gy/15회(3주)+테모졸로마이드가 방사선 단독보다 생존 연장, MGMT 메틸화에서 이득 큼"
     }
   },
   "questionsForVisit": [
