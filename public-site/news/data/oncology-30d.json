@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generated_at": "2026-11-30T09:04:47.005281+09:00",
+  "generated_at": "2026-12-01T09:04:46.565034+09:00",
   "window": {
-    "start": "2026-10-31T09:00:00+09:00",
-    "end": "2026-11-30T09:00:00+09:00",
+    "start": "2026-11-01T09:00:00+09:00",
+    "end": "2026-12-01T09:00:00+09:00",
     "days": 30,
     "timezone": "Asia/Seoul"
   },
@@ -89,7 +89,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -154,7 +154,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -220,7 +220,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": 1,
@@ -289,7 +289,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     },
     {
       "rank": 4,
@@ -355,7 +355,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": 2,
@@ -420,8 +420,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": 2,
@@ -485,7 +485,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": 5,
@@ -550,7 +550,203 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "림카토·하임파지 12월 급여 등재...리툭시맙 1차 치료 급여 확대 - 의학신문",
+      "title": "림카토·하임파지 12월 급여 등재...리툭시맙 1차 치료 급여 확대",
+      "category": [
+        "급여",
+        "허가"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-11-30T12:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 국내에서 개발된 CAR-T(키메라 항원 수용체 T세포) 치료제 림카토가 12월 1일부터 건강보험에 등재된다. 허가·평가·협상 병",
+        "[의학신문·일간보사=이재원 기자] 국내에서 개발된 CAR-T(키메라 항원 수용체 T세포) 치료제 림카토가 12월 1일부터 건강보험에 등재된다.",
+        "허가·평가·협상 병행 시범사업을 통해 식품의약품안전처 허가 이후 제약사 자료 보완 기간을 제외하고 174일 만에 급여 적용 절차를 마쳤다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3017616"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017616"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017616_418458_64.jpg",
+      "score": 70,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "림프종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [
+          "CAR-T"
+        ],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 78,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가",
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
+    },
+    {
+      "rank": null,
+      "canonical_issue": "흉부 X-ray 폐암 미발견 배상 판결…국가검진 위축 우려 - 의학신문",
+      "title": "흉부 X-ray 폐암 미발견 배상 판결…국가검진 위축 우려",
+      "category": [
+        "수가",
+        "ai"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-11-30T16:04:20+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=김현기 기자] 일반 건강검진에서 시행한 흉부 X-ray 검사에서 폐암 의심 소견을 발견하지 못한 의사에게 수억원대 손해배상 책임을 인정한 법원",
+        "[의학신문·일간보사=김현기 기자] 일반 건강검진에서 시행한 흉부 X-ray 검사에서 폐암 의심 소견을 발견하지 못한 의사에게 수억원대 손해배상 책임을 인정한 법원 판결을 두고 검진 의료계의 우려가 커지고 있다.",
+        "폐암 선별검사로 권고되지 않는 흉부 X-ray의 의학적 한계를 충분히 고려하지 않은 사법적 판단이 방어적 판독을 확산시키고, 일선 의료기관의 국가건강검진 참여마저 위축시킬 수 있다는 이유에서다."
+      ],
+      "importance": "기사에서 급여·약가 이슈가 함께 확인돼 시장 접근성과 환자 부담 변화를 후속 확인할 필요가 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3017705"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017705"
+        }
+      ],
+      "thumbnail_url": "https://www.bosa.co.kr/image/logo/snslogotrans_20251212052521.png",
+      "score": 13,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "폐암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 74,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "임상결과",
+          "가이드라인"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "내일부터 국산 CAR-T 신약 '림카토' 건보 적용…허가-급여 174일 소요 - 약사공론",
+      "title": "내일부터 국산 CAR-T 신약 '림카토' 건보 적용…허가-급여 174일 소요",
+      "category": [
+        "급여",
+        "허가"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-11-30T12:03:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "12월 1일부터 국내 개발 CAR-T 항암신약 림카토주와 중증 A형·B형 혈우병 치료제 하임파지프리필드펜주에 건강보험 급여가 신규 적용된다.시신경척수염 범주질환",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=550271"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550271"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202611/550271_454287_1826.png",
+      "score": 59,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "림프종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [
+          "CAR-T"
+        ],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 72,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가",
+          "임상결과"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -619,7 +815,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": 2,
@@ -683,7 +879,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -747,7 +943,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -810,8 +1006,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -874,7 +1070,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -939,7 +1135,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     },
     {
       "rank": null,
@@ -1006,7 +1202,68 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
+    },
+    {
+      "rank": null,
+      "canonical_issue": "희귀·난치질환 산정특례 본인부담 7%로 축소 - 의학신문",
+      "title": "희귀·난치질환 산정특례 본인부담 7%로 축소",
+      "category": [
+        "급여",
+        "복지부"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-11-30T12:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 12월 1일부터 희귀·중증난치질환자의 건강보험 산정특례 본인부담률이 10%에서 7%로 낮아진다. 오는 2028년 상반기에는 암환",
+        "[의학신문·일간보사=이재원 기자] 12월 1일부터 희귀·중증난치질환자의 건강보험 산정특례 본인부담률이 10%에서 7%로 낮아진다.",
+        "오는 2028년 상반기에는 암환자와 동일한 수준인 5%까지 추가 인하된다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3017621"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017621"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017621_418460_1151.jpg",
+      "score": 17,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 54,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -1068,7 +1325,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -1132,7 +1389,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -1193,8 +1450,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -1255,7 +1512,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -1319,7 +1576,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": 4,
@@ -1383,7 +1640,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -1447,7 +1704,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -1509,7 +1766,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     },
     {
       "rank": null,
@@ -1568,7 +1825,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -1629,7 +1886,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -1692,7 +1949,69 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
+    },
+    {
+      "rank": null,
+      "canonical_issue": "전문성 더해 환자 이동 극복…AI로 잇는 지역 암 진료 - 메디파나뉴스",
+      "title": "전문성 더해 환자 이동 극복…AI로 잇는 지역 암 진료",
+      "category": [
+        "병원",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-01T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "72세 진행성 위암환자가 지역 대학병원을 찾았다고 가정해 보자. 인접 장기인 췌장까지 암이 침범했을 가능성이 있어 곧바로 수술할지, 선행항암요법을 시행한 뒤 수술할지 결정해야 하는 상황이다. 환자는 지역에서도 충분한 치료를 받을 수 있는지 확신하지 못하고, 서울에 거주하는 자녀는 수도권 병원에서 진료받을",
+        "복사하기 부산대병원 융합의학기술원 최창인 부원장은 AI 기반 암 진료 협력 네트워크를 통해 지역 간 치료 의사결정의 격차를 줄이고, 환자가 거주하는 지역에서 최적의 치료를 받을 수 있는 환경을 구축해야 한다고 강조했다.",
+        "사진=박으뜸 기자, AI 이미지 합성 72세 진행성 위암환자가 지역 대학병원을 찾았다고 가정해 보자."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=422981"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=422981"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202611/422981_331197_2550.jpg",
+      "score": 37,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "위암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "환자 부담이나 지원제도와 관련된 정보입니다. 대상 조건을 공식 안내에서 확인해야 합니다.",
+        "patient_relevance_score": 26,
+        "patient_relevance_labels": [
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -1751,7 +2070,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -1810,7 +2129,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -1869,7 +2188,69 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
+    },
+    {
+      "rank": null,
+      "canonical_issue": "지역암센터장 부원장급 격상 추진...수도권 병원과 AI 협진체계도 구축 - 의학신문",
+      "title": "지역암센터장 부원장급 격상 추진...수도권 병원과 AI 협진체계도 구축",
+      "category": [
+        "병원",
+        "ai"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-11-30T16:56:47+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 암환자의 수도권 쏠림 해소를 위해 국립암센터가 지역암센터의 법적·조직적 위상 강화에 나선다. 암관리법 개정을 통해 지역암센터의",
+        "[의학신문·일간보사=이재원 기자] 암환자의 수도권 쏠림 해소를 위해 국립암센터가 지역암센터의 법적·조직적 위상 강화에 나선다.",
+        "암관리법 개정을 통해 지역암센터의 명칭을 권역암센터로 변경하고, 센터장을 의료기관 내 부원장급으로 격상하는 한편 암 진료부터 의료기관 간 연계·조정까지 역할을 확대한다는 구상이다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3017713"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017713"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017713_418544_590.jpg",
+      "score": 34,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "폐암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "환자 부담이나 지원제도와 관련된 정보입니다. 대상 조건을 공식 안내에서 확인해야 합니다.",
+        "patient_relevance_score": 18,
+        "patient_relevance_labels": [
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -1927,8 +2308,8 @@
         "patient_relevance_labels": [],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -1987,7 +2368,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     },
     {
       "rank": null,
@@ -2044,7 +2425,182 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
+    },
+    {
+      "rank": null,
+      "canonical_issue": "지역완결형 암 진료, 권역암센터 공동책임 강화...평가·보상체계 개편 필요 - 의학신문",
+      "title": "지역완결형 암 진료, 권역암센터 공동책임 강화...평가·보상체계 개편 필요",
+      "category": [
+        "정책",
+        "투자",
+        "병원",
+        "ai"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-01T06:35:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 지역완결형 암 진료체계 구축을 위해 권역암센터의 역할을 개별 의료기관의 진료역량 강화에서 지역 전체의 암 진료 조정과 환자의 치",
+        "[의학신문·일간보사=이재원 기자] 지역완결형 암 진료체계 구축을 위해 권역암센터의 역할을 개별 의료기관의 진료역량 강화에서 지역 전체의 암 진료 조정과 환자의 치료 전주기 관리로 확대해야 한다는 제언이 나왔다.",
+        "AI 기반 다학제 협진과 암 특화 의료데이터 표준화를 통해 지역 간 치료 의사결정 역량의 격차를 줄이는 한편, 의료기관 간 협력에 따른 환자 감소와 수익 저하 우려를 해소할 수 있는 평가·보상체계 마련도 과제로 제시됐다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3017734"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017734"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3017734_418562_1524.jpg",
+      "score": 21,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "치료와 직접 관련된 정보인지 기사 원문과 공식 자료를 함께 확인해 주세요.",
+        "patient_relevance_score": 0,
+        "patient_relevance_labels": [],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
+    },
+    {
+      "rank": null,
+      "canonical_issue": "지역 암 진료의 재설계 필요…'시설 투자' 넘어 '책임과 보상' - 메디파나뉴스",
+      "title": "지역 암 진료의 재설계 필요…'시설 투자' 넘어 '책임과 보상'",
+      "category": [
+        "투자"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-01T06:01:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "지역에서 암을 진단받고 수도권에서 수술한 뒤 다시 거주지로 돌아오는 환자의 치료 여정은 누가 책임져야 할까. 각각의 의료기관이 진단과 수술, 항암치료, 사후관리 등 개별적인 역할을 수행하고 있지만, 의료기관을 옮기는 과정에서 발생하는 진료 단절까지 책임지는 주체는 명확하지 않다. 의료계는 지역완결형 암 ",
+        "복사하기 (왼쪽부터) 강원대병원 남우동 병원장, 국립암센터 양한광 원장, 대한민국의학한림원 이영성 정책개발위원장.",
+        "사진=박으뜸 기자, AI 이미지 합성 지역에서 암을 진단받고 수도권에서 수술한 뒤 다시 거주지로 돌아오는 환자의 치료 여정은 누가 책임져야 할까."
+      ],
+      "importance": "생산·투자 확대는 공급망 안정성과 글로벌 사업 확장, 중장기 생산능력 경쟁과 연결됩니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=422970"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=422970"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202611/422970_331194_138.jpg",
+      "score": 29,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "치료와 직접 관련된 정보인지 기사 원문과 공식 자료를 함께 확인해 주세요.",
+        "patient_relevance_score": 0,
+        "patient_relevance_labels": [],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
+    },
+    {
+      "rank": null,
+      "canonical_issue": "'명의' 찾아 서울로…암환자 발길 돌릴 '신뢰'의 조건 - 메디파나뉴스",
+      "title": "'명의' 찾아 서울로…암환자 발길 돌릴 '신뢰'의 조건",
+      "category": [
+        "투자",
+        "병원"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-11-30T14:45:28+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "우리나라의 암 진료 수준은 세계적인 경쟁력을 갖췄지만, 그 성과를 모든 국민이 거주 지역에서 누리고 있는 것은 아니다. 암 진단을 받은 환자들이 더 나은 치료를 기대하며 수도권 대형병원으로 향하고, 환자를 잃은 지역 의료기관은 전문인력 확보와 시설 투자에 어려움을 겪으면서 진료역량이 약해지는 악순환이 반",
+        "복사하기 (왼쪽부터) 양한광 국립암센터 원장, 최창인 부산대병원 융합의학기술원 부원장, 최귀선 국립암센터 국가암관리사업본부장, 이영성 대한민국의학한림원 정책개발위원장, 남우동 강원대병원 병원장.",
+        "사진=박으뜸 기자 우리나라의 암 진료 수준은 세계적인 경쟁력을 갖췄지만, 그 성과를 모든 국민이 거주 지역에서 누리고 있는 것은 아니다."
+      ],
+      "importance": "생산·투자 확대는 공급망 안정성과 글로벌 사업 확장, 중장기 생산능력 경쟁과 연결됩니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=422946"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=422946"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202611/422946_331161_3349.jpg",
+      "score": 34,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "치료와 직접 관련된 정보인지 기사 원문과 공식 자료를 함께 확인해 주세요.",
+        "patient_relevance_score": 0,
+        "patient_relevance_labels": [],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -2103,7 +2659,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     },
     {
       "rank": null,
@@ -2162,7 +2718,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     }
   ]
 }
