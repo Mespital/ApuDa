@@ -1,7 +1,7 @@
 {
   "slug": "aml",
   "name": "급성골수성백혈병",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261108-medical-safety-ai-pass-v2",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -373,14 +373,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.aml.021",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "cap-aml-who-icc",
+          "eln2022-aml"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -424,14 +426,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.aml.024",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "flt3-review-2021",
+          "flt3-review-2019"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -441,31 +445,34 @@
       "category": "followup",
       "review": {
         "id": "faq.aml.025",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "eln2022-aml",
+          "eln2022-aml-changes"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
       "n": 26,
       "q": "CEBPA 변이는 검사결과에서 어떻게 읽어야 하나요?",
-      "a": "CEBPA 변이 중 특정 부위(bZIP 영역)에 생긴 변이는 유리한 위험군으로 분류돼요. 반면 다른 부위의 변이는 같은 의미가 아니에요. 또 드물게 태어날 때부터 가진 생식세포 변이일 수 있어 가족 상담이 필요하기도 해요. 보고서에 변이가 어느 부위인지, 위험군을 어떻게 판정했는지 정확한 표기를 확인하세요. 최신 분류 기준에 따라 해석이 달라질 수 있어요.",
+      "a": "CEBPA 변이 중 bZIP라는 특정 부위에 생긴 일부 변이(in-frame 변이)는, 한쪽 유전자에만 있어도 유리한 위험군으로 분류돼요(2022 ELN 기준). 반면 다른 부위의 변이는 같은 의미가 아니에요. 또 드물게 태어날 때부터 가진 생식세포 변이일 수 있어 가족 상담이 필요하기도 해요. 보고서에 변이가 어느 부위인지, 위험군을 어떻게 판정했는지 정확한 표기를 확인하세요. 최신 분류 기준에 따라 해석이 달라질 수 있어요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.aml.026",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "eln2022-aml-changes"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -475,14 +482,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.aml.027",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "eln2022-aml-changes"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -509,14 +517,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.aml.029",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "eln2022-aml"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -561,14 +570,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.aml.032",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "eln-apl-emergency"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -578,31 +588,34 @@
       "category": "care",
       "review": {
         "id": "faq.aml.033",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "eln-apl-emergency"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
       "n": 34,
       "q": "진단 초기에 백혈구가 매우 높으면 무엇을 주의하나요?",
-      "a": "백혈구가 아주 높으면(보통 10만/μL 이상) 백혈병 세포가 혈관을 막아 피가 잘 돌지 않는 백혈구울혈증이 생길 수 있어요. 숨참, 두통, 어지럼, 시야 흐림, 의식 변화, 이명이 대표 증상이고 응급이에요. 또 종양용해증후군 위험도 높아요. 그래서 수액, 백혈구를 빨리 낮추는 약(하이드록시우레아)을 쓰고 치료를 서둘러요. 이런 증상은 바로 알리세요.",
+      "a": "백혈구가 아주 높으면(흔히 10만/μL 이상을 기준으로 삼지만, AML은 그보다 낮은 수치에서도 생길 수 있어요) 백혈병 세포가 혈관을 막아 피가 잘 돌지 않는 백혈구울혈증이 생길 수 있어요. 숨참, 두통, 어지럼, 시야 흐림, 의식 변화, 이명이 대표 증상이고 응급이에요. 또 종양용해증후군 위험도 높아요. 그래서 수액, 백혈구를 빨리 낮추는 약(하이드록시우레아)을 쓰고 치료를 서둘러요. 이런 증상은 바로 알리세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.aml.034",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "hyperleukocytosis-2016",
+          "acep-leukostasis-2025"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -748,14 +761,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.aml.043",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "venetoclax-aml-optimize"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -765,14 +779,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.aml.044",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "flt3-review-2019"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -884,14 +899,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.aml.051",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "statpearls-neutropenic-enterocolitis",
+          "ne-review-2019"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -901,14 +918,15 @@
       "category": "care",
       "review": {
         "id": "faq.aml.052",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "asco-idsa-fn-2018"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -952,14 +970,15 @@
       "category": "care",
       "review": {
         "id": "faq.aml.055",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "venetoclax-aml-optimize"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -982,18 +1001,20 @@
     {
       "n": 57,
       "q": "수혈을 반복하면 철분이 과해질 수 있나요?",
-      "a": "네, 그럴 수 있어요. 적혈구 한 단위에는 철분이 많아서, 오랫동안 많은 적혈구 수혈을 받으면 몸에 철이 쌓여 간, 심장, 내분비 기관을 손상시킬 수 있어요(철 과부하). 보통 수혈을 20단위 이상 받았거나 페리틴 수치가 계속 높으면(흔히 1,000ng/mL 안팎 이상) 평가해요. 장기 생존이 예상되면 철 킬레이트 약을 검토해요. 철분제는 먹기 전에 꼭 확인하세요.",
+      "a": "네, 그럴 수 있어요. 적혈구 한 단위에는 철분이 많아서, 오랫동안 많은 적혈구 수혈을 받으면 몸에 철이 쌓여 간, 심장, 내분비 기관을 손상시킬 수 있어요(철 과부하). 평가를 시작하는 기준은 지침마다 다르지만, 흔히 적혈구를 20단위 안팎 이상 받았거나 페리틴이 계속 1,000ng/mL 넘게 높을 때 살펴봐요. 페리틴은 염증 때도 올라서 수치 하나로만 판단하지 않아요. 장기 생존이 예상되면 철 킬레이트 약을 검토해요. 철분제는 먹기 전에 꼭 확인하세요.",
       "category": "treatment",
       "review": {
         "id": "faq.aml.057",
-        "version": "20261107-deferred-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "iron-overload-mds-guidelines",
+          "kshaawp-iron-chelation"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1071,14 +1092,15 @@
       "category": "care",
       "review": {
         "id": "faq.aml.062",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "eln2022-aml"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1326,14 +1348,15 @@
       "category": "followup",
       "review": {
         "id": "faq.aml.077",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "flt3-review-2019"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1531,14 +1554,15 @@
       "category": "care",
       "review": {
         "id": "faq.aml.089",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-aml-patient"
+          "nci-aml-patient",
+          "aabb-rbc-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1831,6 +1855,84 @@
       "checkedAt": "2026-11-17",
       "scope": "상병수당은 일부 지역에서 시범사업으로 운영(지역·취업자·소득 기준), 업무 외 질병·부상으로 일하지 못할 때 소득 지원",
       "evidenceType": "primary-official-medical-source"
+    },
+    "eln2022-aml": {
+      "title": "Blood (2022) · Diagnosis and management of AML in adults: 2022 ELN recommendations",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35797463/",
+      "checkedAt": "2026-12-01",
+      "scope": "유전위험군·반응 기준(CR·CRh·CRi)·MRD 권고"
+    },
+    "eln2022-aml-changes": {
+      "title": "Blood (2023) · How I treat AML incorporating the updated classifications — ELN 2022 주요 변경표",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447497/table/tbl2",
+      "checkedAt": "2026-12-01",
+      "scope": "CEBPA bZIP in-frame(단일·양측) 유리, NPM1 유리, MDS 관련 유전자 변이 불리"
+    },
+    "flt3-review-2021": {
+      "title": "Blood Cancer J (2021) · FLT3 mutated AML: review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8159924",
+      "checkedAt": "2026-12-01",
+      "scope": "새로 진단된 AML의 약 30%에서 FLT3 변이, ITD는 재발 위험 증가"
+    },
+    "flt3-review-2019": {
+      "title": "Leukemia (2019) · Targeting FLT3 mutations in AML: review of current knowledge and evidence",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6365380",
+      "checkedAt": "2026-12-01",
+      "scope": "FLT3 변이는 진단과 재발 사이에 바뀔 수 있어 여러 시점 재검사 필요"
+    },
+    "asco-idsa-fn-2018": {
+      "title": "ASCO/IDSA · Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy (2018, 2023 갱신)",
+      "url": "https://ace.asco.org/guidelines/9966",
+      "checkedAt": "2026-12-01",
+      "scope": "호중구감소성 발열: 분류 후 1시간 안에 경험적 항생제"
+    },
+    "venetoclax-aml-optimize": {
+      "title": "Cancer J (2022) · Recommendations to optimize venetoclax use in AML",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8785772/table/T2",
+      "checkedAt": "2026-12-01",
+      "scope": "3~4일 용량 증량, 증량 중 CYP3A4 억제제 회피, 억제제 병용 시 감량"
+    },
+    "hyperleukocytosis-2016": {
+      "title": "Leukemia (2016) · Hyperleukocytosis and leukostasis: management of a medical emergency",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27967252/",
+      "checkedAt": "2026-12-01",
+      "scope": "과다백혈구증(>10만/μL)과 백혈구울혈증 응급 관리"
+    },
+    "acep-leukostasis-2025": {
+      "title": "ACEP Critical Care · Hyperleukocytosis and Leukostasis (2025)",
+      "url": "https://www.acep.org/criticalcare/newsroom/newsroom-articles/january-2025/hyperleukocytosis-and-leukostasis",
+      "checkedAt": "2026-12-01",
+      "scope": "백혈구울혈증이 생기는 최소 수치는 정해져 있지 않음, AML에서 주로 발생"
+    },
+    "statpearls-neutropenic-enterocolitis": {
+      "title": "StatPearls · Neutropenic Enterocolitis",
+      "url": "https://www.statpearls.com/point-of-care/25845",
+      "checkedAt": "2026-12-01",
+      "scope": "호중구감소성 장염: 사망률 높음, 오른쪽 아랫배 통증, CT 진단"
+    },
+    "ne-review-2019": {
+      "title": "World J Clin Cases (2019) · Neutropenic enterocolitis: a clinico-pathological review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6829094",
+      "checkedAt": "2026-12-01",
+      "scope": "호중구감소·발열·복통, 높은 사망률과 신속한 관리"
+    },
+    "aabb-rbc-2023": {
+      "title": "JAMA (2023) · Red Blood Cell Transfusion: 2023 AABB International Guidelines",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37824153/",
+      "checkedAt": "2026-12-01",
+      "scope": "안정된 입원 성인은 혈색소 7g/dL 미만에서 수혈 고려(제한적 전략)"
+    },
+    "iron-overload-mds-guidelines": {
+      "title": "Table · Guidelines for the treatment of iron overload in myelodysplastic syndromes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124619/table/T2",
+      "checkedAt": "2026-12-01",
+      "scope": "철 킬레이트 시작 기준은 지침마다 다름(적혈구 20단위 안팎, 페리틴 1,000 이상 등)"
+    },
+    "kshaawp-iron-chelation": {
+      "title": "J Korean Med Sci (2013) · Korean Guideline for Iron Chelation Therapy in Transfusion-Induced Iron Overload",
+      "url": "https://synapse.koreamed.org/articles/1022111",
+      "checkedAt": "2026-12-01",
+      "scope": "국내 수혈성 철 과부하 킬레이트 지침"
     }
   },
   "questionsForVisit": [
