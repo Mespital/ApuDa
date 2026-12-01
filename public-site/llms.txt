@@ -16,7 +16,7 @@
 - [성인 악성 뇌종양 FAQ](https://apuda.app/library/faq/brain/): 자료 업데이트 2026-11-08
 - [유방암 FAQ](https://apuda.app/library/faq/breast/): 자료 업데이트 2026-11-17
 - [자궁경부암 FAQ](https://apuda.app/library/faq/cervical/): 자료 업데이트 2026-12-01
-- [만성골수성백혈병 FAQ](https://apuda.app/library/faq/cml/): 자료 업데이트 2026-11-17
+- [만성골수성백혈병 FAQ](https://apuda.app/library/faq/cml/): 자료 업데이트 2026-12-01
 - [대장암 FAQ](https://apuda.app/library/faq/colorectal/): 자료 업데이트 2026-11-17
 - [원발불명암 FAQ](https://apuda.app/library/faq/cup/): 자료 업데이트 2026-11-17
 - [자궁내막암 FAQ](https://apuda.app/library/faq/endometrial/): 자료 업데이트 2026-11-08

@@ -1,7 +1,7 @@
 {
   "slug": "cml",
   "name": "만성골수성백혈병",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261103-faq100-ai-draft-v1",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -489,14 +489,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.cml.028",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "cml-milestones-eln2020-table"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -523,14 +524,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.cml.030",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "cml-milestones-eln2020-table",
+          "eln-cml-2025"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -540,14 +543,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.cml.031",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "cml-milestones-eln2020-table"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -744,14 +748,15 @@
       "category": "care",
       "review": {
         "id": "faq.cml.043",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "fda-sprycel-2018"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -761,14 +766,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.cml.044",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "fda-tasigna-2017"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -829,14 +835,16 @@
       "category": "care",
       "review": {
         "id": "faq.cml.048",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "fda-tasigna-2017",
+          "fda-sprycel-2018"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -863,14 +871,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.cml.050",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "fda-sprycel-2018",
+          "medlineplus-dasatinib-missed"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -897,14 +907,15 @@
       "category": "care",
       "review": {
         "id": "faq.cml.052",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "medlineplus-dasatinib-missed"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1233,18 +1244,19 @@
     {
       "n": 72,
       "q": "BCR::ABL1 추적검사 간격은 모두 같은가요?",
-      "a": "아니에요. 보통 치료 시작 후에는 3개월마다 PCR을 하고, MMR에 도달해 안정되면 3~6개월 간격으로 늘려요. 약을 바꾸거나 줄였을 때는 다시 촘촘하게, 약을 끊는 치료중단 뒤에는 보통 첫 6개월 동안 매달 검사해요. 같은 검사실에서 IS 기준으로 하는 게 좋아요. 내 다음 검사 날짜와 목표 수치를 적어 두세요.",
+      "a": "아니에요. 보통 치료 시작 후에는 3개월마다 PCR을 하고, MMR에 도달해 안정되면 3~6개월 간격으로 늘려요. 약을 바꾸거나 줄였을 때는 다시 촘촘하게, 약을 끊는 치료중단 뒤에는 첫 6개월 동안 매달에서 6~8주 간격으로 촘촘히 검사해요. 같은 검사실에서 IS 기준으로 하는 게 좋아요. 내 다음 검사 날짜와 목표 수치를 적어 두세요.",
       "category": "followup",
       "review": {
         "id": "faq.cml.072",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eln2025-cml-tfr-table"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1408,48 +1420,52 @@
       "category": "treatment",
       "review": {
         "id": "faq.cml.082",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "tfr-review-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
       "n": 83,
       "q": "TKI 중단을 논의할 때 중요한 조건은요?",
-      "a": "보통 만성기 CML이고, TKI를 충분히 오래(대개 수년 이상) 먹었고, 깊은 분자반응(MR4 이상)이 2년 안팎 이상 안정적으로 유지된 경우예요. 가속기·모세포기로 진행한 적이 없고, 약을 바꾼 적이 있다면 효과 부족이 아니라 부작용 때문이어야 해요. 전사체가 표준 유형인지도 보고, 매달 IS 기준 PCR을 받고 결과를 빨리 확인할 수 있어야 해요. 기준은 지침마다 조금 달라요. 내 기간과 수치를 정리해 상담하세요.",
+      "a": "보통 만성기 CML이고, TKI를 충분히 오래 먹었고(2025 ELN 권고는 5년 넘게를 권장 조건으로 봐요), 깊은 분자반응이 오래 유지된 경우예요(MR4면 3년 넘게, MR4.5면 2년 넘게). 가속기·모세포기로 진행한 적이 없고, 약을 바꾼 적이 있다면 부작용 때문이었거나, 다른 약이 잘 듣는 변이로 생긴 내성 때문이어야 해요. 전사체가 표준 유형인지도 보고, 중단 뒤 촘촘한 IS 기준 PCR을 받고 결과를 빨리 확인할 수 있어야 해요. 기준은 지침마다 조금 달라요. 내 기간과 수치를 정리해 상담하세요.",
       "category": "followup",
       "review": {
         "id": "faq.cml.083",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eln2025-cml-tfr-table"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
       "n": 84,
       "q": "치료중단 후 PCR 검사를 더 자주 하는 이유는요?",
-      "a": "약을 끊은 뒤 재발하는 경우는 대부분 처음 6개월~1년 안에 생기기 때문이에요. 그래서 보통 첫 6개월은 매달, 이후 점차 간격을 늘려 PCR을 해요. 일찍 발견하면 약을 다시 시작해 대개 반응을 회복할 수 있어요. 검사 일정을 놓치면 안 되니 날짜를 미리 잡아 두고, 여행·이사 같은 일정이 있으면 미리 조율하세요.",
+      "a": "약을 끊은 뒤 재발하는 경우는 대부분 처음 6개월~1년 안에 생기기 때문이에요. 그래서 첫 6개월은 매달~6~8주마다, 6~12개월은 2개월마다, 그 뒤로는 3~6개월마다처럼 점차 간격을 늘려 PCR을 해요(2025 ELN 기준, 병원마다 다를 수 있어요). 일찍 발견하면 약을 다시 시작해 대개 반응을 회복할 수 있어요. 검사 일정을 놓치면 안 되니 날짜를 미리 잡아 두고, 여행·이사 같은 일정이 있으면 미리 조율하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.cml.084",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eln2025-cml-tfr-table",
+          "tfr-monitoring-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1459,14 +1475,15 @@
       "category": "followup",
       "review": {
         "id": "faq.cml.085",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "eln2025-cml-tfr-table"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1817,6 +1834,48 @@
       "checkedAt": "2026-11-17",
       "scope": "암 산정특례: 급여 진료 본인부담률 5%, 적용기간 5년, 비급여 미적용, 확진일부터 30일 이내 신청 시 확진일부터 적용, 기간 종료 시 계속 치료 중이면 재등록",
       "evidenceType": "primary-official-medical-source"
+    },
+    "eln2025-cml-tfr-table": {
+      "title": "ELN 2025 criteria for TKI discontinuation in chronic-phase CML (표)",
+      "url": "https://karger.com/view-large/17954982",
+      "checkedAt": "2026-12-01",
+      "scope": "TKI 5년 초과, MR4 3년 초과 또는 MR4.5 2년 초과, 중단 후 6~8주→2개월→3~6개월 간격 PCR, MMR 소실 시 재시작"
+    },
+    "cml-milestones-eln2020-table": {
+      "title": "Table · CML response milestones (ELN 2020, NCCN 2023, ESMO 2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10133857/table/T1",
+      "checkedAt": "2026-12-01",
+      "scope": "3개월 ≤10%, 6개월 ≤1%, 12개월 ≤0.1%(MMR)"
+    },
+    "fda-sprycel-2018": {
+      "title": "FDA · SPRYCEL (dasatinib) Prescribing Information",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/021986s021lbl.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "제산제 동시 복용 피함, H2차단제·PPI 병용 피함, 흉막삼출 등 체액 저류"
+    },
+    "medlineplus-dasatinib-missed": {
+      "title": "MedlinePlus · Dasatinib (복용법·빠뜨렸을 때)",
+      "url": "https://medlineplus.gov/druginfo/meds/a607063.html",
+      "checkedAt": "2026-12-01",
+      "scope": "제산제는 2시간 전후, 빠뜨린 회차는 건너뛰고 두 배 복용 금지"
+    },
+    "fda-tasigna-2017": {
+      "title": "FDA · TASIGNA (nilotinib) Prescribing Information",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/022068s026lbl.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "복용 2시간 전·1시간 후 공복, QT 연장 약·강한 CYP3A4 억제제 피함"
+    },
+    "tfr-review-2021": {
+      "title": "Cancers (2021) · Treatment-Free Remission in CML: Can We Identify Prognostic Factors?",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8392063",
+      "checkedAt": "2026-12-01",
+      "scope": "TFR 성공 40~60%, 재발은 대개 첫 6개월 안"
+    },
+    "tfr-monitoring-2020": {
+      "title": "J Clin Med (2020) · Molecular monitoring after TKI discontinuation in CML",
+      "url": "https://www.mdpi.com/2077-0383/9/11/3692",
+      "checkedAt": "2026-12-01",
+      "scope": "분자 재발의 최대 80%가 중단 후 6~12개월 안에 발생"
     }
   },
   "questionsForVisit": [
