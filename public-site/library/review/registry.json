@@ -2646,6 +2646,84 @@
           "checkedAt": "2026-11-17",
           "scope": "상병수당은 일부 지역에서 시범사업으로 운영(지역·취업자·소득 기준), 업무 외 질병·부상으로 일하지 못할 때 소득 지원",
           "evidenceType": "primary-official-medical-source"
+        },
+        "eln2022-aml": {
+          "title": "Blood (2022) · Diagnosis and management of AML in adults: 2022 ELN recommendations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35797463/",
+          "checkedAt": "2026-12-01",
+          "scope": "유전위험군·반응 기준(CR·CRh·CRi)·MRD 권고"
+        },
+        "flt3-review-2021": {
+          "title": "Blood Cancer J (2021) · FLT3 mutated AML: review",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8159924",
+          "checkedAt": "2026-12-01",
+          "scope": "새로 진단된 AML의 약 30%에서 FLT3 변이, ITD는 재발 위험 증가"
+        },
+        "flt3-review-2019": {
+          "title": "Leukemia (2019) · Targeting FLT3 mutations in AML: review of current knowledge and evidence",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6365380",
+          "checkedAt": "2026-12-01",
+          "scope": "FLT3 변이는 진단과 재발 사이에 바뀔 수 있어 여러 시점 재검사 필요"
+        },
+        "eln2022-aml-changes": {
+          "title": "Blood (2023) · How I treat AML incorporating the updated classifications — ELN 2022 주요 변경표",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447497/table/tbl2",
+          "checkedAt": "2026-12-01",
+          "scope": "CEBPA bZIP in-frame(단일·양측) 유리, NPM1 유리, MDS 관련 유전자 변이 불리"
+        },
+        "hyperleukocytosis-2016": {
+          "title": "Leukemia (2016) · Hyperleukocytosis and leukostasis: management of a medical emergency",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27967252/",
+          "checkedAt": "2026-12-01",
+          "scope": "과다백혈구증(>10만/μL)과 백혈구울혈증 응급 관리"
+        },
+        "acep-leukostasis-2025": {
+          "title": "ACEP Critical Care · Hyperleukocytosis and Leukostasis (2025)",
+          "url": "https://www.acep.org/criticalcare/newsroom/newsroom-articles/january-2025/hyperleukocytosis-and-leukostasis",
+          "checkedAt": "2026-12-01",
+          "scope": "백혈구울혈증이 생기는 최소 수치는 정해져 있지 않음, AML에서 주로 발생"
+        },
+        "venetoclax-aml-optimize": {
+          "title": "Cancer J (2022) · Recommendations to optimize venetoclax use in AML",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8785772/table/T2",
+          "checkedAt": "2026-12-01",
+          "scope": "3~4일 용량 증량, 증량 중 CYP3A4 억제제 회피, 억제제 병용 시 감량"
+        },
+        "statpearls-neutropenic-enterocolitis": {
+          "title": "StatPearls · Neutropenic Enterocolitis",
+          "url": "https://www.statpearls.com/point-of-care/25845",
+          "checkedAt": "2026-12-01",
+          "scope": "호중구감소성 장염: 사망률 높음, 오른쪽 아랫배 통증, CT 진단"
+        },
+        "ne-review-2019": {
+          "title": "World J Clin Cases (2019) · Neutropenic enterocolitis: a clinico-pathological review",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6829094",
+          "checkedAt": "2026-12-01",
+          "scope": "호중구감소·발열·복통, 높은 사망률과 신속한 관리"
+        },
+        "asco-idsa-fn-2018": {
+          "title": "ASCO/IDSA · Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy (2018, 2023 갱신)",
+          "url": "https://ace.asco.org/guidelines/9966",
+          "checkedAt": "2026-12-01",
+          "scope": "호중구감소성 발열: 분류 후 1시간 안에 경험적 항생제"
+        },
+        "iron-overload-mds-guidelines": {
+          "title": "Table · Guidelines for the treatment of iron overload in myelodysplastic syndromes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124619/table/T2",
+          "checkedAt": "2026-12-01",
+          "scope": "철 킬레이트 시작 기준은 지침마다 다름(적혈구 20단위 안팎, 페리틴 1,000 이상 등)"
+        },
+        "kshaawp-iron-chelation": {
+          "title": "J Korean Med Sci (2013) · Korean Guideline for Iron Chelation Therapy in Transfusion-Induced Iron Overload",
+          "url": "https://synapse.koreamed.org/articles/1022111",
+          "checkedAt": "2026-12-01",
+          "scope": "국내 수혈성 철 과부하 킬레이트 지침"
+        },
+        "aabb-rbc-2023": {
+          "title": "JAMA (2023) · Red Blood Cell Transfusion: 2023 AABB International Guidelines",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37824153/",
+          "checkedAt": "2026-12-01",
+          "scope": "안정된 입원 성인은 혈색소 7g/dL 미만에서 수혈 고려(제한적 전략)"
         }
       },
       "additionalDraftItems": 80,
