@@ -1978,6 +1978,18 @@
           "checkedAt": "2026-11-17",
           "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
           "evidenceType": "primary-official-medical-source"
+        },
+        "pet-neck-2016": {
+          "title": "N Engl J Med (2016) · PET-CT Surveillance versus Neck Dissection in Advanced Head and Neck Cancer (PET-NECK)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27007578/",
+          "checkedAt": "2026-12-01",
+          "scope": "항암방사선 종료 12주 뒤 PET-CT로 반응 평가, 불완전·애매하면 경부절제"
+        },
+        "keynote048-realworld": {
+          "title": "Acta Oncol · Pembrolizumab first-line for recurrent/metastatic head and neck cancer (KEYNOTE-048 비교)",
+          "url": "https://medicaljournalssweden.se/actaoncologica/article/download/42128/48940/139388",
+          "checkedAt": "2026-12-01",
+          "scope": "KEYNOTE-048: PD-L1 CPS ≥20·≥1에서 펨브롤리주맙 단독 생존 이득"
         }
       },
       "additionalDraftItems": 80,

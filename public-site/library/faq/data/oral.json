@@ -1,7 +1,7 @@
 {
   "slug": "oral",
   "name": "구강암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261103-faq100-ai-draft-v1",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -394,14 +394,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.oral.022",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "ajcc8-oral-table"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -513,31 +514,33 @@
       "category": "treatment",
       "review": {
         "id": "faq.oral.029",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "oral-close-margin-2017"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
       "n": 30,
       "q": "가까운 절제연과 양성 절제연은 같은가요?",
-      "a": "아니에요. 가까운 절제연은 암세포가 가장자리 가까이(보통 5mm 이내)에 있지만 닿지는 않은 상태이고, 양성 절제연은 가장자리에 암세포가 닿아 있는 상태예요. 양성은 재발 위험이 높아 재수술이나 수술 후 항암방사선을 적극 검토해요. 가까운 절제연은 위치와 다른 위험 요인에 따라 수술 후 방사선을 고려해요. 결과지의 정확한 거리를 확인하세요.",
+      "a": "아니에요. 가까운 절제연은 암세포가 가장자리 가까이(흔히 5mm 이내로 보지만 기준 거리는 연구마다 조금 달라요)에 있지만 닿지는 않은 상태이고, 양성 절제연은 가장자리에 암세포가 닿아 있는 상태예요. 양성은 재발 위험이 높아 재수술이나 수술 후 항암방사선을 적극 검토해요. 가까운 절제연은 위치와 다른 위험 요인에 따라 수술 후 방사선을 고려해요. 결과지의 정확한 거리를 확인하세요.",
       "category": "treatment",
       "review": {
         "id": "faq.oral.030",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "oral-close-margin-2017"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -564,14 +567,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.oral.032",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "hn-postop-crt-review",
+          "hn-adjuvant-crt-standard"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -581,14 +586,15 @@
       "category": "care",
       "review": {
         "id": "faq.oral.033",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "oral-doi-end-2019"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -870,14 +876,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.oral.050",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "hn-postop-crt-review"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -887,14 +894,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.oral.051",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "hn-adjuvant-crt-standard",
+          "hn-postop-crt-review"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1329,14 +1338,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.oral.077",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "keynote048-realworld"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1346,14 +1356,15 @@
       "category": "care",
       "review": {
         "id": "faq.oral.078",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "keynote048-realworld"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1853,6 +1864,42 @@
       "checkedAt": "2026-11-17",
       "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
       "evidenceType": "primary-official-medical-source"
+    },
+    "ajcc8-oral-table": {
+      "title": "Table · Oral cavity SCC T classification per AJCC 8th edition (DOI)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7352543/table/cancers-12-01543-t001",
+      "checkedAt": "2026-12-01",
+      "scope": "T1 ≤2cm·DOI ≤5mm, T2 DOI 5~10mm 등 침윤 깊이 반영"
+    },
+    "oral-doi-end-2019": {
+      "title": "Review (2019) · Depth of invasion in oral cavity SCC and elective neck dissection",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/6685906",
+      "checkedAt": "2026-12-01",
+      "scope": "AJCC8 DOI 5mm 상향, 예방적 경부절제 기준은 대개 4mm 안팎(연구마다 3~10mm)"
+    },
+    "oral-close-margin-2017": {
+      "title": "JAMA Otolaryngol (2017) · Definition of 'close margin' in oral cancer surgery",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5824301",
+      "checkedAt": "2026-12-01",
+      "scope": "흔히 5mm 미만을 가까운 절제연으로 쓰지만 근거는 제한적, 1mm 미만이 재발 위험 구분에 적절"
+    },
+    "hn-postop-crt-review": {
+      "title": "Review (2018) · Postoperative combined modality treatment in high-risk resected HNSCC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6288294",
+      "checkedAt": "2026-12-01",
+      "scope": "절제연 양성·피막외침범은 고위험, 수술 후 6주를 넘겨 보조치료를 시작하면 불리"
+    },
+    "hn-adjuvant-crt-standard": {
+      "title": "Cancers (2021) · Adjuvant pembrolizumab + cisplatin-RT in high-risk HNSCC (background)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8230356",
+      "checkedAt": "2026-12-01",
+      "scope": "절제연 양성·피막외침범의 보조 표준은 시스플라틴 동시 방사선"
+    },
+    "keynote048-realworld": {
+      "title": "Acta Oncol · Pembrolizumab first-line for recurrent/metastatic head and neck cancer (KEYNOTE-048 비교)",
+      "url": "https://medicaljournalssweden.se/actaoncologica/article/download/42128/48940/139388",
+      "checkedAt": "2026-12-01",
+      "scope": "KEYNOTE-048: PD-L1 CPS ≥20·≥1에서 펨브롤리주맙 단독 생존 이득"
     }
   },
   "questionsForVisit": [

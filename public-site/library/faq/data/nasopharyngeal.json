@@ -1,7 +1,7 @@
 {
   "slug": "nasopharyngeal",
   "name": "비인두암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261103-faq100-ai-draft-v1",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -404,14 +404,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.nasopharyngeal.023",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-nasopharyngeal"
+          "nci-nasopharyngeal",
+          "npc-ebv-monitoring-trial"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -608,14 +609,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.nasopharyngeal.035",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-nasopharyngeal"
+          "nci-nasopharyngeal",
+          "npc-ebv-cisplatin-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -744,14 +746,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.nasopharyngeal.043",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-nasopharyngeal"
+          "nci-nasopharyngeal",
+          "npc-gp-induction-2019"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -761,14 +764,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.nasopharyngeal.044",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-nasopharyngeal"
+          "nci-nasopharyngeal",
+          "npc-gp-induction-2019",
+          "npc-ebv-cisplatin-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1220,14 +1225,15 @@
       "category": "followup",
       "review": {
         "id": "faq.nasopharyngeal.071",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-nasopharyngeal"
+          "nci-nasopharyngeal",
+          "npc-ebv-monitoring-trial"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1237,14 +1243,15 @@
       "category": "followup",
       "review": {
         "id": "faq.nasopharyngeal.072",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-nasopharyngeal"
+          "nci-nasopharyngeal",
+          "npc-ebv-cisplatin-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1789,6 +1796,24 @@
       "checkedAt": "2026-11-17",
       "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
       "evidenceType": "primary-official-medical-source"
+    },
+    "npc-gp-induction-2019": {
+      "title": "N Engl J Med (2019) · Gemcitabine and Cisplatin Induction Chemotherapy in Nasopharyngeal Carcinoma",
+      "url": "https://www.pubmed.gov/31150573/",
+      "checkedAt": "2026-12-01",
+      "scope": "국소 진행 비인두암: 젬시타빈+시스플라틴 유도항암 3주기 후 시스플라틴 동시항암방사선이 무재발·전체 생존 개선"
+    },
+    "npc-ebv-cisplatin-2020": {
+      "title": "Aging (2020) · Cumulative cisplatin dose in NPC by plasma EBV DNA after induction",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7138583/",
+      "checkedAt": "2026-12-01",
+      "scope": "비인두암은 EBV와 강하게 연관, 혈장 EBV DNA는 약 90%에서 검출, 시스플라틴 동시항암방사선이 표준"
+    },
+    "npc-ebv-monitoring-trial": {
+      "title": "ClinicalTrials.gov NCT05628922 · EBV DNA-guided modulation after induction in NPC",
+      "url": "https://clinicaltrials.gov/study/NCT05628922",
+      "checkedAt": "2026-12-01",
+      "scope": "유도항암 후 검출되는 EBV DNA는 나쁜 무진행생존과 연관, 실시간 EBV DNA 모니터링의 예후 가치"
     }
   },
   "questionsForVisit": [
