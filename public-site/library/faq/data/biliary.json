@@ -1,7 +1,7 @@
 {
   "slug": "biliary",
   "name": "담도암·담낭암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "items": [
     {
       "n": 1,
@@ -741,15 +741,17 @@
     {
       "n": 46,
       "q": "담도 확장, 모두 암일까요?",
-      "a": "아니요. 담도 확장(담관이 넓어짐)은 담석, 담낭 절제 후 변화, 나이에 따른 변화, 선천적 담관낭종 등으로도 흔히 보여요. 다만 담관을 막는 원인이 있는지 확인하는 것이 중요해 간 수치 검사와 MRCP 등을 하기도 해요. 결과지에 확장이 있다면 '원인이 무엇인지, 추적이 필요한지'를 물어보세요.",
+      "a": "아니요, 대부분은 다른 이유예요. 담관은 나이가 들수록, 담낭을 떼어낸 뒤에, 그리고 마약성 진통제를 쓰는 경우에도 조금 넓어 보일 수 있어요. 담석이 담관을 막거나, 드물게 선천적인 담관낭종이 있을 때도 넓어져요. 다만 담관을 막는 원인 중에는 췌장·담관·팽대부의 종양도 있어서, 황달·가려움·열·체중 감소가 함께 있거나 간 수치가 올라가 있으면 MRCP나 내시경 초음파 같은 추가 검사를 해요. 결과지에 '담관 확장'이 있다면 \"막힌 원인이 있는지, 추적이 필요한지\"를 물어보세요.",
       "review": {
         "id": "faq.biliary.046",
-        "version": "20261019.1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S09",
         "clinicalApproval": "pending",
-        "aiCheck": "legacy-text-not-rechecked",
-        "sourceRefs": [],
-        "scope": "기존 MINI v3.2 기반 문항. 문항별 최신 1차 근거 추가 대조 대기."
+        "aiCheck": "targeted-source-check",
+        "sourceRefs": [
+          "ccjm-cbd-dilation-2022"
+        ],
+        "scope": "2026-12-01: 출처 없던 이전 원고(MINI v3.2)를 1차 문헌·환자용 공개 자료와 대조해 개고하고 출처 연결. 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -2112,6 +2114,12 @@
       "checkedAt": "2026-11-17",
       "scope": "국가암지식정보센터 암정보 전화상담 1577-8899와 누리집 www.cancer.go.kr",
       "evidenceType": "primary-official-medical-source"
+    },
+    "ccjm-cbd-dilation-2022": {
+      "title": "Cleveland Clinic Journal of Medicine · Does incidentally detected common bile duct dilation need evaluation? (2022)",
+      "url": "https://www.ccjm.org/content/ccjom/89/6/315.full.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "폐쇄성·비폐쇄성 담관 확장 원인(담석·종양·낭종, 고령·담낭절제·마약성 진통제), 황달·간수치 이상 시 추가 평가"
     }
   },
   "editorialApproval": {

@@ -1,7 +1,7 @@
 {
   "slug": "thyroid",
   "name": "갑상선암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "items": [
     {
       "n": 1,
@@ -1352,15 +1352,20 @@
     {
       "n": 83,
       "q": "갑상선암 치료 전 신장·간 기능, 약제 용량과 어떤 관련이 있을까요?",
-      "a": "방사성요오드는 주로 콩팥으로 배출돼서 신장 기능이 떨어지면 몸에 오래 남아 용량 조정이 필요할 수 있어요. 표적치료제는 간에서 대사되거나 신장에 영향을 주는 경우가 있어 간·신장 수치에 따라 시작 용량을 조절하기도 해요. 조영제 CT도 신장 기능을 고려해요. 치료 전 혈액검사 결과와 용량에 미치는 영향을 의료진에게 물어보세요.",
+      "a": "방사성요오드는 대부분 소변으로 빠져나가요. 그래서 콩팥 기능이 많이 떨어져 있으면 몸에 오래 남아 방사선 노출이 길어질 수 있어, 의료진이 투여량과 격리 기간을 따로 정하기도 해요(투석 중이면 투석 일정과 함께 계획해요). 또 조영제를 쓰는 CT를 찍으면 몸에 요오드가 많이 들어가 방사성요오드가 갑상선 조직에 잘 들어가지 못할 수 있어서, 치료 일정과 조영제 CT 사이의 간격을 의료진이 조절해요. 치료 전 혈액검사 결과가 투여 계획에 영향을 주는지 물어보고, 최근 조영제 검사를 받았다면 꼭 알리세요.",
       "review": {
         "id": "faq.thyroid.083",
-        "version": "20261019.1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S05",
         "clinicalApproval": "pending",
-        "aiCheck": "legacy-text-not-rechecked",
-        "sourceRefs": [],
-        "scope": "기존 MINI v3.2 기반 문항. 문항별 최신 1차 근거 추가 대조 대기."
+        "aiCheck": "targeted-source-check",
+        "sourceRefs": [
+          "pmc-ckd-thyroid-rai",
+          "nct02773667-rai-renal",
+          "jnm-2020-rai-dialysis",
+          "jamaoto-2013-contrast-iodine"
+        ],
+        "scope": "2026-12-01: 출처 없던 이전 원고(MINI v3.2)를 1차 문헌·환자용 공개 자료와 대조해 개고하고 출처 연결. 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1983,6 +1988,30 @@
       "checkedAt": "2026-11-17",
       "scope": "갑상선암 로봇수술: 아직 건강보험 급여 적용이 되지 않아 비용이 많이 듦",
       "evidenceType": "primary-official-medical-source"
+    },
+    "pmc-ckd-thyroid-rai": {
+      "title": "Review (PMC11301390) · Thyroid disorders and chronic kidney disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11301390",
+      "checkedAt": "2026-12-01",
+      "scope": "요오드는 주로 소변 배설, 말기신부전 환자의 방사성요오드 체내 잔류 증가"
+    },
+    "nct02773667-rai-renal": {
+      "title": "ClinicalTrials.gov NCT02773667 · Renal tracer elimination in thyroid cancer patients treated with I-131",
+      "url": "https://clinicaltrials.gov/study/NCT02773667",
+      "checkedAt": "2026-12-01",
+      "scope": "I-131의 신장 배설과 신기능 저하 시 투여량 조정(담당의 판단)"
+    },
+    "jnm-2020-rai-dialysis": {
+      "title": "Journal of Nuclear Medicine (2020) · Management of patients with renal failure undergoing dialysis during 131I therapy",
+      "url": "https://jnm.snmjournals.org/content/jnumed/61/8/1161.full.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "투석 환자의 방사성요오드 치료 관리"
+    },
+    "jamaoto-2013-contrast-iodine": {
+      "title": "JAMA Otolaryngol Head Neck Surg (2013) · Urinary iodine excretion after contrast CT: implications for RAI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23599025/",
+      "checkedAt": "2026-12-01",
+      "scope": "조영제 요오드가 방사성요오드 흡수와 경쟁해 치료를 지연시킬 수 있음"
     }
   },
   "editorialApproval": {
