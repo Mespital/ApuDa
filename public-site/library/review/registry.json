@@ -1060,6 +1060,42 @@
           "scope": "가임력 보존 치료의 3~6개월 조직학적 평가와 필요시 영상",
           "evidenceType": "primary-official-medical-source",
           "checkedAt": "2026-11-08"
+        },
+        "figo-2023-endometrial": {
+          "title": "J Gynecol Oncol (2023) · FIGO staging of endometrial cancer: 2023",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10482588",
+          "checkedAt": "2026-12-01",
+          "scope": "조직형·LVSI·분자분류 반영, 1·2기에서 p53abn은 상향(IICm), POLEmut은 하향(IAm)"
+        },
+        "esgo-estro-esp-2025": {
+          "title": "Lancet Oncol (2025) · ESGO–ESTRO–ESP guidelines for the management of patients with endometrial carcinoma: update 2025",
+          "url": "https://www.bgcs.org.uk/wp-content/uploads/2025/08/ESGO-guidelines-2025.pdf",
+          "checkedAt": "2026-12-01",
+          "scope": "FIGO 2023 병기와 분자분류(POLEmut·MMRd·NSMP·p53abn)를 반영한 위험군별 보조치료"
+        },
+        "ec-molecular-position-2026": {
+          "title": "Position paper · Molecular classification in endometrial cancer and ESGO 2025",
+          "url": "https://www.binasss.sa.cr/abr26/21.pdf",
+          "checkedAt": "2026-12-01",
+          "scope": "분자아형이 등급·조직형보다 예후 구분력 높음, NSMP는 ER·등급으로 세분, 분자아형으로 보조치료 감량 판단"
+        },
+        "ruby-2023": {
+          "title": "N Engl J Med (2023) · Dostarlimab for Primary Advanced or Recurrent Endometrial Cancer (RUBY)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36972026/",
+          "checkedAt": "2026-12-01",
+          "scope": "3~4기·첫 재발에서 항암+도스탈리맙 후 최대 3년 유지, dMMR에서 이득 큼"
+        },
+        "nrg-gy018-2023": {
+          "title": "N Engl J Med (2023) · Pembrolizumab plus chemotherapy in advanced endometrial cancer (NRG-GY018)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10351614",
+          "checkedAt": "2026-12-01",
+          "scope": "카보플라틴·파클리탁셀+펨브롤리주맙 후 유지, 무진행생존 연장"
+        },
+        "gy018-mmr-mechanism": {
+          "title": "ESMO 2023 LBA43 · NRG-GY018 response by mechanism of MMR loss",
+          "url": "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2023/updated-response-data-and-analysis-of-progression-free-survival-by-mechanism-of-mismatch-repair-loss-in-endometrial-cancer-ec-patients-pts-trea",
+          "checkedAt": "2026-12-01",
+          "scope": "dMMR 중 72%가 MLH1 프로모터 과메틸화(후천적), 13%가 유전자 변이"
         }
       },
       "additionalDraftItems": 80,
