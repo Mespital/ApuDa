@@ -1,7 +1,7 @@
 {
   "slug": "laryngeal",
   "name": "후두암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261108-medical-safety-ai-pass-v2",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -858,14 +858,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.laryngeal.050",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-laryngeal"
+          "nci-laryngeal",
+          "pet-neck-2016"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1404,14 +1405,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.laryngeal.082",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-laryngeal"
+          "nci-laryngeal",
+          "pet-neck-2016"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1609,14 +1611,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.laryngeal.094",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-laryngeal"
+          "nci-laryngeal",
+          "keynote048-realworld"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1626,14 +1629,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.laryngeal.095",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-laryngeal"
+          "nci-laryngeal",
+          "keynote048-realworld"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1810,6 +1814,18 @@
       "checkedAt": "2026-11-17",
       "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
       "evidenceType": "primary-official-medical-source"
+    },
+    "pet-neck-2016": {
+      "title": "N Engl J Med (2016) · PET-CT Surveillance versus Neck Dissection in Advanced Head and Neck Cancer (PET-NECK)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27007578/",
+      "checkedAt": "2026-12-01",
+      "scope": "항암방사선 종료 12주 뒤 PET-CT로 반응 평가, 불완전·애매하면 경부절제"
+    },
+    "keynote048-realworld": {
+      "title": "Acta Oncol · Pembrolizumab first-line for recurrent/metastatic head and neck cancer (KEYNOTE-048 비교)",
+      "url": "https://medicaljournalssweden.se/actaoncologica/article/download/42128/48940/139388",
+      "checkedAt": "2026-12-01",
+      "scope": "KEYNOTE-048: PD-L1 CPS ≥20·≥1에서 펨브롤리주맙 단독 생존 이득"
     }
   },
   "questionsForVisit": [
