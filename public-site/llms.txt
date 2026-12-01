@@ -13,7 +13,7 @@
 - [급성골수성백혈병 FAQ](https://apuda.app/library/faq/aml/): 자료 업데이트 2026-12-01
 - [담도암·담낭암 FAQ](https://apuda.app/library/faq/biliary/): 자료 업데이트 2026-12-01
 - [방광암 FAQ](https://apuda.app/library/faq/bladder/): 자료 업데이트 2026-12-01
-- [성인 악성 뇌종양 FAQ](https://apuda.app/library/faq/brain/): 자료 업데이트 2026-11-08
+- [성인 악성 뇌종양 FAQ](https://apuda.app/library/faq/brain/): 자료 업데이트 2026-12-01
 - [유방암 FAQ](https://apuda.app/library/faq/breast/): 자료 업데이트 2026-11-17
 - [자궁경부암 FAQ](https://apuda.app/library/faq/cervical/): 자료 업데이트 2026-12-01
 - [만성골수성백혈병 FAQ](https://apuda.app/library/faq/cml/): 자료 업데이트 2026-12-01

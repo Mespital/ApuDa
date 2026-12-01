@@ -2382,6 +2382,30 @@
           "scope": "신규 교모세포종에서 테모졸로마이드·방사선 병행 중 PJP 예방요법",
           "evidenceType": "primary-official-medical-source",
           "checkedAt": "2026-11-08"
+        },
+        "epmri-timing-review-2021": {
+          "title": "Cancers (2021) · Surgically induced contrast enhancement on early postoperative MRI after high-grade glioma resection",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8392564",
+          "checkedAt": "2026-12-01",
+          "scope": "조기 수술 후 MRI는 72시간 안 권고, 그 전에도 수술 유발 조영증강 가능"
+        },
+        "smw-glioma-2020": {
+          "title": "Swiss Med Wkly (2020) · A contemporary perspective on diagnosis and treatment of diffuse gliomas in adults",
+          "url": "https://smw.ch/index.php/smw/article/download/2806/4547?inline=1",
+          "checkedAt": "2026-12-01",
+          "scope": "절제 범위는 수술 후 24~72시간 MRI로 판단"
+        },
+        "gbm-psp-2025": {
+          "title": "Study (2025) · Pseudoprogression after chemoradiotherapy in glioblastoma: predictive factors and MGMT",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12552241",
+          "checkedAt": "2026-12-01",
+          "scope": "표준 60Gy/30회+테모졸로마이드 후 보조 6주기, 가성진행은 주로 6개월 이내"
+        },
+        "perry-nejm-2017": {
+          "title": "N Engl J Med (2017) · Short-Course Radiation plus Temozolomide in Elderly Patients with Glioblastoma",
+          "url": "https://experts.mcmaster.ca/scholarly-works/1074217",
+          "checkedAt": "2026-12-01",
+          "scope": "65세 이상: 40Gy/15회(3주)+테모졸로마이드가 방사선 단독보다 생존 연장, MGMT 메틸화에서 이득 큼"
         }
       },
       "additionalDraftItems": 80,
