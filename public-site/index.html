@@ -602,6 +602,8 @@
   @media(max-width:640px){.floor2-library-head{flex-direction:column;align-items:flex-start;gap:5px}}
 
   .skip-link{position:fixed;left:12px;top:-60px;z-index:100000;padding:10px 16px;border-radius:10px;background:#0B5FA5;color:#fff;font-weight:700;text-decoration:none}.skip-link:focus{top:12px}
+
+  #siteFooter .footer-legal{display:block;margin-top:4px;font-size:11px;font-weight:600;color:var(--muted);pointer-events:auto}#siteFooter .footer-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 <style>
 /* Mobile home image: the green "비상구" sign is a drawn element, so overlay only its hit area. */
@@ -705,9 +707,10 @@
 
 <div id="hint">층이나 카드를 눌러보세요</div>
 
-<footer id="siteFooter" aria-hidden="true">
-  <span class="footer-brand">ApuDa</span>
-  <span class="footer-tag">아프지만, 다행이다.</span>
+<footer id="siteFooter">
+  <span class="footer-brand" aria-hidden="true">ApuDa</span>
+  <span class="footer-tag" aria-hidden="true">아프지만, 다행이다.</span>
+  <span class="footer-legal"><a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="mailto:apuda.co.kr@gmail.com">문의</a></span>
 </footer>
 
 <div id="famPop" hidden>
