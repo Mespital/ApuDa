@@ -3161,6 +3161,36 @@
           "checkedAt": "2026-11-17",
           "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
           "evidenceType": "primary-official-medical-source"
+        },
+        "hodgkin-criteria-bmj": {
+          "title": "BMJ Best Practice · Hodgkin lymphoma criteria (Lugano staging, Deauville, 초기 위험군)",
+          "url": "https://bestpractice-bmj-com.bibliotheek.ehb.be/topics/en-gb/311/criteria",
+          "checkedAt": "2026-12-01",
+          "scope": "벌키 기준(≥10cm 또는 흉곽 너비 3분의 1 초과), B증상 정의, 도빌 1~5점, 초기 유리군 기준(ESR 등)"
+        },
+        "lugano-2014": {
+          "title": "J Clin Oncol (2014) · Lugano Classification: initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4979083",
+          "checkedAt": "2026-12-01",
+          "scope": "PET-CT 병기·반응 평가(5점 척도), 호지킨에서 일상적 골수생검 불필요, A·B 증상 표기, 정기 추적 스캔 권하지 않음"
+        },
+        "rathl-2016": {
+          "title": "N Engl J Med (2016) · Adapted Treatment Guided by Interim PET-CT Scan in Advanced Hodgkin's Lymphoma (RATHL)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27332902/",
+          "checkedAt": "2026-12-01",
+          "scope": "2주기 후 PET 음성이면 블레오마이신 제외(AVD), 폐독성 감소, 효능 차이 유의하지 않음"
+        },
+        "bsh-irradiated-2020": {
+          "title": "Br J Haematol (2020) · BSH Guidelines on the use of irradiated blood components",
+          "url": "https://onlinelibrary-wiley-com.bibliotheek.ehb.be/doi/full/10.1111/bjh.17015",
+          "checkedAt": "2026-12-01",
+          "scope": "호지킨림프종 환자는 평생 방사선 조사 혈액 권고(영국)"
+        },
+        "breast-surveillance-harmonized": {
+          "title": "Lancet Oncol (2013) · Harmonized breast cancer surveillance recommendations for survivors treated with chest radiation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4257601/table/T3",
+          "checkedAt": "2026-12-01",
+          "scope": "30세 이전 가슴 방사선(≥20Gy) 여성: 25세 또는 방사선 8년 뒤 중 늦은 시점부터 매년 유방촬영·MRI"
         }
       },
       "additionalDraftItems": 80,

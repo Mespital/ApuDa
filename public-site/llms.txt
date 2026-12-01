@@ -21,7 +21,7 @@
 - [원발불명암 FAQ](https://apuda.app/library/faq/cup/): 자료 업데이트 2026-11-17
 - [자궁내막암 FAQ](https://apuda.app/library/faq/endometrial/): 자료 업데이트 2026-11-08
 - [식도암 FAQ](https://apuda.app/library/faq/esophageal/): 자료 업데이트 2026-11-17
-- [호지킨림프종 FAQ](https://apuda.app/library/faq/hodgkin/): 자료 업데이트 2026-11-17
+- [호지킨림프종 FAQ](https://apuda.app/library/faq/hodgkin/): 자료 업데이트 2026-12-01
 - [신장암 FAQ](https://apuda.app/library/faq/kidney/): 자료 업데이트 2026-11-17
 - [후두암 FAQ](https://apuda.app/library/faq/laryngeal/): 자료 업데이트 2026-11-17
 - [간암 FAQ](https://apuda.app/library/faq/liver/): 자료 업데이트 2026-12-01

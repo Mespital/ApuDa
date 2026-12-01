@@ -1,7 +1,7 @@
 {
   "slug": "hodgkin",
   "name": "호지킨림프종",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261108-medical-safety-ai-pass-v2",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -456,14 +456,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.hodgkin.026",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "hodgkin-criteria-bmj",
+          "lugano-2014"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -473,14 +475,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.hodgkin.027",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "hodgkin-criteria-bmj"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -524,14 +527,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.hodgkin.030",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "lugano-2014"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -609,14 +613,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.hodgkin.035",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "hodgkin-criteria-bmj"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -626,14 +631,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.hodgkin.036",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "hodgkin-criteria-bmj",
+          "lugano-2014"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -711,14 +718,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.hodgkin.041",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "rathl-2016"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -780,14 +788,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.hodgkin.045",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "rathl-2016"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1014,18 +1023,19 @@
     {
       "n": 59,
       "q": "적혈구·혈소판 수혈이 필요한 때는요?",
-      "a": "빈혈로 숨참·어지럼이 심하거나 수치가 많이 낮을 때 적혈구를, 출혈이 있거나 혈소판이 매우 낮을 때 혈소판을 수혈해요. 수혈은 치료를 안전하게 이어 가게 돕는 지지치료예요. 호지킨림프종 환자에게는 방사선 처리한 혈액을 권하는 지침이 있어요. 다른 병원에서 수혈받을 일이 있으면 진단명을 꼭 알리세요.",
+      "a": "빈혈로 숨참·어지럼이 심하거나 수치가 많이 낮을 때 적혈구를, 출혈이 있거나 혈소판이 매우 낮을 때 혈소판을 수혈해요. 수혈은 치료를 안전하게 이어 가게 돕는 지지치료예요. 영국혈액학회 등 일부 지침은 호지킨림프종 환자에게 평생 방사선 처리한 혈액을 권해요(나라마다 기준이 조금 달라요). 다른 병원에서 수혈받을 일이 있으면 진단명을 꼭 알리세요.",
       "category": "treatment",
       "review": {
         "id": "faq.hodgkin.059",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "bsh-irradiated-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1137,14 +1147,15 @@
       "category": "followup",
       "review": {
         "id": "faq.hodgkin.066",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "lugano-2014"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1222,14 +1233,15 @@
       "category": "followup",
       "review": {
         "id": "faq.hodgkin.071",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "breast-surveillance-harmonized"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1648,14 +1660,15 @@
       "category": "followup",
       "review": {
         "id": "faq.hodgkin.096",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp"
+          "nci-hodgkin-hp",
+          "breast-surveillance-harmonized"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1792,6 +1805,36 @@
       "checkedAt": "2026-11-17",
       "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
       "evidenceType": "primary-official-medical-source"
+    },
+    "lugano-2014": {
+      "title": "J Clin Oncol (2014) · Lugano Classification: initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4979083",
+      "checkedAt": "2026-12-01",
+      "scope": "PET-CT 병기·반응 평가(5점 척도), 호지킨에서 일상적 골수생검 불필요, A·B 증상 표기, 정기 추적 스캔 권하지 않음"
+    },
+    "hodgkin-criteria-bmj": {
+      "title": "BMJ Best Practice · Hodgkin lymphoma criteria (Lugano staging, Deauville, 초기 위험군)",
+      "url": "https://bestpractice-bmj-com.bibliotheek.ehb.be/topics/en-gb/311/criteria",
+      "checkedAt": "2026-12-01",
+      "scope": "벌키 기준(≥10cm 또는 흉곽 너비 3분의 1 초과), B증상 정의, 도빌 1~5점, 초기 유리군 기준(ESR 등)"
+    },
+    "rathl-2016": {
+      "title": "N Engl J Med (2016) · Adapted Treatment Guided by Interim PET-CT Scan in Advanced Hodgkin's Lymphoma (RATHL)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27332902/",
+      "checkedAt": "2026-12-01",
+      "scope": "2주기 후 PET 음성이면 블레오마이신 제외(AVD), 폐독성 감소, 효능 차이 유의하지 않음"
+    },
+    "breast-surveillance-harmonized": {
+      "title": "Lancet Oncol (2013) · Harmonized breast cancer surveillance recommendations for survivors treated with chest radiation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4257601/table/T3",
+      "checkedAt": "2026-12-01",
+      "scope": "30세 이전 가슴 방사선(≥20Gy) 여성: 25세 또는 방사선 8년 뒤 중 늦은 시점부터 매년 유방촬영·MRI"
+    },
+    "bsh-irradiated-2020": {
+      "title": "Br J Haematol (2020) · BSH Guidelines on the use of irradiated blood components",
+      "url": "https://onlinelibrary-wiley-com.bibliotheek.ehb.be/doi/full/10.1111/bjh.17015",
+      "checkedAt": "2026-12-01",
+      "scope": "호지킨림프종 환자는 평생 방사선 조사 혈액 권고(영국)"
     }
   },
   "questionsForVisit": [
