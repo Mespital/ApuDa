@@ -1,7 +1,7 @@
 {
   "slug": "all",
   "name": "급성림프모구백혈병",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261103-faq100-ai-draft-v1",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -703,14 +703,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.all.040",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "haematologica-mrd-all-2022",
+          "lls-mrd-factsheet-2025"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -737,14 +739,16 @@
       "category": "care",
       "review": {
         "id": "faq.all.042",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "pegaspargase-review-2021",
+          "esmo-asparaginase-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -818,18 +822,19 @@
     {
       "n": 47,
       "q": "블리나투모맙은 어떤 치료인가요?",
-      "a": "블리나투모맙은 한쪽은 B형 백혈병 세포의 CD19에, 다른 쪽은 내 T세포에 붙어 둘을 이어 주는 이중특이항체로, 내 면역세포가 백혈병 세포를 공격하게 해요. 보통 첫 며칠은 입원해 관찰하고, 이후 휴대용 펌프로 몇 주간 24시간 계속 주입해요. 고열·혈압 저하나 떨림·혼동 같은 신경 증상, 펌프 경보·줄 빠짐이 생기면 바로 연락하세요. 국내 허가·급여 범위는 담당의에게 확인하세요.",
+      "a": "블리나투모맙은 한쪽은 B형 백혈병 세포의 CD19에, 다른 쪽은 내 T세포에 붙어 둘을 이어 주는 이중특이항체로, 내 면역세포가 백혈병 세포를 공격하게 해요. 첫 주기 초반(치료 목적에 따라 보통 3일 또는 9일)과 두 번째 주기 첫 이틀은 입원해 관찰하고, 이후 휴대용 펌프로 몇 주간 24시간 계속 주입해요. 고열·혈압 저하나 떨림·혼동 같은 신경 증상, 펌프 경보·줄 빠짐이 생기면 바로 연락하세요. 국내 허가·급여 범위는 담당의에게 확인하세요.",
       "category": "treatment",
       "review": {
         "id": "faq.all.047",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "fda-blincyto-2024"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -852,18 +857,19 @@
     {
       "n": 49,
       "q": "CAR-T 세포치료는 어떻게 진행하나요?",
-      "a": "내 혈액에서 T세포를 모아 백혈병 표지(주로 CD19)를 알아보도록 실험실에서 유전자를 바꾼 뒤, 약한 항암치료 후 다시 넣는 치료예요. 국내에서는 주로 재발했거나 치료에 반응하지 않는 젊은 연령의 B형 ALL이 대상이고, 구체적인 연령·조건은 담당의에게 확인하세요. 제조에 몇 주가 걸려 그동안 다른 치료로 병을 조절하기도 해요. 주입 후 일정 기간은 치료센터 가까이 머물며 관찰해요. 급여 여부와 머물 기간을 미리 확인하세요.",
+      "a": "내 혈액에서 T세포를 모아 백혈병 표지(주로 CD19)를 알아보도록 실험실에서 유전자를 바꾼 뒤, 약한 항암치료 후 다시 넣는 치료예요. 국내에서는 주로 재발했거나 치료에 반응하지 않는 젊은 연령의 B형 ALL이 대상이고, 구체적인 연령·조건은 담당의에게 확인하세요. 제조에 몇 주가 걸려 그동안 다른 치료로 병을 조절하기도 해요. 주입 후 보통 4주 정도는 치료센터 가까이 머물며 관찰해요. 급여 여부와 머물 기간을 미리 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.all.049",
-        "version": "20261107-deferred-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "carT-monitoring-2024"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -873,31 +879,35 @@
       "category": "treatment",
       "review": {
         "id": "faq.all.050",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "carT-monitoring-2024",
+          "oncolink-tisagenlecleucel"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
       "n": 51,
       "q": "면역치료 뒤 갑자기 말이 어눌해지면요?",
-      "a": "블리나투모맙이나 CAR-T 뒤에는 말이 어눌해짐, 글씨가 잘 안 써짐, 혼동, 떨림, 경련 같은 신경독성이 생길 수 있어요. 감염이나 뇌혈관 문제일 수도 있어요. 증상이 생기면 지체 없이 치료센터에 연락하고, 경련이 있거나 깨워도 잘 반응하지 않으면 바로 119를 부르세요. CAR-T 후에는 보통 수주간 운전이나 위험한 기계 조작을 피하라고 안내해요. 보호자가 이름 쓰기 같은 변화를 봐 주세요.",
+      "a": "블리나투모맙이나 CAR-T 뒤에는 말이 어눌해짐, 글씨가 잘 안 써짐, 혼동, 떨림, 경련 같은 신경독성이 생길 수 있어요. 감염이나 뇌혈관 문제일 수도 있어요. 증상이 생기면 지체 없이 치료센터에 연락하고, 경련이 있거나 깨워도 잘 반응하지 않으면 바로 119를 부르세요. CAR-T 후에는 보통 8주간 운전이나 위험한 기계 조작을 피하라고 안내해요. 보호자가 이름 쓰기 같은 변화를 봐 주세요.",
       "category": "treatment",
       "review": {
         "id": "faq.all.051",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "fda-blincyto-2024",
+          "oncolink-tisagenlecleucel"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -937,18 +947,20 @@
     {
       "n": 54,
       "q": "유지치료를 오래 하는 이유는요?",
-      "a": "눈에 안 보이는 남은 백혈병 세포가 다시 자라지 않도록 오래 누르는 단계라서예요. 보통 메르캅토퓨린을 매일, 메토트렉세이트를 주 1회 먹으며 총 치료 기간이 2~3년에 이르기도 해요. 메르캅토퓨린 부작용은 NUDT15·TPMT 유전형에 따라 달라 검사를 하기도 해요. 메토트렉세이트를 매일 먹는 실수는 위험하니 요일을 꼭 정해 두세요.",
+      "a": "눈에 안 보이는 남은 백혈병 세포가 다시 자라지 않도록 오래 누르는 단계라서예요. 보통 메르캅토퓨린을 매일, 메토트렉세이트를 주 1회 먹으며 총 치료 기간이 2~3년에 이르기도 해요. 메르캅토퓨린 부작용은 NUDT15·TPMT 유전형에 따라 크게 달라요. 특히 한국인을 포함한 동아시아인에서는 NUDT15 변이가 심한 골수억제와 관련이 깊어, 시작 전에 검사하는 경우가 많아요. 메토트렉세이트를 매일 먹는 실수는 위험하니 요일을 꼭 정해 두세요.",
       "category": "followup",
       "review": {
         "id": "faq.all.054",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "cpic-thiopurine-2018",
+          "smc-nudt15-all"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1009,14 +1021,15 @@
       "category": "care",
       "review": {
         "id": "faq.all.058",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "azole-vincristine-2012"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1094,14 +1107,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.all.063",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "pegaspargase-review-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1111,14 +1125,16 @@
       "category": "care",
       "review": {
         "id": "faq.all.064",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "pegaspargase-review-2021",
+          "esmo-asparaginase-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1179,14 +1195,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.all.068",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "azole-vincristine-2012"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1298,14 +1315,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.all.075",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-all-patient"
+          "nci-all-patient",
+          "lls-mrd-factsheet-2025",
+          "haematologica-mrd-all-2022"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1834,6 +1853,66 @@
       "checkedAt": "2026-11-17",
       "scope": "18세 미만 소아 암환자 의료비 지원(의료급여·차상위 당연 선정, 건강보험가입자는 소득·재산 기준), 주소지 보건소 신청",
       "evidenceType": "primary-official-medical-source"
+    },
+    "fda-blincyto-2024": {
+      "title": "FDA · BLINCYTO (blinatumomab) Prescribing Information (2024)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/125557s028lbl.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "입원 권고(첫 주기 3일 또는 9일, 둘째 주기 2일), CRS·신경독성 박스 경고, 지속 정맥 주입"
+    },
+    "carT-monitoring-2024": {
+      "title": "Blood Adv (2024) · Optimizing the post-CAR T monitoring period",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568755/",
+      "checkedAt": "2026-12-01",
+      "scope": "FDA REMS: 주입 후 4주간 치료센터 근처 체류, CRS·ICANS 대부분 2주 이내"
+    },
+    "oncolink-tisagenlecleucel": {
+      "title": "OncoLink · Tisagenlecleucel (Kymriah) patient information",
+      "url": "https://www.oncolink.org/cancer-treatment/oncolink-rx/tisagenlecleucel-kymriah-R",
+      "checkedAt": "2026-12-01",
+      "scope": "주입 후 최소 8주 운전·중장비 조작 금지, CRS는 주입 후 4주까지"
+    },
+    "azole-vincristine-2012": {
+      "title": "Mycoses (2012) · Adverse interactions between antifungal azoles and vincristine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22126626/",
+      "checkedAt": "2026-12-01",
+      "scope": "아졸계 항진균제가 빈크리스틴 대사를 억제해 심한 신경독성"
+    },
+    "cpic-thiopurine-2018": {
+      "title": "CPIC Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2018 Update",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30447069/",
+      "checkedAt": "2026-12-01",
+      "scope": "TPMT·NUDT15 유전형에 따른 메르캅토퓨린 시작 용량 조정"
+    },
+    "smc-nudt15-all": {
+      "title": "Samsung Medical Center · NUDT15 genotyping in Korean ALL (PMC6056957)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6056957",
+      "checkedAt": "2026-12-01",
+      "scope": "동아시아인에서 티오퓨린 독성 큼, 투여 전 NUDT15 검사 권고, 유지치료 2~3년"
+    },
+    "pegaspargase-review-2021": {
+      "title": "Curr Hematol Malig Rep (2021) · Pegaspargase in Practice: Minimizing Toxicity, Maximizing Benefit",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33978914/",
+      "checkedAt": "2026-12-01",
+      "scope": "혈전·과민반응·간독성·췌장염·고중성지방혈증, 췌장염 시 아스파라기나제 중단"
+    },
+    "esmo-asparaginase-2020": {
+      "title": "ESMO Open (2020) · Managing toxicities with asparaginase-based therapies in adult ALL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/7549445/",
+      "checkedAt": "2026-12-01",
+      "scope": "성인 ALL에서 아스파라기나제 독성(간독성·췌장염·혈전·과민반응) 관리"
+    },
+    "haematologica-mrd-all-2022": {
+      "title": "Haematologica (2022) · Measurable residual disease in ALL: methods and clinical context in adult patients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9713546",
+      "checkedAt": "2026-12-01",
+      "scope": "MRD는 재발·생존의 가장 강력한 예측인자, 유세포·PCR·NGS 방법"
+    },
+    "lls-mrd-factsheet-2025": {
+      "title": "LLS · Facts about Measurable Residual Disease (2025)",
+      "url": "https://www.lls.org/sites/default/files/2025-06/FSHP5_MRD_HCP_FactSheet_0625.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "유세포분석 민감도 10^-4(0.01%)~10^-5, NGS 10^-6"
     }
   },
   "questionsForVisit": [
