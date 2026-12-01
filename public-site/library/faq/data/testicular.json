@@ -1,7 +1,7 @@
 {
   "slug": "testicular",
   "name": "고환암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261103-faq100-ai-draft-v1",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -455,14 +455,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.026",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-testicular-hp"
+          "nci-testicular-hp",
+          "seom-testicular-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -506,14 +507,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.029",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-testicular-hp"
+          "nci-testicular-hp",
+          "eau-testicular-2021-changes"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -523,14 +525,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.030",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-testicular-hp"
+          "nci-testicular-hp",
+          "seom-testicular-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -693,31 +696,34 @@
       "category": "treatment",
       "review": {
         "id": "faq.testicular.040",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-testicular-hp"
+          "nci-testicular-hp",
+          "eau-testicular-2021-changes"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
       "n": 41,
       "q": "EP 요법과 BEP 요법은 왜 달라요?",
-      "a": "EP는 BEP에서 블레오마이신을 뺀 조합이에요. 예후군이 '좋음'일 때는 BEP 3주기 대신 EP 4주기를 쓰기도 해요. 블레오마이신의 폐 독성이 걱정되는 경우(흡연, 폐질환, 나이, 콩팥 기능 저하)에 고려해요. 다만 같은 효과를 내려면 횟수를 늘려야 하고, 임의로 블레오마이신을 빼면 효과가 떨어질 수 있어요. 선택 이유를 물어보세요.",
+      "a": "EP는 BEP에서 블레오마이신을 뺀 조합이에요. 예후군이 '좋음'일 때 표준은 BEP 3주기이고, 블레오마이신을 쓰기 어려우면 EP 4주기를 쓰기도 해요. 블레오마이신의 폐 독성이 걱정되는 경우(흡연, 폐질환, 나이, 콩팥 기능 저하)에 고려해요. 다만 같은 효과를 내려면 횟수를 늘려야 하고, 임의로 블레오마이신을 빼면 효과가 떨어질 수 있어요. 선택 이유를 물어보세요.",
       "category": "treatment",
       "review": {
         "id": "faq.testicular.041",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-testicular-hp"
+          "nci-testicular-hp",
+          "eau-testicular-2021-changes",
+          "ahs-testicular-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -982,14 +988,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.testicular.057",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-testicular-hp"
+          "nci-testicular-hp",
+          "gct-pet-misuse-2019"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -999,14 +1006,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.058",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-testicular-hp"
+          "nci-testicular-hp",
+          "gct-pet-misuse-2019",
+          "ahs-testicular-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1357,14 +1366,15 @@
       "category": "followup",
       "review": {
         "id": "faq.testicular.079",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "testis-followup-2022"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1612,14 +1622,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.094",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-testicular-hp"
+          "nci-testicular-hp",
+          "seom-testicular-2023",
+          "ahs-testicular-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1839,6 +1851,36 @@
       "checkedAt": "2026-11-17",
       "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
       "evidenceType": "primary-official-medical-source"
+    },
+    "seom-testicular-2023": {
+      "title": "Clin Transl Oncol (2024) · SEOM clinical guideline on testicular germ cell tumours",
+      "url": "https://link.springer.com/article/10.1007/s12094-024-03532-2",
+      "checkedAt": "2026-12-01",
+      "scope": "반감기 AFP 5~7일·β-hCG 1~3일, 폐결절 >5개·나쁨 예후군·β-hCG >5000이면 뇌 영상, 주기마다 표지자 감소 불충분은 예후 불량"
+    },
+    "eau-testicular-2021-changes": {
+      "title": "EAU Guidelines on Testicular Cancer — summary of changes 2021",
+      "url": "https://uroweb.org/guidelines/testicular-cancer/summary-of-changes/2021",
+      "checkedAt": "2026-12-01",
+      "scope": "표지자(AFP·β-hCG·LDH)는 수술 전후·추적 내내 측정, 좋음 예후 비정상피종은 BEP×3이 표준, 중간 예후는 BEP×4"
+    },
+    "ahs-testicular-2023": {
+      "title": "Alberta Health Services · Testicular cancer guideline (2023)",
+      "url": "https://tmpuat-www.albertahealthservices.ca/assets/info/hp/cancer/if-hp-cancer-guide-gu001-testicular.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "β-hCG >5000·나쁨 예후군이면 뇌 MRI, PET는 정상피종 항암 후 잔존 종괴 평가에만, 블레오마이신 금기 시 EP×4"
+    },
+    "gct-pet-misuse-2019": {
+      "title": "Review (2019) · Common pitfalls in germ cell tumour management (PET use)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6607431",
+      "checkedAt": "2026-12-01",
+      "scope": "PET는 정상피종 항암 후 3cm 초과 잔존 종괴 평가에 한정, 비정상피종 PET 음성 종괴도 기형종 가능"
+    },
+    "testis-followup-2022": {
+      "title": "Eur Urol Focus (2022) · Follow-up of testicular cancer: serum markers and imaging",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9465095",
+      "checkedAt": "2026-12-01",
+      "scope": "재발의 75~95%는 첫 2~3년, 95% 이상은 5년 안, 표지자만으로 잡히는 재발은 일부"
     }
   },
   "questionsForVisit": [

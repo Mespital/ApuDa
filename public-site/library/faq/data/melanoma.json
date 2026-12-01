@@ -1,7 +1,7 @@
 {
   "slug": "melanoma",
   "name": "악성 흑색종",
-  "updated": "2026-11-06",
+  "updated": "2026-12-01",
   "revision": "20261103-faq100-ai-draft-v1",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -641,14 +641,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.melanoma.037",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 피부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-melanoma"
+          "nci-melanoma",
+          "dreamseq-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -658,14 +659,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.melanoma.038",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 피부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-melanoma"
+          "nci-melanoma",
+          "esmo-dreamseq-news"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -913,14 +915,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.melanoma.053",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 피부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-melanoma"
+          "nci-melanoma",
+          "dreamseq-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -930,14 +933,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.melanoma.054",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 피부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-melanoma"
+          "nci-melanoma",
+          "dreamseq-2023",
+          "esmo-dreamseq-news"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1803,6 +1808,18 @@
       "scope": "새 점·변하는 점·손발바닥·손발톱의 변화와 진료 필요",
       "evidenceType": "official-patient-guidance",
       "checkedAt": "2026-11-02"
+    },
+    "dreamseq-2023": {
+      "title": "J Clin Oncol (2023) · DREAMseq: dabrafenib/trametinib vs nivolumab/ipilimumab sequence in BRAF-mutant melanoma",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839305/",
+      "checkedAt": "2026-12-01",
+      "scope": "BRAF V600 변이는 전이성 흑색종의 약 50%, 면역치료 먼저 시작한 순서가 2년 생존 우세"
+    },
+    "esmo-dreamseq-news": {
+      "title": "ESMO News (2022) · Nivolumab/ipilimumab should precede dual BRAF/MEK inhibition",
+      "url": "https://www.esmo.org/oncology-news/nivolumab-ipilimumab-combination-should-precede-dual-braf-mek-inhibition-in-patients-with-braf-mutated-unresectable-melanoma",
+      "checkedAt": "2026-12-01",
+      "scope": "절제 불가 3·4기 BRAF 변이 흑색종에서 니볼루맙/이필리무맙 선행 순서 권장"
     }
   },
   "questionsForVisit": [
