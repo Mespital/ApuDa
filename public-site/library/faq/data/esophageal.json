@@ -1,7 +1,7 @@
 {
   "slug": "esophageal",
   "name": "식도암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261108-medical-safety-ai-pass-v2",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -609,14 +609,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.esophageal.035",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 소화기·흉부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-esophageal-hp"
+          "nci-esophageal-hp",
+          "esophagectomy-leak-2025",
+          "esophagectomy-complications-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -626,14 +628,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.esophageal.036",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 소화기·흉부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-esophageal-hp"
+          "nci-esophageal-hp",
+          "esophagectomy-complications-2023"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -677,14 +680,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.esophageal.039",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 소화기·흉부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-esophageal-hp"
+          "nci-esophageal-hp",
+          "dcrt-esophagectomy-2024",
+          "esmo-oesophageal-2022"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -762,14 +767,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.esophageal.044",
-        "version": "20261107-deferred-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 소화기·흉부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-esophageal-hp"
+          "nci-esophageal-hp",
+          "esmo-go-2026-summary",
+          "esmo-oesophageal-2022"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -796,14 +803,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.esophageal.046",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 소화기·흉부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-esophageal-hp"
+          "nci-esophageal-hp",
+          "esmo-go-2026-summary",
+          "neoadj-esophageal-review-2025"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1324,14 +1333,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.esophageal.077",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 소화기·흉부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "faq20261103-01"
+          "faq20261103-01",
+          "neoadj-esophageal-review-2025",
+          "esmo-go-2026-summary"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1849,6 +1860,42 @@
       "checkedAt": "2026-11-17",
       "scope": "암 산정특례: 급여 진료 본인부담률 5%, 적용기간 5년, 비급여 미적용, 확진일부터 30일 이내 신청 시 확진일부터 적용, 기간 종료 시 계속 치료 중이면 재등록",
       "evidenceType": "primary-official-medical-source"
+    },
+    "esmo-oesophageal-2022": {
+      "title": "Ann Oncol (2022) · Oesophageal cancer: ESMO Clinical Practice Guideline",
+      "url": "https://www.esmo.org/guidelines/gastrointestinal-cancers/oesophageal-cancer",
+      "checkedAt": "2026-12-01",
+      "scope": "진단·병기·위험평가·치료·추적 권고"
+    },
+    "esmo-go-2026-summary": {
+      "title": "OncoDaily · ESMO 2026 gastric and oesophageal cancer guideline key updates",
+      "url": "https://oncodaily.com/gastrointestinal-oncology/gastric-cr-esmo-26-guide",
+      "checkedAt": "2026-12-01",
+      "scope": "편평세포암과 위식도 선암 구분, 절제 가능 선암은 ESOPEC에 따라 FLOT 우선, FLOT 부적합 시 수술 전 항암방사선 후 보조 니볼루맙"
+    },
+    "neoadj-esophageal-review-2025": {
+      "title": "Review (2025) · Neoadjuvant treatment of esophageal cancer",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11934940/",
+      "checkedAt": "2026-12-01",
+      "scope": "CROSS(41.4Gy+카보플라틴·파클리탁셀) 완전관해 편평세포암 49%, 니볼루맙·트라스투주맙 표준치료 일부"
+    },
+    "dcrt-esophagectomy-2024": {
+      "title": "Study (2024) · Esophagectomy after definitive chemoradiation (50.4Gy vs CROSS 41.4Gy)",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11518934/",
+      "checkedAt": "2026-12-01",
+      "scope": "근치적 항암방사선 50.4Gy, 수술 전 CROSS 41.4Gy"
+    },
+    "esophagectomy-leak-2025": {
+      "title": "J Clin Med (2025) · Addressing Anastomotic Leak After Esophagectomy",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12156875/",
+      "checkedAt": "2026-12-01",
+      "scope": "누출 진단 중앙값 수술 후 6일, 대부분 치료로 회복"
+    },
+    "esophagectomy-complications-2023": {
+      "title": "Review (2023) · Understanding post-esophagectomy complications: the early complications",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10743498/",
+      "checkedAt": "2026-12-01",
+      "scope": "조기 합병증: 문합부 누출, 부정맥, 폐렴·흡인, 유미흉, 되돌이후두신경 마비"
     }
   },
   "questionsForVisit": [
