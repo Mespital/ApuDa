@@ -90,6 +90,16 @@ for (const file of (await readdir(topicDir).catch(() => [])).filter((name) => na
   if (new Set(map.topics.map((t) => t.slug)).size !== map.topics.length) throw new Error('Duplicate topic slug in ' + file);
   topicMaps.set(map.slug, map.topics);
 }
+const refGuides = JSON.parse(await readFile(join(root, 'library/faq/reference-guides.json'), 'utf8'));
+function referenceBox(record) {
+  const g = refGuides.guides?.[record.slug];
+  if (!g) return '';
+  const link = (x) => '<li><a href="' + escapeHtml(x.url) + '" rel="noopener noreferrer" target="_blank">' + escapeHtml(x.title) + '</a></li>';
+  return '<section class="refs" aria-labelledby="refs-' + escapeHtml(record.slug) + '"><h2 id="refs-' + escapeHtml(record.slug) + '">더 깊이 읽기 — 공식 환자용 자료</h2>' +
+    '<div class="refs-grid"><div><h3>국가암정보센터(국립암센터)</h3><ul>' + (g.kcic || []).map(link).join('') + '</ul></div>' +
+    '<div><h3>NCCN 환자용 가이드라인(영문)</h3><ul>' + (g.nccn || []).map(link).join('') + '</ul></div></div>' +
+    '<p class="refs-note">이 자료들은 페이지 전체를 함께 읽기 좋은 공식 안내이며, 각 문항의 문장별 출처는 답변 아래 &lsquo;참고 자료&rsquo;에 따로 적었습니다. NCCN은 미국 기준이라 국내 허가·급여와 다를 수 있습니다. (링크 확인 ' + escapeHtml(refGuides.checkedAt) + ')</p></section>';
+}
 const topicPath = (record, topic) => '/library/faq/' + record.slug + '/' + topic.slug + '/';
 const nav = records.map((r) => '<a href="/library/faq/' + encodeURIComponent(r.slug) + '/">' + escapeHtml(r.name) + '</a>').join('');
 
@@ -119,7 +129,7 @@ summary{cursor:pointer;padding:17px 18px;font-weight:740;line-height:1.5;min-hei
 summary h3{display:inline;margin:0;font:inherit}
 .answer{padding:0 18px 19px;border-top:1px solid #e9f0f4}.answer p{white-space:pre-line}
 .sources{color:#536d7b;font-size:13px;margin:12px 0}.sources a{display:inline-block;margin:4px 6px 4px 0}
-small{display:block;font-size:13px;color:#566c78}.rv{display:inline-block;margin:14px 0 0;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:650}.rv-src{background:#eaf3fa;color:#24506e}.rv-draft{background:#fff4d9;color:#6a4b00}.rv-legacy{background:#f1edf7;color:#4d3e68}.rv-ok{background:#e6f5ec;color:#1d6538}footer{padding-top:30px;color:#536d7b;font-size:13px}
+small{display:block;font-size:13px;color:#566c78}.refs{background:#fff;border:1px solid #d8e6ee;border-radius:16px;padding:6px 20px 14px;margin:18px 0}.refs h2{margin:14px 0 8px}.refs h3{font-size:16px;margin:10px 0 4px;color:#24506e}.refs ul{margin:0;padding-left:20px}.refs li{margin:6px 0}.refs-grid{display:grid;gap:4px 24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.refs-note{font-size:14px;color:#4f6475;margin:12px 0 0}.rv{display:inline-block;margin:14px 0 0;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:650}.rv-src{background:#eaf3fa;color:#24506e}.rv-draft{background:#fff4d9;color:#6a4b00}.rv-legacy{background:#f1edf7;color:#4d3e68}.rv-ok{background:#e6f5ec;color:#1d6538}footer{padding-top:30px;color:#536d7b;font-size:13px}
 @media(max-width:600px){.wrap{padding:14px 12px 50px}.hero{padding:18px}summary{padding:14px}}
 </style>`;
 
@@ -179,7 +189,7 @@ ${pageStyle}</head><body>
 <div class="notice">출처를 첨부한 환자교육용 참고정보입니다. 출처가 있다고 임상 승인이 완료되었음을 뜻하지 않습니다. 국내 허가·급여 기준과 개인 상태에 따라 달라질 수 있으므로, 진단·치료·약물 변경은 반드시 담당 의료진과 상의하세요. <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a></div>
 <p><a href="/library/faq/?cancer=${encodeURIComponent(record.slug)}">검색·주제별 필터가 있는 FAQ 화면으로 이동</a> ·
 <a href="/library/first30/books/${book.number}">${escapeHtml(record.name)} 첫 30일 무료 안내서</a></p>
-</div>${topicNav}<nav class="nav" aria-label="다른 암종 FAQ">${nav}</nav>
+</div>${referenceBox(record)}${topicNav}<nav class="nav" aria-label="다른 암종 FAQ">${nav}</nav>
 <h2>질문과 답변</h2><ol>${questions}</ol>
 <footer>마지막 자료 업데이트: ${escapeHtml(record.updated ?? '미확인')} · <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a><p>© ApuDa · 이 정보는 의료진의 진단·처방을 대신하지 않습니다.</p><p>운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p></footer>
 </main></body></html>`;

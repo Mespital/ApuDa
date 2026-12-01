@@ -1,0 +1,470 @@
+{
+ "checkedAt": "2026-12-01",
+ "note": "공식 환자용 안내 링크(페이지 단위). 문항별 문장 대조 출처가 아니다. URL은 검색 결과로 존재를 확인한 것만 넣었고, 확인 못 한 암종은 목록·상담 페이지로 대체.",
+ "guides": {
+  "breast": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Invasive Breast Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/breast-invasive-patient.pdf"
+    },
+    {
+     "title": "NCCN · Metastatic Breast Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/stage_iv_breast-patient.pdf"
+    }
+   ]
+  },
+  "lung": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 비소세포폐암",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Early & Locally Advanced NSCLC",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/lung-early-stage-patient.pdf"
+    },
+    {
+     "title": "NCCN · Metastatic NSCLC",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/lung-metastatic-patient.pdf"
+    }
+   ]
+  },
+  "stomach": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 위암",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4661"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Stomach Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/stomach-patient.pdf"
+    }
+   ]
+  },
+  "colorectal": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 대장암",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=3797"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Colon Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/colon-patient.pdf"
+    },
+    {
+     "title": "NCCN · Rectal Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/rectal-patient.pdf"
+    }
+   ]
+  },
+  "thyroid": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 갑상선암 치료방법",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C212/cancer/view.do?cancer_seq=3341&menu_seq=3357"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Thyroid Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/thyroid-patient.pdf"
+    }
+   ]
+  },
+  "kidney": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Kidney Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/kidney-patient.pdf"
+    }
+   ]
+  },
+  "prostate": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 전립선암",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4949"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN 환자용 가이드라인 목록(해당 암종 선택)",
+     "url": "https://www.nccn.org/patientresources/patient-resources/guidelines-for-patients"
+    }
+   ]
+  },
+  "pancreas": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Pancreatic Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/pancreatic-patient.pdf"
+    }
+   ]
+  },
+  "biliary": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 담도암",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=3773"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Gallbladder and Bile Duct Cancers",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/gallandbile-hp-patient.pdf"
+    }
+   ]
+  },
+  "liver": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 간암 치료방법",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C216/cancer/view.do?cancer_seq=3317&menu_seq=3333"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Liver Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/liver-hp-patient.pdf"
+    }
+   ]
+  },
+  "lymphoma": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 비호지킨 림프종",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=114462"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Diffuse Large B-Cell Lymphomas",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/nhl-diffuse-patient.pdf"
+    },
+    {
+     "title": "NCCN · Follicular Lymphoma",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/nhl-follicular-patient.pdf"
+    }
+   ]
+  },
+  "cervical": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 자궁경부암 정의 및 종류",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C211/cancer/view.do?cancer_seq=4877&menu_seq=4881"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Cervical Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/cervical-patient-guideline.pdf"
+    }
+   ]
+  },
+  "ovarian": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN 환자용 가이드라인 목록(해당 암종 선택)",
+     "url": "https://www.nccn.org/patientresources/patient-resources/guidelines-for-patients"
+    }
+   ]
+  },
+  "endometrial": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Uterine Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/uterine-patient.pdf"
+    }
+   ]
+  },
+  "esophageal": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN 환자용 가이드라인 목록(해당 암종 선택)",
+     "url": "https://www.nccn.org/patientresources/patient-resources/guidelines-for-patients"
+    }
+   ]
+  },
+  "bladder": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Bladder Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/bladder-patient.pdf"
+    }
+   ]
+  },
+  "testicular": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN 환자용 가이드라인 목록(해당 암종 선택)",
+     "url": "https://www.nccn.org/patientresources/patient-resources/guidelines-for-patients"
+    },
+    {
+     "title": "NCCN · Adolescent and Young Adult Cancer(청년 암환자)",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/aya-patient.pdf"
+    }
+   ]
+  },
+  "oral": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Mouth Cancer",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/hn-oral-patient.pdf"
+    }
+   ]
+  },
+  "laryngeal": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN 환자용 가이드라인 목록(해당 암종 선택)",
+     "url": "https://www.nccn.org/patientresources/patient-resources/guidelines-for-patients"
+    }
+   ]
+  },
+  "nasopharyngeal": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN 환자용 가이드라인 목록(해당 암종 선택)",
+     "url": "https://www.nccn.org/patientresources/patient-resources/guidelines-for-patients"
+    }
+   ]
+  },
+  "melanoma": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Melanoma",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/melanoma-patient.pdf"
+    }
+   ]
+  },
+  "sarcoma": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 육종",
+     "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4781"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN 환자용 가이드라인 목록(해당 암종 선택)",
+     "url": "https://www.nccn.org/patientresources/patient-resources/guidelines-for-patients"
+    }
+   ]
+  },
+  "brain": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Glioma",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/brain-gliomas-patient.pdf"
+    }
+   ]
+  },
+  "myeloma": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 조혈모세포이식의 이해",
+     "url": "https://www.cancer.go.kr/lay1/S1T295C296/contents.do"
+    },
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN 환자용 가이드라인 목록(해당 암종 선택)",
+     "url": "https://www.nccn.org/patientresources/patient-resources/guidelines-for-patients"
+    }
+   ]
+  },
+  "aml": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 조혈모세포이식의 이해",
+     "url": "https://www.cancer.go.kr/lay1/S1T295C296/contents.do"
+    },
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Acute Myeloid Leukemia",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/aml-patient.pdf"
+    }
+   ]
+  },
+  "all": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 조혈모세포이식의 이해",
+     "url": "https://www.cancer.go.kr/lay1/S1T295C296/contents.do"
+    },
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Acute Lymphoblastic Leukemia",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/all-patient.pdf"
+    },
+    {
+     "title": "NCCN · Adolescent and Young Adult Cancer(청년 암환자)",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/aya-patient.pdf"
+    }
+   ]
+  },
+  "cml": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 · 조혈모세포이식의 이해",
+     "url": "https://www.cancer.go.kr/lay1/S1T295C296/contents.do"
+    },
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Chronic Myeloid Leukemia",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/cml-patient.pdf"
+    }
+   ]
+  },
+  "hodgkin": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Hodgkin Lymphoma",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/hodgkin-patient.pdf"
+    },
+    {
+     "title": "NCCN · Adolescent and Young Adult Cancer(청년 암환자)",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/aya-patient.pdf"
+    }
+   ]
+  },
+  "pcnsl": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN · Primary Central Nervous System Lymphoma",
+     "url": "https://www.nccn.org/patients/guidelines/content/PDF/pcnsl-patient.pdf"
+    }
+   ]
+  },
+  "cup": {
+   "kcic": [
+    {
+     "title": "국가암지식정보센터 전화상담 1577-8899",
+     "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do"
+    }
+   ],
+   "nccn": [
+    {
+     "title": "NCCN 환자용 가이드라인 목록(해당 암종 선택)",
+     "url": "https://www.nccn.org/patientresources/patient-resources/guidelines-for-patients"
+    }
+   ]
+  }
+ }
+}
