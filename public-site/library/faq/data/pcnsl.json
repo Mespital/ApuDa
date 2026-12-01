@@ -1,7 +1,7 @@
 {
   "slug": "pcnsl",
   "name": "원발성 중추신경계 림프종",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261103-faq100-ai-draft-v1",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -547,14 +547,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.031",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-pcnsl-hp"
+          "nci-pcnsl-hp",
+          "hdmtx-toxicity-2016"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -615,14 +616,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.pcnsl.035",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-pcnsl-hp"
+          "nci-pcnsl-hp",
+          "hdmtx-supportive-2020",
+          "hdmtx-toxicity-2016"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -632,14 +635,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.036",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-pcnsl-hp"
+          "nci-pcnsl-hp",
+          "hdmtx-toxicity-2016",
+          "glucarpidase-consensus-2018"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -649,31 +654,34 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.037",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-pcnsl-hp"
+          "nci-pcnsl-hp",
+          "glucarpidase-consensus-2018",
+          "hdmtx-supportive-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
       "n": 38,
       "q": "류코보린(Leucovorin) 구제요법은 무엇인가요?",
-      "a": "류코보린은 메토트렉세이트가 정상 세포(골수·입안 점막·간 등)를 손상시키는 것을 막는 보호약이에요. 보통 메토트렉세이트 투여 후 정해진 시간(대개 24시간 안팎)부터 시작해, 혈중 농도가 안전한 수준으로 떨어질 때까지 일정 간격으로 맞아요. 시간을 놓치면 독성이 커질 수 있어요. 집에서 먹는 경우라면 알람을 맞추고 빠뜨리지 마세요.",
+      "a": "류코보린은 메토트렉세이트가 정상 세포(골수·입안 점막·간 등)를 손상시키는 것을 막는 보호약이에요. 보통 메토트렉세이트 투여 시작 후 정해진 시간(요법에 따라 대개 24~36시간 뒤)부터 시작해, 혈중 농도가 안전한 수준으로 떨어질 때까지 일정 간격으로 맞아요. 시간을 놓치면 독성이 커질 수 있어요. 집에서 먹는 경우라면 알람을 맞추고 빠뜨리지 마세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.038",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-pcnsl-hp"
+          "nci-pcnsl-hp",
+          "hdmtx-toxicity-2016"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조 후 표현 수정하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -683,14 +691,15 @@
       "category": "care",
       "review": {
         "id": "faq.pcnsl.039",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-pcnsl-hp"
+          "nci-pcnsl-hp",
+          "hdmtx-supportive-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -768,14 +777,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.pcnsl.044",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-infection"
+          "nci-infection",
+          "hdmtx-toxicity-2016",
+          "glucarpidase-consensus-2018"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -785,14 +796,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.pcnsl.045",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-infection"
+          "nci-infection",
+          "glucarpidase-consensus-2018"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -887,14 +899,16 @@
       "category": "followup",
       "review": {
         "id": "faq.pcnsl.051",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-pcnsl-hp"
+          "nci-pcnsl-hp",
+          "ipcg-response-2005",
+          "nct01399372-ipcg-def"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1601,14 +1615,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.pcnsl.093",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-pcnsl-hp"
+          "nci-pcnsl-hp",
+          "hdmtx-supportive-2020"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1814,6 +1829,36 @@
       "checkedAt": "2026-11-17",
       "scope": "암 산정특례: 급여 진료 본인부담률 5%, 적용기간 5년, 비급여 미적용, 확진일부터 30일 이내 신청 시 확진일부터 적용, 기간 종료 시 계속 치료 중이면 재등록",
       "evidenceType": "primary-official-medical-source"
+    },
+    "hdmtx-toxicity-2016": {
+      "title": "The Oncologist (2016) · Preventing and Managing Toxicities of High-Dose Methotrexate",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5153332",
+      "checkedAt": "2026-12-01",
+      "scope": "수액·소변 알칼리화·농도 기반 류코보린, 배설 지연 시 수액 증량·고용량 류코보린·글루카르피다제, 약물 상호작용"
+    },
+    "glucarpidase-consensus-2018": {
+      "title": "The Oncologist (2018) · Consensus Guideline for Use of Glucarpidase in HDMTX-induced AKI and Delayed Clearance",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5759822",
+      "checkedAt": "2026-12-01",
+      "scope": "24·36·42·48시간 농도 기준, 소변 pH >7, 글루카르피다제는 투여 시작 48~60시간 안에"
+    },
+    "hdmtx-supportive-2020": {
+      "title": "The Oncologist (2020) · Standardized Supportive Care Documentation Improves Safety of HD-MTX",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7873314",
+      "checkedAt": "2026-12-01",
+      "scope": "소변 pH 5→7.5에서 용해도 약 20배, PPI·β-락탐·NSAID 상호작용으로 배설 지연"
+    },
+    "ipcg-response-2005": {
+      "title": "J Clin Oncol (2005) · International workshop: baseline evaluation and response criteria for PCNSL (IPCG)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15955902/",
+      "checkedAt": "2026-12-01",
+      "scope": "완전반응: 조영증강 없음·스테로이드 미사용·안과검사 정상·뇌척수액 음성, 부분반응: 50% 이상 감소"
+    },
+    "nct01399372-ipcg-def": {
+      "title": "ClinicalTrials.gov NCT01399372 · IPCG 반응 정의",
+      "url": "https://clinicaltrials.gov/study/NCT01399372",
+      "checkedAt": "2026-12-01",
+      "scope": "완전반응은 스테로이드 2주 이상 미사용 조건 포함"
     }
   },
   "questionsForVisit": [

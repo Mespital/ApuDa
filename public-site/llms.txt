@@ -33,7 +33,7 @@
 - [구강암 FAQ](https://apuda.app/library/faq/oral/): 자료 업데이트 2026-11-17
 - [난소암 FAQ](https://apuda.app/library/faq/ovarian/): 자료 업데이트 2026-11-17
 - [췌장암 FAQ](https://apuda.app/library/faq/pancreas/): 자료 업데이트 2026-11-17
-- [원발성 중추신경계 림프종 FAQ](https://apuda.app/library/faq/pcnsl/): 자료 업데이트 2026-11-17
+- [원발성 중추신경계 림프종 FAQ](https://apuda.app/library/faq/pcnsl/): 자료 업데이트 2026-12-01
 - [전립선암 FAQ](https://apuda.app/library/faq/prostate/): 자료 업데이트 2026-11-17
 - [연부조직육종 FAQ](https://apuda.app/library/faq/sarcoma/): 자료 업데이트 2026-11-17
 - [위암 FAQ](https://apuda.app/library/faq/stomach/): 자료 업데이트 2026-12-01
