@@ -893,6 +893,24 @@
           "checkedAt": "2026-11-17",
           "scope": "암 산정특례: 급여 진료 본인부담률 5%, 적용기간 5년, 비급여 미적용, 확진일부터 30일 이내 신청 시 확진일부터 적용, 기간 종료 시 계속 치료 중이면 재등록",
           "evidenceType": "primary-official-medical-source"
+        },
+        "esgo-esmo-esp-ovarian-2024": {
+          "title": "Ann Oncol (2024) · ESGO–ESMO–ESP consensus conference recommendations on ovarian cancer",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38307807/",
+          "checkedAt": "2026-12-01",
+          "scope": "병리·분자생물학, 초기·진행·재발 난소암 치료와 유지치료 권고"
+        },
+        "platinum-sensitivity-2022": {
+          "title": "Cancer Drug Resist (2022) · Is the definition of platinum resistance modified by PARP inhibitors?",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9255235/",
+          "checkedAt": "2026-12-01",
+          "scope": "마지막 백금 항암 후 6개월 안 재발은 백금저항성, 6개월 이후는 백금민감성(6~12개월은 부분민감)"
+        },
+        "ariel3-protocol-background": {
+          "title": "ARIEL3 protocol background · platinum-taxane standard",
+          "url": "https://cdn.clinicaltrials.gov/large-docs/13/NCT01968213/Prot_002.pdf",
+          "checkedAt": "2026-12-01",
+          "scope": "백금·탁산 6~8주기가 표준, 중간 종양감축술은 3~4주기 후"
         }
       },
       "additionalDraftItems": 80,
@@ -2349,6 +2367,24 @@
           "checkedAt": "2026-11-17",
           "scope": "국내 장애인 등록 유형(언어장애·지체장애·장루·요루장애 등)과 장애진단 전문의, 주민센터 신청·국민연금공단 심사 절차",
           "evidenceType": "primary-official-medical-source"
+        },
+        "bsg-sts-2010": {
+          "title": "Sarcoma (2010) · UK Guidelines for the Management of Soft Tissue Sarcomas",
+          "url": "https://www.doi.org/10.1155/2010/506182",
+          "checkedAt": "2026-12-01",
+          "scope": "커지거나 5cm 초과이거나 깊은 근막 아래 종괴는 통증과 무관하게 육종 진단센터 의뢰"
+        },
+        "ccjm-sts-2022": {
+          "title": "Cleveland Clinic J Med (2022) · Soft tissue sarcoma: recognizing a rare disease",
+          "url": "https://www.ccjm.org/content/89/2/73",
+          "checkedAt": "2026-12-01",
+          "scope": "5cm 미만이 예후 양호, 커지는 것이 가장 좋은 단일 지표, 육종센터 신속 의뢰"
+        },
+        "esmo-sts-2021": {
+          "title": "Ann Oncol (2021) · Soft tissue and visceral sarcomas: ESMO-EURACAN-GENTURIS Clinical Practice Guidelines",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34303806/",
+          "checkedAt": "2026-12-01",
+          "scope": "연부조직·내장 육종 진단·치료·추적 권고(후복막육종 포함)"
         }
       },
       "additionalDraftItems": 80,

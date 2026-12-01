@@ -1,7 +1,7 @@
 {
   "slug": "ovarian",
   "name": "난소암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261108-medical-safety-ai-pass-v2",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -573,14 +573,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.033",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-ovarian-hp"
+          "nci-ovarian-hp",
+          "esgo-esmo-esp-ovarian-2024"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -624,14 +625,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.036",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-ovarian-hp"
+          "nci-ovarian-hp",
+          "esgo-esmo-esp-ovarian-2024"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -641,14 +643,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.ovarian.037",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-ovarian-hp"
+          "nci-ovarian-hp",
+          "esgo-esmo-esp-ovarian-2024"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1236,14 +1239,15 @@
       "category": "followup",
       "review": {
         "id": "faq.ovarian.072",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-ovarian"
+          "nci-ovarian",
+          "platinum-sensitivity-2022"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1544,14 +1548,16 @@
       "category": "treatment",
       "review": {
         "id": "faq.ovarian.090",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-ovarian-hp"
+          "nci-ovarian-hp",
+          "ariel3-protocol-background",
+          "esgo-esmo-esp-ovarian-2024"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1838,6 +1844,24 @@
       "checkedAt": "2026-11-17",
       "scope": "암 산정특례: 급여 진료 본인부담률 5%, 적용기간 5년, 비급여 미적용, 확진일부터 30일 이내 신청 시 확진일부터 적용, 기간 종료 시 계속 치료 중이면 재등록",
       "evidenceType": "primary-official-medical-source"
+    },
+    "esgo-esmo-esp-ovarian-2024": {
+      "title": "Ann Oncol (2024) · ESGO–ESMO–ESP consensus conference recommendations on ovarian cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38307807/",
+      "checkedAt": "2026-12-01",
+      "scope": "병리·분자생물학, 초기·진행·재발 난소암 치료와 유지치료 권고"
+    },
+    "platinum-sensitivity-2022": {
+      "title": "Cancer Drug Resist (2022) · Is the definition of platinum resistance modified by PARP inhibitors?",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9255235/",
+      "checkedAt": "2026-12-01",
+      "scope": "마지막 백금 항암 후 6개월 안 재발은 백금저항성, 6개월 이후는 백금민감성(6~12개월은 부분민감)"
+    },
+    "ariel3-protocol-background": {
+      "title": "ARIEL3 protocol background · platinum-taxane standard",
+      "url": "https://cdn.clinicaltrials.gov/large-docs/13/NCT01968213/Prot_002.pdf",
+      "checkedAt": "2026-12-01",
+      "scope": "백금·탁산 6~8주기가 표준, 중간 종양감축술은 3~4주기 후"
     }
   },
   "questionsForVisit": [

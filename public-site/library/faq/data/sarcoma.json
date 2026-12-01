@@ -1,7 +1,7 @@
 {
   "slug": "sarcoma",
   "name": "연부조직육종",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "revision": "20261108-medical-safety-ai-pass-v2",
   "edition": "진단 후 첫 30일 FAQ 100문항 (신규 80문항 AI 편집 초안)",
   "reviewMode": "AI 사전점검(기존20)·AI 확장원고(신규80)",
@@ -394,14 +394,16 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.sarcoma.023",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 육종",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-sarcoma"
+          "nci-sarcoma",
+          "bsg-sts-2010",
+          "ccjm-sts-2022"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -411,14 +413,15 @@
       "category": "care",
       "review": {
         "id": "faq.sarcoma.024",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 육종",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-sarcoma"
+          "nci-sarcoma",
+          "bsg-sts-2010"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -598,14 +601,15 @@
       "category": "diagnosis",
       "review": {
         "id": "faq.sarcoma.035",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 육종",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-sarcoma"
+          "nci-sarcoma",
+          "esmo-sts-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -820,14 +824,15 @@
       "category": "treatment",
       "review": {
         "id": "faq.sarcoma.048",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 육종",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-sarcoma"
+          "nci-sarcoma",
+          "esmo-sts-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1382,14 +1387,15 @@
       "category": "followup",
       "review": {
         "id": "faq.sarcoma.081",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261201-source-v1",
         "responsibleRole": "추가 전문분야: 육종",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-sarcoma"
+          "nci-sarcoma",
+          "esmo-sts-2021"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -1797,6 +1803,24 @@
       "checkedAt": "2026-11-17",
       "scope": "국내 장애인 등록 유형(언어장애·지체장애·장루·요루장애 등)과 장애진단 전문의, 주민센터 신청·국민연금공단 심사 절차",
       "evidenceType": "primary-official-medical-source"
+    },
+    "esmo-sts-2021": {
+      "title": "Ann Oncol (2021) · Soft tissue and visceral sarcomas: ESMO-EURACAN-GENTURIS Clinical Practice Guidelines",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34303806/",
+      "checkedAt": "2026-12-01",
+      "scope": "연부조직·내장 육종 진단·치료·추적 권고(후복막육종 포함)"
+    },
+    "bsg-sts-2010": {
+      "title": "Sarcoma (2010) · UK Guidelines for the Management of Soft Tissue Sarcomas",
+      "url": "https://www.doi.org/10.1155/2010/506182",
+      "checkedAt": "2026-12-01",
+      "scope": "커지거나 5cm 초과이거나 깊은 근막 아래 종괴는 통증과 무관하게 육종 진단센터 의뢰"
+    },
+    "ccjm-sts-2022": {
+      "title": "Cleveland Clinic J Med (2022) · Soft tissue sarcoma: recognizing a rare disease",
+      "url": "https://www.ccjm.org/content/89/2/73",
+      "checkedAt": "2026-12-01",
+      "scope": "5cm 미만이 예후 양호, 커지는 것이 가장 좋은 단일 지표, 육종센터 신속 의뢰"
     }
   },
   "questionsForVisit": [
