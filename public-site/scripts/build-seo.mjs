@@ -119,14 +119,24 @@ summary{cursor:pointer;padding:17px 18px;font-weight:740;line-height:1.5;min-hei
 summary h3{display:inline;margin:0;font:inherit}
 .answer{padding:0 18px 19px;border-top:1px solid #e9f0f4}.answer p{white-space:pre-line}
 .sources{color:#536d7b;font-size:13px;margin:12px 0}.sources a{display:inline-block;margin:4px 6px 4px 0}
-small{display:block;font-size:12px;color:#627884}footer{padding-top:30px;color:#536d7b;font-size:13px}
+small{display:block;font-size:13px;color:#566c78}.rv{display:inline-block;margin:14px 0 0;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:650}.rv-src{background:#eaf3fa;color:#24506e}.rv-draft{background:#fff4d9;color:#6a4b00}.rv-legacy{background:#f1edf7;color:#4d3e68}.rv-ok{background:#e6f5ec;color:#1d6538}footer{padding-top:30px;color:#536d7b;font-size:13px}
 @media(max-width:600px){.wrap{padding:14px 12px 50px}.hero{padding:18px}summary{padding:14px}}
 </style>`;
+
+// 문항별 검토 상태 배지 — FAQ JSON의 review 필드를 그대로 보여준다(임상 승인 전 문항을 숨기지 않음).
+function reviewBadge(item) {
+  const r = item.review || {};
+  if (r.clinicalApproval === 'approved') return '<p class="rv rv-ok">검토 상태: 전문의 검토 완료</p>';
+  if (r.aiCheck === 'legacy-text-not-rechecked') return '<p class="rv rv-legacy">검토 상태: 이전 원고 · 출처 보강 예정 · 전문의 검토 전</p>';
+  if (r.aiCheck === 'ai-editorial-draft-not-independently-reviewed' || r.aiCheck === 'ai-medical-safety-prechecked-20261108')
+    return '<p class="rv rv-draft">검토 상태: AI 정리 초안 · 전문의 검토 전</p>';
+  return '<p class="rv rv-src">검토 상태: 출처 연결 · 전문의 검토 전</p>';
+}
 
 function renderQuestions(items, record) {
   return items.map((item) => {
     return '<li><details id="q' + Number(item.n) + '"><summary><h3>' + escapeHtml(item.q) + '</h3></summary>' +
-      '<div class="answer"><p>' + escapeHtml(item.a) + '</p>' + sourceLinks(item, record) +
+      '<div class="answer">' + reviewBadge(item) + '<p>' + escapeHtml(item.a) + '</p>' + sourceLinks(item, record) +
       '<small>이 정보는 진료·처방을 대신하지 않습니다. 구체적인 치료 결정은 담당 의료진과 상의하세요.</small></div></details></li>';
   }).join('\n');
 }

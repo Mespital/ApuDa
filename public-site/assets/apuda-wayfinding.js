@@ -74,7 +74,7 @@
     lift.setAttribute('role', 'group');
     lift.setAttribute('aria-label', '엘리베이터 — 층 바로 가기');
     lift.innerHTML = '<span class="wf-lift-label">엘리베이터</span><span class="wf-lift-btns">' +
-      [1, 2, 3, 4, 5].map(function (f) { return '<button type="button" data-wf-floor="' + f + '" aria-label="' + f + '층으로">' + f + 'F</button>'; }).join('') +
+      [1, 2, 3, 4, 5].map(function (f) { return '<button type="button" data-wf-floor="' + f + '" aria-label="' + f + 'F ' + f + '층으로 이동">' + f + 'F</button>'; }).join('') +
       '</span>';
     var foot = card.querySelector('.qs-foot');
     card.insertBefore(lift, foot || null);
