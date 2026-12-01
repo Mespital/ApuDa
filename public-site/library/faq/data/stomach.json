@@ -1,7 +1,7 @@
 {
   "slug": "stomach",
   "name": "위암",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "items": [
     {
       "n": 1,
@@ -714,15 +714,19 @@
     {
       "n": 44,
       "q": "여성 위암, 무엇이 다를까요?",
-      "a": "여성 위암은 젊은 나이에서 미만형이나 반지세포암 비율이 상대적으로 높다고 알려져 있어요. 치료 원칙은 남녀가 같지만, 임신 계획이 있다면 치료 전에 생식력 보존을 상담하는 것이 좋아요. 드물게 난소 등으로 전이되기도 하니 추적검사 계획을 담당의에게 확인하세요.",
+      "a": "치료 원칙(수술·항암 등)은 남녀가 같아요. 여성에게 따로 알아둘 점은 난소 전이예요. 위암이 난소로 퍼진 것을 크루켄베르크 종양이라고 하는데, 위암이 흔한 한국에서는 드문 일이 아니고 반지세포암 유형과 관련이 깊으며 폐경 전의 비교적 젊은 여성에게 더 많이 보고됐어요. 그래서 국내 연구들은 젊은 여성이 위 절제를 받은 뒤 복부 초음파나 CT로 난소까지 세심히 추적할 것을 권해요. 젊은 나이의 위암은 진행된 상태로 발견되는 비율이 상대적으로 높다는 국내 보고도 있어요. 추적 검사에 골반·난소가 포함되는지 담당의에게 확인하고, 임신 계획이 있다면 치료 전에 생식력 보존 상담을 요청하세요.",
       "review": {
         "id": "faq.stomach.044",
-        "version": "20261019.1",
+        "version": "20261201-source-v1",
         "responsibleRole": "S03",
         "clinicalApproval": "pending",
-        "aiCheck": "legacy-text-not-rechecked",
-        "sourceRefs": [],
-        "scope": "기존 MINI v3.2 기반 문항. 문항별 최신 1차 근거 추가 대조 대기."
+        "aiCheck": "targeted-source-check",
+        "sourceRefs": [
+          "jgc-2004-krukenberg-61",
+          "jgc-2011-metachronous-ovarian",
+          "bmcgastro-2016-young-gc"
+        ],
+        "scope": "2026-12-01: 출처 없던 이전 원고(MINI v3.2)를 1차 문헌·환자용 공개 자료와 대조해 개고하고 출처 연결. 실제 전문의 검토는 여전히 대기 중입니다."
       }
     },
     {
@@ -2116,6 +2120,24 @@
       "checkedAt": "2026-11-17",
       "scope": "2026년 10월 1일부터 절제 불가능한 진행성·전이성 위암 치료제 빌로이주(졸베툭시맙) 건강보험 적용",
       "evidenceType": "primary-official-medical-source"
+    },
+    "jgc-2004-krukenberg-61": {
+      "title": "Journal of Gastric Cancer (2004) · Clinical Analysis of 61 Krukenberg Tumors",
+      "url": "https://synapse.koreamed.org/articles/1036939",
+      "checkedAt": "2026-12-01",
+      "scope": "크루켄베르크 종양: 반지세포형, 젊은 여성에서 더 흔함, 위절제 후 초음파·CT 추적 권고"
+    },
+    "jgc-2011-metachronous-ovarian": {
+      "title": "Journal of Gastric Cancer (2011) · Metachronous Ovarian Metastases Following Resection of Gastric Cancer",
+      "url": "https://synapse.koreamed.org/articles/1076826",
+      "checkedAt": "2026-12-01",
+      "scope": "한국에서 위암의 난소 전이가 드물지 않음"
+    },
+    "bmcgastro-2016-young-gc": {
+      "title": "BMC Gastroenterology (2016) · Clinical features of young-age gastric cancer",
+      "url": "https://link.springer.com/doi/10.1186/s12876-016-0528-y",
+      "checkedAt": "2026-12-01",
+      "scope": "젊은 연령 위암에서 진행 위암 비율이 상대적으로 높음"
     }
   },
   "editorialApproval": {
