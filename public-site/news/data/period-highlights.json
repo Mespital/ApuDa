@@ -1,7 +1,7 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-01T09:04:46.682312+09:00",
-  "as_of": "2026-12-01T09:00:00+09:00",
+  "generated_at": "2026-12-02T09:04:49.389205+09:00",
+  "as_of": "2026-12-02T09:00:00+09:00",
   "periods": {
     "today": {
       "label": "오늘",
@@ -9,229 +9,169 @@
       "items": [
         {
           "rank": 1,
-          "canonical_issue": "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비 - 메디파나뉴스",
-          "title": "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비",
+          "canonical_issue": "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡 - 메디파나뉴스",
+          "title": "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
           "category": [
+            "정책",
             "급여",
             "약가",
-            "복지부",
-            "허가"
+            "허가",
+            "투자",
+            "병원"
           ],
           "publishers": [
             "메디파나뉴스"
           ],
-          "published_at": "2026-12-01T06:02:00+09:00",
+          "published_at": "2026-12-01T12:27:39+09:00",
           "published_at_verified": true,
           "summary": [
-            "'칼륨 경쟁적 위산분비 억제제(P-CAB)' 국산 신약 '자큐보(성분명 자스타프라잔)'가 약가유연계약제를 활용해 해외 약가 협상에 대응한다. 인도 첫 해외 허가에 이어 중국 파트너사도 품목허가를 확보한 가운데 국내 표시가격을 조정해 해외 사업 경쟁력을 높이겠다는 전략이다. 30일 보건복지부 약제 급여 목",
-            "복사하기 온코닉테라퓨틱스와 '자큐보' 합성사진 '칼륨 경쟁적 위산분비 억제제(P-CAB)' 국산 신약 '자큐보(성분명 자스타프라잔)'가 약가유연계약제를 활용해 해외 약가 협상에 대응한다.",
-            "인도 첫 해외 허가에 이어 중국 파트너사도 품목허가를 확보한 가운데 국내 표시가격을 조정해 해외 사업 경쟁력을 높이겠다는 전략이다."
+            "국내 임상시험 경쟁력을 단순 수행 역량에서 연구 주도권으로 발전시켜야 한다는 제언이 나왔다. 글로벌 R&D 투자 유치와 신약 접근성 확대는 물론 국내 제약바이오산업 경쟁력 강화로 이어질 수 있도록 연구 지원부터 허가·급여·약가까지 아우르는 정책적 뒷받침이 필요하다는 설명이다. 임상 수행 강국, 연구 주도",
+            "복사하기 이형기 서울대병원 교수, 오성일 복지부 제약바이오산업과장, 이혜영 한국BMS제약 대표.",
+            "사진=조후현 기자 국내 임상시험 경쟁력을 단순 수행 역량에서 연구 주도권으로 발전시켜야 한다는 제언이 나왔다."
           ],
           "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
           "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=422989"
+            "https://www.medipana.com/news/articleView.html?idxno=423051"
           ],
           "source_links": [
             {
               "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=422989"
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423051"
             }
           ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202611/422989_331207_4134.png",
-          "score": 93,
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423051_331279_1334.jpg",
+          "score": 121,
           "oncology": null
         },
         {
           "rank": 2,
-          "canonical_issue": "림카토·하임파지 12월 급여 등재...리툭시맙 1차 치료 급여 확대 - 의학신문",
-          "title": "림카토·하임파지 12월 급여 등재...리툭시맙 1차 치료 급여 확대",
+          "canonical_issue": "급여 5개월 만에 두 번째 약가 인하…브리바라세탐 경쟁 가열 - 메디파나뉴스",
+          "title": "급여 5개월 만에 두 번째 약가 인하…브리바라세탐 경쟁 가열",
           "category": [
             "급여",
-            "허가"
-          ],
-          "publishers": [
-            "의학신문"
-          ],
-          "published_at": "2026-11-30T12:00:00+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "[의학신문·일간보사=이재원 기자] 국내에서 개발된 CAR-T(키메라 항원 수용체 T세포) 치료제 림카토가 12월 1일부터 건강보험에 등재된다. 허가·평가·협상 병",
-            "[의학신문·일간보사=이재원 기자] 국내에서 개발된 CAR-T(키메라 항원 수용체 T세포) 치료제 림카토가 12월 1일부터 건강보험에 등재된다.",
-            "허가·평가·협상 병행 시범사업을 통해 식품의약품안전처 허가 이후 제약사 자료 보완 기간을 제외하고 174일 만에 급여 적용 절차를 마쳤다."
-          ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
-          "source_urls": [
-            "https://www.bosa.co.kr/news/articleView.html?idxno=3017616"
-          ],
-          "source_links": [
-            {
-              "publisher": "의학신문",
-              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017616"
-            }
-          ],
-          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017616_418458_64.jpg",
-          "score": 70,
-          "oncology": {
-            "is_oncology": true,
-            "cancer_types": [
-              "림프종"
-            ],
-            "drug_generic": [],
-            "drug_brand": [],
-            "targets": [],
-            "mechanism": [
-              "CAR-T"
-            ],
-            "biomarkers": [],
-            "trial_name": null,
-            "phase": null,
-            "line_of_therapy": null,
-            "endpoints": {
-              "orr": null,
-              "pfs": null,
-              "os": null,
-              "hr": null,
-              "grade3plus_ae": null
-            },
-            "approval_status": "허가 관련",
-            "reimbursement_status": "급여 관련",
-            "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-            "patient_relevance_score": 78,
-            "patient_relevance_labels": [
-              "급여·접근성",
-              "허가",
-              "지원제도"
-            ],
-            "industry_summary": null
-          }
-        },
-        {
-          "rank": 3,
-          "canonical_issue": "임강섭 전 복지부 제약바이오산업과장, 김·장 법률사무소 합류 - 메디파나뉴스",
-          "title": "임강섭 전 복지부 제약바이오산업과장, 김·장 법률사무소 합류",
-          "category": [
-            "정책",
-            "복지부"
+            "약가",
+            "합병",
+            "병원"
           ],
           "publishers": [
             "메디파나뉴스"
           ],
-          "published_at": "2026-12-01T06:00:00+09:00",
+          "published_at": "2026-12-02T06:03:00+09:00",
           "published_at_verified": true,
           "summary": [
-            "보건복지부에서 제약바이오산업 육성정책을 이끌었던 임강섭 전 제약바이오산업과장(1980년생·행시 49회)이 김·장 법률사무소에 합류한다. 지난 7월 명예퇴직한 이후 약 4개월 만이다. 30일 업계에 따르면, 임 전 과장은 이달 1일(오늘)부터 김·장 법률사무소 고문위원으로 활동을 시작한다. 앞서 임 전 과",
-            "복사하기 지난 4월 1일 열린 '메디파나뉴스 창간 20주년 기념 심포지엄'에서 임강섭 당시 보건복지부 제약바이오산업과 과장이 연사로 나와 '한국제약바이오 혁신적 산업 발전을 위한 제도 지원'을 발표하고 있다.",
-            "사진=메디파나뉴스 보건복지부에서 제약바이오산업 육성정책을 이끌었던 임강섭 전 제약바이오산업과장(1980년생·행시 49회)이 김·장 법률사무소에 합류한다."
+            "뇌전증 치료제 브리바라세탐 성분 의약품의 건강보험 급여 적용 5개월 만에 두 번째 자진 약가 인하 사례가 나오면서 제품 간 경쟁이 가열되고 있다. 지난 9월 삼진제약에 이어 이달 종근당도 약가를 낮췄다. 명인제약과 종근당이 시장 선두권을 형성한 가운데 동일한 약가로 출발한 제품 간 가격 차이가 벌어지고 ",
+            "복사하기 사진=AI생성 이미지 뇌전증 치료제 브리바라세탐 성분 의약품의 건강보험 급여 적용 5개월 만에 두 번째 자진 약가 인하 사례가 나오면서 제품 간 경쟁이 가열되고 있다.",
+            "지난 9월 삼진제약에 이어 이달 종근당도 약가를 낮췄다."
           ],
-          "importance": "기사에서 사업개발·투자 변화가 함께 확인돼 기업 포트폴리오와 경쟁구도 영향을 살펴볼 필요가 있습니다.",
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
           "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=422980"
+            "https://www.medipana.com/news/articleView.html?idxno=423110"
           ],
           "source_links": [
             {
               "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=422980"
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423110"
             }
           ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202611/422980_331198_4125.jpg",
-          "score": 65,
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423110_331345_1810.png",
+          "score": 72,
+          "oncology": null
+        },
+        {
+          "rank": 3,
+          "canonical_issue": "2조원 넘은 비만약 시장…DUR 안전관리의 '사각지대' - 메디파나뉴스",
+          "title": "2조원 넘은 비만약 시장…DUR 안전관리의 '사각지대'",
+          "category": [
+            "급여",
+            "공급"
+          ],
+          "publishers": [
+            "메디파나뉴스"
+          ],
+          "published_at": "2026-12-02T06:02:00+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "GLP-1 계열 비만치료제의 국내 공급액이 올해 들어 2조원을 넘어선 가운데, 의약품 유통부터 처방·조제에 이르는 안전관리 체계도 강화될 전망이다. 건강보험심사평가원은 비만치료제의 공급 현황을 지속적으로 모니터링하는 한편, 의약품안전사용서비스(DUR)를 활용한 처방 사유 확인과 의료기관 사후관리 방안을 ",
+            "복사하기 (왼쪽부터) 건강보험심사평가원 정설희 의약품관리종합정보센터장, 임상희 DUR관리실장.",
+            "심평원은 GLP-1 계열 비만치료제 시장 확대에 대응해 유통 현황 모니터링과 적정 처방을 위한 안전관리를 강화할 계획이다."
+          ],
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "source_urls": [
+            "https://www.medipana.com/news/articleView.html?idxno=423066"
+          ],
+          "source_links": [
+            {
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423066"
+            }
+          ],
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423066_331297_4952.jpg",
+          "score": 50,
           "oncology": null
         },
         {
           "rank": 4,
-          "canonical_issue": "내일부터 국산 CAR-T 신약 '림카토' 건보 적용…허가-급여 174일 소요 - 약사공론",
-          "title": "내일부터 국산 CAR-T 신약 '림카토' 건보 적용…허가-급여 174일 소요",
+          "canonical_issue": "[해설] 신속심사 허가품목 절반이 신약…GIFT의 산업적 가치는 - 메디파나뉴스",
+          "title": "[해설] 신속심사 허가품목 절반이 신약…GIFT의 산업적 가치는",
           "category": [
-            "급여",
-            "허가"
+            "허가",
+            "공급"
           ],
           "publishers": [
-            "약사공론"
+            "메디파나뉴스"
           ],
-          "published_at": "2026-11-30T12:03:00+09:00",
+          "published_at": "2026-12-02T05:50:00+09:00",
           "published_at_verified": true,
           "summary": [
-            "12월 1일부터 국내 개발 CAR-T 항암신약 림카토주와 중증 A형·B형 혈우병 치료제 하임파지프리필드펜주에 건강보험 급여가 신규 적용된다.시신경척수염 범주질환",
-            "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
-            "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+            "중증·희귀질환 치료제의 국내 도입을 앞당기기 위해 마련된 글로벌 혁신의료제품 신속심사(GIFT) 제도가 국내 제약바이오기업의 연구개발 성과를 사업화로 연결하는 규제지원 수단으로도 주목받고 있다. 제도 시행 초기에는 치료 대안이 부족한 환자에게 새로운 의약품을 신속하게 공급하는 데 관심이 집중됐으나, 최근",
+            "복사하기 AI 생성 이미지 중증·희귀질환 치료제의 국내 도입을 앞당기기 위해 마련된 글로벌 혁신의료제품 신속심사(GIFT) 제도가 국내 제약바이오기업의 연구개발 성과를 사업화로 연결하는 규제지원 수단으로도 주목받고 있다.",
+            "제도 시행 초기에는 치료 대안이 부족한 환자에게 새로운 의약품을 신속하게 공급하는 데 관심이 집중됐으나, 최근 허가 품목의 구성을 살펴보면 신약과 첨단바이오의약품 등으로 지원 성과가 다양해지고 있다."
           ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
           "source_urls": [
-            "https://www.kpanews.co.kr/news/articleView.html?idxno=550271"
+            "https://www.medipana.com/news/articleView.html?idxno=423108"
           ],
           "source_links": [
             {
-              "publisher": "약사공론",
-              "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550271"
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423108"
             }
           ],
-          "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202611/550271_454287_1826.png",
-          "score": 59,
-          "oncology": {
-            "is_oncology": true,
-            "cancer_types": [
-              "림프종"
-            ],
-            "drug_generic": [],
-            "drug_brand": [],
-            "targets": [],
-            "mechanism": [
-              "CAR-T"
-            ],
-            "biomarkers": [],
-            "trial_name": null,
-            "phase": null,
-            "line_of_therapy": null,
-            "endpoints": {
-              "orr": null,
-              "pfs": null,
-              "os": null,
-              "hr": null,
-              "grade3plus_ae": null
-            },
-            "approval_status": "허가 관련",
-            "reimbursement_status": "급여 관련",
-            "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-            "patient_relevance_score": 72,
-            "patient_relevance_labels": [
-              "급여·접근성",
-              "허가",
-              "임상결과"
-            ],
-            "industry_summary": null
-          }
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423108_331341_3914.jpg",
+          "score": 46,
+          "oncology": null
         },
         {
           "rank": 5,
-          "canonical_issue": "약국당 월평균 1666건 청구…울산 세종 '최다' - 약사공론",
-          "title": "약국당 월평균 1666건 청구…울산 세종 '최다'",
+          "canonical_issue": "의료데이터 중심병원, 데이터 제공 넘어 AI 개발·실증 거점으로 - 의학신문",
+          "title": "의료데이터 중심병원, 데이터 제공 넘어 AI 개발·실증 거점으로",
           "category": [
-            "급여",
-            "수가",
-            "약국"
+            "정책",
+            "병원",
+            "ai"
           ],
           "publishers": [
-            "약사공론"
+            "의학신문"
           ],
-          "published_at": "2026-12-01T05:55:00+09:00",
+          "published_at": "2026-12-01T09:30:00+09:00",
           "published_at_verified": true,
           "summary": [
-            "지역별 약국당 월평균 건강보험 급여 청구건수가 최대 639건까지 벌어진 것으로 나타났다. 울산은 약국 한 곳당 월평균 2047건을 기록해 전국에서 가장 많았고,",
-            "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
-            "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+            "[의학신문·일간보사=이재원 기자] 정부의 보건의료데이터 활용 정책이 데이터 구축과 개방을 넘어 의료 인공지능(AI) 기술 개발과 검증, 의료현장 실증을 지원하는",
+            "[의학신문·일간보사=이재원 기자] 정부의 보건의료데이터 활용 정책이 데이터 구축과 개방을 넘어 의료 인공지능(AI) 기술 개발과 검증, 의료현장 실증을 지원하는 방향으로 발전하고 있다.",
+            "지난 2020년부터 의료데이터 중심병원 지원사업을 통해 데이터 표준화와 품질관리 등 활용 기반을 마련해 온 정부는 올해부터 AI 전환(AX)에 초점을 맞춘 3기 사업에 돌입했다."
           ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
           "source_urls": [
-            "https://www.kpanews.co.kr/news/articleView.html?idxno=550320"
+            "https://www.bosa.co.kr/news/articleView.html?idxno=3017742"
           ],
           "source_links": [
             {
-              "publisher": "약사공론",
-              "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550320"
+              "publisher": "의학신문",
+              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017742"
             }
           ],
-          "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202611/550320_454331_2845.png",
-          "score": 57,
+          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3017742_418571_462.png",
+          "score": 45,
           "oncology": null
         }
       ],
@@ -242,8 +182,18 @@
           "change": "5건의 주요 이슈에서 반복적으로 확인",
           "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
           "examples": [
-            "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비",
-            "림카토·하임파지 12월 급여 등재...리툭시맙 1차 치료 급여 확대"
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+            "급여 5개월 만에 두 번째 약가 인하…브리바라세탐 경쟁 가열"
+          ]
+        },
+        {
+          "title": "의료현장",
+          "count": 4,
+          "change": "4건의 주요 이슈에서 반복적으로 확인",
+          "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+          "examples": [
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+            "급여 5개월 만에 두 번째 약가 인하…브리바라세탐 경쟁 가열"
           ]
         },
         {
@@ -252,28 +202,18 @@
           "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
           "examples": [
-            "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비",
-            "림카토·하임파지 12월 급여 등재...리툭시맙 1차 치료 급여 확대"
-          ]
-        },
-        {
-          "title": "항암·정밀의료",
-          "count": 2,
-          "change": "2건의 주요 이슈에서 반복적으로 확인",
-          "implication": "바이오마커·기전 중심 정밀의료 경쟁이 치료전략을 세분화하는 흐름",
-          "examples": [
-            "림카토·하임파지 12월 급여 등재...리툭시맙 1차 치료 급여 확대",
-            "내일부터 국산 CAR-T 신약 '림카토' 건보 적용…허가-급여 174일 소요"
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+            "2조원 넘은 비만약 시장…DUR 안전관리의 '사각지대'"
           ]
         },
         {
           "title": "디지털헬스",
-          "count": 2,
-          "change": "2건의 주요 이슈에서 반복적으로 확인",
+          "count": 3,
+          "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
           "examples": [
-            "내일부터 국산 CAR-T 신약 '림카토' 건보 적용…허가-급여 174일 소요",
-            "약국당 월평균 1666건 청구…울산 세종 '최다'"
+            "급여 5개월 만에 두 번째 약가 인하…브리바라세탐 경쟁 가열",
+            "[해설] 신속심사 허가품목 절반이 신약…GIFT의 산업적 가치는"
           ]
         }
       ]
@@ -282,6 +222,44 @@
       "label": "최근 7일",
       "description": "최근 7일 핵심 이슈",
       "items": [
+        {
+          "rank": 1,
+          "canonical_issue": "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡 - 메디파나뉴스",
+          "title": "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+          "category": [
+            "정책",
+            "급여",
+            "약가",
+            "허가",
+            "투자",
+            "병원"
+          ],
+          "publishers": [
+            "메디파나뉴스"
+          ],
+          "published_at": "2026-12-01T12:27:39+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "국내 임상시험 경쟁력을 단순 수행 역량에서 연구 주도권으로 발전시켜야 한다는 제언이 나왔다. 글로벌 R&D 투자 유치와 신약 접근성 확대는 물론 국내 제약바이오산업 경쟁력 강화로 이어질 수 있도록 연구 지원부터 허가·급여·약가까지 아우르는 정책적 뒷받침이 필요하다는 설명이다. 임상 수행 강국, 연구 주도",
+            "복사하기 이형기 서울대병원 교수, 오성일 복지부 제약바이오산업과장, 이혜영 한국BMS제약 대표.",
+            "사진=조후현 기자 국내 임상시험 경쟁력을 단순 수행 역량에서 연구 주도권으로 발전시켜야 한다는 제언이 나왔다."
+          ],
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "source_urls": [
+            "https://www.medipana.com/news/articleView.html?idxno=423051"
+          ],
+          "source_links": [
+            {
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423051"
+            }
+          ],
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423051_331279_1334.jpg",
+          "score": 121,
+          "oncology": null,
+          "report_date": "2026-12-02",
+          "period_rank": 1
+        },
         {
           "rank": 1,
           "canonical_issue": "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비 - 메디파나뉴스",
@@ -316,7 +294,7 @@
           "score": 93,
           "oncology": null,
           "report_date": "2026-12-01",
-          "period_rank": 1
+          "period_rank": 2
         },
         {
           "rank": 1,
@@ -351,7 +329,7 @@
           "score": 76,
           "oncology": null,
           "report_date": "2026-11-30",
-          "period_rank": 2
+          "period_rank": 3
         },
         {
           "rank": 1,
@@ -387,7 +365,7 @@
           "score": 77,
           "oncology": null,
           "report_date": "2026-11-26",
-          "period_rank": 3
+          "period_rank": 4
         },
         {
           "rank": 1,
@@ -421,72 +399,6 @@
           "score": 66,
           "oncology": null,
           "report_date": "2026-11-28",
-          "period_rank": 4
-        },
-        {
-          "rank": 2,
-          "canonical_issue": "림카토·하임파지 12월 급여 등재...리툭시맙 1차 치료 급여 확대 - 의학신문",
-          "title": "림카토·하임파지 12월 급여 등재...리툭시맙 1차 치료 급여 확대",
-          "category": [
-            "급여",
-            "허가"
-          ],
-          "publishers": [
-            "의학신문"
-          ],
-          "published_at": "2026-11-30T12:00:00+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "[의학신문·일간보사=이재원 기자] 국내에서 개발된 CAR-T(키메라 항원 수용체 T세포) 치료제 림카토가 12월 1일부터 건강보험에 등재된다. 허가·평가·협상 병",
-            "[의학신문·일간보사=이재원 기자] 국내에서 개발된 CAR-T(키메라 항원 수용체 T세포) 치료제 림카토가 12월 1일부터 건강보험에 등재된다.",
-            "허가·평가·협상 병행 시범사업을 통해 식품의약품안전처 허가 이후 제약사 자료 보완 기간을 제외하고 174일 만에 급여 적용 절차를 마쳤다."
-          ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
-          "source_urls": [
-            "https://www.bosa.co.kr/news/articleView.html?idxno=3017616"
-          ],
-          "source_links": [
-            {
-              "publisher": "의학신문",
-              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017616"
-            }
-          ],
-          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017616_418458_64.jpg",
-          "score": 70,
-          "oncology": {
-            "is_oncology": true,
-            "cancer_types": [
-              "림프종"
-            ],
-            "drug_generic": [],
-            "drug_brand": [],
-            "targets": [],
-            "mechanism": [
-              "CAR-T"
-            ],
-            "biomarkers": [],
-            "trial_name": null,
-            "phase": null,
-            "line_of_therapy": null,
-            "endpoints": {
-              "orr": null,
-              "pfs": null,
-              "os": null,
-              "hr": null,
-              "grade3plus_ae": null
-            },
-            "approval_status": "허가 관련",
-            "reimbursement_status": "급여 관련",
-            "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-            "patient_relevance_score": 78,
-            "patient_relevance_labels": [
-              "급여·접근성",
-              "허가",
-              "지원제도"
-            ],
-            "industry_summary": null
-          },
-          "report_date": "2026-12-01",
           "period_rank": 5
         }
       ],
@@ -497,8 +409,8 @@
           "change": "5건의 주요 이슈에서 반복적으로 확인",
           "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
           "examples": [
-            "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비",
-            "의료현안, 6개월간 104건…숫자로 본 의협의 대응 전략"
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+            "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비"
           ]
         },
         {
@@ -507,25 +419,27 @@
           "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
           "examples": [
-            "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비",
-            "약가제 개편 후 개량신약 가산 연장 첫 적용…R&D 유인 주목"
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+            "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비"
           ]
         },
         {
           "title": "투자·사업개발",
-          "count": 1,
-          "change": "1건의 주요 이슈에서 반복적으로 확인",
+          "count": 2,
+          "change": "2건의 주요 이슈에서 반복적으로 확인",
           "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
           "examples": [
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
             "약가제 개편 후 개량신약 가산 연장 첫 적용…R&D 유인 주목"
           ]
         },
         {
           "title": "의료현장",
-          "count": 1,
-          "change": "1건의 주요 이슈에서 반복적으로 확인",
+          "count": 2,
+          "change": "2건의 주요 이슈에서 반복적으로 확인",
           "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
           "examples": [
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
             "의료현안, 6개월간 104건…숫자로 본 의협의 대응 전략"
           ]
         }
@@ -535,6 +449,44 @@
       "label": "최근 30일",
       "description": "최근 30일 핵심 이슈",
       "items": [
+        {
+          "rank": 1,
+          "canonical_issue": "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡 - 메디파나뉴스",
+          "title": "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+          "category": [
+            "정책",
+            "급여",
+            "약가",
+            "허가",
+            "투자",
+            "병원"
+          ],
+          "publishers": [
+            "메디파나뉴스"
+          ],
+          "published_at": "2026-12-01T12:27:39+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "국내 임상시험 경쟁력을 단순 수행 역량에서 연구 주도권으로 발전시켜야 한다는 제언이 나왔다. 글로벌 R&D 투자 유치와 신약 접근성 확대는 물론 국내 제약바이오산업 경쟁력 강화로 이어질 수 있도록 연구 지원부터 허가·급여·약가까지 아우르는 정책적 뒷받침이 필요하다는 설명이다. 임상 수행 강국, 연구 주도",
+            "복사하기 이형기 서울대병원 교수, 오성일 복지부 제약바이오산업과장, 이혜영 한국BMS제약 대표.",
+            "사진=조후현 기자 국내 임상시험 경쟁력을 단순 수행 역량에서 연구 주도권으로 발전시켜야 한다는 제언이 나왔다."
+          ],
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "source_urls": [
+            "https://www.medipana.com/news/articleView.html?idxno=423051"
+          ],
+          "source_links": [
+            {
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423051"
+            }
+          ],
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423051_331279_1334.jpg",
+          "score": 121,
+          "oncology": null,
+          "report_date": "2026-12-02",
+          "period_rank": 1
+        },
         {
           "rank": 1,
           "canonical_issue": "큐로셀 '림카토', 급여가격 2.8억 확정…내달부터 건보 적용 - 메디파나뉴스",
@@ -602,7 +554,7 @@
             "industry_summary": null
           },
           "report_date": "2026-11-21",
-          "period_rank": 1
+          "period_rank": 2
         },
         {
           "rank": 1,
@@ -638,7 +590,7 @@
           "score": 93,
           "oncology": null,
           "report_date": "2026-12-01",
-          "period_rank": 2
+          "period_rank": 3
         },
         {
           "rank": 1,
@@ -673,7 +625,7 @@
           "score": 76,
           "oncology": null,
           "report_date": "2026-11-30",
-          "period_rank": 3
+          "period_rank": 4
         },
         {
           "rank": 1,
@@ -709,7 +661,7 @@
           "score": 77,
           "oncology": null,
           "report_date": "2026-11-26",
-          "period_rank": 4
+          "period_rank": 5
         },
         {
           "rank": 1,
@@ -745,40 +697,6 @@
           "score": 79,
           "oncology": null,
           "report_date": "2026-11-24",
-          "period_rank": 5
-        },
-        {
-          "rank": 1,
-          "canonical_issue": "비대면진료 수가, 30% 가산 없애고 야간·공휴일 가산 적용 - 약사공론",
-          "title": "비대면진료 수가, 30% 가산 없애고 야간·공휴일 가산 적용",
-          "category": [
-            "수가",
-            "복지부"
-          ],
-          "publishers": [
-            "약사공론"
-          ],
-          "published_at": "2026-11-27T16:27:00+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "보건복지부가 비대면 진료 제도화에 맞춰 기존 시범사업에서 적용하던 일률적인 30% 가산을 폐지하고, 대면 진찰료 체계에 적용하는 야간·공휴일·토요일·소아 가산 등",
-            "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
-            "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
-          ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
-          "source_urls": [
-            "https://www.kpanews.co.kr/news/articleView.html?idxno=550060"
-          ],
-          "source_links": [
-            {
-              "publisher": "약사공론",
-              "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550060"
-            }
-          ],
-          "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202611/550060_454084_959.jpg",
-          "score": 66,
-          "oncology": null,
-          "report_date": "2026-11-28",
           "period_rank": 6
         }
       ],
@@ -789,28 +707,38 @@
           "change": "5건의 주요 이슈에서 반복적으로 확인",
           "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
           "examples": [
-            "큐로셀 '림카토', 급여가격 2.8억 확정…내달부터 건보 적용",
-            "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비"
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+            "큐로셀 '림카토', 급여가격 2.8억 확정…내달부터 건보 적용"
           ]
         },
         {
           "title": "신약·임상",
-          "count": 3,
-          "change": "3건의 주요 이슈에서 반복적으로 확인",
+          "count": 4,
+          "change": "4건의 주요 이슈에서 반복적으로 확인",
           "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
           "examples": [
-            "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비",
-            "약가제 개편 후 개량신약 가산 연장 첫 적용…R&D 유인 주목"
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+            "'자큐보' 표시가 4000원으로 상향…中 시장 공략 채비"
           ]
         },
         {
           "title": "의료현장",
-          "count": 2,
-          "change": "2건의 주요 이슈에서 반복적으로 확인",
+          "count": 3,
+          "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
           "examples": [
-            "의료현안, 6개월간 104건…숫자로 본 의협의 대응 전략",
-            "아리바이오 \"'AR1001', 내년 하반기 美 허가 신청\""
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+            "의료현안, 6개월간 104건…숫자로 본 의협의 대응 전략"
+          ]
+        },
+        {
+          "title": "투자·사업개발",
+          "count": 2,
+          "change": "2건의 주요 이슈에서 반복적으로 확인",
+          "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
+          "examples": [
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
+            "약가제 개편 후 개량신약 가산 연장 첫 적용…R&D 유인 주목"
           ]
         },
         {
@@ -820,15 +748,6 @@
           "implication": "바이오마커·기전 중심 정밀의료 경쟁이 치료전략을 세분화하는 흐름",
           "examples": [
             "큐로셀 '림카토', 급여가격 2.8억 확정…내달부터 건보 적용"
-          ]
-        },
-        {
-          "title": "투자·사업개발",
-          "count": 1,
-          "change": "1건의 주요 이슈에서 반복적으로 확인",
-          "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
-          "examples": [
-            "약가제 개편 후 개량신약 가산 연장 첫 적용…R&D 유인 주목"
           ]
         }
       ]
