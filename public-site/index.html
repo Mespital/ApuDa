@@ -787,7 +787,7 @@
     <p class="qs-family-note">일반 질환이 걱정되거나 반려동물이 아프다면 <a href="/family/">ApuDa 패밀리 사이트</a>에서 확인하세요.</p>
   </div>
 </section>
-<button type="button" id="qsReopen" hidden aria-controls="qsSheet">지금 나는? ▾</button>
+<button type="button" id="qsReopen" hidden aria-controls="qsSheet" aria-expanded="false">지금 나는? ▴</button>
 
 <div id="curtain"><div><b>ApuDa</b><small>아프지만, 다행이다.</small></div></div>
 
@@ -1612,7 +1612,7 @@
   .qs-foot .qs-fam{color:var(--muted);font-size:13px}
   #qsSheet .qs-family-note{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#eef5ff;color:#344d66;font-size:12.5px;line-height:1.55;text-align:center}
   #qsSheet .qs-family-note a{color:#0d5cfe;font-weight:800;text-decoration:underline;text-underline-offset:2px}
-  #qsReopen{position:fixed;z-index:64;top:max(10px,env(safe-area-inset-top));left:10px;min-height:40px;padding:0 14px;
+  #qsReopen{position:fixed;z-index:64;bottom:calc(14px + env(safe-area-inset-bottom));left:14px;min-height:44px;padding:0 14px;
     border:1px solid rgba(36,107,254,.4);border-radius:999px;background:rgba(255,255,255,.92);color:var(--blue);
     font-size:13px;font-weight:900;box-shadow:0 8px 22px rgba(16,42,67,.1)}
   #qsReopen[hidden]{display:none}
@@ -1645,31 +1645,83 @@
 <script>
 (function(){
   var sheet=document.getElementById('qsSheet'), reopen=document.getElementById('qsReopen'),
-      close=document.getElementById('qsClose'), dismissX=document.getElementById('qsDismissX'), mq=matchMedia('(max-width:1099px)'), KEY='apuda_qs_closed';
+      close=document.getElementById('qsClose'), dismissX=document.getElementById('qsDismissX'), mq=matchMedia('(max-width:1099px)');
+  var KEY='apuda_qs_closed', firstTimer, collapseTimer, offered=false;
+
   function setOpen(on){
-    if(!sheet) return;
+    on=on && mq.matches && !document.body.classList.contains('open');
     sheet.hidden=!on; reopen.hidden=on || !mq.matches;
     reopen.setAttribute('aria-expanded',String(on));
     document.body.classList.toggle('qs-on',on);
   }
-  function dismissed(){ try{return sessionStorage.getItem(KEY)==='1';}catch(e){return false;} }
-  function dismiss(){ try{sessionStorage.setItem(KEY,'1');}catch(e){} setOpen(false); }
+  function wasOffered(){
+    try{return offered || sessionStorage.getItem(KEY)==='1';}catch(e){return offered;}
+  }
+  function remember(){
+    offered=true;
+    clearTimeout(firstTimer);
+    try{sessionStorage.setItem(KEY,'1');}catch(e){}
+  }
+  function keepOpen(){ clearTimeout(collapseTimer); }
+  function dismiss(restoreFocus){
+    remember();
+    keepOpen();
+    setOpen(false);
+    if(restoreFocus && mq.matches && !document.body.classList.contains('open')) reopen.focus({preventScroll:true});
+  }
+  function offerOnce(){
+    clearTimeout(firstTimer);
+    if(!mq.matches || wasOffered()) return;
+    firstTimer=setTimeout(function(){
+      if(!mq.matches || document.hidden || wasOffered()) return;
+      if(document.body.classList.contains('open') || (document.activeElement && document.activeElement!==document.body)){
+        remember();
+        return;
+      }
+      remember();
+      setOpen(true);
+      collapseTimer=setTimeout(function(){ setOpen(false); },9000);
+    },5000);
+  }
   if(sheet){
-    if(mq.matches) setTimeout(function(){ if(!document.body.classList.contains('open')) setOpen(!dismissed()); else reopen.hidden=false; },5000);
-    close.addEventListener('click',dismiss);
-    if(dismissX) dismissX.addEventListener('click',dismiss);
-    reopen.addEventListener('click',function(){ setOpen(true); });
-    sheet.addEventListener('keydown',function(e){ if(e.key==='Escape') dismiss(); });
-    mq.addEventListener && mq.addEventListener('change',function(){ if(!mq.matches){ document.body.classList.remove('qs-on'); reopen.hidden=true; } });
+    setOpen(false);
+    offerOnce();
+    close.addEventListener('click',function(){ dismiss(true); });
+    if(dismissX) dismissX.addEventListener('click',function(){ dismiss(true); });
+    reopen.addEventListener('click',function(){
+      remember();
+      setOpen(true);
+      if(!sheet.hidden) (dismissX || close).focus({preventScroll:true});
+    });
+    sheet.addEventListener('pointerdown',keepOpen);
+    sheet.addEventListener('focusin',keepOpen);
+    sheet.addEventListener('wheel',keepOpen,{passive:true});
+    // A real mouse can hover while reading; touch only counts once the panel is used.
+    sheet.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') keepOpen(); });
+    sheet.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); dismiss(true); }
+    });
+    new MutationObserver(function(){
+      if(mq.matches && (!sheet.hidden || !wasOffered()) && document.body.classList.contains('open')) dismiss(false);
+    }).observe(document.body,{attributes:true,attributeFilter:['class']});
+    document.addEventListener('visibilitychange',function(){
+      if(!document.hidden && sheet.hidden) offerOnce();
+    });
+    mq.addEventListener && mq.addEventListener('change',function(){
+      clearTimeout(firstTimer);
+      keepOpen();
+      setOpen(false);
+      offerOnce();
+    });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-qs]'),function(a){
     a.addEventListener('click',function(){
-      if(sheet && !sheet.hidden) dismiss();
+      if(sheet && !sheet.hidden) dismiss(false);
       try{ if(window.gtag) gtag('event','home_situation_click',{situation:a.dataset.qs}); }catch(e){}
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.qs-fam'),function(b){
-    b.addEventListener('click',function(e){ e.stopPropagation(); var f=document.getElementById('famBtn'); if(f) f.click(); });
+    b.addEventListener('click',function(e){ e.stopPropagation(); if(sheet && sheet.contains(b)) dismiss(false); var f=document.getElementById('famBtn'); if(f) f.click(); });
   });
 })();
 </script>
