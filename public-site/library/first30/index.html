@@ -67,7 +67,7 @@ h1{font-size:clamp(36px,4vw,56px);line-height:1.21;letter-spacing:-.045em;margin
 <p>처음 진단받은 환자와 보호자를 위해 30개 암종의 기본 흐름을 6면씩 정리했습니다. 표지를 누르면 핵심안내·MINI 책자·FAQ·영상을 한 번에 고를 수 있습니다.</p>
 <div class="chips"><span class="chip">30종 무료 열람</span><span class="chip">암종별 6면 · 총 180면</span>
 <span class="chip">A4 인쇄 · PDF로 저장</span><span class="chip">로그인 불필요</span></div></div></section>
-<main id="catalog" class="container content"><div class="toolbar"><input class="search" id="query" type="search" placeholder="암종 검색 — 예: 유방암, 폐암, 림프종" aria-label="암종 검색">
+<main id="catalog" class="container content"><div class="toolbar"><input class="search" id="query" type="search" placeholder="예: 폐암, 교모세포종" aria-label="진단서에 적힌 암 이름을 입력하세요">
 <div class="filters" role="group" aria-label="암종 분류 필터">
 <button type="button" data-group="all" aria-pressed="true">전체 30종</button>
 <button type="button" data-group="solid" aria-pressed="false">고형암 23종</button>
@@ -80,15 +80,19 @@ h1{font-size:clamp(36px,4vw,56px);line-height:1.21;letter-spacing:-.045em;margin
 검사·치료·약물 변경은 반드시 담당 의료진과 상의하세요.</p>
 </aside>
 </main><footer class="footer"><div class="container">© ApuDa 아프다 · 환자교육용 정보 · 최종 원고 AI 사전점검 2026-10-30</div></footer>
-<script src="/assets/apuda-first30-catalog.js?v=20261102-faq30"></script>
+<script src="/assets/apuda-first30-catalog.js?v=20261203-diagnosis"></script>
 <script src="/assets/apuda-cancer-videos.js?v=20261122-esophageal-sarcoma-video"></script>
 <script src="/assets/apuda-video-dialog.js?v=20261122-esophageal-sarcoma-video"></script>
-<script src="/assets/apuda-book-choice.js?v=20261108d"></script>
+<script src="/assets/apuda-book-choice.js?v=20261203-first-guide"></script>
 <script>(function(){
 var input=document.getElementById('query'),buttons=Array.from(document.querySelectorAll('.filters button[data-group]')),
  cards=Array.from(document.querySelectorAll('.book')),count=document.getElementById('count'),empty=document.getElementById('empty'),selected='all';
-function update(){var q=input.value.trim().toLocaleLowerCase('ko'),shown=0;
-cards.forEach(function(card){var ok=(selected==='all'||card.dataset.group===selected)&&card.dataset.name.toLocaleLowerCase('ko').includes(q);
+function update(){var q=input.value,shown=0,catalog=window.ApuDaFirst30Catalog;
+cards.forEach(function(card){var name=card.dataset.name,slug=card.dataset.slug;
+var match=catalog&&catalog.matches?catalog.matches(slug,name,q):name.toLocaleLowerCase('ko').includes(q.trim().toLocaleLowerCase('ko'));
+var ok=(selected==='all'||card.dataset.group===selected)&&match;
+var caption=card.querySelector('.cta');
+if(caption)caption.textContent=(catalog&&catalog.scopeLabel&&catalog.scopeLabel(slug,q))||'자료 보기 →';
 card.hidden=!ok;if(ok)shown++;});
 count.textContent=shown+'권 표시 중';empty.style.display=shown?'none':'block';}
 buttons.forEach(function(button){button.addEventListener('click',function(){selected=button.dataset.group;

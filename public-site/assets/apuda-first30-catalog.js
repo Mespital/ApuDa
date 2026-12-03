@@ -307,6 +307,24 @@
   var bySlug=Object.create(null);
   books.forEach(function(book){Object.freeze(book);bySlug[book.slug]=book;});
   function get(value){var slug=String(value||'').trim().toLowerCase();if(slug==='pancreatic')slug='pancreas';return bySlug[slug]||null;}
-  global.ApuDaFirst30Catalog=Object.freeze({books:Object.freeze(books),get:get});
+  // Search aliases aid navigation only; a broader guide is not an equivalent diagnosis.
+  var aliases={
+    brain:['교모세포종','glioblastoma','gbm'],
+    myeloma:['다발골수종','multiple myeloma'],
+    aml:['AML'],
+    all:['ALL','급성림프구성백혈병'],
+    cml:['CML'],
+    pcnsl:['PCNSL']
+  };
+  function normalize(value){return String(value==null?'':value).normalize('NFKC').toLocaleLowerCase('ko').replace(/[\s\-·]/g,'');}
+  function aliasMatch(slug,q){return (aliases[slug]||[]).some(function(alias){return normalize(alias)===q;});}
+  function matches(slug,name,query){
+    var q=normalize(query);
+    return !q||normalize(name).includes(q)||aliasMatch(slug,q);
+  }
+  function scopeLabel(slug,query){
+    return slug==='brain'&&aliasMatch(slug,normalize(query))?'교모세포종을 포함한 성인 악성 뇌종양 안내':'';
+  }
+  global.ApuDaFirst30Catalog=Object.freeze({books:Object.freeze(books),get:get,matches:matches,scopeLabel:scopeLabel});
 })(window);
 

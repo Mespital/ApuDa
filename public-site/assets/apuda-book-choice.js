@@ -73,7 +73,7 @@
 
     var guide = item('1', name + ' 진단 첫 30일 핵심안내',
       '6면 무료 열람 · A4 인쇄·PDF 저장 가능',
-      '<a class="primary" href="' + esc(book.href) + '">📖 읽기</a>');
+      '<a class="primary" href="' + esc(book.href) + '">첫 30일 안내 읽기</a>');
 
     var mini = book.hasMini
       ? item('2', name + ' 진단 첫 30일 MINI 책자', '앞부분 미리보기 · 전체 PDF 무료 다운로드',
@@ -103,6 +103,7 @@
       '<div class="bc-head"><div class="bc-cover"><img src="' + esc(book.cover) + '" alt="' + name + ' 암 진단 첫 30일 표지" width="700" height="993"></div>' +
       '<div><span class="bc-kicker">ApuDa 암 진단 첫 30일 · Vol. ' + vol + '</span><h3 id="bcTitle">' + name + '</h3>' +
       '<p>' + esc(INTRO[slug] || (book.name + ' 진단 직후 확인할 검사·병기·치료 흐름과 진료실 질문을 단계별로 정리했습니다.')) + '</p>' +
+      (slug === 'brain' ? '<p><strong>교모세포종을 포함한 성인 악성 뇌종양 안내입니다.</strong></p>' : '') +
       '<div class="bc-tags">' + tags(book).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div></div>' +
       '<div class="bc-list">' + guide + mini + faq + full + '</div>' + video +
       '<p class="bc-note">모든 자료는 무료이며 로그인 없이 이용할 수 있어요. 환자교육용 정보이며, 검사·치료 결정은 담당 의료진과 상의하세요.</p>' +
