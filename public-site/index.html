@@ -594,6 +594,12 @@
   .book-shelf-search{display:flex;align-items:center;gap:10px;margin:0 0 14px}
   .book-shelf-search input{min-width:0;flex:1;min-height:44px;padding:10px 12px;border:1px solid #C9D9EB;border-radius:12px;background:#fff;color:var(--navy);font:inherit;font-size:14px}
   .book-shelf-search span{flex:0 0 auto;color:var(--muted);font-size:13px;font-weight:800}
+  .book-shelf-finder--first{margin:10px 0 4px}
+  .book-shelf-finder--first label{display:block;margin:0 0 5px;color:var(--navy);font-size:15px;font-weight:800}
+  .book-shelf-finder--first .book-shelf-search{margin-bottom:5px}
+  .book-shelf-guide[hidden]{display:none!important}
+  .book-shelf-guide{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:4px 0;color:var(--navy);font-size:13px}
+  .book-shelf-guide a{display:inline-flex;align-items:center;min-height:44px;color:#124779;text-decoration:underline;font-weight:800}
   .book-shelf-empty{padding:18px 4px;font-size:14px!important}
   .mini-book[hidden],.book-shelf-empty[hidden]{display:none!important}
   .mini-book-meta{align-items:flex-start}
@@ -653,7 +659,7 @@
         <b id="qsTitle" class="qs-title">지금 나는?</b>
       <div class="qs-grid">
         <a href="/risk/" data-qs="screening"><i aria-hidden="true">🔍</i><span>검진·증상이 걱정돼요</span></a>
-        <a href="/#floor-2" data-qs="diagnosed"><i aria-hidden="true">📘</i><span>막 진단받았어요</span></a>
+        <a href="/library/first30/#catalog" data-qs="diagnosed"><i aria-hidden="true">📘</i><span>막 진단받았어요</span></a>
         <a href="/note/" data-qs="treatment"><i aria-hidden="true">💊</i><span>치료 중이에요</span></a>
         <a href="/about/#caregiver" data-qs="caregiver"><i aria-hidden="true">🤝</i><span>가족을 돌보고 있어요</span></a>
       </div>
@@ -773,7 +779,7 @@
     <p>누르면 필요한 곳으로 바로 안내합니다. 모두 무료, 가입 없이 쓸 수 있어요.</p>
     <div class="qs-grid">
         <a href="/risk/" data-qs="screening"><i aria-hidden="true">🔍</i><span>검진·증상이 걱정돼요</span></a>
-        <a href="/#floor-2" data-qs="diagnosed"><i aria-hidden="true">📘</i><span>막 진단받았어요</span></a>
+        <a href="/library/first30/#catalog" data-qs="diagnosed"><i aria-hidden="true">📘</i><span>막 진단받았어요</span></a>
         <a href="/note/" data-qs="treatment"><i aria-hidden="true">💊</i><span>치료 중이에요</span></a>
         <a href="/about/#caregiver" data-qs="caregiver"><i aria-hidden="true">🤝</i><span>가족을 돌보고 있어요</span></a>
       </div>
@@ -785,10 +791,10 @@
 
 <div id="curtain"><div><b>ApuDa</b><small>아프지만, 다행이다.</small></div></div>
 
-<script src="/assets/apuda-first30-catalog.js?v=20261102-faq30"></script>
+<script src="/assets/apuda-first30-catalog.js?v=20261203-diagnosis"></script>
 <script src="/assets/apuda-cancer-videos.js?v=20261123-sarcoma-melanoma-full-video"></script>
 <script src="/assets/apuda-video-dialog.js?v=20261123-sarcoma-melanoma-full-video"></script>
-<script src="/assets/apuda-book-choice.js?v=20261108d"></script>
+<script src="/assets/apuda-book-choice.js?v=20261203-first-guide"></script>
 <script src="/assets/apuda-building-monitors.js?v=20261018-patient-1"></script>
 <script src="/assets/apuda-building-life.js?v=20261018-patient-1"></script>
 <script src="/assets/apuda-floor-transition.js?v=20261019"></script>
@@ -1316,8 +1322,12 @@
   }
 
 
-  function renderBookShelf(d){
+  function renderBookShelf(d,diagnosed){
     var books=BOOK_CATALOG;
+    var finder='<div class="book-shelf-finder'+(diagnosed?' book-shelf-finder--first':'')+'">'+
+      (diagnosed?'<label id="bookShelfPrompt" tabindex="-1" for="bookShelfSearch">진단서에 적힌 암 이름을 입력하세요</label>':'')+
+      '<div class="book-shelf-search"><input id="bookShelfSearch" type="search" aria-label="진단서에 적힌 암 이름을 입력하세요" placeholder="예: 폐암, 교모세포종"><span id="bookShelfCount" role="status" aria-live="polite">'+books.length+'권</span></div>'+
+      (diagnosed?'<div id="bookShelfGuide" class="book-shelf-guide" hidden><span></span><a>첫 30일 안내 읽기 →</a></div>':'')+'</div>';
     var bookHtml=books.map(function(book,i){
       var name=book.name, slug=book.slug, badge=BOOK_BADGES[slug];
       return '<button type="button" class="mini-book" data-book="'+i+'" data-name="'+esc(name)+'" aria-label="'+esc(name)+' 가이드북 자료 선택">'+
@@ -1325,13 +1335,13 @@
         '<span class="mini-book-meta"><span class="mini-book-vol">'+book.vol+'</span><span class="mini-book-name">'+esc(name)+'</span><span class="mini-book-go">→</span></span>'+
         '<span class="mini-book-tags">'+(window.ApuDaBookChoice?window.ApuDaBookChoice.tags(book).join(' · '):'무료 핵심안내')+'</span></button>';
     }).join('');
-    return '<span class="p-fl"><b>'+d.fl+'</b>'+d.kicker+'</span>'+
+    return '<span class="p-fl"><b>'+d.fl+'</b>'+d.kicker+'</span>'+(diagnosed?finder:'')+
       '<div class="floor2-intro"><div><h2>'+d.title.replace(/\n/g,'&nbsp;<br>')+'</h2><p>'+d.desc+'</p></div>'+
       '<div class="p-stats">'+d.stats.map(statHTML).join('')+'</div></div>'+
       '<div class="floor2-layout">'+
         '<section class="floor2-library"><div class="floor2-library-head"><div><b>암종별 가이드북</b><span>암종별 무료 핵심안내서와 제공되는 MINI·FAQ·영상을 확인하세요. 완전판은 준비 중입니다.</span></div><span>Vol. 01–30</span></div>'+
-        '<div class="book-shelf-search"><input id="bookShelfSearch" type="search" aria-label="안내서 암종 찾기" placeholder="암종 찾기 — 예: 유방암, 난소암"><span id="bookShelfCount" role="status" aria-live="polite">'+books.length+'권</span></div>'+
-        '<div class="mini-series-grid">'+bookHtml+'</div><p class="book-shelf-empty" hidden>검색 결과가 없습니다. 다른 암종 이름으로 찾아보세요.</p></section>'+
+        (diagnosed?'':finder)+
+        '<div class="mini-series-grid">'+bookHtml+'</div><p class="book-shelf-empty" hidden>일치하는 안내가 없어요. 진단서의 병명을 다시 확인하거나 다른 표기로 찾아보세요.</p></section>'+
         '<aside class="floor2-side"><div class="floor2-side-head"><b>더 깊게 이해하기</b><span>암종을 이해한 뒤 필요한 다음 정보로 이어집니다.</span></div>'+
         '<a class="floor2-service" href="/library/first30/"><span class="floor2-service-icon">📖</span><span class="floor2-service-copy"><b>암 진단 첫 30일 무료 안내서 30종<em>NEW</em></b><small>암종별 표지 · 무료 열람 · 인쇄·PDF 저장</small></span></a>'+
         '<a class="floor2-service" href="'+esc(d.links[0][1])+'" target="_blank" rel="noopener"><span class="floor2-service-icon">📚</span><span class="floor2-service-copy"><b>4컷 만화 암 정보</b><small>검사·병기·치료를 그림으로 쉽게</small></span></a>'+
@@ -1349,22 +1359,33 @@
     }).join('')+'</nav>';
   }
 
-  function render(f){
+  function render(f,diagnosed){
     var d=DATA[f];
     panel.classList.toggle('floor-2-expanded',f===2);
     document.body.classList.toggle('f2wide',f===2);
     sheet.className='sheet floor-'+f;
     if(f===2){
-      sheet.innerHTML=renderBookShelf(d);
+      sheet.innerHTML=renderBookShelf(d,diagnosed);
       sheet.querySelectorAll('.mini-book').forEach(function(b){b.onclick=function(){openBookChoice(+b.dataset.book)}});
       sheet.querySelector('#bookShelfSearch').addEventListener('input',function(e){
-        var query=e.target.value.replace(/\s+/g,'').toLocaleLowerCase('ko'),shown=0;
+        var query=e.target.value, shown=0, result=null, catalog=window.ApuDaFirst30Catalog;
         sheet.querySelectorAll('.mini-book').forEach(function(card){
-          card.hidden=card.dataset.name.replace(/\s+/g,'').toLocaleLowerCase('ko').indexOf(query)<0;
-          if(!card.hidden)shown++;
+          var book=BOOK_CATALOG[+card.dataset.book];
+          card.hidden=!(catalog.matches?catalog.matches(book.slug,book.name,query):book.name.includes(query.trim()));
+          if(!card.hidden){shown++;result=book;}
         });
         sheet.querySelector('#bookShelfCount').textContent=shown+'권';
         sheet.querySelector('.book-shelf-empty').hidden=shown!==0;
+        var guide=sheet.querySelector('#bookShelfGuide');
+        if(guide){
+          var link=guide.querySelector('a');
+          guide.hidden=!(query.trim()&&shown===1&&result);
+          if(!guide.hidden){
+            guide.querySelector('span').textContent=(catalog.scopeLabel&&catalog.scopeLabel(result.slug,query))||result.name;
+            link.setAttribute('href',result.href);
+            link.setAttribute('aria-label',guide.querySelector('span').textContent+' 첫 30일 안내 읽기');
+          }else{link.removeAttribute('href');link.removeAttribute('aria-label');}
+        }
         sheet.querySelector('.mini-series-grid').scrollTop=0;
       });
       requestAnimationFrame(fitShelf); setTimeout(fitShelf,800);
@@ -1419,7 +1440,7 @@
       });
   }
 
-  function open(f){
+  function open(f,diagnosed){
     if(!DATA[f]) return;
     if(intro && intro.isActive()) intro.progress(1);
     if(openDelay){openDelay.kill();openDelay=null;}
@@ -1430,7 +1451,7 @@
     // Keep the original architectural scene during the camera approach.
     showIdleMedia(); stopFloorActivity();
     if(buildingLife) buildingLife.resume();
-    render(f); syncFloorGeometry();
+    render(f,diagnosed); syncFloorGeometry();
     var r=FLOORS[f];
     put(spot,r);
     connectorPinned=false;
@@ -1448,7 +1469,9 @@
     floorTransition.open({floor:f,room:r,first:first,
       onReveal:function(){if(buildingLife) buildingLife.suspend();},
       onComplete:function(){
-        if(!document.getElementById('bookChoiceModal')) document.getElementById('btnX').focus({preventScroll:true});
+        if(cur!==f||document.getElementById('bookChoiceModal')) return;
+        var firstControl=diagnosed&&f===2?sheet.querySelector('#bookShelfPrompt'):null;
+        (firstControl||document.getElementById('btnX')).focus({preventScroll:true});
       }
     });
   }
@@ -1484,6 +1507,12 @@
   }
 
   document.getElementById('btnX').onclick=close;
+  document.querySelectorAll('[data-qs="diagnosed"]').forEach(function(link){
+    link.addEventListener('click',function(e){
+      if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+      setInteractionMode('panel');open(2,true);e.preventDefault();
+    });
+  });
   sheet.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.p-floors button'); if(!b) return;
     var n=+b.dataset.goto; if(n&&n!==cur){setInteractionMode('building');open(n)}
@@ -1645,7 +1674,7 @@
 })();
 </script>
 <link rel="stylesheet" href="/assets/apuda-wayfinding.css?v=20261102-wf1">
-<script src="/assets/apuda-wayfinding.js?v=20261109-family-note"></script>
+<script src="/assets/apuda-wayfinding.js?v=20261203-diagnosis"></script>
 </body>
 </html>
 
