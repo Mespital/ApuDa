@@ -49,7 +49,7 @@
     var s = SITUATION[a.dataset.qs];
     if (!s) return;
     a.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // 새 탭 열기는 원래 링크대로
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return; // 직접 처리되거나 새 탭으로 여는 링크는 그대로
       e.preventDefault();
       openFloor(s.floor);
       setTimeout(function () { showReco(s); }, 500);
