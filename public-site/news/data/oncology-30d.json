@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-02T09:04:49.274586+09:00",
+  "generated_at": "2026-12-03T09:04:49.697981+09:00",
   "window": {
-    "start": "2026-11-02T09:00:00+09:00",
-    "end": "2026-12-02T09:00:00+09:00",
+    "start": "2026-11-03T09:00:00+09:00",
+    "end": "2026-12-03T09:00:00+09:00",
     "days": 30,
     "timezone": "Asia/Seoul"
   },
@@ -89,8 +89,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -159,7 +159,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -224,7 +224,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -290,7 +290,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": 1,
@@ -359,7 +359,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": 4,
@@ -424,8 +424,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": 2,
@@ -491,7 +491,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": 2,
@@ -555,7 +555,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": 5,
@@ -620,7 +620,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": 2,
@@ -686,7 +686,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -750,7 +750,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": 4,
@@ -816,7 +816,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -885,7 +885,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": 2,
@@ -949,7 +949,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -1013,7 +1013,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -1077,7 +1077,69 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "국산 CAR-T ‘림카토’, 신속 급여 진입 이어 치료성과 관리 본격화 - 의학신문",
+      "title": "국산 CAR-T ‘림카토’, 신속 급여 진입 이어 치료성과 관리 본격화",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-03T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 정부가 고가 혁신신약의 급여 진입 절차를 신속화하는 동시에 등재 이후 실제 치료성과에 기반한 급여관리체계를하고 있다. 최근 건강",
+        "[의학신문·일간보사=이재원 기자] 정부가 고가 혁신신약의 급여 진입 절차를 신속화하는 동시에 등재 이후 실제 치료성과에 기반한 급여관리체계를하고 있다.",
+        "최근 건강보험이 적용된 국산 1호 CAR-T 치료제 림카토가 이러한 정책 흐름을 보여주는 사례로 주목된다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3017965"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017965"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3017965_418783_2811.jpg",
+      "score": 50,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [
+          "CAR-T"
+        ],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 60,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -1139,8 +1201,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -1205,7 +1267,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -1272,7 +1334,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -1333,7 +1395,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -1394,8 +1456,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -1459,7 +1521,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -1521,7 +1583,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -1582,7 +1644,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -1645,8 +1707,136 @@
         ],
         "industry_summary": null
       },
+      "freshness": "30d",
+      "age_days": 8
+    },
+    {
+      "rank": null,
+      "canonical_issue": "국산 1호 CAR-T '림카토' 사후관리 어떻게?…투여후 6·12개월 성과평가 - 약사공론",
+      "title": "국산 1호 CAR-T '림카토' 사후관리 어떻게?…투여후 6·12개월 성과평가",
+      "category": [
+        "급여",
+        "ai"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-03T05:50:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "국내 개발 1호 CAR-T 치료제 림카토주(Anbalcabtagene autoleucel)를 투여한 의료기관은 치료 효과를 투여 후 6개월과 12개월 시점에 각각",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=550552"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550552"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/550552_454464_1739.png",
+      "score": 13,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [
+          "CAR-T"
+        ],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 36,
+        "patient_relevance_labels": [
+          "급여·접근성"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
+    },
+    {
+      "rank": null,
+      "canonical_issue": "2.8억 '림카토'의 상업화 시험대…환자 추적 끊겨도 실패 - 메디파나뉴스",
+      "title": "2.8억 '림카토'의 상업화 시험대…환자 추적 끊겨도 실패",
+      "category": [
+        "약가",
+        "병원",
+        "공급",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-02T18:47:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "국내 첫 CAR-T 치료제인 큐로셀의 '림카토주'(안발캅타젠오토류셀)가 건강보험에 진입하면서 치료제 판매 이후의 성과관리도 상업화의 중요한 변수로 부상했다. 환자의 치료효과가 약제비 환급과 연계되는 가운데 정해진 기간 내 환자의 상태를 확인하지 못한 추적손실까지 성과평가 실패로 분류되기 때문이다. 건강보",
+        "복사하기 AI 생성 이미지 국내 첫 CAR-T 치료제인 큐로셀의 '림카토주'(안발캅타젠오토류셀)가 건강보험에 진입하면서 치료제 판매 이후의 성과관리도 상업화의 중요한 변수로 부상했다.",
+        "환자의 치료효과가 약제비 환급과 연계되는 가운데 정해진 기간 내 환자의 상태를 확인하지 못한 추적손실까지 성과평가 실패로 분류되기 때문이다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423212"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423212"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423212_331473_3920.jpg",
+      "score": 19,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "림프종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [
+          "CAR-T"
+        ],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 36,
+        "patient_relevance_labels": [
+          "급여·접근성"
+        ],
+        "industry_summary": null
+      },
       "freshness": "7d",
-      "age_days": 7
+      "age_days": 1
     },
     {
       "rank": 4,
@@ -1710,7 +1900,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -1774,7 +1964,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -1836,7 +2026,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -1895,7 +2085,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -1956,7 +2146,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -2019,7 +2209,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -2081,7 +2271,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -2140,7 +2330,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -2198,8 +2388,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -2258,7 +2448,66 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
+    },
+    {
+      "rank": null,
+      "canonical_issue": "보령, ‘탁소텔’ 인수 이끈 30대 김성진 부사장 승진 - 약사공론",
+      "title": "보령, ‘탁소텔’ 인수 이끈 30대 김성진 부사장 승진",
+      "category": [
+        "인수"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-02T15:26:52+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "보령이 항암제 ‘탁소텔’의 글로벌 사업 인수를 이끈 김성진 최고전략책임자(CSO)를 부사장으로 승진시킨다. 글로벌 제약사업과 우주 생명과학 사업을 맡아 온 30대",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=550521"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550521"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/550521_454435_2211.jpg",
+      "score": 28,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": null,
+        "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+        "patient_relevance_score": 24,
+        "patient_relevance_labels": [
+          "허가"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -2320,7 +2569,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -2379,7 +2628,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -2438,7 +2687,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -2495,7 +2744,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -2555,7 +2804,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -2612,7 +2861,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -2670,7 +2919,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -2729,7 +2978,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -2788,7 +3037,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     }
   ]
 }

@@ -1,0 +1,433 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-03",
+  "collection_window": {
+    "start": "2026-12-02T09:00:00+09:00",
+    "end": "2026-12-03T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 식약처, AI 심사 보조시스템 '심비' 본격 가동도 주요 변화로 확인됐습니다. 전체적으로는 신약·임상 · 정책·급여 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력 - 메디파나뉴스",
+      "title": "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력",
+      "category": [
+        "허가",
+        "기술수출",
+        "투자"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-02T09:32:32+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "국내 제약·바이오업계에서 대규모 신약 기술수출 계약이 이어지는 가운데, 온코닉테라퓨틱스가 자체 개발 신약 국내 상업화에 이어 해외 품목허가와 수백억원의 기술료 수익까지 실현하며 신약개발 성공 모델을 입증하고 있다. 단순한 기술수출 계약을 넘어 실제 수익을 창출하고 이를 후속 신약개발에 재투자하는 선순환 ",
+        "복사하기 온코닉테라퓨틱스와 '자큐보' 합성사진 국내 제약·바이오업계에서 대규모 신약 기술수출 계약이 이어지는 가운데, 온코닉테라퓨틱스가 자체 개발 신약 국내 상업화에 이어 해외 품목허가와 수백억원의 기술료 수익까지 실현하며 신약개발 성공 모델을 입증하고 있다.",
+        "단순한 기술수출 계약을 넘어 실제 수익을 창출하고 이를 후속 신약개발에 재투자하는 선순환 사업구조가 본격적으로 가시화되고 있다는 평가다."
+      ],
+      "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423137"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423137"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423137_331386_3128.jpg",
+      "score": 69,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "식약처, AI 심사 보조시스템 '심비' 본격 가동 - 메디파나뉴스",
+      "title": "식약처, AI 심사 보조시스템 '심비' 본격 가동",
+      "category": [
+        "식약처",
+        "허가",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-02T09:08:04+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "식품의약품안전처가 의약품 허가·심사 업무에 인공지능(AI)을 본격 도입한다. 심사자의 반복 업무를 줄여 전문적·과학적 판단에 집중할 수 있도록 하는 한편, 제약기업의 허가 신청자료 사전검증과 규제정보 검색을 지원해 허가 준비 단계부터 행정 효율성을 높인다는 방침이다. 식약처는 2일 의약품 AI 심사 보조",
+        "제공=식품의약품안전처 식품의약품안전처가 의약품 허가·심사 업무에 인공지능(AI)을 본격 도입한다.",
+        "심사자의 반복 업무를 줄여 전문적·과학적 판단에 집중할 수 있도록 하는 한편, 제약기업의 허가 신청자료 사전검증과 규제정보 검색을 지원해 허가 준비 단계부터 행정 효율성을 높인다는 방침이다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423133"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423133"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423133_331376_652.jpg",
+      "score": 57,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "국산 CAR-T ‘림카토’, 신속 급여 진입 이어 치료성과 관리 본격화 - 의학신문",
+      "title": "국산 CAR-T ‘림카토’, 신속 급여 진입 이어 치료성과 관리 본격화",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-03T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 정부가 고가 혁신신약의 급여 진입 절차를 신속화하는 동시에 등재 이후 실제 치료성과에 기반한 급여관리체계를하고 있다. 최근 건강",
+        "[의학신문·일간보사=이재원 기자] 정부가 고가 혁신신약의 급여 진입 절차를 신속화하는 동시에 등재 이후 실제 치료성과에 기반한 급여관리체계를하고 있다.",
+        "최근 건강보험이 적용된 국산 1호 CAR-T 치료제 림카토가 이러한 정책 흐름을 보여주는 사례로 주목된다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3017965"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017965"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3017965_418783_2811.jpg",
+      "score": 50,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [
+          "CAR-T"
+        ],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 60,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가"
+        ],
+        "industry_summary": null
+      }
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "223억 들인 식약처 AI ‘심비’…의약품 허가 얼마나 빨라질까 - 약사공론",
+      "title": "223억 들인 식약처 AI ‘심비’…의약품 허가 얼마나 빨라질까",
+      "category": [
+        "식약처",
+        "허가",
+        "ai"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-03T05:51:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "식품의약품안전처가 의약품 허가·심사 업무에 인공지능(AI)을 본격 도입하면서 규제 행정의 패러다임 전환에 나섰다. 방대한 허가 신청자료를 읽고 정리하는 일은 AI",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=550536"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550536"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/550536_454453_119.jpg",
+      "score": 49,
+      "oncology": null
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "의약품 허가심사에 AI '심비' 본격 투입…식약처 직접 검증 - 메디파나뉴스",
+      "title": "의약품 허가심사에 AI '심비' 본격 투입…식약처 직접 검증",
+      "category": [
+        "식약처",
+        "허가",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-03T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "식품의약품안전처가 2일 공식 개통한 인공지능(AI) 심사 보조시스템 '심비'를 내부 시범운영 단계에서 신규 의약품 허가 민원에 본격 적용했다. AI가 신청자료를 정리해 검토서 초안을 작성하면 심사자가 근거자료를 직접 확인하는 방식으로, 식약처는 자료 검토와 문서 작성에 걸리는 시간이 얼마나 줄어드는지 측",
+        "복사하기 의약품 AI 심사 보조시스템 '심비' 공식 개통.",
+        "제공=식품의약품안전처 식품의약품안전처가 2일 공식 개통한 인공지능(AI) 심사 보조시스템 '심비'를 내부 시범운영 단계에서 신규 의약품 허가 민원에 본격 적용했다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423211"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423211"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423211_331472_3832.jpg",
+      "score": 48,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "신약·임상",
+      "count": 5,
+      "change": "5건의 주요 이슈에서 반복적으로 확인",
+      "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+      "examples": [
+        "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력",
+        "식약처, AI 심사 보조시스템 '심비' 본격 가동"
+      ]
+    },
+    {
+      "title": "정책·급여",
+      "count": 4,
+      "change": "4건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "식약처, AI 심사 보조시스템 '심비' 본격 가동",
+        "국산 CAR-T ‘림카토’, 신속 급여 진입 이어 치료성과 관리 본격화"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "식약처, AI 심사 보조시스템 '심비' 본격 가동",
+        "223억 들인 식약처 AI ‘심비’…의약품 허가 얼마나 빨라질까"
+      ]
+    },
+    {
+      "title": "투자·사업개발",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
+      "examples": [
+        "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": [
+        {
+          "title": "[데일리팜]약가인하 앞둔 제약사들, CSO 영업 허수 줄이기 본격화",
+          "published_at": "2026-12-03T06:00:59+09:00",
+          "verified": true,
+          "source_url": "https://www.dailypharm.com/user/news/345193"
+        }
+      ]
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "국산 CAR-T ‘림카토’, 신속 급여 진입 이어 치료성과 관리 본격화",
+          "published_at": "2026-12-03T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017965"
+        },
+        {
+          "title": "의료취약지 찾아가는 ‘이동형 병원’ 상용화 눈앞...의료법·건보수가 정비 과제",
+          "published_at": "2026-12-02T10:59:56+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017865"
+        },
+        {
+          "title": "전공의노조 “필수의료 수련수당 감액, 금액 아닌 신뢰의 문제”",
+          "published_at": "2026-12-02T17:19:04+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017948"
+        },
+        {
+          "title": "'AI 심사보조 시작' 의약품 허가 빨라지나?",
+          "published_at": "2026-12-02T09:16:32+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017854"
+        },
+        {
+          "title": "“인프라 넘어 자율형 에이전트로” ‘AI x 소프트웨이브 2026’ 달군 의료 AX 격전지",
+          "published_at": "2026-12-03T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017941"
+        },
+        {
+          "title": "필수의료 병·의원 가업상속공제 유지…상증세법 국회 통과",
+          "published_at": "2026-12-03T06:00:14+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017959"
+        },
+        {
+          "title": "“장기 구득술 수가 현실화해야…대기·출장 보상도 필요”",
+          "published_at": "2026-12-03T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017933"
+        },
+        {
+          "title": "복지부, 필수의료 수련수당 부족분 지급 방안 모색…내년 예산 19.3% 확대",
+          "published_at": "2026-12-02T15:03:25+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017927"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력",
+          "published_at": "2026-12-02T09:32:32+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423137"
+        },
+        {
+          "title": "식약처, AI 심사 보조시스템 '심비' 본격 가동",
+          "published_at": "2026-12-02T09:08:04+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423133"
+        },
+        {
+          "title": "의약품 허가심사에 AI '심비' 본격 투입…식약처 직접 검증",
+          "published_at": "2026-12-03T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423211"
+        },
+        {
+          "title": "약가인하 압박에도 고용·수익성 잡은 제약사들",
+          "published_at": "2026-12-03T06:04:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423209"
+        },
+        {
+          "title": "안국약품, 올해 660억 투자 승부수…고성장에 글로벌 더한다",
+          "published_at": "2026-12-03T06:03:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423210"
+        },
+        {
+          "title": "안국약품, 영진약품 원료사업 180억 인수…완제 수출까지 넓힌다",
+          "published_at": "2026-12-02T09:09:35+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423132"
+        },
+        {
+          "title": "마더스제약, 코스닥 상장 발판…OTC·신약으로 외연 확대",
+          "published_at": "2026-12-02T12:17:54+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423166"
+        },
+        {
+          "title": "국산 P-CAB 신약 3종, 中 시장 정조준…공략 전략은 제각각",
+          "published_at": "2026-12-03T06:02:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423213"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "223억 들인 식약처 AI ‘심비’…의약품 허가 얼마나 빨라질까",
+          "published_at": "2026-12-03T05:51:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550536"
+        },
+        {
+          "title": "중국이 앞선 신약 개발, K바이오 승부처는 미국 허가",
+          "published_at": "2026-12-02T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550486"
+        },
+        {
+          "title": "대체조제 시스템 사후통보 올해만 430만건…참여 약국 확대 '뚜렷'",
+          "published_at": "2026-12-02T12:13:21+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550489"
+        },
+        {
+          "title": "의약품 허가·심사에 AI 들어왔다…‘심비’가 바꿀 규제 현장",
+          "published_at": "2026-12-02T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550484"
+        },
+        {
+          "title": "면대 환수액 2조9162억인데 징수율 8.79%…금융정보 활용 추진",
+          "published_at": "2026-12-02T13:19:07+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550496"
+        },
+        {
+          "title": "보령, ‘탁소텔’ 인수 이끈 30대 김성진 부사장 승진",
+          "published_at": "2026-12-02T15:26:52+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550521"
+        },
+        {
+          "title": "야간 경증환자 20% 약국으로 돌리면…연간 528억원 절감",
+          "published_at": "2026-12-03T05:54:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550523"
+        },
+        {
+          "title": "환자 대신 전화 섬뜩한 'AI 비서'…약국 복약지도 뚫리면 어쩌나",
+          "published_at": "2026-12-03T05:55:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550535"
+        }
+      ]
+    }
+  ],
+  "insight": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름 동시에 정책·급여 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}
