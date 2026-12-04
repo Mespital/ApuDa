@@ -217,6 +217,28 @@
 - [호지킨림프종 장기 추적·이차암·건강관리](https://apuda.app/library/faq/hodgkin/follow-up/): 14문항
 - [호지킨림프종 생식력·일상·정서·진료 준비](https://apuda.app/library/faq/hodgkin/life-support/): 14문항
 
+- [성인 악성 뇌종양 진단·WHO 등급·분자검사](https://apuda.app/library/faq/brain/diagnosis-genetics/): 16문항
+- [성인 악성 뇌종양 수술·조직검사·신경기능](https://apuda.app/library/faq/brain/surgery/): 10문항
+- [성인 악성 뇌종양 방사선·테모졸로마이드·신규 치료](https://apuda.app/library/faq/brain/drug-therapy/): 14문항
+- [성인 악성 뇌종양 추적 MRI·가성진행·재발](https://apuda.app/library/faq/brain/response-relapse/): 14문항
+- [성인 악성 뇌종양 발작·신경학적 응급 신호](https://apuda.app/library/faq/brain/warning-signs/): 11문항
+- [성인 악성 뇌종양 스테로이드·복약·치료 부작용](https://apuda.app/library/faq/brain/side-effects/): 13문항
+- [성인 악성 뇌종양 재활·인지기능·보호자·완화의료](https://apuda.app/library/faq/brain/life-support/): 22문항
+- [원발성 중추신경계 림프종 진단·뇌 MRI·조직검사·분자검사](https://apuda.app/library/faq/pcnsl/diagnosis-pathology/): 18문항
+- [원발성 중추신경계 림프종 고용량 메토트렉세이트·유도요법](https://apuda.app/library/faq/pcnsl/hd-mtx/): 17문항
+- [원발성 중추신경계 림프종 공고치료·자가이식·전뇌방사선](https://apuda.app/library/faq/pcnsl/consolidation-transplant/): 9문항
+- [원발성 중추신경계 림프종 치료반응·재발·BTK 억제제](https://apuda.app/library/faq/pcnsl/response-relapse/): 17문항
+- [원발성 중추신경계 림프종 신경학적 응급·발열·감염](https://apuda.app/library/faq/pcnsl/warning-signs/): 17문항
+- [원발성 중추신경계 림프종 인지·재활·스테로이드·일상](https://apuda.app/library/faq/pcnsl/rehabilitation/): 11문항
+- [원발성 중추신경계 림프종 보호자·치료 목표·진료 준비](https://apuda.app/library/faq/pcnsl/life-support/): 11문항
+- [악성 흑색종 피부 병변·ABCDE·조직검사](https://apuda.app/library/faq/melanoma/symptoms-tests/): 11문항
+- [악성 흑색종 병기·Breslow·감시림프절·유전자](https://apuda.app/library/faq/melanoma/stage-pathology/): 17문항
+- [악성 흑색종 수술·절제·방사선·회복](https://apuda.app/library/faq/melanoma/surgery/): 11문항
+- [악성 흑색종 면역항암·BRAF/MEK 표적치료](https://apuda.app/library/faq/melanoma/drug-therapy/): 15문항
+- [악성 흑색종 면역·표적치료 부작용·응급](https://apuda.app/library/faq/melanoma/side-effects/): 12문항
+- [악성 흑색종 피부 자가검진·재발·전이](https://apuda.app/library/faq/melanoma/follow-up/): 18문항
+- [악성 흑색종 자외선·가족력·일상·진료 준비](https://apuda.app/library/faq/melanoma/life-support/): 16문항
+
 ## 암 진단 후 첫 30일 안내서
 - [안내서 30권 목록](https://apuda.app/library/first30/)
 - [유방암 진단 후 첫 30일](https://apuda.app/library/first30/books/01)
