@@ -5,7 +5,6 @@
   var ACADEMY = 'fc_academy_v1', LIFE = 'fc_life_v1';
   var definitions = [
     { id: 'seed-kor-20261026', name: '송림 국어 (체리)', subject: '국어', days: [3], start: '16:00', end: '19:00', from: '2026-10-21' },
-    { id: 'seed-math-20261026', name: '다원교육 대치', subject: '수학', days: [2, 4], start: '18:00', end: '22:00', from: '2026-10-15' },
     { id: 'seed-eng-saeum', name: '반포새움', subject: '영어', days: [1], start: '18:00', end: '22:00', from: REV },
     { id: 'seed-kor-clinic', name: '송림 국어 클리닉', subject: '국어', days: [6], start: '19:00', end: '', from: REV }
   ];
@@ -80,6 +79,31 @@
       return { ok: false, error: e.message };
     }
   }
+  // 2026-12-05 사용자 요청: 대치 화·목 수학 학원만 제거. 다른 학원·학습기록 보존.
+  function removeDaeChiMath() {
+    var raw = localStorage.getItem(ACADEMY), a;
+    try { a = JSON.parse(raw || '[]'); } catch (e) { return false; }
+    if (!Array.isArray(a)) return false;
+    var removed = a.filter(function (x) {
+      if (!x || !x.id) return false;
+      return x.id === 'seed-math' || x.id === 'seed-math-20261026' ||
+        (String(x.name || '').replace(/\\s/g, '').indexOf('다원교육대치') >= 0 && String(x.subject || '') === '수학');
+    });
+    if (!removed.length) return false;
+    var ids = removed.map(function (x) { return x.id; });
+    var kept = a.filter(function (x) { return removed.indexOf(x) < 0; });
+    var occKey = 'fc_academy_occurrences_v1', occRaw = localStorage.getItem(occKey);
+    try {
+      var occ = JSON.parse(occRaw || '[]');
+      localStorage.setItem(ACADEMY, JSON.stringify(kept));
+      if (Array.isArray(occ)) localStorage.setItem(occKey, JSON.stringify(occ.filter(function (x) { return ids.indexOf(x.academyId) < 0; })));
+      return true;
+    } catch (e) {
+      if (raw === null) localStorage.removeItem(ACADEMY); else localStorage.setItem(ACADEMY, raw);
+      if (occRaw === null) localStorage.removeItem(occKey); else localStorage.setItem(occKey, occRaw);
+      return false;
+    }
+  }
   var running = false;
   function run() {
     if (running || locked()) return;
@@ -87,6 +111,7 @@
     var wait = g.FamilySync && g.FamilySync.ready ? g.FamilySync.ready() : Promise.resolve();
     Promise.resolve(wait).then(function () {
       var result = apply();
+      if (result.ok && removeDaeChiMath()) result.changed = true;
       if (!result.ok) { if (!result.locked && typeof notice === 'function') notice('시간표를 갱신하지 못했어. 저장 공간을 확인한 뒤 다시 열어줘. 기존 기록은 유지했어.'); return; }
       if (typeof render === 'function') render();
       g.dispatchEvent(new Event('fc-schedule-updated'));
