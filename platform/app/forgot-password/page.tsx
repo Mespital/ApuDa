@@ -12,28 +12,28 @@ export default function ForgotPasswordPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (loading) return;
 
     if (!isSupabaseConfigured()) {
-      setMessage("Supabase 환경변수 연결이 필요합니다.");
+      setMessage("지금은 재설정 메일을 보낼 수 없어요. 잠시 후 다시 시도해 주세요.");
       return;
     }
 
     setLoading(true);
     setMessage("");
 
-    const supabase = createClient();
-    const redirectTo = `${window.location.origin}/auth/callback?next=/reset-password`;
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo
-    });
-
-    if (error) {
-      setMessage(error.message);
-    } else {
-      setMessage("비밀번호 재설정 메일을 보냈습니다. 받은편지함을 확인해 주세요.");
+    try {
+      const supabase = createClient();
+      const redirectTo = `${window.location.origin}/auth/callback?next=/reset-password`;
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+      setMessage(error
+        ? "재설정 메일 요청을 완료하지 못했어요. 잠시 후 다시 시도해 주세요."
+        : "가입된 주소라면 재설정 메일이 도착해요. 받은편지함과 스팸함을 확인해 주세요.");
+    } catch {
+      setMessage("인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }
 
   return (
@@ -42,15 +42,19 @@ export default function ForgotPasswordPage() {
         <p className="eyebrow">APUDA ID</p>
         <h1>비밀번호를 다시 설정해요.</h1>
         <p className="authLead">
-          가입한 이메일 주소로 안전한 재설정 링크를 보내드립니다.
+          가입한 이메일을 입력해 주세요. 메일이 오지 않으면 주소가 맞는지와 스팸함을 확인해 주세요.
         </p>
 
-        <form className="authForm" onSubmit={submit}>
+        <form className="authForm" onSubmit={submit} aria-busy={loading}>
           <label>
             이메일
             <input
               type="email"
               autoComplete="email"
+              inputMode="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              readOnly={loading}
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -62,7 +66,9 @@ export default function ForgotPasswordPage() {
           </button>
         </form>
 
-        {message && <p className="formMessage">{message}</p>}
+        <div role="status" aria-live="polite" aria-atomic="true">
+          {message && <p className="formMessage">{message}</p>}
+        </div>
         <Link className="textLink" href="/login">로그인으로 돌아가기</Link>
       </section>
     </main>
