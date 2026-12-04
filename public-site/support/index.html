@@ -134,7 +134,8 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
       <div class="num"><input id="inc" inputmode="numeric" placeholder="예: 350" aria-label="월 가구 소득(만원)"><span>만원 / 월</span></div>
       <div class="hint" id="incHint"></div>
       <a href="#" class="skip" data-skip="inc">소득을 잘 모르겠어요 → 건너뛰기</a></div>
-    <div class="q"><h3>7. 재산(집·토지 등 공시가격 합계)이 7억 원을 넘나요?</h3>
+    <div class="q"><h3>7. 가구의 재산세 과세표준 합계가 7억 원을 넘나요?</h3>
+      <p class="help">재산세를 계산할 때 쓰는 금액이에요. 공시가격이나 시세와는 달라요. 공시가격만 알고 있거나 과세표준을 모르시면 ‘잘 모르겠어요’를 선택하세요. <a href="https://www.nhis.or.kr/renewal_popup/poster/20240513_poster_longdesc_1.html" target="_blank" rel="noopener">건강보험공단 기준 보기</a></p>
       <div class="opts" data-k="asset"><button data-v="lo">넘지 않아요</button><button data-v="hi">넘어요</button><button data-v="unk">잘 모르겠어요</button></div></div>
     <div class="nav"><button class="btn s" data-prev="1">이전</button><button class="btn p" data-next="3">다음</button></div>
   </div>
@@ -243,7 +244,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 </section>
 
 <p class="foot">
-  <b>이렇게 계산했어요.</b> 산정특례(암 급여 본인부담 5%, 등록 후 5년, 확진 30일 이내 신청 시 확진일부터 적용), 재난적 의료비(기준중위소득 100% 이하·재산 7억 이하, 소득구간별 의료비 부담 기준 초과 시 50~80% 지원, 연 5천만원 한도, 퇴원 후 180일 이내 신청), 암환자 의료비 지원(성인 의료급여·차상위 연 최대 300만원, 소아 연 2,000만~3,000만원, 소아는 중위소득 120% 이하), 긴급복지 의료지원(중위소득 75% 이하·위기사유, 300만원 이내 1회·최대 2회) 기준을 사용했어요. 기준은 해마다 바뀔 수 있어요(2026년 10월 확인).<br>
+  <b>이렇게 계산했어요.</b> 산정특례(암 급여 본인부담 5%, 등록 후 5년, 확진 30일 이내 신청 시 확진일부터 적용), 재난적 의료비(기준중위소득 100% 이하·가구 재산세 과세표준 합계 7억 원 이하, 소득구간별 의료비 부담 기준 초과 시 50~80% 지원, 연 5천만원 한도, 퇴원 후 180일 이내 신청), 암환자 의료비 지원(성인 의료급여·차상위 연 최대 300만원, 소아 연 2,000만~3,000만원, 소아는 중위소득 120% 이하), 긴급복지 의료지원(중위소득 75% 이하·위기사유, 300만원 이내 1회·최대 2회) 기준을 사용했어요. 기준은 해마다 바뀔 수 있어요(2026년 10월 확인).<br>
   더 자세한 조건은 <a href="/support/v4/">상세 분석기(v4.1)</a>에서 볼 수 있어요. 문의: 국민건강보험공단 1577-1000 · 보건복지상담센터 129 · 국가암지식정보센터 1577-8899 · 병원 원무과·의료사회복지팀.<br><br>
   [안내] 이 정보는 일반적인 건강·복지 정보를 알기 쉽게 정리한 참고 자료이며, 실제 지원 여부와 금액은 각 기관의 심사로 정해집니다. 의사의 진료·진단·처방을 대신하지 않습니다. 입력한 값은 이 화면 안에서만 계산되고 저장·전송되지 않습니다. ApuDa는 이 정보를 근거로 한 개별 판단이나 그 결과에 대해 책임을 지지 않습니다.
 </p>
@@ -326,9 +327,9 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     var thr=null; // 의료비 부담 기준(만원)
     if(br==='basic')thr=80; else if(br==='50')thr=(+S.hh===1&&annualInc!=null)?annualInc*.1:160; else if((br==='100'||br==='200')&&annualInc!=null)thr=annualInc*.1;
     var dis={id:'dis',title:'재난적 의료비 지원',st:'warn',amt:'',why:'',
-      body:{what:'소득에 비해 의료비가 너무 클 때 비급여 등 본인부담의 50~80%를 지원해요(연 최대 5,000만원, 입원·외래 합산 연 180일까지). 기준중위소득 100% 이하·재산 7억 이하가 원칙이고, 200%까지는 개별 심사로 지원할 수 있어요.',
+      body:{what:'소득에 비해 의료비가 너무 클 때 비급여 등 본인부담의 50~80%를 지원해요(연 최대 5,000만원, 입원·외래 합산 연 180일까지). 기준중위소득 100% 이하·가구 재산세 과세표준 합계 7억 원 이하가 원칙이고, 200%까지는 개별 심사로 지원할 수 있어요.',
         where:'국민건강보험공단 지사 방문(환자 또는 대리인) · 퇴원(최종 진료) 다음 날부터 180일 이내',need:'지급신청서, 개인정보 동의서, 가족관계증명서, 진료비 영수증·세부내역서, 입·퇴원확인서, 민간보험 가입 서류',tel:[['국민건강보험공단','1577-1000'],['보건복지상담센터','129']]}};
-    if(S.asset==='hi'){dis.st='no';dis.why='재산 기준(7억 원 이하)을 넘으면 대상이 아니에요.'}
+    if(S.asset==='hi'){dis.st='no';dis.why='가구의 재산세 과세표준 합계가 7억 원을 넘는 경우, 일반 재산 기준에 해당하지 않아요. 공시가격과 혼동했거나 정확하지 않다면 공단에 확인하세요.'}
     else if(br==='over'){dis.st='no';dis.why='소득이 기준중위소득 200%를 넘어 대상이 어려워요.'}
     else if(br==null){dis.why='소득을 입력하면 대략 판단해 드려요. 모르면 공단에 “재난적 의료비 대상인지” 물어보세요.'}
     else {
@@ -339,7 +340,10 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
         dis.st=br==='200'?'warn':'ok';dis.amt='대략 '+man(est)+' (지원율 '+Math.round(rate*100)+'%)';
         dis.why=lbl+' · 병원비 '+man(paid)+' → 기준('+man(thr)+' 초과)에 해당해요.'+(non==null?' 비급여를 입력하면 더 정확해져요.':'')+(br==='200'?' 이 구간은 개별 심사예요.':'');
       } else {dis.st='no';dis.why=lbl+' · 병원비 '+man(paid)+' → 아직 기준('+(thr!=null?man(thr):'연소득의 10%')+' 초과)에 못 미쳐요. 병원비가 늘면 다시 확인하세요.'}
-      if(S.asset==='unk'&&dis.st==='ok'){dis.st='warn';dis.why+=' 재산이 7억 원 이하인지 확인이 필요해요.'}
+    }
+    if(S.asset!=='hi'&&S.asset!=='lo'){
+      if(dis.st==='ok')dis.st='warn';
+      dis.why+=' 재산세 과세표준은 공단 확인이 필요해요. 공시가격만으로는 지원 여부를 판단하지 않아요.';
     }
     out.push(dis);
 
