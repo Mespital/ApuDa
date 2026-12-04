@@ -14,6 +14,7 @@ export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
+  const [unverifiedLoginEmail, setUnverifiedLoginEmail] = useState<string | null>(null);
   const verificationHeading = useRef<HTMLHeadingElement>(null);
   const emailInput = useRef<HTMLInputElement>(null);
   const returnToForm = useRef(false);
@@ -35,6 +36,7 @@ export default function LoginPage() {
     setShowPassword(false);
     setMessage("");
     setPendingEmail(null);
+    setUnverifiedLoginEmail(null);
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -48,6 +50,7 @@ export default function LoginPage() {
 
     setLoading(true);
     setMessage("");
+    setUnverifiedLoginEmail(null);
     try {
       const supabase = createClient();
 
@@ -71,10 +74,18 @@ export default function LoginPage() {
           setPendingEmail(signupEmail);
         }
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const loginEmail = email.trim();
+        const { error } = await supabase.auth.signInWithPassword({ email: loginEmail, password });
 
-        if (error) {
-          setMessage(error.message);
+        if (error?.code === "email_not_confirmed") {
+          setUnverifiedLoginEmail(loginEmail);
+          setMessage("이메일 인증이 완료되지 않았어요. 받은편지함이나 스팸함에서 ApuDa 인증 메일을 확인해 주세요.");
+        } else if (error?.code === "invalid_credentials") {
+          setMessage("이메일 또는 비밀번호가 맞지 않아요. 다시 확인하거나 비밀번호를 재설정해 주세요.");
+        } else if (error?.status === 429) {
+          setMessage("시도가 너무 많아요. 잠시 기다린 뒤 다시 로그인해 주세요.");
+        } else if (error) {
+          setMessage("지금은 로그인할 수 없어요. 연결을 확인하고 잠시 후 다시 시도해 주세요.");
         } else {
           router.push("/my");
           router.refresh();
@@ -88,7 +99,8 @@ export default function LoginPage() {
   }
 
   async function resendConfirmation() {
-    if (!pendingEmail || !configured || loading || resending) return;
+    const confirmationEmail = pendingEmail || unverifiedLoginEmail;
+    if (!confirmationEmail || !configured || loading || resending) return;
     setResending(true);
     setMessage("");
     try {
@@ -96,7 +108,7 @@ export default function LoginPage() {
       const redirectTo = `${window.location.origin}/auth/callback?next=/onboarding`;
       const { error } = await supabase.auth.resend({
         type: "signup",
-        email: pendingEmail,
+        email: confirmationEmail,
         options: { emailRedirectTo: redirectTo }
       });
       setMessage(
@@ -152,10 +164,16 @@ export default function LoginPage() {
               inputMode="email"
               autoCapitalize="none"
               spellCheck={false}
-              readOnly={loading}
+              readOnly={loading || resending}
               required
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                if (mode === "login") {
+                  setUnverifiedLoginEmail(null);
+                  setMessage("");
+                }
+              }}
               placeholder="name@example.com"
             />
           </label>
@@ -167,7 +185,7 @@ export default function LoginPage() {
               type={showPassword ? "text" : "password"}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
               minLength={8}
-              readOnly={loading}
+              readOnly={loading || resending}
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -196,6 +214,12 @@ export default function LoginPage() {
           )}
         </div>
 
+        {mode === "login" && unverifiedLoginEmail && (
+          <button className="textButton" type="button" disabled={resending || loading}
+            style={{ minHeight: 44 }} onClick={() => void resendConfirmation()}>
+            {resending ? "다시 보내는 중..." : "인증 메일 다시 보내기"}
+          </button>
+        )}
         {mode === "login" && (
           <a className="textLink" href="/forgot-password">비밀번호를 잊으셨나요?</a>
         )}
