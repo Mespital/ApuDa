@@ -1,7 +1,7 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-03T09:04:49.884761+09:00",
-  "as_of": "2026-12-03T09:00:00+09:00",
+  "generated_at": "2026-12-04T09:04:51.053164+09:00",
+  "as_of": "2026-12-04T09:00:00+09:00",
   "periods": {
     "today": {
       "label": "오늘",
@@ -9,41 +9,41 @@
       "items": [
         {
           "rank": 1,
-          "canonical_issue": "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력 - 메디파나뉴스",
-          "title": "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력",
+          "canonical_issue": "비대면진료 24일 제도화…약국 외 인도 대상 확인 과제 - 메디파나뉴스",
+          "title": "비대면진료 24일 제도화…약국 외 인도 대상 확인 과제",
           "category": [
-            "허가",
-            "기술수출",
-            "투자"
+            "정책",
+            "수가",
+            "약국"
           ],
           "publishers": [
             "메디파나뉴스"
           ],
-          "published_at": "2026-12-02T09:32:32+09:00",
+          "published_at": "2026-12-04T06:00:00+09:00",
           "published_at_verified": true,
           "summary": [
-            "국내 제약·바이오업계에서 대규모 신약 기술수출 계약이 이어지는 가운데, 온코닉테라퓨틱스가 자체 개발 신약 국내 상업화에 이어 해외 품목허가와 수백억원의 기술료 수익까지 실현하며 신약개발 성공 모델을 입증하고 있다. 단순한 기술수출 계약을 넘어 실제 수익을 창출하고 이를 후속 신약개발에 재투자하는 선순환 ",
-            "복사하기 온코닉테라퓨틱스와 '자큐보' 합성사진 국내 제약·바이오업계에서 대규모 신약 기술수출 계약이 이어지는 가운데, 온코닉테라퓨틱스가 자체 개발 신약 국내 상업화에 이어 해외 품목허가와 수백억원의 기술료 수익까지 실현하며 신약개발 성공 모델을 입증하고 있다.",
-            "단순한 기술수출 계약을 넘어 실제 수익을 창출하고 이를 후속 신약개발에 재투자하는 선순환 사업구조가 본격적으로 가시화되고 있다는 평가다."
+            "대한약사회가 오는 24일 비대면진료 제도화를 앞두고, 처방 기준과 조제약의 약국 외 인도 절차, 공적 전자처방전 도입에 따른 약국 대응 방안을 공유했다. 장보현 대한약사회 정책이사는 3일 대한약사회관에서 열린 '2026년도 제3차 이사회'에서 '비대면진료 개정 의료법 및 약국 대응방안'을 발표했다. 먼저",
+            "복사하기 대한약사회 '비대면진료 개정 의료법 및 약국 대응방안' 발표 현장.",
+            "사진=조해진 기자 대한약사회가 오는 24일 비대면진료 제도화를 앞두고, 처방 기준과 조제약의 약국 외 인도 절차, 공적 전자처방전 도입에 따른 약국 대응 방안을 공유했다."
           ],
-          "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
           "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=423137"
+            "https://www.medipana.com/news/articleView.html?idxno=423320"
           ],
           "source_links": [
             {
               "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=423137"
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423320"
             }
           ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423137_331386_3128.jpg",
-          "score": 69,
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423320_331614_621.jpg",
+          "score": 64,
           "oncology": null
         },
         {
           "rank": 2,
-          "canonical_issue": "식약처, AI 심사 보조시스템 '심비' 본격 가동 - 메디파나뉴스",
-          "title": "식약처, AI 심사 보조시스템 '심비' 본격 가동",
+          "canonical_issue": "식약처 내년 예산 8850억…AI 허가심사 확대 - 메디파나뉴스",
+          "title": "식약처 내년 예산 8850억…AI 허가심사 확대",
           "category": [
             "식약처",
             "허가",
@@ -52,68 +52,71 @@
           "publishers": [
             "메디파나뉴스"
           ],
-          "published_at": "2026-12-02T09:08:04+09:00",
+          "published_at": "2026-12-03T18:42:01+09:00",
           "published_at_verified": true,
           "summary": [
-            "식품의약품안전처가 의약품 허가·심사 업무에 인공지능(AI)을 본격 도입한다. 심사자의 반복 업무를 줄여 전문적·과학적 판단에 집중할 수 있도록 하는 한편, 제약기업의 허가 신청자료 사전검증과 규제정보 검색을 지원해 허가 준비 단계부터 행정 효율성을 높인다는 방침이다. 식약처는 2일 의약품 AI 심사 보조",
-            "제공=식품의약품안전처 식품의약품안전처가 의약품 허가·심사 업무에 인공지능(AI)을 본격 도입한다.",
-            "심사자의 반복 업무를 줄여 전문적·과학적 판단에 집중할 수 있도록 하는 한편, 제약기업의 허가 신청자료 사전검증과 규제정보 검색을 지원해 허가 준비 단계부터 행정 효율성을 높인다는 방침이다."
+            "식품의약품안전처의 내년 예산이 올해보다 530억원(6.4%) 늘어난 8850억원으로 확정됐다. 식약처는 제네릭의약품에 적용한 인공지능(AI) 허가·심사 보조 시스템을 바이오의약품과 자료제출의약품으로 확대하고, 수급 불안이 반복되는 의약품은 정부가 비축하는 체계를 도입한다. 식약처는 3일 국회 심사 과정에",
+            "사진= 식품의약품안전처 식품의약품안전처의 내년 예산이 올해보다",
+            "530억원(6.4%) 늘어난 8850억원으로 확정됐다."
           ],
           "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
           "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=423133"
+            "https://www.medipana.com/news/articleView.html?idxno=423307"
           ],
           "source_links": [
             {
               "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=423133"
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423307"
             }
           ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423133_331376_652.jpg",
-          "score": 57,
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423307_331598_410.jpg",
+          "score": 55,
           "oncology": null
         },
         {
           "rank": 3,
-          "canonical_issue": "국산 CAR-T ‘림카토’, 신속 급여 진입 이어 치료성과 관리 본격화 - 의학신문",
-          "title": "국산 CAR-T ‘림카토’, 신속 급여 진입 이어 치료성과 관리 본격화",
+          "canonical_issue": "'TG-C' · '오파칼림' 주목…연말 글로벌 임상 분수령 - 메디파나뉴스",
+          "title": "'TG-C' · '오파칼림' 주목…연말 글로벌 임상 분수령",
           "category": [
-            "급여"
+            "3상"
           ],
           "publishers": [
-            "의학신문"
+            "메디파나뉴스"
           ],
-          "published_at": "2026-12-03T06:00:00+09:00",
+          "published_at": "2026-12-03T11:04:40+09:00",
           "published_at_verified": true,
           "summary": [
-            "[의학신문·일간보사=이재원 기자] 정부가 고가 혁신신약의 급여 진입 절차를 신속화하는 동시에 등재 이후 실제 치료성과에 기반한 급여관리체계를하고 있다. 최근 건강",
-            "[의학신문·일간보사=이재원 기자] 정부가 고가 혁신신약의 급여 진입 절차를 신속화하는 동시에 등재 이후 실제 치료성과에 기반한 급여관리체계를하고 있다.",
-            "최근 건강보험이 적용된 국산 1호 CAR-T 치료제 림카토가 이러한 정책 흐름을 보여주는 사례로 주목된다."
+            "국내 제약바이오 기업이 발굴하거나 도입 계약을 맺은 신약 후보들의 글로벌 경쟁력을 가늠할 임상 결과가 연말부터 잇따라 나올 전망이다. 이달에는 코오롱티슈진 'TG-C'와 SK바이오팜 '오파칼림'의 미국 임상 결과가 주목된다. 앱클론의 유방암 병용요법과 보로노이의 폐암 1차 치료 임상도 후속 데이터 공개가",
+            "복사하기 사진=AI생성 이미지 국내 제약바이오 기업이 발굴하거나 도입 계약을 맺은 신약 후보들의 글로벌 경쟁력을 가늠할 임상 결과가 연말부터 잇따라 나올 전망이다.",
+            "이달에는 코오롱티슈진 'TG-C'와 SK바이오팜 '오파칼림'의 미국 임상 결과가 주목된다."
           ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "importance": "주요 임상 결과는 향후 허가·가이드라인·표준치료 변화 가능성을 평가하는 근거가 됩니다.",
           "source_urls": [
-            "https://www.bosa.co.kr/news/articleView.html?idxno=3017965"
+            "https://www.medipana.com/news/articleView.html?idxno=423264"
           ],
           "source_links": [
             {
-              "publisher": "의학신문",
-              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017965"
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423264"
             }
           ],
-          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3017965_418783_2811.jpg",
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423264_331546_515.png",
           "score": 50,
           "oncology": {
             "is_oncology": true,
-            "cancer_types": [],
+            "cancer_types": [
+              "유방암",
+              "폐암"
+            ],
             "drug_generic": [],
             "drug_brand": [],
             "targets": [],
-            "mechanism": [
-              "CAR-T"
+            "mechanism": [],
+            "biomarkers": [
+              "HER2"
             ],
-            "biomarkers": [],
             "trial_name": null,
-            "phase": null,
+            "phase": "3",
             "line_of_therapy": null,
             "endpoints": {
               "orr": null,
@@ -123,121 +126,121 @@
               "grade3plus_ae": null
             },
             "approval_status": "허가 관련",
-            "reimbursement_status": "급여 관련",
-            "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-            "patient_relevance_score": 60,
+            "reimbursement_status": null,
+            "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+            "patient_relevance_score": 90,
             "patient_relevance_labels": [
-              "급여·접근성",
-              "허가"
+              "허가",
+              "안전성",
+              "임상결과",
+              "바이오마커"
             ],
             "industry_summary": null
           }
         },
         {
           "rank": 4,
-          "canonical_issue": "223억 들인 식약처 AI ‘심비’…의약품 허가 얼마나 빨라질까 - 약사공론",
-          "title": "223억 들인 식약처 AI ‘심비’…의약품 허가 얼마나 빨라질까",
+          "canonical_issue": "복지부, AI 신약개발 전주기 지원·제조 혁신 방안 마련 추진 - 의학신문",
+          "title": "복지부, AI 신약개발 전주기 지원·제조 혁신 방안 마련 추진",
           "category": [
-            "식약처",
-            "허가",
+            "복지부",
+            "ai"
+          ],
+          "publishers": [
+            "의학신문"
+          ],
+          "published_at": "2026-12-03T14:00:00+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "[의학신문·일간보사=이재원 기자] 정부가 인공지능(AI) 기반 신약개발 지원을 후보물질 발굴에서 비임상·임상시험 등 개발 전주기로 확대하고, 의약품 제조 현장의",
+            "[의학신문·일간보사=이재원 기자] 정부가 인공지능(AI) 기반 신약개발 지원을 후보물질 발굴에서 비임상·임상시험 등 개발 전주기로 확대하고, 의약품 제조 현장의 디지털 전환을 촉진하기 위한 정책 마련에 나선다.",
+            "글로벌 제약사들이 AI 활용 범위를 연구개발부터 제조까지 확대하고 있는 가운데 국내 제약바이오 기업의 AI 활용 역량과 실질적인 개발 성과를 높이기 위한 지원체계를 구축한다는 방향이다."
+          ],
+          "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+          "source_urls": [
+            "https://www.bosa.co.kr/news/articleView.html?idxno=3018014"
+          ],
+          "source_links": [
+            {
+              "publisher": "의학신문",
+              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018014"
+            }
+          ],
+          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3018014_418828_1556.png",
+          "score": 48,
+          "oncology": null
+        },
+        {
+          "rank": 5,
+          "canonical_issue": "AI 신약개발, 3상 진입했지만…국내 제약 '전주기 지원' 과제 - 약사공론",
+          "title": "AI 신약개발, 3상 진입했지만…국내 제약 '전주기 지원' 과제",
+          "category": [
+            "3상",
             "ai"
           ],
           "publishers": [
             "약사공론"
           ],
-          "published_at": "2026-12-03T05:51:00+09:00",
+          "published_at": "2026-12-03T14:00:00+09:00",
           "published_at_verified": true,
           "summary": [
-            "식품의약품안전처가 의약품 허가·심사 업무에 인공지능(AI)을 본격 도입하면서 규제 행정의 패러다임 전환에 나섰다. 방대한 허가 신청자료를 읽고 정리하는 일은 AI",
+            "AI가 설계한 신약 후보물질이 해외에서 잇따라 임상3상에 진입하면서 인공지능(AI) 기반 신약개발이 성과 검증 단계에 들어섰다.국내 제약바이오 기업들도 연구개발(",
             "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
             "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
           ],
-          "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+          "importance": "주요 임상 결과는 향후 허가·가이드라인·표준치료 변화 가능성을 평가하는 근거가 됩니다.",
           "source_urls": [
-            "https://www.kpanews.co.kr/news/articleView.html?idxno=550536"
+            "https://www.kpanews.co.kr/news/articleView.html?idxno=550593"
           ],
           "source_links": [
             {
               "publisher": "약사공론",
-              "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550536"
+              "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550593"
             }
           ],
-          "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/550536_454453_119.jpg",
-          "score": 49,
-          "oncology": null
-        },
-        {
-          "rank": 5,
-          "canonical_issue": "의약품 허가심사에 AI '심비' 본격 투입…식약처 직접 검증 - 메디파나뉴스",
-          "title": "의약품 허가심사에 AI '심비' 본격 투입…식약처 직접 검증",
-          "category": [
-            "식약처",
-            "허가",
-            "ai"
-          ],
-          "publishers": [
-            "메디파나뉴스"
-          ],
-          "published_at": "2026-12-03T06:00:00+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "식품의약품안전처가 2일 공식 개통한 인공지능(AI) 심사 보조시스템 '심비'를 내부 시범운영 단계에서 신규 의약품 허가 민원에 본격 적용했다. AI가 신청자료를 정리해 검토서 초안을 작성하면 심사자가 근거자료를 직접 확인하는 방식으로, 식약처는 자료 검토와 문서 작성에 걸리는 시간이 얼마나 줄어드는지 측",
-            "복사하기 의약품 AI 심사 보조시스템 '심비' 공식 개통.",
-            "제공=식품의약품안전처 식품의약품안전처가 2일 공식 개통한 인공지능(AI) 심사 보조시스템 '심비'를 내부 시범운영 단계에서 신규 의약품 허가 민원에 본격 적용했다."
-          ],
-          "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
-          "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=423211"
-          ],
-          "source_links": [
-            {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=423211"
-            }
-          ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423211_331472_3832.jpg",
+          "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/550593_454486_5821.jpg",
           "score": 48,
           "oncology": null
         }
       ],
       "trends": [
         {
-          "title": "신약·임상",
+          "title": "디지털헬스",
           "count": 5,
           "change": "5건의 주요 이슈에서 반복적으로 확인",
+          "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+          "examples": [
+            "비대면진료 24일 제도화…약국 외 인도 대상 확인 과제",
+            "식약처 내년 예산 8850억…AI 허가심사 확대"
+          ]
+        },
+        {
+          "title": "신약·임상",
+          "count": 4,
+          "change": "4건의 주요 이슈에서 반복적으로 확인",
           "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
           "examples": [
-            "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력",
-            "식약처, AI 심사 보조시스템 '심비' 본격 가동"
+            "식약처 내년 예산 8850억…AI 허가심사 확대",
+            "'TG-C' · '오파칼림' 주목…연말 글로벌 임상 분수령"
           ]
         },
         {
           "title": "정책·급여",
-          "count": 4,
-          "change": "4건의 주요 이슈에서 반복적으로 확인",
-          "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
-          "examples": [
-            "식약처, AI 심사 보조시스템 '심비' 본격 가동",
-            "국산 CAR-T ‘림카토’, 신속 급여 진입 이어 치료성과 관리 본격화"
-          ]
-        },
-        {
-          "title": "디지털헬스",
           "count": 3,
           "change": "3건의 주요 이슈에서 반복적으로 확인",
-          "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+          "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
           "examples": [
-            "식약처, AI 심사 보조시스템 '심비' 본격 가동",
-            "223억 들인 식약처 AI ‘심비’…의약품 허가 얼마나 빨라질까"
+            "비대면진료 24일 제도화…약국 외 인도 대상 확인 과제",
+            "식약처 내년 예산 8850억…AI 허가심사 확대"
           ]
         },
         {
-          "title": "투자·사업개발",
+          "title": "의료현장",
           "count": 1,
           "change": "1건의 주요 이슈에서 반복적으로 확인",
-          "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
+          "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
           "examples": [
-            "온코닉테라퓨틱스, 中 기술료 467억 확보…신약 개발 탄력"
+            "비대면진료 24일 제도화…약국 외 인도 대상 확인 과제"
           ]
         }
       ]
@@ -392,36 +395,37 @@
         },
         {
           "rank": 1,
-          "canonical_issue": "비대면진료 수가, 30% 가산 없애고 야간·공휴일 가산 적용 - 약사공론",
-          "title": "비대면진료 수가, 30% 가산 없애고 야간·공휴일 가산 적용",
+          "canonical_issue": "비대면진료 24일 제도화…약국 외 인도 대상 확인 과제 - 메디파나뉴스",
+          "title": "비대면진료 24일 제도화…약국 외 인도 대상 확인 과제",
           "category": [
+            "정책",
             "수가",
-            "복지부"
+            "약국"
           ],
           "publishers": [
-            "약사공론"
+            "메디파나뉴스"
           ],
-          "published_at": "2026-11-27T16:27:00+09:00",
+          "published_at": "2026-12-04T06:00:00+09:00",
           "published_at_verified": true,
           "summary": [
-            "보건복지부가 비대면 진료 제도화에 맞춰 기존 시범사업에서 적용하던 일률적인 30% 가산을 폐지하고, 대면 진찰료 체계에 적용하는 야간·공휴일·토요일·소아 가산 등",
-            "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
-            "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+            "대한약사회가 오는 24일 비대면진료 제도화를 앞두고, 처방 기준과 조제약의 약국 외 인도 절차, 공적 전자처방전 도입에 따른 약국 대응 방안을 공유했다. 장보현 대한약사회 정책이사는 3일 대한약사회관에서 열린 '2026년도 제3차 이사회'에서 '비대면진료 개정 의료법 및 약국 대응방안'을 발표했다. 먼저",
+            "복사하기 대한약사회 '비대면진료 개정 의료법 및 약국 대응방안' 발표 현장.",
+            "사진=조해진 기자 대한약사회가 오는 24일 비대면진료 제도화를 앞두고, 처방 기준과 조제약의 약국 외 인도 절차, 공적 전자처방전 도입에 따른 약국 대응 방안을 공유했다."
           ],
           "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
           "source_urls": [
-            "https://www.kpanews.co.kr/news/articleView.html?idxno=550060"
+            "https://www.medipana.com/news/articleView.html?idxno=423320"
           ],
           "source_links": [
             {
-              "publisher": "약사공론",
-              "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550060"
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=423320"
             }
           ],
-          "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202611/550060_454084_959.jpg",
-          "score": 66,
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423320_331614_621.jpg",
+          "score": 64,
           "oncology": null,
-          "report_date": "2026-11-28",
+          "report_date": "2026-12-04",
           "period_rank": 5
         }
       ],
@@ -448,8 +452,8 @@
         },
         {
           "title": "의료현장",
-          "count": 2,
-          "change": "2건의 주요 이슈에서 반복적으로 확인",
+          "count": 3,
+          "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
           "examples": [
             "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
