@@ -774,6 +774,14 @@
         <a href="/note/" data-qs="treatment"><i aria-hidden="true">💊</i><span>치료 중이에요</span></a>
         <a href="/about/#caregiver" data-qs="caregiver"><i aria-hidden="true">🤝</i><span>가족을 돌보고 있어요</span></a>
       </div>
+    <details class="qs-display" id="qsDisplay" hidden>
+      <summary>화면 설정</summary>
+      <div class="qs-display-actions">
+        <button type="button" id="qsLargeText" aria-pressed="false">큰 글씨</button>
+        <button type="button" id="qsQuietMotion" aria-pressed="false">움직임 줄이기</button>
+      </div>
+      <p id="qsSystemMotion" hidden>기기에서 움직임 줄이기가 켜져 있어요.</p>
+    </details>
     <div class="qs-foot"><button type="button" id="qsClose">건물 전체 둘러보기</button><button type="button" class="qs-fam">ApuDa 패밀리 ›</button></div>
     <p class="qs-family-note">일반 질환이 걱정되거나 반려동물이 아프다면 <a href="/family/">ApuDa 패밀리 사이트</a>에서 확인하세요.</p>
   </div>
@@ -1592,7 +1600,7 @@
   .brand-links a:hover{color:var(--blue)}
   #qsSheet{position:fixed;z-index:85;left:0;right:0;bottom:0;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
   #qsSheet[hidden]{display:none}
-  #qsSheet .qs-card{position:relative;max-width:520px;margin:0 auto;padding:18px 16px 12px;border:1px solid var(--line);border-radius:22px;
+  #qsSheet .qs-card{position:relative;max-width:520px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;margin:0 auto;padding:18px 16px 12px;border:1px solid var(--line);border-radius:22px;
     background:rgba(255,255,255,.97);box-shadow:0 -10px 40px rgba(16,42,67,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   #qsSheet .qs-dismiss-x{position:absolute;top:10px;right:12px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:#edf3fa;color:#23384d;font-size:27px;line-height:1;cursor:pointer;z-index:2}
   #qsSheet .qs-dismiss-x:focus-visible{outline:3px solid #246bfe;outline-offset:2px}
@@ -1600,6 +1608,14 @@
   #qsSheet p{margin-top:4px;color:#3d4c5d;font-size:14px;line-height:1.5;word-break:keep-all}
   #qsSheet .qs-grid{margin-top:12px}
   #qsSheet .qs-grid a{min-height:56px;font-size:15px}
+  #qsSheet .qs-display{margin:10px 0 0;border:1px solid #d6e4f4;border-radius:12px;background:#f7faff;color:#193751}
+  #qsSheet .qs-display summary{min-height:44px;padding:11px 12px;cursor:pointer;font-size:14px;font-weight:800}
+  #qsSheet .qs-display-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 10px 10px}
+  #qsSheet .qs-display-actions button{min-height:44px;padding:6px 4px;border:1px solid #adcae3;border-radius:9px;background:#fff;color:#193751;font-size:14px;font-weight:800;word-break:keep-all}
+  #qsSheet .qs-display-actions button[aria-pressed="true"]{background:#164991;color:#fff;border-color:#164991}
+  #qsSheet .qs-display summary:focus-visible,#qsSheet .qs-display-actions button:focus-visible{outline:3px solid #246bfe;outline-offset:2px}
+  #qsSheet #qsSystemMotion{margin:0;padding:0 10px 10px;font-size:13px}
+  .apuda-large-text #qsSheet .qs-display summary,.apuda-large-text #qsSheet .qs-display-actions button{font-size:16px}
   .qs-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
   .qs-foot button{min-height:44px;padding:0 6px;font-size:14px;font-weight:800}
   #qsClose{color:var(--blue)}
@@ -1635,18 +1651,26 @@
   }
   .apuda-large-text .qs-grid a{font-size:17px}
   @media (max-width:360px){.qs-grid a,#qsSheet .qs-grid a{font-size:13.5px;padding:8px 9px}}
+  .apuda-large-text #qsSheet .qs-grid a{font-size:17px}
+  .apuda-large-text #qsSheet .qs-title{font-size:21px}
 </style>
 <script>
 (function(){
   var sheet=document.getElementById('qsSheet'), reopen=document.getElementById('qsReopen'),
       close=document.getElementById('qsClose'), dismissX=document.getElementById('qsDismissX'), mq=matchMedia('(max-width:1099px)');
   var KEY='apuda_qs_closed', firstTimer, collapseTimer, offered=false;
+  var displayOptions=document.getElementById('qsDisplay'), prefs=window.ApuDaPreferences;
 
   function setOpen(on){
     on=on && mq.matches && !document.body.classList.contains('open');
     sheet.hidden=!on; reopen.hidden=on || !mq.matches;
     reopen.setAttribute('aria-expanded',String(on));
     document.body.classList.toggle('qs-on',on);
+    if(!on&&displayOptions){
+      displayOptions.open=false;
+      var card=sheet.querySelector('.qs-card');
+      if(card) card.scrollTop=0;
+    }
   }
   function wasOffered(){
     try{return offered || sessionStorage.getItem(KEY)==='1';}catch(e){return offered;}
@@ -1678,6 +1702,21 @@
     },5000);
   }
   if(sheet){
+    if(displayOptions&&prefs){
+      var large=document.getElementById('qsLargeText'), quiet=document.getElementById('qsQuietMotion'),
+          systemMotion=document.getElementById('qsSystemMotion'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+      function syncSettings(){
+        large.setAttribute('aria-pressed',String(prefs.isLarge()));
+        quiet.setAttribute('aria-pressed',String(prefs.isQuiet()));
+        systemMotion.hidden=!motion.matches;
+      }
+      large.addEventListener('click',function(){prefs.setLarge(!prefs.isLarge());});
+      quiet.addEventListener('click',function(){prefs.setQuiet(!prefs.isQuiet());});
+      window.addEventListener('apuda:preferences-change',syncSettings);
+      if(motion.addEventListener) motion.addEventListener('change',syncSettings);
+      syncSettings();
+      displayOptions.hidden=false;
+    }
     setOpen(false);
     offerOnce();
     close.addEventListener('click',function(){ dismiss(true); });
