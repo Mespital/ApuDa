@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-04T05:15:05Z",
+  "updated": "2026-12-04T05:16:21Z",
   "wip_limit": {
     "claude_text": 2,
     "chatgpt_art": 10,
@@ -3262,8 +3262,9 @@
   },
   "reports": {
     "last": {
-      "file": "reports/daily/2026-12-04_0420.md",
-      "drive_doc": "1C6K4mtyWpPBVQAHoZe2edyZog0UzSHL4AsDk1VEboWI"
+      "t": "2026-12-04T05:16:21Z",
+      "file": "reports/daily/2026-12-04_0516.md",
+      "drive": "1G4_HGpKNHTcPjmnHODdfDllldLFTZYpAD17uxtsdVF0"
     }
   }
 }
