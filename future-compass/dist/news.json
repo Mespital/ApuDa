@@ -1,8 +1,16 @@
 {
-  "checked_at": "2026-12-04T08:54:07.514904+00:00",
-  "last_success_at": "2026-12-04T08:54:07.514904+00:00",
+  "checked_at": "2026-12-04T18:51:12.389623+00:00",
+  "last_success_at": "2026-12-04T18:51:12.389623+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "Expanding AI access for California’s public servants",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "source": "OpenAI",
+      "published_at": "2026-12-04T16:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Try Pillowfort, an experimental game creation tool built with game creators",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
@@ -234,26 +242,14 @@
       "published_at": "2026-11-24T16:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "See what 5 builders are making with Gemini 4 Neon",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-neon-builders/",
-      "source": "Google",
-      "published_at": "2026-11-24T16:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-04T08:54:07.514904+00:00",
+    "checked_at": "2026-12-04T18:51:12.389623+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
-      {
-        "date": "2026-12-04",
-        "title": "학생인권교육"
-      },
       {
         "date": "2026-12-05",
         "title": "토요휴업일"
@@ -380,7 +376,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-04T08:54:07.514904+00:00",
+    "last_success_at": "2026-12-04T18:51:12.389623+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }

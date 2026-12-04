@@ -1,8 +1,8 @@
 {
  "school": "서초고등학교",
- "updated": "2026-12-04T08:54:28.249Z",
+ "updated": "2026-12-04T18:51:34.957Z",
  "eval": {
-  "checked": "2026-12-04T08:54:29.422Z",
+  "checked": "2026-12-04T18:51:35.729Z",
   "fetched": "2026-11-30T07:18:22.382Z",
   "shl": "5c571812-c664-4495-be26-6b9fb997a233",
   "round": "(3차) 2026년 09월",
@@ -6953,7 +6953,7 @@
   "unreadable": []
  },
  "news": {
-  "checked": "2026-12-04T08:54:31.937Z",
+  "checked": "2026-12-04T18:51:38.680Z",
   "boards": [
    {
     "name": "공지사항",
@@ -7006,19 +7006,8 @@
   ]
  },
  "programs": {
-  "checked": "2026-12-04T08:54:47.087Z",
+  "checked": "2026-12-04T18:51:46.760Z",
   "items": [
-   {
-    "id": "P0656",
-    "center": "서초",
-    "status": "모집중",
-    "title": "[초·중등 학부모] 2026 학부모 프리미엄 특강릴레이",
-    "target": "초·중등 학부모",
-    "period": "2026-10-17 (10:00) ~ 2026-12-05 (12:00)",
-    "apply": "2026-09-29 (18:00) ~ 2026-12-04 (18:00)",
-    "applyEnd": "2026-12-04",
-    "url": "https://seochoedu.or.kr/user/prgrm/seocho/BD_selectPrgrm.do?q_prgrmId=P0656"
-   },
    {
     "id": "P0691",
     "center": "서초",
@@ -7109,7 +7098,7 @@
   "office": "https://gnscedu.sen.go.kr/CMS/about/about03/index.html"
  },
  "exams": {
-  "checked": "2026-12-04T08:54:42.178Z",
+  "checked": "2026-12-04T18:51:42.454Z",
   "mid": {
    "scope": {
     "id": "27502687",
