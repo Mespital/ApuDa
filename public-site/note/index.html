@@ -144,6 +144,11 @@ table.kv{width:100%;border-collapse:collapse;margin-top:10px;font-size:.86em}tab
 .sheet .panel{width:100%;max-width:680px;max-height:94dvh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
 .sheet .grab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .sheet .grab h2{margin:0}
+#sh-settings .panel{overscroll-behavior:contain}
+#sh-settings .grab{position:sticky;top:-16px;z-index:2;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+#settings-close{min-width:44px;min-height:44px}
+#backup-title,#sh-settings .panel :is(button,a,input):focus{scroll-margin-top:72px}
+body.note-settings-open{overflow:hidden}
 .sos-calls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .sos-calls .btn{min-height:58px;font-size:.95em}.sos-calls .route{grid-column:1/-1}
 .chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;margin-bottom:8px;cursor:pointer}
@@ -421,7 +426,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   <div class="logo"><a href="/" class="home" aria-label="ApuDa.app 홈으로" title="ApuDa.app 홈으로"><i>A</i></a><div><b>암환자 노트</b><small>ApuDa · 말하듯 쓰면 정리돼요</small></div></div>
   <button class="tbtn guide" onclick="window.ApudaBot&&ApudaBot.open()" aria-label="ApuDa 길잡이 — 다른 층으로 이동">🧭</button>
   <button class="tbtn" id="fontBtn" aria-label="가가 글자 크기">가<span style="font-size:1.25em">가</span></button>
-  <button class="tbtn" onclick="openSheet('settings')" aria-label="내 정보와 설정">⚙︎</button>
+  <button class="tbtn" id="note-settings-trigger" type="button" onclick="openSheet('settings')" aria-label="내 정보와 설정" aria-haspopup="dialog">⚙︎</button>
   <button class="sos" onclick="openSheet('sos')">🚨 응급</button>
 </header>
 
@@ -584,8 +589,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 
 <!-- 설정 시트 -->
 <div class="sheet" id="sh-settings" onclick="if(event.target===this)closeSheet()">
-<div class="panel">
-  <div class="grab"><h2>내 정보 · 설정</h2><button class="tbtn" onclick="closeSheet()">닫기</button></div>
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="grab"><h2 id="settings-title">내 정보 · 설정</h2><button id="settings-close" type="button" class="tbtn" onclick="closeSheet()">닫기</button></div>
   <button class="btn line block" style="margin-bottom:12px" onclick="closeSheet();window.ApudaBot&&ApudaBot.open()">🧭 ApuDa 길잡이 — 책·FAQ·지원 정보로 이동</button>
   <button type="button" class="btn soft block" style="margin-bottom:12px" onclick="openNoteBackup()">기록 백업·복원 바로가기</button>
   <form class="card" id="profileForm">
@@ -640,9 +645,67 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
 <script>
 (function(){
+  var settings=document.getElementById('sh-settings');
+  var panel=settings.querySelector('.panel');
+  var close=document.getElementById('settings-close');
+  var fallback=document.getElementById('note-settings-trigger');
+  var background=[document.querySelector('.app'),document.getElementById('note-read-error')];
+  var opener=null,lastTrigger=null,wasOpen=false,previousInert=[];
+  document.addEventListener('click',function(event){
+    if(settings.classList.contains('open')) return;
+    var candidate=event.target.closest('button,a[href]');
+    if(candidate){
+      lastTrigger=candidate;
+      setTimeout(function(){if(lastTrigger===candidate) lastTrigger=null},0);
+    }
+  },true);
+  new MutationObserver(function(){
+    var open=settings.classList.contains('open');
+    if(open===wasOpen) return;
+    wasOpen=open;
+    if(open){
+      var current=document.activeElement;
+      opener=opener||lastTrigger||(!settings.contains(current)&&current!==document.body?current:fallback);
+      previousInert=background.map(function(node){var had=node.inert;node.inert=true;return had});
+      document.body.classList.add('note-settings-open');
+      if(!settings.contains(current)){
+        panel.scrollTop=0;
+        close.focus({preventScroll:true});
+      }
+    }else{
+      background.forEach(function(node,index){node.inert=previousInert[index]});
+      document.body.classList.remove('note-settings-open');
+      if(location.hash==='#backup') history.replaceState(null,'',location.pathname+location.search);
+      if(!document.querySelector('.sheet.open')&&!document.querySelector('.ab-mask')){
+        var destination=opener&&opener.isConnected&&opener.getClientRects().length?opener:fallback;
+        destination.focus({preventScroll:true});
+      }
+      opener=null;
+    }
+  }).observe(settings,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('keydown',function(event){
+    if(!wasOpen||event.defaultPrevented||document.querySelector('.ab-mask')) return;
+    if(event.key==='Escape'){
+      event.preventDefault();
+      window.closeSheet();
+    }else if(event.key==='Tab'&&!event.ctrlKey&&!event.altKey&&!event.metaKey){
+      var controls=Array.from(panel.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')).filter(function(control){
+        return control.tabIndex>=0&&!control.matches(':disabled')&&control.getClientRects().length;
+      });
+      var first=controls[0],last=controls[controls.length-1],focused=document.activeElement;
+      var outside=!panel.contains(focused);
+      if(!first) return;
+      if(outside||(event.shiftKey?focused===first:focused===last)){
+        event.preventDefault();
+        (event.shiftKey?last:first).focus();
+      }
+    }
+  });
   window.openNoteBackup=function(){
-    var sheet=document.getElementById('sh-settings');
-    if(!sheet.classList.contains('open')) window.openSheet('settings');
+    if(!settings.classList.contains('open')){
+      opener=lastTrigger||(!settings.contains(document.activeElement)&&document.activeElement!==document.body?document.activeElement:fallback);
+      window.openSheet('settings');
+    }
     var title=document.getElementById('backup-title');
     title.focus({preventScroll:true});
     title.scrollIntoView({block:'start'});
