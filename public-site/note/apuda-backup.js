@@ -20,7 +20,7 @@
   const MIN_GAP_MS  = 24 * 3600e3;
 
   let tokenClient = null, accessToken = null, tokenExpiry = 0;
-  let debounceTimer = null, pendingOffline = false, busy = false;
+  let debounceTimer = null, pendingOffline = false, busy = false, connecting = false;
 
   const meta = {
     get() { try { return JSON.parse(localStorage.getItem(META_KEY) || '{}'); } catch { return {}; } },
@@ -267,14 +267,15 @@
     const m = meta.get();
     host.innerHTML = `<div class="ab-card">
       <p class="ab-h">구글 드라이브 백업</p>
-      <p class="ab-sub">${m.connected ? '연결됨' : '연결 안 됨'} · 마지막 백업 ${fmtTime(m.lastBackupAt)}</p>
-      <div class="ab-row">${m.connected
-        ? `<button class="ab-btn primary" data-ab="backup">지금 백업</button>
-           <button class="ab-btn" data-ab="list">백업 목록 · 복원</button>`
-        : `<button class="ab-btn primary" data-ab="connect">구글 계정 연결</button>`}</div>
+      <p class="ab-sub" role="status">${connecting ? 'Google 계정 연결 중…' : m.connected ? (m.needsReauth ? 'Google 다시 연결 필요' : 'Google 연결됨') : 'Google 연결 안 됨'} · 마지막 백업 ${fmtTime(m.lastBackupAt)}</p>
+      <p class="ab-note">선택 기능입니다. 연결하면 이 노트의 백업 사본을 본인 Google Drive의 앱 전용 영역에 저장합니다. 다른 기기에서 보려면 백업 목록에서 직접 복원해야 합니다.</p>
+      <div class="ab-row">${m.connected && !m.needsReauth
+        ? `<button class="ab-btn primary" data-ab="backup"${connecting ? ' disabled' : ''}>지금 백업</button>
+           <button class="ab-btn" data-ab="list"${connecting ? ' disabled' : ''}>백업 목록 · 복원</button>`
+        : `<button class="ab-btn primary" data-ab="connect"${connecting ? ' disabled' : ''}>${m.connected ? 'Google 다시 연결' : 'Google 계정 연결'}</button>`}</div>
       ${m.connected ? `<div class="ab-row">
-        <button class="ab-btn" data-ab="disconnect">연결 해제</button>
-        <button class="ab-btn danger" data-ab="wipe">드라이브 백업 전체 삭제</button></div>` : ''}
+        <button class="ab-btn" data-ab="disconnect"${connecting ? ' disabled' : ''}>연결 해제</button>
+        ${m.needsReauth ? '' : `<button class="ab-btn danger" data-ab="wipe"${connecting ? ' disabled' : ''}>드라이브 백업 전체 삭제</button>`}</div>` : ''}
       <p class="ab-note">기록은 회원님의 기기와 회원님의 구글 드라이브에만 저장됩니다.
       아프다는 회원님의 기록을 저장하지도, 볼 수도 없습니다.</p></div>`;
   }
@@ -282,10 +283,24 @@
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-ab]'); if (!b) return;
     const act = b.dataset.ab;
-    if (act === 'connect' || act === 'banner-go') {
-      const banner = document.getElementById('ab-banner'); if (banner) banner.remove();
-      try { await getToken(true); await runBackup('manual'); await offerRestore(); }
-      catch { toast('연결하지 못했습니다.', 'error'); }
+    if (act === 'connect') {
+      if (connecting) return;
+      connecting = true; render();
+      try {
+        await getToken(true);
+        const banner = document.getElementById('ab-banner'); if (banner) banner.remove();
+        await runBackup('manual');
+        await offerRestore();
+      } catch (e) {
+        const reason = e && e.message;
+        toast(reason === 'popup_closed' || reason === 'access_denied'
+          ? 'Google 연결을 완료하지 않았어요. 기기 기록은 그대로예요.'
+          : reason === 'popup_failed_to_open'
+          ? 'Google 창을 열 수 없어요. 브라우저에서 팝업을 허용하거나 JSON 백업을 이용해 주세요.'
+          : 'Google에 연결하지 못했어요. 잠시 후 다시 시도하거나 JSON 백업을 이용해 주세요.', 'error');
+      } finally {
+        connecting = false; render();
+      }
     }
     if (act === 'backup') await runBackup('manual');
     if (act === 'disconnect') signOut();
@@ -351,7 +366,7 @@
       <b>폰을 바꿔도 기록을 지키세요</b><br>
       내 구글 드라이브에 백업해 두면 새 기기에서 그대로 되살릴 수 있습니다.
       <div class="ab-row">
-        <button class="ab-btn primary" data-ab="banner-go">구글 드라이브에 백업</button>
+        <button class="ab-btn primary" type="button" onclick="window.openNoteBackup()">백업 방법 보기</button>
         <button class="ab-btn" data-ab="banner-close">나중에</button>
       </div></div>`;
   }
