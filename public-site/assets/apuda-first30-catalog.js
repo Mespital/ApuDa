@@ -312,8 +312,10 @@
     brain:['교모세포종','glioblastoma','gbm','교모세포종(GBM)','glioblastoma(GBM)'],
     myeloma:['다발골수종','multiple myeloma'],
     aml:['AML','급성골수성백혈병(AML)'],
-    all:['ALL','급성림프구성백혈병'],
-    cml:['CML'],
+    all:['ALL','급성림프구성백혈병','급성림프모구백혈병(ALL)','급성림프구성백혈병(ALL)'],
+    cml:['CML','만성골수성백혈병(CML)'],
+    lung:['비소세포폐암','NSCLC','비소세포폐암(NSCLC)'],
+    biliary:['담관암'],
     pcnsl:['PCNSL']
   };
   function normalize(value){return String(value==null?'':value).normalize('NFKC').toLocaleLowerCase('ko').replace(/[\s\-·]/g,'');}
@@ -322,8 +324,13 @@
     var q=normalize(query);
     return !q||normalize(name).includes(q)||aliasMatch(slug,q);
   }
+  var broaderGuideLabels={
+    brain:'교모세포종을 포함한 성인 악성 뇌종양 안내',
+    lung:'비소세포폐암을 포함한 폐암 안내',
+    biliary:'담관암을 포함한 담도암 안내'
+  };
   function scopeLabel(slug,query){
-    return slug==='brain'&&aliasMatch(slug,normalize(query))?'교모세포종을 포함한 성인 악성 뇌종양 안내':'';
+    return broaderGuideLabels[slug]&&aliasMatch(slug,normalize(query))?broaderGuideLabels[slug]:'';
   }
   global.ApuDaFirst30Catalog=Object.freeze({books:Object.freeze(books),get:get,matches:matches,scopeLabel:scopeLabel});
 })(window);
