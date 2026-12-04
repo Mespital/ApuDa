@@ -39,8 +39,8 @@
     var badge = review.clinicalApproval === 'approved' ? '전문의 검토 완료' :
       review.aiCheck === 'legacy-text-not-rechecked' ? '이전 원고 · 출처 보강 예정 · 전문의 검토 전' :
       (review.aiCheck === 'ai-editorial-draft-not-independently-reviewed' || review.aiCheck === 'ai-medical-safety-prechecked-20261108') ? 'AI 정리 초안 · 전문의 검토 전' :
-      '출처 연결 · 전문의 검토 전';
-    return '<p class="rv-badge" style="display:inline-block;margin:12px 0 4px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:650;background:#eef3f8;color:#24506e">검토 상태: ' + esc(badge) + '</p>' +
+      '';
+    return (badge ? '<p class="rv-badge" style="display:inline-block;margin:12px 0 4px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:650;background:#eef3f8;color:#24506e">검토 상태: ' + esc(badge) + '</p>' : '') +
       '<details class="src"><summary>근거·출처</summary>' +
       (publicScope ? '<p>' + esc(publicScope) + '</p>' : '') +
       '<p>개정 버전 ' + esc(review.version || '') + '</p>' +
