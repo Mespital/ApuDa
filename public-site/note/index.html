@@ -436,8 +436,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   <div id="safeline"></div>
   <div id="nudge"></div>
   <aside class="note-save-hint" aria-label="기록 저장 안내">
-    <p>기본 기록은 이 기기의 브라우저에 저장돼요. 휴대폰을 바꾸기 전에 백업해 주세요.</p>
-    <a href="/note-guide/#privacy" target="_blank" rel="noopener" aria-label="저장·백업 안내 (새 탭)">저장·백업 안내</a>
+    <p>기록은 이 브라우저에 저장돼요. 로그인 없이 쓸 수 있어요.</p>
+    <button type="button" class="btn line sm" onclick="openNoteBackup()">백업·복원</button>
   </aside>
   <button type="button" class="hcta" onclick="startFrom('checkin')"><span class="hi" aria-hidden="true">✎</span><span><b>오늘 한 번에 기록</b><small>체온·통증·식사·약을 버튼으로 1분</small></span><span class="ar" aria-hidden="true">›</span></button>
   <h3 class="hsec">빠른 기록</h3>
@@ -474,8 +474,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <section class="view" id="v-today">
   <div class="chathead"><button type="button" onclick="tab('home')" aria-label="홈으로">‹ 홈</button><b>💬 노트봇</b><small>버튼을 누르거나 말하듯 쓰세요</small></div>
   <aside class="note-save-hint" aria-label="기록 저장 안내">
-    <p>기본 기록은 이 기기의 브라우저에 저장돼요. 휴대폰을 바꾸기 전에 백업해 주세요.</p>
-    <a href="/note-guide/#privacy" target="_blank" rel="noopener" aria-label="저장·백업 안내 (새 탭)">저장·백업 안내</a>
+    <p>기록은 이 브라우저에 저장돼요. 로그인 없이 쓸 수 있어요.</p>
+    <button type="button" class="btn line sm" onclick="openNoteBackup()">백업·복원</button>
   </aside>
   <div class="thread" id="thread" aria-live="polite"></div>
 </section>
@@ -587,6 +587,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <div class="panel">
   <div class="grab"><h2>내 정보 · 설정</h2><button class="tbtn" onclick="closeSheet()">닫기</button></div>
   <button class="btn line block" style="margin-bottom:12px" onclick="closeSheet();window.ApudaBot&&ApudaBot.open()">🧭 ApuDa 길잡이 — 책·FAQ·지원 정보로 이동</button>
+  <button type="button" class="btn soft block" style="margin-bottom:12px" onclick="openNoteBackup()">기록 백업·복원 바로가기</button>
   <form class="card" id="profileForm">
     <h3>내 치료 정보 <span class="small muted">모르면 비워두세요</span></h3>
     <label>이름(호칭)</label><input name="name" placeholder="예) 김OO">
@@ -600,16 +601,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
     <div class="devs"><label><input type="checkbox" name="dev" value="port"> 케모포트</label><label><input type="checkbox" name="dev" value="picc"> PICC(팔 중심정맥관)</label><label><input type="checkbox" name="dev" value="biliary"> 담도 스텐트·배액관</label><label><input type="checkbox" name="dev" value="stoma"> 장루</label><label><input type="checkbox" name="dev" value="urinary"> 요관 스텐트·신루·소변줄</label><label><input type="checkbox" name="dev" value="feeding"> 영양관</label></div>
     <button class="btn primary block" style="margin-top:14px">저장</button>
   </form>
-  <div class="card">
-    <h3>기록 보관</h3>
-    <p class="small muted" style="margin:0 0 10px">기록은 이 기기에 저장됩니다. 로그인만으로 다른 기기에 자동 동기화되지 않아요. 폰을 바꾸기 전에 백업 파일을 받아 파일 앱에서 확인해 주세요. 진료요약 PDF는 읽는 자료이며 기록을 복원하는 백업 파일과 달라요.</p>
-    <div class="row" style="flex-wrap:wrap"><button class="btn soft sm" onclick="exportData()">⬇ 백업 파일 받기</button><label class="btn line sm" style="margin:0">⬆ 백업 불러오기<input type="file" accept="application/json" hidden onchange="importData(this)"></label></div>
+  <section class="card" id="backup" aria-labelledby="backup-title">
+    <h3 id="backup-title" tabindex="-1">기록 백업·복원</h3>
+    <p class="small muted">휴대폰을 바꾸나요? <b>기존 폰</b>에서 JSON 백업 파일을 받고, <b>새 폰</b>에서 같은 파일을 불러오세요. 진료요약 PDF로는 복원할 수 없어요.</p>
+    <div class="row" style="flex-wrap:wrap"><button class="btn soft sm" type="button" onclick="exportData()">⬇ 백업 파일 받기</button><button class="btn line sm" type="button" onclick="document.getElementById('note-backup-input').click()">⬆ 백업 불러오기</button><input id="note-backup-input" type="file" accept=".json,application/json" hidden onchange="importData(this)"></div>
     <p class="small" style="line-height:1.7;margin:12px 0"><b>건강정보가 담긴 파일이에요.</b> 백업 파일(JSON)은 암호화되지 않아 파일을 가진 사람이 이름·암종·약·증상을 읽을 수 있어요. 공용 기기·공개 링크에 두지 말고, 가족에게 보낼 때도 받을 사람을 확인하세요. 파일과 드라이브 사본은 기기 기록 삭제와 별도로 관리해야 해요.</p>
     <p class="small muted" id="backup-file-status" role="status" aria-live="polite"></p>
     <button class="btn line sm" id="confirm-backup-file" type="button" onclick="confirmBackupFile()" hidden>파일 앱에서 보관을 확인했어요</button>
     <div id="note-recovery" hidden style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px"><b>가장 최근 복원 직전 사본</b><p class="small">복원 후 새 기록이 생겼으면 자동으로 덮어쓰지 않아요. 직전 사본을 별도 파일로 보관할 수 있어요.</p><div class="row" style="flex-wrap:wrap"><button class="btn line sm" type="button" onclick="recoverBeforeRestore()">복원 직전으로 되돌리기</button><button class="btn line sm" type="button" onclick="downloadBeforeRestore()">직전 사본 파일 받기</button></div></div>
     <div id="apuda-backup-panel" style="margin-top:12px"></div>
-  </div>
+    <p class="small muted" style="margin-bottom:0">My ApuDa ID와 Google Drive 백업은 별개입니다. <a href="/note-guide/#accounts">로그인·저장 방식 비교</a></p>
+  </section>
   <div class="card">
     <h3>함께 보는 가족</h3>
     <p class="small muted" style="margin:0">보호자가 대신 기록해도 됩니다. 같은 기기에서 쓰거나, 백업 파일을 보호자 폰에서 불러오면 같은 기록을 볼 수 있어요.</p>
@@ -635,7 +637,22 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-app.js?v=20261019"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="apuda-backup.js?v=20261019" defer></script>
+<script src="apuda-backup.js?v=20261204-backup-access" defer></script>
+<script>
+(function(){
+  window.openNoteBackup=function(){
+    var sheet=document.getElementById('sh-settings');
+    if(!sheet.classList.contains('open')) window.openSheet('settings');
+    var title=document.getElementById('backup-title');
+    title.focus({preventScroll:true});
+    title.scrollIntoView({block:'start'});
+  };
+  if(location.hash==='#backup') window.openNoteBackup();
+  window.addEventListener('hashchange',function(){
+    if(location.hash==='#backup') window.openNoteBackup();
+  });
+})();
+</script>
 <script src="/assets/apuda-bot.js?v=20261019" data-context="note" data-launcher="none" defer></script>
 </body>
 </html>
