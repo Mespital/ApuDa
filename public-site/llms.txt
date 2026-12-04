@@ -196,6 +196,27 @@
 - [만성골수성백혈병 PCR·분자반응·추적검사](https://apuda.app/library/faq/cml/molecular-monitoring/): 11문항
 - [만성골수성백혈병 치료중단·TFR·장기생활](https://apuda.app/library/faq/cml/treatment-free-remission/): 18문항
 
+- [다발성골수종 진단·SLiM-CRAB·유전자](https://apuda.app/library/faq/myeloma/diagnosis-genetics/): 22문항
+- [다발성골수종 초기치료·항암·표적약물](https://apuda.app/library/faq/myeloma/drug-therapy/): 11문항
+- [다발성골수종 자가이식·유지치료](https://apuda.app/library/faq/myeloma/transplant-maintenance/): 8문항
+- [다발성골수종 치료반응·MRD·재발·면역치료](https://apuda.app/library/faq/myeloma/response-relapse/): 14문항
+- [다발성골수종 뼈 병변·신장·칼슘·재활](https://apuda.app/library/faq/myeloma/bone-kidney/): 18문항
+- [다발성골수종 부작용·감염·혈전·응급](https://apuda.app/library/faq/myeloma/side-effects/): 20문항
+- [다발성골수종 일상·보충제·정서·진료 준비](https://apuda.app/library/faq/myeloma/life-support/): 7문항
+- [급성림프모구백혈병 진단·B/T세포·유전자검사](https://apuda.app/library/faq/all/diagnosis-genetics/): 18문항
+- [급성림프모구백혈병 항암·표적·면역치료](https://apuda.app/library/faq/all/drug-therapy/): 15문항
+- [급성림프모구백혈병 동종이식·중추신경계 치료](https://apuda.app/library/faq/all/transplant-cns/): 11문항
+- [급성림프모구백혈병 관해·MRD·재발·추적검사](https://apuda.app/library/faq/all/response-relapse/): 16문항
+- [급성림프모구백혈병 부작용·감염·출혈·응급](https://apuda.app/library/faq/all/side-effects/): 23문항
+- [급성림프모구백혈병 생식력·일상·치료비·진료 준비](https://apuda.app/library/faq/all/life-support/): 17문항
+- [호지킨림프종 진단·조직검사·병기](https://apuda.app/library/faq/hodgkin/diagnosis-pathology/): 20문항
+- [호지킨림프종 PET-CT·도빌점수·치료반응](https://apuda.app/library/faq/hodgkin/pet-response/): 10문항
+- [호지킨림프종 항암·방사선·면역치료](https://apuda.app/library/faq/hodgkin/drug-therapy/): 12문항
+- [호지킨림프종 재발·조혈모세포이식](https://apuda.app/library/faq/hodgkin/relapse-transplant/): 12문항
+- [호지킨림프종 부작용·감염·응급](https://apuda.app/library/faq/hodgkin/side-effects/): 18문항
+- [호지킨림프종 장기 추적·이차암·건강관리](https://apuda.app/library/faq/hodgkin/follow-up/): 14문항
+- [호지킨림프종 생식력·일상·정서·진료 준비](https://apuda.app/library/faq/hodgkin/life-support/): 14문항
+
 ## 암 진단 후 첫 30일 안내서
 - [안내서 30권 목록](https://apuda.app/library/first30/)
 - [유방암 진단 후 첫 30일](https://apuda.app/library/first30/books/01)
