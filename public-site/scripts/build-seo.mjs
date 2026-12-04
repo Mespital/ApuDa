@@ -151,6 +151,10 @@ function renderQuestions(items, record) {
   }).join('\n');
 }
 
+
+function geoCollection(url, title, description, parent) {
+  return {'@context':'https://schema.org','@type':'CollectionPage','@id':url+'#webpage',url,name:title,description,inLanguage:'ko',isPartOf:{'@id':parent+'#webpage'},publisher:{'@id':origin+'/#organization'},isAccessibleForFree:true};
+}
 function faqPage(record) {
   const book = books.get(record.slug);
   const url = canonical('/library/faq/' + record.slug + '/');
@@ -180,6 +184,7 @@ function faqPage(record) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1f7fc">
 <script type="application/ld+json">${jsonLd(breadcrumb)}</script>
+<script type="application/ld+json">${jsonLd(geoCollection(url, title, description, canonical("/library/faq/")))}</script>
 ${pageStyle}</head><body>
 <header class="top"><a href="/">ApuDa · 아프지만, 다행이다</a><a href="/library/first30/">암종별 안내서 30권</a></header>
 <main class="wrap"><div class="hero">
@@ -246,6 +251,7 @@ function topicPage(record, topic, topics) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1f7fc">
 <script type="application/ld+json">${jsonLd(breadcrumb)}</script>
+<script type="application/ld+json">${jsonLd(geoCollection(url, title, description, canonical(parent)))}</script>
 ${pageStyle}</head><body>
 <header class="top"><a href="/">ApuDa · 아프지만, 다행이다</a><a href="/library/first30/">암종별 안내서 30권</a></header>
 <main class="wrap"><div class="hero">
@@ -320,11 +326,11 @@ for (const [slug, book] of books) {
   // The educational guide is published under the ApuDa brand. Do not invent a
   // physician author, clinical reviewer, publication date, or dateModified.
   // Per-book dates may be added only when editorial records verify them.
-  const organization = { '@type': 'Organization', name: 'ApuDa', url: origin + '/' };
+  const organization = { '@type': 'Organization', name: 'ApuDa', url: origin + '/', '@id': origin + '/#organization' };
   const data = { '@context': 'https://schema.org', '@type': 'Article', headline: title,
     description, mainEntityOfPage: url, inLanguage: 'ko',
     author: organization, publisher: organization, isAccessibleForFree: true,
-    articleSection: '환자교육' };
+    articleSection: '환자교육', '@id': url + '#article', isPartOf: {'@id': origin + '/library/first30/#webpage'} };
   const tags = markerStart + '\n' +
     '<meta name="description" content="' + escapeHtml(description) + '">\n' +
     '<link rel="canonical" href="' + url + '">\n' +

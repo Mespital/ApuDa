@@ -183,6 +183,19 @@
 - [갑상선암 마음·가족·일상·치료비](https://apuda.app/library/faq/thyroid/life-support/): 13문항
 - [갑상선암 통증·완화의료·치료 전환](https://apuda.app/library/faq/thyroid/palliative-care/): 5문항
 
+- [급성골수성백혈병 진단·골수검사·유전자](https://apuda.app/library/faq/aml/diagnosis-genetics/): 21문항
+- [급성골수성백혈병 관해유도·항암·표적치료](https://apuda.app/library/faq/aml/initial-treatment/): 13문항
+- [급성골수성백혈병 발열·감염·출혈·응급](https://apuda.app/library/faq/aml/infection-bleeding/): 19문항
+- [급성골수성백혈병 공고치료·조혈모세포이식](https://apuda.app/library/faq/aml/transplant-consolidation/): 11문항
+- [급성골수성백혈병 관해·MRD·재발](https://apuda.app/library/faq/aml/response-relapse/): 12문항
+- [급성골수성백혈병 부작용·수혈·영양·일상](https://apuda.app/library/faq/aml/daily-care/): 24문항
+- [만성골수성백혈병 진단·BCR::ABL1·질환 단계](https://apuda.app/library/faq/cml/diagnosis-genetics/): 15문항
+- [만성골수성백혈병 TKI 표적치료·약제 선택](https://apuda.app/library/faq/cml/tki-selection/): 18문항
+- [만성골수성백혈병 복약·상호작용·임신](https://apuda.app/library/faq/cml/medication-safety/): 17문항
+- [만성골수성백혈병 부작용·응급 신호](https://apuda.app/library/faq/cml/side-effects/): 21문항
+- [만성골수성백혈병 PCR·분자반응·추적검사](https://apuda.app/library/faq/cml/molecular-monitoring/): 11문항
+- [만성골수성백혈병 치료중단·TFR·장기생활](https://apuda.app/library/faq/cml/treatment-free-remission/): 18문항
+
 ## 암 진단 후 첫 30일 안내서
 - [안내서 30권 목록](https://apuda.app/library/first30/)
 - [유방암 진단 후 첫 30일](https://apuda.app/library/first30/books/01)
