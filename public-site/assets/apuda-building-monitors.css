@@ -6,7 +6,15 @@
 .building-monitor-link:hover,.building-monitor-link:focus-visible{outline:2px solid rgba(73,158,255,.8);box-shadow:0 0 10px rgba(73,158,255,.28)}
 .building-monitor-link::after{content:'영상 · 책자 · FAQ ▶';position:absolute;left:50%;top:-26px;transform:translateX(-50%);padding:5px 8px;background:#0b365d;color:#fff;white-space:nowrap;border-radius:6px;font-size:10px;font-weight:700;opacity:0;pointer-events:none}
 .building-monitor-link:hover::after,.building-monitor-link:focus-visible::after{opacity:1}
+.building-monitor-badge{display:none}
 body.open .building-monitor-link{pointer-events:none;visibility:hidden}
+@media(max-width:860px){
+  .building-monitor-link[data-monitor-floor="1"]{display:grid;place-items:center;border-radius:12px;background:#0b365d;color:#fff;text-decoration:none;box-shadow:0 2px 8px #17314c4d}
+  .building-monitor-link[data-monitor-floor="1"]:not([href]){display:none}
+  .building-monitor-link[data-monitor-floor="1"]:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #164991}
+  .building-monitor-link[data-monitor-floor="1"]::after{display:none}
+  .building-monitor-badge{display:block;white-space:nowrap;font-size:12px;font-weight:800;line-height:1;pointer-events:none}
+}
 @media(max-width:860px){#frame,body.open #frame{width:min(100vw,620px,calc(92svh * 775 / 941));max-height:none;aspect-ratio:775/941}}
 @media(prefers-reduced-motion:reduce){.building-monitor-scene{transition:none}}
 
