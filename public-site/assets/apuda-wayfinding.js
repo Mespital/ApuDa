@@ -11,7 +11,7 @@
     screening: { floor: 1, text: '1층에서 위험도·검진부터' },
     diagnosed: { floor: 2, text: '2층 서재에서 내 암종 고르기' },
     treatment: { floor: 4, text: '4층에서 치료 기록 챙기기' },
-    caregiver: { floor: 3, text: '3층에서 받을 지원 확인', link: { href: '/about/#caregiver', label: '보호자 안내' } }
+    caregiver: { floor: 3, text: '3층에서 보호자 안내 확인' }
   };
 
   function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }

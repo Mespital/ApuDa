@@ -782,7 +782,7 @@
 
 <div id="curtain"><div><b>ApuDa</b><small>아프지만, 다행이다.</small></div></div>
 
-<script src="/assets/apuda-first30-catalog.js?v=20261204-combined-aliases"></script>
+<script src="/assets/apuda-first30-catalog.js?v=20261204-scope"></script>
 <script src="/assets/apuda-cancer-videos.js?v=20261123-sarcoma-melanoma-full-video"></script>
 <script src="/assets/apuda-video-dialog.js?v=20261123-sarcoma-melanoma-full-video"></script>
 <script src="/assets/apuda-book-choice.js?v=20261203-first-guide"></script>
@@ -891,9 +891,10 @@
               ['림프종 첫 30일','https://apuda-lymphoma.netlify.app',null,'아형·병기·항암치료 과정 이해','🧫'],
               ['자궁경부암 첫 30일','https://apud-cervical.netlify.app',null,'병기·수술·방사선·항암치료 정리','🌸']]},
     3:{fl:'3F', kicker:'SUPPORT · 나에게 맞는 지원', title:'참지 말고,\n확인하고 지원받기.',
-       desc:'치료 중 나타나는 불편을 확인하고 산정특례·의료비 등 받을 수 있는 지원 제도를 함께 살펴봅니다.',
+       desc:'산정특례·치료비 지원을 찾아보고, 가족을 돌볼 때 필요한 안내를 확인해요.',
        stats:[['산정특례','등록 후 적용 급여 본인부담 5%','/support/'],['의료비','지원 안내','/support/']],
-       links:[['암 환자 지원 정보','/support/',null,'산정특례·의료비·지원제도를 한곳에서','🤝']]},
+       links:[['암 환자 지원 정보','/support/',null,'산정특례·의료비·지원제도를 한곳에서','🤝'],
+              ['보호자 안내','/about/#caregiver',null,'가족을 돌볼 때 필요한 기록·지원·카페 이용 안내','👥']]},
     4:{fl:'4F', kicker:'COMPANION · ApuDa Note', title:'내 치료를 기록하고,\n진료를 준비해요.',
        desc:'"열 37.8, 통증 3점"처럼 말하듯 쓰면 노트봇이 정리해요. 위험 신호는 바로 알려주고, 진료 때는 요약 한 장으로 보여주세요.',
        stats:[['노트봇','말하듯 기록','/note/?tab=today'],['오프라인','기기 저장','/note/']],
@@ -1318,6 +1319,7 @@
     var finder='<div class="book-shelf-finder'+(diagnosed?' book-shelf-finder--first':'')+'">'+
       (diagnosed?'<label id="bookShelfPrompt" tabindex="-1" for="bookShelfSearch">진단서에 적힌 암 이름을 입력하세요</label>':'')+
       '<div class="book-shelf-search"><input id="bookShelfSearch" type="search" aria-label="진단서에 적힌 암 이름을 입력하세요" placeholder="예: 폐암, 교모세포종"><span id="bookShelfCount" role="status" aria-live="polite">'+books.length+'권</span></div>'+
+      '<p class="book-shelf-empty" hidden>일치하는 안내가 없어요. 유방암·폐암처럼 더 넓은 암종 이름으로 찾아보고, 안내서가 내 아형을 다루는지 확인하세요.</p>'+
       (diagnosed?'<div id="bookShelfGuide" class="book-shelf-guide" hidden><span></span><a>첫 30일 안내 읽기 →</a></div>':'')+'</div>';
     var bookHtml=books.map(function(book,i){
       var name=book.name, slug=book.slug, badge=BOOK_BADGES[slug];
@@ -1332,7 +1334,7 @@
       '<div class="floor2-layout">'+
         '<section class="floor2-library"><div class="floor2-library-head"><div><b>암종별 가이드북</b><span>암종별 무료 핵심안내서와 제공되는 MINI·FAQ·영상을 확인하세요. 완전판은 준비 중입니다.</span></div><span>Vol. 01–30</span></div>'+
         (diagnosed?'':finder)+
-        '<div class="mini-series-grid">'+bookHtml+'</div><p class="book-shelf-empty" hidden>일치하는 안내가 없어요. 진단서의 병명을 다시 확인하거나 다른 표기로 찾아보세요.</p></section>'+
+        '<div class="mini-series-grid">'+bookHtml+'</div></section>'+
         '<aside class="floor2-side"><div class="floor2-side-head"><b>더 깊게 이해하기</b><span>암종을 이해한 뒤 필요한 다음 정보로 이어집니다.</span></div>'+
         '<a class="floor2-service" href="/library/first30/"><span class="floor2-service-icon">📖</span><span class="floor2-service-copy"><b>암 진단 첫 30일 무료 안내서 30종<em>NEW</em></b><small>암종별 표지 · 무료 열람 · 인쇄·PDF 저장</small></span></a>'+
         '<a class="floor2-service" href="'+esc(d.links[0][1])+'" target="_blank" rel="noopener"><span class="floor2-service-icon">📚</span><span class="floor2-service-copy"><b>4컷 만화 암 정보</b><small>검사·병기·치료를 그림으로 쉽게</small></span></a>'+
@@ -1362,7 +1364,7 @@
         var query=e.target.value, shown=0, result=null, catalog=window.ApuDaFirst30Catalog;
         sheet.querySelectorAll('.mini-book').forEach(function(card){
           var book=BOOK_CATALOG[+card.dataset.book];
-          card.hidden=!(catalog.matches?catalog.matches(book.slug,book.name,query):book.name.includes(query.trim()));
+          card.hidden=!(catalog&&catalog.matches?catalog.matches(book.slug,book.name,query):book.name.includes(query.trim()));
           if(!card.hidden){shown++;result=book;}
         });
         sheet.querySelector('#bookShelfCount').textContent=shown+'권';
@@ -1372,7 +1374,7 @@
           var link=guide.querySelector('a');
           guide.hidden=!(query.trim()&&shown===1&&result);
           if(!guide.hidden){
-            guide.querySelector('span').textContent=(catalog.scopeLabel&&catalog.scopeLabel(result.slug,query))||result.name;
+            guide.querySelector('span').textContent=(catalog&&catalog.scopeLabel&&catalog.scopeLabel(result.slug,query))||result.name;
             link.setAttribute('href',result.href);
             link.setAttribute('aria-label',guide.querySelector('span').textContent+' 첫 30일 안내 읽기');
           }else{link.removeAttribute('href');link.removeAttribute('aria-label');}
@@ -1717,7 +1719,7 @@
 })();
 </script>
 <link rel="stylesheet" href="/assets/apuda-wayfinding.css?v=20261204-exit">
-<script src="/assets/apuda-wayfinding.js?v=20261204-exit"></script>
+<script src="/assets/apuda-wayfinding.js?v=20261204-caregiver"></script>
 </body>
 </html>
 
