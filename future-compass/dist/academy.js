@@ -157,7 +157,6 @@
   var SEED_FLAG = 'fc-ac-seed-20261010';
   var SEED = [
     { id: 'seed-kor', name: '송림 국어 (채리)', subject: '국어', days: [3], start: '16:00', end: '19:00', from: '2026-10-21' },
-    { id: 'seed-math', name: '다원교육 대치', subject: '수학', days: [2, 4], start: '18:00', end: '22:00', from: '2026-10-15' },
     { id: 'seed-eng', name: '송림본원 (반포)', subject: '영어', days: [0], start: '09:30', end: '13:00', from: '2026-10-25' },
     { id: 'seed-sci', name: '탑클래스 서초', subject: '과학', days: [6], start: '19:00', end: '22:00', from: '2026-10-17', note: '결제해야 함' }
   ];
@@ -183,7 +182,6 @@
   /* 학원 주소·전화 (엄마가 알려준 것). 비어 있을 때만 채움 */
   var INFO_FLAG = 'fc-ac-info-20261010';
   var INFO = [
-    { id: 'seed-math', name: '다원교육 대치', tel: '02-3454-1162' },
     { id: 'seed-eng', name: '송림본원 (반포)', addr: '서울 서초구 반포대로 300-3', tel: '02-508-1245', note: '3~4층' },
     { id: 'seed-sci', name: '탑클래스 서초', addr: '서울 서초구 명달로9길 6', note: '제중빌딩 3층 · 서울고 사거리 인근' },
     { id: 'seed-kor', name: '송림 국어 (채리)', tel: '02-508-1245', note: '강의 장소 확인 필요: 본관(반포대로 300-3, 3~4층) 또는 서초관(명달로9길 4, 3층)' }
@@ -210,8 +208,6 @@
     try { if (localStorage.getItem(INFO2_FLAG) || !localStorage.getItem(INFO_FLAG)) return; } catch (e) { return; }
     var arr = list(), nm = function (v) { return v.replace(/[\s()]/g, ''); }, geo = [];
     var get = function (id, name) { return arr.filter(function (y) { return y.id === id || y.id === id + '-20261026' || nm(y.name) === nm(name); })[0]; };
-    var m = get('seed-math', '다원교육 대치');
-    if (m) { if (!m.addr) { m.addr = '서울 강남구 도곡로 501'; m.lat = null; m.lng = null; geo.push(m.id); } if ((m.note || '').indexOf('고등관') < 0) m.note = ((m.note ? m.note + ' · ' : '') + '고등관 2층').slice(0, 80); }
     var k = get('seed-kor', '송림 국어 (채리)');
     if (k) { if (!k.addr) { k.addr = '서울 서초구 반포대로 300-3'; k.lat = null; k.lng = null; geo.push(k.id); } k.note = (k.note || '').replace(/강의 장소 확인 필요:[^·]*/, '').replace(/^[\s·]+|[\s·]+$/g, ''); if (k.note.indexOf('본관') < 0) k.note = ((k.note ? k.note + ' · ' : '') + '본관 3~4층').slice(0, 80); }
     save(arr); try { localStorage.setItem(INFO2_FLAG, '1'); } catch (e) {}
