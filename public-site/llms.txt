@@ -196,6 +196,25 @@
 - [만성골수성백혈병 PCR·분자반응·추적검사](https://apuda.app/library/faq/cml/molecular-monitoring/): 11문항
 - [만성골수성백혈병 치료중단·TFR·장기생활](https://apuda.app/library/faq/cml/treatment-free-remission/): 18문항
 
+- [다발성골수종 진단·SLiM-CRAB·M단백·유전자](https://apuda.app/library/faq/myeloma/diagnosis-genetics/): 23문항
+- [다발성골수종 초기치료·항암·자가이식](https://apuda.app/library/faq/myeloma/initial-treatment/): 15문항
+- [다발성골수종 유지치료·MRD·재발·새로운 치료](https://apuda.app/library/faq/myeloma/response-relapse/): 19문항
+- [다발성골수종 뼈 병변·신장·칼슘·통증](https://apuda.app/library/faq/myeloma/bone-kidney/): 17문항
+- [다발성골수종 감염·혈전·응급 신호](https://apuda.app/library/faq/myeloma/infection-warning/): 14문항
+- [다발성골수종 부작용·영양·일상·진료 준비](https://apuda.app/library/faq/myeloma/daily-care/): 12문항
+- [급성림프모구백혈병 진단·골수검사·B/T세포·유전자](https://apuda.app/library/faq/all/diagnosis-genetics/): 16문항
+- [급성림프모구백혈병 관해유도·항암·표적·면역치료](https://apuda.app/library/faq/all/initial-treatment/): 14문항
+- [급성림프모구백혈병 중추신경계 치료·조혈모세포이식](https://apuda.app/library/faq/all/cns-transplant/): 14문항
+- [급성림프모구백혈병 발열·감염·출혈·응급 신호](https://apuda.app/library/faq/all/infection-warning/): 17문항
+- [급성림프모구백혈병 관해·MRD·재발·추적검사](https://apuda.app/library/faq/all/response-relapse/): 16문항
+- [급성림프모구백혈병 부작용·생식력·일상·지원](https://apuda.app/library/faq/all/daily-care/): 23문항
+- [호지킨림프종 조직검사·병기·B증상](https://apuda.app/library/faq/hodgkin/diagnosis-staging/): 19문항
+- [호지킨림프종 항암·방사선·면역치료](https://apuda.app/library/faq/hodgkin/initial-treatment/): 13문항
+- [호지킨림프종 PET·도빌 점수·재발·이식](https://apuda.app/library/faq/hodgkin/response-relapse/): 21문항
+- [호지킨림프종 부작용·감염·응급 신호](https://apuda.app/library/faq/hodgkin/side-effects/): 20문항
+- [호지킨림프종 장기 추적·심장·갑상선·이차암](https://apuda.app/library/faq/hodgkin/survivorship/): 12문항
+- [호지킨림프종 생식력·영양·일상·진료 준비](https://apuda.app/library/faq/hodgkin/daily-care/): 15문항
+
 ## 암 진단 후 첫 30일 안내서
 - [안내서 30권 목록](https://apuda.app/library/first30/)
 - [유방암 진단 후 첫 30일](https://apuda.app/library/first30/books/01)
