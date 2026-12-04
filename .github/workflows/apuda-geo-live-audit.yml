@@ -1,0 +1,20 @@
+name: ApuDa GEO live audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-http-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check script syntax
+        run: node --check tools/geo-live-audit.mjs
+      - name: Inspect public deployed endpoints
+        run: node tools/geo-live-audit.mjs
