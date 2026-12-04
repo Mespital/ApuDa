@@ -69,8 +69,8 @@ def year_rows(today, g):
     """학년도 전체(3월~다음 해 2월) 학사일정. 한 번만 호출."""
     if 'rows' not in _year_rows:
         start = dt.date(g['school_year'], 3, 1)
-        end = dt.date(g['school_year'] + 1, 2, 28)
-        _year_rows['rows'] = neis('SchoolSchedule', AA_FROM_YMD=ymd(max(start, today)), AA_TO_YMD=ymd(end))
+        end = dt.date(g['school_year'] + 1, 3, 1) - dt.timedelta(days=1)
+        _year_rows['rows'] = neis('SchoolSchedule', AA_FROM_YMD=ymd(start), AA_TO_YMD=ymd(end))
     return _year_rows['rows']
 
 
@@ -95,6 +95,23 @@ def schedule(today, g):
         out.append(ev)
     out.sort(key=lambda e: e['date'])
     return out[:40]
+
+
+def term_boundaries(today, g, previous):
+    """방학/개학 경계는 지난 날짜도 보존하여 매일 갱신해도 방학이 사라지지 않게 한다."""
+    start = dt.date(g['school_year'], 3, 1).isoformat()
+    cutoff = (today - dt.timedelta(days=180)).isoformat()
+    out = {}
+    for e in previous.get('term_boundaries', []) + previous.get('schedule', []):
+        d, title = e.get('date', ''), e.get('title', '')
+        if cutoff <= d < start and re.search(r'종업식|방학식|개학|시업식|새학년.*시작', title):
+            out[(d, title)] = dict(date=d, title=title)
+    for row in year_rows(today, g):
+        title = str(row.get('EVENT_NM', '')).strip()
+        if for_my_grade(row, g) and re.search(r'종업식|방학식|개학|시업식|새학년.*시작', title):
+            d = iso(row['AA_YMD'])
+            out[(d, title)] = dict(date=d, title=title)
+    return sorted(out.values(), key=lambda e: (e['date'], e['title']))
 
 
 def closures(today, g):
@@ -205,6 +222,7 @@ def main():
     result = dict(school=SCHOOL, checked_at=now.isoformat(), keyed=keyed, **g)
     status = {}
     for name, fn in (('schedule', lambda: schedule(today, g)), ('closures', lambda: closures(today, g)),
+                     ('term_boundaries', lambda: term_boundaries(today, g, previous)),
                      ('meals', lambda: meals(today)), ('timetable', lambda: timetable(today, g))):
         try:
             result[name] = fn()

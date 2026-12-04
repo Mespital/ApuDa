@@ -23,7 +23,7 @@
     return null;
   }
   function isSchoolDay(d) { return !offDay(d); }
-  function nextSchoolDay(d, inclusive) { var x = inclusive ? d : add(d, 1); for (var i = 0; i < 60 && !isSchoolDay(x); i++) x = add(x, 1); return x; }
+  function nextSchoolDay(d, inclusive) { var x = inclusive ? d : add(d, 1); for (var i = 0; i < 370 && !isSchoolDay(x); i++) x = add(x, 1); return x; }
   function weekDays(d) { var w = wd(d), mon = add(d, w === 0 ? 1 : w === 6 ? 2 : 1 - w); return [0, 1, 2, 3, 4].map(function (i) { return add(mon, i); }); }
   function upcoming(from, days) { var out = []; for (var i = 0; i <= days; i++) { var d = add(from, i), o = offDay(d); if (o && !o.weekend) out.push({ date: d, name: o.name, kind: o.kind }); } return out; }
   function emit() { listeners.forEach(function (f) { try { f(); } catch (e) {} }); }
@@ -33,18 +33,26 @@
       if (!s) return;
       (s.closures || []).forEach(function (c) { if (c && c.date && !map[c.date]) extra[c.date] = { name: c.name, kind: c.kind || '휴업일', source: c.source || '학교' }; });
       (s.schedule || []).forEach(function (e) { (events[e.date] = events[e.date] || []).push(e.title); });
-      // 공식 방학 항목이 아직 제공되지 않아도 종업식 이후에는 평일 수업을 표시하지 않는다.
-      // 이 구간은 날짜가 확정된 '공식 방학'이 아니라 '개학일 확인 필요' 상태로 표시한다.
-      var ends = (s.schedule || []).filter(function (e) { return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && /종업식/.test(String(e.title || '')); })
-        .map(function (e) { return e.date; }).sort();
-      var end = ends.length ? ends[ends.length - 1] : '';
-      if (end && end.slice(0, 4) === '2027' && end < '2027-03-01') {
-        var known = (s.schedule || []).reduce(function (a, e) { if (e && e.date) a[e.date] = true; return a; }, {});
-        for (var day = add(end, 1); day < '2027-03-01'; day = add(day, 1)) {
-          if (!map[day] && !known[day] && !extra[day])
-            extra[day] = { name: '학년말 방학(개학일 확인)', kind: '종업식 기반 잠정 표시', source: '종업식 날짜 기반' };
+      // 학사일정의 종업식/방학식과 개학일을 연결한다. 과거 경계도 수집 파일에 유지된다.
+      var boundaries = (s.term_boundaries || []).concat(s.schedule || []).filter(function (e) {
+        return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.title;
+      }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+      var seen = {};
+      boundaries.forEach(function (e) {
+        var title = String(e.title), key = e.date + ':' + title;
+        if (seen[key] || !/종업식|방학식/.test(title)) return;
+        seen[key] = true;
+        var reopen = boundaries.find(function (x) { return x.date > e.date && /개학|시업식|새학년.*시작/.test(String(x.title)); });
+        // 개학일 미공개 시 학년말 방학은 다음 학년도 시작 전까지 잠정 적용.
+        var month = Number(e.date.slice(5, 7)), year = Number(e.date.slice(0, 4));
+        var yearEnd = /종업식|겨울방학식|학년말방학식/.test(title) && (month <= 2 || month === 12);
+        var until = reopen ? reopen.date : yearEnd ? (year + (month === 12 ? 1 : 0)) + '-03-01' : '';
+        if (!until || until <= e.date) return;
+        for (var day = add(e.date, 1); day < until; day = add(day, 1)) {
+          if (!map[day] && !extra[day] && wd(day) !== 0 && wd(day) !== 6)
+            extra[day] = { name: reopen ? '방학' : '학년말 방학(개학일 확인)', kind: reopen ? '학교 방학' : '종업식 기반 잠정 표시', source: '학교 학사일정' };
         }
-      }
+      });
     }).catch(function () {}).then(function () { loaded = true; emit(); });
   }
   g.FC_CAL = {

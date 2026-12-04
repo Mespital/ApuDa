@@ -79,7 +79,7 @@
       return { ok: false, error: e.message };
     }
   }
-  // 2026-12-05 사용자 요청: 대치 화·목 수학 학원만 제거. 다른 학원·학습기록 보존.
+  // 2026-12-05 사용자 요청: 대치 다원 수학 반복 일정만 제거. 다른 학원·학습기록 보존.
   function removeDaeChiMath() {
     var raw = localStorage.getItem(ACADEMY), a;
     try { a = JSON.parse(raw || '[]'); } catch (e) { return false; }
@@ -87,7 +87,7 @@
     var removed = a.filter(function (x) {
       if (!x || !x.id) return false;
       return x.id === 'seed-math' || x.id === 'seed-math-20261026' ||
-        (String(x.name || '').replace(/\s/g, '').indexOf('다원교육대치') >= 0 && String(x.subject || '') === '수학');
+        (String(x.subject || '').trim() === '수학' && /^(?:다원(?:교육)?(?:대치|수학|학원)*|대치(?:다원(?:교육)?|수학)(?:수학|학원)*)$/.test(norm(x.name)));
     });
     if (!removed.length) return false;
     var ids = removed.map(function (x) { return x.id; });
