@@ -406,6 +406,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <style>.temp-history{margin-top:8px;font-size:14px}.temp-history summary{min-height:44px;cursor:pointer;padding:10px 0}.temp-history li{margin:5px 0}.labtbl td{white-space:normal;overflow-wrap:anywhere}.labform select{width:100%;min-width:0}</style>
 <meta name="apuda-release" content="audit-20261019.1">
 <link rel="stylesheet" href="note-nearby-er.css?v=20261109">
+<style>
+.note-save-hint{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin:8px 0;padding:4px 10px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);font-size:.86em;line-height:1.45;word-break:keep-all}
+.note-save-hint p{margin:0;min-width:0}
+.note-save-hint a{display:inline-flex;align-items:center;min-height:44px;flex:none;color:var(--blue2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.note-save-hint a:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:4px}
+@media(max-width:380px){html.big .note-save-hint{display:block}html.big .note-save-hint p{margin-top:4px}}
+</style>
 </head>
 <body>
 <div id="note-read-error" role="alert" hidden style="padding:16px;background:#fff0e8;color:#812d1b;line-height:1.8"><b>기존 기록을 읽지 못했어요.</b> 저장된 원본을 새 기록으로 덮어쓰지 않도록 보호하고 있어요. 원본 파일을 보관한 뒤 올바른 백업으로 복원하거나 도움을 요청하세요. <button class="btn line sm" type="button" onclick="exportData()">기존 원본 파일 받기</button></div>
@@ -428,6 +435,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   <div id="chemoBar"></div>
   <div id="safeline"></div>
   <div id="nudge"></div>
+  <aside class="note-save-hint" aria-label="기록 저장 안내">
+    <p>기본 기록은 이 기기의 브라우저에 저장돼요. 휴대폰을 바꾸기 전에 백업해 주세요.</p>
+    <a href="/note-guide/#privacy" target="_blank" rel="noopener" aria-label="저장·백업 안내 (새 탭)">저장·백업 안내</a>
+  </aside>
   <button type="button" class="hcta" onclick="startFrom('checkin')"><span class="hi" aria-hidden="true">✎</span><span><b>오늘 한 번에 기록</b><small>체온·통증·식사·약을 버튼으로 1분</small></span><span class="ar" aria-hidden="true">›</span></button>
   <h3 class="hsec">빠른 기록</h3>
   <div class="hgrid">
@@ -462,6 +473,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <!-- 노트봇(대화) -->
 <section class="view" id="v-today">
   <div class="chathead"><button type="button" onclick="tab('home')" aria-label="홈으로">‹ 홈</button><b>💬 노트봇</b><small>버튼을 누르거나 말하듯 쓰세요</small></div>
+  <aside class="note-save-hint" aria-label="기록 저장 안내">
+    <p>기본 기록은 이 기기의 브라우저에 저장돼요. 휴대폰을 바꾸기 전에 백업해 주세요.</p>
+    <a href="/note-guide/#privacy" target="_blank" rel="noopener" aria-label="저장·백업 안내 (새 탭)">저장·백업 안내</a>
+  </aside>
   <div class="thread" id="thread" aria-live="polite"></div>
 </section>
 
