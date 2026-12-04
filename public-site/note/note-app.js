@@ -979,11 +979,20 @@ function downloadNoteBlob(content,name){
   var u=URL.createObjectURL(new Blob([content],{type:'application/json'})),a=document.createElement('a');
   a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
 }
+function pendingBackupRequest(m){
+  var requested=Date.parse((m||{}).lastFileRequested||'');
+  var confirmed=Date.parse((m||{}).lastBackupConfirmed||'');
+  return Number.isFinite(requested)&&(!Number.isFinite(confirmed)||requested>confirmed);
+}
 function backupStatus(){
   var warning=$('#note-read-error');if(warning)warning.hidden=!noteLoadError;
   var host=$('#backup-file-status');if(!host)return;var m=state.meta||{};
-  host.textContent=m.lastBackupConfirmed?'파일 보관 확인: '+new Date(m.lastBackupConfirmed).toLocaleString('ko-KR'):(m.lastFileRequested?'다운로드 요청: '+new Date(m.lastFileRequested).toLocaleString('ko-KR')+' · 파일 앱에서 저장 여부를 확인해 주세요.':'아직 보관을 확인한 백업 파일이 없어요.');
-  var confirmButton=$('#confirm-backup-file');if(confirmButton)confirmButton.hidden=!m.lastFileRequested;
+  var pending=pendingBackupRequest(m),checked=Date.parse(m.lastBackupConfirmed||'');
+  var confirmed=Number.isFinite(checked)?'마지막 파일 보관 확인: '+new Date(checked).toLocaleString('ko-KR'):'';
+  host.textContent=pending
+    ? '새 다운로드 요청: '+new Date(m.lastFileRequested).toLocaleString('ko-KR')+' · 아직 보관을 확인하지 않았어요. 파일 앱에서 새 JSON 파일을 확인해 주세요.'+(confirmed?' '+confirmed+'.':'')
+    : (confirmed||'아직 보관을 확인한 백업 파일이 없어요.');
+  var confirmButton=$('#confirm-backup-file');if(confirmButton)confirmButton.hidden=!pending;
   var recovery=$('#note-recovery');if(recovery)recovery.hidden=!NOTE_STORAGE.checkpoint(localStorage,KEY);
 }
 window.exportData=function(){
@@ -996,8 +1005,15 @@ window.exportData=function(){
   }catch(e){toast('백업 파일을 준비하지 못했어요. 기존 기록은 그대로예요. 잠시 후 다시 시도해 주세요.')}
 };
 window.confirmBackupFile=function(){
-  if(!state.meta.lastFileRequested||!confirm('파일 앱의 다운로드 폴더에서 오늘 받은 ApuDa JSON 파일을 확인하셨나요?'))return;
-  state.meta.lastBackupConfirmed=new Date().toISOString();save();backupStatus();toast('파일 보관 확인을 기록했어요');
+  if(!pendingBackupRequest(state.meta))return;
+  var before=localStorage.getItem(KEY);
+  if(!confirm('파일 앱에서 가장 최근에 받은 ApuDa JSON 백업 파일이 있는지 확인하셨나요?'))return;
+  if(localStorage.getItem(KEY)!==before){
+    state=load();renderAll();toast('다른 창에서 기록이 바뀌었어요. 최신 백업 상태를 확인해 주세요.');return;
+  }
+  state.meta.lastBackupConfirmed=new Date().toISOString();save();backupStatus();
+  var status=$('#backup-file-status');if(status)status.focus({preventScroll:true});
+  toast('파일 보관 확인을 기록했어요');
 };
 window.confirmNoteRestore=function(incoming,source){
   var n=NOTE_STORAGE.summary(incoming),c=NOTE_STORAGE.summary(state);
