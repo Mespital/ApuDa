@@ -87,7 +87,7 @@
     var removed = a.filter(function (x) {
       if (!x || !x.id) return false;
       return x.id === 'seed-math' || x.id === 'seed-math-20261026' ||
-        (String(x.name || '').replace(/\\s/g, '').indexOf('다원교육대치') >= 0 && String(x.subject || '') === '수학');
+        (String(x.name || '').replace(/\s/g, '').indexOf('다원교육대치') >= 0 && String(x.subject || '') === '수학');
     });
     if (!removed.length) return false;
     var ids = removed.map(function (x) { return x.id; });
