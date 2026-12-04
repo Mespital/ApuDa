@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -13,13 +13,33 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-  const [signupPending, setSignupPending] = useState(false);
+  const [pendingEmail, setPendingEmail] = useState<string | null>(null);
+  const verificationHeading = useRef<HTMLHeadingElement>(null);
+  const emailInput = useRef<HTMLInputElement>(null);
+  const returnToForm = useRef(false);
   const [resending, setResending] = useState(false);
   const configured = isSupabaseConfigured();
 
+  useEffect(() => {
+    if (pendingEmail) verificationHeading.current?.focus();
+    else if (returnToForm.current) {
+      returnToForm.current = false;
+      emailInput.current?.focus();
+    }
+  }, [pendingEmail]);
+
+  function resetForm(nextMode: "login" | "signup") {
+    returnToForm.current = Boolean(pendingEmail);
+    setMode(nextMode);
+    setPassword("");
+    setShowPassword(false);
+    setMessage("");
+    setPendingEmail(null);
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (loading || resending) return;
+    if (loading || resending || pendingEmail) return;
 
     if (!configured) {
       setMessage("Supabase 환경변수 연결이 필요합니다.");
@@ -33,8 +53,9 @@ export default function LoginPage() {
 
       if (mode === "signup") {
         const redirectTo = `${window.location.origin}/auth/callback?next=/onboarding`;
+        const signupEmail = email.trim();
         const { data, error } = await supabase.auth.signUp({
-          email,
+          email: signupEmail,
           password,
           options: { emailRedirectTo: redirectTo }
         });
@@ -45,8 +66,9 @@ export default function LoginPage() {
           router.push("/onboarding");
           router.refresh();
         } else {
-          setSignupPending(true);
-          setMessage("가입 요청이 완료되었습니다. 이메일 인증 링크를 확인해 주세요.");
+          setPassword("");
+          setShowPassword(false);
+          setPendingEmail(signupEmail);
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -66,20 +88,21 @@ export default function LoginPage() {
   }
 
   async function resendConfirmation() {
-    if (!email || !configured || loading || resending) return;
+    if (!pendingEmail || !configured || loading || resending) return;
     setResending(true);
+    setMessage("");
     try {
       const supabase = createClient();
       const redirectTo = `${window.location.origin}/auth/callback?next=/onboarding`;
       const { error } = await supabase.auth.resend({
         type: "signup",
-        email,
+        email: pendingEmail,
         options: { emailRedirectTo: redirectTo }
       });
       setMessage(
         error
-          ? error.message
-          : "인증 메일을 다시 보냈습니다. 스팸함도 함께 확인해 주세요."
+          ? "인증 메일을 다시 요청하지 못했어요. 잠시 후 다시 시도해 주세요."
+          : "인증 메일을 다시 요청했어요. 받은편지함과 스팸함을 확인해 주세요."
       );
     } catch {
       setMessage("인증 메일을 다시 보내지 못했어요. 연결을 확인해 주세요.");
@@ -92,8 +115,10 @@ export default function LoginPage() {
     <main className="authShell">
       <section className="authCard">
         <p className="eyebrow">APUDA ID</p>
-        <h1>{mode === "login" ? "다시 만나서 반가워요." : "ApuDa를 시작해요."}</h1>
-        <p className="authLead">하나의 ApuDa ID로 내 건강기록과 가족 프로필을 관리합니다.</p>
+        <h1 ref={verificationHeading} tabIndex={pendingEmail ? -1 : undefined}>
+          {pendingEmail ? "이메일을 확인해 주세요." : mode === "login" ? "다시 만나서 반가워요." : "ApuDa를 시작해요."}
+        </h1>
+        {!pendingEmail && <p className="authLead">하나의 ApuDa ID로 내 건강기록과 가족 프로필을 관리합니다.</p>}
 
         {!configured && (
           <div className="notice">
@@ -101,12 +126,33 @@ export default function LoginPage() {
           </div>
         )}
 
+        {pendingEmail ? (
+          <div className="authForm" aria-busy={resending}>
+            <p className="authLead">
+              <strong style={{ overflowWrap: "anywhere" }}>{pendingEmail}</strong>의 받은편지함에서 ApuDa 인증 링크를 열어 주세요.
+              메일이 보이지 않으면 스팸함도 확인해 주세요.
+            </p>
+            <button className="primaryButton wideButton" type="button" disabled={resending || loading}
+              onClick={() => void resendConfirmation()}>
+              {resending ? "다시 보내는 중..." : "인증 메일 다시 보내기"}
+            </button>
+            <button className="textButton" type="button" disabled={resending || loading}
+              onClick={() => resetForm("signup")} style={{ minHeight: 44 }}>
+              이메일 주소 수정하기
+            </button>
+          </div>
+        ) : (
         <form onSubmit={submit} className="authForm" aria-busy={loading}>
           <label>
             이메일
             <input
+              ref={emailInput}
               type="email"
               autoComplete="email"
+              inputMode="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              readOnly={loading}
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -121,6 +167,7 @@ export default function LoginPage() {
               type={showPassword ? "text" : "password"}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
               minLength={8}
+              readOnly={loading}
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -141,23 +188,13 @@ export default function LoginPage() {
             {loading ? "처리 중..." : mode === "login" ? "로그인" : "가입하기"}
           </button>
         </form>
+        )}
 
         <div role="status" aria-live="polite" aria-atomic="true">
           {(message || loading || resending) && (
             <p className="formMessage">{message || (resending ? "인증 메일을 보내고 있어요." : "확인하고 있어요.")}</p>
           )}
         </div>
-
-        {mode === "signup" && signupPending && (
-          <button
-            className="textButton"
-            type="button"
-            disabled={resending || loading}
-            onClick={() => void resendConfirmation()}
-          >
-            {resending ? "다시 보내는 중..." : "인증 메일 다시 보내기"}
-          </button>
-        )}
 
         {mode === "login" && (
           <a className="textLink" href="/forgot-password">비밀번호를 잊으셨나요?</a>
@@ -167,17 +204,11 @@ export default function LoginPage() {
           className="textButton"
           type="button"
           disabled={loading || resending}
-          onClick={() => {
-            setMode(mode === "login" ? "signup" : "login");
-            setPassword("");
-            setShowPassword(false);
-            setMessage("");
-            setSignupPending(false);
-          }}
+          onClick={() => resetForm(mode === "login" ? "signup" : "login")}
         >
           {mode === "login"
             ? "처음이신가요? ApuDa ID 만들기"
-            : "이미 계정이 있나요? 로그인"}
+            : pendingEmail ? "인증을 마쳤어요 · 로그인" : "이미 계정이 있나요? 로그인"}
         </button>
         <p className="authLead" style={{ marginTop: 16 }}>
           암환자 노트는 로그인 없이 쓸 수 있어요. 이 계정에 로그인해도 노트 기록이 자동으로 옮겨지지 않습니다.
