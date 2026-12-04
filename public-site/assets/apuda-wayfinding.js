@@ -88,60 +88,12 @@
     });
   }
 
-  /* ── 비상구 ── */
-  var frame = document.getElementById('frame');
-  var exitBtn = document.createElement('button');
-  exitBtn.type = 'button';
-  exitBtn.className = 'wf-exit';
-  exitBtn.setAttribute('aria-haspopup', 'dialog');
-  exitBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M7 12l3-3 4 1 3 3M12 15l-2-3"/></svg><span>비상구</span>';
-  frame.appendChild(exitBtn);
-
-  var pop = document.createElement('div');
-  pop.id = 'wfExitPop';
-  pop.hidden = true;
-  pop.innerHTML =
-    '<div class="wf-back" data-wf-close></div>' +
-    '<div class="wf-box" role="dialog" aria-modal="true" aria-labelledby="wfExitTitle">' +
-      '<div class="wf-head"><h2 id="wfExitTitle">비상구 · 지금 바로 진료가 필요할 때</h2>' +
-      '<button type="button" data-wf-close aria-label="닫기">×</button></div>' +
-      '<div class="wf-body">' +
-        '<p>아래 같은 증상이 있으면 정보를 찾기보다 먼저 119에 전화하거나 응급실로 가세요.</p>' +
-        '<ul><li>숨이 몹시 차거나 가슴이 아플 때</li><li>피를 토하거나 검은 변·피 섞인 변을 볼 때</li>' +
-        '<li>갑자기 한쪽 팔다리에 힘이 빠지거나 말이 어눌할 때</li><li>항암 치료 중 38℃ 이상 열이 날 때</li>' +
-        '<li>의식이 흐려지거나 경련이 있을 때</li></ul>' +
-        '<div class="wf-acts"><a class="wf-call" href="tel:119">119 전화</a>' +
-        '<a class="wf-er" href="https://www.e-gen.or.kr/egen/search_emergency_room.do" target="_blank" rel="noopener">응급실 찾기</a></div>' +
-        '<small>응급실 찾기는 중앙응급의료센터 응급의료포털(E-Gen)로 연결됩니다. 치료 중이라면 담당 병원이 안내한 연락처를 먼저 확인하세요. 이 안내는 일반 정보이며 진료를 대신하지 않습니다.</small>' +
-      '</div>' +
-    '</div>';
-  document.body.appendChild(pop);
-
-  var lastFocus = null;
-  function openExit() {
-    lastFocus = document.activeElement;
-    pop.hidden = false;
-    document.body.classList.add('wf-exit-on');
-    exitBtn.setAttribute('aria-expanded', 'true');
-    var c = pop.querySelector('.wf-head button'); if (c) c.focus();
-    track('home_exit_open');
+  /* ── 비상구: 하나의 링크를 터치와 키보드가 공유 ── */
+  var exitLink = document.getElementById('emergencyDoorLink');
+  if (exitLink) {
+    exitLink.addEventListener('click', function (e) { e.stopPropagation(); track('home_exit_open'); });
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(function (type) {
+      exitLink.addEventListener(type, function (e) { e.stopPropagation(); }, { passive: true });
+    });
   }
-  function closeExit() {
-    pop.hidden = true;
-    document.body.classList.remove('wf-exit-on');
-    exitBtn.setAttribute('aria-expanded', 'false');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  exitBtn.addEventListener('click', function (e) { e.stopPropagation(); openExit(); });
-  pop.addEventListener('click', function (e) { if (e.target.closest('[data-wf-close]')) closeExit(); });
-  pop.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { e.stopPropagation(); closeExit(); return; }
-    if (e.key !== 'Tab') return;
-    var f = pop.querySelectorAll('button, a[href]'); var first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
-  ['pointerdown', 'mousedown', 'touchstart'].forEach(function (t) {
-    exitBtn.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
-  });
 })();
