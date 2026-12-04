@@ -52,6 +52,13 @@
       surfaces.push({ context:context, tile:index });
       var link=document.createElement('a'); link.className='building-monitor-link';
       link.setAttribute('aria-haspopup','dialog'); link.dataset.monitorFloor=String(screen.floor);
+      if (screen.floor===1) {
+        var badge=document.createElement('span');
+        badge.className='building-monitor-badge';
+        badge.setAttribute('aria-hidden','true');
+        badge.textContent='▶ 영상';
+        link.appendChild(badge);
+      }
       link.addEventListener('click',function(event){event.stopPropagation();if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&global.ApuDaVideoDialog){event.preventDefault();global.ApuDaVideoDialog.open(link.dataset.cancer);}});
       frame.appendChild(link); links.push({ element:link, screen:screen, tile:index, slug:null });
     });
@@ -78,9 +85,19 @@
       var ox=(width-sourceWidth*scale)/2, oy=(height-941*scale)/2;
       links.forEach(function (item) {
         var s=item.screen, left=(s.tl[0]-(mobile.matches?444:0))*scale+ox;
-        item.element.style.left=left+'px'; item.element.style.top=(Math.min(s.tl[1],s.tr[1])*scale+oy)+'px';
-        item.element.style.width=((s.tr[0]-s.tl[0])*scale)+'px';
-        item.element.style.height=((s.bl[1]-Math.min(s.tl[1],s.tr[1]))*scale)+'px';
+        var top=(Math.min(s.tl[1],s.tr[1])*scale+oy);
+        var screenWidth=(s.tr[0]-s.tl[0])*scale, screenHeight=(s.bl[1]-Math.min(s.tl[1],s.tr[1]))*scale;
+        if (mobile.matches && s.floor===1) {
+          // Leave the main floor tap area free; the separate video badge sits at the monitor's right edge.
+          var badgeWidth=54, badgeHeight=44;
+          item.element.style.left=Math.max(0,Math.min(width-badgeWidth-12,Math.max(width*.66,left+screenWidth-8)))+'px';
+          item.element.style.top=Math.max(0,Math.min(height-badgeHeight,top+(screenHeight-badgeHeight)/2))+'px';
+          item.element.style.width=badgeWidth+'px';
+          item.element.style.height=badgeHeight+'px';
+        } else {
+          item.element.style.left=left+'px'; item.element.style.top=top+'px';
+          item.element.style.width=screenWidth+'px'; item.element.style.height=screenHeight+'px';
+        }
       });
     }
     syncViewport(); updateTopics();
