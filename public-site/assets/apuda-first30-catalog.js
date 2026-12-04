@@ -309,9 +309,9 @@
   function get(value){var slug=String(value||'').trim().toLowerCase();if(slug==='pancreatic')slug='pancreas';return bySlug[slug]||null;}
   // Search aliases aid navigation only; a broader guide is not an equivalent diagnosis.
   var aliases={
-    brain:['교모세포종','glioblastoma','gbm'],
+    brain:['교모세포종','glioblastoma','gbm','교모세포종(GBM)','glioblastoma(GBM)'],
     myeloma:['다발골수종','multiple myeloma'],
-    aml:['AML'],
+    aml:['AML','급성골수성백혈병(AML)'],
     all:['ALL','급성림프구성백혈병'],
     cml:['CML'],
     pcnsl:['PCNSL']
