@@ -53,6 +53,7 @@ h1{font-size:clamp(36px,4vw,56px);line-height:1.21;letter-spacing:-.045em;margin
  .cover--image img{filter:saturate(.86)} .cover--image img[src^="/assets/books/first30/"]{object-fit:contain;background:#fff}
 </style>
 <link rel="stylesheet" href="/assets/apuda-cancer-videos.css">
+<link rel="stylesheet" href="/assets/apuda-family-return.css?v=20261206">
 <link rel="stylesheet" href="/assets/apuda-video-dialog.css?v=20261205-video-options">
 <link rel="stylesheet" href="/assets/apuda-book-choice.css?v=20261205-fold">
 <meta property="og:type" content="website">
@@ -63,6 +64,7 @@ h1{font-size:clamp(36px,4vw,56px);line-height:1.21;letter-spacing:-.045em;margin
 <a class="skip" href="#catalog">본문으로 바로가기</a>
 <header class="top"><div class="container"><a class="logo" href="/">ApuDa <span style="font-size:12px;font-weight:500">아프지만, 다행이다</span></a>
 <a class="home" href="/#floor-2" aria-label="건물 2층 암 정보 서재로 돌아가기">‹ 2층 서재</a></div></header>
+<nav class="apuda-family-return" id="first30-family-return" aria-label="아프다 패밀리" hidden><a href="/family/#cancer"><span aria-hidden="true">‹</span>패밀리 목록으로 돌아가기</a></nav>
 <section class="hero"><div class="container"><div class="eyebrow">APUDA · FIRST 30 DAYS</div>
 <h1>암 진단 첫 30일,<br>한 권씩 차근차근.</h1>
 <p>처음 진단받은 환자와 보호자를 위해 30개 암종의 기본 흐름을 6면씩 정리했습니다. 표지를 누르면 핵심안내·MINI 책자·FAQ·영상을 한 번에 고를 수 있습니다.</p>
@@ -86,6 +88,12 @@ h1{font-size:clamp(36px,4vw,56px);line-height:1.21;letter-spacing:-.045em;margin
 <script src="/assets/apuda-video-dialog.js?v=20261205-faq-questions"></script>
 <script src="/assets/apuda-book-choice.js?v=20261205-fold"></script>
 <script>(function(){
+var params=new URLSearchParams(location.search);
+function isFamilyEntry(params) {
+  var from=params.getAll('from');
+  return from.length===1&&from[0]==='family';
+}
+if(isFamilyEntry(params))document.getElementById('first30-family-return').hidden=false;
 var input=document.getElementById('query'),buttons=Array.from(document.querySelectorAll('.filters button[data-group]')),
  cards=Array.from(document.querySelectorAll('.book')),count=document.getElementById('count'),empty=document.getElementById('empty'),selected='all';
 function update(){var q=input.value,shown=0,catalog=window.ApuDaFirst30Catalog;
@@ -107,7 +115,7 @@ input.addEventListener('input',update);update();
 cards.forEach(function(card){card.addEventListener('click',function(e){
  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!window.ApuDaBookChoice)return;
  if(window.ApuDaBookChoice.open(card.dataset.slug,card))e.preventDefault();});});
-var deep=new URLSearchParams(location.search).get('cancer');if(deep&&window.ApuDaBookChoice)window.ApuDaBookChoice.open(deep);
+var deep=params.get('cancer');if(deep&&window.ApuDaBookChoice)window.ApuDaBookChoice.open(deep);
 })();</script><style>.apuda-legal{margin:0;padding:18px 18px 26px;text-align:center;font:13px/1.7 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#4f6475}.apuda-legal a{color:#24506e;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 2px}@media print{.apuda-legal{display:none}}</style><p class="apuda-legal">운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p>
 </body></html>
 
