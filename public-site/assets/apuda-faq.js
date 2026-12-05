@@ -33,7 +33,7 @@
     if (/^(?:(?:조직|혈액|유전자|ct|mri)검사|(?:항암|방사선)치료)$/.test(word)) {
       return word.replace(/(검사|치료)$/, '\\s*$1');
     }
-    return word.replace(/[.*+?^$(){}|[\]\\]/g, '\\  function highlight(value) {');
+    return word.replace(/[.*+?^$(){}|[\]\\]/g, function (character) { return '\\' + character; });
   }
   function highlight(value) {
     var text = String(value), words = faqSearchWords(term);
