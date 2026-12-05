@@ -611,7 +611,7 @@
 
   #siteFooter .footer-legal{display:block;margin-top:4px;font-size:11px;font-weight:600;color:var(--muted);pointer-events:auto}#siteFooter .footer-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
-<meta name="apuda-release" content="audit-20261019.1">
+<meta name="apuda-release" content="home-fold-20261205.1">
 <link rel="stylesheet" href="/assets/apuda-cancer-videos.css">
 <link rel="stylesheet" href="/assets/apuda-home-polish.css">
 <link rel="stylesheet" href="/assets/apuda-building-life.css?v=20261018-patient-1">
@@ -620,6 +620,30 @@
 <link rel="stylesheet" href="/assets/apuda-ui.css?v=20261019"><script src="/assets/apuda-ui.js?v=20261031"></script>
 <link rel="stylesheet" href="/assets/apuda-video-dialog.css?v=20261018">
 <link rel="stylesheet" href="/assets/apuda-book-choice.css?v=20261108">
+<style id="apuda-fold-layout">
+  /* Fill the middle-width gap between the phone and full desktop layouts. */
+  @media (min-width:861px) and (max-width:1099px){
+    :root{
+      --fold-stage-top:clamp(56px,8svh,76px);
+      --fold-stage-bottom:clamp(100px,14svh,138px);
+      --fold-frame-width:min(calc(100vw - 160px),calc((100svh - var(--fold-stage-top) - var(--fold-stage-bottom))*41/47),820px);
+    }
+      #stage{padding:var(--fold-stage-top) 0 var(--fold-stage-bottom)}
+      #frame{width:var(--fold-frame-width);max-height:none;aspect-ratio:41/47}
+    #pager{left:max(10px,calc((100vw - var(--fold-frame-width))/2 - 77px));top:calc(50% + (var(--fold-stage-top) - var(--fold-stage-bottom))/2);
+      gap:clamp(3px,.75svh,8px);padding:10px 6px}
+    #pager button{width:48px;height:48px;font-size:14px}
+    #hint{display:none}
+    #siteFooter{bottom:calc(56px + env(safe-area-inset-bottom))}
+    .account-link{min-height:44px}
+  }
+  /* A tall unfolded screen can also occur below the desktop image breakpoint. */
+  @media (min-width:600px) and (max-width:860px) and (min-height:940px){
+    #stage{padding:52px 0 112px}
+    #frame,body.open #frame{width:min(100vw,calc((100svh - 164px)*775/941),740px);max-height:none}
+    #siteFooter{bottom:calc(56px + env(safe-area-inset-bottom))}
+  }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#stage">본문 바로가기</a>
@@ -1007,7 +1031,6 @@
   }
 
   applyIdleImage();
-  addEventListener('resize', applyIdleImage);
 
   // Floor videos are requested only after a floor is selected.
 
@@ -1544,11 +1567,18 @@
     var n=Date.now(); if(n-wl<620) return; wl=n;
     moveFloor(e.deltaY<0?1:-1);
   },{passive:false});
-  addEventListener('resize',function(){
-    syncFloorGeometry();
-    if(cur){floorTransition.reflow(FLOORS[cur]);if(cur===2) requestAnimationFrame(fitShelf);}
-    else if(connectorFloor) showConnector(connectorFloor,connectorPinned,true);
-  });  var hm=/^#floor-([1-5])$/.exec(location.hash);
+  var homeLayoutFrame=0;
+  function scheduleHomeLayout(){
+    if(homeLayoutFrame)return;
+    homeLayoutFrame=requestAnimationFrame(function(){
+      homeLayoutFrame=0;
+      applyIdleImage();syncFloorGeometry();
+      if(cur){floorTransition.reflow(FLOORS[cur]);if(cur===2) requestAnimationFrame(fitShelf);}
+      else if(connectorFloor) showConnector(connectorFloor,connectorPinned,true);
+    });
+  }
+  addEventListener('resize',scheduleHomeLayout);
+  if(window.ResizeObserver)new ResizeObserver(scheduleHomeLayout).observe(frame);  var hm=/^#floor-([1-5])$/.exec(location.hash);
   if(hm) setTimeout(function(){ try{ open(+hm[1]); history.replaceState(null,'',location.pathname); }catch(e){} },400);
   addEventListener('hashchange',function(){
     var h=/^#floor-([1-5])$/.exec(location.hash); if(!h) return;
