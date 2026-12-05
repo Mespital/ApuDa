@@ -648,10 +648,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
       <h3 id="note-print-title" tabindex="-1">어떤 내용을 인쇄할까요?</h3>
       <p>이전 답변 메모는 어느 쪽에도 들어가지 않아요. 브라우저 인쇄 창에서 PDF로 저장할 수 있어요.</p>
       <div class="note-print-choice">
-        <button type="button" class="btn line" id="note-print-all" aria-describedby="note-print-all-help">전체 진료요약</button>
-        <p id="note-print-all-help">기록된 이름·치료 정보와 몸 상태, 검사·약, 일정이 포함될 수 있어요. 아래에서 고른 범위와 관계없이 물어볼 질문도 모두 들어가요.</p>
-      </div>
-      <div class="note-print-choice">
         <h3>질문만 인쇄</h3>
         <p id="note-print-questions-help">고른 질문만 그대로 나와요. 인쇄 선택으로 수첩의 질문이 바뀌지는 않아요.</p>
         <p id="note-print-empty" hidden>인쇄할 질문이 아직 없어요.</p>
@@ -665,6 +661,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
         </details>
         <p id="note-print-count" role="status" hidden></p>
         <button type="button" class="btn primary" id="note-print-questions" aria-describedby="note-print-questions-help note-print-count">선택한 질문 인쇄</button>
+      </div>
+      <div class="note-print-choice">
+        <button type="button" class="btn line" id="note-print-all" aria-describedby="note-print-all-help">전체 진료요약</button>
+        <p id="note-print-all-help">기록된 이름·치료 정보와 몸 상태, 검사·약, 일정이 포함될 수 있어요. 아래에서 고른 범위와 관계없이 물어볼 질문도 모두 들어가요.</p>
       </div>
       <button type="button" class="btn line" id="note-print-close">닫기</button>
     </section>
@@ -817,7 +817,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-note-print-select-ux2"></script>
+<script src="note-app.js?v=20261205-note-print-select-ux3"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
