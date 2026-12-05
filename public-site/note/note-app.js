@@ -1027,6 +1027,18 @@ function focusSummaryTarget(target){
     if(mode==='answer')return field.value.trim()!==editing.answer;
     return field.value.trim()!==(editing?editing.question:'')||priority.checked!==!!(editing&&editing.priority==='high');
   }
+  var draftGuardActive=false;
+  function warnUnsaved(e){
+    e.preventDefault();
+    e.returnValue=true;
+  }
+  function syncDraftGuard(){
+    var dirty=Boolean((editing||field.value.trim())&&changed());
+    if(dirty===draftGuardActive)return;
+    draftGuardActive=dirty;
+    if(dirty)window.addEventListener('beforeunload',warnUnsaved);
+    else window.removeEventListener('beforeunload',warnUnsaved);
+  }
   function setMode(q,nextMode){
     editing=q?{id:q.id,question:q.question,priority:q.priority,answer:q.answer||''}:null;
     mode=nextMode||'new';
@@ -1038,7 +1050,7 @@ function focusSummaryTarget(target){
     priority.checked=!!(!answering&&q&&q.priority==='high');
     label.textContent=answering?'진료 답변 메모':q?'진료 질문 수정':'진료 때 물어볼 질문';
     help.textContent=answering?'이 브라우저에만 저장돼요. 저장한 답변은 ‘답변을 적은 질문’에서 볼 수 있어요.':q?'중요 질문은 목록 위에 표시돼요.':'저장하면 아래 질문 목록에 추가돼요. 의료진에게 자동으로 보내지 않아요.';
-    submit.textContent=answering?'답변 저장':q?'수정 저장':'질문 저장';clearError();
+    submit.textContent=answering?'답변 저장':q?'수정 저장':'질문 저장';clearError();syncDraftGuard();
   }
   function maySwitch(){
     if(!changed()||window.confirm('아직 저장하지 않은 내용이 있어요. 이 내용을 저장하지 않고 이동할까요?'))return true;
@@ -1071,7 +1083,8 @@ function focusSummaryTarget(target){
   });
   close.addEventListener('click',function(){hide(true)});
   form.addEventListener('keydown',function(e){if(e.key==='Escape'&&!e.isComposing){e.preventDefault();hide(true)}});
-  field.addEventListener('input',clearError);
+  field.addEventListener('input',function(){clearError();syncDraftGuard()});
+  priority.addEventListener('change',syncDraftGuard);
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(form.hidden)return;
