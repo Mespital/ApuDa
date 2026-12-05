@@ -479,9 +479,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 .note-print-choice ol{padding-left:22px;margin:0 0 6px;overflow-wrap:anywhere;white-space:pre-wrap}
 .note-print-options :is(h3,summary):focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 @media print{
+  html.note-print-questions .app{min-height:0;max-width:none}
+  html.note-print-questions main{padding:0!important}
   html.note-print-questions #summary{display:none!important}
-  html.note-print-questions #note-print-question-sheet{display:block!important;color:#000;overflow-wrap:anywhere}
-  #note-print-question-sheet li{margin:0 0 10pt;white-space:pre-wrap}
+  html.note-print-questions #note-print-question-sheet{display:block!important;color:#000;overflow-wrap:anywhere;padding:12mm}
+  #note-print-question-sheet li{margin:0 0 10pt;white-space:pre-wrap;break-inside:avoid}
 }
 .note-visit-question{margin-top:12px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:#f7faff}
 .note-visit-question[hidden],.note-visit-question-error[hidden]{display:none}
@@ -803,7 +805,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-note-print-ux1"></script>
+<script src="note-app.js?v=20261205-note-print-ux2"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
