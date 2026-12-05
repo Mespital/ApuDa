@@ -1976,7 +1976,7 @@
     "common-acs-weight-changes": {
       "title": "ACS · Weight Changes",
       "organization": "American Cancer Society",
-      "url": "https://www.cancer.org/cancer/managing-cancer/side-effects/eating-problems/weight-changes.html",
+      "url": "https://www.cancer.org/cancer/side-effects/eating-problems/weight-changes.html",
       "checkedAt": "2026-11-06",
       "scope": "치료 중 체중 감소(식욕 저하·설사·구토·악액질)와 증가(항암 후 활동 감소·대사 저하·치료 유발 폐경, 스테로이드, 호르몬치료, 체액 저류), 의료진에 알릴 기준(주 1.4kg 이상 감소 등)"
     },
@@ -1997,7 +1997,7 @@
     "common-nci-cardiopulmonary": {
       "title": "NCI · Cardiopulmonary Syndromes (PDQ®)–Patient Version",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/cardiopulmonary-pdq",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/cardiopulmonary-pdq",
       "checkedAt": "2026-11-06",
       "scope": "암 환자 호흡곤란 원인(빈혈·감염·방사선/항암/면역치료 폐렴·흉수·심장 문제·폐색전·불안)과 원인별·증상 치료, 오므린 입술 호흡 등"
     },
