@@ -990,8 +990,27 @@ function focusSummaryTarget(target){
   var label=$('#note-visit-question-label'),help=$('#note-visit-question-help'),submit=$('#note-visit-question-save');
   var context=$('#note-visit-question-context'),priorityRow=$('#note-visit-question-priority-row');
   var placeholder=field.placeholder,editing=null,mode='new';
+  var copyArea=$('#note-visit-draft-copy'),copyButton=$('#note-visit-draft-copy-btn'),copyStatus=$('#note-visit-draft-copy-status'),copyEpoch=0;
   error.hidden=false;
-  function clearError(){error.textContent='';field.removeAttribute('aria-invalid')}
+  function clearError(){
+    error.textContent='';field.removeAttribute('aria-invalid');
+    copyEpoch++;
+    if(copyArea){copyArea.hidden=true;copyStatus.textContent=''}
+  }
+  if(copyButton)copyButton.addEventListener('click',async function(){
+    var value=field.value,epoch=++copyEpoch;
+    if(!value.trim()||copyArea.hidden||form.hidden)return;
+    copyStatus.textContent='';
+    try{
+      await navigator.clipboard.writeText(value);
+      if(epoch===copyEpoch&&field.getClientRects().length)copyStatus.textContent='복사했어요. 필요한 곳에 붙여넣어 보관해 주세요.';
+    }catch(e){
+      if(epoch!==copyEpoch||!field.getClientRects().length)return;
+      field.focus();
+      field.select();
+      copyStatus.textContent='자동으로 복사하지 못했어요. 선택한 글을 기기의 복사 기능으로 복사해 주세요.';
+    }
+  });
   function errorText(message){error.textContent=message;field.focus();error.scrollIntoView({block:'nearest'})}
   function rowFor(id){
     return Array.from(document.querySelectorAll('[data-summary-question-id]')).find(function(row){return row.dataset.summaryQuestionId===id});
@@ -1074,6 +1093,7 @@ function focusSummaryTarget(target){
     }
     try{save()}catch(e){
       var reason=noteLoadError?'기존 기록을 읽지 못해 덮어쓰지 않았어요. 원본 파일을 먼저 받아 보관해 주세요.':e&&e.name==='QuotaExceededError'?'저장 공간이 부족하거나 브라우저가 저장을 제한하고 있어요. 저장 공간과 브라우저 설정을 확인한 뒤 다시 눌러 주세요.':e&&e.name==='SecurityError'?'브라우저가 저장을 차단하고 있어요. 이 사이트의 저장 권한을 확인한 뒤 다시 눌러 주세요.':'잠시 후 저장 버튼을 다시 눌러 주세요.';
+      if(copyArea)copyArea.hidden=false;
       errorText((answering?'답변을':'질문을')+' 저장하지 못했어요. 입력한 내용은 이 화면에 남아 있어요. '+reason+' 새로고침하거나 닫기 전에 입력한 내용을 복사해 두세요.');return;
     }
     setMode(null);hide(false);
