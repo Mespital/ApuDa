@@ -76,3 +76,20 @@ test('first-30-day catalog shows a fixed return link only for the family entry',
     assert.equal(runInNewContext(fn+'; isFamilyEntry(params)', {params:new URLSearchParams(query)}),false);
   }
 });
+
+test('memory and cafe entries retain fixed targets to the matching family cards', () => {
+  const site = new URL('../../public-site/',import.meta.url);
+  const hub = readFileSync(new URL('family/index.html',site), 'utf8');
+  for (const slug of ['memory','community']) {
+    const page = readFileSync(new URL(slug+'/index.html',site), 'utf8');
+    assert.ok(hub.includes('href="/'+slug+'/?from=family"'));
+    assert.ok(hub.includes('id="'+slug+'" tabindex="-1"'));
+    const bar = page.match(new RegExp('id="'+slug+'-family-return"[^>]* hidden><a href="([^"]+)"'));
+    assert.ok(bar);
+    assert.equal(new URL(bar[1], 'https://apuda.app/'+slug+'/').href,'https://apuda.app/family/#'+slug);
+    assert.ok(page.includes("getAll('from')"));
+    assert.ok(page.includes("familySources.length===1&&familySources[0]==='family'"));
+    if(slug==='memory')assert.ok(page.includes("familyReturn.hidden=!(familyEntry&&(wel||h==='home'))"));
+    if(slug==='community')assert.ok(page.includes('href="/#floor-5"'));
+  }
+});
