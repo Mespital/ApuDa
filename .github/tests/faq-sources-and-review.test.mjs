@@ -179,3 +179,26 @@ test('FAQ search normalizes supported spacing and preserves literal independent 
   assert.equal(run('faqSearchWords(input).join("|")', { input:'폐암  재발 신호' }), '폐암|재발|신호');
   assert.equal(run('highlight(value)', { term:'C++ [검사] <b>', value:'C++ [검사] <b>' }), '<mark>C++</mark> <mark>[검사]</mark> <mark>&lt;b&gt;</mark>');
 });
+
+test('FAQ search distinguishes category exclusion, true misses and blank input', () => {
+  const names = ['faqSearchText', 'faqSearchWords', 'faqSearchResults'];
+  const helpers = names.map(name => {
+    const fn = renderer.match(new RegExp('^  function '+name+'\\([^\\n]*\\) \\{\\n[\\s\\S]*?^  \\}', 'm'))?.[0];
+    assert.ok(fn, 'missing helper '+name);
+    return fn;
+  });
+  const items = [
+    { n:1, q:'조직검사가 필요한가요?', a:'결과를 확인하세요.', category:'diagnosis' },
+    { n:2, q:'결과를 언제 설명하나요?', a:'조직 검사 결과입니다.', category:'diagnosis' },
+    { n:3, q:'진료를 어떻게 준비하나요?', a:'일정을 메모하세요.', category:'treatment' }
+  ];
+  const find = (search, category) => JSON.parse(runInNewContext(
+    helpers.join('\n') + '\nJSON.stringify(faqSearchResults(items, faqSearchWords(search), item => !category || item.category === category))',
+    { items, search, category }
+  ));
+  assert.deepEqual(find('조직 검사','treatment'), { visible:[], otherCount:2 });
+  assert.deepEqual(find('조직 검사',''), { visible:items.slice(0,2), otherCount:0 });
+  assert.deepEqual(find('조직검사 결과','diagnosis'), { visible:items.slice(0,2), otherCount:0 });
+  assert.deepEqual(find('조직검사 일정','diagnosis'), { visible:[], otherCount:0 });
+  assert.deepEqual(find('   ','treatment'), { visible:[items[2]], otherCount:0 });
+});
