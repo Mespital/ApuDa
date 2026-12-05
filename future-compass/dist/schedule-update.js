@@ -79,30 +79,22 @@
       return { ok: false, error: e.message };
     }
   }
-  // 2026-12-05 사용자 요청: 대치 다원 수학 반복 일정만 제거. 다른 학원·학습기록 보존.
+  // 2026-12-05: 대치 다원 수학 반복 일정 종료, 과거 기록 보존.
   function removeDaeChiMath() {
     var raw = localStorage.getItem(ACADEMY), a;
     try { a = JSON.parse(raw || '[]'); } catch (e) { return false; }
     if (!Array.isArray(a)) return false;
-    var removed = a.filter(function (x) {
-      if (!x || !x.id) return false;
-      return x.id === 'seed-math' || x.id === 'seed-math-20261026' ||
+    var last = '2026-12-04', changed = false;
+    var next = a.map(function (x) {
+      if (!x || !x.id || dateOK(x.until) && x.until <= last) return x;
+      var match = x.id === 'seed-math' || x.id === 'seed-math-20261026' ||
         (String(x.subject || '').trim() === '수학' && /^(?:다원(?:교육)?(?:대치|수학|학원)*|대치(?:다원(?:교육)?|수학)(?:수학|학원)*)$/.test(norm(x.name)));
+      if (!match) return x;
+      changed = true;
+      return Object.assign({}, x, { until: last });
     });
-    if (!removed.length) return false;
-    var ids = removed.map(function (x) { return x.id; });
-    var kept = a.filter(function (x) { return removed.indexOf(x) < 0; });
-    var occKey = 'fc_academy_occurrences_v1', occRaw = localStorage.getItem(occKey);
-    try {
-      var occ = JSON.parse(occRaw || '[]');
-      localStorage.setItem(ACADEMY, JSON.stringify(kept));
-      if (Array.isArray(occ)) localStorage.setItem(occKey, JSON.stringify(occ.filter(function (x) { return ids.indexOf(x.academyId) < 0; })));
-      return true;
-    } catch (e) {
-      if (raw === null) localStorage.removeItem(ACADEMY); else localStorage.setItem(ACADEMY, raw);
-      if (occRaw === null) localStorage.removeItem(occKey); else localStorage.setItem(occKey, occRaw);
-      return false;
-    }
+    if (!changed) return false;
+    try { localStorage.setItem(ACADEMY, JSON.stringify(next)); return true; } catch (e) { return false; }
   }
   var running = false;
   function run() {
