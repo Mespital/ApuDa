@@ -1019,24 +1019,44 @@ window.confirmNoteRestore=function(incoming,source){
   var n=NOTE_STORAGE.summary(incoming),c=NOTE_STORAGE.summary(state);
   return confirm((source||'백업 파일')+'을 확인해 주세요.\n이름: '+n.name+' / 암종: '+n.cancer+'\n기록 '+n.total+'건'+(n.from?' ('+n.from+' ~ '+n.to+')':'')+'\n현재 기기 기록: '+(noteLoadError?'읽기 오류가 있어 건수 확인 불가':c.total+'건')+'\n\n'+(n.empty?'빈 백업이에요. 복원하면 현재 기록이 비게 됩니다.\n':'')+'복원하면 현재 기록을 선택한 백업 내용으로 교체해요. 복원 직전 사본을 이 기기에 먼저 보관합니다. 계속할까요?');
 };
+function showFileRestoreStatus(message){
+  var status=$('#backup-restore-status');
+  if(status){
+    status.hidden=false;
+    status.textContent=message;
+    if($('#sh-settings').classList.contains('open')) status.focus({preventScroll:true});
+  }
+  toast(message);
+}
 window.importData=async function(input){
   var file=input.files&&input.files[0];if(!file)return;
-  var before=localStorage.getItem(KEY);
+  var before=localStorage.getItem(KEY),applied=false;
   try{
     if(file.size>NOTE_STORAGE.MAX_BYTES)throw new Error('too-large');
     var data=NOTE_STORAGE.unpack(await file.text());
     if(localStorage.getItem(KEY)!==before)throw new Error('records-changed');
-    if(!window.confirmNoteRestore(data,'선택한 JSON 백업'))return;
+    if(!window.confirmNoteRestore(data,'선택한 JSON 백업')){
+      showFileRestoreStatus('복원을 취소했어요. 이 창에서 기록을 바꾸지 않았어요.');return;
+    }
     if(localStorage.getItem(KEY)!==before)throw new Error('records-changed');
-    await NOTE_STORAGE.replace(localStorage,KEY,data,'file');invalidateUndo();state=load();renderAll();backupStatus();
-    toast('복원했어요. 설정에서 복원 직전 기록으로 되돌릴 수 있어요.');
-  }catch(e){toast(e.message==='records-changed'?'다른 창에서 기록이 바뀌었어요. 다시 백업을 선택해 주세요.':'올바른 ApuDa 백업이 아니거나 안전 사본을 저장할 공간이 부족해 복원하지 않았어요. 기존 기록을 확인해 주세요.');}
+    await NOTE_STORAGE.replace(localStorage,KEY,data,'file');applied=true;
+    invalidateUndo();state=load();renderAll();backupStatus();
+    showFileRestoreStatus('복원했어요. 이 화면에서 복원 직전 기록으로 되돌릴 수 있어요.');
+  }catch(e){
+    var code=e&&e.message;
+    if(applied) showFileRestoreStatus('파일을 복원했지만 화면을 갱신하지 못했어요. 새로고침한 뒤 기록을 확인해 주세요.');
+    else if(code==='records-changed') showFileRestoreStatus('다른 창에서 기록이 바뀌어 이 창에서 덮어쓰지 않았어요. 기록을 확인한 뒤 파일을 다시 선택해 주세요.');
+    else if(code==='too-large') showFileRestoreStatus('파일이 너무 커서 복원하지 않았어요. ApuDa에서 받은 JSON 백업 파일을 선택해 주세요.');
+    else if(e instanceof SyntaxError||code==='invalid-backup'||code==='unsupported-backup-version'||(e&&e.name==='NotReadableError'))
+      showFileRestoreStatus('이 파일은 ApuDa 백업으로 읽을 수 없어요. 기존 기록은 그대로예요. PDF가 아닌 ApuDa JSON 백업 파일을 선택해 주세요.');
+    else showFileRestoreStatus('복원을 완료하지 못했어요. 저장 공간과 현재 기록을 확인한 뒤 다시 시도해 주세요.');
+  }
   finally{input.value=''}
 };
 window.recoverBeforeRestore=async function(){
   if(!confirm('가장 최근 복원 직전 기록으로 되돌릴까요? 복원 후 새로 쓴 기록이 있으면 덮어쓰지 않고 중단해요.'))return;
-  try{await NOTE_STORAGE.recover(localStorage,KEY);invalidateUndo();state=load();renderAll();backupStatus();toast('복원 직전 기록으로 되돌렸어요')}
-  catch(e){toast('복원 후 기록이 바뀌어 자동으로 되돌리지 않았어요. 직전 사본을 파일로 받아 별도로 보관해 주세요.')}
+  try{await NOTE_STORAGE.recover(localStorage,KEY);invalidateUndo();state=load();renderAll();backupStatus();showFileRestoreStatus('복원 직전 기록으로 되돌렸어요.')}
+  catch(e){showFileRestoreStatus('자동으로 되돌리지 못했어요. 현재 기록을 확인하고, 필요한 경우 직전 사본을 파일로 받아 보관해 주세요.')}
 };
 window.downloadBeforeRestore=function(){var c=NOTE_STORAGE.checkpoint(localStorage,KEY);if(!c||c.before===null){toast('보관된 직전 기록이 없어요');return}downloadNoteBlob(c.before,'ApuDa_복원직전_기록.json');toast('직전 사본 다운로드를 요청했어요. 파일 앱에서 확인해 주세요.')};
 window.resetAll=function(){
