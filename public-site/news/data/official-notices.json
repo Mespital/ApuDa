@@ -1,8 +1,32 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-04T09:04:52.261485+09:00",
+  "generated_at": "2026-12-05T09:04:47.374534+09:00",
   "window_days": 30,
-  "items": [],
+  "items": [
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "「유전자변형식품등의 표시기준」 일부개정고시(식품의약품안전처 고시 제2026-79호, 2026.12.4.)",
+      "published_at": "2026-12-04T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15210&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15210&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15210&data_tp=A&file_seq=2"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15210&data_tp=A&file_seq=3"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    }
+  ],
   "sources": [
     {
       "agency": "식품의약품안전처",
