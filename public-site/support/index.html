@@ -17,6 +17,8 @@ a{color:var(--blue)}
 .brand{font-size:21px;font-weight:950;color:var(--blue2);text-decoration:none}
 .tabs{display:flex;gap:4px}.tabs a{padding:9px 11px;border-radius:10px;color:var(--navy);text-decoration:none;font-weight:800;font-size:14px;min-height:44px;display:flex;align-items:center}
 .tabs a:hover{background:#eef5ff}
+.brand.support-mobile-return{display:none}
+@media(max-width:560px){.brand.support-brand-home{display:none}.brand.support-mobile-return{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:15px}.tabs a{white-space:nowrap;padding-inline:7px}}
 .wrap{width:min(780px,calc(100vw - 32px));margin:0 auto;padding:20px 0 80px}
 .hero{padding:24px 22px;border-radius:24px;background:linear-gradient(135deg,#0b5fa5,#246bfe);color:#fff}
 .hero .k{font-size:12px;font-weight:900;letter-spacing:.12em;opacity:.85}
@@ -103,8 +105,9 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://apuda.app/support/#webpage","url":"https://apuda.app/support/","name":"암 치료비 지원 찾기 · 계산기 | ApuDa","description":"질문 몇 개에 답하면 산정특례·본인부담상한제·재난적 의료비·암환자 의료비 지원·긴급복지 중 받을 수 있는 지원과 대략적인 금액을 계산해 드려요. 가입 없이, 입력값은 저장되지 않습니다.","inLanguage":"ko","isPartOf":{"@id":"https://apuda.app/#website"},"publisher":{"@id":"https://apuda.app/#organization"}}</script>
 </head>
 <body>
-<header class="top"><a class="brand" href="/">ApuDa</a>
-<nav class="tabs" aria-label="바로가기"><a href="#wizard">지원 찾기</a><a href="#calc">계산기</a><a href="#orgs">단체 지원</a><a class="hide-m" href="#drg">입원비 방식</a><a class="hide-m" href="#tbl">기준표</a><a href="/#floor-3" class="hide-m">3F로</a></nav></header>
+<header class="top"><a class="brand support-brand-home" href="/">ApuDa</a>
+<a class="brand support-mobile-return" href="/#floor-3" aria-label="ApuDa 건물 3층으로 돌아가기">‹ 3층</a>
+<nav class="tabs" aria-label="바로가기"><a href="#wizard">지원 찾기</a><a href="#calc">계산기</a><a href="#orgs">단체 지원</a><a class="hide-m" href="#drg">입원비 방식</a><a class="hide-m" href="#tbl">기준표</a><a href="/#floor-3" class="hide-m" aria-label="ApuDa 건물 3층으로 돌아가기">3층으로</a></nav></header>
 <main class="wrap">
 <section class="hero">
   <div class="k">ApuDa 3F · 암 치료비 지원</div>
