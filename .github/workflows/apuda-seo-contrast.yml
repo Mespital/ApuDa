@@ -36,5 +36,7 @@ jobs:
         run: node --test .github/tests/note-safety.test.mjs
       - name: Test patient-note backup and restore protection
         run: node --test .github/tests/note-storage.test.mjs
+      - name: Test diagnosis search and guide routing
+        run: node --test .github/tests/diagnosis-guide.test.mjs
       - name: Verify SEO, FAQ counts, and note-guide contrast
         run: node public-site/scripts/check-seo.mjs
