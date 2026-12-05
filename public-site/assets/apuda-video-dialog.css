@@ -26,3 +26,6 @@
   .avd-expanded{grid-template-columns:minmax(0,1fr) minmax(215px,.48fr)}
   .avd-expanded .avd-player{width:min(100%,max(200px,calc((100dvh - 100px)*9/16)))}
 }
+@media (min-width:600px) and (max-width:1099px) and (min-height:800px) and (orientation:portrait){
+  .avd-expanded .avd-player{width:min(100%,max(200px,calc((100dvh - 260px)*9/16)))}
+}
