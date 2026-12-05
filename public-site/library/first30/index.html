@@ -10,9 +10,9 @@
  font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;line-height:1.6}
 a{color:inherit}button,input{font:inherit}.container{max-width:1260px;margin:auto;padding:0 26px}
 .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px;z-index:20}.skip:focus{left:12px}
-.top{background:var(--navy);color:white}.top .container{display:flex;align-items:center;justify-content:space-between;
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:white}.top .container{display:flex;align-items:center;justify-content:space-between;
  gap:15px;padding-top:14px;padding-bottom:14px}.logo{font-weight:900;letter-spacing:.05em;font-size:20px;text-decoration:none}
-.home{font-size:14px;text-decoration:none;border:1px solid #82adaf;border-radius:50px;padding:8px 14px}
+.home{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:14px;text-decoration:none;border:1px solid #82adaf;border-radius:50px;padding:8px 14px}
 .hero{color:#fff;background:radial-gradient(ellipse at 80% 20%,#239e9d 0,transparent 48%),
  linear-gradient(120deg,#0c3349,#146476 70%,#127d81);padding:70px 0 78px}
 .hero .eyebrow{font-size:12px;font-weight:900;letter-spacing:.17em;color:#b9e9e3}
@@ -62,7 +62,7 @@ h1{font-size:clamp(36px,4vw,56px);line-height:1.21;letter-spacing:-.045em;margin
 </head><body>
 <a class="skip" href="#catalog">본문으로 바로가기</a>
 <header class="top"><div class="container"><a class="logo" href="/">ApuDa <span style="font-size:12px;font-weight:500">아프지만, 다행이다</span></a>
-<a class="home" href="/#floor-2">← 2F 암 정보 서재</a></div></header>
+<a class="home" href="/#floor-2" aria-label="건물 2층 암 정보 서재로 돌아가기">‹ 2층 서재</a></div></header>
 <section class="hero"><div class="container"><div class="eyebrow">APUDA · FIRST 30 DAYS</div>
 <h1>암 진단 첫 30일,<br>한 권씩 차근차근.</h1>
 <p>처음 진단받은 환자와 보호자를 위해 30개 암종의 기본 흐름을 6면씩 정리했습니다. 표지를 누르면 핵심안내·MINI 책자·FAQ·영상을 한 번에 고를 수 있습니다.</p>
