@@ -39,3 +39,28 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openRequestedView,{once:true});
   else openRequestedView();
 })();
+
+// Keep the building exit separate from the checker's own home control.
+(function(){
+  'use strict';
+  if(!/^\/risk\/?$/.test(location.pathname))return;
+  var header=document.querySelector('header.top');
+  if(!header||document.getElementById('apuda-risk-floor-return'))return;
+  var row=document.createElement('nav'),link=document.createElement('a'),style=document.createElement('style');
+  row.className='apuda-risk-return-row';
+  link.id='apuda-risk-floor-return';link.href='/#floor-1';
+  var names={
+    ko:['‹ 1층 확인센터','건물 1층 확인센터로 돌아가기'],
+    en:['‹ Floor 1 screening','Return to the building’s Floor 1 screening center'],
+    ja:['‹ 1階 検診案内','建物の1階の検診案内に戻る'],
+    zh:['‹ 1楼筛查中心','返回大楼1楼筛查中心']
+  };
+  function sync(){
+    var copy=names[(document.documentElement.lang||'').toLowerCase().split('-')[0]]||names.ko;
+    link.textContent=copy[0];link.setAttribute('aria-label',copy[1]);row.setAttribute('aria-label',copy[1]);
+  }
+  style.textContent='.apuda-risk-return-row{max-width:1100px;margin:auto;padding:0 16px}.apuda-risk-return-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#164779;font-weight:800;text-decoration:underline;text-underline-offset:3px}.apuda-risk-return-row a:focus-visible{outline:2px solid #246bfe;outline-offset:-2px}';
+  document.head.appendChild(style);
+  row.appendChild(link);header.appendChild(row);sync();
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
