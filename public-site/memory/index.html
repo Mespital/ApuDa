@@ -312,7 +312,7 @@ main.withtabs .foot{margin-bottom:-104px;padding-bottom:132px}
 <body>
 <div id="app">
   <header class="top" id="top"></header>
-  <nav class="apuda-family-return" id="memory-family-return" aria-label="아프다 패밀리" hidden><a href="https://apuda.app/family/#memory"><span aria-hidden="true">‹</span>패밀리 목록으로 돌아가기</a></nav>
+  <nav class="apuda-family-return" id="memory-family-return" aria-label="아프다 패밀리" hidden><a href="/family/#memory"><span aria-hidden="true">‹</span>패밀리 목록으로 돌아가기</a></nav>
   <main id="view" tabindex="-1"></main>
   <nav class="tabs" id="tabs" aria-label="주요 메뉴"></nav>
 </div>
@@ -649,7 +649,7 @@ V['p-help']=()=>'<div class="pt" style="display:flex;flex-direction:column;gap:1
 
 /* ---------- router ---------- */
 const familySources=new URLSearchParams(location.search).getAll('from');
-const familyEntry=familySources.length===1&&familySources[0]==='family';
+const familyEntry=/^\/memory\/?$/.test(location.pathname)&&familySources.length===1&&familySources[0]==='family';
 const familyReturn=$('#memory-family-return');
 const PT={patient:1,'p-today':1,'p-call':1,'p-habit':1,'p-help':1};
 function route(){let h=(location.hash||'').slice(1);
