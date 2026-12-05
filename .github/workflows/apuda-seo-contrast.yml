@@ -40,5 +40,7 @@ jobs:
         run: node --test .github/tests/diagnosis-guide.test.mjs
       - name: Test FAQ source links and review labels
         run: node --test .github/tests/faq-sources-and-review.test.mjs
+      - name: Test family navigation on service homepages
+        run: node --test .github/tests/family-service-return.test.mjs
       - name: Verify SEO, FAQ counts, and note-guide contrast
         run: node public-site/scripts/check-seo.mjs
