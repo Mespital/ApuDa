@@ -46,7 +46,7 @@
       '<p>개정 버전 ' + esc(review.version || '') + '</p>' +
       (refs.length ? '<ul>' + refs.map(function (id) {
         var source = sources[id];
-        return '<li><a href="' + esc(source.url) + '" target="_blank" rel="noopener">' + esc(source.title) + '</a><br>' + esc(source.scope) + ' · 확인 ' + esc(source.checkedAt) + '</li>';
+        return '<li><a href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(source.title) + ' <span class="faq-new-tab">(새 탭)</span></a><br>' + esc(source.scope) + ' · 확인 ' + esc(source.checkedAt) + '</li>';
       }).join('') + '</ul>' : '<p>이 문항에는 개별 출처 링크가 없습니다. 중요한 진료 판단은 담당 의료진과 확인하세요.</p>') + '</details>';
   }
   function draw() {
