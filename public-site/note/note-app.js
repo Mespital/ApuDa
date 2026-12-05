@@ -1107,15 +1107,45 @@ function focusSummaryTarget(target){
   window.addEventListener('afterprint',clearMode);
   if(media.addEventListener)media.addEventListener('change',function(e){if(!e.matches)clearMode()});
 })();
-function renderPrintQuestions(qs){
-  var n=qs.length,rows=qs.map(function(q){return '<li>'+esc(q.question)+'</li>'}).join('');
-  $('#note-print-questions').disabled=!n;
-  $('#note-print-empty').hidden=!!n;
-  $('#note-print-preview').hidden=!n;
-  $('#note-print-preview-label').textContent='질문 '+n+'개 미리 보기';
-  $('#note-print-preview-list').innerHTML=rows;
-  $('#note-print-question-sheet-list').innerHTML=rows;
-}
+var renderPrintQuestions=(function(){
+  var list=$('#note-print-preview-list'),printButton=$('#note-print-questions');
+  var selected=new Set(),questions=[],customized=false;
+  function questionKey(q){return JSON.stringify([q.id,q.question])}
+  function refreshSelection(){
+    var picked=questions.filter(function(q){return selected.has(questionKey(q))});
+    var n=picked.length,total=questions.length;
+    printButton.disabled=!n;
+    $('#note-print-preview-label').textContent='인쇄할 질문 고르기 ('+n+'/'+total+')';
+    $('#note-print-count').hidden=!total;
+    if(total)$('#note-print-count').textContent=n?'전체 '+total+'개 중 '+n+'개 선택':'인쇄할 질문을 하나 이상 골라 주세요.';
+    $('#note-print-question-sheet-list').innerHTML=picked.map(function(q){return '<li>'+esc(q.question)+'</li>'}).join('');
+  }
+  function bulk(all){
+    customized=true;selected=new Set(all?questions.map(questionKey):[]);
+    list.querySelectorAll('input[type="checkbox"]').forEach(function(input){input.checked=all});
+    refreshSelection();
+  }
+  $('#note-print-select-all').addEventListener('click',function(){bulk(true)});
+  $('#note-print-select-none').addEventListener('click',function(){bulk(false)});
+  list.addEventListener('change',function(e){
+    if(!e.target.matches('input[data-print-question-index]'))return;
+    var q=questions[Number(e.target.dataset.printQuestionIndex)];if(!q)return;
+    customized=true;var key=questionKey(q);
+    if(e.target.checked)selected.add(key);else selected.delete(key);
+    refreshSelection();
+  });
+  return function(qs){
+    questions=qs;
+    var keys=qs.map(questionKey);
+    selected=new Set(customized?keys.filter(function(key){return selected.has(key)}):keys);
+    $('#note-print-empty').hidden=!!qs.length;
+    $('#note-print-preview').hidden=!qs.length;
+    list.innerHTML=qs.map(function(q,i){
+      return '<label><input type="checkbox" data-print-question-index="'+i+'"'+(selected.has(keys[i])?' checked':'')+'><span>'+esc(q.question)+'</span></label>';
+    }).join('');
+    refreshSelection();
+  };
+})();
 function renderSummary(){
   var p=state.profile,up=upcoming().slice(0,4),act=state.meds.filter(function(m){return m.active==='yes'});
   var since=new Date();since.setDate(since.getDate()-14);var s14=ymd(since);
