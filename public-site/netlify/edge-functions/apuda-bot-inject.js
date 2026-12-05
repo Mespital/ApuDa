@@ -2,16 +2,24 @@
 // 원본 사이트를 고치지 않고 </body> 앞에 길잡이 스크립트를 넣는다. 실패하면 원본 그대로 돌려준다.
 const CTX = { care: 'care', pet: 'pet', farm: 'farm', support: 'support', risk: 'cancercheck', checkup: 'checkup' };
 
-const FAMILY_HOME = /^\/(?:care|pet|farm)\/?$/;
+// Only these public tools are linked directly from the family directory.
+const FAMILY_DESTINATIONS = {
+  '/care': '/family/', '/pet': '/family/', '/farm': '/family/',
+  '/care/vaccine': '/family/#care',
+  '/pet/disease': '/family/#pet',
+  '/farm/outbreak': '/family/#farm'
+};
 const FAMILY_STYLE = '<link rel="stylesheet" href="/assets/apuda-family-return.css?v=20261206">';
-const FAMILY_RETURN = '<nav class="apuda-family-return" id="apuda-family-return" aria-label="아프다 패밀리"><a href="/family/"><span aria-hidden="true">‹</span>아프다 패밀리 전체 보기</a></nav>';
 
 function addFamilyReturn(html, pathname) {
-  if (!FAMILY_HOME.test(pathname) || html.includes('id="apuda-family-return"') ||
-      /<a\s[^>]*\bhref\s*=\s*(['"])(?:https:\/\/apuda\.app)?\/family\/?\1/i.test(html)) return html;
+  const destination = FAMILY_DESTINATIONS[pathname.replace(/\/$/, '')];
+  if (!destination || html.includes('id="apuda-family-return"') ||
+      /<a\s[^>]*\bhref\s*=\s*(['"])(?:https:\/\/apuda\.app)?\/family\/?(?:#[\w-]+)?\1/i.test(html)) return html;
   if (!/<\/head>/i.test(html) || !/<body\b[^>]*>/i.test(html)) return html;
+  const label = destination.includes('#') ? '패밀리 목록으로 돌아가기' : '아프다 패밀리 전체 보기';
+  const link = `<nav class="apuda-family-return" id="apuda-family-return" aria-label="아프다 패밀리"><a href="${destination}"><span aria-hidden="true">‹</span>${label}</a></nav>`;
   return html.replace(/<\/head>/i, end => FAMILY_STYLE + end)
-    .replace(/<body\b[^>]*>/i, start => start + FAMILY_RETURN);
+    .replace(/<body\b[^>]*>/i, start => start + link);
 }
 
 export default async (request, context) => {
