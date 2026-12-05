@@ -32,5 +32,7 @@ jobs:
           node --check public-site/netlify/edge-functions/news-access.js
       - name: Test news access controls
         run: node public-site/scripts/test-news-access.mjs
+      - name: Test patient-note alert regressions
+        run: node --test .github/tests/note-safety.test.mjs
       - name: Verify SEO, FAQ counts, and note-guide contrast
         run: node public-site/scripts/check-seo.mjs
