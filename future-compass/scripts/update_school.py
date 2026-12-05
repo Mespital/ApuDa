@@ -114,6 +114,25 @@ def term_boundaries(today, g, previous):
     return sorted(out.values(), key=lambda e: (e['date'], e['title']))
 
 
+def next_school_year_boundaries(today, g):
+    """차기 학년도 3월 일정을 개학 전부터 조회. 미공개와 API 오류를 구분한다."""
+    if g['raw_grade'] >= 3 or today.month not in (12, 1, 2):
+        return []
+    year = g['school_year'] + 1
+    next_g = dict(g, grade=min(3, g['grade'] + 1))
+    rows = neis('SchoolSchedule', AA_FROM_YMD=ymd(dt.date(year, 3, 1)),
+                AA_TO_YMD=ymd(dt.date(year, 3, 31)))
+    out = {}
+    for row in rows:
+        title = str(row.get('EVENT_NM', '')).strip()
+        if not for_my_grade(row, next_g) or not re.search(r'개학|시업식|새학년.*시작', title):
+            continue
+        d = iso(row['AA_YMD'])
+        if d.startswith(str(year) + '-03-'):
+            out[(d, title)] = dict(date=d, title=title)
+    return sorted(out.values(), key=lambda e: (e['date'], e['title']))
+
+
 def closures(today, g):
     """학교가 쉬는 날(공휴일·재량휴업·방학·개교기념일 등). 학년 무관 휴업 + 내 학년 휴업."""
     out = {}
@@ -230,6 +249,23 @@ def main():
         except Exception as e:  # 이전 값 유지
             result[name] = previous.get(name, {'classes': {}} if name == 'timetable' else [])
             status[name] = 'error: ' + type(e).__name__
+    # 학교별 확정 일정은 NEIS를 우선한다. 교육청·학교 홈페이지는 별도 원문 확인 경로.
+    result['calendar_sources'] = [
+        dict(name='서초고등학교 공식 홈페이지', url=SCHOOL['homepage'], role='학교 공지 원문'),
+        dict(name='나이스 학사일정', url='https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17220190722175038389180&infSeq=2', role='자동 수집'),
+        dict(name='서울특별시교육청 학사일정', url='https://www.data.go.kr/data/15166886/fileData.do', role='교육청 공개 자료 대조'),
+        dict(name='강남서초교육지원청', url='https://gnscedu.sen.go.kr/', role='관할 교육청 공지 확인'),
+        dict(name='학교알리미', url='https://www.schoolinfo.go.kr/', role='학교 공시 확인'),
+    ]
+    try:
+        upcoming = next_school_year_boundaries(today, g)
+        status['next_school_year'] = 'ok' if upcoming else 'not_published'
+    except Exception as e:
+        year_prefix = str(g['school_year'] + 1) + '-03-'
+        upcoming = [x for x in previous.get('term_boundaries', []) if x.get('date', '').startswith(year_prefix)]
+        status['next_school_year'] = 'error: ' + type(e).__name__
+    merged = {(e['date'], e['title']): e for e in result['term_boundaries'] + upcoming}
+    result['term_boundaries'] = sorted(merged.values(), key=lambda e: (e['date'], e['title']))
     try:
         sp = special_days(today)
         if sp is not None:
