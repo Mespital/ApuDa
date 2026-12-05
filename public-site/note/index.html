@@ -547,6 +547,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 @media(min-width:560px){#v-home .note-fast{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.note-start button,.note-quick button{transition:none}.note-start button:active,.note-quick button:active{transform:none}}
 </style>
+<style>.note-building-return a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:1px solid var(--line2);border-radius:10px;color:var(--blue2);font-weight:800;text-decoration:underline;text-underline-offset:3px}.note-building-return a:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}</style>
 </head>
 <body>
 <div id="note-read-error" role="alert" hidden style="padding:16px;background:#fff0e8;color:#812d1b;line-height:1.8"><b>기존 기록을 읽지 못했어요.</b> 저장된 원본을 새 기록으로 덮어쓰지 않도록 보호하고 있어요. 원본 파일을 보관한 뒤 올바른 백업으로 복원하거나 도움을 요청하세요. <button class="btn line sm" type="button" onclick="exportData()">기존 원본 파일 받기</button></div>
@@ -608,6 +609,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
     <p>기록은 이 브라우저에 저장돼요. 로그인 없이 쓸 수 있어요.</p>
     <button type="button" class="btn line sm" onclick="openNoteBackup()">백업·복원</button>
   </aside>
+  <nav class="note-building-return noprint" aria-label="건물로 돌아가기"><a href="/#floor-4" aria-label="건물 4층 치료 동행으로 돌아가기">‹ 4층 치료 동행</a></nav>
   <details class="note-more note-help">
     <summary>수첩 사용법과 도움</summary>
     <div class="hhelp">
