@@ -441,6 +441,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 .note-visit-tools button{min-height:44px;line-height:1.3}
 .note-visit-actions .btn{justify-content:center}
 .note-er-link{margin-top:10px}
+.note-chat-privacy{margin:4px 0 8px;color:var(--muted);font-size:.88em}
+@media(max-width:1023px){.composer{bottom:calc(var(--tab) + env(safe-area-inset-bottom))}}
 @media(min-width:560px){#v-home .note-fast{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.note-start button,.note-quick button{transition:none}.note-start button:active,.note-quick button:active{transform:none}}
 </style>
@@ -519,6 +521,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <!-- 노트봇(대화) -->
 <section class="view" id="v-today">
   <div class="chathead"><button type="button" onclick="tab('home')" aria-label="홈으로">‹ 홈</button><b>💬 노트봇</b><small>버튼을 누르거나 말하듯 쓰세요</small></div>
+  <p class="note-chat-privacy">노트에 적은 내용은 의료진에게 자동으로 전송되지 않아요.</p>
   <aside class="note-save-hint" aria-label="기록 저장 안내">
     <p>기록은 이 브라우저에 저장돼요. 로그인 없이 쓸 수 있어요.</p>
     <button type="button" class="btn line sm" onclick="openNoteBackup()">백업·복원</button>
