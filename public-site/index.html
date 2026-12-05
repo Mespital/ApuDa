@@ -243,6 +243,8 @@
   .sheet.floor-1 .p-link-icon{background:#EEF6FF}
   .sheet.floor-2 .p-link-icon{background:#F5F0FF}
   .sheet.floor-3 .p-link-icon{background:#EEFBF6}
+  .sheet .floor-note-safety{margin:8px 0;color:#593637;font-size:.95em;line-height:1.45}
+  .sheet .floor-note-safety a{display:inline-flex;align-items:center;min-height:44px;color:#124779;text-decoration:underline;font-weight:800}
   .sheet .floor-cafe-posting-tip{margin:8px 0;padding:8px 10px;border-radius:10px;background:#f0f5fc;color:#274567;font-size:clamp(13px,.95em,18px);line-height:1.45;word-break:keep-all}
   .sheet.floor-4 .p-link-icon{background:#FFF7EA}
   .sheet.floor-5 .p-link-icon{background:#EEF4FF}
@@ -1026,7 +1028,7 @@
        links:[['암 환자 지원 정보','/support/',null,'산정특례·의료비·지원제도를 한곳에서','🤝'],
               ['보호자 안내','/about/#caregiver',null,'가족을 돌볼 때 필요한 기록·지원·카페 이용 안내','👥']]},
     4:{fl:'4F', kicker:'COMPANION · ApuDa Note', title:'내 치료를 기록하고,\n진료를 준비해요.',
-       desc:'"열 37.8, 통증 3점"처럼 말하듯 쓰면 노트봇이 정리해요. 위험 신호는 바로 알려주고, 진료 때는 요약 한 장으로 보여주세요.',
+       desc:'체온·증상·복약·진료 질문을 적으면 진료 전에 한 장으로 정리할 수 있어요. 노트봇은 기록을 돕고 응급 여부를 판단하지 않아요.',
        stats:[['오늘 기록','노트봇에 말하듯 기록','/note/?tab=today'],['진료요약','진료실에서 보여줄 기록','/note/?tab=summary']],
        links:[['암환자 노트 홈','/note/',null,'가입 없이 시작 · 기본 기록은 이 기기에 저장','📘'],
               ['백업·복원','/note/#backup',null,'기기를 바꾸기 전에 백업 파일로 보관','💾'],
@@ -1523,6 +1525,7 @@
       '<span class="p-fl"><b>'+d.fl+'</b>'+d.kicker+'</span>'+
       '<h2>'+d.title.replace(/\n/g,'<br>')+'</h2>'+
       '<p>'+d.desc+'</p>'+
+      (f===4?'<p class="floor-note-safety">위급하면 기록보다 119가 먼저예요. <a href="/emergency/">응급 안내 보기 →</a></p>':'')+
       (f===5?'<p id="floor-cafe-posting-tip" class="floor-cafe-posting-tip">카페 글이나 사진을 올리기 전에 이름·연락처·환자번호를 가려 주세요.</p>':'')+
       '<div class="p-stats">'+d.stats.map(statHTML).join('')+'</div>'+
       '<div class="p-links">'+(f===2
