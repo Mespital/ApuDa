@@ -58,6 +58,7 @@ mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
 .cancer-picker{display:block;margin-top:16px;font-size:14px;font-weight:800}.cancer-picker select{display:block;min-width:0;max-width:100%;width:100%;min-height:48px;margin-top:6px;border:1px solid #c9dbee;border-radius:12px;padding:8px 10px;background:#fff;color:var(--navy);font:inherit;font-size:16px}.hero .edition{margin-top:8px;font-size:13px;line-height:1.6;color:var(--muted)}.safety-sources{margin-top:8px;font-size:13px}.safety-sources summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800}.safety-sources a{display:inline-block;padding:8px 0}
 .faq-jump{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--line);border-radius:12px;color:var(--deep);background:#fff;font-weight:850;text-decoration:none}
 .faq-jump[hidden],#faq-questions[hidden]{display:none}
+.faq-link-notice:not([hidden]){padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f4f8fe;color:var(--navy);line-height:1.5}.faq-link-notice:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #faq-questions{scroll-margin-top:80px;margin:22px 0 0;color:var(--navy);font-size:clamp(22px,3vw,30px);line-height:1.3}
 </style>
 <meta name="apuda-release" content="faq30-20261102.1">
@@ -90,6 +91,7 @@ mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
 </section>
 
 <h2 id="faq-questions" tabindex="-1" hidden>질문 찾아보기</h2>
+<p id="faq-link-notice" class="faq-link-notice" tabindex="-1" hidden>공유 링크의 질문을 찾지 못했어요. 아래 검색창이나 질문 목록에서 다시 찾아보세요.</p>
 <div class="tools" id="tools">
   <div class="search"><input id="q" type="search" maxlength="200" placeholder="궁금한 말로 찾아보세요 (예: 발열, 산정특례, 식사)" aria-label="FAQ 검색"></div>
   <div class="groups" id="groups"></div>
@@ -114,7 +116,7 @@ mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
 <script src="/assets/apuda-first30-catalog.js?v=20261103-faq3000"></script>
 <script src="/assets/apuda-cancer-videos.js?v=20261109-bladder-video"></script>
 <script src="/assets/apuda-video-dialog.js?v=20261205-faq-questions"></script>
-<script src="/assets/apuda-faq.js?v=20261205-question-link"></script>
+<script src="/assets/apuda-faq.js?v=20261205-link-arrival"></script>
 <script src="/assets/apuda-bot.js?v=20261019" defer></script>
 <style>.apuda-legal{margin:0;padding:18px 18px 26px;text-align:center;font:13px/1.7 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#4f6475}.apuda-legal a{color:#24506e;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 2px}@media print{.apuda-legal{display:none}}</style><p class="apuda-legal">운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p>
 </body></html>

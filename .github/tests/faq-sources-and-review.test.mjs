@@ -149,3 +149,15 @@ test('shared FAQ URL exposes only the public cancer slug and question number', (
   assert.equal(link('lung', '18#bad'), '');
   assert.equal(link('lung', 0), '');
 });
+
+test('shared arrivals resolve only existing FAQ question anchors', () => {
+  const fn = renderer.match(/^  function findQuestionForHash\([^\n]*\) \{\n[\s\S]*?^  \}/m)?.[0];
+  assert.ok(fn, 'findQuestionForHash helper not found');
+  const expected = { n: 18 };
+  const questions = [{ n: 1 }, expected, { n: 62 }];
+  const find = hash => runInNewContext(fn + '\nfindQuestionForHash(hash, questions)', { hash, questions });
+  assert.equal(find('#q18'), expected);
+  for (const hash of ['', '#faq-questions', '#q0', '#q999', '#q<bad>', '#q18?extra=1']) {
+    assert.equal(find(hash), null);
+  }
+});
