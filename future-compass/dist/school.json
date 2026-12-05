@@ -7,7 +7,7 @@
     "code": "7010087",
     "homepage": "https://seocho.sen.hs.kr/"
   },
-  "checked_at": "2026-12-04T18:51:14.009546+00:00",
+  "checked_at": "2026-12-05T00:07:17.226006+00:00",
   "keyed": true,
   "school_year": 2026,
   "grade": 1,
@@ -114,6 +114,20 @@
       "name": "대체공휴일",
       "kind": "공휴일",
       "source": "학교"
+    }
+  ],
+  "term_boundaries": [
+    {
+      "date": "2026-07-21",
+      "title": "여름방학식"
+    },
+    {
+      "date": "2026-08-13",
+      "title": "개학"
+    },
+    {
+      "date": "2027-01-05",
+      "title": "종업식"
     }
   ],
   "meals": [
@@ -553,6 +567,7 @@
   "status": {
     "schedule": "ok",
     "closures": "ok",
+    "term_boundaries": "ok",
     "meals": "ok",
     "timetable": "ok"
   },
@@ -560,5 +575,5 @@
     "NEIS": "true",
     "DATA": "false"
   },
-  "last_success_at": "2026-12-04T18:51:14.009546+00:00"
+  "last_success_at": "2026-12-05T00:07:17.226006+00:00"
 }
