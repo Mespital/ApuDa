@@ -39,11 +39,23 @@ test('render: missing review metadata or a source ID never invents a citation or
     assert.doesNotMatch(html,/<a href=|전문의 검토 완료/);
   }
 });
-test('render: the evidence URL and date are visible and external links are isolated',()=>{
+test('render: the evidence URL, date and new-tab cue are visible and external links are isolated',()=>{
   const html=render({sourceRefs:['ref']});
-  assert.match(html,/target="_blank" rel="noopener"/);
+  assert.match(html,/target="_blank" rel="noopener noreferrer"/);
+  assert.match(html,/<span class="faq-new-tab">\(새 탭\)<\/span><\/a>/);
   assert.match(html,/확인 2026-12-05/);
   assert.match(html,/가상 근거 자료/);
+});
+test('common safety sources announce the new tab and suppress the referrer', () => {
+  const faqPage = readFileSync(new URL('library/faq/index.html', site), 'utf8');
+  const safetySources = faqPage.match(/<details class="safety-sources">[^\n]*?<\/details>/)?.[0];
+  assert.ok(safetySources, 'common safety sources missing');
+  const links = safetySources.match(/<a\s[^<]*>[\s\S]*?<\/a>/g) || [];
+  assert.equal(links.length, 3);
+  for (const link of links) {
+    assert.match(link, /target="_blank" rel="noopener noreferrer"/);
+    assert.match(link, /<span class="faq-new-tab">\(새 탭\)<\/span><\/a>/);
+  }
 });
 test('render: non-HTTPS sources are not shown as clickable evidence',()=>{
   const html=render({sourceRefs:['ref']},{ref:{...fixtureSource,url:'http://example.test/evidence'}});
