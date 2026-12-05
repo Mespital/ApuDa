@@ -64,7 +64,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lymphoma-kcic",
+          "lymphoma-kcic-diagnosis",
           "lymphoma-nci-nhl-patient"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
@@ -81,7 +81,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lymphoma-kcic",
+          "lymphoma-kcic-diagnosis",
           "lymphoma-nci-nhl-patient"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
@@ -114,7 +114,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lymphoma-kcic",
+          "lymphoma-kcic-types",
           "lymphoma-nhs-treatment"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
@@ -1016,7 +1016,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lymphoma-kcic",
+          "lymphoma-kcic-diagnosis",
           "lymphoma-nci-nhl-patient"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
@@ -1679,12 +1679,19 @@
       "checkedAt": "2026-10-19",
       "scope": "절제 불가능·전이·재발 담도암 1차 면역·항암 병용의 국제 근거; 국내 허가·급여를 증명하는 자료는 아님"
     },
-    "lymphoma-kcic": {
-      "title": "국가암정보센터 · 비호지킨 림프종",
+    "lymphoma-kcic-diagnosis": {
+      "title": "국가암정보센터 · 비호지킨 림프종: 진단방법",
       "organization": "국립암센터 국가암정보센터",
-      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=114462",
+      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=114462&menu_seq=114474",
       "checkedAt": "2026-11-06",
-      "scope": "림프종 정의, 호지킨/비호지킨·B/T/NK 분류, 조직검사·면역염색 확진, 아형별 치료 목표 차이 요약; 세부 증상·병기·치료 본문은 하위 메뉴에 있음"
+      "scope": "조직검사, 면역조직화학 염색 및 분자·유전 검사로 유형을 구분하는 과정."
+    },
+    "lymphoma-kcic-types": {
+      "title": "국가암정보센터 · 비호지킨 림프종: 정의 및 종류",
+      "organization": "국립암센터 국가암정보센터",
+      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=114462&menu_seq=114466",
+      "checkedAt": "2026-11-06",
+      "scope": "호지킨 림프종과 비호지킨 림프종의 구분 및 B·T/NK세포 아형 분류."
     },
     "lymphoma-nci-nhl-patient": {
       "title": "NCI · Adult Non-Hodgkin Lymphoma Treatment (PDQ®) 환자용",
