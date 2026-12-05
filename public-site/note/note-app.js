@@ -1055,8 +1055,8 @@ window.importData=async function(input){
 };
 window.recoverBeforeRestore=async function(){
   if(!confirm('가장 최근 복원 직전 기록으로 되돌릴까요? 복원 후 새로 쓴 기록이 있으면 덮어쓰지 않고 중단해요.'))return;
-  try{await NOTE_STORAGE.recover(localStorage,KEY);invalidateUndo();state=load();renderAll();backupStatus();toast('복원 직전 기록으로 되돌렸어요')}
-  catch(e){toast('복원 후 기록이 바뀌어 자동으로 되돌리지 않았어요. 직전 사본을 파일로 받아 별도로 보관해 주세요.')}
+  try{await NOTE_STORAGE.recover(localStorage,KEY);invalidateUndo();state=load();renderAll();backupStatus();showFileRestoreStatus('복원 직전 기록으로 되돌렸어요.')}
+  catch(e){showFileRestoreStatus('자동으로 되돌리지 못했어요. 현재 기록을 확인하고, 필요한 경우 직전 사본을 파일로 받아 보관해 주세요.')}
 };
 window.downloadBeforeRestore=function(){var c=NOTE_STORAGE.checkpoint(localStorage,KEY);if(!c||c.before===null){toast('보관된 직전 기록이 없어요');return}downloadNoteBlob(c.before,'ApuDa_복원직전_기록.json');toast('직전 사본 다운로드를 요청했어요. 파일 앱에서 확인해 주세요.')};
 window.resetAll=function(){
