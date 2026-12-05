@@ -552,7 +552,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   <button class="tbtn guide" onclick="window.ApudaBot&&ApudaBot.open()" aria-label="ApuDa 길잡이 — 다른 층으로 이동">🧭</button>
   <button class="tbtn" id="fontBtn" aria-label="가가 글자 크기">가<span style="font-size:1.25em">가</span></button>
   <button class="tbtn" id="note-settings-trigger" type="button" onclick="openSheet('settings')" aria-label="내 정보와 설정" aria-haspopup="dialog">⚙︎</button>
-  <button class="sos" onclick="openSheet('sos')">🚨 응급</button>
+  <button class="sos" id="note-sos-trigger" type="button" aria-haspopup="dialog" onclick="openSheet('sos')">🚨 응급</button>
 </header>
 
 
@@ -736,13 +736,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 
 <!-- 응급 시트 -->
 <div class="sheet" id="sh-er" onclick="if(event.target===this)closeSheet()">
-<div class="panel"><div class="grab"><h2>📋 응급실에서 보여 주세요</h2><button class="tbtn" onclick="closeSheet()">닫기</button></div>
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="note-er-title"><div class="grab"><h2 id="note-er-title">📋 응급실에서 보여 주세요</h2><button class="tbtn" onclick="closeSheet()">닫기</button></div>
   <div id="erBody" class="er"></div>
   <p class="small muted noprint" style="margin:10px 2px">화면을 가로로 돌리거나 밝기를 올리면 보기 쉬워요. 정보는 <b>⚙︎ 내 정보</b>에서 고칠 수 있어요.</p>
 </div></div>
 <div class="sheet" id="sh-sos" onclick="if(event.target===this)closeSheet()">
-<div class="panel">
-  <div class="grab"><h2>지금 병원에 연락해야 하나요?</h2><button class="tbtn" onclick="closeSheet()">닫기</button></div>
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="note-sos-title">
+  <div class="grab"><h2 id="note-sos-title">지금 병원에 연락해야 하나요?</h2><button class="tbtn" onclick="closeSheet()">닫기</button></div>
   <div class="sos-calls" id="sosCalls"></div>
   <div id="triageResult" class="result none">해당하는 항목을 눌러 보세요.</div>
   <div class="card" style="border-color:#fecaca">
@@ -846,49 +846,56 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script>
 (function(){
   var settings=document.getElementById('sh-settings');
-  var panel=settings.querySelector('.panel');
-  var close=document.getElementById('settings-close');
-  var fallback=document.getElementById('note-settings-trigger');
+  var sheets=[settings,document.getElementById('sh-sos'),document.getElementById('sh-er'),document.getElementById('sh-nearer')];
+  var settingsTrigger=document.getElementById('note-settings-trigger'),sosTrigger=document.getElementById('note-sos-trigger');
   var background=[document.querySelector('.app'),document.getElementById('note-read-error')];
-  var opener=null,lastTrigger=null,wasOpen=false,previousInert=[];
+  var opener=null,lastTrigger=null,activeSheet=null,previousInert=[];
   document.addEventListener('click',function(event){
-    if(settings.classList.contains('open')) return;
+    if(activeSheet) return;
     var candidate=event.target.closest('button,a[href]');
     if(candidate){
       lastTrigger=candidate;
       setTimeout(function(){if(lastTrigger===candidate) lastTrigger=null},0);
     }
   },true);
-  new MutationObserver(function(){
-    var open=settings.classList.contains('open');
-    if(open===wasOpen) return;
-    wasOpen=open;
-    if(open){
-      var current=document.activeElement;
-      opener=opener||lastTrigger||(!settings.contains(current)&&current!==document.body?current:fallback);
-      previousInert=background.map(function(node){var had=node.inert;node.inert=true;return had});
-      document.body.classList.add('note-settings-open');
-      if(!settings.contains(current)){
-        panel.scrollTop=0;
-        close.focus({preventScroll:true});
+  function syncSheet(){
+    var next=sheets.find(function(sheet){return sheet.classList.contains('open')})||null;
+    if(next===activeSheet) return;
+    var previous=activeSheet,current=document.activeElement;
+    activeSheet=next;
+    if(previous===settings&&location.hash==='#backup') history.replaceState(null,'',location.pathname+location.search);
+    if(next){
+      if(!previous){
+        var fallback=next===settings?settingsTrigger:sosTrigger;
+        opener=opener||lastTrigger||(current&&current!==document.body&&!sheets.some(function(sheet){return sheet.contains(current)})?current:fallback);
+        previousInert=background.map(function(node){var had=node.inert;node.inert=true;return had});
+        document.body.classList.add('note-settings-open');
+      }
+      if(!next.contains(current)){
+        next.querySelector('.panel').scrollTop=0;
+        next.querySelector('.grab button').focus({preventScroll:true});
       }
     }else{
       background.forEach(function(node,index){node.inert=previousInert[index]});
       document.body.classList.remove('note-settings-open');
-      if(location.hash==='#backup') history.replaceState(null,'',location.pathname+location.search);
-      if(!document.querySelector('.sheet.open')&&!document.querySelector('.ab-mask')){
-        var destination=opener&&opener.isConnected&&opener.getClientRects().length?opener:fallback;
+      if(!document.querySelector('.ab-mask')){
+        var defaultTrigger=previous===settings?settingsTrigger:sosTrigger;
+        var destination=opener&&opener.isConnected&&opener.getClientRects().length?opener:defaultTrigger;
         destination.focus({preventScroll:true});
       }
       opener=null;
     }
-  }).observe(settings,{attributes:true,attributeFilter:['class']});
+  }
+  var sheetObserver=new MutationObserver(syncSheet);
+  sheets.forEach(function(sheet){sheetObserver.observe(sheet,{attributes:true,attributeFilter:['class']})});
+  syncSheet();
   document.addEventListener('keydown',function(event){
-    if(!wasOpen||event.defaultPrevented||document.querySelector('.ab-mask')) return;
+    if(!activeSheet||event.defaultPrevented||event.isComposing||document.querySelector('.ab-mask')) return;
     if(event.key==='Escape'){
       event.preventDefault();
       window.closeSheet();
     }else if(event.key==='Tab'&&!event.ctrlKey&&!event.altKey&&!event.metaKey){
+      var panel=activeSheet.querySelector('.panel');
       var controls=Array.from(panel.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')).filter(function(control){
         return control.tabIndex>=0&&!control.matches(':disabled')&&control.getClientRects().length;
       });
@@ -903,7 +910,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   });
   window.openNoteBackup=function(){
     if(!settings.classList.contains('open')){
-      opener=lastTrigger||(!settings.contains(document.activeElement)&&document.activeElement!==document.body?document.activeElement:fallback);
+      if(!activeSheet) opener=lastTrigger||(!settings.contains(document.activeElement)&&document.activeElement!==document.body?document.activeElement:settingsTrigger);
       window.openSheet('settings');
     }
     var title=document.getElementById('backup-title');
