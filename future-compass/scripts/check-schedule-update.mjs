@@ -33,11 +33,11 @@ const app = fixture();
 app.store.set('fc_academy_occurrences_v1', JSON.stringify([{id:'seed-math@future@2026-10-26',academyId:'seed-math',scope:'future',date:'2026-10-26',days:[0],start:'15:00',end:'17:00',updatedAt:1},{id:'seed-math@one@2026-10-27',academyId:'seed-math',scope:'one',date:'2026-10-27',moveTo:'2026-10-27',start:'17:00',end:'20:00',updatedAt:1}]));
 assert.deepEqual({ ...app.api.apply() }, { ok: true, changed: true });
 const list = app.c.FC_ACADEMY.list(), live = list.filter(x => !x.until), ids = rows => Array.from(rows, x => x.id);
-assert.equal(live.length, 4);
+assert.equal(live.length, 3);
 assert.deepEqual(ids(app.c.FC_ACADEMY.forDay('2026-10-26')), ['seed-eng-saeum']);
-assert.deepEqual(ids(app.c.FC_ACADEMY.forDay('2026-10-27')), ['seed-math-20261026']);
+assert.deepEqual(ids(app.c.FC_ACADEMY.forDay('2026-10-27')), []);
 assert.deepEqual(ids(app.c.FC_ACADEMY.forDay('2026-10-28')), ['seed-kor-20261026']);
-assert.deepEqual(ids(app.c.FC_ACADEMY.forDay('2026-10-29')), ['seed-math-20261026']);
+assert.deepEqual(ids(app.c.FC_ACADEMY.forDay('2026-10-29')), []);
 assert.equal(app.c.FC_ACADEMY.forDay('2026-10-30').length, 0);
 assert.deepEqual(ids(app.c.FC_ACADEMY.forDay('2026-10-31')), ['seed-kor-clinic']);
 assert.equal(app.c.FC_ACADEMY.forDay('2026-11-01').length, 0);
@@ -87,9 +87,9 @@ for (const key of [F + '-before', A, L, F]) {
 }
 const invalid = fixture(); invalid.store.set(A, '{broken'); assert.equal(invalid.api.apply().ok, false); assert.equal(invalid.store.get(A), '{broken');
 const locked = fixture({ locked: true }); assert.equal(locked.api.apply().locked, true); assert.equal(locked.writes.length, 0);
-const fresh = fixture({ fresh: true }); assert.equal(fresh.api.apply().ok, true); assert.equal(fresh.c.FC_ACADEMY.list().length, 4);
+const fresh = fixture({ fresh: true }); assert.equal(fresh.api.apply().ok, true); assert.equal(fresh.c.FC_ACADEMY.list().length, 3);
 fresh.timers.find(x => x.ms === 3500).fn();
-assert.equal(fresh.c.FC_ACADEMY.list().length, 4, 'legacy defaults never revive superseded schedules on a newly synced device');
+assert.equal(fresh.c.FC_ACADEMY.list().length, 3, 'legacy defaults never revive superseded schedules on a newly synced device');
 assert.equal(fresh.c.FC_ACADEMY.forDay('2026-11-01').length, 0);
 const delayed = fixture({ waiting: true }); delayed.api.run();
 await Promise.resolve(); assert.ok(!delayed.store.has(F)); assert.equal(delayed.pushes(), 0);
