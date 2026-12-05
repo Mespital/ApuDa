@@ -14,7 +14,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lung-kncc-nsclc",
+          "lung-kncc-nsclc-symptoms",
           "lung-nci-nsclc"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
@@ -32,7 +32,7 @@
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
           "lung-nci-nsclc",
-          "lung-kncc-nsclc"
+          "lung-kncc-nsclc-symptoms"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
       }
@@ -82,7 +82,7 @@
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
           "lung-nci-nsclc",
-          "lung-kncc-nsclc"
+          "lung-kncc-nsclc-diagnosis"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
       }
@@ -147,7 +147,7 @@
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
           "lung-nci-nsclc",
-          "lung-kncc-nsclc"
+          "lung-kncc-nsclc-treatment"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
       }
@@ -181,7 +181,7 @@
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
           "lung-nci-nsclc",
-          "lung-kncc-nsclc"
+          "lung-kncc-nsclc-treatment"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
       }
@@ -294,7 +294,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lung-kncc-nsclc"
+          "lung-kncc-nsclc-recurrence"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
       }
@@ -1198,7 +1198,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lung-kncc-nsclc"
+          "lung-kncc-nsclc-recurrence"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
       }
@@ -1670,12 +1670,33 @@
       "checkedAt": "2026-11-06",
       "scope": "제한기 소세포폐암에서 항암방사선 뒤 면역항암제 공고요법이 표준 범주에 포함됨; 국내 허가·급여는 별도 확인"
     },
-    "lung-kncc-nsclc": {
-      "title": "국가암정보센터 · 비소세포폐암",
+    "lung-kncc-nsclc-symptoms": {
+      "title": "국가암정보센터 · 비소세포폐암: 일반적 증상",
       "organization": "국립암센터 국가암정보센터",
-      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061",
+      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527135",
       "checkedAt": "2026-11-06",
-      "scope": "비소세포폐암 정의·종류, 일반 증상(초기 무증상), 진단검사(X선·CT·기관지내시경·조직검사·PET·MRI), 병기별 치료 조합, 재발·전이; 2019-08 최종수정본이라 최신 약제·급여는 미반영"
+      "scope": "비소세포폐암의 일반적인 증상과 초기 무증상. 응급 판단 기준을 제시하는 자료는 아님. 원문 최종수정 2019-08-07."
+    },
+    "lung-kncc-nsclc-diagnosis": {
+      "title": "국가암정보센터 · 비소세포폐암: 진단방법",
+      "organization": "국립암센터 국가암정보센터",
+      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527136",
+      "checkedAt": "2026-11-06",
+      "scope": "기관지내시경, 초음파 기관지내시경, 경피적 검사 등 진단검사. 원문 최종수정 2019-08-07."
+    },
+    "lung-kncc-nsclc-treatment": {
+      "title": "국가암정보센터 · 비소세포폐암: 치료방법",
+      "organization": "국립암센터 국가암정보센터",
+      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527140",
+      "checkedAt": "2026-11-06",
+      "scope": "치료 원칙과 수술·항암화학요법의 개요. 최신 약제나 급여 기준 확인용이 아님. 원문 최종수정 2019-08-07."
+    },
+    "lung-kncc-nsclc-recurrence": {
+      "title": "국가암정보센터 · 비소세포폐암: 재발 및 전이",
+      "organization": "국립암센터 국가암정보센터",
+      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527142",
+      "checkedAt": "2026-11-06",
+      "scope": "국소 재발과 원격전이 개요. 개별 증상의 응급 기준 또는 전이 부위별 치료 지침은 아님. 원문 최종수정 2019-08-07."
     },
     "lung-nci-nsclc": {
       "title": "NCI · Non-Small Cell Lung Cancer Treatment (PDQ®)–Patient Version",
