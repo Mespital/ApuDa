@@ -49,6 +49,40 @@
         return '<li><a href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(source.title) + ' <span class="faq-new-tab">(새 탭)</span></a><br>' + esc(source.scope) + ' · 확인 ' + esc(source.checkedAt) + '</li>';
       }).join('') + '</ul>' : '<p>이 문항에는 개별 출처 링크가 없습니다. 중요한 진료 판단은 담당 의료진과 확인하세요.</p>') + '</details>';
   }
+  function questionLink(slug, number) {
+    if (!/^[a-z][a-z0-9-]*$/.test(slug) || !Number.isSafeInteger(number) || number < 1) return '';
+    var url = new URL('/library/faq/', 'https://apuda.app');
+    url.searchParams.set('cancer', slug);
+    url.hash = 'q' + number;
+    return url.href;
+  }
+  function copyQuestionLink(button) {
+    var article = button.closest('.q');
+    var url = questionLink(book.slug, Number(article.id.slice(1)));
+    if (!url) return;
+    var status = article.querySelector('.faq-share-status');
+    var manual = article.querySelector('.faq-share-manual');
+    var field = manual.querySelector('input');
+    function showManual() {
+      if (!article.isConnected || !article.classList.contains('on')) return;
+      field.value = url;
+      manual.hidden = false;
+      status.textContent = '자동 복사가 안 됐어요. 아래 주소를 직접 복사할 수 있어요.';
+      field.focus();
+      field.select();
+    }
+    status.textContent = '';
+    try {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') return showManual();
+      Promise.resolve(navigator.clipboard.writeText(url)).then(function () {
+        if (!article.isConnected || !article.classList.contains('on')) return;
+        manual.hidden = true;
+        status.textContent = '질문 링크를 복사했어요.';
+      }, showManual);
+    } catch (error) {
+      showManual();
+    }
+  }
   function draw() {
     var words = term.toLocaleLowerCase('ko').split(/\s+/).filter(Boolean);
     var filtered = items.filter(function (item) {
@@ -63,7 +97,7 @@
     }
     var expanded = words.length > 0 && filtered.length <= 5;
     root.innerHTML = filtered.map(function (item) {
-      return '<article class="q' + (expanded ? ' on' : '') + '" id="q' + item.n + '"><button type="button" aria-expanded="' + (expanded ? 'true' : 'false') + '" aria-controls="answer' + item.n + '"><span class="num">' + item.n + '</span><span class="qt">' + highlight(item.q) + '</span><span class="chev" aria-hidden="true">›</span></button><div class="answer" id="answer' + item.n + '">' + highlight(item.a) + reviewInfo(item) + '<button type="button" class="faq-answer-close" aria-controls="answer' + item.n + '">답변 닫고 질문으로 돌아가기 ↑</button></div></article>';
+      return '<article class="q' + (expanded ? ' on' : '') + '" id="q' + item.n + '"><button type="button" aria-expanded="' + (expanded ? 'true' : 'false') + '" aria-controls="answer' + item.n + '"><span class="num">' + item.n + '</span><span class="qt">' + highlight(item.q) + '</span><span class="chev" aria-hidden="true">›</span></button><div class="answer" id="answer' + item.n + '">' + highlight(item.a) + reviewInfo(item) + '<div class="faq-answer-actions"><button type="button" class="faq-answer-close" aria-controls="answer' + item.n + '">답변 닫고 질문으로 돌아가기 ↑</button><button type="button" class="faq-answer-share">이 질문 링크 복사</button></div><p class="faq-share-status" role="status"></p><label class="faq-share-manual" hidden>복사할 질문 링크<input type="text" readonly dir="ltr" spellcheck="false"></label></div></article>';
     }).join('');
   }
   function renderGroups() {
@@ -139,6 +173,8 @@
   root.addEventListener('click', function (event) {
     if (event.target.id === 'resetBtn') { reset(); return; }
     if (event.target.id === 'retryFaq') { location.reload(); return; }
+    var share = event.target.closest('.faq-answer-share');
+    if (share) { copyQuestionLink(share); return; }
     var close = event.target.closest('.faq-answer-close');
     if (close) { closeAnswer(close.closest('.q'), true); return; }
     var button = event.target.closest('.q > button'); if (!button) return;
