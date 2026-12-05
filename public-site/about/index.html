@@ -51,6 +51,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid rgb
 .howc ol{font-size:15.5px}.howc .ex{font-size:14px}.bot p{font-size:15px}
 .faq details{padding:0}.faq summary{padding:15px 16px;min-height:44px;line-height:1.5}.faq p{margin:0;padding:0 16px 16px;font-size:15.5px}
 .faq p a{display:inline-block;padding:4px 0}
+#caregiver{scroll-margin-top:76px}
+.caregiver-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.caregiver-shortcuts a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--blue);text-decoration:none;font-weight:850;line-height:1.35}
+.caregiver-shortcuts a:hover,.caregiver-shortcuts a:focus-visible{border-color:var(--blue)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:760px){.pillars,.how{grid-template-columns:1fr}.floor{grid-template-columns:1fr}.fl{width:64px;height:64px;font-size:20px;border-radius:18px}.top nav a:not(.home){display:none}.bot{flex-wrap:wrap}.bot button{margin-left:0;width:100%}}
 </style>
@@ -107,6 +111,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid rgb
 
 <h2 id="caregiver">보호자라면</h2>
 <p class="lead">가족을 돌보는 분도 같은 도구를 그대로 쓸 수 있습니다.</p>
+<nav class="caregiver-shortcuts" aria-label="보호자 안내 바로가기">
+  <a href="/note-guide/#privacy">기록·백업 방법</a>
+  <a href="/support/#wizard">치료비 지원 찾기</a>
+  <a href="/support/#sw">병원 사회사업실 안내</a>
+</nav>
 <div class="how">
   <div class="howc"><h3>✍️ 대신 기록하기</h3><ol><li>환자 폰의 <a href="/note/"><b>암환자 노트</b></a>에 함께 적거나</li><li>노트 ⚙︎ → <b>⬇ 백업 파일 받기</b> 후, 보호자 폰 노트에서 <b>⬆ 백업 불러오기</b></li><li>백업 파일에는 건강정보가 들어 있어요. 받을 사람을 확인하고 보내세요.</li></ol></div>
   <div class="howc"><h3>🏥 진료·응급실 동행</h3><ol><li>진료 날엔 노트 <b>진료요약</b>을 의료진에게 그대로 보여주기</li><li>응급실에선 진료요약의 <b>📋 응급실용</b> 화면을 열기</li><li>궁금한 점은 미리 "질문:"으로 적어 두기</li></ol></div>
