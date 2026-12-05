@@ -476,6 +476,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 .note-visit-question textarea:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 .note-visit-question textarea[aria-invalid=true]{border-color:#b91c1c}
 .note-visit-tools .note-visit-question-error{color:#9b1c1c}
+.note-visit-question .note-visit-priority{display:flex;align-items:center;gap:9px;min-height:44px;margin:4px 0 0;font-size:.9em;cursor:pointer}
+.note-visit-priority input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--blue2)}
+.note-visit-priority input:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.note-visit-question-saved{margin:0}
+@media screen{
+  .note-summary-question{padding:3px 0;border-bottom:1px solid var(--line)}
+  .note-summary-question:last-child{border-bottom:0}
+  .note-summary-question-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .note-summary-question-tools button{min-height:44px;white-space:nowrap}
+  .note-question-important{padding:3px 8px;border-radius:8px;color:#69450a;background:#fff0c2;font-weight:700;font-size:.78em}
+  .note-summary-question:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+}
 .note-visit-question-saved:not(:empty){padding:8px 10px;margin:0 0 8px;border-radius:8px;background:#eef7ff;color:#174694;font-size:.88em}
 .note-er-link{margin-top:10px}
 .note-chat-privacy{margin:4px 0 8px;color:var(--muted);font-size:.88em}
@@ -601,13 +613,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
       <button type="button" class="btn line" onclick="window.print()">인쇄·PDF</button>
     </div>
     <form id="note-visit-question-form" class="note-visit-question noprint" hidden>
-      <label for="note-visit-question-text">진료 때 물어볼 질문</label>
+      <label id="note-visit-question-label" for="note-visit-question-text">진료 때 물어볼 질문</label>
       <p id="note-visit-question-help">저장하면 아래 질문 목록에 추가돼요. 의료진에게 자동으로 보내지 않아요.</p>
       <textarea id="note-visit-question-text" rows="3" placeholder="예: 다음 진료 전에 무엇을 준비하면 될까요?" aria-describedby="note-visit-question-help note-visit-question-error" required></textarea>
+      <label class="note-visit-priority"><input id="note-visit-question-priority" type="checkbox"> 중요 질문으로 표시</label>
       <p id="note-visit-question-error" class="note-visit-question-error" role="alert" hidden></p>
       <div class="note-visit-actions">
         <button type="button" class="btn line" id="note-visit-question-close">닫기</button>
-        <button type="submit" class="btn primary">질문 저장</button>
+        <button type="submit" class="btn primary" id="note-visit-question-save">질문 저장</button>
       </div>
     </form>
     <button type="button" class="btn line sm note-er-link" onclick="openSheet('er')">응급실용 요약 열기</button>
@@ -743,7 +756,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-note-question-ux1"></script>
+<script src="note-app.js?v=20261205-note-question-edit-ux2"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
