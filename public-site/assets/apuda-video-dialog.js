@@ -82,7 +82,7 @@
     if(session.opener&&session.opener.isConnected&&session.opener.focus)session.opener.focus({preventScroll:true});
     if(!fromHistory&&history.state&&history.state.apudaVideoDialog)history.back();
   }
-  function open(value, id, fromHistory) {
+  function open(value, id, fromHistory, trigger) {
     var catalog=global.ApuDaCancerVideos,slug=catalog&&catalog.normalize(value);if(!slug)return false;
     var list=catalog.items(slug);id=list.some(function(v){return v.id===id;})?id:list[0].id;
     if(current){loadVideo(slug,id);return true;}
@@ -95,15 +95,16 @@
     var status=el('p','avd-status');status.setAttribute('role','status');dialog.appendChild(status);
     var fallback=el('details','avd-fallback');fallback.hidden=true;fallback.appendChild(el('summary','','영상이 재생되지 않나요?'));var retry=el('button','avd-secondary','다시 불러오기');retry.type='button';retry.addEventListener('click',function(){if(current)loadVideo(current.slug,current.id);});fallback.appendChild(retry);var external=link('YouTube에서 직접 보기','','avd-secondary');external.target='_blank';external.rel='noopener noreferrer';fallback.appendChild(external);dialog.appendChild(fallback);
     var resources=el('div','avd-resources');dialog.appendChild(resources);root.appendChild(dialog);
-    current={root:root,title:heading,select:select,choices:choices,playerBox:box,status:status,fallback:fallback,external:external,resources:resources,player:null,resourceToken:0,opener:document.activeElement,overflow:document.documentElement.style.overflow,inert:[]};
+    current={root:root,title:heading,select:select,choices:choices,playerBox:box,status:status,fallback:fallback,external:external,resources:resources,player:null,resourceToken:0,opener:trigger||document.activeElement,overflow:document.documentElement.style.overflow,inert:[]};
     Array.from(document.body.children).forEach(function(node){if(node.tagName==='SCRIPT'||node.tagName==='STYLE')return;current.inert.push({node:node,value:node.inert});node.inert=true;});
     document.body.appendChild(root);document.body.classList.add('apuda-video-open');document.documentElement.style.overflow='hidden';
     select.addEventListener('change',function(){loadVideo(select.value,null);});
     root.addEventListener('click',function(e){if(e.target===root)close(false);});
+    root.addEventListener('wheel',function(e){e.stopPropagation();},{passive:true});
     if(!fromHistory)history.pushState(Object.assign({},history.state,{apudaVideoDialog:{slug:slug,id:id}}),'',location.href);
     loadVideo(slug,id);event(true);x.focus({preventScroll:true});return true;
   }
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-apuda-video]');if(!a)return;if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;if(open(a.dataset.apudaVideo,a.dataset.videoId)){e.preventDefault();e.stopPropagation();}});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-apuda-video]');if(!a)return;if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;if(open(a.dataset.apudaVideo,a.dataset.videoId,false,a)){e.preventDefault();e.stopPropagation();}});
   document.addEventListener('keydown',function(e){if(!current)return;if(e.key==='Escape'&&!document.fullscreenElement){e.preventDefault();e.stopImmediatePropagation();close(false);return;}if(e.key!=='Tab')return;var nodes=Array.from(current.root.querySelectorAll('button:not([disabled]),select,a[href],iframe,summary')).filter(function(n){return n.getClientRects().length&&!n.closest('[hidden]');});var first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}},true);
   global.addEventListener('popstate',function(e){if(current)close(true);else if(e.state&&e.state.apudaVideoDialog)open(e.state.apudaVideoDialog.slug,e.state.apudaVideoDialog.id,true);});
   global.ApuDaVideoDialog=Object.freeze({open:open,close:function(){close(false);},names:Object.freeze(names)});
