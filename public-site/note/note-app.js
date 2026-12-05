@@ -1020,7 +1020,8 @@ function focusSummaryTarget(target){
     submit.textContent=answering?'답변 저장':q?'수정 저장':'질문 저장';clearError();
   }
   function maySwitch(){
-    return !changed()||window.confirm('아직 저장하지 않은 내용이 있어요. 이 내용을 저장하지 않고 이동할까요?');
+    if(!changed()||window.confirm('아직 저장하지 않은 내용이 있어요. 이 내용을 저장하지 않고 이동할까요?'))return true;
+    if(!form.hidden)field.focus();return false;
   }
   open.addEventListener('click',function(){
     if(editing){if(!maySwitch())return;setMode(null);reveal()}
