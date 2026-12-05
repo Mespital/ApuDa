@@ -36,6 +36,7 @@ h3{font-size:1.02em;margin:0 0 8px;letter-spacing:-.02em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(30,55,90,.04)}
 .muted{color:var(--muted)}.small{font-size:.8em}
 .row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+#profileForm .note-profile-diagnosis>div{flex:1;min-width:0}
 .pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.78em;font-weight:900;background:var(--sky);color:var(--blue2)}
 .pill.red{background:var(--redbg);color:var(--red)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.green{background:var(--greenbg);color:var(--green)}.pill.gray{background:#eef1f5;color:#5d6b80}
 .btn{border:0;border-radius:14px;min-height:48px;padding:0 16px;font-weight:900;font-size:.9em;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
@@ -788,13 +789,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   <button type="button" class="btn soft block" style="margin-bottom:12px" onclick="openNoteBackup()">기록 백업·복원 바로가기</button>
   <form class="card" id="profileForm">
     <h3>내 치료 정보 <span class="small muted">모르면 비워두세요</span></h3>
-    <label>이름(호칭)</label><input name="name" placeholder="예) 김OO">
-    <label>암종 · 병기</label><div class="row"><input name="cancer" placeholder="예) 폐암"><input name="stage" placeholder="예) 3기 / 확인 중"></div>
-    <label>현재 치료</label><input name="treatment" placeholder="예) 항암(4주 간격) / 표적치료제">
-    <label>치료 병원</label><input name="hospital" placeholder="예) OO대학교병원 종양내과">
-    <label>항암 상담·외래 전화 (평일 낮)</label><input name="dayPhone" inputmode="tel" placeholder="예) 02-1234-5678">
-    <label>밤·주말 연락처 (치료 병원 응급실)</label><input name="nightPhone" inputmode="tel" placeholder="예) 응급실 02-1234-0000">
-    <label>알레르기 · 바이오마커 · 기타</label><input name="biomarkers" placeholder="예) 페니실린 알레르기, EGFR 양성">
+    <label for="note-profile-name">이름(호칭)</label><input id="note-profile-name" name="name" placeholder="예) 김OO">
+    <div class="row note-profile-diagnosis">
+      <div><label for="note-profile-cancer">암종</label><input id="note-profile-cancer" name="cancer" placeholder="예) 폐암"></div>
+      <div><label for="note-profile-stage">병기</label><input id="note-profile-stage" name="stage" placeholder="예) 3기 / 확인 중"></div>
+    </div>
+    <label for="note-profile-treatment">현재 치료</label><input id="note-profile-treatment" name="treatment" placeholder="예) 항암(4주 간격) / 표적치료제">
+    <label for="note-profile-hospital">치료 병원</label><input id="note-profile-hospital" name="hospital" placeholder="예) OO대학교병원 종양내과">
+    <label for="note-profile-dayPhone">항암 상담·외래 전화 (평일 낮)</label><input id="note-profile-dayPhone" name="dayPhone" inputmode="tel" placeholder="예) 02-1234-5678">
+    <label for="note-profile-nightPhone">밤·주말 연락처 (치료 병원 응급실)</label><input id="note-profile-nightPhone" name="nightPhone" inputmode="tel" placeholder="예) 응급실 02-1234-0000">
+    <label for="note-profile-biomarkers">알레르기 · 바이오마커 · 기타</label><input id="note-profile-biomarkers" name="biomarkers" placeholder="예) 페니실린 알레르기, EGFR 양성">
     <label>몸에 달린 것 <span class="small muted">있는 것만 체크</span></label>
     <div class="devs"><label><input type="checkbox" name="dev" value="port"> 케모포트</label><label><input type="checkbox" name="dev" value="picc"> PICC(팔 중심정맥관)</label><label><input type="checkbox" name="dev" value="biliary"> 담도 스텐트·배액관</label><label><input type="checkbox" name="dev" value="stoma"> 장루</label><label><input type="checkbox" name="dev" value="urinary"> 요관 스텐트·신루·소변줄</label><label><input type="checkbox" name="dev" value="feeding"> 영양관</label></div>
     <button class="btn primary block" style="margin-top:14px">저장</button>
