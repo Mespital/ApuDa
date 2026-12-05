@@ -1575,6 +1575,7 @@
     connectorPinned=false;
     gsap.to(connector.root,{autoAlpha:0,duration:reduce?0:.2});
     document.body.classList.add('open');
+    desktopGuide.inert=true;
     pagerBtns.forEach(function(b){b.classList.toggle('on',+b.dataset.f===f);});
     Object.keys(wallCards).forEach(function(k){wallCards[k].classList.remove('preview');wallCards[k].classList.toggle('active',+k===f);});
     Object.keys(wallLabels).forEach(function(k){wallLabels[k].classList.toggle('active',+k===f);});
@@ -1613,6 +1614,7 @@
     gsap.to(Object.values(glows),{opacity:0,duration:reduce?0:.2});
     floorTransition.close({onComplete:function(){
       document.body.classList.remove('open','f2wide'); panel.classList.remove('floor-2-expanded');
+      desktopGuide.inert=false;
       delete frame.dataset.selectedFloor;
       if(buildingLife) buildingLife.resume();
       // The opener may be hidden after changing screen width or dismissing Quick Start.
