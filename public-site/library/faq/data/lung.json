@@ -1869,7 +1869,7 @@
     "common-nci-cardiopulmonary": {
       "title": "NCI · Cardiopulmonary Syndromes (PDQ®)–Patient Version",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/cardiopulmonary-pdq",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/cardiopulmonary-pdq",
       "checkedAt": "2026-11-06",
       "scope": "암 환자 호흡곤란 원인(빈혈·감염·방사선/항암/면역치료 폐렴·흉수·심장 문제·폐색전·불안)과 원인별·증상 치료, 오므린 입술 호흡 등"
     },

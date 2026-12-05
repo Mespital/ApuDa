@@ -76,8 +76,11 @@ test('published FAQ data: every source reference resolves and real approval is n
   assert.equal(items,3000);
 });
 
-/** Verified redirects cleaned up in #442 (2026-12-05). Keep checks offline. */
+/** Verified publisher redirects. Keep checks offline. */
 const retiredSourceReplacements = new Map([
+  ['https://www.cancer.org/cancer/managing-cancer/side-effects/eating-problems/weight-changes.html', 'https://www.cancer.org/cancer/side-effects/eating-problems/weight-changes.html'],
+  ['https://cancer.gov/about-cancer/treatment/side-effects/cardiopulmonary-pdq', 'https://www.cancer.gov/about-cancer/treatment/side-effects/cardiopulmonary-pdq'],
+  ['https://www.cancer.gov/about-cancer/treatment/side-effects/nausea', 'https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting'],
   ['https://cancer.gov/about-cancer/treatment/side-effects/fatigue/fatigue-pdq', 'https://www.cancer.gov/about-cancer/treatment/side-effects/fatigue'],
   ['https://cancer.gov/about-cancer/treatment/side-effects/sleep-problems', 'https://www.cancer.gov/about-cancer/treatment/side-effects/sleep-problems'],
   ['https://www.cancer.gov/types/pancreatic/patient/pancreatic-treatment-pdq', 'https://www.cancer.gov/types/pancreatic/treatment'],
