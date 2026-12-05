@@ -292,7 +292,9 @@ html.big .chips button{font-size:.74em;min-height:52px}
 .tabs button{white-space:nowrap;font-size:13px!important;letter-spacing:-.03em;margin:6px 2px!important}html.big .tabs button{font-size:14px!important}
 .hempty{margin:0 2px 8px;padding:14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:.86em;background:#fff}
 @media(min-width:1024px){.tabs button{font-size:1em!important;margin:0!important}}
-.logo a.home{display:flex;text-decoration:none;color:inherit}
+.logo a.home{display:flex;align-items:center;gap:9px;min-width:44px;min-height:44px;max-width:100%;text-decoration:none;color:inherit}
+.logo a.home>span{min-width:0}
+.logo a.home:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:10px}
 .hsec{font-size:.86em;font-weight:900;color:var(--muted);margin:18px 2px 8px;letter-spacing:-.01em}
 .hcta{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;padding:16px;background:linear-gradient(135deg,var(--blue),#3b82f6);color:#fff;text-align:left;box-shadow:0 8px 20px rgba(37,99,235,.25);margin-top:4px}
 .hcta .hi{font-size:1.8em;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -545,7 +547,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <div id="note-read-error" role="alert" hidden style="padding:16px;background:#fff0e8;color:#812d1b;line-height:1.8"><b>기존 기록을 읽지 못했어요.</b> 저장된 원본을 새 기록으로 덮어쓰지 않도록 보호하고 있어요. 원본 파일을 보관한 뒤 올바른 백업으로 복원하거나 도움을 요청하세요. <button class="btn line sm" type="button" onclick="exportData()">기존 원본 파일 받기</button></div>
 <div class="app">
 <header class="top">
-  <div class="logo"><a href="/" class="home" aria-label="ApuDa.app 홈으로" title="ApuDa.app 홈으로"><i>A</i></a><div><b>암환자 노트</b><small>ApuDa · 말하듯 쓰면 정리돼요</small></div></div>
+  <div class="logo"><a href="/" class="home" aria-label="암환자 노트 · ApuDa.app 홈으로" title="ApuDa.app 홈으로"><i aria-hidden="true">A</i><span><b>암환자 노트</b><small>ApuDa · 말하듯 쓰면 정리돼요</small></span></a></div>
   <button class="tbtn guide" onclick="window.ApudaBot&&ApudaBot.open()" aria-label="ApuDa 길잡이 — 다른 층으로 이동">🧭</button>
   <button class="tbtn" id="fontBtn" aria-label="가가 글자 크기">가<span style="font-size:1.25em">가</span></button>
   <button class="tbtn" id="note-settings-trigger" type="button" onclick="openSheet('settings')" aria-label="내 정보와 설정" aria-haspopup="dialog">⚙︎</button>
