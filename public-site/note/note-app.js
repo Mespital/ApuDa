@@ -976,10 +976,43 @@ $('#v-summary').addEventListener('click',function(e){
   if(!link||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
   var target=document.getElementById(link.hash.slice(1));if(!target||!this.contains(target))return;
   e.preventDefault();
+  focusSummaryTarget(target);
+});
+function focusSummaryTarget(target){
   target.focus({preventScroll:true});
   var top=$('.top')?$('.top').getBoundingClientRect().bottom:60;
   window.scrollTo(0,Math.max(0,scrollY+target.getBoundingClientRect().top-top-12));
-});
+}
+(function(){
+  var form=$('#note-visit-question-form'),open=$('#note-visit-question-open'),close=$('#note-visit-question-close');
+  var field=$('#note-visit-question-text'),error=$('#note-visit-question-error');
+  function clearError(){error.hidden=true;error.textContent='';field.removeAttribute('aria-invalid')}
+  function hide(restoreFocus){form.hidden=true;open.setAttribute('aria-expanded','false');if(restoreFocus)open.focus()}
+  function reveal(){
+    form.hidden=false;open.setAttribute('aria-expanded','true');field.focus();
+    field.scrollIntoView({block:'nearest'});
+  }
+  open.addEventListener('click',function(){if(form.hidden)reveal();else hide(true)});
+  close.addEventListener('click',function(){hide(true)});
+  form.addEventListener('keydown',function(e){if(e.key==='Escape'&&!e.isComposing){e.preventDefault();hide(true)}});
+  field.addEventListener('input',clearError);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(form.hidden)return;
+    var question=field.value.trim();
+    clearError();
+    if(!question){
+      error.textContent='질문을 한 줄 이상 적어 주세요.';error.hidden=false;field.setAttribute('aria-invalid','true');field.focus();return;
+    }
+    state.questions.unshift({id:uid(),question:question,priority:'mid',answer:'',createdAt:Date.now()});
+    try{save()}catch(e){
+      error.textContent='질문을 저장하지 못했어요. 이 화면에 입력한 내용은 남아 있어요.';error.hidden=false;field.focus();return;
+    }
+    field.value='';hide(false);
+    focusSummaryTarget($('#note-summary-questions'));
+    $('#note-visit-question-saved').textContent='질문을 저장했어요.';
+  });
+})();
 function renderSummary(){
   var p=state.profile,up=upcoming().slice(0,4),act=state.meds.filter(function(m){return m.active==='yes'});
   var since=new Date();since.setDate(since.getDate()-14);var s14=ymd(since);
@@ -1004,7 +1037,7 @@ function renderSummary(){
     (flags.length?'<tr><th>주의 기록</th><td class="warn">'+flags.map(function(l){return fmt(l.date)}).join(', ')+'</td></tr>':'')+'</table>':'<div class="empty">최근 2주 기록이 없어요.</div>')+'</div>';
   if(logs.length)h+='<div class="card"><h3>📋 날짜별 기록</h3><table>'+logs.slice(0,10).map(function(l){return '<tr><th>'+fmt(l.date)+'</th><td>'+logLine(l)+'</td></tr>'}).join('')+'</table></div>';
   h+='<div class="card">'+summaryHeading('note-summary-meds','💊 복용 중인 약')+(act.length?'<table>'+act.map(function(m){var n=0;for(var i=0;i<7;i++){var d=ymd(new Date(Date.now()-i*864e5));if(state.checks[d]&&state.checks[d]['med_'+m.id])n++}return '<tr><th>'+esc(m.name)+'</th><td>'+esc([m.dose,m.schedule].filter(Boolean).join(' · ')||'-')+(n?' <span class="muted small">· 최근 7일 체크 '+n+'일</span>':'')+'</td></tr>'}).join('')+'</table>':'<div class="empty">등록된 약 없음</div>')+'</div>';
-  h+='<div class="card">'+summaryHeading('note-summary-questions','❓ 오늘 꼭 물어볼 것')+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){return '<li style="margin:4px 0">'+(q.priority==='high'?'<b>':'')+esc(q.question)+(q.priority==='high'?'</b>':'')+'</li>'}).join('')+'</ol>':'<div class="empty">적어둔 질문 없음</div>')+'</div>';
+  h+='<div class="card">'+summaryHeading('note-summary-questions','❓ 오늘 꼭 물어볼 것')+'<p id="note-visit-question-saved" class="noprint note-visit-question-saved" role="status"></p>'+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){return '<li style="margin:4px 0">'+(q.priority==='high'?'<b>':'')+esc(q.question)+(q.priority==='high'?'</b>':'')+'</li>'}).join('')+'</ol>':'<div class="empty">적어둔 질문 없음</div>')+'</div>';
   h+='<div class="card"><h3>📅 다음 일정</h3>'+(up.length?'<table>'+up.map(function(x){return '<tr><th>'+fmt(x.date)+(x.time?' '+x.time:'')+'</th><td>'+esc(x.title)+'</td></tr>'}).join('')+'</table>':'<div class="empty">예정 일정 없음</div>')+'</div>';
   h+='<p class="note-foot">환자·보호자가 직접 기록한 내용입니다. '+(RXDB?esc(RXDB.NOTICE_SHORT):'진단·처방 판단은 의료진이 합니다.')+'</p>';
   $('#summary').innerHTML=h;
