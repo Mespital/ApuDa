@@ -13,7 +13,7 @@
 @media (min-width:621px) and (max-width:1099px) and (max-height:650px) and (orientation:landscape){
   .avd-backdrop{padding-top:max(10px,env(safe-area-inset-top));scroll-padding-block-start:76px}
   .avd-dialog{width:min(100%,860px);display:grid;
-    grid-template:"header header" "stage options" "stage choices" "status status" "fallback fallback" "resources resources"
+    grid-template:"header header" "stage options" "stage choices" "stage alternatives" "status status" "fallback fallback" "resources resources"
       / minmax(0,1fr) minmax(230px,.68fr)}
   .avd-header{grid-area:header;padding:8px 18px;min-height:65px}
   .avd-stage{grid-area:stage;align-self:start;min-width:0}
@@ -28,4 +28,14 @@
 }
 @media (min-width:600px) and (max-width:1099px) and (min-height:800px) and (orientation:portrait){
   .avd-expanded .avd-player{width:min(100%,max(200px,calc((100dvh - 260px)*9/16)))}
+}
+
+.avd-alternates{grid-area:alternatives;display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;background:#eaf2ff}
+.avd-alternates a{white-space:normal}
+@media (min-width:621px) and (max-width:1099px) and (max-height:650px) and (orientation:landscape){
+  .avd-alternates{align-self:start;padding:0 14px 12px;background:transparent}
+}
+@media(max-width:600px){
+  .avd-alternates{padding:8px 14px}
+  .avd-alternates a{flex:1 1 135px;text-align:center;padding-inline:8px;font-size:14px}
 }
