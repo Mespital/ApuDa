@@ -1,0 +1,137 @@
+{
+  "source": "public-site/assets/apuda-cancer-videos.js",
+  "sourceBlob": "150c6140048f968b4a9138b2ae48f827668ff085",
+  "status": "repository-confirmed; public playback not verified",
+  "videos": {
+    "breast": [
+      {
+        "title": "유방암",
+        "id": "CLpKUrsdqwE",
+        "url": "https://www.youtube.com/watch?v=CLpKUrsdqwE"
+      }
+    ],
+    "lung": [
+      {
+        "title": "폐암",
+        "id": "RkS8stwpToo",
+        "url": "https://www.youtube.com/watch?v=RkS8stwpToo"
+      }
+    ],
+    "stomach": [
+      {
+        "title": "위암",
+        "id": "mynn9ffOZ6I",
+        "url": "https://www.youtube.com/watch?v=mynn9ffOZ6I"
+      }
+    ],
+    "colorectal": [
+      {
+        "title": "대장암",
+        "id": "ZQQ5KgjjeNg",
+        "url": "https://www.youtube.com/watch?v=ZQQ5KgjjeNg"
+      }
+    ],
+    "thyroid": [
+      {
+        "title": "갑상선암",
+        "id": "3EVVz_A5-IA",
+        "url": "https://www.youtube.com/watch?v=3EVVz_A5-IA"
+      }
+    ],
+    "kidney": [
+      {
+        "title": "신장암",
+        "id": "1D6v3xzonkI",
+        "url": "https://www.youtube.com/watch?v=1D6v3xzonkI"
+      }
+    ],
+    "prostate": [
+      {
+        "title": "전립선암",
+        "id": "iD1Nq_kwWpw",
+        "url": "https://www.youtube.com/watch?v=iD1Nq_kwWpw"
+      }
+    ],
+    "pancreas": [
+      {
+        "title": "췌장암",
+        "id": "8OXEsyMIzQ4",
+        "url": "https://www.youtube.com/watch?v=8OXEsyMIzQ4"
+      }
+    ],
+    "biliary": [
+      {
+        "title": "담관암",
+        "id": "8ugvUyiv93U",
+        "url": "https://www.youtube.com/watch?v=8ugvUyiv93U"
+      }
+    ],
+    "liver": [
+      {
+        "title": "간암",
+        "id": "-W704eKSUNI",
+        "url": "https://www.youtube.com/watch?v=-W704eKSUNI"
+      }
+    ],
+    "lymphoma": [
+      {
+        "title": "림프종",
+        "id": "UJe95LBjXgQ",
+        "url": "https://www.youtube.com/watch?v=UJe95LBjXgQ"
+      },
+      {
+        "title": "림프종 아형 구분",
+        "id": "C-U62IjZgXQ",
+        "url": "https://www.youtube.com/watch?v=C-U62IjZgXQ"
+      }
+    ],
+    "cervical": [
+      {
+        "title": "자궁경부암",
+        "id": "gccIZhC4LW4",
+        "url": "https://www.youtube.com/watch?v=gccIZhC4LW4"
+      }
+    ],
+    "ovarian": [
+      {
+        "title": "난소암",
+        "id": "8Pch-BKNJTE",
+        "url": "https://www.youtube.com/watch?v=8Pch-BKNJTE"
+      }
+    ],
+    "esophageal": [
+      {
+        "title": "식도암",
+        "id": "hyuAJ9720E8",
+        "url": "https://www.youtube.com/watch?v=hyuAJ9720E8"
+      }
+    ],
+    "bladder": [
+      {
+        "title": "방광암",
+        "id": "xpYwGJ7cM3k",
+        "url": "https://www.youtube.com/watch?v=xpYwGJ7cM3k"
+      }
+    ],
+    "sarcoma": [
+      {
+        "title": "육종암 치료의 모든 것",
+        "id": "6QqAzcoATJ4",
+        "url": "https://www.youtube.com/watch?v=6QqAzcoATJ4"
+      }
+    ],
+    "melanoma": [
+      {
+        "title": "흑색종 치료의 결정 통합편",
+        "id": "uQMww0h7paU",
+        "url": "https://www.youtube.com/watch?v=uQMww0h7paU"
+      }
+    ]
+  },
+  "channels": {
+    "youtube": "https://www.youtube.com/@ApuDakorea",
+    "naverBlog": "https://blog.naver.com/apuda_korea",
+    "naverCafe": "https://cafe.naver.com/2ndpart"
+  },
+  "articleLinks": []
+}
