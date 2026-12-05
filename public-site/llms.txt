@@ -287,33 +287,33 @@
 - [후두암 추적내시경·재발·장기 건강](https://apuda.app/library/faq/laryngeal/follow-up/): 8문항
 - [후두암 금연·일상·정서·진료 준비](https://apuda.app/library/faq/laryngeal/life-support/): 9문항
 
-- [원발불명암 원발불명암의 정의·확진·진료 준비](https://apuda.app/library/faq/cup/diagnosis/): 10문항
-- [원발불명암 병리 재검·면역염색](https://apuda.app/library/faq/cup/pathology/): 12문항
-- [원발불명암 영상검사·종양표지자·원발 탐색](https://apuda.app/library/faq/cup/staging/): 11문항
+- [원발불명암 원발불명암의 정의·확진·진료 준비](https://apuda.app/library/faq/cup/diagnosis/): 9문항
+- [원발불명암 병리 재검·면역염색](https://apuda.app/library/faq/cup/pathology/): 13문항
+- [원발불명암 영상검사·종양표지자·원발 탐색과 검사 결정](https://apuda.app/library/faq/cup/staging/): 11문항
 - [원발불명암 예후 유리군·전이 양상](https://apuda.app/library/faq/cup/risk/): 9문항
 - [원발불명암 NGS·분자검사·바이오마커](https://apuda.app/library/faq/cup/biomarkers/): 11문항
 - [원발불명암 항암·표적·면역·국소 치료](https://apuda.app/library/faq/cup/treatment/): 12문항
 - [원발불명암 응급 증상·전이·치료 부작용](https://apuda.app/library/faq/cup/emergency/): 11문항
 - [원발불명암 치료 반응·추적검사·예후](https://apuda.app/library/faq/cup/follow-up/): 6문항
 - [원발불명암 영양·통증·완화의료·일상 지원](https://apuda.app/library/faq/cup/support/): 18문항
-- [비인두암 증상·내시경·진단](https://apuda.app/library/faq/nasopharyngeal/diagnosis/): 9문항
-- [비인두암 EBV·조직형·바이러스 검사](https://apuda.app/library/faq/nasopharyngeal/pathology/): 9문항
+- [비인두암 증상·내시경·진단](https://apuda.app/library/faq/nasopharyngeal/diagnosis/): 8문항
+- [비인두암 EBV·조직형·감염과 위험요인](https://apuda.app/library/faq/nasopharyngeal/pathology/): 10문항
 - [비인두암 MRI·영상검사·병기](https://apuda.app/library/faq/nasopharyngeal/staging/): 5문항
 - [비인두암 방사선·항암치료·치료 선택](https://apuda.app/library/faq/nasopharyngeal/treatment/): 12문항
 - [비인두암 청력·치과·치료 준비](https://apuda.app/library/faq/nasopharyngeal/preparation/): 11문항
-- [비인두암 영양·삼킴·구강 재활](https://apuda.app/library/faq/nasopharyngeal/nutrition/): 13문항
-- [비인두암 응급 증상·치료 부작용](https://apuda.app/library/faq/nasopharyngeal/emergency/): 13문항
-- [비인두암 EBV DNA·추적검사·장기 부작용](https://apuda.app/library/faq/nasopharyngeal/follow-up/): 14문항
+- [비인두암 영양·삼킴·구강 재활](https://apuda.app/library/faq/nasopharyngeal/nutrition/): 11문항
+- [비인두암 응급 증상·치료 부작용](https://apuda.app/library/faq/nasopharyngeal/emergency/): 14문항
+- [비인두암 EBV DNA·추적검사·장기 부작용](https://apuda.app/library/faq/nasopharyngeal/follow-up/): 15문항
 - [비인두암 재발·후속 치료·일상 지원](https://apuda.app/library/faq/nasopharyngeal/recurrence/): 14문항
-- [고환암 증상·초음파·진단](https://apuda.app/library/faq/testicular/diagnosis/): 5문항
-- [고환암 조직형·병리·고환절제술](https://apuda.app/library/faq/testicular/pathology/): 9문항
+- [고환암 증상·초음파·진단과 위험요인](https://apuda.app/library/faq/testicular/diagnosis/): 5문항
+- [고환암 조직형·병리·수술과 고환 보형물](https://apuda.app/library/faq/testicular/pathology/): 10문항
 - [고환암 종양표지자·영상검사·병기](https://apuda.app/library/faq/testicular/staging/): 13문항
 - [고환암 관찰·항암·방사선치료](https://apuda.app/library/faq/testicular/treatment/): 13문항
-- [고환암 생식력·호르몬·성기능](https://apuda.app/library/faq/testicular/fertility/): 11문항
+- [고환암 생식력·호르몬·성기능](https://apuda.app/library/faq/testicular/fertility/): 10문항
 - [고환암 발열·호흡곤란·항암 부작용](https://apuda.app/library/faq/testicular/emergency/): 8문항
 - [고환암 잔존 종양·재발·후속 치료](https://apuda.app/library/faq/testicular/recurrence/): 9문항
-- [고환암 추적검사·종양표지자·남은 고환](https://apuda.app/library/faq/testicular/follow-up/): 14문항
-- [고환암 장기 건강·일상·진료 준비](https://apuda.app/library/faq/testicular/survivorship/): 18문항
+- [고환암 추적검사·종양표지자·남은 고환](https://apuda.app/library/faq/testicular/follow-up/): 13문항
+- [고환암 장기 건강·일상·진료 준비](https://apuda.app/library/faq/testicular/survivorship/): 19문항
 
 ## 암 진단 후 첫 30일 안내서
 - [안내서 30권 목록](https://apuda.app/library/first30/)
