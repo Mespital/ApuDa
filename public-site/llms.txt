@@ -261,6 +261,32 @@
 - [자궁내막암 추적검사·재발·장기 건강](https://apuda.app/library/faq/endometrial/follow-up/): 14문항
 - [자궁내막암 폐경·영양·성생활·진료 준비](https://apuda.app/library/faq/endometrial/life-support/): 15문항
 
+- [식도암 삼킴곤란·내시경·진단 검사](https://apuda.app/library/faq/esophageal/symptoms-tests/): 11문항
+- [식도암 병기·조직형·바이오마커](https://apuda.app/library/faq/esophageal/stage-pathology/): 10문항
+- [식도암 내시경 절제·식도절제술·수술 준비](https://apuda.app/library/faq/esophageal/surgery/): 10문항
+- [식도암 항암방사선·면역·표적치료](https://apuda.app/library/faq/esophageal/drug-radiation/): 11문항
+- [식도암 영양관·삼킴 재활·식사](https://apuda.app/library/faq/esophageal/nutrition-rehabilitation/): 26문항
+- [식도암 출혈·발열·호흡곤란·치료 부작용](https://apuda.app/library/faq/esophageal/warning-signs/): 13문항
+- [식도암 추적검사·재발·장기 건강](https://apuda.app/library/faq/esophageal/follow-up/): 9문항
+- [식도암 생활·완화의료·진료 준비](https://apuda.app/library/faq/esophageal/life-support/): 10문항
+- [구강암 입안 상처·조직검사·영상검사](https://apuda.app/library/faq/oral/symptoms-tests/): 12문항
+- [구강암 침윤 깊이·절제연·림프절](https://apuda.app/library/faq/oral/stage-pathology/): 10문항
+- [구강암 혀·턱 수술·재건술](https://apuda.app/library/faq/oral/surgery-reconstruction/): 13문항
+- [구강암 방사선·항암·면역치료](https://apuda.app/library/faq/oral/drug-radiation/): 10문항
+- [구강암 구강 점막염·입마름·치과관리](https://apuda.app/library/faq/oral/oral-dental-care/): 19문항
+- [구강암 삼킴·영양·발음·재활](https://apuda.app/library/faq/oral/nutrition-rehabilitation/): 14문항
+- [구강암 응급 신호·추적검사·재발](https://apuda.app/library/faq/oral/warning-followup/): 13문항
+- [구강암 일상·금연·정서·진료 준비](https://apuda.app/library/faq/oral/life-support/): 9문항
+- [후두암 쉰 목소리·후두내시경·진단](https://apuda.app/library/faq/laryngeal/symptoms-tests/): 14문항
+- [후두암 병기·성대 기능·림프절](https://apuda.app/library/faq/laryngeal/stage-pathology/): 8문항
+- [후두암 후두보존·부분절제·전절제](https://apuda.app/library/faq/laryngeal/surgery-preservation/): 10문항
+- [후두암 항암방사선·면역치료·후속치료](https://apuda.app/library/faq/laryngeal/drug-radiation/): 12문항
+- [후두암 기관기공·발성보철·목소리 재활](https://apuda.app/library/faq/laryngeal/stoma-voice/): 13문항
+- [후두암 삼킴·영양·치과·재활](https://apuda.app/library/faq/laryngeal/nutrition-rehabilitation/): 15문항
+- [후두암 기도 응급·출혈·발열·부작용](https://apuda.app/library/faq/laryngeal/warning-signs/): 11문항
+- [후두암 추적내시경·재발·장기 건강](https://apuda.app/library/faq/laryngeal/follow-up/): 8문항
+- [후두암 금연·일상·정서·진료 준비](https://apuda.app/library/faq/laryngeal/life-support/): 9문항
+
 ## 암 진단 후 첫 30일 안내서
 - [안내서 30권 목록](https://apuda.app/library/first30/)
 - [유방암 진단 후 첫 30일](https://apuda.app/library/first30/books/01)
