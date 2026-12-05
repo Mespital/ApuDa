@@ -422,7 +422,7 @@ function botHTML(o,raw){
     if(c.kind==='emergency')parts.push({cls:'red',html:'<b>먼저 확인하세요 — 급한 증상일 수 있어요</b><ul><li>숨이 몹시 차거나 가슴이 조임</li><li>의식이 흐려지거나 말·팔다리가 어눌함, 경련</li><li>멈추지 않는 출혈, 피를 토함</li><li>얼굴·입술·목이 부음</li></ul>해당되면 <b>지금 바로</b> 연락하세요. 숨쉬기 힘들거나 의식이 처지면 119가 우선이에요.<div class="acts">'+callBtns()+'<button type="button" onclick="openSheet(\'sos\')">응급 판단 화면</button></div>'});
   });
   if(o.saved.length){
-    var h='<b>기록했어요 ✓</b><div class="saved">'+o.saved.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div>';
+    var h='<b role="status">기록했어요 ✓</b><div class="saved">'+o.saved.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div>';
     if(o.notes.length)h+='<p class="small muted" style="margin-top:8px">'+o.notes.map(esc).join('<br>')+'</p>';
     h+='<div class="acts">'+(o.undo&&undoToken?'<button type="button" class="undo" data-undo-token="'+undoToken+'" onclick="undoLast(this)">↩ 마지막 기록 취소</button>':'')+'</div>';
     parts.push({cls:'',html:h});
@@ -489,8 +489,7 @@ window.prefill=prefill;window.tab=tab;window.openSheet=openSheet;window.closeShe
 /* ═════════ 버튼 기록 v3.9 — 암환자 감수단 설계(단계형 버튼·다중선택·경계값 확인·한 번에 저장) ═════════
  * 버튼은 파서가 이미 이해하는 문장을 만들어 interpret()로 보낸다 → 손으로 쓴 기록과 같은 형식으로 저장된다. */
 function sendBatch(list,label,fx){
-  list=list.filter(Boolean);if(!list.length)return;
-  addMsg('me',esc(label||list.join(' · ')));
+  list=list.filter(Boolean);if(!list.length)return false;
   var snap=JSON.stringify(state);(fx||[]).forEach(function(f){f()});var M={saved:[],notes:[],alerts:[],cards:[],undo:false},seen={},tl=[];
   list.forEach(function(s){var o=interpret(s);
     M.saved=M.saved.concat(o.saved);
@@ -498,10 +497,19 @@ function sendBatch(list,label,fx){
     o.alerts.forEach(function(a){if(M.alerts.indexOf(a)<0)M.alerts.push(a)});
     o.cards.forEach(function(c){if(c.kind==='fallback'||c.kind==='painAsk')return;if(c.kind==='topicLink'){if(!tl.some(function(x){return x.id===c.id}))tl.push(c);return}var key=c.kind+(c.id||'');if(seen[key])return;seen[key]=1;c.kind==='emergency'?M.cards.unshift(c):M.cards.push(c)});
     if(o.undo)M.undo=true});
-  if(M.undo){save();armUndo(snap)}
+  if(!M.undo){state=JSON.parse(snap);return false}
+  try{save()}catch(e){
+    // Urgent guidance remains available even when the record cannot be written.
+    botHTML({saved:[],notes:[],alerts:M.alerts,cards:M.cards.filter(function(c){return c.kind==='emergency'||c.kind==='crisis'})})
+      .filter(function(p){return p.cls==='red'||p.cls==='amber'})
+      .forEach(function(p){addMsg('bot',p.html,p.cls,false)});
+    return false;
+  }
+  armUndo(snap);
+  addMsg('me',esc(label||list.join(' · ')));
   botHTML(M).forEach(function(p){addMsg('bot',p.html,p.cls)});
   if(tl.length)addMsg('bot','💡 관련 안내가 있어요.<div class="acts">'+tl.slice(0,4).map(function(c){return '<button type="button" onclick="showTopic(\''+esc(c.id)+'\')">'+esc(c.q)+'</button>'}).join('')+'</div>');
-  renderHome();scrollBottom();
+  renderHome();scrollBottom();return true;
 }
 window.sendBatch=sendBatch;
 
@@ -622,7 +630,8 @@ var F=null;
 function flowStart(key){
   if(key==='med'&&!activeMeds().length){tab('today');addMsg('bot','<b>💊 등록된 약이 없어요.</b><br>먹는 약을 먼저 등록하면 다음부터 버튼으로 체크할 수 있어요.<div class="acts"><button type="button" onclick="prefill(\'약: \')">✏️ 약 등록하기</button><button type="button" onclick="planTab=\'meds\';renderPlan();tab(\'plan\')">💊 약 목록</button></div>','',false);scrollBottom();return}
   if(key==='med'&&!stepOn({key:'med',sel:{}},'meds')){tab('today');addMsg('bot','<b>💊 오늘 먹을 약을 모두 체크했어요 ✓</b><br><span class="small muted">쉬는 기간인 약은 빼고 보여 드려요. 체크를 고치려면 홈의 할 일 목록에서 누르세요.</span>','',false);scrollBottom();return}
-  if(F&&F.el)F.el.remove();
+  if(F&&F.key===key&&F.el){tab('today');flowScroll();return}
+  if(F&&F.el){if(!flowCanClose())return;F.el.remove()}
   tab('today');
   var el=addMsg('bot','','flw',false);
   F={key:key,def:FLOWS[key],sel:{},hist:[],i:-1,done:{},el:el,other:false,pend:null};
@@ -630,22 +639,52 @@ function flowStart(key){
 }
 window.flowStart=flowStart;window.startFrom=function(k){flowStart(k)};
 function next(){var s=F.def.steps,j=F.i+1;while(j<s.length&&!stepOn(F,s[j]))j++;
-  if(j>=s.length){if(F.def.review&&Object.keys(F.sel).some(function(k){return !F.done[k]}))return renderReview();return flowSave()}
+  if(j>=s.length){if(F.def.review&&flowStrings().out.length)return openFlowReview(false);return flowSave()}
   if(F.i>=0)F.hist.push(F.i);F.i=j;F.other=false;F.pend=null;renderFlow()}
-function flowPreview(onlyNew){var parts=[];F.def.steps.forEach(function(k){if(!(k in F.sel)||(onlyNew&&F.done[k]))return;if(!stepOn(F,k))return;var l=ST[k].lab(F.sel[k],F.sel);if(l)parts.push(l)});return parts}
+function flowPreview(onlyNew,writable){var parts=[];F.def.steps.forEach(function(k){if(!(k in F.sel)||(onlyNew&&F.done[k]))return;if(!stepOn(F,k))return;if(writable&&![].concat(ST[k].out(F.sel[k],F.sel)).some(Boolean))return;var l=ST[k].lab(F.sel[k],F.sel);if(l)parts.push(l)});return parts}
 function flowStrings(){var out=[],ks=[],fxs=[];F.def.steps.forEach(function(k){if(!(k in F.sel)||F.done[k]||!stepOn(F,k))return;var st=ST[k],o=st.out(F.sel[k],F.sel);if(st.fx)fxs.push(st.fx.bind(null,F.sel[k]));ks.push(k);[].concat(o).forEach(function(x){if(x)out.push(x)})});return {out:out,ks:ks,fx:fxs}}
-function flush(){var r=flowStrings(),lab=flowPreview(true).join(' · ');r.ks.forEach(function(k){F.done[k]=1});F.hist=[];
-  if(r.out.length){F.el.remove();sendBatch(r.out,lab,r.fx);F.el=addMsg('bot','','flw',false)}}
-function flowSave(){$('#composer').classList.remove('flowing');var r=flowStrings(),lab=flowPreview(true).join(' · ');var el=F.el,fdone=F.done;F=null;
-  if(!r.out.length){if(Object.keys(fdone).length)el.remove();else el.innerHTML='<span class="small muted">기록할 내용이 없어서 닫았어요.</span>';return}
-  el.remove();sendBatch(r.out,lab,r.fx)}
+function flowCanClose(){
+  return !flowStrings().out.length||window.confirm('아직 저장하지 않은 내용이 있어요. 저장하지 않고 나갈까요? 이미 저장된 기록은 남아요.');
+}
+function flowWrite(r){
+  var old=F.el,last=$('#thread').lastElementChild;
+  var ok=sendBatch(r.out,flowPreview(true,F.key==='checkin').join(' · '),r.fx);
+  var messages=[],n=last&&last.nextElementSibling;
+  while(n){messages.push(n);n=n.nextElementSibling}
+  F.guidance=messages.find(function(m){return m.classList.contains('red')});
+  F.receipt=F.guidance||messages.find(function(m){return m.classList.contains('amber')})||
+    messages.map(function(m){return m.querySelector('[role="status"]')}).find(Boolean);
+  if(ok)old.remove();else $('#thread').appendChild(old);
+  return ok;
+}
+function flush(){var r=flowStrings();
+  if(!r.out.length)return true;
+  if(!flowWrite(r)){F.retryImmediate=true;renderFlow();return false}
+  r.ks.forEach(function(k){F.done[k]=1});F.hist=[];F.savedEarly=true;
+  F.el=addMsg('bot','','flw',false);return true;
+}
+function flowSave(){var r=flowStrings(),el=F.el;
+  if(r.out.length&&!flowWrite(r)){if(F.def.review){if(!F.review)openFlowReview(false);renderReview(true)}else renderFlow(true);return}
+  $('#composer').classList.remove('flowing');
+  if(!r.out.length){if(F.savedEarly)el.remove();else el.innerHTML='<p class="small muted" role="status">새로 저장할 내용이 없어요.</p>'}
+  if(F.receipt)focusRecordResult(F.receipt);
+  F=null;
+}
+function focusRecordResult(el){
+  el.tabIndex=-1;el.focus({preventScroll:true});
+  var top=$('.top')?$('.top').getBoundingClientRect().bottom:60;
+  window.scrollTo({top:Math.max(0,scrollY+el.getBoundingClientRect().top-top-10),behavior:'instant'});
+}
+function flowFocus(sel){var e=F&&F.el.querySelector(sel||'.flq');if(e)e.focus({preventScroll:true})}
 function optList(st){var a=[];st.groups().forEach(function(g){g.items.forEach(function(o){a.push(o)})});return a}
-function renderFlow(){
+function renderFlow(saveError,focusOption){
   var k=F.def.steps[F.i],st=ST[k],v=F.sel[k],tot=0,pos=0;
   F.def.steps.forEach(function(x,ix){if(stepOn(F,x)){tot++;if(ix<=F.i)pos++}});
-  var h='<div class="fl" aria-live="polite"><div class="flh"><span class="flp">'+(tot>1?pos+' / '+tot:'버튼 기록')+'</span><span>'+F.def.t+'</span><button type="button" class="flx" data-fa="close" aria-label="닫기">✕</button></div>';
-  h+='<b class="flq">'+esc(st.qf?st.qf(F.sel):st.q)+'</b>'+(st.sub?'<div class="small muted">'+esc(st.sub)+'</div>':'');
-  if(F.pend!=null){h+='<div class="flcf">'+st.confirm(F.pend)+'<div class="flnav"><button type="button" class="ok" data-fa="cfy">네, 맞아요</button><button type="button" data-fa="cfn">다시 고를게요</button></div></div></div>';F.el.innerHTML=h;return}
+  var h='<div class="fl" aria-live="polite"><div class="flh"><span class="flp">'+(tot>1?pos+' / '+tot:'버튼 기록')+'</span><span>'+F.def.t+'</span><button type="button" class="flx" data-fa="close" aria-label="기록 닫기">✕</button></div>';
+  h+='<h2 class="flq" tabindex="-1">'+esc(st.qf?st.qf(F.sel):st.q)+'</h2>'+(st.sub?'<div class="small muted">'+esc(st.sub)+'</div>':'');
+  if(F.savedEarly)h+='<p class="flstate">앞서 저장한 항목은 기록에 남아 있어요.</p>';
+  if(F.retryImmediate||saveError){h+='<p class="flerror" role="alert">저장하지 못했어요. 입력한 내용은 이 화면에 남아 있어요.</p><div class="flnav"><button type="button" class="ok" data-fa="'+(F.retryImmediate?'retry':'save')+'">다시 저장</button></div></div>';F.el.innerHTML=h;flowFocus('.ok');flowScroll();return}
+  if(F.pend!=null){h+='<div class="flcf">'+st.confirm(F.pend)+'<div class="flnav"><button type="button" class="ok" data-fa="cfy">네, 맞아요</button><button type="button" data-fa="cfn">다시 고를게요</button></div></div></div>';F.el.innerHTML=h;flowFocus('.flcf .ok');flowScroll();return}
   if(st.groups){var idx=0;st.groups().forEach(function(g){
     h+='<div class="flg">'+(g.h?'<div class="flgh'+(g.hot?' hot':'')+'">'+esc(g.h)+'</div>':'')+'<div class="flo c'+g.c+'">';
     g.items.forEach(function(o){var on=st.multi?(v||[]).indexOf(o.v)>=0:v===o.v;
@@ -660,23 +699,31 @@ function renderFlow(){
   h+='<button type="button" data-fa="skip">건너뛰기</button>';
   if(st.multi)h+='<button type="button" class="ok" data-fa="done">다 골랐어요 ✓</button>';
   h+='</div>';
-  var pv=flowPreview(true);if(pv.length)h+='<div class="flpv">지금까지: '+esc(pv.join(' · '))+'</div>';
+  var pv=flowPreview(true,F.key==='checkin');
+  if(pv.length)h+='<div class="flpv">아직 저장 전: '+esc(pv.join(' · '))+'</div>';
+  if(F.def.review&&pv.length&&!(st.multi&&v)&&!(inp&&F.other))h+='<div class="flnav flfinish"><button type="button" data-fa="review">여기까지 확인하고 저장</button></div>';
   h+='</div>';F.el.innerHTML=h;
-  if(inp&&F.other){var ie=F.el.querySelector('input');ie&&ie.focus({preventScroll:true})}
+  if(inp&&F.other)flowFocus('input');else flowFocus(focusOption);
   flowScroll();
 }
-function flowScroll(){if(!F||!F.el)return;var c=$('#composer');c.classList.add('flowing');setTimeout(function(){if(!F||!F.el)return;var r=F.el.getBoundingClientRect(),top=$('.top')?$('.top').getBoundingClientRect().bottom:60,bot=c.getBoundingClientRect().top;
+function flowScroll(){if(!F||!F.el)return;var c=$('#composer');c.classList.add('flowing');setTimeout(function(){if(!F||!F.el)return;if(F.guidance){var notice=F.guidance;F.guidance=null;focusRecordResult(notice);return}var r=F.el.getBoundingClientRect(),top=$('.top')?$('.top').getBoundingClientRect().bottom:60,bot=c.getBoundingClientRect().top;
   if(r.height>bot-top-12)window.scrollTo({top:scrollY+r.top-top-8,behavior:'smooth'});else scrollBottom()},40)}
-function renderReview(){
-  var pv=flowPreview(true);
-  F.el.innerHTML='<div class="fl" aria-live="polite"><div class="flh"><span class="flp">확인</span><span>'+F.def.t+'</span><button type="button" class="flx" data-fa="close" aria-label="닫기">✕</button></div><b class="flq">이대로 저장할까요?</b><ul class="flsum">'+pv.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="flnav"><button type="button" data-fa="back">◀ 고치기</button><button type="button" class="ok" data-fa="save">✓ 저장</button></div></div>';
-  F.hist.push(F.i);F.i=F.def.steps.length;flowScroll();
+function openFlowReview(early){
+  F.review={step:F.i,early:early};renderReview();
+}
+function renderReview(saveError){
+  var pv=flowPreview(true,true);
+  F.el.innerHTML='<div class="fl"><div class="flh"><span class="flp">저장 전 확인</span><span>'+F.def.t+'</span><button type="button" class="flx" data-fa="close" aria-label="기록 닫기">✕</button></div><h2 class="flq" tabindex="-1">이 내용만 저장할까요?</h2><p class="flstate">선택한 항목만 이 기기의 환자수첩에 저장돼요.</p>'+(F.savedEarly?'<p class="flstate">앞서 저장한 항목은 이 목록에 다시 나오지 않아요.</p>':'')+(saveError?'<p class="flerror" role="alert">저장하지 못했어요. 입력한 내용은 이 화면에 남아 있어요.</p>':'')+'<ul class="flsum">'+pv.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="flnav"><button type="button" data-fa="edit">'+(F.review.early?'이어서 입력':'이전 단계로')+'</button><button type="button" class="ok" data-fa="save">'+(saveError?'다시 저장':'이 내용 저장')+'</button></div></div>';
+  flowFocus();flowScroll();
 }
 $('#thread').addEventListener('click',function(e){
   var b=e.target.closest('[data-fa]');if(!b||!F||!F.el.contains(b)||b.tagName==='FORM')return;
   var a=b.dataset.fa,k=F.def.steps[F.i],st=ST[k];
-  if(a==='close'){F.el.remove();F=null;$('#composer').classList.remove('flowing');return}
+  if(a==='close'){if(!flowCanClose())return;F.el.remove();F=null;$('#composer').classList.remove('flowing');return}
   if(a==='save'){flowSave();return}
+  if(a==='retry'){if(flush()){F.retryImmediate=false;next()}return}
+  if(a==='review'){openFlowReview(true);return}
+  if(a==='edit'){F.i=F.review.step;F.review=null;F.other=false;F.pend=null;renderFlow();return}
   if(a==='back'){if(!F.hist.length)return;F.i=F.hist.pop();F.other=false;F.pend=null;renderFlow();return}
   if(a==='skip'){delete F.sel[k];next();return}
   if(a==='oth'){F.other=true;renderFlow();return}
@@ -689,7 +736,7 @@ $('#thread').addEventListener('click',function(e){
     if(ix>=0)arr.splice(ix,1);else{if(o.ex)arr=[];else arr=arr.filter(function(x){return !optList(st).some(function(p){return p.ex&&p.v===x})});arr.push(o.v)}
     if(arr.length)F.sel[k]=arr;else delete F.sel[k];
     if(o.ex&&ix<0){after(k);return}
-    renderFlow();return}
+    renderFlow(false,'[data-i="'+b.dataset.i+'"]');return}
 });
 $('#thread').addEventListener('submit',function(e){var f=e.target.closest('form[data-fa="inp"]');if(!f||!F)return;e.preventDefault();
   var k=F.def.steps[F.i],st=ST[k],inp=st.input||st.other,val=f.querySelector('input').value.trim();
@@ -699,7 +746,7 @@ $('#thread').addEventListener('submit',function(e){var f=e.target.closest('form[
   F.sel[k]=val;after(k)});
 function after(k){var st=ST[k];if(st.now&&(k in F.sel)&&st.now(F.sel[k],F.sel)){
     /* 위험 신호: 다음 단계로 가기 전에 지금 저장하고 경고를 먼저 보여 준다 */
-    flush()}
+    if(!flush())return}
   next()}
 
 /* 칩 */
@@ -1091,7 +1138,7 @@ function greet(){
   var p=state.profile,first=!state.logs.length&&!state.roadmap.length&&!state.meds.length;
   var h=first?'<b>안녕하세요, ApuDa 노트봇이에요.</b><br>말하듯이 쓰면 제가 정리해 둘게요.<ul><li>"열 37.8, 통증 3점"</li><li>"다음주 화요일 10시 항암 3차"</li><li>"질문: 항암 중 운동해도 되나요?"</li></ul>아래 버튼을 누르거나, 입력창에 쓰거나 <b>🎤 말하기</b>를 눌러 보세요. 더 많은 예시는 <b>💡 사용법</b>에 있어요.'
     :'<b>'+(p.name?esc(p.name)+'님, ':'')+'오늘 상태를 알려 주세요.</b><br><span class="small muted">버튼만 눌러도 기록돼요.</span>';
-  h+='<div class="acts gstart"><button type="button" class="pri" onclick="flowStart(\'checkin\')">✅ 오늘 한 번에 기록 (1분)</button><button type="button" onclick="flowStart(\'temp\')">🌡️ 체온만</button></div>';
+  h+='<div class="acts gstart"><button type="button" class="pri" onclick="flowStart(\'checkin\')">✅ 오늘 한 번에 기록</button><button type="button" onclick="flowStart(\'temp\')">🌡️ 체온만</button></div>';
   addMsg('bot',h,'',false);
 }
 (function init(){
