@@ -649,6 +649,54 @@
     #siteFooter{bottom:calc(56px + env(safe-area-inset-bottom))}
   }
 </style>
+
+<style id="apuda-fold-panels">
+  /* Mid-width and tall unfolded viewports use one touch scroll area per floor. */
+  @media (min-width:861px) and (max-width:1099px),
+         (min-width:600px) and (max-width:860px) and (min-height:940px){
+    #panel,#panel.floor-2-expanded{
+      --fold-panel-top:max(16px,env(safe-area-inset-top));
+      --fold-panel-bottom:max(16px,env(safe-area-inset-bottom));
+      top:calc(50% + (var(--fold-panel-top) - var(--fold-panel-bottom))/2);
+      width:min(660px,calc(100% - 36px));min-width:0;
+    }
+    #panel.floor-2-expanded{width:min(1000px,calc(100% - 36px))}
+    #panel .sheet,#panel.floor-2-expanded .sheet{
+      height:auto;max-height:calc(100dvh - var(--fold-panel-top) - var(--fold-panel-bottom));
+      padding:24px 22px 0;border-radius:24px;overflow-y:auto;overflow-x:hidden;
+      scroll-padding-top:72px;scroll-padding-bottom:70px;
+    }
+    #panel .p-fl{margin-right:56px}
+    #panel h2{padding-right:52px}
+    #panel:not(.floor-2-expanded) h2{font-size:clamp(28px,3.3vw,34px)}
+    #panel p,#panel.floor-2-expanded .floor2-intro p{font-size:16px;line-height:1.65}
+    #panel .p-link-copy small{font-size:14px}
+    #panel .panel-close{
+      top:12px;right:18px;width:48px;height:48px;
+      color:#fff;background:#193751;font-size:20px;
+    }
+    #panel .panel-close:focus-visible{outline:3px solid #246bfe;outline-offset:3px}
+    #panel .p-floors,#panel.floor-2-expanded .p-floors{
+      bottom:0;flex:none;margin:16px -22px 0;padding:8px 10px;
+    }
+    #panel .p-floors button{min-width:48px;min-height:48px}
+    #panel.floor-2-expanded .floor2-intro{padding-right:0}
+    #panel.floor-2-expanded .floor2-layout{
+      flex:none;min-height:auto;grid-template-columns:minmax(0,1fr) clamp(200px,26vw,250px);
+      align-items:start;gap:12px;
+    }
+    #panel.floor-2-expanded .floor2-library{min-width:0;padding:14px}
+    #panel.floor-2-expanded .mini-series-grid,#panel.floor-2-expanded .floor2-side{overflow:visible}
+    #panel.floor-2-expanded .floor2-side{display:flex;flex-direction:column}
+    #panel.floor-2-expanded .floor2-intro .p-stats{flex-wrap:wrap}
+    #panel.floor-2-expanded .book-shelf-finder--first{padding-right:54px}
+    body.open .account-dock,body.open #apuda-bot,body.open #btnUp,body.open #btnDown{visibility:hidden}
+  }
+  @media (min-width:861px) and (max-width:1099px){
+    #panel,#panel.floor-2-expanded{left:0;right:0;margin-inline:auto}
+    #pager button{transition-property:background-color,border-color,color,box-shadow}
+  }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#stage">본문 바로가기</a>
@@ -1470,12 +1518,12 @@
       });
   }
 
-  function open(f,diagnosed){
+  function open(f,diagnosed,opener){
     if(!DATA[f]) return;
     if(intro && intro.isActive()) intro.progress(1);
     if(openDelay){openDelay.kill();openDelay=null;}
     var first=!cur;
-    if(first) lastFocus=document.activeElement;
+    if(first) lastFocus=opener||document.activeElement;
     cur=f;
     frame.dataset.selectedFloor=String(f);
     // Keep the original architectural scene during the camera approach.
@@ -1508,6 +1556,7 @@
 
   function close(){
     if(!cur) return;
+    var previousFloor=cur, opener=lastFocus;
     cur=0;
     if(openDelay){openDelay.kill();openDelay=null;}
     if(roofTimer){clearTimeout(roofTimer);roofTimer=null;}
@@ -1526,7 +1575,18 @@
       document.body.classList.remove('open','f2wide'); panel.classList.remove('floor-2-expanded');
       delete frame.dataset.selectedFloor;
       if(buildingLife) buildingLife.resume();
-      if(lastFocus && typeof lastFocus.focus==='function') lastFocus.focus({preventScroll:true});
+      // The opener may be hidden after changing screen width or dismissing Quick Start.
+      requestAnimationFrame(function(){
+        if(cur) return;
+        function restore(target){
+          if(!target||!target.isConnected||!target.getClientRects().length||getComputedStyle(target).visibility==='hidden') return false;
+          target.focus({preventScroll:true});
+          return document.activeElement===target;
+        }
+        if(opener && opener!==document.body && restore(opener)) return;
+        if(opener && opener.closest('#qsSheet') && restore(document.getElementById('qsReopen'))) return;
+        restore(hz[previousFloor]) || restore(document.getElementById('stage'));
+      });
     }});
   }
 
@@ -1540,7 +1600,7 @@
   document.querySelectorAll('[data-qs="diagnosed"]').forEach(function(link){
     link.addEventListener('click',function(e){
       if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
-      setInteractionMode('panel');open(2,true);e.preventDefault();
+      setInteractionMode('panel');open(2,true,link);e.preventDefault();
     });
   });
   sheet.addEventListener('click',function(e){
@@ -1549,7 +1609,7 @@
   });
   document.getElementById('btnUp').onclick=function(){moveFloor(1)};
   document.getElementById('btnDown').onclick=function(){moveFloor(-1)};
-  pagerBtns.forEach(function(b){ b.onclick=function(){setInteractionMode('building');open(+b.dataset.f)} });
+  pagerBtns.forEach(function(b){ b.onclick=function(){setInteractionMode('building');open(+b.dataset.f,false,b)} });
   frame.addEventListener('pointerdown',function(){setInteractionMode('building')});
   panel.addEventListener('pointerdown',function(){setInteractionMode('panel')});
   panel.addEventListener('wheel',function(e){setInteractionMode('panel');e.stopPropagation()},{passive:true});
