@@ -22,3 +22,18 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
+
+// Navigate only to these two existing entry screens. Do not start or answer a check.
+(function(){
+  'use strict';
+  var view=new URLSearchParams(location.search).get('view');
+  var target=view==='eligibility'?'screen-eligibility':view==='signs'?'screen-start':null;
+  if(!target||!/^\/risk\/?$/.test(location.pathname))return;
+  function openRequestedView(){
+    var home=document.querySelector('#screen-home.on');
+    var button=home&&home.querySelector('button[data-go="'+target+'"]');
+    if(button) button.click();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openRequestedView,{once:true});
+  else openRequestedView();
+})();
