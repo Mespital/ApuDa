@@ -979,6 +979,14 @@ function downloadNoteBlob(content,name){
   var u=URL.createObjectURL(new Blob([content],{type:'application/json'})),a=document.createElement('a');
   a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
 }
+function newBackupFileName(date){
+  var time=[date.getHours(),date.getMinutes(),date.getSeconds()].map(function(n){return String(n).padStart(2,'0')}).join('-');
+  return 'ApuDa_건강기록_백업_'+ymd(date)+'_'+time+'-'+String(date.getMilliseconds()).padStart(3,'0')+'.json';
+}
+function knownBackupFileName(m){
+  var name=(m||{}).lastFileName;
+  return typeof name==='string'&&/^ApuDa_건강기록_백업_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}-\d{3}\.json$/.test(name)?name:'';
+}
 function pendingBackupRequest(m){
   var requested=Date.parse((m||{}).lastFileRequested||'');
   var confirmed=Date.parse((m||{}).lastBackupConfirmed||'');
@@ -992,22 +1000,30 @@ function backupStatus(){
   host.textContent=pending
     ? '새 다운로드 요청: '+new Date(m.lastFileRequested).toLocaleString('ko-KR')+' · 아직 보관을 확인하지 않았어요. 파일 앱에서 새 JSON 파일을 확인해 주세요.'+(confirmed?' '+confirmed+'.':'')
     : (confirmed||'아직 보관을 확인한 백업 파일이 없어요.');
+  var name=knownBackupFileName(m),fileLine=$('#backup-last-filename');
+  if(fileLine){
+    fileLine.hidden=!name;
+    fileLine.textContent=name?(pending?'확인할 파일: ':'보관을 확인한 파일: ')+name:'';
+  }
   var confirmButton=$('#confirm-backup-file');if(confirmButton)confirmButton.hidden=!pending;
   var recovery=$('#note-recovery');if(recovery)recovery.hidden=!NOTE_STORAGE.checkpoint(localStorage,KEY);
 }
 window.exportData=function(){
   if(noteLoadError){downloadNoteBlob(localStorage.getItem(KEY)||'', 'ApuDa_확인필요_원본기록.json');toast('기존 원본 파일 다운로드를 요청했어요. 이 파일을 보관하고 도움을 요청해 주세요.');return;}
   try{
-    var now=new Date().toISOString(),fileState=clone(state);fileState.meta=fileState.meta||{};fileState.meta.lastFileRequested=now;
-    downloadNoteBlob(JSON.stringify(NOTE_STORAGE.envelope(fileState),null,2),'ApuDa_건강기록_백업_'+today()+'.json');
-    state.meta=state.meta||{};state.meta.lastFileRequested=now;save();backupStatus();
+    var date=new Date(),now=date.toISOString(),name=newBackupFileName(date),fileState=clone(state);
+    fileState.meta=fileState.meta||{};fileState.meta.lastFileRequested=now;
+    delete fileState.meta.lastFileName;
+    downloadNoteBlob(JSON.stringify(NOTE_STORAGE.envelope(fileState),null,2),name);
+    state.meta=state.meta||{};state.meta.lastFileRequested=now;state.meta.lastFileName=name;save();backupStatus();
     toast('다운로드를 요청했어요. 파일 앱에서 JSON 파일이 있는지 확인해 주세요.');
   }catch(e){toast('백업 파일을 준비하지 못했어요. 기존 기록은 그대로예요. 잠시 후 다시 시도해 주세요.')}
 };
 window.confirmBackupFile=function(){
   if(!pendingBackupRequest(state.meta))return;
   var before=localStorage.getItem(KEY);
-  if(!confirm('파일 앱에서 가장 최근에 받은 ApuDa JSON 백업 파일이 있는지 확인하셨나요?'))return;
+  var name=knownBackupFileName(state.meta);
+  if(!confirm('파일 앱에서 다음 백업 파일을 확인하셨나요?\n'+(name||'가장 최근에 받은 ApuDa JSON 백업 파일')))return;
   if(localStorage.getItem(KEY)!==before){
     state=load();renderAll();toast('다른 창에서 기록이 바뀌었어요. 최신 백업 상태를 확인해 주세요.');return;
   }
