@@ -697,6 +697,13 @@
     #pager button{transition-property:background-color,border-color,color,box-shadow}
   }
 </style>
+<style id="apuda-note-floor-layout">
+@media (min-width:861px) and (max-width:1099px),
+       (min-width:600px) and (max-width:860px) and (min-height:940px){
+  .sheet.floor-4 .p-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+  .sheet.floor-4 .p-links a{min-width:0;padding:10px 12px;gap:6px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#stage">본문 바로가기</a>
@@ -982,8 +989,9 @@
               ['보호자 안내','/about/#caregiver',null,'가족을 돌볼 때 필요한 기록·지원·카페 이용 안내','👥']]},
     4:{fl:'4F', kicker:'COMPANION · ApuDa Note', title:'내 치료를 기록하고,\n진료를 준비해요.',
        desc:'"열 37.8, 통증 3점"처럼 말하듯 쓰면 노트봇이 정리해요. 위험 신호는 바로 알려주고, 진료 때는 요약 한 장으로 보여주세요.',
-       stats:[['노트봇','말하듯 기록','/note/?tab=today'],['오프라인','기기 저장','/note/']],
-       links:[['암환자 노트 열기','/note/',null,'체온·증상·일정·약·질문을 노트봇으로 · 진료요약 한 장','📘'],
+       stats:[['오늘 기록','노트봇에 말하듯 기록','/note/?tab=today'],['진료요약','진료실에서 보여줄 기록','/note/?tab=summary']],
+       links:[['암환자 노트 홈','/note/',null,'가입 없이 시작 · 기본 기록은 이 기기에 저장','📘'],
+              ['백업·복원','/note/#backup',null,'기기를 바꾸기 전에 백업 파일로 보관','💾'],
               ['암환자 노트 사용법','/note-guide/',null,'기기 저장·백업 주의사항과 진료요약 기능을 먼저 확인하세요','📝'],
               ['ApuDa Care 보기','/care/',null,'일반질환 · 예방 · 생활 건강정보는 별도 Care에서','🩺']]},
     5:{fl:'5F', kicker:'TOGETHER · 암 커뮤니티', title:'함께 이겨내요,\n혼자가 아니에요.',
