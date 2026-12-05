@@ -34,5 +34,7 @@ jobs:
         run: node public-site/scripts/test-news-access.mjs
       - name: Test patient-note alert regressions
         run: node --test .github/tests/note-safety.test.mjs
+      - name: Test patient-note backup and restore protection
+        run: node --test .github/tests/note-storage.test.mjs
       - name: Verify SEO, FAQ counts, and note-guide contrast
         run: node public-site/scripts/check-seo.mjs
