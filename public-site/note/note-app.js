@@ -1052,7 +1052,8 @@ function focusSummaryTarget(target){
       errorText('질문을 저장하지 못했어요. 이 화면에 입력한 내용은 남아 있어요.');return;
     }
     setMode(null);hide(false);
-    $('#note-visit-question-saved').textContent=id?'수정한 질문을 저장했어요.':'질문을 저장했어요.';
+    var receipt=id?'수정한 질문을 저장했어요.':'질문을 저장했어요.';
+    $('#note-visit-question-saved').textContent=receipt;toast(receipt);
     focusSummaryTarget((id&&rowFor(id))||$('#note-summary-questions'));
   });
 })();
