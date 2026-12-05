@@ -126,7 +126,12 @@ export default function LoginPage() {
   return (
     <main className="authShell">
       <section className="authCard">
-        <p className="eyebrow">APUDA ID</p>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0 12px" }}>
+          <p className="eyebrow">APUDA ID</p>
+          <a className="textLink" href="https://apuda.app/note/" style={{ marginTop: 0, color: "var(--navy)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+            로그인 없이 환자수첩 열기
+          </a>
+        </div>
         <h1 ref={verificationHeading} tabIndex={pendingEmail ? -1 : undefined}>
           {pendingEmail ? "이메일을 확인해 주세요." : mode === "login" ? "다시 만나서 반가워요." : "ApuDa를 시작해요."}
         </h1>
@@ -237,7 +242,6 @@ export default function LoginPage() {
         <p className="authLead" style={{ marginTop: 16 }}>
           암환자 노트는 로그인 없이 쓸 수 있어요. 이 계정에 로그인해도 노트 기록이 자동으로 옮겨지지 않습니다.
         </p>
-        <a className="textLink" href="https://apuda.app/note/">로그인 없이 암환자 노트 열기</a>
       </section>
     </main>
   );
