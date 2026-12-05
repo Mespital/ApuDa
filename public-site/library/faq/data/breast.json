@@ -1695,7 +1695,7 @@
     "breast-acs-followup": {
       "title": "ACS · Follow-up Care After Breast Cancer Treatment",
       "organization": "American Cancer Society",
-      "url": "https://www.cancer.org/cancer/types/breast-cancer/living-as-a-breast-cancer-survivor/follow-up-care-after-breast-cancer-treatment.html",
+      "url": "https://www.cancer.org/cancer/types/breast-cancer/living-as-a-breast-cancer-survivor.html",
       "checkedAt": "2026-11-06",
       "scope": "추적 진찰 간격·연 1회 유방촬영, 무증상 시 정기 영상·혈액검사 비권고, 타목시펜 부인과 진찰, AI 골밀도, 폐경호르몬요법 주의, 성·가임력, 2차암 검진; 미국 기준"
     },
@@ -1786,7 +1786,7 @@
     "common-acs-opioids": {
       "title": "ACS · Opioids for Cancer Pain",
       "organization": "American Cancer Society",
-      "url": "https://www.cancer.org/cancer/managing-cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
+      "url": "https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
     },
