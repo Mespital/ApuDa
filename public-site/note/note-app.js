@@ -366,10 +366,10 @@ function interpret(raw){
     state.logs.sort(function(a,b){return b.date.localeCompare(a.date);});
   }
   out.alerts=out.alerts.filter(function(a){return ['fever','lowfever','nadirFever','chill','severeChill'].indexOf(a)<0;});
-  if(scan.temp!=null&&!past){if(+scan.temp>=38){out.alerts.push('fever');if(inNadir(date))out.alerts.push('nadirFever');}else if(+scan.temp>=37.5)out.alerts.push('lowfever');}
+  if(scan.temp!=null&&!past){if(+scan.temp>=38){out.alerts.push('fever');if(inNadir(date))out.alerts.push('nadirFever');}else if(+scan.temp>=37.5&&!scan.chill&&!scan.urgent)out.alerts.push('lowfever');}
   if(scan.severeChill)out.alerts.push('severeChill');else if(scan.chill)out.alerts.push('chill');
   if(past&&scan.temp!=null)out.notes.push('지난 날짜의 체온 기록이에요. 현재도 열이나 불편한 증상이 있다면 치료병원에 연락하세요.');
-  out.cards=out.cards.filter(function(c){return c.kind!=='emergency'||scan.urgent;});
+  out.cards=out.cards.filter(function(c){return (c.kind!=='emergency'||scan.urgent)&&!(c.kind==='fallback'&&(scan.urgent||scan.chill||(!past&&scan.temp!=null&&+scan.temp>=38)));});
   if(scan.urgent&&!out.cards.some(function(c){return c.kind==='emergency';}))out.cards.unshift({kind:'emergency'});
   return out;
 }
@@ -419,7 +419,7 @@ function botHTML(o,raw){
   var parts=[];
   o.cards.forEach(function(c){
     if(c.kind==='crisis')parts.push({cls:'red',html:'<b>'+esc(KB.CRISIS.title)+'</b>'+KB.CRISIS.body+'<div class="acts"><a href="tel:109" class="danger">📞 109 지금 전화</a><a href="tel:119">🚑 119</a></div>'});
-    if(c.kind==='emergency')parts.push({cls:'red',html:'<b>먼저 확인하세요 — 급한 증상일 수 있어요</b><ul><li>숨이 몹시 차거나 가슴이 조임</li><li>의식이 흐려지거나 말·팔다리가 어눌함, 경련</li><li>멈추지 않는 출혈, 피를 토함</li><li>얼굴·입술·목이 부음</li></ul>해당되면 <b>지금 바로</b> 연락하세요. 숨쉬기 힘들거나 의식이 처지면 119가 우선이에요.<div class="acts">'+callBtns()+'<button type="button" onclick="openSheet(\'sos\')">응급 판단 화면</button></div>'});
+    if(c.kind==='emergency')parts.push({cls:'red',html:'<b>먼저 확인하세요 — 급한 증상일 수 있어요</b><ul><li>숨이 몹시 차거나 가슴이 조임</li><li>의식이 흐려지거나 말·팔다리가 어눌함, 경련</li><li>멈추지 않는 출혈, 피를 토함</li><li>얼굴·입술·목이 부음</li></ul>해당되면 <b>지금 바로</b> 연락하세요. 숨이 많이 차거나 의식이 흐리거나 출혈이 멈추지 않으면 기록보다 <b>119가 먼저</b>예요.<div class="acts">'+callBtns()+'<button type="button" onclick="openSheet(\'sos\')">응급 판단 화면</button></div>'});
   });
   if(o.saved.length){
     var h='<b role="status">기록했어요 ✓</b><div class="saved">'+o.saved.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div>';

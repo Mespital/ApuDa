@@ -5,7 +5,12 @@ function signals(raw){
   while((m=re.exec(text)))now=m.index;
   var hasPast=/어제|그제|지난|예전에/.test(text),current=text;
   if(now>=0&&hasPast){current=text.slice(now);var nextPast=current.search(/어제|그제|지난|예전에/);if(nextPast>=0)current=current.slice(0,nextPast);}
-  var historical=now<0&&hasPast;
+  // A past treatment or test is not a timestamp for the symptom that follows it.
+  var previousCare=text.match(/^\s*(?:(?:어제|그제)\s*(?:항암(?:\s*치료)?|검사|진료|수술)(?:은|는|을|를)?|(?:항암(?:\s*치료)?|검사|진료|수술)(?:은|는|을|를)?\s*(?:어제|그제))\s*(?:받았|했|마쳤)(?:고|지만|는데)\s*[,，]?\s*/);
+  var symptomAfterCare=previousCare?text.slice(previousCare[0].length):'';
+  var separateCurrent=now<0&&!!symptomAfterCare&&!/어제|그제|지난|예전에|그때|당시|였|있었|났었|났어요|났습니다|찼|멈췄|나았/.test(symptomAfterCare);
+  if(separateCurrent)current=symptomAfterCare;
+  var historical=now<0&&hasPast&&!separateCurrent;
   var example=/예시|예를\s*들|가정/.test(current);
   var hypothetical=example||/(?:38|39|40)(?:\.\d)?\s*(?:도|℃)?\s*(?:이면|라면|면)|발열\s*기준|몇\s*도/.test(current);
   var negative=/열(?:이|은|도)?\s*(?:없|안\s*나)|발열(?:이|은)?\s*없/.test(current),temp=null;
@@ -15,11 +20,12 @@ function signals(raw){
   if(negative||hypothetical)temp=null;
   var clear=current.replace(/숨(?:이)?\s*안\s*차(?:요|고|지만|다)?|호흡곤란(?:이|은)?\s*없(?:어요|고|지만|다)?|가슴\s*통증(?:이|은)?\s*없(?:어요|고|지만|다)?|의식(?:이|은)?\s*명료/g,'');
   clear=clear.replace(/(?:숨이?\s*차|호흡곤란|가슴\s*통증|경련)\s*(?:면|이면|라면)/g,'');
-  var urgent=!historical&&!example&&/숨이?\s*(?:(?:몹시|너무|많이|심하게)\s*)?차|숨이?\s*막|숨쉬기\s*(힘|어려)|호흡곤란|가슴(?:이)?\s*(통증|조)|피를\s*토|토혈|의식\s*(이\s*)?(흐|없|처)|쓰러|경련|말이?\s*어눌|입술이?\s*파|얼굴이?\s*부|목이?\s*부/.test(clear);
+  clear=clear.replace(/멈추지\s*않는\s*출혈(?:은|이|도)?\s*(?:없(?:어요|습니다|고)?|있으면|이 있다면)/g,'');
+  var urgent=!historical&&!example&&/숨이?\s*(?:(?:몹시|너무|많이|심하게)\s*)?차|숨이?\s*막|숨쉬기\s*(힘|어려)|호흡곤란|가슴(?:이)?\s*(통증|조)|피를\s*토|토혈|의식\s*(이\s*)?(흐|없|처)|쓰러|경련|말이?\s*어눌|입술이?\s*파|얼굴이?\s*부|목이?\s*부|멈추지\s*않는\s*출혈|(?:출혈|피)(?:이|가|는|은)?\s*(?:계속\s*)?(?:멈추지\s*않|안\s*멈)/.test(clear);
   var chillText=current.replace(/오한(?:이|은|도)?\s*(?:없(?:어요|고|지만|다)?|안\s*(?:나|와|오)(?:요|고|지만)?)/g,'').replace(/(?:심한?\s*)?오한(?:이|은|도)?\s*(?:있으|있다|생긴다|온다|난다)?면|오한(?:이)?\s*(?:생기|오|나)면/g,'');
   var chill=!historical&&!example&&/오한|몸(?:이)?\s*(?:(?:심하게|덜덜|몹시|너무)\s*)*떨/.test(chillText);
   var severeChill=chill&&!/심하(?:지\s*않|진\s*않|지는\s*않)|심한?\s*오한(?:은|이)?\s*없/.test(current)&&/(?:심한?|심하게|너무|몹시|덜덜|온몸|전신)[^,.!?，\n]{0,15}(?:오한|떨)|오한[^,.!?，\n]{0,15}(?:심|덜덜|떨)/.test(chillText);
-  return {temp:temp,current:now>=0,historical:historical,hypothetical:hypothetical,urgent:urgent,chill:chill,severeChill:severeChill};
+  return {temp:temp,current:now>=0||separateCurrent,historical:historical,hypothetical:hypothetical,urgent:urgent,chill:chill,severeChill:severeChill};
 }
 function appendTemp(log,value,raw){if(!Array.isArray(log.tempReadings)){log.tempReadings=[];if(log.temp!==''&&log.temp!=null)log.tempReadings.push({value:String(log.temp),at:null,legacy:true});}log.tempReadings.push({value:String(value),at:new Date().toISOString(),raw:String(raw||'')});log.temp=String(value);}
 function temps(log){if(Array.isArray(log.tempReadings)&&log.tempReadings.length)return log.tempReadings.map(function(x){return +x.value;}).filter(isFinite);return log.temp!==''&&log.temp!=null&&isFinite(+log.temp)?[+log.temp]:[];}

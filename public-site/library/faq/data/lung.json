@@ -1092,18 +1092,19 @@
     },
     {
       "n": 68,
-      "q": "폐암 치료 반응평가, 저선량 CT·PET-CT·뇌 MRI 결과를 어떻게 해석할까요?",
-      "a": "CT는 종양 크기 변화를, PET-CT는 대사 활성과 림프절·원격 전이를, 뇌 MRI는 뇌 전이를 봐요. PET-CT에서는 염증·결핵도 밝게 보일 수 있고, 면역치료 초기에는 종양이 일시적으로 커 보이는 가성진행도 있어 판단은 의료진이 해요. '좋아짐·안정·진행' 중 무엇인지와 다음 평가 시기를 물어보세요.",
+      "q": "폐암 치료 후 CT·PET-CT·뇌 MRI는 각각 무엇을 보나요?",
+      "a": "CT는 종양의 크기와 변화 등을 봐요. PET-CT는 필요한 경우 몸 여러 부위의 이상을 살피지만 염증도 밝게 보일 수 있고, 뇌 MRI는 뇌 전이가 의심될 때 확인하는 데 쓰여요. 모든 환자가 세 검사를 다 받는 건 아니에요. 검사 종류와 시기는 병기, 받은 치료, 증상과 검사 결과에 따라 달라져요. 국가폐암검진의 저선량 CT와 치료 후 평가 목적의 영상검사는 구분해서 생각하세요.",
       "review": {
         "id": "faq.lung.068",
-        "version": "20261106-source-map-v3",
+        "version": "20261205-imaging-scope",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "common-recist11"
+          "lung-acr-after-therapy",
+          "lung-ncc-screening"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-05 AI 사전점검으로 국가폐암검진과 치료 후 영상검사의 목적을 구분했습니다. 실제 전문의 검토는 대기 중입니다."
       }
     },
     {
@@ -1285,17 +1286,19 @@
     {
       "n": 80,
       "q": "폐암 치료 중 38도 이상 발열, 언제 바로 병원에 가야 할까요?",
-      "a": "항암 중 38°C 이상 발열은 해열제를 먹기 전에 바로 병원에 연락해야 해요. 백혈구가 낮은 시기의 감염은 빠르게 나빠질 수 있기 때문이에요. 오한, 숨참, 의식 저하가 함께 있거나 연락이 닿지 않으면 바로 응급실로 가세요. 진료실·야간 연락처를 미리 저장해 두세요.",
+      "a": "항암치료 중 체온이 38℃ 이상이거나 새로 오한이 생기면 해열제를 먼저 먹거나 다음 날까지 기다리지 말고 지금 치료병원에 연락하세요. 연락이 닿지 않으면 응급실로 가세요. 숨이 몹시 차거나 의식이 흐려지거나 출혈이 멈추지 않으면 기록하거나 검색하느라 기다리지 말고 119에 연락하세요. 치료병원에서 별도로 받은 연락 기준이 있다면 따르세요.",
       "review": {
         "id": "faq.lung.080",
-        "version": "20261106-source-map-v1",
+        "version": "20261205-urgent-routing",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "nci-infection"
+          "nci-infection",
+          "lung-ncc-infection",
+          "lung-apuda-emergency"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-05 AI 사전점검으로 치료병원 즉시 연락과 119 우선 상황을 구분했습니다. 실제 전문의 검토는 대기 중입니다."
       }
     },
     {
@@ -1956,6 +1959,30 @@
       "checkedAt": "2026-11-17",
       "scope": "국가암지식정보센터 암정보 전화상담 1577-8899와 누리집 www.cancer.go.kr",
       "evidenceType": "primary-official-medical-source"
+    },
+    "lung-acr-after-therapy": {
+      "title": "미국영상의학회 · 폐암 치료 후 영상검사 적절성 기준",
+      "url": "https://acsearch.acr.org/docs/3195162/Narrative",
+      "checkedAt": "2026-12-05",
+      "scope": "폐암 병기와 치료 상황별 영상 추적·치료 후 평가"
+    },
+    "lung-ncc-screening": {
+      "title": "국가암정보센터 · 국가암검진 사업",
+      "url": "https://cancer.go.kr/lay1/S1T261C262/contents.do",
+      "checkedAt": "2026-12-05",
+      "scope": "국가폐암검진 대상과 저선량 흉부 CT"
+    },
+    "lung-ncc-infection": {
+      "title": "국가암정보센터 · 항암치료 중 감염",
+      "url": "https://www.cancer.go.kr/lay1/S1T434C436/contents.do",
+      "checkedAt": "2026-12-05",
+      "scope": "항암치료 중 발열과 오한 대응"
+    },
+    "lung-apuda-emergency": {
+      "title": "ApuDa 비상구 · 119 및 응급실 안내",
+      "url": "https://apuda.app/emergency/",
+      "checkedAt": "2026-12-05",
+      "scope": "심한 호흡곤란·의식 저하·멈추지 않는 출혈에 119 우선"
     }
   },
   "editorialApproval": {
