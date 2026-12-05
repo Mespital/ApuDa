@@ -38,8 +38,8 @@
     iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&playsinline=1&rel=0&enablejsapi=1&fs=1&hl=ko&cc_load_policy=1&cc_lang_pref=ko&origin='+encodeURIComponent(location.origin);
     iframe.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';iframe.allowFullscreen=true;
     iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');session.playerBox.appendChild(iframe);
-    session.status.textContent='영상의 재생 버튼을 누르면 이 창에서 시청할 수 있어요.';
-    session.fallback.hidden=true;session.external.href='https://www.youtube.com/watch?v='+id;
+    session.status.textContent='영상이 준비되면 재생 버튼을 눌러 주세요. 아래에서 유튜브나 글 자료를 바로 열 수 있어요.';
+    session.fallback.hidden=true;session.external.href='https://www.youtube.com/watch?v='+id;session.readInstead.href='/library/faq/?cancer='+slug;
     session.readyTimer=setTimeout(function(){if(current!==session||token!==serial)return;session.status.textContent='영상을 준비하지 못했어요. 다시 불러오거나 아래의 책자와 FAQ를 먼저 읽어 보세요.';session.fallback.hidden=false;},18000);
     api().then(function(YT){if(current!==session||token!==serial)return;
       session.player=new YT.Player(iframe,{events:{onReady:function(){clearTimeout(session.readyTimer);session.readyTimer=null;if(current===session&&token===serial)session.status.textContent='재생 버튼으로 시청을 시작하세요. 아래에는 같은 암종의 책자와 FAQ가 있어요.';},onStateChange:function(e){if(current!==session||token!==serial)return;clearTimeout(session.readyTimer);session.readyTimer=null;clearTimeout(session.bufferTimer);session.bufferTimer=null;if(e.data===1){session.status.textContent='시청 중에도 아래에서 같은 암종의 책자와 FAQ를 확인할 수 있어요.';session.fallback.hidden=true;}else if(e.data===3){session.bufferTimer=setTimeout(function(){if(current!==session||token!==serial)return;session.status.textContent='영상 준비가 지연되고 있어요. 잠시 기다리거나 아래에서 다시 불러오기를 선택하세요. 책자와 FAQ는 계속 볼 수 있어요.';session.fallback.hidden=false;},15000);}},onError:function(e){if(current!==session||token!==serial)return;clearTimeout(session.readyTimer);session.readyTimer=null;clearTimeout(session.bufferTimer);session.bufferTimer=null;session.status.textContent=(e.data===101||e.data===150)?'게시자 설정으로 이 영상의 사이트 내 재생이 제한돼 있어요.':'영상을 불러오지 못했어요. 아래 자료는 계속 볼 수 있어요.';session.fallback.hidden=false;}}});
@@ -93,9 +93,12 @@
     var expand=el('button','avd-expand','영상 확대');expand.type='button';expand.setAttribute('aria-pressed','false');expand.addEventListener('click',function(){var yes=dialog.classList.toggle('avd-expanded');expand.setAttribute('aria-pressed',String(yes));expand.textContent=yes?'기본 크기로':'영상 확대';});controls.appendChild(expand);dialog.appendChild(controls);
     var choices=el('div','avd-choices');dialog.appendChild(choices);var stage=el('div','avd-stage'),box=el('div','avd-player');stage.appendChild(box);dialog.appendChild(stage);
     var status=el('p','avd-status');status.setAttribute('role','status');dialog.appendChild(status);
-    var fallback=el('details','avd-fallback');fallback.hidden=true;fallback.appendChild(el('summary','','영상이 재생되지 않나요?'));var retry=el('button','avd-secondary','다시 불러오기');retry.type='button';retry.addEventListener('click',function(){if(current)loadVideo(current.slug,current.id);});fallback.appendChild(retry);var external=link('YouTube에서 직접 보기','','avd-secondary');external.target='_blank';external.rel='noopener noreferrer';fallback.appendChild(external);dialog.appendChild(fallback);
+    var alternatives=el('nav','avd-alternates');alternatives.setAttribute('aria-label','영상 대신 이용할 수 있는 자료');
+    var external=link('YouTube에서 직접 보기','','avd-secondary');external.target='_blank';external.rel='noopener noreferrer';alternatives.appendChild(external);
+    var readInstead=link('같은 암종 FAQ 읽기','','avd-secondary');alternatives.appendChild(readInstead);dialog.appendChild(alternatives);
+    var fallback=el('div','avd-fallback');fallback.hidden=true;var retry=el('button','avd-secondary','다시 불러오기');retry.type='button';retry.addEventListener('click',function(){if(current)loadVideo(current.slug,current.id);});fallback.appendChild(retry);dialog.appendChild(fallback);
     var resources=el('div','avd-resources');dialog.appendChild(resources);root.appendChild(dialog);
-    current={root:root,title:heading,select:select,choices:choices,playerBox:box,status:status,fallback:fallback,external:external,resources:resources,player:null,resourceToken:0,opener:trigger||document.activeElement,overflow:document.documentElement.style.overflow,inert:[]};
+    current={root:root,title:heading,select:select,choices:choices,playerBox:box,status:status,fallback:fallback,external:external,readInstead:readInstead,resources:resources,player:null,resourceToken:0,opener:trigger||document.activeElement,overflow:document.documentElement.style.overflow,inert:[]};
     Array.from(document.body.children).forEach(function(node){if(node.tagName==='SCRIPT'||node.tagName==='STYLE')return;current.inert.push({node:node,value:node.inert});node.inert=true;});
     document.body.appendChild(root);document.body.classList.add('apuda-video-open');document.documentElement.style.overflow='hidden';
     select.addEventListener('change',function(){loadVideo(select.value,null);});
