@@ -161,3 +161,21 @@ test('shared arrivals resolve only existing FAQ question anchors', () => {
     assert.equal(find(hash), null);
   }
 });
+
+test('FAQ search normalizes supported spacing and preserves literal independent tokens', () => {
+  const names = ['esc', 'faqSearchText', 'faqSearchWords', 'faqHighlightWord', 'highlight'];
+  const helpers = names.map(name => {
+    const fn = renderer.match(new RegExp('^  function '+name+'\\([^\\n]*\\) \\{\\n[\\s\\S]*?^  \\}', 'm'))?.[0];
+    assert.ok(fn, 'missing helper '+name);
+    return fn;
+  });
+  const run = (code, locals) => runInNewContext(helpers.join('\n')+'\n'+code, locals);
+  for (const [joined, spaced] of [['조직검사','조직 검사'],['항암치료','항암 치료'],['ct검사','CT 검사'],['mri검사','MRI 검사']]) {
+    assert.equal(run('faqSearchText(input)', { input:spaced }), joined);
+    assert.equal(run('faqSearchText(input)', { input:joined }), joined);
+    assert.equal(run('highlight(value)', { term:joined, value:spaced }), '<mark>'+spaced+'</mark>');
+    assert.equal(run('highlight(value)', { term:spaced, value:joined }), '<mark>'+joined+'</mark>');
+  }
+  assert.equal(run('faqSearchWords(input).join("|")', { input:'폐암  재발 신호' }), '폐암|재발|신호');
+  assert.equal(run('highlight(value)', { term:'C++ [검사] <b>', value:'C++ [검사] <b>' }), '<mark>C++</mark> <mark>[검사]</mark> <mark>&lt;b&gt;</mark>');
+});
