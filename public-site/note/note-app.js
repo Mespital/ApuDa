@@ -961,7 +961,7 @@ function summaryHeading(id,title){
 }
 function summaryNav(logs,qs,act){
   var targets=[
-    ['note-summary-questions','진료 때 물어볼 질문',qs.length?'답을 적지 않은 질문 '+qs.length+'개':'적어둔 질문 없음',true],
+    ['note-summary-questions','진료 때 물어볼 질문',qs.length?'답을 적지 않은 질문 '+qs.length+'개':(state.questions.some(function(q){return q.answer})?'답변 메모 확인':'적어둔 질문 없음'),true],
     ['note-summary-health','최근 몸 상태',logs.length?'최근 '+fmt(logs[0].date):'최근 기록 없음',true],
     ['note-summary-labs','혈액검사',state.labs.length?'최근 '+fmt(state.labs[0].date):'검사 기록 없음',state.labs.length>0],
     ['note-summary-meds','복용 중인 약',act.length?'등록된 약 '+act.length+'개':'등록된 약 없음',true]
@@ -987,7 +987,8 @@ function focusSummaryTarget(target){
   var form=$('#note-visit-question-form'),open=$('#note-visit-question-open'),close=$('#note-visit-question-close');
   var field=$('#note-visit-question-text'),error=$('#note-visit-question-error'),priority=$('#note-visit-question-priority');
   var label=$('#note-visit-question-label'),help=$('#note-visit-question-help'),submit=$('#note-visit-question-save');
-  var editing=null;
+  var context=$('#note-visit-question-context'),priorityRow=$('#note-visit-question-priority-row');
+  var placeholder=field.placeholder,editing=null,mode='new';
   function clearError(){error.hidden=true;error.textContent='';field.removeAttribute('aria-invalid')}
   function errorText(message){error.textContent=message;error.hidden=false;field.focus()}
   function rowFor(id){
@@ -995,37 +996,44 @@ function focusSummaryTarget(target){
   }
   function hide(restoreFocus){
     form.hidden=true;open.setAttribute('aria-expanded','false');
-    if(restoreFocus){var row=editing&&rowFor(editing.id);var button=row&&row.querySelector('[data-summary-question-edit]');(button||open).focus()}
+    if(restoreFocus){var row=editing&&rowFor(editing.id);var button=row&&row.querySelector(mode==='answer'?'[data-summary-answer-edit]':'[data-summary-question-edit]');(button||open).focus()}
   }
   function reveal(){
     form.hidden=false;open.setAttribute('aria-expanded','true');field.focus();
     field.scrollIntoView({block:'nearest'});
   }
   function changed(){
+    if(mode==='answer')return field.value.trim()!==editing.answer;
     return field.value.trim()!==(editing?editing.question:'')||priority.checked!==!!(editing&&editing.priority==='high');
   }
-  function setMode(q){
-    editing=q?{id:q.id,question:q.question,priority:q.priority}:null;
-    field.value=q?q.question:'';priority.checked=!!(q&&q.priority==='high');
-    label.textContent=q?'진료 질문 수정':'진료 때 물어볼 질문';
-    help.textContent=q?'중요 질문은 목록 위에 표시돼요.':'저장하면 아래 질문 목록에 추가돼요. 의료진에게 자동으로 보내지 않아요.';
-    submit.textContent=q?'수정 저장':'질문 저장';clearError();
+  function setMode(q,nextMode){
+    editing=q?{id:q.id,question:q.question,priority:q.priority,answer:q.answer||''}:null;
+    mode=nextMode||'new';
+    var answering=mode==='answer';
+    context.hidden=!answering;context.textContent=answering?'질문: '+q.question:'';
+    priorityRow.hidden=answering;
+    field.value=answering?editing.answer:q?q.question:'';
+    field.placeholder=answering?'진료 중 들은 답변을 적어 주세요.':placeholder;
+    priority.checked=!!(!answering&&q&&q.priority==='high');
+    label.textContent=answering?'진료 답변 메모':q?'진료 질문 수정':'진료 때 물어볼 질문';
+    help.textContent=answering?'이 브라우저에만 저장돼요. 저장한 답변은 ‘답변을 적은 질문’에서 볼 수 있어요.':q?'중요 질문은 목록 위에 표시돼요.':'저장하면 아래 질문 목록에 추가돼요. 의료진에게 자동으로 보내지 않아요.';
+    submit.textContent=answering?'답변 저장':q?'수정 저장':'질문 저장';clearError();
   }
   function maySwitch(){
-    return !changed()||window.confirm('아직 저장하지 않은 질문이 있어요. 이 내용을 저장하지 않고 다른 질문을 열까요?');
+    return !changed()||window.confirm('아직 저장하지 않은 내용이 있어요. 이 내용을 저장하지 않고 이동할까요?');
   }
   open.addEventListener('click',function(){
     if(editing){if(!maySwitch())return;setMode(null);reveal()}
     else if(form.hidden)reveal();else hide(true);
   });
   $('#summary').addEventListener('click',function(e){
-    var b=e.target.closest('button[data-summary-question-edit]');if(!b)return;
-    var row=b.closest('[data-summary-question-id]');
-    var q=row&&state.questions.find(function(x){return x.id===row.dataset.summaryQuestionId&&!x.answer});
+    var b=e.target.closest('button[data-summary-question-edit],button[data-summary-answer-edit]');if(!b)return;
+    var row=b.closest('[data-summary-question-id]'),nextMode=b.hasAttribute('data-summary-answer-edit')?'answer':'edit';
+    var q=row&&state.questions.find(function(x){return x.id===row.dataset.summaryQuestionId&&(nextMode==='answer'||!x.answer)});
     if(!q)return;
-    if(editing&&q.id===editing.id){reveal();return}
+    if(editing&&q.id===editing.id&&mode===nextMode){reveal();return}
     if(!maySwitch())return;
-    setMode(q);reveal();
+    setMode(q,nextMode);reveal();
   });
   close.addEventListener('click',function(){hide(true)});
   form.addEventListener('keydown',function(e){if(e.key==='Escape'&&!e.isComposing){e.preventDefault();hide(true)}});
@@ -1033,26 +1041,28 @@ function focusSummaryTarget(target){
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(form.hidden)return;
-    var question=field.value.trim();
+    var value=field.value.trim(),answering=mode==='answer';
     clearError();
-    if(!question){
-      field.setAttribute('aria-invalid','true');errorText('질문을 한 줄 이상 적어 주세요.');return;
+    if(!value){
+      field.setAttribute('aria-invalid','true');errorText(answering?'답변을 한 줄 이상 적어 주세요.':'질문을 한 줄 이상 적어 주세요.');return;
     }
     var id=editing&&editing.id;
     if(editing){
-      var q=state.questions.find(function(x){return x.id===id&&!x.answer});
-      if(!q||q.question!==editing.question||q.priority!==editing.priority){
+      var q=state.questions.find(function(x){return x.id===id});
+      if(!q||q.question!==editing.question||(q.answer||'')!==editing.answer||(!answering&&q.priority!==editing.priority)){
         errorText('질문 목록이 바뀌어 덮어쓰지 않았어요. 입력한 내용은 이 화면에 남아 있어요.');return;
       }
-      q.question=question;q.priority=priority.checked?'high':editing.priority==='high'?'mid':editing.priority;
+      if(answering)q.answer=value;
+      else{q.question=value;q.priority=priority.checked?'high':editing.priority==='high'?'mid':editing.priority}
     }else{
-      state.questions.unshift({id:uid(),question:question,priority:priority.checked?'high':'mid',answer:'',createdAt:Date.now()});
+      state.questions.unshift({id:uid(),question:value,priority:priority.checked?'high':'mid',answer:'',createdAt:Date.now()});
     }
     try{save()}catch(e){
-      errorText('질문을 저장하지 못했어요. 이 화면에 입력한 내용은 남아 있어요.');return;
+      errorText((answering?'답변을':'질문을')+' 저장하지 못했어요. 이 화면에 입력한 내용은 남아 있어요.');return;
     }
     setMode(null);hide(false);
-    var receipt=id?'수정한 질문을 저장했어요.':'질문을 저장했어요.';
+    if(answering){var history=$('#note-summary-answers');if(history)history.open=true}
+    var receipt=answering?'답변 메모를 저장했어요.':id?'수정한 질문을 저장했어요.':'질문을 저장했어요.';
     $('#note-visit-question-saved').textContent=receipt;toast(receipt);
     focusSummaryTarget((id&&rowFor(id))||$('#note-summary-questions'));
   });
@@ -1065,6 +1075,8 @@ function renderSummary(){
   var meals=logs.filter(function(l){return l.meal!==''}).map(function(l){return +l.meal});
   var ws=state.logs.filter(function(l){return l.weight}).sort(function(a,b){return a.date.localeCompare(b.date)});
   var wchg=ws.length>=2?(+ws[ws.length-1].weight-+ws[0].weight).toFixed(1):null;
+  var existingHistory=$('#note-summary-answers'),historyOpen=existingHistory&&existingHistory.open;
+  var answered=state.questions.filter(function(q){return q.answer});
   var qs=state.questions.filter(function(q){return !q.answer}).sort(function(a,b){return (a.priority==='high'?0:1)-(b.priority==='high'?0:1)});
   var dv=state.distress[0];
   var flags=logs.filter(isWarn);
@@ -1081,7 +1093,9 @@ function renderSummary(){
     (flags.length?'<tr><th>주의 기록</th><td class="warn">'+flags.map(function(l){return fmt(l.date)}).join(', ')+'</td></tr>':'')+'</table>':'<div class="empty">최근 2주 기록이 없어요.</div>')+'</div>';
   if(logs.length)h+='<div class="card"><h3>📋 날짜별 기록</h3><table>'+logs.slice(0,10).map(function(l){return '<tr><th>'+fmt(l.date)+'</th><td>'+logLine(l)+'</td></tr>'}).join('')+'</table></div>';
   h+='<div class="card">'+summaryHeading('note-summary-meds','💊 복용 중인 약')+(act.length?'<table>'+act.map(function(m){var n=0;for(var i=0;i<7;i++){var d=ymd(new Date(Date.now()-i*864e5));if(state.checks[d]&&state.checks[d]['med_'+m.id])n++}return '<tr><th>'+esc(m.name)+'</th><td>'+esc([m.dose,m.schedule].filter(Boolean).join(' · ')||'-')+(n?' <span class="muted small">· 최근 7일 체크 '+n+'일</span>':'')+'</td></tr>'}).join('')+'</table>':'<div class="empty">등록된 약 없음</div>')+'</div>';
-  h+='<div class="card">'+summaryHeading('note-summary-questions','❓ 오늘 꼭 물어볼 것')+'<p id="note-visit-question-saved" class="noprint note-visit-question-saved" role="status"></p>'+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){return '<li class="note-summary-question" tabindex="-1" data-summary-question-id="'+esc(q.id)+'" style="margin:4px 0">'+(q.priority==='high'?'<b>':'')+esc(q.question)+(q.priority==='high'?'</b>':'')+'<span class="note-summary-question-tools noprint">'+(q.priority==='high'?'<span class="note-question-important">중요</span>':'')+'<button type="button" class="btn line sm" data-summary-question-edit aria-controls="note-visit-question-form" aria-label="질문 수정: '+esc(q.question)+'">수정</button></span></li>'}).join('')+'</ol>':'<div class="empty">적어둔 질문 없음</div>')+'</div>';
+  h+='<div class="card">'+summaryHeading('note-summary-questions','❓ 오늘 꼭 물어볼 것')+'<p id="note-visit-question-saved" class="noprint note-visit-question-saved" role="status"></p>'+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){return '<li class="note-summary-question" tabindex="-1" data-summary-question-id="'+esc(q.id)+'" style="margin:4px 0">'+(q.priority==='high'?'<b>':'')+esc(q.question)+(q.priority==='high'?'</b>':'')+'<span class="note-summary-question-tools noprint">'+(q.priority==='high'?'<span class="note-question-important">중요</span>':'')+'<button type="button" class="btn line sm" data-summary-question-edit aria-controls="note-visit-question-form" aria-label="질문 수정: '+esc(q.question)+'">수정</button><button type="button" class="btn line sm" data-summary-answer-edit aria-controls="note-visit-question-form" aria-label="답변 적기: '+esc(q.question)+'">답변 적기</button></span></li>'}).join('')+'</ol>':'<div class="empty">'+(answered.length?'답변을 기다리는 질문 없음':'적어둔 질문 없음')+'</div>')+(answered.length?'<details id="note-summary-answers" class="note-summary-answers noprint"'+(historyOpen?' open':'')+'><summary>답변을 적은 질문 '+answered.length+'개</summary><ul>'+answered.map(function(q){
+    return '<li class="note-summary-question" tabindex="-1" data-summary-question-id="'+esc(q.id)+'"><b>'+esc(q.question)+'</b><p class="note-summary-answer-text">'+esc(q.answer)+'</p><div class="note-summary-question-tools"><button type="button" class="btn line sm" data-summary-answer-edit aria-controls="note-visit-question-form" aria-label="답변 메모 수정: '+esc(q.question)+'">답변 메모 수정</button></div></li>';
+  }).join('')+'</ul></details>':'')+'</div>';
   h+='<div class="card"><h3>📅 다음 일정</h3>'+(up.length?'<table>'+up.map(function(x){return '<tr><th>'+fmt(x.date)+(x.time?' '+x.time:'')+'</th><td>'+esc(x.title)+'</td></tr>'}).join('')+'</table>':'<div class="empty">예정 일정 없음</div>')+'</div>';
   h+='<p class="note-foot">환자·보호자가 직접 기록한 내용입니다. '+(RXDB?esc(RXDB.NOTICE_SHORT):'진단·처방 판단은 의료진이 합니다.')+'</p>';
   $('#summary').innerHTML=h;
