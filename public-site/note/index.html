@@ -443,6 +443,28 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 .note-more[open] summary{margin-bottom:8px}
 .note-help{margin:10px 0 4px}
 .note-visit-tools{padding:14px;margin-bottom:12px;border:1px solid var(--line2);border-radius:16px;background:#fff}
+.note-summary-index{margin:12px 0;padding:0}
+.note-summary-index h3{margin:0 0 8px;color:var(--ink)}
+.note-summary-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.note-summary-links>a,.note-summary-links>.note-summary-unavailable{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;min-height:54px;padding:8px 9px;border-radius:11px;border:1px solid var(--line2);overflow-wrap:anywhere;word-break:keep-all;line-height:1.25}
+.note-summary-links>a{border-color:#bfdbfe;color:#174694;text-decoration:none;background:#f6faff}
+.note-summary-links small{font-size:.78em;color:var(--muted)}
+.note-summary-unavailable{color:var(--muted)}
+.note-section-title{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.sum .note-section-title h3{margin:0;overflow-wrap:anywhere}
+.note-summary-back{display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:44px;flex:none;color:#174694;font-size:.82em;text-decoration:underline;text-underline-offset:2px}
+#v-summary :is(a[data-summary-jump],h3[tabindex="-1"]):focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+@media screen{#summary{overflow-wrap:anywhere}#summary .card,#summary .sumhead .row>div{min-width:0}#summary table th{white-space:normal}}
+.note-summary-lab-hint{display:none}
+@media screen and (max-width:430px){
+  .note-summary-lab-hint{display:block;font-size:.8em;line-height:1.4;color:var(--muted);margin:0 0 6px}
+  .note-summary-lab-table{overflow-x:auto;overscroll-behavior-inline:contain}
+  #summary .note-summary-lab-table table{min-width:390px}
+  #summary .note-summary-lab-table th{width:auto;white-space:nowrap}
+  #summary .note-summary-lab-table td:not([colspan]){white-space:nowrap}
+}
+.note-summary-lab-table:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+@media print{.note-section-title,.note-summary-lab-table{display:contents}.sum .note-section-title h3{margin:0 0 8px}}
 .note-visit-tools h2{margin:0}
 .note-visit-tools p{margin:5px 0 8px;color:var(--muted);font-size:.9em;line-height:1.55}
 .note-visit-tools button{min-height:44px;line-height:1.3}
@@ -561,7 +583,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <section class="view sum" id="v-summary">
   <div class="note-visit-tools noprint">
     <h2 id="note-visit-title">진료요약</h2>
-    <p>의료진에게 보여줄 기록이에요. 보여주기 전에 내용과 날짜를 확인해 주세요.</p>
+    <p>진료 때 보여줄 기록이에요. 날짜와 내용을 먼저 확인해 주세요.</p>
+    <nav class="note-summary-index noprint" aria-labelledby="note-summary-nav-title">
+      <h3 id="note-summary-nav-title" tabindex="-1">바로 찾기</h3>
+      <div id="note-summary-links" class="note-summary-links"></div>
+    </nav>
     <div class="note-visit-actions">
       <button type="button" class="btn soft" onclick="startFrom('q')">질문 적기</button>
       <button type="button" class="btn line" onclick="window.print()">인쇄·PDF</button>
@@ -699,7 +725,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-note-record-ux1"></script>
+<script src="note-app.js?v=20261205-note-summary-ux2"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
