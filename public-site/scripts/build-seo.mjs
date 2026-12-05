@@ -87,6 +87,12 @@ for (const file of (await readdir(topicDir).catch(() => [])).filter((name) => na
     }
   }
   if (seen.size !== record.items.length) throw new Error('Topic map must place every question exactly once: ' + file);
+  for (const topic of map.topics) {
+    const moved = topic.movedQuestions ?? [];
+    if (new Set(moved).size !== moved.length || moved.some((n) => !seen.has(n) || topic.items.includes(n))) {
+      throw new Error('Invalid moved FAQ question in ' + file + ': ' + topic.slug);
+    }
+  }
   if (new Set(map.topics.map((t) => t.slug)).size !== map.topics.length) throw new Error('Duplicate topic slug in ' + file);
   topicMaps.set(map.slug, map.topics);
 }
@@ -226,6 +232,13 @@ function topicPage(record, topic, topics) {
   const url = canonical(topicPath(record, topic));
   const parent = '/library/faq/' + record.slug + '/';
   const items = topic.items.map((n) => record.items.find((item) => Number(item.n) === n));
+  const moved = (topic.movedQuestions ?? []).map((n) => {
+    const destination = topics.find((t) => t.items.includes(n));
+    const question = record.items.find((item) => Number(item.n) === n);
+    return '<li id="q' + n + '"><a href="' + topicPath(record, destination) + '#q' + n + '">' +
+      escapeHtml(question.q) + '</a></li>';
+  });
+  const movedLinks = moved.length ? '<section><h2>다른 주제로 옮긴 질문</h2><ul>' + moved.join('') + '</ul></section>\n' : '';
   const heading = record.name + ' ' + topic.title;
   const title = heading + ' FAQ ' + items.length + '문항 | ApuDa';
   const description = heading + ' 관련 질문 ' + items.length + '개와 답변. ' + topic.summary +
@@ -265,7 +278,7 @@ ${pageStyle}</head><body>
 <section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">이 주제에서 답하는 질문 ${items.length}가지</h2>
 <ol>${items.map((item) => '<li><a href="#q' + Number(item.n) + '">' + escapeHtml(item.q) + '</a></li>').join('')}</ol></section>
 <h2>질문과 답변</h2><ol>${renderQuestions(items, record)}</ol>
-${topicRelated(record, topic, topics)}
+${movedLinks}${topicRelated(record, topic, topics)}
 <footer>마지막 자료 업데이트: ${escapeHtml(record.updated ?? '미확인')} · <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a><p>© ApuDa · 이 정보는 의료진의 진단·처방을 대신하지 않습니다.</p><p>운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p></footer>
 </main></body></html>`;
 }
