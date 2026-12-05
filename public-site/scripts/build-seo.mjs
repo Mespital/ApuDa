@@ -155,6 +155,17 @@ function renderQuestions(items, record) {
 function geoCollection(url, title, description, parent) {
   return {'@context':'https://schema.org','@type':'CollectionPage','@id':url+'#webpage',url,name:title,description,inLanguage:'ko',isPartOf:{'@id':parent+'#webpage'},publisher:{'@id':origin+'/#organization'},isAccessibleForFree:true};
 }
+// Reuse the existing browser video catalog as the single source of truth.
+const videoSource = await readFile(join(root, 'assets/apuda-cancer-videos.js'), 'utf8');
+const videoCatalog = new Map([...videoSource.matchAll(/^\s+(\w+): \[(.*?)\]/gm)].map(([, slug, entries]) =>
+  [slug, [...entries.matchAll(/name: '([^']+)', id: '([A-Za-z0-9_-]{11})'/g)].map(([, name, id]) => ({ name, id }))]));
+function relatedContent(record) {
+  const videos = videoCatalog.get(record.slug) ?? [];
+  if (!videos.length) return '';
+  return '<section class="related" aria-label="암종별 교육 영상"><h2>영상으로 이해하기</h2><p>이 암종의 전반적인 환자교육 영상입니다. 개별 질문에 대한 직접 답변이나 진료를 대신하지 않습니다.</p><nav class="nav">' +
+    videos.map(v => '<a href="/watch/?cancer=' + encodeURIComponent(record.slug) + '&amp;v=' + encodeURIComponent(v.id) + '">' + escapeHtml(v.name) + ' 영상 보기</a>').join('') + '</nav></section>';
+}
+
 function faqPage(record) {
   const book = books.get(record.slug);
   const url = canonical('/library/faq/' + record.slug + '/');
@@ -194,7 +205,7 @@ ${pageStyle}</head><body>
 <div class="notice">출처를 첨부한 환자교육용 참고정보입니다. 출처가 있다고 임상 승인이 완료되었음을 뜻하지 않습니다. 국내 허가·급여 기준과 개인 상태에 따라 달라질 수 있으므로, 진단·치료·약물 변경은 반드시 담당 의료진과 상의하세요. <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a></div>
 <p><a href="/library/faq/?cancer=${encodeURIComponent(record.slug)}">검색·주제별 필터가 있는 FAQ 화면으로 이동</a> ·
 <a href="/library/first30/books/${book.number}">${escapeHtml(record.name)} 첫 30일 무료 안내서</a></p>
-</div>${referenceBox(record)}${topicNav}<nav class="nav" aria-label="다른 암종 FAQ">${nav}</nav>
+</div>${referenceBox(record)}${relatedContent(record)}${topicNav}<nav class="nav" aria-label="다른 암종 FAQ">${nav}</nav>
 <h2>질문과 답변</h2><ol>${questions}</ol>
 <footer>마지막 자료 업데이트: ${escapeHtml(record.updated ?? '미확인')} · <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a><p>© ApuDa · 이 정보는 의료진의 진단·처방을 대신하지 않습니다.</p><p>운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p></footer>
 </main></body></html>`;
@@ -265,7 +276,7 @@ ${pageStyle}</head><body>
 <section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">이 주제에서 답하는 질문 ${items.length}가지</h2>
 <ol>${items.map((item) => '<li><a href="#q' + Number(item.n) + '">' + escapeHtml(item.q) + '</a></li>').join('')}</ol></section>
 <h2>질문과 답변</h2><ol>${renderQuestions(items, record)}</ol>
-${topicRelated(record, topic, topics)}
+${relatedContent(record)}${topicRelated(record, topic, topics)}
 <footer>마지막 자료 업데이트: ${escapeHtml(record.updated ?? '미확인')} · <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a><p>© ApuDa · 이 정보는 의료진의 진단·처방을 대신하지 않습니다.</p><p>운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p></footer>
 </main></body></html>`;
 }
