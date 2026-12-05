@@ -483,7 +483,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 .note-visit-tools .note-visit-question-context{border-left:3px solid #bfdbfe;margin:8px 0;padding:4px 0 4px 8px;color:var(--ink);overflow-wrap:anywhere}
 .note-summary-answers{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
 .note-summary-answers summary{min-height:44px;padding:10px 2px;color:var(--ink);font-weight:700;cursor:pointer}
-.note-summary-answers summary:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.note-followup-answer{margin:4px 0 8px;color:var(--ink)}
+.note-followup-answer summary{min-height:44px;padding:10px 2px;cursor:pointer;color:#174694;font-size:.9em}
+.note-followup-answer button{min-height:44px}
+.note-followup-answer summary:focus-visible,.note-summary-answers summary:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 .note-summary-answers ul{list-style:none;margin:0;padding:0}
 .note-summary-answer-text{margin:4px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
 .note-visit-question-saved{margin:0}
@@ -764,7 +767,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-note-visit-answer-ux2"></script>
+<script src="note-app.js?v=20261205-note-followup-ux1"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
