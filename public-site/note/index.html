@@ -479,6 +479,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 .note-visit-question .note-visit-priority{display:flex;align-items:center;gap:9px;min-height:44px;margin:4px 0 0;font-size:.9em;cursor:pointer}
 .note-visit-priority input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--blue2)}
 .note-visit-priority input:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.note-visit-question .note-visit-priority[hidden],.note-visit-question-context[hidden]{display:none}
+.note-visit-tools .note-visit-question-context{border-left:3px solid #bfdbfe;margin:8px 0;padding:4px 0 4px 8px;color:var(--ink);overflow-wrap:anywhere}
+.note-summary-answers{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+.note-summary-answers summary{min-height:44px;padding:10px 2px;color:var(--ink);font-weight:700;cursor:pointer}
+.note-summary-answers summary:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.note-summary-answers ul{list-style:none;margin:0;padding:0}
+.note-summary-answer-text{margin:4px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
 .note-visit-question-saved{margin:0}
 @media screen{
   .note-summary-question{padding:3px 0;border-bottom:1px solid var(--line)}
@@ -615,8 +622,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
     <form id="note-visit-question-form" class="note-visit-question noprint" hidden>
       <label id="note-visit-question-label" for="note-visit-question-text">진료 때 물어볼 질문</label>
       <p id="note-visit-question-help">저장하면 아래 질문 목록에 추가돼요. 의료진에게 자동으로 보내지 않아요.</p>
-      <textarea id="note-visit-question-text" rows="3" placeholder="예: 다음 진료 전에 무엇을 준비하면 될까요?" aria-describedby="note-visit-question-help note-visit-question-error" required></textarea>
-      <label class="note-visit-priority"><input id="note-visit-question-priority" type="checkbox"> 중요 질문으로 표시</label>
+      <p id="note-visit-question-context" class="note-visit-question-context" hidden></p>
+      <textarea id="note-visit-question-text" rows="3" placeholder="예: 다음 진료 전에 무엇을 준비하면 될까요?" aria-describedby="note-visit-question-help note-visit-question-context note-visit-question-error" required></textarea>
+      <label class="note-visit-priority" id="note-visit-question-priority-row"><input id="note-visit-question-priority" type="checkbox"> 중요 질문으로 표시</label>
       <p id="note-visit-question-error" class="note-visit-question-error" role="alert" hidden></p>
       <div class="note-visit-actions">
         <button type="button" class="btn line" id="note-visit-question-close">닫기</button>
@@ -756,7 +764,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-note-question-edit-ux2"></script>
+<script src="note-app.js?v=20261205-note-visit-answer-ux1"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
