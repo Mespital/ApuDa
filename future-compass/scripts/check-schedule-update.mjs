@@ -100,6 +100,32 @@ assert.equal(delayed.c.FC_ACADEMY.list().find(x => x.id === 'seed-eng').progress
 const otherTab = fixture(); otherTab.api.apply(); const priorRenders = otherTab.renders(); otherTab.api.run();
 for (let i = 0; i < 8; i++) await Promise.resolve();
 assert.ok(otherTab.renders() > priorRenders); assert.equal(otherTab.pushes(), 0);
+// Existing synced Daeji math series ends without deleting past records or other academies.
+const removed = fixture();
+removed.api.apply();
+const existing = JSON.parse(removed.store.get(A));
+existing.push({id:'seed-math-20261026',name:'다원교육 대치',subject:'수학',days:[2,3,4],start:'18:00',end:'22:00',from:'2026-10-26',homework:'수학 기록'});
+existing.push({id:'other-math',name:'반포 수학',subject:'수학',days:[3],start:'17:00',end:'18:00',from:'2026-10-26'});
+removed.store.set(A,JSON.stringify(existing));
+removed.api.run();
+for(let i=0;i<8;i++) await Promise.resolve();
+assert.equal(removed.c.FC_ACADEMY.list().find(x=>x.id==='seed-math-20261026').until,'2026-12-04');
+assert.equal(removed.c.FC_ACADEMY.list().find(x=>x.id==='seed-math-20261026').homework,'수학 기록');
+assert.ok(removed.c.FC_ACADEMY.forDay('2026-12-02').some(x=>x.id==='seed-math-20261026'));
+for(const day of ['2026-12-08','2026-12-09','2026-12-10']) assert.ok(!removed.c.FC_ACADEMY.forDay(day).some(x=>x.id==='seed-math-20261026'));
+assert.ok(removed.c.FC_ACADEMY.forDay('2026-12-09').some(x=>x.id==='other-math'));
+assert.equal(removed.pushes(),1);
+async function calendar(data) {
+  const c={Date,localStorage:{getItem:()=>null},fetch:async()=>({ok:true,json:async()=>data})}; c.window=c;
+  vm.createContext(c); vm.runInContext(read('holidays-kr.js'),c); await c.FC_CAL.ready; return c.FC_CAL;
+}
+const provisional=await calendar({schedule:[{date:'2027-01-05',title:'종업식'}],closures:[]});
+assert.equal(provisional.isSchoolDay('2027-01-05'),true);
+assert.equal(provisional.isSchoolDay('2027-01-06'),false);
+assert.equal(provisional.nextSchoolDay('2027-01-05'),'2027-03-02');
+const official=await calendar({schedule:[],term_boundaries:[{date:'2027-01-05',title:'종업식'},{date:'2027-03-04',title:'개학식'}],closures:[]});
+assert.equal(official.isSchoolDay('2027-03-03'),false);
+assert.equal(official.isSchoolDay('2027-03-04'),true);
 // The actual server pre-class planner consumes the same ended-series filter. No notification is sent.
 const cron = fs.readFileSync(new URL('../netlify/functions/push-cron.mjs', import.meta.url), 'utf8');
 const code = cron.slice(cron.indexOf('const pj ='), cron.indexOf('\nexport default')).replaceAll('export ', '');
