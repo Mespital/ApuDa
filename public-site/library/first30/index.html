@@ -54,7 +54,7 @@ h1{font-size:clamp(36px,4vw,56px);line-height:1.21;letter-spacing:-.045em;margin
 </style>
 <link rel="stylesheet" href="/assets/apuda-cancer-videos.css">
 <link rel="stylesheet" href="/assets/apuda-video-dialog.css?v=20261018">
-<link rel="stylesheet" href="/assets/apuda-book-choice.css?v=20261108">
+<link rel="stylesheet" href="/assets/apuda-book-choice.css?v=20261205-fold">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="아프다 ApuDa">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://apuda.app/library/first30/#webpage","url":"https://apuda.app/library/first30/","name":"암 진단 첫 30일 · 암종별 무료 안내서 30권 | ApuDa","description":"암 진단 첫 30일, 30개 암종의 무료 핵심 안내서. 검사, 병기, 진료 질문과 기록을 한 번에 정리하세요.","inLanguage":"ko","isPartOf":{"@id":"https://apuda.app/#website"},"publisher":{"@id":"https://apuda.app/#organization"}}</script>
@@ -83,7 +83,7 @@ h1{font-size:clamp(36px,4vw,56px);line-height:1.21;letter-spacing:-.045em;margin
 <script src="/assets/apuda-first30-catalog.js?v=20261204-scope"></script>
 <script src="/assets/apuda-cancer-videos.js?v=20261122-esophageal-sarcoma-video"></script>
 <script src="/assets/apuda-video-dialog.js?v=20261122-esophageal-sarcoma-video"></script>
-<script src="/assets/apuda-book-choice.js?v=20261203-first-guide"></script>
+<script src="/assets/apuda-book-choice.js?v=20261205-fold"></script>
 <script>(function(){
 var input=document.getElementById('query'),buttons=Array.from(document.querySelectorAll('.filters button[data-group]')),
  cards=Array.from(document.querySelectorAll('.book')),count=document.getElementById('count'),empty=document.getElementById('empty'),selected='all';
@@ -101,7 +101,7 @@ buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button));})
 input.addEventListener('input',update);update();
 cards.forEach(function(card){card.addEventListener('click',function(e){
  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!window.ApuDaBookChoice)return;
- if(window.ApuDaBookChoice.open(card.dataset.slug))e.preventDefault();});});
+ if(window.ApuDaBookChoice.open(card.dataset.slug,card))e.preventDefault();});});
 var deep=new URLSearchParams(location.search).get('cancer');if(deep&&window.ApuDaBookChoice)window.ApuDaBookChoice.open(deep);
 })();</script><style>.apuda-legal{margin:0;padding:18px 18px 26px;text-align:center;font:13px/1.7 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#4f6475}.apuda-legal a{color:#24506e;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 2px}@media print{.apuda-legal{display:none}}</style><p class="apuda-legal">운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p>
 </body></html>
