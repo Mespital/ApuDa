@@ -90,7 +90,10 @@ var ALIAS={home:'home',chat:'today',symptoms:'log',nutrition:'log',roadmap:'plan
 function tab(name){
   if(name==='sos'){openSheet('sos');return}
   document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+name)});
-  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===name)});
+  document.querySelectorAll('#tabs button').forEach(function(b){
+    var selected=b.dataset.t===name;b.classList.toggle('on',selected);
+    if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
   $('#composer').style.display=name==='today'?'':'none';
   document.querySelector('main').style.paddingBottom=name==='today'?'':'calc(var(--tab) + 30px)';
   if(name==='today')setTimeout(scrollBottom,30);else scrollTo(0,0);
