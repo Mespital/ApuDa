@@ -956,6 +956,30 @@ window.addLab=function(e){e.preventDefault();var f=e.target,unit=f.countUnit.val
   state.labs.unshift(row);state.labs.sort(function(a,b){return b.date.localeCompare(a.date);});save();toast(unit==='unknown'?'숫자를 그대로 저장했어요. 검사 단위를 확인해 주세요.':'검사 수치를 저장했어요');
   var anc=SAFETY.labValue(row,'anc'),plt=SAFETY.labValue(row,'plt');if(anc!=null&&anc<1000||plt!=null&&plt<50000)toast('낮은 수치예요. 발열·출혈에 특히 주의하고 병원 안내를 따르세요');
 };
+function summaryHeading(id,title){
+  return '<div class="note-section-title"><h3 id="'+id+'" tabindex="-1">'+title+'</h3><a class="noprint note-summary-back" href="#note-summary-nav-title" data-summary-jump aria-label="진료요약 목차로 돌아가기">↑ 목차</a></div>';
+}
+function summaryNav(logs,qs,act){
+  var targets=[
+    ['note-summary-questions','진료 때 물어볼 질문',qs.length?'답을 적지 않은 질문 '+qs.length+'개':'적어둔 질문 없음',true],
+    ['note-summary-health','최근 몸 상태',logs.length?'최근 '+fmt(logs[0].date):'최근 기록 없음',true],
+    ['note-summary-labs','혈액검사',state.labs.length?'최근 '+fmt(state.labs[0].date):'검사 기록 없음',state.labs.length>0],
+    ['note-summary-meds','복용 중인 약',act.length?'등록된 약 '+act.length+'개':'등록된 약 없음',true]
+  ];
+  $('#note-summary-links').innerHTML=targets.map(function(x){
+    var body='<b>'+x[1]+'</b><small>'+esc(x[2])+'</small>';
+    return x[3]?'<a href="#'+x[0]+'" data-summary-jump>'+body+'</a>':'<div class="note-summary-unavailable">'+body+'</div>';
+  }).join('');
+}
+$('#v-summary').addEventListener('click',function(e){
+  var link=e.target.closest('a[data-summary-jump]');
+  if(!link||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  var target=document.getElementById(link.hash.slice(1));if(!target||!this.contains(target))return;
+  e.preventDefault();
+  target.focus({preventScroll:true});
+  var top=$('.top')?$('.top').getBoundingClientRect().bottom:60;
+  window.scrollTo(0,Math.max(0,scrollY+target.getBoundingClientRect().top-top-12));
+});
 function renderSummary(){
   var p=state.profile,up=upcoming().slice(0,4),act=state.meds.filter(function(m){return m.active==='yes'});
   var since=new Date();since.setDate(since.getDate()-14);var s14=ymd(since);
@@ -971,19 +995,20 @@ function renderSummary(){
   var cd=cday(),cds=chemoDates();
   var srx=myRx(),sci=cycleInfo();var sdev=devList();
   if(cds.length||srx)h+='<div class="card"><h3>💉 항암 치료</h3><table>'+(srx?'<tr><th>요법</th><td>'+esc(srx.name)+(state.profile.rxCombo.length?' + '+esc(state.profile.rxCombo.map(function(x){var r=RXDB.byId(x);return r?r.ko:''}).join(', ')):'')+' <span class="muted small">('+esc(cycleTxt(srx))+')</span></td></tr>':'')+(sdev.length?'<tr><th>몸에 달린 것</th><td>'+esc(sdev.map(function(k){return DEV[k].n}).join(', '))+'</td></tr>':'')+(sci?'<tr><th>현재 주기</th><td>'+sci.no+'차 · 시작 '+fmt(sci.start)+'</td></tr><tr><th>다음 항암</th><td>'+(sci.booked?fmt(sci.booked.date)+' (예약)':fmt(sci.next)+' (참고용 예상)')+'</td></tr>':'')+(cds.length?'<tr><th>최근 항암</th><td>'+fmt(cds[cds.length-1])+(cd?' (오늘 '+dLbl(cd)+')':'')+'</td></tr>':'')+(cds.length>1?'<tr><th>이전 항암</th><td>'+cds.slice(-4,-1).reverse().map(fmt).join(', ')+'</td></tr>':'')+'</table></div>';
-  if(state.labs.length)h+='<div class="card"><h3>🩸 최근 혈액검사</h3>'+labTable(state.labs.slice(0,3),false)+'</div>';
-  h+='<div class="card"><h3>🩺 최근 2주 몸 상태</h3>'+(logs.length?'<table><tr><th>체온</th><td'+(temps.some(function(v){return v>=38})?' class="warn"':'')+'>'+(temps.length?'최고 '+Math.max.apply(null,temps).toFixed(1)+'℃ · 최근 '+esc((logs.find(function(l){return SAFETY.temps(l).length;})||{}).temp||'')+'℃ · '+temps.length+'회 측정'+(temps.filter(function(v){return v>=38}).length?' · 38℃ 이상 '+temps.filter(function(v){return v>=38}).length+'회':''):'기록 없음')+'</td></tr>'+
+  if(state.labs.length)h+='<div class="card">'+summaryHeading('note-summary-labs','🩸 최근 혈액검사')+labTable(state.labs.slice(0,3),false)+'</div>';
+  h+='<div class="card">'+summaryHeading('note-summary-health','🩺 최근 2주 몸 상태')+(logs.length?'<table><tr><th>체온</th><td'+(temps.some(function(v){return v>=38})?' class="warn"':'')+'>'+(temps.length?'최고 '+Math.max.apply(null,temps).toFixed(1)+'℃ · 최근 '+esc((logs.find(function(l){return SAFETY.temps(l).length;})||{}).temp||'')+'℃ · '+temps.length+'회 측정'+(temps.filter(function(v){return v>=38}).length?' · 38℃ 이상 '+temps.filter(function(v){return v>=38}).length+'회':''):'기록 없음')+'</td></tr>'+
     '<tr><th>통증</th><td'+(pains.some(function(v){return v>=7})?' class="warn"':'')+'>'+(pains.length?'평균 '+(pains.reduce(function(a,b){return a+b},0)/pains.length).toFixed(1)+' · 최고 '+Math.max.apply(null,pains)+'/10':'기록 없음')+'</td></tr>'+
     '<tr><th>식사량</th><td>'+(meals.length?'평균 '+Math.round(meals.reduce(function(a,b){return a+b},0)/meals.length)+'% (평소 대비)':'기록 없음')+'</td></tr>'+
     '<tr><th>체중</th><td>'+(ws.length?ws[ws.length-1].weight+'kg'+(wchg!==null?' (첫 기록 대비 '+(wchg>0?'+':'')+wchg+'kg)':''):'기록 없음')+'</td></tr>'+
     '<tr><th>마음 온도계</th><td'+(dv&&dv.score>=7?' class="warn"':'')+'>'+(dv?dv.score+'/10 ('+fmt(dv.date)+')':'기록 없음')+'</td></tr>'+
     (flags.length?'<tr><th>주의 기록</th><td class="warn">'+flags.map(function(l){return fmt(l.date)}).join(', ')+'</td></tr>':'')+'</table>':'<div class="empty">최근 2주 기록이 없어요.</div>')+'</div>';
   if(logs.length)h+='<div class="card"><h3>📋 날짜별 기록</h3><table>'+logs.slice(0,10).map(function(l){return '<tr><th>'+fmt(l.date)+'</th><td>'+logLine(l)+'</td></tr>'}).join('')+'</table></div>';
-  h+='<div class="card"><h3>💊 복용 중인 약</h3>'+(act.length?'<table>'+act.map(function(m){var n=0;for(var i=0;i<7;i++){var d=ymd(new Date(Date.now()-i*864e5));if(state.checks[d]&&state.checks[d]['med_'+m.id])n++}return '<tr><th>'+esc(m.name)+'</th><td>'+esc([m.dose,m.schedule].filter(Boolean).join(' · ')||'-')+(n?' <span class="muted small">· 최근 7일 체크 '+n+'일</span>':'')+'</td></tr>'}).join('')+'</table>':'<div class="empty">등록된 약 없음</div>')+'</div>';
-  h+='<div class="card"><h3>❓ 오늘 꼭 물어볼 것</h3>'+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){return '<li style="margin:4px 0">'+(q.priority==='high'?'<b>':'')+esc(q.question)+(q.priority==='high'?'</b>':'')+'</li>'}).join('')+'</ol>':'<div class="empty">적어둔 질문 없음</div>')+'</div>';
+  h+='<div class="card">'+summaryHeading('note-summary-meds','💊 복용 중인 약')+(act.length?'<table>'+act.map(function(m){var n=0;for(var i=0;i<7;i++){var d=ymd(new Date(Date.now()-i*864e5));if(state.checks[d]&&state.checks[d]['med_'+m.id])n++}return '<tr><th>'+esc(m.name)+'</th><td>'+esc([m.dose,m.schedule].filter(Boolean).join(' · ')||'-')+(n?' <span class="muted small">· 최근 7일 체크 '+n+'일</span>':'')+'</td></tr>'}).join('')+'</table>':'<div class="empty">등록된 약 없음</div>')+'</div>';
+  h+='<div class="card">'+summaryHeading('note-summary-questions','❓ 오늘 꼭 물어볼 것')+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){return '<li style="margin:4px 0">'+(q.priority==='high'?'<b>':'')+esc(q.question)+(q.priority==='high'?'</b>':'')+'</li>'}).join('')+'</ol>':'<div class="empty">적어둔 질문 없음</div>')+'</div>';
   h+='<div class="card"><h3>📅 다음 일정</h3>'+(up.length?'<table>'+up.map(function(x){return '<tr><th>'+fmt(x.date)+(x.time?' '+x.time:'')+'</th><td>'+esc(x.title)+'</td></tr>'}).join('')+'</table>':'<div class="empty">예정 일정 없음</div>')+'</div>';
   h+='<p class="note-foot">환자·보호자가 직접 기록한 내용입니다. '+(RXDB?esc(RXDB.NOTICE_SHORT):'진단·처방 판단은 의료진이 합니다.')+'</p>';
   $('#summary').innerHTML=h;
+  summaryNav(logs,qs,act);
 }
 
 /* ═════════ 응급 시트 ═════════ */
