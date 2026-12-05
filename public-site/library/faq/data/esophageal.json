@@ -1846,11 +1846,11 @@
       "evidenceType": "official-source-ai-draft"
     },
     "khepi-quitline": {
-      "title": "금연길라잡이 · 금연상담전화(1544-9030)",
-      "url": "https://www.nosmokeguide.go.kr/helpness/counsel",
-      "organization": "보건복지부·한국건강증진개발원",
+      "title": "국립암센터 · 금연상담전화(1544-9030)",
+      "url": "https://www.ncc.re.kr/main.ncc?uri=manage03",
+      "organization": "국립암센터",
       "checkedAt": "2026-11-17",
-      "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
+      "scope": "금연상담전화 번호, 단계별 금연상담과 무료 프로그램 안내.",
       "evidenceType": "primary-official-medical-source"
     },
     "nhis-cancer-copay-special": {

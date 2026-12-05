@@ -1906,19 +1906,19 @@
       "evidenceType": "primary-official-medical-source"
     },
     "khepi-quitline": {
-      "title": "금연길라잡이 · 금연상담전화(1544-9030)",
-      "url": "https://www.nosmokeguide.go.kr/helpness/counsel",
-      "organization": "보건복지부·한국건강증진개발원",
+      "title": "국립암센터 · 금연상담전화(1544-9030)",
+      "url": "https://www.ncc.re.kr/main.ncc?uri=manage03",
+      "organization": "국립암센터",
       "checkedAt": "2026-11-17",
-      "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
+      "scope": "금연상담전화 번호, 단계별 금연상담과 무료 프로그램 안내.",
       "evidenceType": "primary-official-medical-source"
     },
     "khepi-smoking-clinic": {
-      "title": "금연길라잡이 · 보건소 금연클리닉",
-      "url": "https://www.nosmokeguide.go.kr/helpness/clinic",
-      "organization": "보건복지부·한국건강증진개발원",
+      "title": "한국건강증진개발원 금연두드림 · 보건소 금연클리닉",
+      "url": "https://nosmk.khepi.or.kr/nsk/ntcc/subIndex/66.do",
+      "organization": "한국건강증진개발원 국가금연지원센터",
       "checkedAt": "2026-11-17",
-      "scope": "전국 보건소 금연클리닉: 무료, 6개월 금연상담과 니코틴 보조제(12주) 제공",
+      "scope": "보건소 금연클리닉 이용 방법과 금연상담·보조제 지원 안내.",
       "evidenceType": "primary-official-medical-source"
     },
     "eau-nmibc-2021": {
