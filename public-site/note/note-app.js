@@ -800,7 +800,7 @@ function renderHome(){
     if(state.logs.length>=3&&now-lastB>wk&&!snoozed('backup'))nh='<div class="nudge"><span>📦 '+(lastB?'마지막 확인된 백업 '+Math.floor((now-lastB)/864e5)+'일 전':'확인된 백업이 없어요')+'. 폰을 잃어버려도 기록이 남게 주 1회 백업해 두세요.</span><div class="row"><button class="btn soft sm" onclick="exportData();snooze(\'backup\')">백업 파일 받기</button><button class="btn line sm" onclick="snooze(\'backup\')">다음에</button></div></div>';
     else if(state.logs.length>=3&&(!state.distress[0]||dayDiff(state.distress[0].date,today())>=7)&&!snoozed('mood'))nh='<div class="nudge"><span>💭 이번 주 마음은 어떠세요? 마음 온도계를 기록해 두면 진료 때 함께 이야기할 수 있어요.</span><div class="row"><button class="btn soft sm" onclick="snooze(\'mood\');tab(\'log\');setTimeout(function(){document.getElementById(\'distress\').scrollIntoView({block:\'center\'})},60)">기록하기</button><button class="btn line sm" onclick="snooze(\'mood\')">다음에</button></div></div>';
     nz.innerHTML=nh}
-  var up=upcoming()[0], tl=state.logs.find(function(x){return x.date===today()}), hq=state.questions.filter(function(q){return !q.answer}).length;
+  var up=upcoming()[0], tl=state.logs.find(function(x){return x.date===today()}), hq=state.questions.filter(questionPending).length;
   var tilesEmpty=!up&&!tl&&!hq;$('#tiles').hidden=tilesEmpty;
   $('#tiles').innerHTML=tilesEmpty?'':
    '<button class="tile" onclick="tab(\'plan\')"><small>📅 다음 일정</small><b>'+(up?dday(up.date)+' · '+esc(up.title.slice(0,14)):'없음')+'</b></button>'+
@@ -855,7 +855,7 @@ function renderPlan(){
       (stop.length?'<div class="card"><h3>중단·종료한 약</h3>'+stop.map(medItem).join('')+'</div>':'');
   }else if(planTab==='chemo'){h=renderChemo();
   }else{
-    var w={high:0,mid:1,low:2},qs=state.questions.slice().sort(function(a,b){return (a.answer?1:0)-(b.answer?1:0)||w[a.priority]-w[b.priority]||b.createdAt-a.createdAt});
+    var w={high:0,mid:1,low:2},qs=state.questions.slice().sort(function(a,b){return (questionPending(a)?0:1)-(questionPending(b)?0:1)||w[a.priority]-w[b.priority]||b.createdAt-a.createdAt});
     h='<div class="card"><h3>진료 때 물어볼 것</h3>'+(qs.length?qs.map(qItem).join(''):'<div class="empty">아직 없어요. 떠오를 때 바로 적어 두세요.</div>')+
       '<form class="addline" onsubmit="addQ(event)"><input name="t" placeholder="예) 항암 중 운동해도 되나요?" required><button class="btn primary sm">추가</button></form></div>';
   }
@@ -907,7 +907,8 @@ window.startStep=function(i){var p=state.profile,id=p.rxPlan[i];if(!id)return;if
 window.addNextChemo=function(){var ci=cycleInfo();if(!ci)return;state.roadmap.push({id:uid(),date:ci.next,time:'',type:'치료',title:(isInj(ci.rx)?'호르몬 주사 ':'항암 ')+ci.nextNo+'차'+(ci.nextDay>1?' '+ci.nextDay+'일째':'')+' (예상)',memo:'병원 예약 확인 필요',status:'planned',createdAt:Date.now()});save();toast('다음 항암 예상일을 일정에 넣었어요')};
 function schedItem(x){var done=x.status==='done';return '<div class="item'+(done?' done':'')+'"><div class="row between"><span class="pill '+(done?'gray':x.type==='치료'?'red':x.type==='검사'?'amber':'')+'">'+esc(x.type||'일정')+' · '+(done?'완료':dday(x.date))+'</span><span class="row" style="gap:6px"><button class="btn soft sm" onclick="toggleSched(\''+x.id+'\')">'+(done?'되살리기':'완료')+'</button><button class="btn line sm" onclick="delItem(\'roadmap\',\''+x.id+'\')">삭제</button></span></div><h4>'+esc(x.title)+'</h4><div class="meta">'+fmt(x.date)+(x.time?' '+x.time:'')+(x.memo?' · '+esc(x.memo):'')+'</div></div>'}
 function medItem(m){var on=m.active==='yes';return '<div class="item"><div class="row between"><span class="pill '+(on?'green':'gray')+'">'+esc(m.type||'약')+' · '+(on?'복용 중':'중단')+'</span><span class="row" style="gap:6px"><button class="btn soft sm" onclick="toggleMed(\''+m.id+'\')">'+(on?'중단':'다시 복용')+'</button><button class="btn line sm" onclick="delItem(\'meds\',\''+m.id+'\')">삭제</button></span></div><h4>'+esc(m.name)+' '+esc(m.dose||'')+'</h4><div class="meta">'+esc(m.schedule||'복용 시간 미입력')+(m.memo?' · '+esc(m.memo):'')+'</div></div>'}
-function qItem(q){return '<div class="item'+(q.answer?' done':'')+'"><div class="row between"><span class="pill '+(q.priority==='high'?'red':q.answer?'green':'')+'">'+(q.answer?'답변 받음':q.priority==='high'?'꼭 질문':'질문')+'</span><span class="row" style="gap:6px">'+(q.priority!=='high'&&!q.answer?'<button class="btn soft sm" onclick="starQ(\''+q.id+'\')">★ 꼭</button>':'')+'<button class="btn line sm" onclick="delItem(\'questions\',\''+q.id+'\')">삭제</button></span></div><h4 style="text-decoration:none;color:inherit">'+esc(q.question)+'</h4>'+
+function questionPending(q){return !q.answer||q.followUp===true}
+function qItem(q){return '<div class="item'+(questionPending(q)?'':' done')+'"><div class="row between"><span class="pill '+(q.priority==='high'?'red':questionPending(q)?'':'green')+'">'+(q.answer&&q.followUp===true?'다시 물어볼 질문':q.answer?'답변 받음':q.priority==='high'?'꼭 질문':'질문')+'</span><span class="row" style="gap:6px">'+(q.priority!=='high'&&!q.answer?'<button class="btn soft sm" onclick="starQ(\''+q.id+'\')">★ 꼭</button>':'')+'<button class="btn line sm" onclick="delItem(\'questions\',\''+q.id+'\')">삭제</button></span></div><h4 style="text-decoration:none;color:inherit">'+esc(q.question)+'</h4>'+
   '<div class="addline" style="margin-top:6px"><input placeholder="들은 답변 메모" value="'+esc(q.answer||'')+'" onchange="answerQ(\''+q.id+'\',this.value)"><span></span></div></div>'}
 window.addSched=function(e){e.preventDefault();var f=e.target;state.roadmap.push({id:uid(),date:f.date.value,time:'',type:/항암|방사선|수술|주사/.test(f.title.value)?'치료':/CT|MRI|PET|검사|채혈|내시경/i.test(f.title.value)?'검사':'일정',title:f.title.value.trim(),memo:'',status:'planned',createdAt:Date.now()});save();toast('일정을 추가했어요')};
 window.addMed=function(e){e.preventDefault();var v=e.target.t.value.trim();var o=interpret('약: '+v);if(!o.saved.length){state.meds.unshift({id:uid(),name:v,dose:'',schedule:'',purpose:'',type:'기타',active:'yes',memo:today()+' 시작',createdAt:Date.now()})}save();toast('약을 추가했어요')};
@@ -915,7 +916,7 @@ window.addQ=function(e){e.preventDefault();state.questions.unshift({id:uid(),que
 window.toggleSched=function(id){var x=state.roadmap.find(function(r){return r.id===id});if(x){x.status=x.status==='done'?'planned':'done';save()}};
 window.toggleMed=function(id){var x=state.meds.find(function(r){return r.id===id});if(x){x.active=x.active==='yes'?'no':'yes';x.memo=[x.memo,today()+(x.active==='yes'?' 재개':' 중단')].filter(Boolean).join(' · ');save()}};
 window.starQ=function(id){var x=state.questions.find(function(r){return r.id===id});if(x){x.priority='high';save()}};
-window.answerQ=function(id,v){var x=state.questions.find(function(r){return r.id===id});if(x){x.answer=v.trim();save();toast('답변을 저장했어요')}};
+window.answerQ=function(id,v){var x=state.questions.find(function(r){return r.id===id});if(x){x.answer=v.trim();if(!x.answer)delete x.followUp;save();toast('답변을 저장했어요')}};
 window.delItem=function(type,id){if(!confirm('삭제할까요?'))return;state[type]=state[type].filter(function(x){return x.id!==id});save()};
 
 function renderLog(){
@@ -961,7 +962,7 @@ function summaryHeading(id,title){
 }
 function summaryNav(logs,qs,act){
   var targets=[
-    ['note-summary-questions','진료 때 물어볼 질문',qs.length?'답을 적지 않은 질문 '+qs.length+'개':(state.questions.some(function(q){return q.answer})?'답변 메모 확인':'적어둔 질문 없음'),true],
+    ['note-summary-questions','진료 때 물어볼 질문',qs.length?(qs.some(function(q){return q.followUp===true})?'물어볼 질문 ':'답을 적지 않은 질문 ')+qs.length+'개':(state.questions.some(function(q){return q.answer})?'답변 메모 확인':'적어둔 질문 없음'),true],
     ['note-summary-health','최근 몸 상태',logs.length?'최근 '+fmt(logs[0].date):'최근 기록 없음',true],
     ['note-summary-labs','혈액검사',state.labs.length?'최근 '+fmt(state.labs[0].date):'검사 기록 없음',state.labs.length>0],
     ['note-summary-meds','복용 중인 약',act.length?'등록된 약 '+act.length+'개':'등록된 약 없음',true]
@@ -1028,8 +1029,20 @@ function focusSummaryTarget(target){
     else if(form.hidden)reveal();else hide(true);
   });
   $('#summary').addEventListener('click',function(e){
-    var b=e.target.closest('button[data-summary-question-edit],button[data-summary-answer-edit]');if(!b)return;
+    var b=e.target.closest('button[data-summary-question-edit],button[data-summary-answer-edit],button[data-summary-followup]');if(!b)return;
     var row=b.closest('[data-summary-question-id]'),nextMode=b.hasAttribute('data-summary-answer-edit')?'answer':'edit';
+    if(b.hasAttribute('data-summary-followup')){
+      var follow=row&&state.questions.find(function(x){return x.id===row.dataset.summaryQuestionId&&x.answer});
+      if(!follow)return;
+      var id=follow.id,adding=follow.followUp!==true;
+      if(adding)follow.followUp=true;else delete follow.followUp;
+      try{save()}catch(e){if(!form.hidden)field.focus();else{var current=rowFor(id);if(current)focusSummaryTarget(current)}return}
+      if(!adding){var history=$('#note-summary-answers');if(history)history.open=true}
+      var receipt=adding?'다음 진료 질문에 다시 올렸어요.':'다시 묻기 표시를 해제했어요.';
+      $('#note-visit-question-saved').textContent=receipt;toast(receipt);
+      if(!form.hidden)field.focus();else{var next=rowFor(id);if(next)focusSummaryTarget(next)}
+      return;
+    }
     var q=row&&state.questions.find(function(x){return x.id===row.dataset.summaryQuestionId&&(nextMode==='answer'||!x.answer)});
     if(!q)return;
     if(editing&&q.id===editing.id&&mode===nextMode){reveal();return}
@@ -1062,7 +1075,11 @@ function focusSummaryTarget(target){
       errorText((answering?'답변을':'질문을')+' 저장하지 못했어요. 이 화면에 입력한 내용은 남아 있어요.');return;
     }
     setMode(null);hide(false);
-    if(answering){var history=$('#note-summary-answers');if(history)history.open=true}
+    if(answering){
+      var target=rowFor(id),history=$('#note-summary-answers'),previous=target&&target.querySelector('.note-followup-answer');
+      if(history&&target&&history.contains(target))history.open=true;
+      if(previous)previous.open=true;
+    }
     var receipt=answering?'답변 메모를 저장했어요.':id?'수정한 질문을 저장했어요.':'질문을 저장했어요.';
     $('#note-visit-question-saved').textContent=receipt;toast(receipt);
     focusSummaryTarget((id&&rowFor(id))||$('#note-summary-questions'));
@@ -1077,8 +1094,8 @@ function renderSummary(){
   var ws=state.logs.filter(function(l){return l.weight}).sort(function(a,b){return a.date.localeCompare(b.date)});
   var wchg=ws.length>=2?(+ws[ws.length-1].weight-+ws[0].weight).toFixed(1):null;
   var existingHistory=$('#note-summary-answers'),historyOpen=existingHistory&&existingHistory.open;
-  var answered=state.questions.filter(function(q){return q.answer});
-  var qs=state.questions.filter(function(q){return !q.answer}).sort(function(a,b){return (a.priority==='high'?0:1)-(b.priority==='high'?0:1)});
+  var answered=state.questions.filter(function(q){return q.answer&&!questionPending(q)});
+  var qs=state.questions.filter(questionPending).sort(function(a,b){return (a.priority==='high'?0:1)-(b.priority==='high'?0:1)});
   var dv=state.distress[0];
   var flags=logs.filter(isWarn);
   var h='<div class="card sumhead"><div class="row between" style="align-items:flex-start"><div><div style="font-size:1.25em;font-weight:900">'+esc(p.name||'이름 미입력')+'</div><div class="muted small">'+esc([p.cancer,p.stage].filter(Boolean).join(' · ')||'암종·병기 미입력')+' · '+esc(p.treatment||'현재 치료 미입력')+'</div><div class="muted small">'+esc(p.hospital||'')+(p.biomarkers?' · '+esc(p.biomarkers):'')+'</div></div><div class="small muted" style="text-align:right">작성 '+fmt(today())+'<br>ApuDa 암환자 노트</div></div></div>';
@@ -1094,8 +1111,22 @@ function renderSummary(){
     (flags.length?'<tr><th>주의 기록</th><td class="warn">'+flags.map(function(l){return fmt(l.date)}).join(', ')+'</td></tr>':'')+'</table>':'<div class="empty">최근 2주 기록이 없어요.</div>')+'</div>';
   if(logs.length)h+='<div class="card"><h3>📋 날짜별 기록</h3><table>'+logs.slice(0,10).map(function(l){return '<tr><th>'+fmt(l.date)+'</th><td>'+logLine(l)+'</td></tr>'}).join('')+'</table></div>';
   h+='<div class="card">'+summaryHeading('note-summary-meds','💊 복용 중인 약')+(act.length?'<table>'+act.map(function(m){var n=0;for(var i=0;i<7;i++){var d=ymd(new Date(Date.now()-i*864e5));if(state.checks[d]&&state.checks[d]['med_'+m.id])n++}return '<tr><th>'+esc(m.name)+'</th><td>'+esc([m.dose,m.schedule].filter(Boolean).join(' · ')||'-')+(n?' <span class="muted small">· 최근 7일 체크 '+n+'일</span>':'')+'</td></tr>'}).join('')+'</table>':'<div class="empty">등록된 약 없음</div>')+'</div>';
-  h+='<div class="card">'+summaryHeading('note-summary-questions','❓ 오늘 꼭 물어볼 것')+'<p id="note-visit-question-saved" class="noprint note-visit-question-saved" role="status"></p>'+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){return '<li class="note-summary-question" tabindex="-1" data-summary-question-id="'+esc(q.id)+'" style="margin:4px 0">'+(q.priority==='high'?'<b>':'')+esc(q.question)+(q.priority==='high'?'</b>':'')+'<span class="note-summary-question-tools noprint">'+(q.priority==='high'?'<span class="note-question-important">중요</span>':'')+'<button type="button" class="btn line sm" data-summary-question-edit aria-controls="note-visit-question-form" aria-label="질문 수정: '+esc(q.question)+'">수정</button><button type="button" class="btn line sm" data-summary-answer-edit aria-controls="note-visit-question-form" aria-label="답변 적기: '+esc(q.question)+'">답변 적기</button></span></li>'}).join('')+'</ol>':'<div class="empty">'+(answered.length?'답변을 기다리는 질문 없음':'적어둔 질문 없음')+'</div>')+(answered.length?'<details id="note-summary-answers" class="note-summary-answers noprint"'+(historyOpen?' open':'')+'><summary>답변을 적은 질문 '+answered.length+'개</summary><ul>'+answered.map(function(q){
-    return '<li class="note-summary-question" tabindex="-1" data-summary-question-id="'+esc(q.id)+'"><b>'+esc(q.question)+'</b><p class="note-summary-answer-text">'+esc(q.answer)+'</p><div class="note-summary-question-tools"><button type="button" class="btn line sm" data-summary-answer-edit aria-controls="note-visit-question-form" aria-label="답변 메모 수정: '+esc(q.question)+'">답변 메모 수정</button></div></li>';
+  function qAction(q,attr,title,controls){
+    return '<button type="button" class="btn line sm" '+attr+(controls?' aria-controls="note-visit-question-form"':'')+' aria-label="'+title+': '+esc(q.question)+'">'+title+'</button>';
+  }
+  function qRow(q,contents){
+    return '<li class="note-summary-question" tabindex="-1" data-summary-question-id="'+esc(q.id)+'" style="margin:4px 0">'+contents+'</li>';
+  }
+  h+='<div class="card">'+summaryHeading('note-summary-questions','❓ 오늘 꼭 물어볼 것')+'<p id="note-visit-question-saved" class="noprint note-visit-question-saved" role="status"></p>'+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){
+    var high=q.priority==='high',body=(high?'<b>':'')+esc(q.question)+(high?'</b>':'');
+    if(q.answer&&q.followUp===true){
+      body+='<div class="noprint"><div class="note-summary-question-tools">'+(high?'<span class="note-question-important">중요</span>':'')+'<span class="note-question-important">다시 물어볼 질문</span>'+qAction(q,'data-summary-followup','다시 묻기 해제',false)+'</div><details class="note-followup-answer"><summary>이전 답변 메모 보기</summary><p class="note-summary-answer-text">'+esc(q.answer)+'</p>'+qAction(q,'data-summary-answer-edit','답변 메모 수정',true)+'</details></div>';
+    }else{
+      body+='<div class="note-summary-question-tools noprint">'+(high?'<span class="note-question-important">중요</span>':'')+qAction(q,'data-summary-question-edit','수정',true)+qAction(q,'data-summary-answer-edit','답변 적기',true)+'</div>';
+    }
+    return qRow(q,body);
+  }).join('')+'</ol>':'<div class="empty">'+(answered.length?'답변을 기다리는 질문 없음':'적어둔 질문 없음')+'</div>')+(answered.length?'<details id="note-summary-answers" class="note-summary-answers noprint"'+(historyOpen?' open':'')+'><summary>답변을 적은 질문 '+answered.length+'개</summary><ul>'+answered.map(function(q){
+    return qRow(q,'<b>'+esc(q.question)+'</b><p class="note-summary-answer-text">'+esc(q.answer)+'</p><div class="note-summary-question-tools">'+qAction(q,'data-summary-answer-edit','답변 메모 수정',true)+qAction(q,'data-summary-followup','다음 진료에 다시 묻기',false)+'</div>');
   }).join('')+'</ul></details>':'')+'</div>';
   h+='<div class="card"><h3>📅 다음 일정</h3>'+(up.length?'<table>'+up.map(function(x){return '<tr><th>'+fmt(x.date)+(x.time?' '+x.time:'')+'</th><td>'+esc(x.title)+'</td></tr>'}).join('')+'</table>':'<div class="empty">예정 일정 없음</div>')+'</div>';
   h+='<p class="note-foot">환자·보호자가 직접 기록한 내용입니다. '+(RXDB?esc(RXDB.NOTICE_SHORT):'진단·처방 판단은 의료진이 합니다.')+'</p>';
