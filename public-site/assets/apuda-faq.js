@@ -111,6 +111,13 @@
     return;
   }
   document.getElementById('title').textContent = book.name + ' FAQ';
+  var questionsHeading = document.getElementById('faq-questions');
+  var jumpToQuestions = document.querySelector('.faq-jump');
+  if (questionsHeading) {
+    questionsHeading.textContent = book.name + ' 질문 찾아보기';
+    questionsHeading.hidden = false;
+  }
+  if (jumpToQuestions) jumpToQuestions.hidden = false;
   if (global.ApuDaCancerVideos) document.getElementById('cancerVideos').innerHTML = global.ApuDaCancerVideos.html(book.slug, { heading: 2 });
   groupRoot.addEventListener('click', function (event) {
     var button = event.target.closest('button'); if (!button) return;
