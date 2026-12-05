@@ -63,7 +63,7 @@
     }
     var expanded = words.length > 0 && filtered.length <= 5;
     root.innerHTML = filtered.map(function (item) {
-      return '<article class="q' + (expanded ? ' on' : '') + '" id="q' + item.n + '"><button type="button" aria-expanded="' + (expanded ? 'true' : 'false') + '" aria-controls="answer' + item.n + '"><span class="num">' + item.n + '</span><span class="qt">' + highlight(item.q) + '</span><span class="chev" aria-hidden="true">›</span></button><div class="answer" id="answer' + item.n + '">' + highlight(item.a) + reviewInfo(item) + '</div></article>';
+      return '<article class="q' + (expanded ? ' on' : '') + '" id="q' + item.n + '"><button type="button" aria-expanded="' + (expanded ? 'true' : 'false') + '" aria-controls="answer' + item.n + '"><span class="num">' + item.n + '</span><span class="qt">' + highlight(item.q) + '</span><span class="chev" aria-hidden="true">›</span></button><div class="answer" id="answer' + item.n + '">' + highlight(item.a) + reviewInfo(item) + '<button type="button" class="faq-answer-close" aria-controls="answer' + item.n + '">답변 닫고 질문으로 돌아가기 ↑</button></div></article>';
     }).join('');
   }
   function renderGroups() {
@@ -126,13 +126,27 @@
     draw();
   });
   query.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { term = query.value.trim(); draw(); }, 120); });
+  function closeAnswer(article, returnToQuestion) {
+    var heading = article.querySelector(':scope > button');
+    article.classList.remove('on');
+    heading.setAttribute('aria-expanded', 'false');
+    if (history.replaceState && location.hash === '#' + article.id) history.replaceState(null, '', location.pathname + location.search);
+    if (returnToQuestion) {
+      heading.focus({ preventScroll: true });
+      article.scrollIntoView({ block: 'start' });
+    }
+  }
   root.addEventListener('click', function (event) {
     if (event.target.id === 'resetBtn') { reset(); return; }
     if (event.target.id === 'retryFaq') { location.reload(); return; }
+    var close = event.target.closest('.faq-answer-close');
+    if (close) { closeAnswer(close.closest('.q'), true); return; }
     var button = event.target.closest('.q > button'); if (!button) return;
     var article = button.parentNode;
-    article.classList.toggle('on'); button.setAttribute('aria-expanded', String(article.classList.contains('on')));
-    if (article.classList.contains('on') && history.replaceState) history.replaceState(null, '', '#' + article.id);
+    if (article.classList.contains('on')) { closeAnswer(article, false); return; }
+    article.classList.add('on');
+    button.setAttribute('aria-expanded', 'true');
+    if (history.replaceState) history.replaceState(null, '', '#' + article.id);
   });
   fetch('./data/' + book.slug + '.json', { cache: 'no-store' }).then(function (response) {
     if (!response.ok) throw new Error('faq-unavailable'); return response.json();
