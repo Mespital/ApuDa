@@ -39,3 +39,9 @@
   .avd-alternates{padding:8px 14px}
   .avd-alternates a{flex:1 1 135px;text-align:center;padding-inline:8px;font-size:14px}
 }
+
+.avd-episode-picker{display:flex;flex-direction:column;gap:4px;width:100%;min-width:0;font-size:14px;font-weight:750}
+.avd-episode-select{min-height:44px;width:100%;max-width:100%;min-width:0;padding:6px 8px;border:1px solid #cddbeb;border-radius:12px;background:#fff;color:#18334f}
+.apuda-video-episodes{margin-top:10px}.apuda-video-episodes summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:750;color:#174a74}
+.avd-stage[hidden],.avd-expand[hidden]{display:none!important}
+.avd-dialog.avd-external-only{display:block}
