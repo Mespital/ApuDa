@@ -2,7 +2,7 @@
   'use strict';
   if (global.ApuDaVideoDialog) return;
   var current = null, serial = 0, apiPromise = null, cache = {};
-  var names = {breast:'유방암',lung:'폐암',stomach:'위암',colorectal:'대장암',thyroid:'갑상선암',kidney:'신장암',prostate:'전립선암',pancreas:'췌장암',biliary:'담도암',liver:'간암',lymphoma:'림프종',cervical:'자궁경부암',ovarian:'난소암',esophageal:'식도암',bladder:'방광암',sarcoma:'연부조직육종',melanoma:'흑색종'};
+  var names = {breast:'유방암',lung:'폐암',stomach:'위암',colorectal:'대장암',thyroid:'갑상선암',kidney:'신장암',prostate:'전립선암',pancreas:'췌장암',biliary:'담도암',liver:'간암',lymphoma:'림프종',cervical:'자궁경부암',ovarian:'난소암',esophageal:'식도암',bladder:'방광암',sarcoma:'연부조직육종',melanoma:'흑색종',brain:'교모세포종',myeloma:'다발골수종',aml:'급성골수성백혈병(AML)',all:'급성림프모구백혈병(ALL)'};
   function el(tag, cls, text) { var n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n; }
   function link(label, href, cls) { var a=el('a',cls||'avd-resource',label);a.href=href;return a; }
   function event(opened) { global.dispatchEvent(new CustomEvent('apuda:video-state',{detail:{open:opened}})); }
@@ -24,6 +24,26 @@
     if(current.player){try{current.player.destroy();}catch(ignore){}current.player=null;}
     current.playerBox.replaceChildren();
   }
+  function renderVideoChoices(session, videos, id) {
+    session.choices.replaceChildren();
+    if(videos.some(function(v){return v.short;})){
+      var label=el('label','avd-episode-picker','영상 선택');
+      var select=el('select','avd-episode-select');select.id='avdEpisode';label.htmlFor=select.id;
+      [false,true].forEach(function(isShort){
+        var list=videos.filter(function(v){return !!v.short===isShort;});if(!list.length)return;
+        var group=el('optgroup');group.label=isShort?'짧은 영상':'통합편·관련 영상';
+        list.forEach(function(v){var option=el('option','',v.name);option.value=v.id;group.appendChild(option);});
+        select.appendChild(group);
+      });
+      select.value=id;
+      select.addEventListener('change',function(){loadVideo(session.slug,select.value);var next=session.choices.querySelector('select');if(next)next.focus({preventScroll:true});});
+      label.appendChild(select);session.choices.appendChild(label);return;
+    }
+    videos.forEach(function(v){
+      var button=el('button','avd-choice',v.name+' 영상');button.type='button';button.setAttribute('aria-pressed',String(v.id===id));
+      button.addEventListener('click',function(){loadVideo(session.slug,v.id);});session.choices.appendChild(button);
+    });
+  }
   function loadVideo(slug, id) {
     if(!current)return;
     var videos=global.ApuDaCancerVideos.items(slug);if(!videos.length)return;
@@ -32,18 +52,25 @@
     session.slug=slug;session.id=id;
     session.title.textContent=names[slug]+' 영상과 안내';
     session.select.value=slug;
-    session.choices.replaceChildren();
-    global.ApuDaCancerVideos.items(slug).forEach(function(v){var b=el('button','avd-choice',v.name+' 영상');b.type='button';b.setAttribute('aria-pressed',String(v.id===id));b.addEventListener('click',function(){loadVideo(slug,v.id);});session.choices.appendChild(b);});
-    var iframe=el('iframe');iframe.id='apudaVideoFrame';iframe.title=names[slug]+' · ApuDa YouTube 영상';
-    iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&playsinline=1&rel=0&enablejsapi=1&fs=1&hl=ko&cc_load_policy=1&cc_lang_pref=ko&origin='+encodeURIComponent(location.origin);
-    iframe.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';iframe.allowFullscreen=true;
-    iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');session.playerBox.appendChild(iframe);
-    session.status.textContent='영상이 준비되면 재생 버튼을 눌러 주세요. 아래에서 유튜브나 글 자료를 바로 열 수 있어요.';
+    renderVideoChoices(session,videos,id);
+    var externalOnly=videos.some(function(video){return video.id===id&&video.externalOnly;});
     session.fallback.hidden=true;session.external.href='https://www.youtube.com/watch?v='+id;session.readInstead.href='/library/faq/?cancer='+slug+'#faq-questions';
-    session.readyTimer=setTimeout(function(){if(current!==session||token!==serial)return;session.status.textContent='영상을 준비하지 못했어요. 다시 불러오거나 아래의 책자와 FAQ를 먼저 읽어 보세요.';session.fallback.hidden=false;},18000);
-    api().then(function(YT){if(current!==session||token!==serial)return;
-      session.player=new YT.Player(iframe,{events:{onReady:function(){clearTimeout(session.readyTimer);session.readyTimer=null;if(current===session&&token===serial)session.status.textContent='재생 버튼으로 시청을 시작하세요. 아래에는 같은 암종의 책자와 FAQ가 있어요.';},onStateChange:function(e){if(current!==session||token!==serial)return;clearTimeout(session.readyTimer);session.readyTimer=null;clearTimeout(session.bufferTimer);session.bufferTimer=null;if(e.data===1){session.status.textContent='시청 중에도 아래에서 같은 암종의 책자와 FAQ를 확인할 수 있어요.';session.fallback.hidden=true;}else if(e.data===3){session.bufferTimer=setTimeout(function(){if(current!==session||token!==serial)return;session.status.textContent='영상 준비가 지연되고 있어요. 잠시 기다리거나 아래에서 다시 불러오기를 선택하세요. 책자와 FAQ는 계속 볼 수 있어요.';session.fallback.hidden=false;},15000);}},onError:function(e){if(current!==session||token!==serial)return;clearTimeout(session.readyTimer);session.readyTimer=null;clearTimeout(session.bufferTimer);session.bufferTimer=null;session.status.textContent=(e.data===101||e.data===150)?'게시자 설정으로 이 영상의 사이트 내 재생이 제한돼 있어요.':'영상을 불러오지 못했어요. 아래 자료는 계속 볼 수 있어요.';session.fallback.hidden=false;}}});
-    }).catch(function(){if(current===session&&token===serial){clearTimeout(session.readyTimer);session.readyTimer=null;session.status.textContent='재생되지 않으면 다시 불러오기를 눌러 주세요. 아래 자료도 함께 이용할 수 있어요.';session.fallback.hidden=false;}});
+    session.playerBox.parentNode.hidden=externalOnly;
+    session.expand.hidden=externalOnly;
+    session.playerBox.closest('.avd-dialog').classList.toggle('avd-external-only',externalOnly);
+    if(externalOnly){
+      session.status.textContent='이 영상은 YouTube에서 열 수 있어요. 같은 암종의 책자와 FAQ는 아래에서 읽을 수 있습니다.';
+    }else{
+      var iframe=el('iframe');iframe.id='apudaVideoFrame';iframe.title=names[slug]+' · ApuDa YouTube 영상';
+      iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&playsinline=1&rel=0&enablejsapi=1&fs=1&hl=ko&cc_load_policy=1&cc_lang_pref=ko&origin='+encodeURIComponent(location.origin);
+      iframe.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';iframe.allowFullscreen=true;
+      iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');session.playerBox.appendChild(iframe);
+      session.status.textContent='영상이 준비되면 재생 버튼을 눌러 주세요. 아래에서 유튜브나 글 자료를 바로 열 수 있어요.';
+      session.readyTimer=setTimeout(function(){if(current!==session||token!==serial)return;session.status.textContent='영상을 준비하지 못했어요. 다시 불러오거나 아래의 책자와 FAQ를 먼저 읽어 보세요.';session.fallback.hidden=false;},18000);
+      api().then(function(YT){if(current!==session||token!==serial)return;
+        session.player=new YT.Player(iframe,{events:{onReady:function(){clearTimeout(session.readyTimer);session.readyTimer=null;if(current===session&&token===serial)session.status.textContent='재생 버튼으로 시청을 시작하세요. 아래에는 같은 암종의 책자와 FAQ가 있어요.';},onStateChange:function(e){if(current!==session||token!==serial)return;clearTimeout(session.readyTimer);session.readyTimer=null;clearTimeout(session.bufferTimer);session.bufferTimer=null;if(e.data===1){session.status.textContent='시청 중에도 아래에서 같은 암종의 책자와 FAQ를 확인할 수 있어요.';session.fallback.hidden=true;}else if(e.data===3){session.bufferTimer=setTimeout(function(){if(current!==session||token!==serial)return;session.status.textContent='영상 준비가 지연되고 있어요. 잠시 기다리거나 아래에서 다시 불러오기를 선택하세요. 책자와 FAQ는 계속 볼 수 있어요.';session.fallback.hidden=false;},15000);}},onError:function(e){if(current!==session||token!==serial)return;clearTimeout(session.readyTimer);session.readyTimer=null;clearTimeout(session.bufferTimer);session.bufferTimer=null;session.status.textContent=(e.data===101||e.data===150)?'게시자 설정으로 이 영상의 사이트 내 재생이 제한돼 있어요.':'영상을 불러오지 못했어요. 아래 자료는 계속 볼 수 있어요.';session.fallback.hidden=false;}}});
+      }).catch(function(){if(current===session&&token===serial){clearTimeout(session.readyTimer);session.readyTimer=null;session.status.textContent='재생되지 않으면 다시 불러오기를 눌러 주세요. 아래 자료도 함께 이용할 수 있어요.';session.fallback.hidden=false;}});
+    }
     loadResources(session,slug);
     if(history.state&&history.state.apudaVideoDialog)history.replaceState(Object.assign({},history.state,{apudaVideoDialog:{slug:slug,id:id}}),'',location.href);
   }
@@ -53,11 +80,13 @@
     var base='/library/';session.resources.replaceChildren();
     var intro=el('section','avd-section');intro.appendChild(el('span','avd-eyebrow','ApuDa에서 함께 읽기'));intro.appendChild(el('h3','',names[slug]+' 기본 안내'));
     intro.appendChild(el('p','','진단 첫 30일의 확인할 내용과 진료실에서 물어볼 질문을 차근차근 살펴보세요.'));
+    if(slug==='brain')intro.appendChild(el('p','avd-muted','영상은 교모세포종을 다룹니다. 아래 책자와 FAQ는 교모세포종을 포함한 성인 악성 뇌종양 안내입니다.'));
+    if(slug==='sarcoma')intro.appendChild(el('p','avd-muted','육종 영상과 함께 제공하는 책자와 FAQ는 연부조직육종 안내입니다.'));
     if(slug==='biliary')intro.appendChild(el('p','avd-muted','영상은 담관암을 다룹니다. 아래 자료는 담도암 안내입니다.'));
     intro.appendChild(el('p','avd-muted','자막이 제공되는 영상은 CC 버튼에서 한국어 자막을 선택할 수 있어요. 아래 FAQ는 같은 암종의 글 자료이며 영상의 대본은 아니에요.'));
     intro.appendChild(link('영상 대신 글로 읽기',base+'faq/?cancer='+slug+'#faq-questions'));
     session.resources.appendChild(intro);
-    var guide=global.ApuDaFirst30Catalog&&global.ApuDaFirst30Catalog.get(slug);var hasMini=!!(guide&&guide.hasMini);var volume=Object.keys(names).indexOf(slug)+1;var guideHref=guide?guide.href:base+'first30/books/'+String(volume).padStart(2,'0');
+    var guide=global.ApuDaFirst30Catalog&&global.ApuDaFirst30Catalog.get(slug);var hasMini=!!(guide&&guide.hasMini);var volume=({brain:23,myeloma:24,aml:25,all:26})[slug]||Object.keys(names).indexOf(slug)+1;var guideHref=guide?guide.href:base+'first30/books/'+String(volume).padStart(2,'0');
     var book=el('section','avd-book');var cover=el('img');cover.src=guide?guide.cover:'/assets/books/first30/'+slug+'.webp?v=20261102-popup30';cover.alt=names[slug]+' 진단 첫 30일 무료 안내서 표지';cover.loading='lazy';cover.width=120;cover.height=200;book.appendChild(cover);
     var copy=el('div');copy.appendChild(el('span','avd-eyebrow','첫 진단을 위한 핵심 안내서'));copy.appendChild(el('h3','',names[slug]+' 진단 첫 30일'));
     copy.appendChild(el('p','avd-muted',hasMini?'웹에서 앞부분을 읽고, 전체 MINI PDF도 코드 입력 없이 무료로 받을 수 있어요.':'핵심안내서는 무료로 바로 읽을 수 있어요. MINI 책자는 현재 준비 중입니다.'));
@@ -98,7 +127,7 @@
     var readInstead=link('같은 암종 FAQ 읽기','','avd-secondary');alternatives.appendChild(readInstead);dialog.appendChild(alternatives);
     var fallback=el('div','avd-fallback');fallback.hidden=true;var retry=el('button','avd-secondary','다시 불러오기');retry.type='button';retry.addEventListener('click',function(){if(current)loadVideo(current.slug,current.id);});fallback.appendChild(retry);dialog.appendChild(fallback);
     var resources=el('div','avd-resources');dialog.appendChild(resources);root.appendChild(dialog);
-    current={root:root,title:heading,select:select,choices:choices,playerBox:box,status:status,fallback:fallback,external:external,readInstead:readInstead,resources:resources,player:null,resourceToken:0,opener:trigger||document.activeElement,overflow:document.documentElement.style.overflow,inert:[]};
+    current={root:root,title:heading,select:select,choices:choices,expand:expand,playerBox:box,status:status,fallback:fallback,external:external,readInstead:readInstead,resources:resources,player:null,resourceToken:0,opener:trigger||document.activeElement,overflow:document.documentElement.style.overflow,inert:[]};
     Array.from(document.body.children).forEach(function(node){if(node.tagName==='SCRIPT'||node.tagName==='STYLE')return;current.inert.push({node:node,value:node.inert});node.inert=true;});
     document.body.appendChild(root);document.body.classList.add('apuda-video-open');document.documentElement.style.overflow='hidden';
     select.addEventListener('change',function(){loadVideo(select.value,null);});
