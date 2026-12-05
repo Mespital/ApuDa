@@ -1147,6 +1147,7 @@ var renderPrintQuestions=(function(){
   };
 })();
 function renderSummary(){
+  var receipt=$('#note-visit-question-saved');if(receipt)receipt.textContent='';
   var p=state.profile,up=upcoming().slice(0,4),act=state.meds.filter(function(m){return m.active==='yes'});
   var since=new Date();since.setDate(since.getDate()-14);var s14=ymd(since);
   var logs=state.logs.filter(function(l){return l.date>=s14}).sort(function(a,b){return b.date.localeCompare(a.date)});
@@ -1178,7 +1179,7 @@ function renderSummary(){
   function qRow(q,contents){
     return '<li class="note-summary-question" tabindex="-1" data-summary-question-id="'+esc(q.id)+'" style="margin:4px 0">'+contents+'</li>';
   }
-  h+='<div class="card">'+summaryHeading('note-summary-questions','❓ 오늘 꼭 물어볼 것')+'<p id="note-visit-question-saved" class="noprint note-visit-question-saved" role="status"></p>'+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){
+  h+='<div class="card">'+summaryHeading('note-summary-questions','❓ 오늘 꼭 물어볼 것')+''+(qs.length?'<ol style="margin:0;padding-left:20px">'+qs.map(function(q){
     var high=q.priority==='high',body=(high?'<b>':'')+esc(q.question)+(high?'</b>':'');
     if(q.answer&&q.followUp===true){
       body+='<div class="noprint"><div class="note-summary-question-tools">'+(high?'<span class="note-question-important">중요</span>':'')+'<span class="note-question-important">다시 물어볼 질문</span>'+qAction(q,'data-summary-followup','다시 묻기 해제',false)+'</div><details class="note-followup-answer"><summary>이전 답변 메모 보기</summary><p class="note-summary-answer-text">'+esc(q.answer)+'</p>'+qAction(q,'data-summary-answer-edit','답변 메모 수정',true)+'</details></div>';
