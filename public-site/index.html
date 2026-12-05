@@ -240,6 +240,7 @@
   .sheet.floor-1 .p-link-icon{background:#EEF6FF}
   .sheet.floor-2 .p-link-icon{background:#F5F0FF}
   .sheet.floor-3 .p-link-icon{background:#EEFBF6}
+  .sheet .floor-cafe-posting-tip{margin:8px 0;padding:8px 10px;border-radius:10px;background:#f0f5fc;color:#274567;font-size:clamp(13px,.95em,18px);line-height:1.45;word-break:keep-all}
   .sheet.floor-4 .p-link-icon{background:#FFF7EA}
   .sheet.floor-5 .p-link-icon{background:#EEF4FF}
   .sheet.floor-2 .p-links{gap:8px}
@@ -1030,14 +1031,14 @@
               ['ApuDa Care 보기','/care/',null,'일반질환 · 예방 · 생활 건강정보는 별도 Care에서','🩺']]},
     5:{fl:'5F', kicker:'TOGETHER · 암 커뮤니티', title:'함께 이겨내요,\n혼자가 아니에요.',
        desc:'경험과 질문을 나누려면 카페로, 암 교육자료를 읽으려면 블로그로 가세요.',
-       stats:[['환우 카페','경험·질문 나누기 · 새 탭','https://cafe.naver.com/2ndpart',1],['암 정보 블로그','검사·치료 자료 읽기 · 새 탭','https://blog.naver.com/apuda_korea',1]],
+       stats:[['환우 카페','경험·질문 나누기 · 새 탭','https://cafe.naver.com/2ndpart',1,'floor-cafe-posting-tip'],['암 정보 블로그','검사·치료 자료 읽기 · 새 탭','https://blog.naver.com/apuda_korea',1]],
        links:[['카페에 글 올리기 전','/community/#community-before-title',null,'질문·사진에 개인정보가 나오지 않는지 확인','🧭'],
               ['항암제·암 뉴스','/news/oncology/',null,'허가 · 급여 · 임상 · 바이오마커','🎗️'],
               ['제약·헬스케어 뉴스 🔒','/news/',null,'비밀번호 입력 후 열람 · 정책 · 약가 · 신약 · 병원','📰']]}
   };
 
   function statHTML(s){if(!s[2])return '<div><b>'+s[0]+'</b><small>'+s[1]+'</small></div>';
-    return '<div class="p-stat-go" role="link" tabindex="0" data-href="'+s[2]+'"'+(s[3]?' data-ext="1"':'')+' aria-label="'+s[0]+' '+s[1]+' — 바로 가기"><b>'+s[0]+'</b><small>'+s[1]+'</small><span class="p-stat-ar" aria-hidden="true">'+(s[3]?'↗':'→')+'</span></div>'}
+    return '<div class="p-stat-go" role="link" tabindex="0" data-href="'+s[2]+'"'+(s[3]?' data-ext="1"':'')+(s[4]?' aria-describedby="'+s[4]+'"':'')+' aria-label="'+s[0]+' '+s[1]+' — 바로 가기"><b>'+s[0]+'</b><small>'+s[1]+'</small><span class="p-stat-ar" aria-hidden="true">'+(s[3]?'↗':'→')+'</span></div>'}
   function statGo(el){var h=el.getAttribute('data-href');if(el.getAttribute('data-ext')){window.open(h,'_blank','noopener');return}
     if(window.ApudaTransit)ApudaTransit.go(h,el.querySelector('b').textContent);else location.href=h}
   document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('.p-stat-go');if(el){e.preventDefault();statGo(el)}});
@@ -1519,6 +1520,7 @@
       '<span class="p-fl"><b>'+d.fl+'</b>'+d.kicker+'</span>'+
       '<h2>'+d.title.replace(/\n/g,'<br>')+'</h2>'+
       '<p>'+d.desc+'</p>'+
+      (f===5?'<p id="floor-cafe-posting-tip" class="floor-cafe-posting-tip">카페 글이나 사진을 올리기 전에 이름·연락처·환자번호를 가려 주세요.</p>':'')+
       '<div class="p-stats">'+d.stats.map(statHTML).join('')+'</div>'+
       '<div class="p-links">'+(f===2
         ? renderLink(d.links[0])+'<div class="p-link-section">암종별 첫 30일 가이드</div>'+d.links.slice(1).map(renderLink).join('')
