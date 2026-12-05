@@ -307,10 +307,12 @@ main.withtabs .foot{margin-bottom:-104px;padding-bottom:132px}
   .top{position:static}
 }
 </style>
+<link rel="stylesheet" href="https://apuda.app/assets/apuda-family-return.css?v=20261206">
 </head>
 <body>
 <div id="app">
   <header class="top" id="top"></header>
+  <nav class="apuda-family-return" id="memory-family-return" aria-label="아프다 패밀리" hidden><a href="https://apuda.app/family/#memory"><span aria-hidden="true">‹</span>패밀리 목록으로 돌아가기</a></nav>
   <main id="view" tabindex="-1"></main>
   <nav class="tabs" id="tabs" aria-label="주요 메뉴"></nav>
 </div>
@@ -646,12 +648,16 @@ V['p-help']=()=>'<div class="pt" style="display:flex;flex-direction:column;gap:1
  '<a class="btn s" style="min-height:64px;font-size:1.25rem" href="#patient">처음으로</a></div>';
 
 /* ---------- router ---------- */
+const familySources=new URLSearchParams(location.search).getAll('from');
+const familyEntry=familySources.length===1&&familySources[0]==='family';
+const familyReturn=$('#memory-family-return');
 const PT={patient:1,'p-today':1,'p-call':1,'p-habit':1,'p-help':1};
 function route(){let h=(location.hash||'').slice(1);
  if(!S.onboarded&&h!=='welcome')h='welcome';
  if(!V[h])h=S.onboarded?(S.role==='patient'?'patient':'home'):'welcome';
  if(h==='check-run'&&!check)h='check';
  const pt=!!PT[h],wel=h==='welcome';
+ familyReturn.hidden=!(familyEntry&&(wel||h==='home'));
  top.innerHTML=pt?topPatient():topCaregiver();
  const tb=TABOF[h];
  tabs.hidden=pt||wel||h==='check-run';
