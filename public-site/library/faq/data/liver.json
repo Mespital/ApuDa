@@ -1808,7 +1808,7 @@
     "common-acs-opioids": {
       "title": "ACS · Opioids for Cancer Pain",
       "organization": "American Cancer Society",
-      "url": "https://www.cancer.org/cancer/managing-cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
+      "url": "https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
     },
@@ -1948,7 +1948,7 @@
     "common-nci-sexuality-women": {
       "title": "NCI · Sexual Health Issues in Women with Cancer",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/sexuality-women",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sexuality-women",
       "checkedAt": "2026-11-06",
       "scope": "질 건조·협착·성교통, 윤활제·보습제·질 확장기, 난소기능저하 증상, 의료진에게 물을 질문"
     },
