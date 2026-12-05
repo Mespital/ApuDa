@@ -332,6 +332,12 @@
   function scopeLabel(slug,query){
     return broaderGuideLabels[slug]&&aliasMatch(slug,normalize(query))?broaderGuideLabels[slug]:'';
   }
-  global.ApuDaFirst30Catalog=Object.freeze({books:Object.freeze(books),get:get,matches:matches,scopeLabel:scopeLabel});
+  // These terms receive an optional general guide, never a search match or subtype claim.
+  var generalGuideTerms=['삼중음성유방암','TNBC','삼중음성유방암(TNBC)','triple-negative breast cancer','triple-negative breast cancer (TNBC)'];
+  function generalGuide(query){
+    var q=normalize(query);
+    return generalGuideTerms.some(function(term){return normalize(term)===q;})?get('breast'):null;
+  }
+  global.ApuDaFirst30Catalog=Object.freeze({books:Object.freeze(books),get:get,matches:matches,scopeLabel:scopeLabel,generalGuide:generalGuide});
 })(window);
 

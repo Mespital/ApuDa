@@ -908,7 +908,7 @@
 
 <div id="curtain"><div><b>ApuDa</b><small>아프지만, 다행이다.</small></div></div>
 
-<script src="/assets/apuda-first30-catalog.js?v=20261204-scope"></script>
+<script src="/assets/apuda-first30-catalog.js?v=20261205-general-guide"></script>
 <script src="/assets/apuda-cancer-videos.js?v=20261123-sarcoma-melanoma-full-video"></script>
 <script src="/assets/apuda-video-dialog.js?v=20261205-faq-questions"></script>
 <script src="/assets/apuda-book-choice.js?v=20261205-fold"></script>
@@ -1445,6 +1445,7 @@
       (diagnosed?'<label id="bookShelfPrompt" tabindex="-1" for="bookShelfSearch">진단서에 적힌 암 이름을 입력하세요</label>':'')+
       '<div class="book-shelf-search"><input id="bookShelfSearch" type="search" aria-label="진단서에 적힌 암 이름을 입력하세요" placeholder="예: 폐암, 교모세포종"><span id="bookShelfCount" role="status" aria-live="polite">'+books.length+'권</span></div>'+
       '<p class="book-shelf-empty" hidden>일치하는 안내가 없어요. 유방암·폐암처럼 더 넓은 암종 이름으로 찾아보고, 안내서가 내 아형을 다루는지 확인하세요.</p>'+
+      '<div class="book-shelf-guide" id="bookShelfGeneral" hidden><span>검색한 아형의 전용 안내서는 아니에요. 유방암의 일반적인 진료 준비를 볼 수 있어요.</span><a>유방암 일반 안내 읽기 →</a></div>'+ 
       (diagnosed?'<div id="bookShelfGuide" class="book-shelf-guide" hidden><span></span><a>첫 30일 안내 읽기 →</a></div>':'')+'</div>';
     var bookHtml=books.map(function(book,i){
       var name=book.name, slug=book.slug, badge=BOOK_BADGES[slug];
@@ -1492,8 +1493,12 @@
           card.hidden=!(catalog&&catalog.matches?catalog.matches(book.slug,book.name,query):book.name.includes(query.trim()));
           if(!card.hidden){shown++;result=book;}
         });
-        sheet.querySelector('#bookShelfCount').textContent=shown+'권';
-        sheet.querySelector('.book-shelf-empty').hidden=shown!==0;
+        var general=shown===0&&catalog&&catalog.generalGuide?catalog.generalGuide(query):null;
+        var generalBox=sheet.querySelector('#bookShelfGeneral'),generalLink=generalBox.querySelector('a');
+        generalBox.hidden=!general;
+        if(general)generalLink.href=general.href;else generalLink.removeAttribute('href');
+        sheet.querySelector('#bookShelfCount').textContent=shown+'권'+(general?' · 유방암 일반 안내 있음':'');
+        sheet.querySelector('.book-shelf-empty').hidden=shown!==0||!!general;
         var guide=sheet.querySelector('#bookShelfGuide');
         if(guide){
           var link=guide.querySelector('a');
