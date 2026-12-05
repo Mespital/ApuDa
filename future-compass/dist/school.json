@@ -7,7 +7,7 @@
     "code": "7010087",
     "homepage": "https://seocho.sen.hs.kr/"
   },
-  "checked_at": "2026-12-05T00:07:17.226006+00:00",
+  "checked_at": "2026-12-05T00:17:36.277115+00:00",
   "keyed": true,
   "school_year": 2026,
   "grade": 1,
@@ -564,16 +564,44 @@
       }
     }
   },
+  "calendar_sources": [
+    {
+      "name": "서초고등학교 공식 홈페이지",
+      "url": "https://seocho.sen.hs.kr/",
+      "role": "학교 공지 원문"
+    },
+    {
+      "name": "나이스 학사일정",
+      "url": "https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17220190722175038389180&infSeq=2",
+      "role": "자동 수집"
+    },
+    {
+      "name": "서울특별시교육청 학사일정",
+      "url": "https://www.data.go.kr/data/15166886/fileData.do",
+      "role": "교육청 공개 자료 대조"
+    },
+    {
+      "name": "강남서초교육지원청",
+      "url": "https://gnscedu.sen.go.kr/",
+      "role": "관할 교육청 공지 확인"
+    },
+    {
+      "name": "학교알리미",
+      "url": "https://www.schoolinfo.go.kr/",
+      "role": "학교 공시 확인"
+    }
+  ],
   "status": {
     "schedule": "ok",
     "closures": "ok",
     "term_boundaries": "ok",
     "meals": "ok",
-    "timetable": "ok"
+    "timetable": "ok",
+    "next_school_year": "not_published"
   },
   "secrets_seen": {
     "NEIS": "true",
     "DATA": "false"
   },
-  "last_success_at": "2026-12-05T00:07:17.226006+00:00"
+  "last_success_at": "2026-12-05T00:17:36.277115+00:00"
 }
