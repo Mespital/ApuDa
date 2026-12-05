@@ -26,11 +26,11 @@ test('family shortcuts appear once, with existing content and chat preserved', a
   }
 });
 
-test('native family links, non-home routes, bad responses and data are not decorated', async () => {
-  for (const path of ['/care/check/','/pet/disease/','/farm/outbreak/','/support/','/risk/','/checkup/','/family/','/careful/']) {
+test('native links, unrelated routes, bad responses and data are not decorated', async () => {
+  for (const path of ['/care/check/','/pet/check/','/farm/report/','/care/vaccine/extra/','/pet/disease-data/','/farm/outbreak/extra/','/support/','/risk/','/checkup/','/family/','/careful/']) {
     assert.ok(!(await (await get(path)).text()).includes(marker),path);
   }
-  for (const href of ['/family/','https://apuda.app/family/']) {
+  for (const href of ['/family/','https://apuda.app/family/','https://apuda.app/family/#care']) {
     const native = page.replace('</main>', "<a href='"+href+"'>기존 패밀리 링크</a></main>");
     assert.ok(!(await (await get('/care/',native)).text()).includes(marker));
   }
@@ -40,4 +40,20 @@ test('native family links, non-home routes, bad responses and data are not decor
   assert.ok(!(await (await get('/care/',page,200,'text/html','HEAD')).text()).includes(marker));
   assert.equal(await (await get('/farm/','{"ok":true}',200,'application/json')).text(),'{"ok":true}');
   assert.ok(!(await (await get('/farm/','<p>missing shell</p>')).text()).includes(marker));
+});
+
+test('public tool links return to the matching card in the family guide', async () => {
+  const hub = readFileSync(new URL('../../public-site/family/index.html',import.meta.url), 'utf8');
+  for (const [path,slug] of [['/care/vaccine','care'], ['/pet/disease','pet'], ['/farm/outbreak','farm']]) {
+    assert.ok(hub.includes('href="'+path+'/"'));
+    assert.ok(hub.includes('id="'+slug+'" tabindex="-1"'));
+    for (const variant of [path, path+'/', path+'/?qa=sample']) {
+      const out = await (await get(variant)).text();
+      assert.equal(out.split(marker).length, 2);
+      assert.ok(out.includes('href="/family/#'+slug+'"'));
+      assert.ok(out.includes('패밀리 목록으로 돌아가기'));
+      assert.ok(out.includes('data-context="'+slug+'"'));
+      assert.equal(await (await get(variant,out)).text(),out);
+    }
+  }
 });
