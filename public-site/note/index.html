@@ -623,7 +623,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <!-- 노트봇(대화) -->
 <section class="view" id="v-today">
   <div class="chathead"><button type="button" onclick="tab('home')" aria-label="홈으로">‹ 홈</button><b>💬 노트봇</b><small>버튼을 누르거나 말하듯 쓰세요</small></div>
-  <p class="note-chat-privacy">노트에 적은 내용은 의료진에게 자동으로 전송되지 않아요.</p>
+  <p class="note-chat-privacy"><strong>위급하면 기록보다 <a href="tel:119">119가 먼저</a>예요.</strong> 노트봇은 응급 여부를 판단하지 않으며, 입력한 내용은 의료진에게 자동으로 전송되지 않아요.</p>
   <aside class="note-save-hint" aria-label="기록 저장 안내">
     <p>기록은 이 브라우저에 저장돼요. 로그인 없이 쓸 수 있어요.</p>
     <button type="button" class="btn line sm" onclick="openNoteBackup()">백업·복원</button>
@@ -846,9 +846,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 
 <script src="/assets/apuda-regimens.js?v=20261106b"></script>
 <script src="note-kb.js?v=20261019"></script>
-<script src="note-safety.js?v=20261019"></script>
+<script src="note-safety.js?v=20261205-current-safety"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-note-leave-guard"></script>
+<script src="note-app.js?v=20261205-current-safety"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
