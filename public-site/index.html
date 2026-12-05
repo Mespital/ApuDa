@@ -619,7 +619,7 @@
 <link rel="stylesheet" href="/assets/apuda-building-monitors.css?v=20261204-floor1">
 <link rel="stylesheet" href="/assets/apuda-ui.css?v=20261019"><script src="/assets/apuda-ui.js?v=20261031"></script>
 <link rel="stylesheet" href="/assets/apuda-video-dialog.css?v=20261018">
-<link rel="stylesheet" href="/assets/apuda-book-choice.css?v=20261108">
+<link rel="stylesheet" href="/assets/apuda-book-choice.css?v=20261205-fold">
 <style id="apuda-fold-layout">
   /* Fill the middle-width gap between the phone and full desktop layouts. */
   @media (min-width:861px) and (max-width:1099px){
@@ -870,7 +870,7 @@
 <script src="/assets/apuda-first30-catalog.js?v=20261204-scope"></script>
 <script src="/assets/apuda-cancer-videos.js?v=20261123-sarcoma-melanoma-full-video"></script>
 <script src="/assets/apuda-video-dialog.js?v=20261123-sarcoma-melanoma-full-video"></script>
-<script src="/assets/apuda-book-choice.js?v=20261203-first-guide"></script>
+<script src="/assets/apuda-book-choice.js?v=20261205-fold"></script>
 <script src="/assets/apuda-building-monitors.js?v=20261204-floor1"></script>
 <script src="/assets/apuda-building-life.js?v=20261018-patient-1"></script>
 <script src="/assets/apuda-floor-transition.js?v=20261019"></script>
@@ -1387,8 +1387,8 @@
 
   var BOOK_CATALOG=(window.ApuDaFirst30Catalog&&window.ApuDaFirst30Catalog.books)||[];
   var BOOK_BADGES={breast:'NEW',lung:'인기'};
-  function openBookChoice(i){
-    if(window.ApuDaBookChoice) window.ApuDaBookChoice.open(i);
+  function openBookChoice(i,trigger){
+    if(window.ApuDaBookChoice) window.ApuDaBookChoice.open(i,trigger);
   }
 
   function fitShelf(){
@@ -1444,7 +1444,7 @@
     sheet.className='sheet floor-'+f;
     if(f===2){
       sheet.innerHTML=renderBookShelf(d,diagnosed);
-      sheet.querySelectorAll('.mini-book').forEach(function(b){b.onclick=function(){openBookChoice(+b.dataset.book)}});
+      sheet.querySelectorAll('.mini-book').forEach(function(b){b.onclick=function(){openBookChoice(+b.dataset.book,b)}});
       sheet.querySelector('#bookShelfSearch').addEventListener('input',function(e){
         var query=e.target.value, shown=0, result=null, catalog=window.ApuDaFirst30Catalog;
         sheet.querySelectorAll('.mini-book').forEach(function(card){

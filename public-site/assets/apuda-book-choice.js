@@ -98,16 +98,17 @@
       '<a href="/library/regimens/?cancer=' + slug + '">💉 항암 요법 가이드</a>';
     more += '<a href="/library/first30/">📚 30종 전체 보기</a>';
 
-    return '<section class="bc-card" role="dialog" aria-modal="true" aria-labelledby="bcTitle">' +
-      '<button class="bc-x" type="button" aria-label="닫기">×</button>' +
+    return '<section class="bc-card bc-card--scroll" role="dialog" aria-modal="true" aria-labelledby="bcTitle">' +
+      '<header class="bc-toolbar"><div><span class="bc-kicker">ApuDa 암 진단 첫 30일 · Vol. ' + vol + '</span><h3 id="bcTitle">' + name + '</h3></div>' +
+      '<button class="bc-x" type="button" aria-label="닫기">×</button></header><div class="bc-content">' +
       '<div class="bc-head"><div class="bc-cover"><img src="' + esc(book.cover) + '" alt="' + name + ' 암 진단 첫 30일 표지" width="700" height="993"></div>' +
-      '<div><span class="bc-kicker">ApuDa 암 진단 첫 30일 · Vol. ' + vol + '</span><h3 id="bcTitle">' + name + '</h3>' +
+      '<div>' +
       '<p>' + esc(INTRO[slug] || (book.name + ' 진단 직후 확인할 검사·병기·치료 흐름과 진료실 질문을 단계별로 정리했습니다.')) + '</p>' +
       (slug === 'brain' ? '<p><strong>교모세포종을 포함한 성인 악성 뇌종양 안내입니다.</strong></p>' : '') +
       '<div class="bc-tags">' + tags(book).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div></div>' +
       '<div class="bc-list">' + guide + mini + faq + full + '</div>' + video +
       '<p class="bc-note">모든 자료는 무료이며 로그인 없이 이용할 수 있어요. 환자교육용 정보이며, 검사·치료 결정은 담당 의료진과 상의하세요.</p>' +
-      '<div class="bc-more"><span>' + name + ' 더 알아보기</span>' + more + '</div></section>';
+      '<div class="bc-more"><span>' + name + ' 더 알아보기</span>' + more + '</div></div></section>';
   }
 
   var current = null;
@@ -120,17 +121,17 @@
     if (c.opener && c.opener.focus) c.opener.focus({ preventScroll: true });
   }
 
-  function open(key) {
+  function open(key, trigger) {
     var book = find(key);
     if (!book) return false;
     close();
+    var opener = trigger || document.activeElement;
     var root = document.createElement('div');
     root.id = 'bookChoiceModal'; // 홈 키보드 핸들러가 이 id로 팝업 여부를 판단
     root.className = 'bc-backdrop';
     root.innerHTML = build(book);
     document.body.appendChild(root);
     document.documentElement.classList.add('bc-open');
-    var opener = document.activeElement;
     function onKey(e) {
       // 영상 팝업(apuda-video-dialog)은 먼저 등록된 capture 리스너로 Esc를 가로챈다
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
@@ -142,6 +143,8 @@
     current = { root: root, onKey: onKey, opener: opener, slug: book.slug };
     root.querySelector('.bc-x').addEventListener('click', close);
     root.addEventListener('click', function (e) { if (e.target === root) close(); });
+    // Keep scrolling this dialog from reaching the homepage's floor wheel controls.
+    root.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive: true });
     document.addEventListener('keydown', onKey, true);
     root.querySelector('.bc-x').focus({ preventScroll: true });
     return true;

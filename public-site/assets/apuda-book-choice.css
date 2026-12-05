@@ -53,3 +53,21 @@ html.bc-open #apuda-bot,html.bc-open #apuda-ui-tools,html.bc-open #wfReco{visibi
 @keyframes bcFade{from{opacity:0}}
 @keyframes bcRise{from{opacity:0;transform:translateY(14px) scale(.985)}}
 @media(prefers-reduced-motion:reduce){.bc-backdrop,.bc-card{animation:none}}
+
+/* Keep the diagnosis and close control in view while the resources scroll. */
+.bc-backdrop{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.bc-card.bc-card--scroll{width:min(760px,100%);min-width:0;max-height:100%;display:flex;flex-direction:column;overflow:hidden;padding:0}
+.bc-toolbar{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-bottom:1px solid var(--bc-line)}
+.bc-toolbar h3{margin:2px 0 0;font-size:clamp(20px,3vw,27px);line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.bc-toolbar .bc-x{position:static;flex:0 0 48px;min-width:48px;min-height:48px}
+.bc-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding:14px;padding:18px 24px 22px}
+.bc-content .bc-head{padding-right:0}
+@media(max-height:650px) and (min-width:621px){
+  .bc-content .bc-head{grid-template-columns:66px minmax(0,1fr);gap:14px}
+  .bc-content{padding-top:14px}
+}
+@media(max-width:620px){
+  .bc-toolbar{padding:9px 12px 9px 16px}
+  .bc-content{padding:14px 16px 18px}
+  .bc-content .bc-head{grid-template-columns:64px minmax(0,1fr)}
+}
