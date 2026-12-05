@@ -108,7 +108,8 @@
       <p class="muted">수업일 ${schoolDays}일${offs.some(o => o && !o.weekend) ? ' · 쉬는 날 ' + offs.filter(o => o && !o.weekend).map((o, i) => esc(o.name)).join(', ') : ''}${dueAll.length ? ' · 마감 ' + dueAll.length + '개' : ''}</p>
       ${hasTable() ? '' : '<p class="wk-warn">시간표를 먼저 올려줘. 그러면 요일별 수업과 예습이 자동으로 채워져. <button data-go="settings">⚙️ 설정에서 시간표 올리기 →</button></p>'}
       <div class="wk-grid">${cards}</div></section>
-      <p class="muted wk-offlink">다가오는 쉬는 날: ${CAL() ? CAL().upcoming(today(), 120).slice(0, 4).map(x => esc(label(x.date) + ' ' + x.name)).join(' · ') || '없음' : ''} · 재량휴업일 추가는 <button class="linkish" data-go="settings">⚙️ 설정</button></p>`;
+      <p class="muted wk-offlink">다가오는 쉬는 날: ${CAL() ? CAL().upcoming(today(), 120).slice(0, 4).map(x => esc(label(x.date) + ' ' + x.name)).join(' · ') || '없음' : ''} · 재량휴업일 추가는 <button class="linkish" data-go="settings">⚙️ 설정</button></p>
+       <details class="wk-fold-in"><summary>학사일정 공식 출처 · 개학일 확인</summary><p class="muted">학교가 나이스에 등록한 일정은 2시간마다 갱신해. 공식 개학일이 공개되기 전에는 학년말 방학 이후 날짜가 잠정 표시될 수 있어.</p><p><a href="https://seocho.sen.hs.kr/" target="_blank" rel="noopener noreferrer">서초고 공식 홈페이지</a> · <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17220190722175038389180&amp;infSeq=2" target="_blank" rel="noopener noreferrer">나이스 학사일정</a> · <a href="https://www.data.go.kr/data/15166886/fileData.do" target="_blank" rel="noopener noreferrer">서울시교육청 학사일정</a> · <a href="https://gnscedu.sen.go.kr/" target="_blank" rel="noopener noreferrer">강남서초교육지원청</a> · <a href="https://www.schoolinfo.go.kr/" target="_blank" rel="noopener noreferrer">학교알리미</a></p></details>`;
   }
   function offdayPanel() {
     const own = CAL() ? CAL().ownList().filter(x => x.date >= today()) : [];
