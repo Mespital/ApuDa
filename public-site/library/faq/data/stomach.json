@@ -1757,7 +1757,7 @@
     "stomach-nci-nausea": {
       "title": "NCI · Nausea and Vomiting and Cancer Treatment",
       "organization": "National Cancer Institute",
-      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nausea",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting",
       "checkedAt": "2026-11-06",
       "scope": "항암 전 예방적 항구토제 투여, 하루 5~6회 소량 식사, 조절 안 되는 구토의 탈수 위험"
     },
