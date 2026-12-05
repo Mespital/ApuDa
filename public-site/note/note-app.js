@@ -1085,6 +1085,37 @@ function focusSummaryTarget(target){
     focusSummaryTarget((id&&rowFor(id))||$('#note-summary-questions'));
   });
 })();
+(function(){
+  var panel=$('#note-print-options'),open=$('#note-print-open');
+  var printAll=$('#note-print-all'),printQuestions=$('#note-print-questions');
+  var root=document.documentElement,media=window.matchMedia('print');
+  function clearMode(){root.classList.remove('note-print-questions')}
+  function showPanel(show){
+    panel.hidden=!show;open.setAttribute('aria-expanded',String(show));
+    if(show)focusSummaryTarget($('#note-print-title'));else open.focus();
+  }
+  function printSelection(questionsOnly){
+    if(questionsOnly&&printQuestions.disabled)return;
+    root.classList.toggle('note-print-questions',questionsOnly);
+    try{window.print()}catch(e){clearMode();toast('인쇄 창을 열지 못했어요. 브라우저에서 인쇄 기능을 확인해 주세요.')}
+  }
+  open.addEventListener('click',function(){showPanel(panel.hidden)});
+  $('#note-print-close').addEventListener('click',function(){showPanel(false)});
+  panel.addEventListener('keydown',function(e){if(e.key==='Escape'&&!e.isComposing){e.preventDefault();showPanel(false)}});
+  printAll.addEventListener('click',function(){printSelection(false)});
+  printQuestions.addEventListener('click',function(){printSelection(true)});
+  window.addEventListener('afterprint',clearMode);
+  if(media.addEventListener)media.addEventListener('change',function(e){if(!e.matches)clearMode()});
+})();
+function renderPrintQuestions(qs){
+  var n=qs.length,rows=qs.map(function(q){return '<li>'+esc(q.question)+'</li>'}).join('');
+  $('#note-print-questions').disabled=!n;
+  $('#note-print-empty').hidden=!!n;
+  $('#note-print-preview').hidden=!n;
+  $('#note-print-preview-label').textContent='질문 '+n+'개 미리 보기';
+  $('#note-print-preview-list').innerHTML=rows;
+  $('#note-print-question-sheet-list').innerHTML=rows;
+}
 function renderSummary(){
   var p=state.profile,up=upcoming().slice(0,4),act=state.meds.filter(function(m){return m.active==='yes'});
   var since=new Date();since.setDate(since.getDate()-14);var s14=ymd(since);
@@ -1132,6 +1163,7 @@ function renderSummary(){
   h+='<p class="note-foot">환자·보호자가 직접 기록한 내용입니다. '+(RXDB?esc(RXDB.NOTICE_SHORT):'진단·처방 판단은 의료진이 합니다.')+'</p>';
   $('#summary').innerHTML=h;
   summaryNav(logs,qs,act);
+  renderPrintQuestions(qs);
 }
 
 /* ═════════ 응급 시트 ═════════ */
