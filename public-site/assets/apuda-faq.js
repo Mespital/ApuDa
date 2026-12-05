@@ -19,10 +19,26 @@
   function https(value) {
     try { return new URL(value).protocol === 'https:'; } catch (ignore) { return false; }
   }
+  function faqSearchText(value) {
+    // Only normalize spacing in a small set of unambiguous test/treatment terms.
+    return String(value).toLocaleLowerCase('ko').replace(
+      /(?:조직|혈액|유전자|ct|mri)\s+검사|(?:항암|방사선)\s+치료/g,
+      function (term) { return term.replace(/\s+/g, ''); }
+    );
+  }
+  function faqSearchWords(value) {
+    return faqSearchText(value).split(/\s+/).filter(Boolean);
+  }
+  function faqHighlightWord(word) {
+    if (/^(?:(?:조직|혈액|유전자|ct|mri)검사|(?:항암|방사선)치료)$/.test(word)) {
+      return word.replace(/(검사|치료)$/, '\\s*$1');
+    }
+    return word.replace(/[.*+?^$(){}|[\]\\]/g, '\\  function highlight(value) {');
+  }
   function highlight(value) {
-    var text = String(value), words = term.split(/\s+/).filter(Boolean);
+    var text = String(value), words = faqSearchWords(term);
     if (!words.length) return esc(text);
-    var pattern = words.map(function (word) { return word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|');
+    var pattern = words.map(faqHighlightWord).join('|');
     return text.split(new RegExp('(' + pattern + ')', 'gi')).map(function (part, index) {
       return index % 2 ? '<mark>' + esc(part) + '</mark>' : esc(part);
     }).join('');
@@ -84,10 +100,10 @@
     }
   }
   function draw() {
-    var words = term.toLocaleLowerCase('ko').split(/\s+/).filter(Boolean);
+    var words = faqSearchWords(term);
     var filtered = items.filter(function (item) {
       if (!selectedGroup(item)) return false;
-      var haystack = (item.q + ' ' + item.a).toLocaleLowerCase('ko');
+      var haystack = faqSearchText(item.q) + ' ' + faqSearchText(item.a);
       return words.every(function (word) { return haystack.indexOf(word) >= 0; });
     });
     document.getElementById('count').textContent = (term ? '“' + term + '” 검색 결과 ' : '') + filtered.length + '개 질문 / 전체 ' + items.length + '개' + (group >= 0 ? ' · ' + groups[group].label : '');
