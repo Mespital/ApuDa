@@ -15,7 +15,7 @@
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
           "nhs-biliary",
-          "biliary-kcic-summary"
+          "biliary-kcic-symptoms"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
       }
@@ -113,7 +113,7 @@
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
           "biliary-nci-gallbladder-pt",
-          "biliary-kcic-summary"
+          "biliary-kcic-types"
         ],
         "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
       }
@@ -1672,12 +1672,19 @@
       "checkedAt": "2026-10-19",
       "scope": "절제 불가능·전이·재발 담도암 1차 면역·항암 병용의 국제 근거; 국내 허가·급여를 증명하는 자료는 아님"
     },
-    "biliary-kcic-summary": {
-      "title": "국가암지식정보센터 · 담도암",
+    "biliary-kcic-symptoms": {
+      "title": "국가암정보센터 · 담도암: 일반적 증상",
       "organization": "국립암센터 국가암지식정보센터",
-      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=3773",
+      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=3773&menu_seq=3784",
       "checkedAt": "2026-11-06",
-      "scope": "담도암 정의·부위(상부·중부·하부), 증상(황달·체중 감소 등), 진단 검사(초음파·CT·MRI·ERCP·PTC·EUS·PET·종양표지자), 수술 1차·절제 불가 시 항암/방사선, 추적 필요; 2019-12 수정본이라 면역·표적치료 미반영"
+      "scope": "담도암의 초기 증상과 담즙 흐름이 막힐 때 나타나는 황달 등."
+    },
+    "biliary-kcic-types": {
+      "title": "국가암정보센터 · 담도암: 정의 및 종류",
+      "organization": "국립암센터 국가암지식정보센터",
+      "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=3773&menu_seq=3777",
+      "checkedAt": "2026-11-06",
+      "scope": "담도암이 발생하는 부위와 종류. 담낭암은 이 문항에 별도로 연결된 출처 참조."
     },
     "biliary-nci-treatment-pt": {
       "title": "NCI · Bile Duct Cancer Treatment (PDQ®) 환자용",
