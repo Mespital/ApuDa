@@ -8,6 +8,7 @@
   var root = document.getElementById('faq');
   var groupRoot = document.getElementById('groups');
   var query = document.getElementById('q');
+  var count = document.getElementById('count');
   var categories = [['diagnosis', '진단·검사'], ['treatment', '치료 선택'], ['care', '치료 중 관리'], ['followup', '생활·추적']];
   var legacyGroups = [[1, 20, '증상·검사·치료'], [21, 40, '치료 후 생활'], [41, 60, '검진·위험요인·장기 관리'], [61, 80, '병기·치료 결정·결과지'], [81, 100, '부작용·비용·돌봄']];
 
@@ -99,16 +100,28 @@
       showManual();
     }
   }
-  function draw() {
-    var words = faqSearchWords(term);
-    var filtered = items.filter(function (item) {
-      if (!selectedGroup(item)) return false;
+  function faqSearchResults(questions, words, inGroup) {
+    var matches = !words.length ? questions : questions.filter(function (item) {
       var haystack = faqSearchText(item.q) + ' ' + faqSearchText(item.a);
       return words.every(function (word) { return haystack.indexOf(word) >= 0; });
     });
-    document.getElementById('count').textContent = (term ? '“' + term + '” 검색 결과 ' : '') + filtered.length + '개 질문 / 전체 ' + items.length + '개' + (group >= 0 ? ' · ' + groups[group].label : '');
+    var visible = matches.filter(inGroup);
+    return { visible: visible, otherCount: visible.length || !words.length ? 0 : matches.length };
+  }
+  function draw() {
+    if (!items.length) return;
+    var words = faqSearchWords(term);
+    var results = faqSearchResults(items, words, selectedGroup);
+    var filtered = results.visible;
+    count.textContent = (term ? '“' + term + '” 검색 결과 ' : '') + filtered.length + '개 질문 / 전체 ' + items.length + '개' + (group >= 0 ? ' · ' + groups[group].label : '');
     if (!filtered.length) {
-      root.innerHTML = '<div class="empty">찾는 질문이 없어요. 더 짧은 말로 검색하거나 <button type="button" class="btn" id="resetBtn">검색 지우고 전체 보기</button></div>';
+      var help = results.otherCount
+        ? '선택한 분류에는 없지만, 다른 분류에 질문 ' + results.otherCount + '개가 있어요.'
+        : '이 암종에서는 검색어와 일치하는 질문을 찾지 못했어요. 더 짧거나 다른 말로 검색해 보세요.';
+      var widen = results.otherCount
+        ? '<button type="button" class="btn primary" id="widenFaqSearch">다른 분류에서도 찾기</button>' : '';
+      root.innerHTML = '<div class="empty faq-search-empty">' + help +
+        widen + '<button type="button" class="btn" id="clearFaqSearch">검색어 지우기</button></div>';
       return;
     }
     var expanded = words.length > 0 && filtered.length <= 5;
@@ -121,9 +134,19 @@
       return '<button type="button" aria-pressed="false" data-g="' + index + '">' + esc(definition.label) + '</button>';
     }).join('');
   }
-  function reset() {
-    query.value = ''; term = ''; group = -1;
-    renderGroups(); draw(); query.focus();
+  function selectGroup(nextGroup) {
+    group = nextGroup;
+    groupRoot.querySelectorAll('button').forEach(function (control) {
+      var selected = Number(control.dataset.g) === group;
+      control.classList.toggle('on', selected);
+      control.setAttribute('aria-pressed', String(selected));
+    });
+    draw();
+  }
+  function clearSearch() {
+    clearTimeout(timer);
+    query.value = ''; term = '';
+    draw(); query.focus();
   }
   var incomingQuestionHash = /^#q\d+$/.test(location.hash) ? location.hash : '';
   var readerInteracted = false;
@@ -204,9 +227,7 @@
   if (global.ApuDaCancerVideos) document.getElementById('cancerVideos').innerHTML = global.ApuDaCancerVideos.html(book.slug, { heading: 2 });
   groupRoot.addEventListener('click', function (event) {
     var button = event.target.closest('button'); if (!button) return;
-    group = Number(button.dataset.g);
-    groupRoot.querySelectorAll('button').forEach(function (control) { var selected = control === button; control.classList.toggle('on', selected); control.setAttribute('aria-pressed', String(selected)); });
-    draw();
+    selectGroup(Number(button.dataset.g));
   });
   query.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { term = query.value.trim(); draw(); }, 120); });
   function closeAnswer(article, returnToQuestion) {
@@ -220,7 +241,14 @@
     }
   }
   root.addEventListener('click', function (event) {
-    if (event.target.id === 'resetBtn') { reset(); return; }
+    if (event.target.id === 'clearFaqSearch') { clearSearch(); return; }
+    if (event.target.id === 'widenFaqSearch') {
+      clearTimeout(timer);
+      term = query.value.trim();
+      selectGroup(-1);
+      count.focus();
+      return;
+    }
     if (event.target.id === 'retryFaq') { location.reload(); return; }
     var share = event.target.closest('.faq-answer-share');
     if (share) { copyQuestionLink(share); return; }
@@ -244,6 +272,8 @@
     document.getElementById('lead').textContent = data.reviewMode || data.additionalDraftCount ? '진단 후 첫 30일에 확인할 핵심 질문 ' + items.length + '개입니다. 진단·검사, 치료 선택, 치료 중 관리, 생활·추적 순서로 찾아보세요.' : '환자·보호자를 위한 기존 FAQ ' + items.length + '문항입니다. 증상·검사부터 치료, 생활, 비용·돌봄까지 찾아보세요.';
     document.getElementById('edition').textContent = (data.updated || '') + ' · ' + '출처를 첨부한 환자교육용 참고정보';
     document.getElementById('faqFooter').innerHTML = '이 FAQ는 환자교육용 참고정보로, 국내 약제 허가·급여와 개인별 치료를 보증하지 않습니다. 진단·치료·약 복용은 담당 의료진과 결정하세요. 각 문항의 「근거·출처」에서 자료와 확인일을 확인할 수 있습니다. <a href="/library/review/?cancer=' + encodeURIComponent(book.slug) + '">자료 출처·검토 범위</a>';
+    clearTimeout(timer);
+    term = query.value.trim();
     renderGroups(); draw(); openHash();
     if (!book.hasMini) visitQuestions(data.questionsForVisit, data.name, false);
   }).catch(function () {
