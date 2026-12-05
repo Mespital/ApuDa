@@ -1791,7 +1791,7 @@
     "common-acs-opioids": {
       "title": "ACS · Opioids for Cancer Pain",
       "organization": "American Cancer Society",
-      "url": "https://www.cancer.org/cancer/managing-cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
+      "url": "https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
     },
@@ -1938,7 +1938,7 @@
     "common-nci-sleep": {
       "title": "NCI · Sleep Problems in People with Cancer",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/sleep-problems",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sleep-problems",
       "checkedAt": "2026-11-06",
       "scope": "치료·약물·스트레스 관련 수면 문제, 수면 환경·취침 전 화면 줄이기, 인지행동치료·이완요법; 카페인·낮잠 기준은 명시 안 됨"
     },
@@ -1966,7 +1966,7 @@
     "common-macmillan-mdt": {
       "title": "Macmillan Cancer Support · Multidisciplinary team (MDT)",
       "organization": "Macmillan Cancer Support",
-      "url": "https://www.macmillan.org.uk/cancer-information-and-support/kidney-cancer/mdt",
+      "url": "https://www.macmillan.org.uk/cancer-information-and-support/treatment/your-treatment-options/your-multidisciplinary-team-mdt",
       "checkedAt": "2026-11-06",
       "scope": "다학제팀 구성(외과·종양내과·방사선종양·영상·병리·전문간호사 등)과 병기·전신상태·지침·환자 선호를 함께 검토해 치료계획을 정하는 방식. 영국 NHS 체계 기준이며 국내 다학제 진료 수가·운영은 병원별로 다름"
     },

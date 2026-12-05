@@ -1699,11 +1699,11 @@
       "scope": "초기 무증상, 황달(진한 소변·옅은 변·가려움), 체중 감소, 복부·등 통증, 새로 생긴 당뇨, 혈전 등 신호; 증상만으로 진단 불가"
     },
     "pancreas-nci-treatment": {
-      "title": "NCI · Pancreatic Cancer Treatment",
+      "title": "NCI · Pancreatic Cancer Treatment (환자용)",
       "organization": "미국 국립암연구소(NCI)",
-      "url": "https://www.cancer.gov/types/pancreatic/patient/pancreatic-treatment-pdq",
+      "url": "https://www.cancer.gov/types/pancreatic/treatment",
       "checkedAt": "2026-11-06",
-      "scope": "휘플·원위부 절제, 담도·십이지장 스텐트, FOLFIRINOX·젬시타빈+nab-파클리탁셀, SBRT, 표적(올라파립·다락소라십 등)·면역(MSI-H/dMMR), 임상시험·완화의료; 미국 FDA 기준이며 국내 허가·급여 증명 아님"
+      "scope": "수술·항암·방사선·표적·면역치료와 임상시험의 개요. 국내 허가·급여 확인용이 아님."
     },
     "pancreas-nci-extent": {
       "title": "NCI · Pancreatic Cancer Treatment by Extent of Disease",
@@ -1792,7 +1792,7 @@
     "common-acs-opioids": {
       "title": "ACS · Opioids for Cancer Pain",
       "organization": "American Cancer Society",
-      "url": "https://www.cancer.org/cancer/managing-cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
+      "url": "https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
     },
@@ -1881,11 +1881,11 @@
       "scope": "2주 넘게 지속되는 우울 증상, 평가·상담·운동·항우울제 치료, 자살 위험 신호와 위기 연락(미국 988 기준 — 국내 ☎109는 별도 확인)"
     },
     "common-nci-fatigue": {
-      "title": "NCI · Cancer Fatigue (PDQ®) 환자용",
+      "title": "NCI · 암 관련 피로 (환자용)",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/fatigue/fatigue-pdq",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fatigue",
       "checkedAt": "2026-11-06",
-      "scope": "암 관련 피로의 원인(빈혈·우울·치료), 치료 종료 후 수개월~수년 지속 가능, 운동이 피로 완화에 도움; 갑상선 기능 언급 없음"
+      "scope": "암·치료와 관련된 피로의 원인, 의료진에게 알릴 변화, 운동과 일상 관리 안내."
     },
     "common-nci-fertility-men": {
       "title": "NCI · Male Fertility and Cancer",
@@ -1939,7 +1939,7 @@
     "common-nci-sexuality-women": {
       "title": "NCI · Sexual Health Issues in Women with Cancer",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/sexuality-women",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sexuality-women",
       "checkedAt": "2026-11-06",
       "scope": "질 건조·협착·성교통, 윤활제·보습제·질 확장기, 난소기능저하 증상, 의료진에게 물을 질문"
     },
@@ -1953,7 +1953,7 @@
     "common-nci-sleep": {
       "title": "NCI · Sleep Problems in People with Cancer",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/sleep-problems",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sleep-problems",
       "checkedAt": "2026-11-06",
       "scope": "치료·약물·스트레스 관련 수면 문제, 수면 환경·취침 전 화면 줄이기, 인지행동치료·이완요법; 카페인·낮잠 기준은 명시 안 됨"
     },
@@ -2051,7 +2051,7 @@
     "common-macmillan-mdt": {
       "title": "Macmillan Cancer Support · Multidisciplinary team (MDT)",
       "organization": "Macmillan Cancer Support",
-      "url": "https://www.macmillan.org.uk/cancer-information-and-support/kidney-cancer/mdt",
+      "url": "https://www.macmillan.org.uk/cancer-information-and-support/treatment/your-treatment-options/your-multidisciplinary-team-mdt",
       "checkedAt": "2026-11-06",
       "scope": "다학제팀 구성(외과·종양내과·방사선종양·영상·병리·전문간호사 등)과 병기·전신상태·지침·환자 선호를 함께 검토해 치료계획을 정하는 방식. 영국 NHS 체계 기준이며 국내 다학제 진료 수가·운영은 병원별로 다름"
     },

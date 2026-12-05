@@ -1801,7 +1801,7 @@
     "common-acs-opioids": {
       "title": "ACS · Opioids for Cancer Pain",
       "organization": "American Cancer Society",
-      "url": "https://www.cancer.org/cancer/managing-cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
+      "url": "https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
     },
@@ -1911,11 +1911,11 @@
       "scope": "항암·표적·면역(대장염) 치료의 설사, 중증도와 탈수 위험, 의료진 연락; 1차 매핑(kidney-nci-diarrhea)에서 확인된 URL을 공통 id로 사용"
     },
     "common-nci-fatigue": {
-      "title": "NCI · Cancer Fatigue (PDQ®) 환자용",
+      "title": "NCI · 암 관련 피로 (환자용)",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/fatigue/fatigue-pdq",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fatigue",
       "checkedAt": "2026-11-06",
-      "scope": "암 관련 피로의 원인(빈혈·우울·치료), 치료 종료 후 수개월~수년 지속 가능, 운동이 피로 완화에 도움; 갑상선 기능 언급 없음"
+      "scope": "암·치료와 관련된 피로의 원인, 의료진에게 알릴 변화, 운동과 일상 관리 안내."
     },
     "common-nci-hair": {
       "title": "NCI · Hair Loss (Alopecia) and Cancer Treatment",
@@ -1969,14 +1969,14 @@
     "common-nci-sexuality-women": {
       "title": "NCI · Sexual Health Issues in Women with Cancer",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/sexuality-women",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sexuality-women",
       "checkedAt": "2026-11-06",
       "scope": "질 건조·협착·성교통, 윤활제·보습제·질 확장기, 난소기능저하 증상, 의료진에게 물을 질문"
     },
     "common-nci-sleep": {
       "title": "NCI · Sleep Problems in People with Cancer",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/treatment/side-effects/sleep-problems",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sleep-problems",
       "checkedAt": "2026-11-06",
       "scope": "치료·약물·스트레스 관련 수면 문제, 수면 환경·취침 전 화면 줄이기, 인지행동치료·이완요법; 카페인·낮잠 기준은 명시 안 됨"
     },
@@ -1997,7 +1997,7 @@
     "common-macmillan-mdt": {
       "title": "Macmillan Cancer Support · Multidisciplinary team (MDT)",
       "organization": "Macmillan Cancer Support",
-      "url": "https://www.macmillan.org.uk/cancer-information-and-support/kidney-cancer/mdt",
+      "url": "https://www.macmillan.org.uk/cancer-information-and-support/treatment/your-treatment-options/your-multidisciplinary-team-mdt",
       "checkedAt": "2026-11-06",
       "scope": "다학제팀 구성(외과·종양내과·방사선종양·영상·병리·전문간호사 등)과 병기·전신상태·지침·환자 선호를 함께 검토해 치료계획을 정하는 방식. 영국 NHS 체계 기준이며 국내 다학제 진료 수가·운영은 병원별로 다름"
     },
