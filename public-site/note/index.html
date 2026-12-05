@@ -508,7 +508,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   #note-print-question-sheet li{margin:0 0 10pt;white-space:pre-wrap;break-inside:avoid}
 }
 .note-visit-question{margin-top:12px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:#f7faff}
-.note-visit-question[hidden],.note-visit-question-error[hidden]{display:none}
+.note-visit-question[hidden]{display:none}
+.note-visit-question-error:empty{margin:0}
 .note-visit-question label{display:block;color:var(--ink);font-weight:800}
 .note-visit-question textarea{display:block;width:100%;min-height:86px;padding:9px;border:1px solid var(--line2);border-radius:10px;resize:vertical;font:inherit;color:var(--ink);background:#fff}
 .note-visit-question textarea:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
@@ -693,7 +694,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
       <p id="note-visit-draft-help" class="small muted">작성 중인 내용은 자동 저장되지 않아요. 새로고침하거나 페이지를 닫기 전에 저장해 주세요.</p>
       <textarea id="note-visit-question-text" rows="3" placeholder="예: 다음 진료 전에 무엇을 준비하면 될까요?" aria-describedby="note-visit-question-help note-visit-draft-help note-visit-question-context note-visit-question-error" required></textarea>
       <label class="note-visit-priority" id="note-visit-question-priority-row"><input id="note-visit-question-priority" type="checkbox"> 중요 질문으로 표시</label>
-      <p id="note-visit-question-error" class="note-visit-question-error" role="alert" hidden></p>
+      <p id="note-visit-question-error" class="note-visit-question-error" role="alert" aria-atomic="true"></p>
       <div class="note-visit-actions">
         <button type="button" class="btn line" id="note-visit-question-close">닫기</button>
         <button type="submit" class="btn primary" id="note-visit-question-save">질문 저장</button>
@@ -840,7 +841,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-note-question-status"></script>
+<script src="note-app.js?v=20261205-note-question-retry"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>

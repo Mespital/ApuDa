@@ -990,8 +990,9 @@ function focusSummaryTarget(target){
   var label=$('#note-visit-question-label'),help=$('#note-visit-question-help'),submit=$('#note-visit-question-save');
   var context=$('#note-visit-question-context'),priorityRow=$('#note-visit-question-priority-row');
   var placeholder=field.placeholder,editing=null,mode='new';
-  function clearError(){error.hidden=true;error.textContent='';field.removeAttribute('aria-invalid')}
-  function errorText(message){error.textContent=message;error.hidden=false;field.focus()}
+  error.hidden=false;
+  function clearError(){error.textContent='';field.removeAttribute('aria-invalid')}
+  function errorText(message){error.textContent=message;field.focus();error.scrollIntoView({block:'nearest'})}
   function rowFor(id){
     return Array.from(document.querySelectorAll('[data-summary-question-id]')).find(function(row){return row.dataset.summaryQuestionId===id});
   }
@@ -1056,7 +1057,7 @@ function focusSummaryTarget(target){
     e.preventDefault();
     if(form.hidden)return;
     var value=field.value.trim(),answering=mode==='answer';
-    clearError();
+    $('#note-visit-question-saved').textContent='';clearError();
     if(!value){
       field.setAttribute('aria-invalid','true');errorText(answering?'답변을 한 줄 이상 적어 주세요.':'질문을 한 줄 이상 적어 주세요.');return;
     }
@@ -1072,7 +1073,8 @@ function focusSummaryTarget(target){
       state.questions.unshift({id:uid(),question:value,priority:priority.checked?'high':'mid',answer:'',createdAt:Date.now()});
     }
     try{save()}catch(e){
-      errorText((answering?'답변을':'질문을')+' 저장하지 못했어요. 이 화면에 입력한 내용은 남아 있어요.');return;
+      var reason=noteLoadError?'기존 기록을 읽지 못해 덮어쓰지 않았어요. 원본 파일을 먼저 받아 보관해 주세요.':e&&e.name==='QuotaExceededError'?'저장 공간이 부족하거나 브라우저가 저장을 제한하고 있어요. 저장 공간과 브라우저 설정을 확인한 뒤 다시 눌러 주세요.':e&&e.name==='SecurityError'?'브라우저가 저장을 차단하고 있어요. 이 사이트의 저장 권한을 확인한 뒤 다시 눌러 주세요.':'잠시 후 저장 버튼을 다시 눌러 주세요.';
+      errorText((answering?'답변을':'질문을')+' 저장하지 못했어요. 입력한 내용은 이 화면에 남아 있어요. '+reason+' 새로고침하거나 닫기 전에 입력한 내용을 복사해 두세요.');return;
     }
     setMode(null);hide(false);
     if(answering){
