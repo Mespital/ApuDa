@@ -710,6 +710,24 @@
   .sheet.floor-5 .p-stat-go small{line-height:1.4;word-break:keep-all}
   .sheet.floor-5 .p-stat-ar{right:10px}
 </style>
+<style id="apuda-readable-floor-links">
+  #desktopGuide .guide-tools{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-top:10px}
+  #desktopGuide .guide-tools .guide-about{margin:0}
+  #qsDeskDisplay summary,#qsDeskDisplay button{
+    display:flex;align-items:center;min-height:44px;padding:6px 11px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--blue);font-size:14px;font-weight:850;cursor:pointer
+  }
+  #qsDeskDisplay summary{display:list-item;align-content:center}
+  #qsDeskDisplay[open]{flex-basis:100%}
+  #qsDeskDisplay .qs-display-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  #qsDeskDisplay button[aria-pressed=true]{background:#164991;color:#fff;border-color:#164991}
+  #qsDeskDisplay p{margin:4px 0;font-size:13px}
+  #desktopGuide:has(#qsDeskDisplay[open]){justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .apuda-large-text #qsDeskDisplay summary,.apuda-large-text #qsDeskDisplay button{font-size:16px}
+  .apuda-large-text #panel .p-link-copy b{font-size:18px;overflow-wrap:anywhere}
+  .apuda-large-text #panel .p-link-copy small{font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+  .apuda-large-text #panel .p-stats small{font-size:16px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#stage">본문 바로가기</a>
@@ -745,7 +763,17 @@
         <a href="/about/#caregiver" data-qs="caregiver"><i aria-hidden="true">🤝</i><span>가족을 돌보고 있어요</span></a>
       </div>
       </div>
+      <div class="guide-tools">
       <a class="guide-about" href="/about/">💡 ApuDa.app 소개 · 사용법 →</a>
+      <details id="qsDeskDisplay" hidden>
+        <summary>화면 설정</summary>
+        <div class="qs-display-actions">
+          <button type="button" id="qsDeskLargeText" aria-pressed="false">큰 글씨</button>
+          <button type="button" id="qsDeskQuietMotion" aria-pressed="false">움직임 줄이기</button>
+        </div>
+        <p id="qsDeskSystemMotion" hidden>기기에서 움직임 줄이기가 켜져 있어요.</p>
+      </details>
+    </div>
     </div>
     <nav class="guide-services" id="guideServices" aria-label="층별 서비스 바로가기"></nav>
     <button type="button" class="guide-family qs-fam">일상·반려동물·축산 건강은 <b>ApuDa 패밀리 ›</b></button>
@@ -1809,20 +1837,25 @@
     },5000);
   }
   if(sheet){
-    if(displayOptions&&prefs){
-      var large=document.getElementById('qsLargeText'), quiet=document.getElementById('qsQuietMotion'),
-          systemMotion=document.getElementById('qsSystemMotion'), motion=matchMedia('(prefers-reduced-motion: reduce)');
-      function syncSettings(){
-        large.setAttribute('aria-pressed',String(prefs.isLarge()));
-        quiet.setAttribute('aria-pressed',String(prefs.isQuiet()));
-        systemMotion.hidden=!motion.matches;
-      }
-      large.addEventListener('click',function(){prefs.setLarge(!prefs.isLarge());});
-      quiet.addEventListener('click',function(){prefs.setQuiet(!prefs.isQuiet());});
-      window.addEventListener('apuda:preferences-change',syncSettings);
-      if(motion.addEventListener) motion.addEventListener('change',syncSettings);
-      syncSettings();
-      displayOptions.hidden=false;
+    if(prefs){
+      var motion=matchMedia('(prefers-reduced-motion: reduce)');
+      [displayOptions,document.getElementById('qsDeskDisplay')].forEach(function(options){
+        if(!options) return;
+        var prefix=options===displayOptions?'qs':'qsDesk';
+        var large=document.getElementById(prefix+'LargeText'), quiet=document.getElementById(prefix+'QuietMotion');
+        var systemMotion=document.getElementById(prefix+'SystemMotion');
+        function syncSettings(){
+          large.setAttribute('aria-pressed',String(prefs.isLarge()));
+          quiet.setAttribute('aria-pressed',String(prefs.isQuiet()));
+          systemMotion.hidden=!motion.matches;
+        }
+        large.addEventListener('click',function(){prefs.setLarge(!prefs.isLarge());});
+        quiet.addEventListener('click',function(){prefs.setQuiet(!prefs.isQuiet());});
+        window.addEventListener('apuda:preferences-change',syncSettings);
+        if(motion.addEventListener) motion.addEventListener('change',syncSettings);
+        syncSettings();
+        options.hidden=false;
+      });
     }
     setOpen(false);
     offerOnce();
