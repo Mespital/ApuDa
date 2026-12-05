@@ -46,11 +46,14 @@
   .account-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;
     border-radius:999px;font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;
     transition:transform .2s var(--ease),background .2s,color .2s,box-shadow .2s}
+  .account-link{flex-direction:column;gap:1px;line-height:1.15}
+  .account-link small{font-size:.83em;font-weight:750}
+  .account-link:focus-visible{outline:2px solid var(--blue-700);outline-offset:2px}
   .account-link:hover{transform:translateY(-1px)}
-  .account-login{color:var(--blue-700);background:transparent}
-  .account-login:hover{background:var(--sky)}
-  .account-my{color:#fff;background:var(--blue);box-shadow:0 5px 14px rgba(36,107,254,.23)}
-  .account-my:hover{background:var(--blue-700)}
+  .account-member{color:var(--blue-700);background:transparent}
+  .account-member:hover{background:var(--sky)}
+  .account-note{color:#fff;background:var(--blue);box-shadow:0 5px 14px rgba(36,107,254,.23)}
+  .account-note:hover{background:var(--blue-700)}
   body.open .account-dock{opacity:.42}
   body.open .account-dock:hover,body.open .account-dock:focus-within{opacity:1}
 
@@ -733,9 +736,9 @@
 <body>
 <a class="skip-link" href="#stage">본문 바로가기</a>
 
-<nav class="account-dock" aria-label="ApuDa 계정">
-  <a class="account-link account-login" href="https://my.apuda.app/login" aria-label="My ApuDa 계정 로그인">로그인</a>
-  <a class="account-link account-my" href="https://my.apuda.app/my">My ApuDa</a>
+<nav class="account-dock" aria-label="환자수첩과 My ApuDa">
+  <a class="account-link account-note" href="/note/"><span>환자수첩</span><small>로그인 없이</small></a>
+  <a class="account-link account-member" href="https://my.apuda.app/my"><span>My ApuDa</span><small>내 계정</small></a>
 </nav>
 
 <div class="connector-line" id="connectorLine" aria-hidden="true">
