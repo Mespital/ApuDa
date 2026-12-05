@@ -54,7 +54,7 @@ test('render: non-HTTPS sources are not shown as clickable evidence',()=>{
 test('published FAQ data: every source reference resolves and real approval is not inferred',()=>{
   const files=readdirSync(dataDir).filter(name=>name.endsWith('.json'));
   assert.equal(files.length,30);
-  let items=0,withoutSource=0;
+  let items=0;
   for(const name of files){
     const faq=JSON.parse(readFileSync(new URL(name,dataDir),'utf8'));
     assert.equal(faq.slug+'.json',name);
@@ -64,7 +64,7 @@ test('published FAQ data: every source reference resolves and real approval is n
       const label=faq.slug+' #'+item.n;
       assert.equal(item.review?.clinicalApproval,'pending',label+' claims unrecorded clinical approval');
       assert.ok(Array.isArray(item.review.sourceRefs),label+' has no reference list');
-      if(item.review.sourceRefs.length===0)withoutSource++;
+      assert.ok(item.review.sourceRefs.length>0,label+' lacks an individual evidence source');
       for(const ref of item.review.sourceRefs){
         const source=faq.sources?.[ref];
         assert.ok(source && typeof source.url==='string',label+' references missing source '+ref);
@@ -74,6 +74,4 @@ test('published FAQ data: every source reference resolves and real approval is n
     }
   }
   assert.equal(items,3000);
-  // Preserve, but do not increase, the original backlog of items without per-question sources.
-  assert.ok(withoutSource<=6,withoutSource+' items lack individual evidence');
 });
