@@ -417,6 +417,32 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 .note-save-hint a{display:inline-flex;align-items:center;min-height:44px;flex:none;color:var(--blue2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .note-save-hint a:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:4px}
 @media(max-width:380px){html.big .note-save-hint{display:block}html.big .note-save-hint p{margin-top:4px}}
+
+/* Patient-note task hierarchy: keep urgent and treatment blocks untouched. */
+#v-home .note-start{margin:14px 0 0}
+#v-home .note-quick{margin-top:14px}
+#v-home .note-start .hsec,#v-home .note-quick .hsec{margin:0 0 7px;font-size:1em;color:var(--ink)}
+#v-home .note-start .hcta{min-height:64px;padding:10px 12px;gap:10px;margin:0}
+#v-home .note-start .hcta .hi{width:38px;height:38px}
+#v-home .note-start .hcta .ar{font-size:1.35em}
+.note-next,.note-visit-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.note-next button{min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 5px;border:1px solid var(--line2);border-radius:12px;color:var(--ink);background:#fff;font-size:.88em;line-height:1.3;text-align:center;word-break:keep-all}
+.note-next button b{min-width:0;overflow-wrap:anywhere}
+#v-home .note-fast,#v-home .note-extra{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;border:0;background:transparent;overflow:visible}
+#v-home .note-fast button,#v-home .note-extra button{flex-direction:row;justify-content:flex-start;gap:6px;min-height:52px;padding:8px 10px;border:1px solid var(--line2);border-radius:10px;line-height:1.25}
+#v-home .note-fast button i,#v-home .note-extra button i{font-size:1.25em}
+.note-more{margin-top:8px}
+.note-more summary{display:list-item;min-height:44px;padding:10px 9px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}
+.note-more[open] summary{margin-bottom:8px}
+.note-help{margin:10px 0 4px}
+.note-visit-tools{padding:14px;margin-bottom:12px;border:1px solid var(--line2);border-radius:16px;background:#fff}
+.note-visit-tools h2{margin:0}
+.note-visit-tools p{margin:5px 0 8px;color:var(--muted);font-size:.9em;line-height:1.55}
+.note-visit-tools button{min-height:44px;line-height:1.3}
+.note-visit-actions .btn{justify-content:center}
+.note-er-link{margin-top:10px}
+@media(min-width:560px){#v-home .note-fast{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.note-start button,.note-quick button{transition:none}.note-start button:active,.note-quick button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -439,39 +465,54 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   <div class="phonebar" id="phoneBar" hidden><span>📞 <b>치료병원 번호</b>를 등록해 두면 열이 날 때 바로 전화할 수 있어요.</span><button type="button" onclick="openSheet('settings')">등록</button><button type="button" class="x" aria-label="다음에 하기" onclick="snooze('phone')">✕</button></div>
   <div id="chemoBar"></div>
   <div id="safeline"></div>
+  <section class="note-start" aria-labelledby="note-start-title">
+    <h2 class="hsec" id="note-start-title">오늘 무엇을 할까요?</h2>
+    <button type="button" class="hcta" onclick="startFrom('checkin')"><span class="hi" aria-hidden="true">✎</span><span><b>오늘 한 번에 기록</b><small>체온·통증·식사·약을 한곳에서</small></span><span class="ar" aria-hidden="true">›</span></button>
+    <div class="note-next">
+      <button type="button" onclick="tab('today')"><span aria-hidden="true">💬</span><b>노트봇으로 기록</b></button>
+      <button type="button" onclick="tab('summary')"><span aria-hidden="true">📄</span><b>진료요약 보기</b></button>
+    </div>
+  </section>
+  <section class="note-quick" aria-labelledby="note-quick-title">
+    <h2 class="hsec" id="note-quick-title">필요한 항목만 기록</h2>
+    <div class="hgrid note-fast">
+    <button type="button" onclick="startFrom('temp')"><i aria-hidden="true">🌡️</i>체온</button>
+    <button type="button" onclick="startFrom('pain')"><i aria-hidden="true">😣</i>통증</button>
+    <button type="button" onclick="startFrom('meal')"><i aria-hidden="true">🍚</i>식사·속</button>
+    <button type="button" onclick="startFrom('med')"><i aria-hidden="true">💊</i>약 먹음</button>
+    </div>
+    <details class="note-more">
+      <summary>다른 항목 기록</summary>
+      <div class="hgrid note-extra">
+    <button type="button" onclick="startFrom('sym')"><i aria-hidden="true">🤒</i>증상</button>
+    <button type="button" onclick="startFrom('mood')"><i aria-hidden="true">💭</i>마음</button>
+    <button type="button" onclick="startFrom('body')"><i aria-hidden="true">😴</i>잠·체중·물</button>
+    <button type="button" onclick="startFrom('sched')"><i aria-hidden="true">📅</i>일정</button>
+    <button type="button" onclick="startFrom('q')"><i aria-hidden="true">❓</i>질문</button>
+      </div>
+    </details>
+  </section>
+  </div>
+  <div class="hcol side">
+  <h2 class="hsec">오늘의 기록과 일정</h2>
+  <p class="hempty" id="todayEmpty" hidden>아직 오늘 기록이 없어요. 필요한 항목만 기록해도 돼요.</p>
+  <div class="tiles" id="tiles"></div>
+  <div id="todo"></div>
+  <div class="callrow" id="callrow"></div>
   <div id="nudge"></div>
   <aside class="note-save-hint" aria-label="기록 저장 안내">
     <p>기록은 이 브라우저에 저장돼요. 로그인 없이 쓸 수 있어요.</p>
     <button type="button" class="btn line sm" onclick="openNoteBackup()">백업·복원</button>
   </aside>
-  <button type="button" class="hcta" onclick="startFrom('checkin')"><span class="hi" aria-hidden="true">✎</span><span><b>오늘 한 번에 기록</b><small>체온·통증·식사·약을 버튼으로 1분</small></span><span class="ar" aria-hidden="true">›</span></button>
-  <h3 class="hsec">빠른 기록</h3>
-  <div class="hgrid">
-    <button type="button" onclick="startFrom('temp')"><i>🌡️</i>체온</button>
-    <button type="button" onclick="startFrom('pain')"><i>😣</i>통증</button>
-    <button type="button" onclick="startFrom('meal')"><i>🍚</i>식사·속</button>
-    <button type="button" onclick="startFrom('med')"><i>💊</i>약 먹음</button>
-    <button type="button" onclick="startFrom('sym')"><i>🤒</i>증상</button>
-    <button type="button" onclick="startFrom('mood')"><i>💭</i>마음</button>
-    <button type="button" onclick="startFrom('body')"><i>😴</i>잠·체중·물</button>
-    <button type="button" onclick="startFrom('sched')"><i>📅</i>일정</button>
-    <button type="button" onclick="startFrom('q')"><i>❓</i>질문</button>
-  </div>
-  </div>
-  <div class="hcol side">
-  <h3 class="hsec">오늘</h3>
-  <p class="hempty" id="todayEmpty" hidden>아직 오늘 기록이 없어요. 위 버튼을 눌러 시작해 보세요.</p>
-  <div class="tiles" id="tiles"></div>
-  <div id="todo"></div>
-  <div class="callrow" id="callrow"></div>
-  <h3 class="hsec">도움 받기</h3>
-  <div class="hhelp">
-    <button type="button" onclick="tab('today')"><i>💬</i><span><b>노트봇과 대화</b><small>말하듯 쓰면 정리해 줘요</small></span></button>
-    <button type="button" onclick="window.ApudaBot&amp;&amp;ApudaBot.open()"><i>🧭</i><span><b>ApuDa 길잡이</b><small>책·약·지원 정보 찾기</small></span></button>
-    <a href="/" class="hlink"><i>🏢</i><span><b>ApuDa.app 홈</b><small>암 정보 서재·지원 정보 전체</small></span></a>
-    <a href="/note-v4/" class="hlink" aria-label="새 하루수첩 디자인 가상 체험판 열기"><i>🧪</i><span><b>새 하루수첩 디자인 체험</b><small>실제 정보 입력 금지 · 기존 기록과 분리</small></span></a>
-    <button type="button" onclick="tab('summary')"><i>📄</i><span><b>진료요약</b><small>진료 때 보여 줄 화면</small></span></button>
-  </div>
+  <details class="note-more note-help">
+    <summary>수첩 사용법과 도움</summary>
+    <div class="hhelp">
+      <a href="/note-guide/" class="hlink"><i aria-hidden="true">📘</i><span><b>암환자 노트 사용법</b><small>기록 · 백업 · 휴대폰을 바꿀 때</small></span></a>
+      <button type="button" onclick="window.ApudaBot&amp;&amp;ApudaBot.open()"><i aria-hidden="true">🧭</i><span><b>ApuDa 길잡이</b><small>책·약·지원 정보 찾기</small></span></button>
+      <a href="/" class="hlink"><i aria-hidden="true">🏢</i><span><b>ApuDa.app 홈</b><small>암 정보 서재·지원 정보 전체</small></span></a>
+      <a href="/note-v4/" class="hlink" aria-label="새 하루수첩 디자인 가상 체험판 열기"><i aria-hidden="true">🧪</i><span><b>새 하루수첩 디자인 체험</b><small>실제 정보 입력 금지 · 기존 기록과 분리</small></span></a>
+    </div>
+  </details>
   </div>
 </section>
 
@@ -508,8 +549,15 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 
 <!-- 진료요약 -->
 <section class="view sum" id="v-summary">
-  <div class="sumbar noprint"><h2>진료요약</h2><div class="row"><button class="btn line sm" onclick="openSheet('er')">📋 응급실용</button><button class="btn line sm" onclick="window.print()">🖨 인쇄</button></div></div>
-  <p class="small muted noprint" style="margin:-4px 2px 12px">진료실에서 이 화면을 의료진에게 그대로 보여주세요.</p>
+  <div class="note-visit-tools noprint">
+    <h2 id="note-visit-title">진료요약</h2>
+    <p>의료진에게 보여줄 기록이에요. 보여주기 전에 내용과 날짜를 확인해 주세요.</p>
+    <div class="note-visit-actions">
+      <button type="button" class="btn soft" onclick="startFrom('q')">질문 적기</button>
+      <button type="button" class="btn line" onclick="window.print()">인쇄·PDF</button>
+    </div>
+    <button type="button" class="btn line sm note-er-link" onclick="openSheet('er')">응급실용 요약 열기</button>
+  </div>
   <div id="summary"></div>
 </section>
 </main>
@@ -531,8 +579,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   </div>
 </div>
 
-<nav class="tabs" id="tabs">
-  <button data-t="home" class="on"><span>🏠</span>홈</button>
+<nav class="tabs" id="tabs" aria-label="수첩 메뉴">
+  <button data-t="home" class="on" aria-current="page"><span>🏠</span>홈</button>
   <button data-t="today"><span>💬</span>노트봇</button>
   <button data-t="plan"><span>📅</span>일정·약</button>
   <button data-t="log"><span>📈</span>기록</button>
@@ -621,7 +669,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
   </section>
   <div class="card">
     <h3>함께 보는 가족</h3>
-    <p class="small muted" style="margin:0">보호자가 대신 기록해도 됩니다. 같은 기기에서 쓰거나, 백업 파일을 보호자 폰에서 불러오면 같은 기록을 볼 수 있어요.</p>
+    <p class="small muted" style="margin:0">보호자도 같은 기기에서 대신 기록할 수 있어요. 다른 기기에서 백업을 불러오면 그 기기의 기존 수첩 기록을 대체합니다. 두 기기의 기록이 자동으로 합쳐지지 않아요.</p>
   </div>
   <div class="card">
     <h3>모두 지우기</h3>
@@ -641,7 +689,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-backup-filename"></script>
+<script src="note-app.js?v=20261205-note-home-ux"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
