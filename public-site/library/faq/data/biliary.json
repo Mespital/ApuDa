@@ -1717,7 +1717,7 @@
     "biliary-acs-early-detection": {
       "title": "ACS · Can Bile Duct Cancer Be Found Early?",
       "organization": "미국암학회(ACS)",
-      "url": "https://cancer.org/cancer/bile-duct-cancer/detection-diagnosis-staging/detection.html",
+      "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/detection-diagnosis-staging.html",
       "checkedAt": "2026-11-06",
       "scope": "일반인 선별검사로 쓸 검사가 없음; 고위험군 추적 기준은 다루지 않음"
     },
@@ -2032,14 +2032,14 @@
     "common-nci-pathology": {
       "title": "NCI · Pathology Reports (fact sheet)",
       "organization": "National Cancer Institute",
-      "url": "https://cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet",
+      "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "병리보고서 구성(육안·현미경 소견, 조직형·등급, 림프절·절제연 상태, 병기, 바이오마커)과 담당의·병리의에게 설명 요청·2차 판독 방법. 암종별 세부 항목(신경·혈관 침범 등)은 다루지 않음"
     },
     "common-acs-pathology": {
       "title": "ACS · Understanding Your Pathology Report",
       "organization": "American Cancer Society",
-      "url": "https://www.cancer.org/cancer/diagnosis-staging/tests/biopsy-and-cytology-tests/understanding-your-pathology-report",
+      "url": "https://www.cancer.org/cancer/diagnosis-staging/tests/pathology-reports.html",
       "checkedAt": "2026-11-06",
       "scope": "병리보고서 섹션(진단·육안·현미경·요약·추가소견), 조직형·등급·절제연·림프절 상태, 결과 상담·2차 판독. 림프혈관 침범 등 암종별 항목은 개별 확인 필요"
     },
