@@ -661,6 +661,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
       <button type="button" class="btn soft" id="note-visit-question-open" aria-expanded="false" aria-controls="note-visit-question-form">질문 적기</button>
       <button type="button" class="btn line" id="note-print-open" aria-controls="note-print-options" aria-expanded="false">인쇄·PDF</button>
     </div>
+    <p id="note-visit-question-saved" class="noprint note-visit-question-saved" role="status" aria-live="polite" aria-atomic="true"></p>
     <section id="note-print-options" class="note-print-options noprint" aria-labelledby="note-print-title" hidden>
       <h3 id="note-print-title" tabindex="-1">어떤 내용을 인쇄할까요?</h3>
       <p>이전 답변 메모는 어느 쪽에도 들어가지 않아요. 브라우저 인쇄 창에서 PDF로 저장할 수 있어요.</p>
@@ -839,7 +840,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-note-print-select-ux3"></script>
+<script src="note-app.js?v=20261205-note-question-status"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
