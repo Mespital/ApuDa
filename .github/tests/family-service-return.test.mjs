@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 const code = readFileSync(new URL('../../public-site/netlify/edge-functions/apuda-bot-inject.js',import.meta.url), 'utf8');
 const { default: edge } = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
@@ -55,5 +56,23 @@ test('public tool links return to the matching card in the family guide', async 
       assert.ok(out.includes('data-context="'+slug+'"'));
       assert.equal(await (await get(variant,out)).text(),out);
     }
+  }
+});
+
+test('first-30-day catalog shows a fixed return link only for the family entry', () => {
+  const site = new URL('../../public-site/',import.meta.url);
+  const hub = readFileSync(new URL('family/index.html',site), 'utf8');
+  const guide = readFileSync(new URL('library/first30/index.html',site), 'utf8');
+  assert.ok(hub.includes('href="/library/first30/?from=family"'));
+  assert.ok(hub.includes('id="cancer" tabindex="-1"'));
+  assert.match(guide, /id="first30-family-return"[^>]* hidden><a href="\/family\/#cancer">/);
+  assert.ok(guide.includes('rel="canonical" href="https://apuda.app/library/first30/"'));
+  const fn = guide.match(/function isFamilyEntry\(params\) \{\n[^}]+\}/)?.[0];
+  assert.ok(fn);
+  for (const query of ['?from=family','?cancer=lung&from=family']) {
+    assert.equal(runInNewContext(fn+'; isFamilyEntry(params)', {params:new URLSearchParams(query)}),true);
+  }
+  for (const query of ['', '?cancer=lung', '?from=external', '?from=family&from=other', '?from=https://example.test/']) {
+    assert.equal(runInNewContext(fn+'; isFamilyEntry(params)', {params:new URLSearchParams(query)}),false);
   }
 });
