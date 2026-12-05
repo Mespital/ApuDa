@@ -2072,11 +2072,11 @@
       "scope": "치료 선택지·목표·효과 판단, 임상시험, 2차 의견, 바로 연락할 부작용, 복용약·보충제 공유 등 진료실 질문 목록. 암종별 병기·유전자 질문은 포함하지 않음"
     },
     "khepi-quitline": {
-      "title": "금연길라잡이 · 금연상담전화(1544-9030)",
-      "url": "https://www.nosmokeguide.go.kr/helpness/counsel",
-      "organization": "보건복지부·한국건강증진개발원",
+      "title": "국립암센터 · 금연상담전화(1544-9030)",
+      "url": "https://www.ncc.re.kr/main.ncc?uri=manage03",
+      "organization": "국립암센터",
       "checkedAt": "2026-11-17",
-      "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
+      "scope": "금연상담전화 번호, 단계별 금연상담과 무료 프로그램 안내.",
       "evidenceType": "primary-official-medical-source"
     },
     "nhis-cancer-copay-special": {
