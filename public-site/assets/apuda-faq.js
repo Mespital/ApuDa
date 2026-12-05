@@ -109,13 +109,46 @@
     query.value = ''; term = ''; group = -1;
     renderGroups(); draw(); query.focus();
   }
+  var incomingQuestionHash = /^#q\d+$/.test(location.hash) ? location.hash : '';
+  var readerInteracted = false;
+  var arrivalEvents = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  function markArrivalInteraction() {
+    readerInteracted = true;
+    stopArrivalTracking();
+  }
+  function stopArrivalTracking() {
+    arrivalEvents.forEach(function (name) { global.removeEventListener(name, markArrivalInteraction); });
+  }
+  if (incomingQuestionHash) {
+    arrivalEvents.forEach(function (name) { global.addEventListener(name, markArrivalInteraction, { passive: true }); });
+  }
+  function findQuestionForHash(hash, questions) {
+    if (!/^#q\d+$/.test(hash)) return null;
+    return questions.find(function (item) { return hash === '#q' + item.n; }) || null;
+  }
   function openHash() {
-    if (!/^#q\d+$/.test(location.hash)) return;
-    var answer = document.getElementById(location.hash.slice(1));
-    if (!answer) return;
-    answer.classList.add('on');
-    answer.querySelector('button').setAttribute('aria-expanded', 'true');
-    setTimeout(function () { answer.scrollIntoView({ block: 'start' }); }, 60);
+    stopArrivalTracking();
+    if (!incomingQuestionHash || location.hash !== incomingQuestionHash) return;
+    var shouldFocus = !readerInteracted && document.activeElement === document.body;
+    var item = findQuestionForHash(incomingQuestionHash, items);
+    if (!item) {
+      var notice = document.getElementById('faq-link-notice');
+      notice.hidden = false;
+      if (shouldFocus) {
+        notice.focus({ preventScroll: true });
+        notice.scrollIntoView({ block: 'center' });
+      }
+      return;
+    }
+    var article = document.getElementById('q' + item.n);
+    if (!article) return; // A reader may have filtered it out while data loaded.
+    var heading = article.querySelector(':scope > button');
+    article.classList.add('on');
+    heading.setAttribute('aria-expanded', 'true');
+    if (shouldFocus) {
+      heading.focus({ preventScroll: true });
+      article.scrollIntoView({ block: 'start' });
+    }
   }
   function visitQuestions(list, name, fromMini) {
     if (!Array.isArray(list) || !list.length) return;
@@ -198,6 +231,7 @@
     renderGroups(); draw(); openHash();
     if (!book.hasMini) visitQuestions(data.questionsForVisit, data.name, false);
   }).catch(function () {
+    stopArrivalTracking();
     document.getElementById('edition').textContent = '자료를 불러오지 못했습니다';
     root.innerHTML = '<div class="empty">이 암종의 FAQ를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 <button type="button" class="btn" id="retryFaq">새로고침</button></div>';
   });
