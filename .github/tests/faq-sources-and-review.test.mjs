@@ -75,3 +75,46 @@ test('published FAQ data: every source reference resolves and real approval is n
   }
   assert.equal(items,3000);
 });
+
+/** Verified redirects cleaned up in #442 (2026-12-05). Keep checks offline. */
+const retiredSourceReplacements = new Map([
+  ['https://cancer.gov/about-cancer/treatment/side-effects/fatigue/fatigue-pdq', 'https://www.cancer.gov/about-cancer/treatment/side-effects/fatigue'],
+  ['https://cancer.gov/about-cancer/treatment/side-effects/sleep-problems', 'https://www.cancer.gov/about-cancer/treatment/side-effects/sleep-problems'],
+  ['https://www.cancer.gov/types/pancreatic/patient/pancreatic-treatment-pdq', 'https://www.cancer.gov/types/pancreatic/treatment'],
+  ['https://www.macmillan.org.uk/cancer-information-and-support/kidney-cancer/mdt', 'https://www.macmillan.org.uk/cancer-information-and-support/treatment/your-treatment-options/your-multidisciplinary-team-mdt'],
+  ['https://www.cancer.org/cancer/types/kidney-cancer/after-treatment/follow-up.html', 'https://www.cancer.org/cancer/types/kidney-cancer/after-treatment.html'],
+  ['https://cancer.gov/about-cancer/treatment/side-effects/sexuality-women', 'https://www.cancer.gov/about-cancer/treatment/side-effects/sexuality-women'],
+  ['https://www.cancer.org/cancer/managing-cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html', 'https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html'],
+  ['https://www.cancer.org/cancer/types/breast-cancer/living-as-a-breast-cancer-survivor/follow-up-care-after-breast-cancer-treatment.html', 'https://www.cancer.org/cancer/types/breast-cancer/living-as-a-breast-cancer-survivor.html'],
+  ['https://www.cancer.org/cancer/types/bile-duct-cancer/after-treatment/follow-up.html', 'https://www.cancer.org/cancer/types/bile-duct-cancer/after-treatment.html'],
+  ['https://www.cancer.org/cancer/kidney-cancer/detection-diagnosis-staging/how-diagnosed.html', 'https://www.cancer.org/cancer/types/kidney-cancer/detection-diagnosis-staging/how-diagnosed.html'],
+]);
+
+function sourcePathKey(value) {
+  const url = new URL(value);
+  // Ignore marketing queries and anchors, but keep the hostname: some
+  // retired addresses differ from their replacements only by "www".
+  return url.origin + url.pathname.replace(/\/+$/, '');
+}
+
+const retiredPaths = new Map(
+  Array.from(retiredSourceReplacements, ([retired, replacement]) => [sourcePathKey(retired), replacement])
+);
+
+test('retired-source matching flags variants without blocking replacement URLs', () => {
+  for (const [retired, replacement] of retiredSourceReplacements) {
+    assert.equal(retiredPaths.get(sourcePathKey(retired + '/?utm_source=faq#content')), replacement);
+    assert.equal(retiredPaths.get(sourcePathKey(replacement)), undefined);
+  }
+  assert.equal(retiredPaths.get(sourcePathKey('https://example.test/same-path-not-retired')), undefined);
+});
+
+test('published FAQ data: do not reintroduce known retired evidence URLs', () => {
+  for (const name of readdirSync(dataDir).filter(name => name.endsWith('.json'))) {
+    const faq = JSON.parse(readFileSync(new URL(name, dataDir), 'utf8'));
+    for (const [id, source] of Object.entries(faq.sources || {})) {
+      const replacement = retiredPaths.get(sourcePathKey(source.url));
+      assert.ok(!replacement, `${name} source ${id} uses retired URL ${source.url}; use ${replacement}`);
+    }
+  }
+});
