@@ -139,3 +139,13 @@ test('published FAQ data: do not reintroduce known retired evidence URLs', () =>
     }
   }
 });
+
+test('shared FAQ URL exposes only the public cancer slug and question number', () => {
+  const fn = renderer.match(/^  function questionLink\([^\n]*\) \{\n[\s\S]*?^  \}/m)?.[0];
+  assert.ok(fn, 'questionLink helper not found');
+  const link = (slug, number) => runInNewContext(fn + '\nquestionLink(slug, number)', { URL, slug, number });
+  assert.equal(link('lung', 18), 'https://apuda.app/library/faq/?cancer=lung#q18');
+  assert.equal(link('lung&search=private', 18), '');
+  assert.equal(link('lung', '18#bad'), '');
+  assert.equal(link('lung', 0), '');
+});
