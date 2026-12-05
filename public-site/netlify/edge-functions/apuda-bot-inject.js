@@ -2,16 +2,31 @@
 // 원본 사이트를 고치지 않고 </body> 앞에 길잡이 스크립트를 넣는다. 실패하면 원본 그대로 돌려준다.
 const CTX = { care: 'care', pet: 'pet', farm: 'farm', support: 'support', risk: 'cancercheck', checkup: 'checkup' };
 
+const FAMILY_HOME = /^\/(?:care|pet|farm)\/?$/;
+const FAMILY_STYLE = '<link rel="stylesheet" href="/assets/apuda-family-return.css?v=20261206">';
+const FAMILY_RETURN = '<nav class="apuda-family-return" id="apuda-family-return" aria-label="아프다 패밀리"><a href="/family/"><span aria-hidden="true">‹</span>아프다 패밀리 전체 보기</a></nav>';
+
+function addFamilyReturn(html, pathname) {
+  if (!FAMILY_HOME.test(pathname) || html.includes('id="apuda-family-return"') ||
+      /<a\s[^>]*\bhref\s*=\s*(['"])(?:https:\/\/apuda\.app)?\/family\/?\1/i.test(html)) return html;
+  if (!/<\/head>/i.test(html) || !/<body\b[^>]*>/i.test(html)) return html;
+  return html.replace(/<\/head>/i, end => FAMILY_STYLE + end)
+    .replace(/<body\b[^>]*>/i, start => start + FAMILY_RETURN);
+}
+
 export default async (request, context) => {
   const res = await context.next();
   let html = null;
   try {
     const ct = res.headers.get('content-type') || '';
     if (!ct.includes('text/html')) return res;
-    const seg = new URL(request.url).pathname.split('/')[1];
+    const pathname = new URL(request.url).pathname;
+    const seg = pathname.split('/')[1];
     const ctx = CTX[seg];
     if (!ctx) return res;
     html = await res.text();
+    // The main site owns this link, not the separately deployed service apps.
+    if (request.method === 'GET' && res.ok) html = addFamilyReturn(html, pathname);
     if (!html.includes('apuda-bot.js')) {
       const tag = `<script src="/assets/apuda-bot.js" data-context="${ctx}" data-pos="left" defer></script>`;
       html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, tag + '</body>') : html + tag;
