@@ -613,6 +613,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
     <p class="small" id="backup-restore-status" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" hidden></p>
     <p class="small" style="line-height:1.7;margin:12px 0"><b>건강정보가 담긴 파일이에요.</b> 백업 파일(JSON)은 암호화되지 않아 파일을 가진 사람이 이름·암종·약·증상을 읽을 수 있어요. 공용 기기·공개 링크에 두지 말고, 가족에게 보낼 때도 받을 사람을 확인하세요. 파일과 드라이브 사본은 기기 기록 삭제와 별도로 관리해야 해요.</p>
     <p class="small muted" id="backup-file-status" tabindex="-1" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="small" id="backup-last-filename" style="overflow-wrap:anywhere" hidden></p>
     <button class="btn line sm" id="confirm-backup-file" type="button" onclick="confirmBackupFile()" hidden>파일 앱에서 보관을 확인했어요</button>
     <div id="note-recovery" hidden style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px"><b>가장 최근 복원 직전 사본</b><p class="small">복원 후 새 기록이 생겼으면 자동으로 덮어쓰지 않아요. 직전 사본을 별도 파일로 보관할 수 있어요.</p><div class="row" style="flex-wrap:wrap"><button class="btn line sm" type="button" onclick="recoverBeforeRestore()">복원 직전으로 되돌리기</button><button class="btn line sm" type="button" onclick="downloadBeforeRestore()">직전 사본 파일 받기</button></div></div>
     <div id="apuda-backup-panel" style="margin-top:12px"></div>
@@ -640,7 +641,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0
 <script src="note-kb.js?v=20261019"></script>
 <script src="note-safety.js?v=20261019"></script>
 <script src="note-storage.js?v=20261019"></script>
-<script src="note-app.js?v=20261205-restore-status"></script>
+<script src="note-app.js?v=20261205-backup-filename"></script>
 <script src="note-nearby-er.js?v=20261109"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="apuda-backup.js?v=20261204-backup-access" defer></script>
