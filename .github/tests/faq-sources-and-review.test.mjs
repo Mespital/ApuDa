@@ -78,6 +78,12 @@ test('published FAQ data: every source reference resolves and real approval is n
 
 /** Verified publisher redirects. Keep checks offline. */
 const retiredSourceReplacements = new Map([
+  ['https://www.cancer.org/cancer/types/kidney-cancer/detection-diagnosis-staging/detection.html', 'https://www.cancer.org/cancer/types/kidney-cancer/detection-diagnosis-staging.html'],
+  ['https://cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet', 'https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet'],
+  ['https://www.cancer.org/cancer/diagnosis-staging/tests/biopsy-and-cytology-tests/understanding-your-pathology-report', 'https://www.cancer.org/cancer/diagnosis-staging/tests/pathology-reports.html'],
+  ['https://www.cancer.org/cancer/types/breast-cancer/screening-tests-and-early-detection/mammograms/what-does-the-doctor-look-for-on-a-mammogram.html', 'https://www.cancer.org/cancer/types/breast-cancer/screening-tests-and-early-detection/mammograms.html'],
+  ['https://cancer.org/cancer/bile-duct-cancer/detection-diagnosis-staging/detection.html', 'https://www.cancer.org/cancer/types/bile-duct-cancer/detection-diagnosis-staging.html'],
+  ['https://uspreventiveservicestaskforce.org/uspstf/recommendation/pancreatic-cancer-screening', 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/pancreatic-cancer-screening'],
   ['https://www.cancer.org/cancer/managing-cancer/side-effects/eating-problems/weight-changes.html', 'https://www.cancer.org/cancer/side-effects/eating-problems/weight-changes.html'],
   ['https://cancer.gov/about-cancer/treatment/side-effects/cardiopulmonary-pdq', 'https://www.cancer.gov/about-cancer/treatment/side-effects/cardiopulmonary-pdq'],
   ['https://www.cancer.gov/about-cancer/treatment/side-effects/nausea', 'https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting'],
