@@ -21,6 +21,30 @@ const catalogMatches = [...catalog.matchAll(/data-slug="([^"]+)" data-name="([^"
 if (catalogMatches.length !== 30) throw new Error('Expected exactly 30 book entries');
 const books = new Map(catalogMatches.map(([, slug, name, number]) => [slug, { name, number }]));
 
+
+// Derive static navigation from the same official video catalog used by /watch/.
+// Parse the data only, without executing browser JavaScript in the build process.
+function parseCatalog(source) {
+ const match=source.match(/\bvar catalog = (\{[\s\S]*?\n  \});/);
+ if(!match) throw new Error('Video catalog format changed');
+ const catalog=JSON.parse(match[1].replace(/^(\s+)([a-z][a-z0-9-]*):/gm,'$1"$2":'));
+ const ids=new Set();
+ for(const [slug,items] of Object.entries(catalog)){
+  if(!/^[a-z][a-z0-9-]*$/.test(slug)||!Array.isArray(items)||!items.length)throw new Error('Invalid video catalog entry: '+slug);
+  for(const item of items){if(!/^[A-Za-z0-9_-]{11}$/.test(item.id)||typeof item.name!=='string'||!item.name.trim()||ids.has(item.id))throw new Error('Invalid or duplicate video: '+slug);ids.add(item.id);}
+ }
+ return catalog;
+}
+const videoCatalog = parseCatalog(await readFile(join(root, 'assets/apuda-cancer-videos.js'), 'utf8'));
+for (const slug of Object.keys(videoCatalog)) {
+  if (!books.has(slug)) throw new Error('Video catalog slug missing in book catalog: ' + slug);
+}
+function videoShortcut(slug) {
+  if (!Object.prototype.hasOwnProperty.call(videoCatalog, slug)) return '';
+  return ' · <a class="apuda-static-video-shortcut" href="/watch/?cancer=' +
+    encodeURIComponent(slug) + '">' + (slug === 'brain' ? '교모세포종 교육 영상 보기' : slug === 'biliary' ? '담관암 교육 영상 보기' : '관련 ApuDa 교육 영상 보기') + '</a>';
+}
+
 // "all" is the disease slug for acute lymphoblastic leukemia (ALL), not a combined feed.
 const dataFiles = (await readdir(join(faqDir, 'data'))).filter((name) => name.endsWith('.json')).sort();
 if (dataFiles.length !== 30) throw new Error('Expected exactly 30 cancer FAQ data files');
@@ -193,7 +217,7 @@ ${pageStyle}</head><body>
 <p class="lead">${escapeHtml(seo.summary)} 필요한 질문을 눌러 답변과 참고자료를 읽어보세요.</p>
 <div class="notice">출처를 첨부한 환자교육용 참고정보입니다. 출처가 있다고 임상 승인이 완료되었음을 뜻하지 않습니다. 국내 허가·급여 기준과 개인 상태에 따라 달라질 수 있으므로, 진단·치료·약물 변경은 반드시 담당 의료진과 상의하세요. <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a></div>
 <p><a href="/library/faq/?cancer=${encodeURIComponent(record.slug)}">검색·주제별 필터가 있는 FAQ 화면으로 이동</a> ·
-<a href="/library/first30/books/${book.number}">${escapeHtml(record.name)} 첫 30일 무료 안내서</a></p>
+<a href="/library/first30/books/${book.number}">${escapeHtml(record.name)} 첫 30일 무료 안내서</a>${videoShortcut(record.slug)}</p>
 </div>${referenceBox(record)}${topicNav}<nav class="nav" aria-label="다른 암종 FAQ">${nav}</nav>
 <h2>질문과 답변</h2><ol>${questions}</ol>
 <footer>마지막 자료 업데이트: ${escapeHtml(record.updated ?? '미확인')} · <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a><p>© ApuDa · 이 정보는 의료진의 진단·처방을 대신하지 않습니다.</p><p>운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p></footer>
@@ -260,7 +284,7 @@ ${pageStyle}</head><body>
 <p class="lead">${escapeHtml(topic.summary)} 필요한 질문을 눌러 답변과 참고자료를 읽어보세요.</p>
 <div class="notice">출처를 첨부한 환자교육용 참고정보입니다. 출처가 있다고 임상 승인이 완료되었음을 뜻하지 않습니다. 국내 허가·급여 기준과 개인 상태에 따라 달라질 수 있으므로, 진단·치료·약물 변경은 반드시 담당 의료진과 상의하세요. <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a></div>
 <p><a href="${parent}">${escapeHtml(record.name)} FAQ 100문항 전체 보기</a> ·
-<a href="/library/first30/books/${book.number}">${escapeHtml(record.name)} 첫 30일 무료 안내서</a></p>
+<a href="/library/first30/books/${book.number}">${escapeHtml(record.name)} 첫 30일 무료 안내서</a>${videoShortcut(record.slug)}</p>
 </div><nav class="nav" aria-label="${escapeHtml(record.name)} FAQ 주제">${siblings}</nav>
 <section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">이 주제에서 답하는 질문 ${items.length}가지</h2>
 <ol>${items.map((item) => '<li><a href="#q' + Number(item.n) + '">' + escapeHtml(item.q) + '</a></li>').join('')}</ol></section>

@@ -332,3 +332,6 @@ for (const u of newsUrls) {
 
 console.log(`Note guide static contrast: ${textPairs.length}/${textPairs.length} text and ${focusSurfaces.length}/${focusSurfaces.length} focus surfaces PASS (WCAG 2.2 AA thresholds).`);
 console.log('SEO verified: ' + urls.length + ' URLs (' + topicPageCount + ' FAQ topic pages), 30 books, 30 static FAQ pages, 3,000 questions, note intro public and app noindex, ' + newsUrls.length + ' news briefing URLs.');
+
+// Exercise the generator in an isolated temporary tree; never rewrite checked-in pages.
+await import('../../tools/geo-static-video-audit.mjs');
