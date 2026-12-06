@@ -3,7 +3,7 @@ name: apuda-seo-intelligence
 description: Audit and improve ApuDa public medical education SEO, GEO, Korean search intent, ethical promotion and evidence-based discoverability. Use for search visibility, FAQ discoverability, site quality and growth audits. No automatic publication.
 ---
 
-# ApuDa SEO & GEO Intelligence V1.4
+# ApuDa SEO & GEO Intelligence V1.5
 Owner: ApuDa. Independent implementation, inspired by public Claude SEO audit workflow (https://github.com/AgriciDaniel/claude-seo); not a fork or a dependency.
 
 ## Operating contract
@@ -70,8 +70,11 @@ After both audits run `node tools/apuda-seo-editorial-plan.mjs /tmp/apuda-query-
 ## V1.4 content growth planner
 After static and editorial reports, run `node tools/apuda-seo-growth-plan.mjs /tmp/apuda-seo-audit.json /tmp/apuda-editorial-plan.json`. Parse only literal data from the existing public first30 and video catalogs; never execute their JavaScript. Join each cancer guide to its FAQ and registered video IDs. Distinguish catalog absence from actual YouTube availability; verify current main and pending GEO changes. Preserve broader guide/subtype distinctions for brain and biliary cancers. Link candidates require live URL, video topic, actual clinical-review and source verification before promotion. WordPress inventory remains unmeasured until a separate authorized query checks public posts and matches them by topic; do not create duplicate articles. No automatic publication or deployment.
 
+## V1.5 management dashboard
+Use `node tools/apuda-seo-dashboard.mjs REPORT_DIRECTORY "$(git rev-parse HEAD)" > dashboard.html` after generating the five reports in the same checkout (CI file names: static-audit, query-coverage, editorial-plan, growth-plan, ai-baseline-unmeasured). The script checks key denominators and totals, escapes all dynamic text, and creates a script-free Korean responsive HTML artifact. The CI ZIP contains the original reports and dashboard.html. Keep it internal; do not deploy it to public-site. The checkout SHA describes the audit checkout, not proof of production parity. Actual search traffic, live indexing, blog inventory, and AI citations stay unmeasured until evidence is collected. No invented trend, score or clinical sign-off.
+
 ## Ethical promotion
 Create useful cross-channel assets from verified content: one canonical landing page, useful YouTube descriptions and chapters, distinct WordPress summaries, opt-in Kakao/Naver community posts and accessible social visuals. Distinguish awareness from medical advice. Use plain, factual calls to explore patient education; never guarantee cure, diagnosis or outcomes. Never auto-post without authorization. Track aggregate channel performance via non-sensitive campaign labels only. No patient-level health profiling.
 
 ## Deliverables and limits
-V1.4 includes a static read-only Node audit (seven fixtures) and a public FAQ lexical coverage audit (17 fixtures), and editorial priority planner (9 fixtures) and AI citation observation ledger (12 fixtures), and catalog growth planner (13 fixtures). Runtime uses Node >=22.13 per existing project. It does not perform full crawling, live metrics, clinical review, keyword volume, automated promotion or AI citation measurement; those require later verified data and approved workflows. No paid API for static checks. Run the complete CLI and existing regression gates in a real checkout before release.
+V1.5 includes a static read-only Node audit (seven fixtures) and a public FAQ lexical coverage audit (17 fixtures), and editorial priority planner (9 fixtures) and AI citation observation ledger (12 fixtures), and catalog growth planner (13 fixtures), and offline dashboard (12 fixtures). Runtime uses Node >=22.13 per existing project. It does not perform full crawling, live metrics, clinical review, keyword volume, automated promotion or AI citation measurement; those require later verified data and approved workflows. No paid API for static checks. Run the complete CLI and existing regression gates in a real checkout before release.
