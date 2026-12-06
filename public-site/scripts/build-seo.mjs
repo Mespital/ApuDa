@@ -42,7 +42,7 @@ for (const slug of Object.keys(videoCatalog)) {
 function videoShortcut(slug) {
   if (!Object.prototype.hasOwnProperty.call(videoCatalog, slug)) return '';
   return ' · <a class="apuda-static-video-shortcut" href="/watch/?cancer=' +
-    encodeURIComponent(slug) + '">관련 ApuDa 교육 영상 보기</a>';
+    encodeURIComponent(slug) + '">' + (slug === 'brain' ? '교모세포종 교육 영상 보기' : slug === 'biliary' ? '담관암 교육 영상 보기' : '관련 ApuDa 교육 영상 보기') + '</a>';
 }
 
 // "all" is the disease slug for acute lymphoblastic leukemia (ALL), not a combined feed.
