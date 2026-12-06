@@ -52,7 +52,7 @@ function detect(){
 var CTX=detect();
 function curCancer(){var q=new URLSearchParams(location.search).get('cancer');return CANCER.find(function(c){return c[0]===q})}
 var CONF={
- home:{t:'ApuDa 길잡이',g:'안녕하세요, <b>ApuDa 길잡이</b>예요. 지금 필요한 것을 말씀하시면 맞는 층으로 바로 안내해 드려요.',chips:[['🎗️ 내 암종 정보','암종 고르기'],['📖 진단 첫 30일 책','첫 30일 책'],['📘 체온·증상 기록','노트'],['💰 치료비 지원','치료비 지원'],['🚨 응급 증상','응급'],['💡 ApuDa 소개','ApuDa 소개']]},
+ home:{t:'ApuDa 길잡이',g:'안녕하세요, <b>ApuDa 길잡이</b>예요. 지금 필요한 것을 말씀하시면 맞는 층으로 바로 안내해 드려요.',chips:[['🎗️ 내 암종 정보','암종 고르기'],['🔎 암 용어 찾기','암 용어 찾기'],['📖 진단 첫 30일 책','첫 30일 책'],['📘 체온·증상 기록','노트'],['💰 치료비 지원','치료비 지원'],['🚨 응급 증상','응급'],['💡 ApuDa 소개','ApuDa 소개']]},
  about:{t:'ApuDa 길잡이',g:'궁금한 서비스를 말씀하시면 사용법을 알려드리고 바로 데려다 드려요.',chips:[['🏢 층별 안내','전체 메뉴'],['🎗️ 내 암종 정보','암종 고르기'],['📘 노트 사용법','노트 사용법'],['💊 약 찾기','항암제']]},
  mini:{t:'무료 웹북 도우미',g:function(){var c=curCancer();return '<b>'+(c?c[1]+' ':'')+'첫 30일 웹북</b>을 보고 계세요. 웹에서 앞부분을 읽고, <b>책 전체 PDF도 코드 없이 무료</b>로 받을 수 있어요. 위쪽 PDF 받기를 눌러 주세요.'},chips:[['⬇ 다운로드 방법','다운로드 방법'],['❓ 이 암 FAQ','이 암 FAQ'],['🗺️ 이 암 치료결정 지도','이 암 치료지도'],['💊 관련 항암제','이 암 약'],['📚 다른 암종 책','다른 암종 책']]},
  faq:{t:'FAQ 도우미',g:'질문을 눌러 펼쳐 보세요. 진료 때 물어볼 질문은 <b>노트에 저장</b>해 두면 진료요약에 모여요.',chips:[['📖 첫 30일 책 읽기','이 암 책'],['🗺️ 치료결정 지도','이 암 치료지도'],['📘 질문 노트에 저장','질문 저장 방법']]},
@@ -100,6 +100,35 @@ function menu(){var groups=[['1F 확인센터',['cancercheck','checkup']],['2F �
 var ABOUT='<b>ApuDa.app — 아프지만, 다행이다.</b><p>암 진단 전 위험도 확인부터 진단 첫 30일, 치료 중 기록, 비용 지원, 커뮤니티까지 <b>환자와 보호자가 다음에 할 일</b>을 한 건물 안에서 찾도록 만든 무료 서비스예요.</p><ul><li><b>1F</b> 암 위험도·건강검진</li><li><b>2F</b> 암종별 첫 30일 책(미리보기·전체 PDF)·FAQ·치료결정 지도·Drug Hub·바이오마커</li><li><b>3F</b> 산정특례·의료비 지원</li><li><b>4F</b> 암환자 노트(기록·진료요약)</li><li><b>5F</b> 환자·보호자 카페</li></ul><p class="sm">모든 정보는 환자교육용이며 진단·처방을 대신하지 않아요.</p><div class="links">'+link('/about/','자세한 소개·사용법',true)+'</div>';
 var NOTE_HOW='<b>암환자 노트 사용법</b><ol><li>아래 입력창에 말하듯 쓰기 — "열 37.8 통증 3점", "다음주 화 10시 항암 3차", "약: 카페시타빈 아침저녁 3알", "질문: 운동해도 되나요?"</li><li>잘못 저장되면 <b>↩ 마지막 기록 취소</b> (새 기록을 저장하기 전까지)</li><li>위험 신호(38℃·혈변·통증 7점↑)는 바로 연락 안내가 떠요</li><li>진료 갈 땐 <b>진료요약</b> 탭을 의료진에게 보여주기</li><li>⚙︎에서 병원 번호를 넣어두면 🚨 응급 화면에서 바로 전화</li></ol><p class="sm">기록은 이 기기 안에만 저장돼요. 폰을 바꾸기 전엔 ⚙︎ → 백업 파일 받기.</p>';
 
+/* 정확히 일치하는 정보 검색만. 위기, 응급, 기록의 기존 흐름 뒤에서 실행한다. */
+var infoRoutes=[
+ [['aml','급성골수성백혈병','급성골수백혈병'],'급성골수성백혈병 (AML)',[['/library/first30/books/25.html','AML 첫 30일 안내'],['/library/faq/?cancer=aml','AML 자주 묻는 질문']]],
+ [['cml','만성골수성백혈병','만성골수백혈병'],'만성골수성백혈병 (CML)',[['/library/first30/books/27.html','CML 첫 30일 안내'],['/library/faq/?cancer=cml','CML 자주 묻는 질문']]],
+ [['all','급성림프모구백혈병','급성림프구성백혈병'],'급성림프모구백혈병 (ALL)',[['/library/first30/books/26.html','ALL 첫 30일 안내'],['/library/faq/?cancer=all','ALL 자주 묻는 질문']]],
+ [['lc'],'폐암 자료 (LC로 검색)',[['/library/faq/?cancer=lung','폐암 자주 묻는 질문']]],
+ [['bc'],'유방암 자료 (BC로 검색)',[['/library/faq/?cancer=breast','유방암 자주 묻는 질문']]],
+ [['lcbc','lc bc','lc/bc','lc,bc','lc·bc','lc+bc'],'LC와 BC는 따로 찾아볼 수 있어요.',[['/library/faq/?cancer=lung','LC로 찾는 폐암 자료'],['/library/faq/?cancer=breast','BC로 찾는 유방암 자료']]],
+ [['pc','피씨','피시'],'PC만으로는 어떤 뜻인지 알 수 없어요. 진료기록의 전체 이름을 확인해 주세요.',[['/library/faq/?cancer=pancreas','췌장암 자료를 찾는 경우'],['/library/faq/?cancer=prostate','전립선암 자료를 찾는 경우']]],
+ [['ki67','ki-67','키67','키-67','ki67 증식지수'],'Ki-67 증식지수',[[null,'ki-67-proliferation-index']]],
+ [['egfr','이지에프알','이쥐에프알','표피성장인자수용체'],'EGFR', [['/library/biomarkers/?id=EGFR','ApuDa EGFR 자료'],[null,'egfr']]],
+ [['kras','케이라스','k라스','크라스'],'KRAS', [['/library/biomarkers/?id=KRAS','ApuDa KRAS 자료'],[null,'kras-gene']]],
+ [['선행요법','선행항암','선행치료','수술 전 항암','네오어주번트','네오아주번트','네오애주번트','네오어쥬번트','내어 오즈번트','내어 오주번트','neoadjuvant','neoadjuvant therapy'],'선행요법',[[null,'neoadjuvant-therapy','선행요법']]],
+ [['수술 후 보조요법','수술 후 항암','보조항암','어주번트','아주번트','어쥬번트','adjuvant','adjuvant therapy'],'수술 후 보조요법',[[null,'adjuvant-therapy','보조요법']]],
+ [['지지요법','지지치료','supportive care'],'지지요법',[[null,'supportive-care','지지요법']]],
+ [['보조요법','스스로 보조 요법','보조치료'],'어떤 자료를 찾으시나요?',[[null,'neoadjuvant-therapy','선행요법'],[null,'adjuvant-therapy','수술 후 보조요법'],[null,'supportive-care','지지요법']]]
+];
+function infoKey(t){return norm(t.normalize('NFKC')).replace(/[?？!.。]+$/g,'').replace(/(?:뜻을알려주세요|뜻을알려줘|뜻이뭐예요|뜻이뭐야|뜻|무슨뜻인가요|무슨뜻|이란|란|뭐예요|뭔가요|정보)$/,'')}
+function infoRoute(t){
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+  var key=infoKey(t);
+  if(key==='암용어찾기')return [{h:'<b>암 용어 찾기</b><p>결과지나 진료실에서 들은 말만 입력해 보세요.</p><div class="qr">'+['Ki-67','EGFR','K라스','PC','AML','CML','LC/BC','선행요법','보조요법'].map(function(k){return q(k)}).join('')+'</div>'}];
+  var row=infoRoutes.find(function(r){return r[0].some(function(a){return key===norm(a)})});
+  if(!row)return null;
+  return [{h:'<b>'+esc(row[1])+'</b><div class="links">'+row[2].map(function(a,i){
+    return a[0]?link(a[0],a[1],i===0&&/^(aml|cml|all)$/.test(row[0][0])):link('https://www.cancer.gov/publications/dictionaries/cancer-terms/def/'+a[1],(a[2]?a[2]+' · ':'')+'미국 국립암연구소 (영문)',false);
+  }).join('')+'</div>'}];
+}
+
 function reply(raw){
   var t=String(raw||'').trim(),n=norm(t),cc=curCancer(),out=[];
   if(!t)return [{h:'무엇을 도와드릴까요?'}];
@@ -116,6 +145,7 @@ function reply(raw){
     return out;
   }
   if(out.length)return out;
+  var reference=infoRoute(t);if(reference)return reference;
   /* 맥락 명령 */
   var cmd={
    '암종 고르기':function(){return [{h:cancerPicker()}]},
