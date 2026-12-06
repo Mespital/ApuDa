@@ -3,7 +3,7 @@ name: apuda-seo-intelligence
 description: Audit and improve ApuDa public medical education SEO, GEO, Korean search intent, ethical promotion and evidence-based discoverability. Use for search visibility, FAQ discoverability, site quality and growth audits. No automatic publication.
 ---
 
-# ApuDa SEO & GEO Intelligence V1.2
+# ApuDa SEO & GEO Intelligence V1.3
 Owner: ApuDa. Independent implementation, inspired by public Claude SEO audit workflow (https://github.com/AgriciDaniel/claude-seo); not a fork or a dependency.
 
 ## Operating contract
@@ -60,8 +60,15 @@ Run from repo root:
 ## V1.2 editorial worklist
 After both audits run `node tools/apuda-seo-editorial-plan.mjs /tmp/apuda-query-coverage.json /tmp/apuda-seo-audit.json`. Use P2_inventory for terms absent from FAQ, P2_question_review for answer-only terms, P3_reuse_review for existing question matches. Verify candidate hub content and live destinations before drafting. Do not treat missing FAQ text as site-wide absence or lexical matches as clinical relevance. Check the expanded treatment terminology (neoadjuvant, adjuvant, maintenance, induction, consolidation, salvage, MRD, TPS, CPS and other patient terms) with the medical editorial review gate. Standalone 보조요법 may denote supportive treatment as well as adjuvant therapy; require context. Do not conflate neoadjuvant and adjuvant. P2/P3 labels indicate editorial work order, not actual patient risk or demand.
 
+## V1.3 AI citation benchmark
+- Generate the fixed query bank: `node tools/apuda-seo-ai-citations.mjs --benchmark`. Sixteen queries, five engine labels, 80 planned pairs. Only two prompts explicitly mention ApuDa; separate branded and nonbranded results. This is not an automated query runner.
+- Baseline with no observations: `node tools/apuda-seo-ai-citations.mjs`. All 80 pairs unmeasured; citation rate null.
+- Supply a JSON array of verified public test observations: `node tools/apuda-seo-ai-citations.mjs /path/to/observations.json`. Fields: queryId, engine, observedAt (UTC ISO), status (observed/unavailable/not_run), brandMention (boolean), citations (actual HTTP(S) URL array), evidenceRef (non-sensitive external evidence identifier). Do not store personal queries or full AI responses. Do not fabricate results. Evidence reference must be inspected separately; this tool cannot authenticate it.
+- Measure exact owned HTTPS domains separately from brand mention-only and no observed presence. Latest observation per engine/query determines denominator. Record test conditions separately (language, region, product mode and account state); compare matched samples only, do not compare unlike coverage. Validate cited page relevance and live status manually; do not equate any observed citation with medical endorsement.
+- No scraping, paid API, automatic publication, or patient tracking. Use authorized public interfaces under provider terms.
+
 ## Ethical promotion
 Create useful cross-channel assets from verified content: one canonical landing page, useful YouTube descriptions and chapters, distinct WordPress summaries, opt-in Kakao/Naver community posts and accessible social visuals. Distinguish awareness from medical advice. Use plain, factual calls to explore patient education; never guarantee cure, diagnosis or outcomes. Never auto-post without authorization. Track aggregate channel performance via non-sensitive campaign labels only. No patient-level health profiling.
 
 ## Deliverables and limits
-V1.2 includes a static read-only Node audit (seven fixtures) and a public FAQ lexical coverage audit (17 fixtures), and editorial priority planner (9 fixtures). Runtime uses Node >=22.13 per existing project. It does not perform full crawling, live metrics, clinical review, keyword volume, automated promotion or AI citation measurement; those require later verified data and approved workflows. No paid API for static checks. Run the complete CLI and existing regression gates in a real checkout before release.
+V1.3 includes a static read-only Node audit (seven fixtures) and a public FAQ lexical coverage audit (17 fixtures), and editorial priority planner (9 fixtures) and AI citation observation ledger (12 fixtures). Runtime uses Node >=22.13 per existing project. It does not perform full crawling, live metrics, clinical review, keyword volume, automated promotion or AI citation measurement; those require later verified data and approved workflows. No paid API for static checks. Run the complete CLI and existing regression gates in a real checkout before release.
