@@ -28,7 +28,7 @@ test('family shortcuts appear once, with existing content and chat preserved', a
 });
 
 test('native links, unrelated routes, bad responses and data are not decorated', async () => {
-  for (const path of ['/care/check/','/pet/check/','/farm/report/','/care/vaccine/extra/','/pet/disease-data/','/farm/outbreak/extra/','/support/','/risk/','/checkup/','/family/','/careful/']) {
+  for (const path of ['/care/check/','/pet/check/','/farm/common/','/care/vaccine/extra/','/pet/disease-data/','/farm/outbreak/extra/','/support/','/risk/','/checkup/','/family/','/careful/']) {
     assert.ok(!(await (await get(path)).text()).includes(marker),path);
   }
   for (const href of ['/family/','https://apuda.app/family/','https://apuda.app/family/#care']) {
@@ -45,7 +45,11 @@ test('native links, unrelated routes, bad responses and data are not decorated',
 
 test('public tool links return to the matching card in the family guide', async () => {
   const hub = readFileSync(new URL('../../public-site/family/index.html',import.meta.url), 'utf8');
-  for (const [path,slug] of [['/care/vaccine','care'], ['/pet/disease','pet'], ['/farm/outbreak','farm']]) {
+  for (const [path,slug] of [
+    ['/care/vaccine','care'], ['/care/disease','care'],
+    ['/pet/disease','pet'], ['/pet/poison','pet'],
+    ['/farm/outbreak','farm'], ['/farm/report','farm']
+  ]) {
     assert.ok(hub.includes('href="'+path+'/"'));
     assert.ok(hub.includes('id="'+slug+'" tabindex="-1"'));
     for (const variant of [path, path+'/', path+'/?qa=sample']) {

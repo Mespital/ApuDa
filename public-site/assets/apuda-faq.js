@@ -2,8 +2,17 @@
   'use strict';
   var catalog = global.ApuDaFirst30Catalog;
   var books = catalog ? catalog.books.filter(function (book) { return book.hasFaq; }) : [];
-  var requested = new URLSearchParams(location.search).get('cancer');
-  var book = catalog && catalog.get(requested == null ? 'breast' : requested);
+  var params = new URLSearchParams(location.search);
+  var entrySources = params.getAll('from');
+  var fromFamily = entrySources.length === 1 && entrySources[0] === 'family';
+  var familyNav = document.getElementById('faq-family-return');
+  if (familyNav && fromFamily) familyNav.hidden = false;
+  var requested = params.get('cancer');
+  var chooseCancer = fromFamily && requested === null;
+  var book = chooseCancer ? null : (catalog && catalog.get(requested == null ? 'breast' : requested));
+  function cancerQuery(slug) {
+    return '?cancer=' + encodeURIComponent(slug) + (fromFamily ? '&from=family' : '');
+  }
   var items = [], sources = {}, groups = [], group = -1, term = '', timer;
   var root = document.getElementById('faq');
   var groupRoot = document.getElementById('groups');
@@ -201,7 +210,7 @@
     document.getElementById('askSec').hidden = false;
   }
   document.getElementById('cancers').innerHTML = books.map(function (entry) {
-    return '<a href="?cancer=' + entry.slug + '"' + (book && entry.slug === book.slug ? ' class="on" aria-current="page"' : '') + '>' + esc(entry.name) + '</a>';
+    return '<a href="' + esc(cancerQuery(entry.slug)) + '"' + (book && entry.slug === book.slug ? ' class="on" aria-current="page"' : '') + '>' + esc(entry.name) + '</a>';
   }).join('');
   if (book && book.hasFaq && /^\/library\/first30\/books\/\d{2}$/.test(book.href)) {
     var guideLink = document.getElementById('faq-guide-link');
@@ -215,10 +224,10 @@
   chooser.innerHTML = '<option value="">암종을 선택하세요</option>' + books.map(function (entry) {
     return '<option value="' + entry.slug + '"' + (book && entry.slug === book.slug ? ' selected' : '') + '>' + esc(entry.name) + (entry.faqCount ? ' · ' + entry.faqCount + '문항' : '') + '</option>';
   }).join('');
-  chooser.addEventListener('change', function () { if (catalog.get(chooser.value)) location.href = '?cancer=' + encodeURIComponent(chooser.value); });
+  chooser.addEventListener('change', function () { if (catalog.get(chooser.value)) location.href = cancerQuery(chooser.value); });
   if (!book || !book.hasFaq) {
-    document.getElementById('title').textContent = '암종을 확인해 주세요';
-    document.getElementById('lead').textContent = '요청한 암종의 FAQ를 찾을 수 없습니다. 위 목록에서 알맞은 암종을 선택하세요.';
+    document.getElementById('title').textContent = chooseCancer ? '암종별 FAQ' : '암종을 확인해 주세요';
+    document.getElementById('lead').textContent = chooseCancer ? '암종을 고르면 해당 질문과 답변을 볼 수 있어요.' : '요청한 암종의 FAQ를 찾을 수 없습니다. 위 목록에서 알맞은 암종을 선택하세요.';
     document.getElementById('edition').textContent = '암종 선택 필요';
     document.getElementById('tools').hidden = true;
     root.innerHTML = '<div class="empty">위 목록에서 진단받은 암종을 선택해 주세요.</div>';

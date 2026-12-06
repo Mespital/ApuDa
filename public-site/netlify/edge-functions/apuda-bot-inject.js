@@ -6,8 +6,11 @@ const CTX = { care: 'care', pet: 'pet', farm: 'farm', support: 'support', risk: 
 const FAMILY_DESTINATIONS = {
   '/care': '/family/', '/pet': '/family/', '/farm': '/family/',
   '/care/vaccine': '/family/#care',
+  '/care/disease': '/family/#care',
   '/pet/disease': '/family/#pet',
-  '/farm/outbreak': '/family/#farm'
+  '/pet/poison': '/family/#pet',
+  '/farm/outbreak': '/family/#farm',
+  '/farm/report': '/family/#farm'
 };
 const FAMILY_STYLE = '<link rel="stylesheet" href="/assets/apuda-family-return.css?v=20261206">';
 
