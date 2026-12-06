@@ -3,7 +3,7 @@ name: apuda-seo-intelligence
 description: Audit and improve ApuDa public medical education SEO, GEO, Korean search intent, ethical promotion and evidence-based discoverability. Use for search visibility, FAQ discoverability, site quality and growth audits. No automatic publication.
 ---
 
-# ApuDa SEO & GEO Intelligence V1.0
+# ApuDa SEO & GEO Intelligence V1.1
 Owner: ApuDa. Independent implementation, inspired by public Claude SEO audit workflow (https://github.com/AgriciDaniel/claude-seo); not a fork or a dependency.
 
 ## Operating contract
@@ -49,8 +49,16 @@ Owner: ApuDa. Independent implementation, inspired by public Claude SEO audit wo
 - Patient intents: 검사 결과 의미, 치료 선택, 부작용 대응, 진료실 질문, 비용/급여 (dated Korea-specific evidence), 추적관찰.
 - Expand to all 30 cancer groups using the canonical catalog; prioritize observed query impressions and unmet patient needs, not speculative volume.
 
+## V1.1 lexical coverage gate
+Run from repo root:
+- `node tools/apuda-seo-query-coverage.mjs --self-test`
+- `node tools/apuda-seo-query-coverage.mjs > /tmp/apuda-query-coverage.json`
+- Inspect all 30 records / 3,000 FAQ items, 33 seed term groups + 30 catalog disease-name groups. A question match is stronger lexical visibility than an answer-only match; neither proves clinical relevance, ranking, semantic relevance or search volume. Counts across term groups overlap.
+- Review answer-only and not-observed candidates with other public content (biomarker glossary, treatment map, videos, blog) before proposing any new page. Do not duplicate existing content. Route ambiguous ALL/LC/BC/PC/LCBC to contextual disambiguation rather than assigning a meaning; full Korean disease names remain eligible.
+- Preserve clinicalApproval values. No FAQ answer, citation, review label or publication is changed by the analyzer.
+
 ## Ethical promotion
 Create useful cross-channel assets from verified content: one canonical landing page, useful YouTube descriptions and chapters, distinct WordPress summaries, opt-in Kakao/Naver community posts and accessible social visuals. Distinguish awareness from medical advice. Use plain, factual calls to explore patient education; never guarantee cure, diagnosis or outcomes. Never auto-post without authorization. Track aggregate channel performance via non-sensitive campaign labels only. No patient-level health profiling.
 
 ## Deliverables and limits
-V1.0 includes a static read-only Node audit plus seven fixture checks. Runtime uses Node >=22.13 per existing project. It does not perform full crawling, live metrics, clinical review, keyword volume, automated promotion or AI citation measurement; those require later verified data and approved workflows. No paid API for static checks. Run the complete CLI and existing regression gates in a real checkout before release.
+V1.1 includes a static read-only Node audit (seven fixtures) and a public FAQ lexical coverage audit (13 fixtures). Runtime uses Node >=22.13 per existing project. It does not perform full crawling, live metrics, clinical review, keyword volume, automated promotion or AI citation measurement; those require later verified data and approved workflows. No paid API for static checks. Run the complete CLI and existing regression gates in a real checkout before release.
