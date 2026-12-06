@@ -285,11 +285,13 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   // 단계 이동
   function show(n){$$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#result').hidden=true;
     $$('.steps div').forEach(function(d,i){d.classList.toggle('on',i<n)});$('#stepTxt').textContent='3단계 중 '+n+'단계';$('#wizard').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});try{$('[data-step="'+n+'"]').focus({preventScroll:true})}catch(e){}}
-  $$('[data-next]').forEach(function(b){b.onclick=function(){show(+b.dataset.next)}});
+  $$('[data-next]').forEach(function(b){b.onclick=function(){if(b.dataset.next==='3'&&invalidAmount('#inc')){incHint();$('#inc').focus();return;}show(+b.dataset.next)}});
   $$('[data-prev]').forEach(function(b){b.onclick=function(){show(+b.dataset.prev)}});
   $('[data-skip="inc"]').onclick=function(e){e.preventDefault();$('#inc').value='';S.incUnknown=true;incHint();toast('소득은 건너뛰었어요')};
 
-  function num(id){var v=String($(id).value||'').replace(/[^\d.]/g,'');return v===''?null:+v}
+  function num(id){var v=$(id).value.trim();if(!v||!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(v))return null;var n=Number(v.replace(/,/g,''));return Number.isFinite(n)&&Number.isSafeInteger(Math.trunc(n*10000))?n:null;}
+  function invalidAmount(id){var el=$(id),bad=Boolean(el.value.trim()&&num(id)==null);el.setAttribute('aria-invalid',String(bad));return bad;}
+  var amountError='0 이상의 숫자를 입력해 주세요. 예: 350 또는 1,200.5';
   $$('input[inputmode=numeric]').forEach(function(i){i.addEventListener('input',function(){if(i.id==='inc')S.incUnknown=false;incHint();paidHint();calc()})});
 
   function bracket(){ // 소득 구간: 'basic'|'50'|'100'|'200'|'over'|null
@@ -299,17 +301,17 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     return r<=.5?'50':r<=1?'100':r<=2?'200':'over';
   }
   function ratio(){var inc=num('#inc');if(inc==null||!S.hh)return null;return inc*1e4/MI[+S.hh]}
-  function incHint(){var r=ratio(),h=$('#incHint');if(r==null){h.textContent=S.hh?'':'가족 수를 먼저 고르면 기준중위소득과 비교해 드려요.';return}
+  function incHint(){var r=ratio(),h=$('#incHint');if(invalidAmount('#inc')){h.textContent=amountError;return}if(r==null){h.textContent=S.hh?'':'가족 수를 먼저 고르면 기준중위소득과 비교해 드려요.';return}
     h.textContent='기준중위소득의 약 '+Math.round(r*100)+'% 예요 ('+S.hh+'인 가구 100% = '+won(MI[+S.hh]/1e4)+'만원)'}
-  function paidHint(){var p=num('#paid'),n=num('#nonpay'),h=$('#paidHint');if(p==null){h.textContent='';return}
-    if(n!=null&&n>p){h.textContent='비급여가 전체보다 클 수 없어요. 다시 확인해 주세요.';return}
+  function paidHint(){var p=num('#paid'),n=num('#nonpay'),h=$('#paidHint');var invalidPaid=invalidAmount('#paid'),invalidNon=invalidAmount('#nonpay');if(invalidPaid||invalidNon){h.textContent=amountError;return}if(p==null){h.textContent='';return}
+    if(n!=null&&n>p){$('#nonpay').setAttribute('aria-invalid','true');h.textContent='비급여가 전체보다 클 수 없어요. 다시 확인해 주세요.';return}
     h.textContent=n!=null?'급여 본인부담은 약 '+man(p-n)+'이에요.':''}
 
   // ===== 결과 계산 =====
   function evaluate(){
     var out=[],br=bracket(),r=ratio(),paid=num('#paid'),non=num('#nonpay'),inc=num('#inc');
     var annualInc=inc!=null?inc*12:null;
-    var payBen=(paid!=null&&non!=null)?Math.max(0,paid-non):null;
+    var payBen=(paid!=null&&non!=null&&non<=paid)?paid-non:null;
 
     // 1) 산정특례
     var sj={id:'sj',title:'중증질환(암) 산정특례',st:'ok',amt:'급여 진료비 본인부담 5%',why:'',
@@ -418,6 +420,8 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   }
   var last=[];
   function render(){
+    if(invalidAmount('#paid')||invalidAmount('#nonpay')){paidHint();$('[aria-invalid=true]:is(#paid,#nonpay)').focus();return;}
+    if(num('#paid')!=null&&num('#nonpay')!=null&&num('#nonpay')>num('#paid')){paidHint();$('#nonpay').focus();return;}
     var list=evaluate();last=list;renderOrgs();
     var ord={ok:0,warn:1,no:2};list.sort(function(a,b){return ord[a.st]-ord[b.st]});
     var ok=list.filter(function(x){return x.st==='ok'}).length,chk=list.filter(function(x){return x.st==='warn'}).length;
@@ -453,6 +457,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   function calc(){
     var tot=num('#cTot'),bar=$('#cBar'),msg=$('#cMsg');
     var type=($('[data-k=ctype] [aria-pressed=true]')||{}).dataset;type=type?type.v:'in';
+    if(invalidAmount('#cTot')){bar.innerHTML='';msg.textContent=amountError;return}
     if(tot==null||tot<=0){bar.innerHTML='';msg.textContent='금액을 넣으면 바로 계산돼요.';return}
     var base=type==='in'?.2:.6,a=tot*base,b=tot*.05,mx=Math.max(a,b);
     bar.innerHTML='<div class="row"><span>일반</span><div class="track"><div class="fill" style="width:'+(a/mx*100)+'%"></div></div><span>'+man(a)+'</span></div>'+

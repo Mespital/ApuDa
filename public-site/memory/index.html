@@ -366,8 +366,11 @@ const DEF={onboarded:false,role:'caregiver',subject:'돌봄 대상 A',fs:0,recor
  schedule:[{id:'s1',time:'오전 9시',title:'아침 식사'},{id:'s2',time:'오후 2시',title:'가족과 통화'}],sched:{}};
 let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=Object.assign({},DEF);}
-let canSave=true;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){canSave=false;}}
+let canSave=true, persisted=JSON.stringify(S);
+const SAVE_FAILED=Symbol('save-failed');
+function save(){try{const next=JSON.stringify(S);localStorage.setItem(KEY,next);persisted=next;canSave=true;}
+ catch(e){S=JSON.parse(persisted);canSave=false;throw SAVE_FAILED;}}
+function saveFailure(){const t=$('#toast');t.textContent='저장하지 못했어요. 입력 내용이 남아 있으면 이 화면을 닫지 말고, 브라우저 저장 공간이나 설정을 확인한 뒤 다시 눌러 주세요.';t.hidden=false;clearTimeout(tT);}
 const uid=()=>Math.random().toString(36).slice(2,9);
 
 /* ---------- dates ---------- */
@@ -678,7 +681,7 @@ document.addEventListener('click',e=>{
  const s=e.target.closest('button[data-sw]');
  if(s){const on=s.getAttribute('aria-checked')!=='true';s.setAttribute('aria-checked',on?'true':'false');s.querySelector('.st').textContent=on?'켜짐':'꺼짐';shareOpt[s.dataset.sw]=on;const p=document.getElementById('sharepre');if(p)p.textContent=sumText(buildSummary());return;}
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
- switch(a){
+ try{switch(a){
  case 'dlg-ok':{const f=dlgOk;closeDlg();if(f)f();break;}
  case 'dlg-x':closeDlg();break;
  case 'start':S.onboarded=true;S.role=d.role==='patient'?'patient':'caregiver';save();if(d.role==='check'){check={who:'self',i:0,answers:[]};go('check-run');}else go(d.role==='patient'?'patient':'home');break;
@@ -719,11 +722,11 @@ document.addEventListener('click',e=>{
  case 'delc':dialog('연락처를 지울까요?','<p>'+esc(S.contacts[+d.i].name)+'</p>','지우기',()=>{S.contacts.splice(+d.i,1);save();route();},'d');break;
  case 'adds':{const t=val('stitle');if(!t)break;S.schedule.push({id:uid(),time:val('stime'),title:t});save();route();break;}
  case 'dels':S.schedule.splice(+d.i,1);save();route();break;
- case 'wipe':dialog('모든 기록을 지울까요?','<p>돌봄 기록, 체크 결과, 질문, 연락처가 모두 지워지고 되돌릴 수 없어요.</p>','모두 지우기',()=>{try{localStorage.removeItem(KEY);}catch(e){}S=JSON.parse(JSON.stringify(DEF));applyFs();go('welcome');},'d');break;
+ case 'wipe':dialog('모든 기록을 지울까요?','<p>돌봄 기록, 체크 결과, 질문, 연락처가 모두 지워지고 되돌릴 수 없어요.</p>','모두 지우기',()=>{try{localStorage.removeItem(KEY);}catch(e){canSave=false;throw SAVE_FAILED;}S=JSON.parse(JSON.stringify(DEF));persisted=JSON.stringify(S);canSave=true;applyFs();go('welcome');},'d');break;
  case 'sched':{const t=TODAY(),m=S.sched[t]||(S.sched[t]={});if(d.v)m[d.id]=d.v;else delete m[d.id];save();route();break;}
  case 'call':{const c=S.contacts[+d.i];if(!c)break;dialog('전화를 걸까요?','<p style="font-size:1.25rem"><b>'+esc(c.name)+'</b><br>'+esc(c.phone)+'</p>',null,null,null,'취소');
   $('#dlg .btns').insertAdjacentHTML('afterbegin','<a class="btn" style="min-height:64px;font-size:1.25rem" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">'+I('phone',26)+' 전화하기</a>');break;}
- }});
+ }}catch(e){if(e!==SAVE_FAILED)throw e;saveFailure();}});
 
 applyFs();
 if(!location.hash&&S.onboarded)location.hash=S.role==='patient'?'patient':'home';

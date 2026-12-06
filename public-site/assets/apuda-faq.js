@@ -196,13 +196,21 @@
       var text = String(question).replace(/^\s*(?:\d+[.)·]?\s+|[①-⑳]\s*)/, '');
       return '<li>' + esc(text) + '</li>';
     }).join('');
-    document.getElementById('links').innerHTML = '<a href="' + esc(book.href) + '">📖 ' + esc(name) + ' 무료 핵심안내서</a>' +
+    document.getElementById('links').innerHTML =
       (fromMini ? '<a href="/library/mini/?cancer=' + book.slug + '">MINI 미리보기</a><a href="/library/treatment-map/?cancer=' + book.slug + '">🗺️ 치료결정 지도</a>' : '') + '<a href="/note/">📝 암환자 노트</a>';
     document.getElementById('askSec').hidden = false;
   }
   document.getElementById('cancers').innerHTML = books.map(function (entry) {
     return '<a href="?cancer=' + entry.slug + '"' + (book && entry.slug === book.slug ? ' class="on" aria-current="page"' : '') + '>' + esc(entry.name) + '</a>';
   }).join('');
+  if (book && book.hasFaq && /^\/library\/first30\/books\/\d{2}$/.test(book.href)) {
+    var guideLink = document.getElementById('faq-guide-link');
+    if (guideLink) {
+      guideLink.href = book.href;
+      guideLink.textContent = '📖 ' + book.name + ' 첫 30일 안내서 읽기';
+      document.getElementById('faq-guide-links').hidden = false;
+    }
+  }
   var chooser = document.getElementById('cancerSelect');
   chooser.innerHTML = '<option value="">암종을 선택하세요</option>' + books.map(function (entry) {
     return '<option value="' + entry.slug + '"' + (book && entry.slug === book.slug ? ' selected' : '') + '>' + esc(entry.name) + (entry.faqCount ? ' · ' + entry.faqCount + '문항' : '') + '</option>';

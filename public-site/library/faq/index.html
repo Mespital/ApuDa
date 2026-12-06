@@ -48,7 +48,7 @@ mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
 .ask{display:grid;gap:6px;margin:0;padding:0;list-style:none;counter-reset:a}
 .ask li{counter-increment:a;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:16px;line-height:1.55;font-weight:700;word-break:keep-all}
 .ask li:before{content:counter(a);display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;background:#fff6dc;color:#7a5400;font-size:13px;font-weight:950}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.links a{padding:11px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--deep);text-decoration:none;font-weight:850;font-size:15px;min-height:48px;display:flex;align-items:center}
+#faq-guide-links[hidden]{display:none}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.links a{padding:11px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--deep);text-decoration:none;font-weight:850;font-size:15px;min-height:48px;display:flex;align-items:center}
 .emerg{margin-top:24px;padding:16px 18px;border-radius:16px;background:#fff1f0;border:1px solid #ffc4bc;border-left:6px solid #d92d20;color:#7a1f14;font-size:15px;line-height:1.75;word-break:keep-all}.emerg h2{margin:0 0 6px;font-size:17px;color:#a1190e}.emerg p{margin:0}.emerg a{color:inherit;font-weight:900}
 .foot{margin-top:24px;color:var(--muted);font-size:13.5px;line-height:1.75;word-break:keep-all}
 .empty .btn{display:flex;margin:12px auto 0}
@@ -66,7 +66,7 @@ mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
 <link rel="stylesheet" href="/assets/apuda-cancer-videos.css">
 <link rel="stylesheet" href="/assets/apuda-reader-polish.css">
 <link rel="stylesheet" href="/assets/apuda-ui.css?v=20261019"><script src="/assets/apuda-ui.js?v=20261031"></script>
-<link rel="stylesheet" href="/assets/apuda-video-dialog.css?v=20261205-video-options">
+<link rel="stylesheet" href="/assets/apuda-video-dialog.css?v=20261206-official-videos">
 
 <meta property="og:url" content="https://apuda.app/library/faq/">
 <meta property="og:type" content="website">
@@ -88,6 +88,7 @@ mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
   <a class="faq-jump" href="#faq-questions" hidden>질문 바로 보기 ↓</a>
   <div class="notice">[안내] 30암종 FAQ 총 3,000문항은 출처를 첨부한 환자교육용 참고정보입니다. 출처가 있다고 모든 의학적 내용의 임상 승인이 완료되었음을 뜻하지 않습니다. 이 정보는 진료·진단·처방을 대신하지 않으며, 국내 약제 허가·급여와 개인별 치료를 보증하지 않습니다. 치료 일정·용량·검사·부작용 대처는 담당 의료진의 판단과 안내를 따르세요. <a href="/library/review/">자료 출처·검토 범위</a></div>
   <label class="cancer-picker" for="cancerSelect">암종 선택<select id="cancerSelect" aria-label="FAQ 암종 선택"></select></label><nav class="cancers" id="cancers" aria-label="암종 바로가기"></nav>
+  <div class="links" id="faq-guide-links" hidden><a id="faq-guide-link"></a></div>
   <div id="cancerVideos"></div>
 </section>
 
@@ -115,9 +116,9 @@ mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
 <!-- APUDA SEO FAQ LINKS END -->
 </main>
 <script src="/assets/apuda-first30-catalog.js?v=20261103-faq3000"></script>
-<script src="/assets/apuda-cancer-videos.js?v=20261109-bladder-video"></script>
-<script src="/assets/apuda-video-dialog.js?v=20261205-faq-questions"></script>
-<script src="/assets/apuda-faq.js?v=20261205-search-recovery"></script>
+<script src="/assets/apuda-cancer-videos.js?v=20261206-official-videos"></script>
+<script src="/assets/apuda-video-dialog.js?v=20261206-official-videos"></script>
+<script src="/assets/apuda-faq.js?v=20261206-guide-link"></script>
 <script src="/assets/apuda-bot.js?v=20261019" defer></script>
 <style>.apuda-legal{margin:0;padding:18px 18px 26px;text-align:center;font:13px/1.7 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#4f6475}.apuda-legal a{color:#24506e;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 2px}@media print{.apuda-legal{display:none}}</style><p class="apuda-legal">운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p>
 </body></html>

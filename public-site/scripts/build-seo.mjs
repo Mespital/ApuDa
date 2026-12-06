@@ -140,7 +140,7 @@ function reviewBadge(item) {
   if (r.aiCheck === 'legacy-text-not-rechecked') return '<p class="rv rv-legacy">검토 상태: 이전 원고 · 출처 보강 예정 · 전문의 검토 전</p>';
   if (r.aiCheck === 'ai-editorial-draft-not-independently-reviewed' || r.aiCheck === 'ai-medical-safety-prechecked-20261108')
     return '<p class="rv rv-draft">검토 상태: AI 정리 초안 · 전문의 검토 전</p>';
-  return '<p class="rv rv-src">검토 상태: 출처 연결 · 전문의 검토 전</p>';
+  return '';
 }
 
 function renderQuestions(items, record) {

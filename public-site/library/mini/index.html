@@ -80,7 +80,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="/assets/apuda-cancer-videos.css">
 <link rel="stylesheet" href="/assets/apuda-reader-polish.css">
 <link rel="stylesheet" href="/assets/apuda-ui.css?v=20261019"><script src="/assets/apuda-ui.js?v=20261031"></script>
-<link rel="stylesheet" href="/assets/apuda-video-dialog.css?v=20261018">
+<link rel="stylesheet" href="/assets/apuda-video-dialog.css?v=20261206-official-videos">
 </head>
 <body>
 <header class="top">
@@ -126,8 +126,9 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<script src="/assets/apuda-cancer-videos.js?v=20261109-bladder-video"></script>
-<script src="/assets/apuda-video-dialog.js?v=20261109-bladder-video"></script>
+<script src="/assets/apuda-cancer-videos.js?v=20261206-official-videos"></script>
+<script src="/assets/apuda-video-dialog.js?v=20261206-official-videos"></script>
+<script src="/assets/apuda-first30-catalog.js?v=20261205-general-guide"></script>
 <script src="/assets/apuda-free-books.js?v=20261019"></script>
 <script>
 (function(){
@@ -135,8 +136,22 @@ a{color:inherit;text-decoration:none}
   var params=new URLSearchParams(location.search);
   var NAMES={breast:'유방암',lung:'폐암',stomach:'위암',colorectal:'대장암',thyroid:'갑상선암',kidney:'신장암',prostate:'전립선암',pancreas:'췌장암',biliary:'담도암',liver:'간암',lymphoma:'림프종',cervical:'자궁경부암'};
   var ALIAS={pancreatic:'pancreas'};
-  var slug=(params.get('cancer')||'breast').toLowerCase();slug=ALIAS[slug]||slug;
-  if(ORDER.indexOf(slug)<0) slug='breast';
+  var requested=params.getAll('cancer'),slug=requested.length===0?'breast':(requested.length===1?requested[0].trim().toLowerCase():'');
+  if(Object.prototype.hasOwnProperty.call(ALIAS,slug))slug=ALIAS[slug];
+  if(ORDER.indexOf(slug)<0){
+    var book=window.ApuDaFirst30Catalog&&ApuDaFirst30Catalog.get(slug);
+    var display=book?book.name+' MINI 책자는 아직 없어요.':'이 주소의 MINI 책자를 찾을 수 없어요.';
+    document.title=display+' | ApuDa';
+    document.getElementById('bookTitle').textContent=display;
+    ['#cover','#downloadBtn','.hbody','.reader','#bookUpdates'].forEach(function(sel){document.querySelector(sel).style.display='none';});
+    var menu=document.getElementById('cancers');
+    if(book){
+      var guide=document.createElement('a');guide.href=book.href;guide.textContent=book.name+' 첫 30일 핵심안내 읽기';menu.appendChild(guide);
+      var faq=document.createElement('a');faq.href='/library/faq/?cancer='+encodeURIComponent(book.slug);faq.textContent=book.name+' FAQ 읽기';menu.appendChild(faq);
+    }
+    var all=document.createElement('a');all.href='/library/mini/';all.textContent='제공되는 MINI 책자 보기';menu.appendChild(all);
+    return;
+  }
   if(window.ApuDaCancerVideos) document.getElementById('cancerVideos').innerHTML=window.ApuDaCancerVideos.html(slug,{heading:2});
   var idx=ORDER.indexOf(slug);
   var coverUrl='/assets/books/'+slug+'.webp', coverHq='/assets/books/'+slug+'-hq.jpg';

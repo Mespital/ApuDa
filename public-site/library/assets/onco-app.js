@@ -200,7 +200,8 @@ function pageMarkers(){
 
 /* ═══════════ 치료결정 지도 ═══════════ */
 function pageMap(){
-  var cur=qs().get('cancer'); if(!C[cur]) cur='breast';
+  function mapCancer(){var p=qs().getAll('cancer');if(!p.length)return 'breast';var c=p.length===1?p[0].trim().toLowerCase():'';if(c==='pancreatic')c='pancreas';return Object.prototype.hasOwnProperty.call(C,c)?c:'';}
+  var cur=mapCancer();
   var root=$('#app');
   root.innerHTML='<section class="hero"><div><span class="kicker">ApuDa TREATMENT DECISION MAP</span><h1>왜 사람마다 치료가 다를까요?</h1><p>같은 암이라도 <b>종류 → 병기 → 수술 가능성 → 바이오마커 → 이전 치료</b>에 따라 치료의 길이 갈립니다. 암종을 고르면 치료가 결정되는 순서를 한눈에 보여 드립니다.</p>'+
    '<div class="principle">⚖️ <span><b>ApuDa는 “이 약을 쓰세요”라고 결정하지 않습니다.</b> 내 치료가 왜 그렇게 정해졌는지 이해하고, 진료실에서 더 좋은 질문을 하도록 돕습니다.</span></div></div>'+
@@ -209,8 +210,10 @@ function pageMap(){
   $('#tabs').onclick=function(e){var b=e.target.closest('.ctab');if(!b)return;cur=b.dataset.c;setQS({cancer:cur},true);draw(true)};
   if($('#pick'))$('#pick').onchange=function(){cur=this.value;setQS({cancer:cur},true);draw(true)};
   function draw(scroll){
+    document.querySelectorAll('.ctab').forEach(function(b){b.classList.toggle('on',b.dataset.c===cur);b.setAttribute('aria-pressed',String(b.dataset.c===cur));});
+    if($('#pick')){$('#pick').value=cur;if(!cur)$('#pick').selectedIndex=-1;}
+    if(!cur){$('#map').innerHTML='<p class="principle" role="status">공유 링크의 암종을 찾을 수 없어요. 위에서 암종을 다시 골라 주세요.</p>';return;}
     var M=O.MAPS[cur], name=C[cur].name;
-    document.querySelectorAll('.ctab').forEach(function(b){b.classList.toggle('on',b.dataset.c===cur)});if($('#pick'))$('#pick').value=cur;
     var on=document.querySelector('.ctab.on'); if(on&&on.scrollIntoView&&matchMedia('(max-width:640px)').matches) on.scrollIntoView({block:'nearest',inline:'center'});
     var mks=O.MARKERS.filter(function(m){return m.cancers.indexOf(cur)>=0});
     var drugs=O.DRUGS.filter(function(d){return d.cancers.indexOf(cur)>=0});
@@ -226,7 +229,7 @@ function pageMap(){
     document.title=name+' 치료결정 지도 | ApuDa';
     if(scroll){var t=$('#map').getBoundingClientRect().top+scrollY-130;scrollTo({top:t,behavior:'smooth'})}
   }
-  addEventListener('popstate',function(){var c=qs().get('cancer');cur=C[c]?c:'breast';draw()});
+  addEventListener('popstate',function(){cur=mapCancer();draw()});
   draw(false);
 }
 

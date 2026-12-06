@@ -116,6 +116,7 @@
     if (!current) return;
     var c = current; current = null;
     c.root.remove();
+    c.inert.forEach(function(x){if(x.node.isConnected)x.node.inert=x.value;});
     document.removeEventListener('keydown', c.onKey, true);
     document.documentElement.classList.remove('bc-open');
     if (c.opener && c.opener.focus) c.opener.focus({ preventScroll: true });
@@ -130,6 +131,7 @@
     root.id = 'bookChoiceModal'; // 홈 키보드 핸들러가 이 id로 팝업 여부를 판단
     root.className = 'bc-backdrop';
     root.innerHTML = build(book);
+    var inert = Array.from(document.body.children).filter(function(node){return node.tagName!=='SCRIPT'&&node.tagName!=='STYLE';}).map(function(node){var item={node:node,value:node.inert};node.inert=true;return item;});
     document.body.appendChild(root);
     document.documentElement.classList.add('bc-open');
     function onKey(e) {
@@ -140,7 +142,7 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
-    current = { root: root, onKey: onKey, opener: opener, slug: book.slug };
+    current = { root: root, onKey: onKey, inert: inert, opener: opener, slug: book.slug };
     root.querySelector('.bc-x').addEventListener('click', close);
     root.addEventListener('click', function (e) { if (e.target === root) close(); });
     // Keep scrolling this dialog from reaching the homepage's floor wheel controls.
