@@ -17,7 +17,7 @@ const inputs = [
   'library/faq/reference-guides.json'
 ];
 const read = (base, path) => readFile(join(base, path), 'utf8');
-const link = slug => ' · <a class="apuda-static-video-shortcut" href="/watch/?cancer=' + slug + '">관련 ApuDa 교육 영상 보기</a>';
+const link = slug => ' · <a class="apuda-static-video-shortcut" href="/watch/?cancer=' + slug + '">' + (slug === 'brain' ? '교모세포종 교육 영상 보기' : slug === 'biliary' ? '담관암 교육 영상 보기' : '관련 ApuDa 교육 영상 보기') + '</a>';
 const locations = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const faqRoutes = xml => locations(xml).map(url => new URL(url)).filter(url =>
   url.origin === 'https://apuda.app' && /^\/library\/faq\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(url.pathname));
