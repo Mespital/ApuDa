@@ -19,13 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test all five analyzers
+      - name: Test all six analyzers
         run: |
           node tools/apuda-seo-intelligence.mjs --self-test
           node tools/apuda-seo-query-coverage.mjs --self-test
           node tools/apuda-seo-editorial-plan.mjs --self-test
           node tools/apuda-seo-ai-citations.mjs --self-test
           node tools/apuda-seo-growth-plan.mjs --self-test
+          node tools/apuda-seo-dashboard.mjs --self-test
       - name: Run read-only static audit and FAQ coverage
         run: |
           mkdir -p "$RUNNER_TEMP/apuda-audit"
@@ -35,6 +36,7 @@ jobs:
           node tools/apuda-seo-ai-citations.mjs --benchmark > "$RUNNER_TEMP/apuda-audit/ai-benchmark.json"
           node tools/apuda-seo-ai-citations.mjs > "$RUNNER_TEMP/apuda-audit/ai-baseline-unmeasured.json"
           node tools/apuda-seo-growth-plan.mjs "$RUNNER_TEMP/apuda-audit/static-audit.json" "$RUNNER_TEMP/apuda-audit/editorial-plan.json" > "$RUNNER_TEMP/apuda-audit/growth-plan.json"
+          node tools/apuda-seo-dashboard.mjs "$RUNNER_TEMP/apuda-audit" "$(git rev-parse HEAD)" > "$RUNNER_TEMP/apuda-audit/dashboard.html"
       - name: Report evidence and measured scope
         if: always()
         run: |
@@ -54,6 +56,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: apuda-intelligence-audit
-          path: ${{ runner.temp }}/apuda-audit/*.json
+          path: |
+            ${{ runner.temp }}/apuda-audit/*.json
+            ${{ runner.temp }}/apuda-audit/dashboard.html
           if-no-files-found: warn
           retention-days: 7
