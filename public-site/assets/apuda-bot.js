@@ -117,11 +117,48 @@ var infoRoutes=[
  [['지지요법','지지치료','supportive care'],'지지요법',[[null,'supportive-care','지지요법']]],
  [['보조요법','스스로 보조 요법','보조치료'],'어떤 자료를 찾으시나요?',[[null,'neoadjuvant-therapy','선행요법'],[null,'adjuvant-therapy','수술 후 보조요법'],[null,'supportive-care','지지요법']]]
 ];
+/* Fixed reference links only; no symptom assessment. */
+var educationTerms=[
+  ["치료 과정 용어","케모포트",["케모포트","케모 포트","chemoport","항암 포트","항암포트","chemo port"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/port","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","중심정맥관",["중심정맥관","중심 정맥관","CVC","중심정맥 카테터","중심 정맥 카테터"],[["https://www.mskcc.org/ko/cancer-care/patient-education/continuous-infusion-elastomeric-pump","중심정맥관 유형 (MSK 한국어)"]],false],
+  ["치료 과정 용어","말초삽입형 중심정맥관",["말초삽입형 중심정맥관","PICC","피아이씨씨","피크라인","피크 라인","말초 삽입형 중심정맥관"],[["https://www.mskcc.org/ko/cancer-care/patient-education/about-your-peripherally-inserted-central-catheter-picc","PICC 안내 (MSK 한국어)"],["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/peripherally-inserted-central-catheter","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","유도요법",["유도요법","유도 요법","유도치료","유도 치료","인덕션","induction therapy"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/induction-therapy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","공고요법",["공고요법","공고 요법","공고치료","공고 항암","콘솔리데이션","consolidation therapy"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/consolidation-therapy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","유지요법",["유지요법","유지 요법","유지치료","유지 항암","메인터넌스","maintenance therapy"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/maintenance-therapy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","구제요법",["구제요법","구제 요법","구제치료","구제 항암","샐비지","salvage therapy"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/salvage-therapy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","치료 주기",["치료 주기","항암 주기","항암 사이클","치료 사이클","treatment cycle"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/treatment-cycle","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","1차 치료",["1차 치료","1차치료","1차 항암","일차치료","퍼스트라인","first-line therapy"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/first-line-therapy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","2차 치료",["2차 치료","2차치료","2차 항암","이차치료","세컨드라인","second-line therapy"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/second-line-therapy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","완전반응",["완전반응","완전 반응","complete response"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/complete-response","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["치료 과정 용어","관해",["관해","remission","관해 상태"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/remission","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["수술 용어","장루",["장루","ostomy","오스토미","장루 수술"],[["https://www.mskcc.org/ko/cancer-care/patient-education/caring-for-your-ileostomy-colostomy","회장루·결장루 안내 (MSK 한국어)"],["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/ostomy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["수술 용어","결장루",["결장루","결장루 수술","colostomy"],[["https://www.mskcc.org/ko/cancer-care/patient-education/caring-for-your-ileostomy-colostomy","결장루 안내 (MSK 한국어)"],["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/colostomy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["수술 용어","회장루",["회장루","회장루 수술","ileostomy"],[["https://www.mskcc.org/ko/cancer-care/patient-education/caring-for-your-ileostomy-colostomy","회장루 안내 (MSK 한국어)"],["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/ileostomy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["수술 용어","절제면",["절제면","수술 절제면","외과적 절제면","surgical margin"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/margin","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["수술 용어","감시림프절 생검",["감시림프절 생검","감시 림프절 생검","감시림프절 검사","센티넬 림프절 생검","SLNB","sentinel lymph node biopsy"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/sentinel-lymph-node-biopsy","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["수술 용어","림프절 절제",["림프절 절제","림프절 절제술","림프절 곽청","림프절 곽청술","lymph node dissection"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/lymph-node-dissection","용어 사전 (미국 국립암연구소·영문)"]],false],
+  ["수술 용어","배액관",["배액관","수술 배액관","수술 드레인","수술 드레인관","surgical drain"],[["https://www.mskcc.org/ko/cancer-care/patient-education/caring-your-jackson-pratt-drain","JP 배액관을 쓰는 경우 (MSK 한국어)"]],true],
+  ["부작용 용어","구강점막염",["구강점막염","구강 점막염","oral mucositis"],[["https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-pdq","구강 합병증 안내 (미국 국립암연구소·영문)"]],true],
+  ["부작용 용어","말초신경병증",["말초신경병증","말초 신경병증","peripheral neuropathy"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/peripheral-neuropathy","용어 사전 (미국 국립암연구소·영문)"]],true],
+  ["부작용 용어","림프부종",["림프부종","림프 부종","lymphedema"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/lymphedema","용어 사전 (미국 국립암연구소·영문)"]],true],
+  ["부작용 용어","탈모",["탈모","alopecia"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/alopecia","용어 사전 (미국 국립암연구소·영문)"]],true],
+  ["부작용 용어","방사선 피부염",["방사선 피부염","방사선피부염","radiation dermatitis"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/radiation-dermatitis","용어 사전 (미국 국립암연구소·영문)"]],true],
+  ["부작용 용어","미각 변화",["미각 변화","미각변화","미각 이상","dysgeusia"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dysgeusia","용어 사전 (미국 국립암연구소·영문)"]],true],
+  ["부작용 용어","구강건조증",["구강건조증","구강 건조증","xerostomia","입 마름"],[["https://www.cancer.gov/publications/dictionaries/cancer-terms/def/xerostomia","용어 사전 (미국 국립암연구소·영문)"]],true]
+];
 function infoKey(t){return norm(t.normalize('NFKC')).replace(/[?？!.。]+$/g,'').replace(/(?:뜻을알려주세요|뜻을알려줘|뜻이뭐예요|뜻이뭐야|뜻|무슨뜻인가요|무슨뜻|이란|란|뭐예요|뭔가요|정보)$/,'')}
 function infoRoute(t){
   if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
   var key=infoKey(t);
-  if(key==='암용어찾기')return [{h:'<b>암 용어 찾기</b><p>결과지나 진료실에서 들은 말만 입력해 보세요.</p><div class="qr">'+['Ki-67','EGFR','K라스','PC','AML','CML','LC/BC','선행요법','보조요법'].map(function(k){return q(k)}).join('')+'</div>'}];
+  var groups=['치료 과정 용어','수술 용어','부작용 용어'];
+  if(key==='암용어찾기')return [{h:'<b>암 용어 찾기</b><p>결과지나 진료실에서 들은 말을 입력하거나 아래에서 골라 보세요.</p><div class="qr">'+groups.concat(['Ki-67','EGFR','K라스','PC','AML','CML','LC/BC','선행요법','보조요법']).map(function(k){return q(k)}).join('')+'</div>'}];
+  var group=groups.find(function(g){return key===norm(g)});
+  if(group)return [{h:'<b>'+esc(group)+'</b><p>뜻과 관련 자료를 확인할 용어를 고르세요. 지금 겪는 증상에 대한 판단은 하지 않아요.</p><div class="qr">'+educationTerms.filter(function(e){return e[0]===group}).map(function(e){return q(e[1],'용어 '+e[1])}).join('')+'</div>'}];
+  var prefixed=t.normalize('NFKC').match(/^용어(?:\s+|\s*[:：]\s*)(.+)$/);
+  var isDefinition=!!prefixed||key!==norm(t.normalize('NFKC')).replace(/[?？!.。]+$/g,'')&&/(?:뜻을알려주세요|뜻을알려줘|뜻이뭐예요|뜻이뭐야|뜻|무슨뜻인가요|무슨뜻|이란|란|뭐예요|뭔가요)[?？!.。]*$/.test(norm(t));
+  if(prefixed)key=infoKey(prefixed[1]);
+  var item=educationTerms.find(function(e){return (!e[4]||isDefinition)&&e[2].some(function(k){return norm(k)===key})});
+  if(item)return [{h:'<b>'+esc(item[1])+'</b><p class="sm">교육용 참고 자료예요. 내 증상이나 검사 결과의 판단을 대신하지 않아요.</p><div class="links">'+item[3].map(function(r){return link(r[0],r[1],false)}).join('')+'</div>'}];
   var row=infoRoutes.find(function(r){return r[0].some(function(a){return key===norm(a)})});
   if(!row)return null;
   return [{h:'<b>'+esc(row[1])+'</b><div class="links">'+row[2].map(function(a,i){
