@@ -1,4 +1,4 @@
-// ApuDa V1.1: offline lexical FAQ coverage; NOT search volume, clinical relevance or rank.
+// ApuDa V1.2: offline lexical FAQ coverage; NOT search volume, clinical relevance or rank.
 import {readFile,readdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -306,6 +306,22 @@ const bank=[
       "breast cancer"
     ]
   ]
+,
+["neoadjuvant","treatment",["선행요법","선행 요법","선행항암","선행 항암","수술 전 항암","신보조요법","신보조 요법","neoadjuvant","네오어주번트","네오아주번트","네오애드주번트"]],
+["adjuvant","treatment",["보조항암","보조 항암","수술 후 항암","보조요법","보조 요법","adjuvant","어주번트","아주번트","애드주번트"]],
+["maintenance","treatment",["유지요법","유지 요법","유지치료","유지 치료","maintenance therapy"]],
+["induction","treatment",["유도요법","유도 요법","관해유도","관해 유도","induction therapy"]],
+["consolidation","treatment",["공고요법","공고 요법","공고치료","강화요법","강화 요법","consolidation therapy"]],
+["salvage","treatment",["구제요법","구제 요법","구제치료","구제 항암","salvage therapy"]],
+["palliative","treatment",["완화의료","완화 의료","완화치료","완화 치료","고식적 치료","palliative care"]],
+["response","patient-intent",["완전관해","완전 관해","부분관해","부분 관해","완전반응","부분반응","질병 진행","질병 안정"]],
+["mrd","test",["MRD","미세잔존질환","미세 잔존 질환","측정가능 잔존질환"]],
+["tps","test",["TPS","종양비율점수","종양 비율 점수"]],
+["cps","test",["CPS","통합양성점수","통합 양성 점수"]],
+["performance","patient-intent",["ECOG","수행능력","전신상태","활동도"]],
+["margin","test",["절제연","절제 연","수술 절제면","절제면"]],
+["line","treatment",["1차 치료","2차 치료","3차 치료","1차 항암","2차 항암","3차 항암"]],
+["resistance","patient-intent",["약제 내성","항암제 내성","표적치료 내성","치료 저항성"]]
 ];
 const ambiguous=["ALL","LC","BC","PC","LCBC"];
 function normalize(s){return String(s??"").normalize("NFKC").replace(/[‐‑‒–—−]/g,"-").replace(/\s+/g," ").trim()}
@@ -323,5 +339,5 @@ else {
  const terms=[...bank,...records.map(r=>['catalog:'+r.slug,'catalog-disease',[r.name]])];
  if(terms.some(t=>t[2].some(a=>typeof a!=='string'||!a.trim())))throw Error('Empty term');
  const results=analyze(records,terms);
- console.log(JSON.stringify({version:'1.1.0',scope:'lexical matches in public FAQ JSON only; not semantic relevance, index coverage, actual demand, ranking or clinical review',cancerGroups:records.length,faqItems:records.reduce((s,r)=>s+r.items.length,0),termGroups:terms.length,ambiguousExcluded:ambiguous,clinicalReviewStatus:records.map(r=>({slug:r.slug,status:r.clinicalApproval??'unknown'})),statusCounts:Object.fromEntries(['question_match','answer_only_match','not_observed'].map(s=>[s,results.filter(r=>r.contentStatus===s).length])),results,limitations:['One FAQ item counted once per term group; groups overlap','English aliases use ASCII token boundaries; Korean matches are literal','No clinical claims, raw question/answer text, patient information or search logs exported','Not observed is a review candidate, not evidence of a content gap across the whole website','No automatic content changes or promotion']},null,2));
+ console.log(JSON.stringify({version:'1.2.0',scope:'lexical matches in public FAQ JSON only; not semantic relevance, index coverage, actual demand, ranking or clinical review',cancerGroups:records.length,faqItems:records.reduce((s,r)=>s+r.items.length,0),termGroups:terms.length,ambiguousExcluded:ambiguous,clinicalReviewStatus:records.map(r=>({slug:r.slug,status:r.clinicalApproval??'unknown'})),statusCounts:Object.fromEntries(['question_match','answer_only_match','not_observed'].map(s=>[s,results.filter(r=>r.contentStatus===s).length])),results,limitations:['One FAQ item counted once per term group; groups overlap','English aliases use ASCII token boundaries; Korean matches are literal','No clinical claims, raw question/answer text, patient information or search logs exported','Not observed is a review candidate, not evidence of a content gap across the whole website','No automatic content changes or promotion']},null,2));
 }
