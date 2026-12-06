@@ -1,0 +1,337 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-06",
+  "collection_window": {
+    "start": "2026-12-05T09:00:00+09:00",
+    "end": "2026-12-06T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "질병청, 희귀질환 진단지원 연중 상시화...전문기관 2곳 추가 지정가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 [제약공시 책갈피] 12월 1주차 - SK바이오팜·휴온스 外도 주요 변화로 확인됐습니다. 전체적으로는 신약·임상 · 디지털헬스 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "질병청, 희귀질환 진단지원 연중 상시화...전문기관 2곳 추가 지정 - 의학신문",
+      "title": "질병청, 희귀질환 진단지원 연중 상시화...전문기관 2곳 추가 지정",
+      "category": [
+        "질병청"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-05T14:25:05+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 질병관리청이 내년부터 희귀질환 진단지원사업을 연중 상시 운영하고, 권역별 희귀질환 전문기관 2곳을 추가 지정한다. 희귀질환자 의",
+        "[의학신문·일간보사=이재원 기자] 질병관리청이 내년부터 희귀질환 진단지원사업을 연중 상시 운영하고, 권역별 희귀질환 전문기관 2곳을 추가 지정한다.",
+        "희귀질환자 의료비 지원사업의 부양의무자 소득·재산 기준을 단계적으로 폐지하는 한편, 국가 희귀질환 등록사업 참여 의료기관을 확대해 정책 수립과 치료제 개발을 위한 데이터 기반도 강화한다."
+      ],
+      "importance": "기사에서 급여·약가 이슈가 함께 확인돼 시장 접근성과 환자 부담 변화를 후속 확인할 필요가 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3018164"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018164"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3018164_418970_2315.jpg",
+      "score": 42,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "[제약공시 책갈피] 12월 1주차 - SK바이오팜·휴온스 外 - 메디파나뉴스",
+      "title": "[제약공시 책갈피] 12월 1주차 - SK바이오팜·휴온스 外",
+      "category": [
+        "허가",
+        "3상",
+        "임상 3상",
+        "라이선스",
+        "인수",
+        "투자"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-06T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[메디파나뉴스 = 이정수 기자] 2026년 12월 1주차(11.30~12.4)에는 SK바이오팜이 미국 바이오헤이븐과 체결한 뇌전증 신약 후보물질 '오파칼림'에 대한 독점 권리 양수 거래를 마무리했다. 지난 9월 미국 FDA로부터 '부분 임상 보류'를 통보받았으나, 양사는 보류 해소를 위한 추가 연구개발비",
+        "복사하기 [메디파나뉴스 = 이정수 기자] 2026년 12월 1주차(11.30~12.4)에는 SK바이오팜이 미국 바이오헤이븐과 체결한 뇌전증 신약 후보물질 '오파칼림'에 대한 독점 권리 양수 거래를 마무리했다.",
+        "지난 9월 미국 FDA로부터 '부분 임상 보류'를 통보받았으나, 양사는 보류 해소를 위한 추가 연구개발비를 분담키로 합의하고 계약을 완료했다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423452"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423452"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423452_331765_2548.png",
+      "score": 33,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "앨리스랩, \"원료가 경쟁력\"…2년만에 약국시장 신뢰도 ‘최고’ - 약사공론",
+      "title": "앨리스랩, \"원료가 경쟁력\"…2년만에 약국시장 신뢰도 ‘최고’",
+      "category": [
+        "정책",
+        "약국"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-05T23:03:16+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "약국 전용 프리미엄 건강기능식품 브랜드 앨리스랩이 차별화된 원료와 유통정책으로 약국시장에서 신뢰도를 높이며 가파르게 성장세를 보이고 있다.특히 앨리스랩은 일본에서",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=550777"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550777"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/550777_454619_4052.jpg",
+      "score": 33,
+      "oncology": null
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "반복 안구주사 줄일까…애브비, 당뇨망막질환 유전자치료 도전 - 메디파나뉴스",
+      "title": "반복 안구주사 줄일까…애브비, 당뇨망막질환 유전자치료 도전",
+      "category": [
+        "합병",
+        "임상 2상",
+        "2상",
+        "공급",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-05T10:11:31+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "글로벌 안과질환 치료제 시장에서 투여 간격을 늘리려는 경쟁이 한창인 가운데 애브비가 유전자치료 기술을 활용해 반복적인 안구주사 부담을 줄이는 데 도전하고 있다. 한 번의 치료로 장기간 약효를 유지할 수 있다면 환자의 치료 편의성을 높이는 것은 물론, 아직 뚜렷한 시력 저하가 나타나지 않은 당뇨병성 망막병",
+        "복사하기 AI 생성 이미지 글로벌 안과질환 치료제 시장에서 투여 간격을 늘리려는 경쟁이 한창인 가운데 애브비가 유전자치료 기술을 활용해 반복적인 안구주사 부담을 줄이는 데 도전하고 있다.",
+        "한 번의 치료로 장기간 약효를 유지할 수 있다면 환자의 치료 편의성을 높이는 것은 물론, 아직 뚜렷한 시력 저하가 나타나지 않은 당뇨병성 망막병증 환자에게도 새로운 치료 기회가 열릴 수 있다는 기대에서다."
+      ],
+      "importance": "기사에서 사업개발·투자 변화가 함께 확인돼 기업 포트폴리오와 경쟁구도 영향을 살펴볼 필요가 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423447"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423447"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423447_331758_845.jpg",
+      "score": 22,
+      "oncology": null
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "안과 신약 경쟁의 새 판…반복 주사 줄이고 시각 기능 회복까지 - 메디파나뉴스",
+      "title": "안과 신약 경쟁의 새 판…반복 주사 줄이고 시각 기능 회복까지",
+      "category": [
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-05T09:58:53+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "글로벌 안과질환 치료제 시장의 경쟁 축이 달라지고 있다. 기존 치료제보다 우수한 약효를 확보하는 데 집중했던 제약바이오기업들이 이제는 환자가 평생 맞아야 할 주사 횟수를 얼마나 줄일 수 있는지, 나아가 손상된 시각 기능까지 회복시킬 수 있는지에 주목하고 있다. 항체의약품이 주도해 온 시장에 유전자치료제와",
+        "복사하기 AI 생성 이미지 글로벌 안과질환 치료제 시장의 경쟁 축이 달라지고 있다.",
+        "우수한 약효를 확보하는 데 집중했던 제약바이오기업들이 이제는 환자가 평생 맞아야 할 주사 횟수를 얼마나 줄일 수 있는지, 나아가 손상된 시각 기능까지 회복시킬 수 있는지에 주목하고 있다."
+      ],
+      "importance": "기사에서 사업개발·투자 변화가 함께 확인돼 기업 포트폴리오와 경쟁구도 영향을 살펴볼 필요가 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423445"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423445"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423445_331756_5619.jpg",
+      "score": 22,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": null,
+        "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+        "patient_relevance_score": 36,
+        "patient_relevance_labels": [
+          "허가",
+          "바이오마커"
+        ],
+        "industry_summary": null
+      }
+    }
+  ],
+  "trends": [
+    {
+      "title": "신약·임상",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+      "examples": [
+        "[제약공시 책갈피] 12월 1주차 - SK바이오팜·휴온스 外",
+        "반복 안구주사 줄일까…애브비, 당뇨망막질환 유전자치료 도전"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "앨리스랩, \"원료가 경쟁력\"…2년만에 약국시장 신뢰도 ‘최고’",
+        "반복 안구주사 줄일까…애브비, 당뇨망막질환 유전자치료 도전"
+      ]
+    },
+    {
+      "title": "정책·급여",
+      "count": 2,
+      "change": "2건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "질병청, 희귀질환 진단지원 연중 상시화...전문기관 2곳 추가 지정",
+        "앨리스랩, \"원료가 경쟁력\"…2년만에 약국시장 신뢰도 ‘최고’"
+      ]
+    },
+    {
+      "title": "의료현장",
+      "count": 2,
+      "change": "2건의 주요 이슈에서 반복적으로 확인",
+      "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+      "examples": [
+        "질병청, 희귀질환 진단지원 연중 상시화...전문기관 2곳 추가 지정",
+        "앨리스랩, \"원료가 경쟁력\"…2년만에 약국시장 신뢰도 ‘최고’"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": []
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "질병청, 희귀질환 진단지원 연중 상시화...전문기관 2곳 추가 지정",
+          "published_at": "2026-12-05T14:25:05+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018164"
+        },
+        {
+          "title": "건보공단, 건강복지플랫폼 전환 위한 외부 전문가 자문기구 출범",
+          "published_at": "2026-12-05T14:42:46+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018166"
+        },
+        {
+          "title": "건보공단, 담배소송 상고심 대응 국제적 근거 확보 나서",
+          "published_at": "2026-12-05T14:43:43+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018165"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "[제약공시 책갈피] 12월 1주차 - SK바이오팜·휴온스 外",
+          "published_at": "2026-12-06T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423452"
+        },
+        {
+          "title": "안과 신약 경쟁의 새 판…반복 주사 줄이고 시각 기능 회복까지",
+          "published_at": "2026-12-05T09:58:53+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423445"
+        },
+        {
+          "title": "반복 안구주사 줄일까…애브비, 당뇨망막질환 유전자치료 도전",
+          "published_at": "2026-12-05T10:11:31+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423447"
+        },
+        {
+          "title": "[분석] 바이오시밀러의 역설…오리지널 시장 성장에 셀트리온도 웃는다",
+          "published_at": "2026-12-05T15:35:38+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423450"
+        },
+        {
+          "title": "[분석] 제1형 당뇨병에도 비만약 주목…인슐린 중심 치료의 변화",
+          "published_at": "2026-12-05T09:04:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423442"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "앨리스랩, \"원료가 경쟁력\"…2년만에 약국시장 신뢰도 ‘최고’",
+          "published_at": "2026-12-05T23:03:16+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550777"
+        }
+      ]
+    }
+  ],
+  "insight": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름 동시에 디지털헬스 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}
