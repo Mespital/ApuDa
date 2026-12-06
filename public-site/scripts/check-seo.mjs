@@ -335,3 +335,6 @@ console.log('SEO verified: ' + urls.length + ' URLs (' + topicPageCount + ' FAQ 
 
 // Exercise the generator in an isolated temporary tree; never rewrite checked-in pages.
 await import('../../tools/geo-static-video-audit.mjs');
+
+// Keep the server-rendered video discovery index synchronized with the official catalog.
+await import('./geo-video-discovery.mjs');
