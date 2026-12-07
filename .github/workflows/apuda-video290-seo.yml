@@ -1,0 +1,32 @@
+name: ApuDa video290 and SEO verification
+on:
+  pull_request:
+    paths:
+      - 'public-site/**'
+      - 'tools/apuda-video290-seo-check.mjs'
+      - '.github/workflows/apuda-video290-seo.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify scoped release and audit static SEO
+        run: |
+          node --check public-site/assets/apuda-cancer-videos.js
+          node --check public-site/assets/apuda-video-dialog.js
+          node tools/apuda-video290-seo-check.mjs > "$RUNNER_TEMP/video290-seo.json"
+          cat "$RUNNER_TEMP/video290-seo.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apuda-video290-seo
+          path: ${{ runner.temp }}/video290-seo.json
+          retention-days: 7
