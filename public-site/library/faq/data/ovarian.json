@@ -65,19 +65,21 @@
     {
       "n": 4,
       "q": "가족력이 없는데도 유전성 암 검사를 상담해야 하나요?",
-      "a": "네, 가족력만으로 유전성 위험을 배제할 수는 없어요. 상피성 난소암에서는 BRCA1·BRCA2 등 유전자 검사가 치료 선택과 가족의 위험 평가에 중요할 수 있어요. 암 조직 검사와 혈액·침으로 하는 유전성 검사가 어떻게 다른지 유전상담에서 확인하세요.",
+      "a": "가족력이 없다고 유전성 위험이 없어지는 것은 아니에요. 상피성 난소암에서는 생식세포 BRCA 검사(germline BRCA test) 등 유전성 검사를 상담할 수 있어요. 유전성 BRCA 검사에서 음성은 검사 범위에서 병적 변이가 검출되지 않았다는 뜻이지, 난소암이 없거나 종양의 BRCA 검사도 음성이라는 뜻은 아니에요. 검사 범위와 가족에게 의미가 있는 결과가 무엇인지 유전상담에서 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.004",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-ovarian-results-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "ov-asco-brca",
+          "ov-nci-brca",
           "nci-ovarian-hp",
           "nci-genetics"
         ],
-        "scope": "가족력이 없는데도 유전성 암 검사를 상담해야 하나요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -278,18 +280,19 @@
     {
       "n": 16,
       "q": "추적검사에서 CA-125만 오르면 곧바로 재발 치료를 시작하나요?",
-      "a": "수치 상승만으로 치료 시점을 정하지는 않아요. 반복 측정의 흐름, 증상·진찰과 영상 결과를 함께 평가해요. CA-125만을 근거로 일찍 치료하는 것의 이득에는 한계가 있어요. 수치를 보고 혼자 결론내리기보다 추가 확인 계획을 물어보세요.",
+      "a": "CA-125가 올랐다는 사실만으로 재발이 확정되거나 치료 시점이 정해지지는 않아요. 이전 검사와 비교한 변화의 흐름, 증상, 진찰과 영상검사 소견을 함께 봐요. 수치만을 근거로 치료를 앞당겼을 때 도움이 되는지는 상황에 따라 따로 판단해야 해요. 이번 결과로 어떤 추가 확인이 필요한지 담당팀에 물어보세요.",
       "category": "followup",
       "review": {
         "id": "faq.ovarian.016",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-ovarian-results-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "ov-nci-pdq",
           "nci-ovarian-hp"
         ],
-        "scope": "추적검사에서 CA-125만 오르면 곧바로 재발 치료를 시작하나요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -573,36 +576,40 @@
     {
       "n": 33,
       "q": "종양 BRCA 검사와 혈액 BRCA 검사가 다른 이유는 무엇인가요?",
-      "a": "보는 대상이 달라서예요. 종양 BRCA 검사는 암세포에 생긴 변이를 찾아 PARP 억제제 같은 치료 선택에 쓰고, 혈액(또는 타액) BRCA 검사는 태어날 때부터 가진 유전 변이를 찾아 가족 위험과 다른 암 예방에 써요. 종양에서만 변이가 나오면 유전되지 않는 변이일 수 있고, 종양 검사로는 일부 유전 변이를 놓칠 수 있어요. 그래서 상피성 난소암이면 가족력이 없어도 보통 두 검사를 모두 권해요. 건강보험 적용 범위는 병원에서 확인하세요.",
+      "a": "종양 BRCA 검사(tumor BRCA testing)는 암 조직에서 변이를 보고, 생식세포 BRCA 검사(germline BRCA testing)는 보통 혈액이나 침으로 태어날 때부터 가진 변이를 확인해요. 종양에서 변이가 나와도 유전성인지 나중에 암에서 생긴 변화인지 그 결과만으로 확정하지 못해요. 반대로 혈액 검사 음성만으로 종양 조직의 변이를 배제할 수 없어요. 결과지의 검체와 두 검사의 목적을 구분해 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.033",
-        "version": "20261201-source-v1",
+        "version": "20261207-ovarian-results-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "ov-asco-brca",
+          "ov-nci-brca",
           "nci-ovarian-hp",
           "esgo-esmo-esp-ovarian-2024"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 34,
       "q": "유전자검사에서 VUS가 나왔다는 말은 무엇인가요?",
-      "a": "VUS(의미가 불확실한 변이)는 현재 지식으로는 암 위험을 높이는지 알 수 없는 변이예요. 그래서 VUS만으로 유전성 암이라고 판단하거나, 예방 수술을 하거나, 가족 검사를 하지 않아요. 연구가 쌓이면서 대부분은 나중에 '해롭지 않음'으로 재분류돼요. 유전 상담에서 재분류되면 연락받을 방법을 확인해 두세요. 치료 결정은 다른 결과로 해요.",
+      "a": "VUS(variant of uncertain significance)는 유전자에 변화가 있지만 현재 근거로 해로운지 판단하기 어렵다는 뜻이에요. 병적 변이 양성과도, 해롭지 않은 변이로 분류됐다는 뜻과도 달라요. VUS 한 가지를 근거로 치료, 예방 수술 또는 가족 검사를 결정하지 않아요. 결과가 재분류되면 어떻게 안내받을 수 있는지 유전상담에서 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.034",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-ovarian-results-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "ov-asco-brca",
+          "ov-nci-brca",
           "nci-ovarian-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -625,19 +632,21 @@
     {
       "n": 36,
       "q": "HRD 음성이면 PARP 억제제는 절대 사용할 수 없나요?",
-      "a": "절대 쓸 수 없는 건 아니에요. HRD 음성은 종양에서 DNA 복구 결핍 표지가 확인되지 않았다는 뜻으로, PARP 억제제 효과가 상대적으로 작을 수 있어요. 하지만 일부 PARP 억제제는 첫 항암에 반응한 환자라면 HRD와 관계없이 유지치료로 허가된 경우가 있어요. 실제 적용은 병기, 항암 반응, BRCA 상태, 약별 허가·급여 기준에 따라 달라요. 담당의와 확인하세요.",
+      "a": "HRD 음성은 사용한 검사에서 양성 조건을 충족하지 않은 결과예요. 판정 불가(inconclusive)는 검체 부족이나 검사 품질 등의 이유로 결과를 확정하기 어려운 상태이며 음성이 아니에요. 어느 쪽도 한 줄만으로 PARP 억제제 사용 여부를 결정하지 않아요. 검사법과 BRCA 결과, 이전 치료·반응, 약제별 적용 조건 등을 함께 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.036",
-        "version": "20261201-source-v1",
+        "version": "20261207-ovarian-results-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "ov-fda-hrd-assay",
+          "ov-asco-brca",
           "nci-ovarian-hp",
           "esgo-esmo-esp-ovarian-2024"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1205,18 +1214,19 @@
     {
       "n": 70,
       "q": "CA-125가 원래 높지 않았던 환자는 치료 반응을 어떻게 보나요?",
-      "a": "이 경우 CA-125로 반응을 판단하기 어려워서, 증상(복부 팽만, 통증, 식사량), 진찰, CT 같은 영상검사를 중심으로 반응을 봐요. HE4 같은 다른 표지자가 도움이 되기도 해요. 수술 기록과 치료 전 영상을 기준으로 비교해요. CA-125가 정상이라고 안심하거나, 반대로 다른 표지자만 보고 걱정하지 마세요. 내 추적 방법을 확인하세요.",
+      "a": "치료 전부터 CA-125가 정상 범위였던 경우에는 이 값만으로 치료 반응을 판단하기 어려워요. 치료 전과 이후 영상을 비교하고 증상과 진찰 결과를 함께 봐요. CA-125가 계속 정상이라고 암을 완전히 배제하는 것은 아니며, 다른 수치 하나로 반대로 진행을 단정하지도 않아요. 어떤 검사로 비교할지 치료팀과 상의하세요.",
       "category": "treatment",
       "review": {
         "id": "faq.ovarian.070",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-ovarian-results-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "ov-nci-pdq",
           "nci-ovarian"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1880,6 +1890,34 @@
       "organization": "National Cancer Institute",
       "checkedAt": "2026-12-07",
       "evidenceType": "official-patient-guidance"
+    },
+    "ov-asco-brca": {
+      "title": "ASCO · 상피성 난소암의 유전 및 종양 검사",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8842911/",
+      "organization": "미국임상종양학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "ov-nci-brca": {
+      "title": "NCI · BRCA 검사 종류와 결과",
+      "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "ov-nci-pdq": {
+      "title": "NCI · 난소암의 치료·추적",
+      "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "ov-fda-hrd-assay": {
+      "title": "FDA · HRD 검사 결과 표기 예시",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf19/P190014S003C.pdf",
+      "organization": "미국 식품의약국",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
     }
   },
   "questionsForVisit": [

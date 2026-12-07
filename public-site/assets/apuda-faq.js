@@ -8,7 +8,9 @@
   var familyNav = document.getElementById('faq-family-return');
   if (familyNav && fromFamily) familyNav.hidden = false;
   var requested = params.get('cancer');
-  var chooseCancer = fromFamily && requested === null;
+  var hasQuestionLink = /^#q\d+$/.test(location.hash);
+  var missingSharedCancer = hasQuestionLink && requested === null;
+  var chooseCancer = requested === null && (fromFamily || missingSharedCancer);
   var book = chooseCancer ? null : (catalog && catalog.get(requested == null ? 'breast' : requested));
   function cancerQuery(slug) {
     return '?cancer=' + encodeURIComponent(slug) + (fromFamily ? '&from=family' : '');
@@ -157,7 +159,14 @@
     query.value = ''; term = '';
     draw(); query.focus();
   }
-  var incomingQuestionHash = /^#q\d+$/.test(location.hash) ? location.hash : '';
+  var incomingQuestionHash = hasQuestionLink ? location.hash : '';
+  var linkNotice = document.getElementById('faq-link-notice');
+  var recoverButton = document.getElementById('faq-link-recover');
+  if (recoverButton) recoverButton.addEventListener('click', function () {
+    linkNotice.hidden = true;
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    query.focus();
+  });
   var readerInteracted = false;
   var arrivalEvents = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
   function markArrivalInteraction() {
@@ -176,11 +185,14 @@
   }
   function openHash() {
     stopArrivalTracking();
-    if (!incomingQuestionHash || location.hash !== incomingQuestionHash) return;
-    var shouldFocus = !readerInteracted && document.activeElement === document.body;
-    var item = findQuestionForHash(incomingQuestionHash, items);
+    if (!items.length) return;
+    var hash = location.hash;
+    linkNotice.hidden = true;
+    if (!/^#q\d+$/.test(hash)) return;
+    var shouldFocus = !readerInteracted && hash === incomingQuestionHash && document.activeElement === document.body;
+    var item = findQuestionForHash(hash, items);
     if (!item) {
-      var notice = document.getElementById('faq-link-notice');
+      var notice = linkNotice;
       notice.hidden = false;
       if (shouldFocus) {
         notice.focus({ preventScroll: true });
@@ -227,10 +239,11 @@
   chooser.addEventListener('change', function () { if (catalog.get(chooser.value)) location.href = cancerQuery(chooser.value); });
   if (!book || !book.hasFaq) {
     document.getElementById('title').textContent = chooseCancer ? '암종별 FAQ' : '암종을 확인해 주세요';
-    document.getElementById('lead').textContent = chooseCancer ? '암종을 고르면 해당 질문과 답변을 볼 수 있어요.' : '요청한 암종의 FAQ를 찾을 수 없습니다. 위 목록에서 알맞은 암종을 선택하세요.';
+    document.getElementById('lead').textContent = chooseCancer ? (missingSharedCancer ? '공유 링크에 암종이 없어요. 암종을 선택한 뒤 질문을 다시 찾아주세요.' : '암종을 고르면 해당 질문과 답변을 볼 수 있어요.') : '요청한 암종의 FAQ를 찾을 수 없습니다. 위 목록에서 알맞은 암종을 선택하세요.';
     document.getElementById('edition').textContent = '암종 선택 필요';
     document.getElementById('tools').hidden = true;
     root.innerHTML = '<div class="empty">위 목록에서 진단받은 암종을 선택해 주세요.</div>';
+    stopArrivalTracking();
     return;
   }
   document.getElementById('title').textContent = book.name + ' FAQ';
@@ -276,6 +289,7 @@
     if (article.classList.contains('on')) { closeAnswer(article, false); return; }
     article.classList.add('on');
     button.setAttribute('aria-expanded', 'true');
+    linkNotice.hidden = true;
     if (history.replaceState) history.replaceState(null, '', '#' + article.id);
   });
   fetch('./data/' + book.slug + '.json', { cache: 'no-store' }).then(function (response) {

@@ -38,83 +38,93 @@
     {
       "n": 3,
       "q": "자궁경부세포검사, 왜 중요할까요?",
-      "a": "자궁경부세포검사(Pap 검사, 자궁경부에서 세포를 긁어 현미경으로 보는 검사)는 암이 되기 전 단계의 세포 변화를 찾을 수 있어 중요해요. 전암병변 단계에서 치료하면 침윤암으로 진행하는 것을 막을 수 있어요. 결과가 비정상이어도 곧 암이라는 뜻은 아니니, 추가 검사 계획을 담당 의사에게 확인하세요.",
+      "a": "자궁경부세포검사(Pap test)는 표면에서 모은 세포에 이상이 있는지 살피는 선별검사예요. ASC-US는 의미가 분명하지 않은 편평세포 변화, ASC-H는 고등급 병변 가능성을 배제하기 어려운 변화예요. LSIL·HSIL은 저등급·고등급의 편평세포 변화이고, AGC는 샘세포의 비정형 소견이에요. 같은 ‘비정상’이라도 의미와 다음 단계가 다르며, 결과가 곧 암 확진은 아니에요.",
       "review": {
         "id": "faq.cervical.003",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-cervical-results-v1",
         "responsibleRole": "S12",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cervix-nci-abnormal-results",
           "cervical-acs-diagnosis",
           "cervical-kncc-screening"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 4,
       "q": "HPV 검사, 어떤 경우 필요할까요?",
-      "a": "HPV 검사(인유두종바이러스 감염 여부를 보는 검사)는 세포검사 결과가 애매할 때(예: ASC-US), 전암병변 치료 후 추적할 때, 나이에 따라 선별검사로 함께 쓰여요. HPV 양성은 \"더 확인이 필요하다\"는 뜻이지 암 확진이 아니에요. 내 경우 언제, 어떤 방식으로 검사할지 담당 의료진에게 물어보세요.",
+      "a": "자궁경부의 HPV 검사는 암 위험과 관련된 인유두종바이러스(human papillomavirus, HPV)가 검출되는지를 살펴요. 세포 모양을 확인하는 자궁경부세포검사와 목적이 달라요. 고위험 HPV가 검출돼도 암 확진은 아니며, 이전 검사·현재 세포 결과 등을 함께 보고 추가 검사나 추적 계획을 정해요.",
       "review": {
         "id": "faq.cervical.004",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-cervical-results-v1",
         "responsibleRole": "S12",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cervix-nci-abnormal-results",
+          "cervix-nci-treatment-hp",
           "cervical-acs-diagnosis"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 5,
       "q": "자궁경부 조직검사, 왜 필요할까요?",
-      "a": "자궁경부암은 조직검사로만 확진해요. 세포검사나 HPV 검사는 의심 신호를 찾는 단계이고, 조직검사(펀치 생검이나 원추절제)를 해야 전암병변인지 침윤암인지, 조직형이 무엇인지 알 수 있어요. 이 결과가 병기와 치료 방향을 정하는 출발점이니 병리보고서 사본을 꼭 받아 두세요.",
+      "a": "질확대경 검사(colposcopy)는 자궁경부를 확대해 의심 부위를 찾는 검사예요. 필요하면 의심 부위에서 조직을 조금 채취하거나, 고리 전기절제술(loop electrosurgical excision procedure, LEEP) 같은 방법으로 조직을 떼어 확인해요. 조직검사는 표면층에 국한된 변화인지 아래 조직까지 침범했는지 판단하는 데 중요해요.",
       "review": {
         "id": "faq.cervical.005",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-cervical-results-v1",
         "responsibleRole": "S12",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cervix-nci-abnormal-results",
+          "cervix-asccp-colpo",
           "cervical-acs-diagnosis"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 6,
       "q": "HPV 16·18형이란 무엇인가요?",
-      "a": "HPV 16형과 18형은 자궁경부암과 가장 관련이 깊은 고위험 HPV 유형이에요. 전 세계 자궁경부암의 큰 부분이 이 두 유형과 관련 있어 검사에서 따로 구분해 보기도 해요. 다만 16·18형이 나와도 대부분은 면역이 스스로 없애고, 일부에서만 오래 남아 세포를 바꿔요. 추적 일정은 담당 의사와 정하세요.",
+      "a": "HPV 16형과 18형은 자궁경부암과 관련이 큰 고위험 인유두종바이러스 유형이에요. 검사에서 해당 유형이 나왔다는 것은 바이러스가 확인됐다는 뜻이지, 전암병변이나 암이 이미 생겼다는 뜻은 아니에요. 감염이 지속되는지와 세포검사·이전 검사 결과에 따라 다음 검사 계획을 정해요.",
       "review": {
         "id": "faq.cervical.006",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-cervical-results-v1",
         "responsibleRole": "S12",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cervix-nci-abnormal-results",
+          "cervix-nci-treatment-hp",
           "cervical-nci-hpv"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 7,
       "q": "상피내암과 침윤암, 무엇이 다를까요?",
-      "a": "상피내암(전암병변, CIN3·AIS)은 이상 세포가 표면층 안에만 있는 상태이고, 침윤암은 그 아래 조직까지 파고든 상태예요. 상피내암은 원추절제 등으로 치료하고 병기·항암방사선 같은 치료는 대부분 해당하지 않아요. 치료 범위가 완전히 다르니 \"제 결과는 전암인가요, 침윤암인가요?\"를 먼저 확인하세요.",
+      "a": "CIN 1·2·3은 자궁경부 편평세포의 변화를 조직검사에서 나눈 등급이에요. 숫자는 암의 병기가 아니에요. AIS(상피내선암)는 샘세포에서 생기는 별개의 전암성 병변이고, 침윤암은 이상 세포가 표면층 아래 조직까지 파고든 상태예요. CIN 3과 AIS를 같은 병명으로 보지 않으며, 병리에서 침윤이 확인됐는지와 다음 단계를 물어보세요.",
       "review": {
         "id": "faq.cervical.007",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-cervical-results-v1",
         "responsibleRole": "S12",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cervix-nci-abnormal-results",
+          "cervix-nci-cin",
+          "cervix-asccp-ais",
           "cervical-kncc-definition",
           "cervical-nci-pdq-hp"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -739,18 +749,19 @@
     {
       "n": 46,
       "q": "HPV 양성, 모두 암으로 진행할까요?",
-      "a": "아니에요. HPV는 성생활을 하는 사람 대부분이 일생에 한 번쯤 노출되는 흔한 바이러스이고, 대부분은 면역이 스스로 없애요. 일부에서 오래 남을 때 수년에서 수십 년에 걸쳐 세포가 바뀔 수 있어요. 그래서 HPV 양성은 \"추적이 필요하다\"는 신호예요. 다음 검사 시기를 담당 의사에게 확인하세요.",
+      "a": "아니에요. HPV 양성은 바이러스가 검출됐다는 뜻이지 암이 있다는 뜻이 아니에요. HPV는 시간이 지나 검출되지 않게 되는 경우가 많고, 고위험 유형이 오래 지속되면 일부에서 세포 변화가 생길 수 있어요. 현재 결과와 이전 검사 이력을 함께 확인해 다음 검사 시기를 정하세요.",
       "review": {
         "id": "faq.cervical.046",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-cervical-results-v1",
         "responsibleRole": "S12",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cervix-nci-abnormal-results",
           "cervical-nci-hpv",
           "cervical-kncc-hpv"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -2063,6 +2074,41 @@
       "url": "https://link.springer.com/article/10.1007/s00259-016-3537-8",
       "checkedAt": "2026-12-01",
       "scope": "치료 약 3개월 뒤 PET-CT 반응평가, 치료 후 변화로 인한 MRI 위양성과 반복 영상"
+    },
+    "cervix-nci-abnormal-results": {
+      "title": "NCI · 자궁경부 HPV·세포검사 결과",
+      "url": "https://www.cancer.gov/types/cervical/screening/abnormal-hpv-pap-test-results",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "cervix-nci-treatment-hp": {
+      "title": "NCI · 자궁경부암 진료",
+      "url": "https://www.cancer.gov/types/cervical/hp/cervical-treatment-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "cervix-asccp-colpo": {
+      "title": "ASCCP · 질확대경 검사 기준",
+      "url": "https://www.asccp.org/guidelines/management-guidelines-enduring-guidelines-process/colposcopy-standards-and-guidelines/",
+      "organization": "미국질확대경·자궁경부병리학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "cervix-nci-cin": {
+      "title": "NCI · 자궁경부 상피내종양",
+      "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/cervical-intraepithelial-neoplasia",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "cervix-asccp-ais": {
+      "title": "ASCCP · 자궁경부 상피내선암",
+      "url": "https://www.asccp.org/wp-content/uploads/2025/09/ASCCP_Pearls-AIS.pdf",
+      "organization": "미국질확대경·자궁경부병리학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
     }
   },
   "editorialApproval": {

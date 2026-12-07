@@ -122,19 +122,21 @@
     {
       "n": 8,
       "q": "비소세포폐암에서 유전자 검사와 PD-L1 검사는 왜 하나요?",
-      "a": "두 검사는 치료를 정하는 데 참고하지만 보는 대상이 달라요. 유전자 검사는 EGFR·ALK·ROS1 같은 유전자의 변이나 융합을 찾고, PD-L1(programmed death-ligand 1) 검사는 암 조직에서 단백질이 얼마나 발현되는지 확인해요. 표적이 될 수 있는 유전자 변화가 검출되지 않았다고 해서 면역치료를 바로 정하는 것은 아니에요. 의료진은 병기, 암세포 종류, PD-L1 결과, 이전 치료와 몸 상태 등을 함께 살펴요. 진료실에서 “어떤 검사를 의뢰했고, 치료를 결정하기 전에 어떤 결과를 확인하나요?”라고 물어보세요.",
+      "a": "유전자 검사는 EGFR·ALK·ROS1처럼 특정 유전자의 변이나 융합을 확인해요. PD-L1 검사는 종양 검체에서 단백질이 얼마나 발현되는지 염색으로 봐요. 22C3는 이때 쓰는 항체 이름이지 점수나 유전자 변이가 아니에요. 두 검사 결과와 병기·조직형 등 여러 정보를 함께 보고 치료를 논의하므로, 결과지에서 검사 항목·검체·결과 표기가 무엇인지 확인하세요.",
       "review": {
         "id": "faq.lung.008",
-        "version": "20261207-lung-biomarker-reading-v1",
+        "version": "20261207-lung-path-v1",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lung-cap-pdl1-guideline",
+          "lung-fda-pdl1-22c3",
           "lung-nci-nsclc",
           "lung-nci-nsclc-hp",
           "lung-cap-pdl1"
         ],
-        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -983,33 +985,35 @@
     {
       "n": 61,
       "q": "폐암 병기 결정, TNM과 위험군을 어떻게 이해해야 할까요?",
-      "a": "병기는 종양 크기·위치(T), 림프절 전이(N), 원격 전이(M)를 합쳐 1~4기로 정해요. 같은 병기 안에서도 세부 단계가 있고, 영상으로 정한 '임상 병기'와 수술 조직으로 확정한 '병리 병기'가 다를 수 있어요. 내 T·N·M과 병기를 적어 두고, 종격동 림프절을 어떻게 확인했는지(PET, EBUS 등) 물어보세요.",
+      "a": "폐암의 T는 원발 종양의 크기와 주변 침범, N은 영역 림프절 전이, M은 먼 부위를 포함한 전이 범주를 말해요. 장측 흉막은 폐 표면을 덮는 막이에요. PL1은 암이 그 막의 탄력섬유층을 넘어간 소견, PL2는 막의 표면까지 닿은 소견으로, PL1·PL2라는 숫자가 암 1기·2기를 뜻하지 않아요. 위치와 다른 검사 소견을 함께 보고 전체 병기를 정해요.",
       "review": {
         "id": "faq.lung.061",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-lung-path-v1",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lung-cap-resection-51",
           "lung-nci-nsclc"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 62,
       "q": "폐암 병리보고서에서 꼭 봐야 할 항목은 무엇일까요?",
-      "a": "조직형(선암·편평상피세포암·소세포암 등), 종양 크기, 림프절 전이 개수와 위치, 절제면(가장자리)에 암이 남았는지, 흉막 침범 여부를 확인하세요. 비소세포폐암이면 EGFR·ALK 등 유전자 결과와 PD-L1(TPS %)도 중요해요. 결과지는 두 부씩 받아 두고, 모르는 단어는 그대로 진료실에서 물어보세요.",
+      "a": "병리보고서에서 조직형, 종양 크기, 절제연, 림프절, 흉막 침범 여부를 먼저 확인하세요. 일부 폐선암에서는 전체 크기와 침윤부 크기가 다르고, 폐포 벽을 따라 자라는 부착성 양상이나 미세유두상 양상 등 여러 성장 형태가 함께 보일 수 있어요. STAS는 주변 폐의 공기공간에 암세포 집단이 보인 현미경 소견으로, 그 자체가 림프절이나 먼 장기 전이와 같은 뜻은 아니에요.",
       "review": {
         "id": "faq.lung.062",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-lung-path-v1",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lung-cap-resection-51",
           "lung-nci-nsclc"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1112,37 +1116,41 @@
     {
       "n": 69,
       "q": "폐암에서 혈액 종양표지자·유전자 변이·PD-L1 결과는 어떻게 다른가요?",
-      "a": "암배아항원(carcinoembryonic antigen, CEA) 같은 혈액 종양표지자와, 특정 유전자 변이나 융합을 찾는 검사 및 PD-L1 단백질 검사는 서로 다른 정보를 줘요. 혈액 종양표지자를 추적하는 경우에는 한 번의 수치만으로 암이 줄었거나 커졌다고 판단하지 않고, 변화 추세와 영상·증상을 함께 봐요. PD-L1 결과에 종양세포 양성 비율(tumor proportion score, TPS)이 적혀 있다면, 검사한 조직의 살아 있는 암세포 중 PD-L1 염색이 양성인 세포의 비율이에요. 암의 크기나 치료가 들을 확률을 나타내는 숫자는 아니에요.",
+      "a": "혈액에서 보는 종양표지자(예: CEA), 유전자 변이 검사, 조직에서 단백질을 확인하는 PD-L1 검사는 서로 다른 결과예요. 폐암 결과지의 종양세포 양성 비율(tumor proportion score, TPS)은 검사한 살아 있는 암세포 중 세포막에 PD-L1이 염색된 비율이에요. 예를 들어 50%는 그 검체에서의 염색 결과이지 암 크기나 치료 성공 확률 50%가 아니에요.",
       "review": {
         "id": "faq.lung.069",
-        "version": "20261207-lung-biomarker-reading-v1",
+        "version": "20261207-lung-path-v1",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lung-fda-pdl1-22c3",
+          "lung-cap-pdl1-guideline",
           "lung-cap-pdl1",
           "lung-fda-tps-report",
           "lung-nci-tumor-markers"
         ],
-        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 70,
       "q": "폐암 검사 결과지에서 EGFR·ALK·KRAS와 PD-L1은 어떻게 읽나요?",
-      "a": "유전자 검사에서 변이 이름(예: EGFR 엑손 19 결실, KRAS G12C)과 검체가 조직인지 혈액인지 확인하세요. “미검출”은 해당 검사에서 찾지 못했다는 뜻이에요. 특히 혈액으로 하는 액체생검(liquid biopsy)에서 미검출이어도 종양에 변이가 없다고 단정할 수 없고, 필요하면 의료진이 조직검사를 검토해요. “검체 부족”이나 “판독 불가”도 미검출과는 달라요. PD-L1은 유전자 변이가 아니라 조직의 단백질 검사 결과예요. 진료실에서 “검사한 항목은 무엇이고, 확인을 위해 추가로 필요한 검사가 있나요?”라고 물어보세요.",
+      "a": "유전자 결과는 변이 이름과 검체가 조직인지 혈액인지부터 확인해요. 혈액 액체생검에서 ‘미검출’이어도 종양에 변이가 없다고 단정할 수 없고, 필요하면 조직 검사를 논의해요. PD-L1은 유전자 변이가 아니라 단백질 염색 결과예요. 종양 세포 부족 등으로 PD-L1을 ‘판독 불가’라고 했다면 음성이나 TPS 0%와는 다른 결과입니다. 결과를 내지 못한 사유와 다시 확인할 수 있을지 물어보세요.",
       "review": {
         "id": "faq.lung.070",
-        "version": "20261207-lung-biomarker-reading-v1",
+        "version": "20261207-lung-path-v1",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lung-cap-pdl1-guideline",
+          "lung-fda-pdl1-22c3",
           "lung-nci-nsclc-hp",
           "lung-cap-pdl1",
           "lung-fda-plasma-test"
         ],
-        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -2045,6 +2053,27 @@
       "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMA/pma.cfm?ID=P190032",
       "checkedAt": "2026-12-07",
       "scope": "혈액 검체 미검출과 종양에 변이가 없다는 판단 구별. 국내 검사 허가·급여 기준 아님."
+    },
+    "lung-cap-pdl1-guideline": {
+      "title": "CAP·IASLC · 폐암 PD-L1 검사 지침",
+      "url": "https://www.cap.org/cap-guidelines/pd-l1-and-tmb-testing-of-patients-with-lung-cancer-for-immunooncology-therapies/",
+      "organization": "미국병리학회·국제폐암연구학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "lung-fda-pdl1-22c3": {
+      "title": "FDA · 22C3 검사와 TPS 표기",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150013S001",
+      "organization": "미국 식품의약국",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "lung-cap-resection-51": {
+      "title": "CAP · 폐암 절제 검체 병리 보고서 기준",
+      "url": "https://documents.cap.org/protocols/Lung_5.1.0.0.REL_CAPCP.pdf",
+      "organization": "미국병리학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
     }
   },
   "editorialApproval": {

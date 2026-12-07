@@ -10,18 +10,20 @@
     {
       "n": 1,
       "q": "정상피종과 비정상피종은 무엇이 다른가요?",
-      "a": "대부분의 고환암은 생식세포종양이며 정상피종(seminoma)과 비정상피종(nonseminoma)을 구분해 치료해요. 여러 성분이 섞인 혼합형도 있어요. 병리결과와 종양표지자, 병기를 함께 확인해야 하며 단순히 고환에 생겼다는 이유로 같은 치료를 하지는 않아요.",
+      "a": "대부분의 고환암은 생식세포종양이에요. 정상피종(Seminoma) 성분만 있으면 순수 정상피종이고, 비정상피종 성분이 있으면 비정상피종 생식세포종양(Nonseminomatous germ cell tumor) 범주에 들어가요. ‘정상피종’의 ‘정상’은 정상 조직이나 양성을 뜻하지 않아요. 조직형과 혈액 표지자, 영상으로 확인한 병기를 함께 보고 치료 계획을 세워요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.001",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-testis-results-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "testis-nci-pdq-hp",
+          "testis-eau-diagnosis",
           "nci-testicular-hp"
         ],
-        "scope": "정상피종과 비정상피종은 무엇이 다른가요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -417,18 +419,19 @@
     {
       "n": 24,
       "q": "고환을 떼어낸 병리에서 림프혈관침범이 있으면요?",
-      "a": "림프혈관침범은 떼어 낸 고환 조직의 림프관이나 혈관 안에서 암세포가 보이는 소견이에요. 특히 1기 비정상피종에서 재발 위험을 높이는 가장 중요한 요인으로, 이 소견이 있으면 추적관찰 대신 짧은 보조항암(예: BEP 1주기)이나 림프절 수술을 함께 검토해요. 그 자체로 전이가 확인된 건 아니에요. 결과지에 '있음/없음'을 확인하세요.",
+      "a": "림프혈관 침범(Lymphovascular invasion)은 떼어낸 조직의 림프관이나 혈관 안에서 암세포가 보였다는 뜻이에요. 고환암의 국소 침범 범위를 평가하는 데 쓰이며, 특히 1기 비정상피종에서는 재발 위험을 평가할 때 중요한 소견이에요. 이것만으로 림프절 전이나 원격 전이가 확인됐다는 뜻은 아니에요. 다른 병리 소견, 혈액검사 및 영상과 함께 봐요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.024",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-testis-results-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "testis-nci-pdq-hp",
           "nci-testicular-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -469,71 +472,78 @@
     {
       "n": 27,
       "q": "AFP가 높으면 순수 정상피종일 수 없나요?",
-      "a": "대개 그렇게 봐요. 순수 정상피종은 AFP를 올리지 않아서, AFP가 의미 있게 높으면 병리에서 정상피종만 보였더라도 비정상피종 성분이 숨어 있는 것으로 보고 비정상피종 기준으로 치료하는 게 일반적이에요. 다만 간 질환이나 일부 약물도 AFP를 살짝 올릴 수 있어 원인을 함께 확인해요. 수치와 치료 분류가 어떻게 정해졌는지 물어보세요.",
+      "a": "순수 정상피종은 알파태아단백(Alpha-fetoprotein, AFP)을 만들지 않아요. 병리가 정상피종으로 보이는데 AFP가 뚜렷하게 높으면 의료진은 비정상피종 성분이 있는지 검토해요. 다만 낮은 폭으로 올라 비슷한 수준에 머무는 경우는 다르게 해석할 수 있어요. AFP 수치 하나만으로 조직형을 단정하지 않고, 날짜별 변화와 다른 원인, 병리 소견을 함께 확인해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.027",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-testis-results-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "testis-eau-diagnosis",
+          "testis-nci-pdq-hp",
           "nci-testicular-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 28,
       "q": "β-hCG가 정상인데도 고환암일 수 있나요?",
-      "a": "네, 그럴 수 있어요. β-hCG는 융모막암 성분에서 크게 오르고 다른 비정상피종이나 일부 정상피종에서도 오를 수 있지만, 많은 고환암은 정상이에요. AFP도 마찬가지로 일부 성분에서만 올라요. 그래서 표지자가 정상이어도 암을 배제하지 않고, 초음파와 병리로 진단해요. 다만 치료 전에 높았던 환자에게는 치료 반응과 재발을 보는 좋은 지표가 돼요. 내 치료 전 수치를 기록해 두세요.",
+      "a": "네. 베타 사람융모성선자극호르몬(Beta-human chorionic gonadotropin, β-hCG)이 정상이더라도 고환암을 배제할 수 없어요. 일부 비정상피종이나 정상피종에서 오를 수 있지만, 상승 여부만으로 조직형을 구분하지 못해요. 초음파와 병리 소견, 다른 표지자를 함께 봐요. 진단 때 높았다면 이후 변화를 보는 데 참고할 수 있어요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.028",
-        "version": "20261106-faq-review-fix-v2",
+        "version": "20261207-testis-results-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "testis-eau-diagnosis",
+          "testis-nci-pdq-hp",
           "nci-testicular-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 29,
       "q": "LDH가 높으면 암이 많이 퍼졌다는 뜻인가요?",
-      "a": "꼭 그렇지 않아요. LDH는 종양의 양이 많을수록 오르는 경향이 있어 진행성 고환암의 예후군 분류에 쓰이지만, 근육 손상, 심한 운동, 간·혈액 질환, 용혈로도 올라가는 비특이적 수치예요. 그래서 한 번 높게 나오면 다시 재고, AFP·β-hCG·영상과 함께 판단해요. LDH 한 가지로 병기나 재발을 정하지 않아요. 수치 변화의 의미를 물어보세요.",
+      "a": "그렇지 않아요. 젖산탈수소효소(Lactate dehydrogenase, LDH)는 고환암 평가에 참고하지만, 암이 아닌 여러 상태나 채혈 검체에서 적혈구가 깨진 경우에도 높게 나올 수 있어요. LDH 수치 하나로 병기나 재발을 정하지 않아요. 검사실 정상 상한, 날짜별 변화, AFP·β-hCG와 영상 결과를 함께 확인해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.029",
-        "version": "20261201-source-v1",
+        "version": "20261207-testis-results-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "testis-medlineplus-ldh",
+          "testis-nci-pdq-hp",
           "nci-testicular-hp",
           "eau-testicular-2021-changes"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 30,
       "q": "고환절제 후 표지자는 언제 다시 검사하나요?",
-      "a": "보통 수술 후 일정 간격으로 반복해서 재요. AFP는 약 5~7일, β-hCG는 약 1~3일마다 절반씩 줄어드는 게 일반적이라, 수술 전 수치가 높았다면 이 속도에 맞춰 떨어지는지 봐요. 기대보다 천천히 내려가거나 다시 오르면 몸 어딘가에 병이 남은 것으로 보고 영상을 다시 해요. 다음 채혈 날짜를 확인하고 결과를 날짜별로 기록하세요.",
+      "a": "수술 전에 표지자가 높았다면 수술 후 다시 재서 얼마나 빠르게 줄어드는지 살펴봐요. 반감기(Half-life)는 혈중 농도가 절반으로 줄어드는 데 걸리는 시간이에요. 일반적으로 AFP는 약 5~7일, β-hCG는 약 1~3일이며, 높은 수치가 정상 범위로 돌아오는 데는 더 오래 걸릴 수 있어요. 예상보다 늦게 떨어지거나 다시 오르면 의료진이 추가 평가를 하고, 정상으로 돌아와도 전이가 없는지 표지자만으로 판단하지 않아요. 다음 채혈 날짜는 담당팀에 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.030",
-        "version": "20261201-source-v1",
+        "version": "20261207-testis-results-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "testis-eau-diagnosis",
           "nci-testicular-hp",
           "seom-testicular-2023"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -607,18 +617,20 @@
     {
       "n": 35,
       "q": "정상피종과 비정상피종이 섞여 있으면 어떻게 분류하나요?",
-      "a": "정상피종과 비정상피종이 섞인 혼합 생식세포종양은 비정상피종 성분이 조금이라도 있으면 보통 비정상피종으로 분류해 치료해요. 비정상피종이 재발 양상과 치료 반응이 더 다양하기 때문이에요. 또 AFP가 오르면 병리가 정상피종이어도 비정상피종으로 봐요. 최종 분류는 병리의와 종양내과가 확인해요. 내 분류 근거를 물어보세요.",
+      "a": "혼합 생식세포종양(Mixed germ cell tumor)은 두 가지 이상 생식세포종양 성분이 섞인 형태예요. 정상피종과 비정상피종 성분이 함께 있으면 치료를 계획할 때 비정상피종 범주로 봐요. 보고서에 적힌 각 성분과 비율, 혈액 표지자와 영상 결과를 함께 확인하고, 어떤 근거로 분류했는지 담당 의료진에게 물어보세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.testicular.035",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-testis-results-v1",
         "responsibleRole": "추가 전문분야: 비뇨종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "testis-nci-pdq-hp",
+          "testis-eau-diagnosis",
           "nci-testicular-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1881,6 +1893,24 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9465095",
       "checkedAt": "2026-12-01",
       "scope": "재발의 75~95%는 첫 2~3년, 95% 이상은 5년 안, 표지자만으로 잡히는 재발은 일부"
+    },
+    "testis-nci-pdq-hp": {
+      "title": "NCI · 고환암 치료 PDQ",
+      "url": "https://www.cancer.gov/types/testicular/hp/testicular-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "고환암 조직형·병기·종양표지자"
+    },
+    "testis-eau-diagnosis": {
+      "title": "EAU · 고환암 진단 평가",
+      "url": "https://uroweb.org/guidelines/testicular-cancer/chapter/diagnostic-evaluation",
+      "checkedAt": "2026-12-07",
+      "scope": "수술 전후 표지자와 반감기, 병리"
+    },
+    "testis-medlineplus-ldh": {
+      "title": "MedlinePlus · LDH 검사",
+      "url": "https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-test/",
+      "checkedAt": "2026-12-07",
+      "scope": "LDH 검사와 비특이적 상승"
     }
   },
   "questionsForVisit": [

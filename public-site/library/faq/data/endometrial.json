@@ -46,38 +46,42 @@
     {
       "n": 3,
       "q": "MMR·p53·POLE 같은 검사는 왜 하나요?",
-      "a": "자궁내막암에서는 종양 검사 결과를 종합해 병적 POLE 변이(POLEmut), 불일치 복구 결핍(MMRd), p53 이상(p53abn), 특정 분자 프로필 없음(NSMP) 등으로 분류해요. NSMP는 검사 실패나 모든 유전자가 정상이라는 뜻이 아니에요. 조직형·침범 범위 등과 함께 보며, 종양의 분자 분류만으로 유전성 암이나 특정 치료 대상이 확정되진 않아요.",
+      "a": "자궁내막암은 종양 검사 결과를 함께 보고 병적 POLE 변이(POLEmut), 불일치 복구 결핍(MMRd), p53 이상(p53abn), 특정 분자 프로필 없음(NSMP) 등으로 분류해요. MMR 면역염색(MMR immunohistochemistry)은 종양 안의 MLH1·PMS2·MSH2·MSH6 단백질이 보이는지 확인하는 검사예요. 분자 분류는 조직형과 침범 범위 등과 함께 해석하며, 유전성 암 진단이나 특정 치료 대상 판정과는 달라요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.003",
-        "version": "20261207-search-faq-batch",
+        "version": "20261207-endo-mmr-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "endo-esgo-estro-esp-2025",
+          "endo-nci-pdq-hp",
           "nci-endometrial-hp",
           "nci-genetics"
         ],
-        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 4,
       "q": "MMR 이상이면 가족도 린치증후군인가요?",
-      "a": "아니에요. 종양에서 불일치 복구 결핍(mismatch repair deficiency, MMRd)이 발견돼도 종양에만 생긴 변화인지 유전성인지 따로 확인해야 해요. 예를 들어 MLH1과 PMS2 단백질이 함께 소실된 경우에는 MLH1 메틸화 검사 등이 원인 구분에 도움이 될 수 있어요. 어떤 단백질이 소실됐고 추가 검사나 유전상담이 필요한지 물어보세요.",
+      "a": "아니에요. 종양의 MMR 단백질 소실은 암 조직에서 나타난 소견으로, 유전성 린치증후군을 바로 뜻하지 않아요. 어떤 단백질 조합이 소실됐는지에 따라 MLH1 메틸화 검사나 유전상담 등 다음 확인 단계가 달라질 수 있어요. PMS2 또는 MSH6 하나만 소실된 경우도 그 단백질의 유전성 변이가 확정됐다는 뜻은 아니에요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.004",
-        "version": "20261207-search-faq-batch",
+        "version": "20261207-endo-mmr-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "endo-esgo-estro-esp-2025",
+          "endo-nci-lynch",
           "nci-endometrial-hp",
           "nhs-womb-tests",
           "nci-genetics"
         ],
-        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -612,20 +616,22 @@
     {
       "n": 35,
       "q": "dMMR이면 면역항암제가 반드시 듣나요?",
-      "a": "반드시는 아니에요. dMMR(불일치 복구 결손)은 종양이 DNA 복제 오류를 고치지 못해 변이가 많아지는 특성으로, 면역항암제에 잘 반응하는 경향이 있어요. 그래서 진행성·재발성 자궁내막암에서 면역항암제 사용의 중요한 근거가 돼요. 하지만 모든 환자가 반응하지는 않고, 면역 관련 부작용도 있어요. 또 린치증후군 확인이 필요할 수 있어요. 국내 허가·급여도 확인하세요.",
+      "a": "아니에요. 불일치 복구 결핍(dMMR/MMRd)은 DNA 복제 오류를 고치는 기능에 문제가 있는 종양을 뜻해요. MSI-H는 종양 DNA의 짧은 반복 구간에 변화가 많이 보인 검사 결과로, MMR 단백질을 확인하는 면역염색과는 검사 방법이 달라요. 일부 치료를 검토할 때 참고하지만, 결과가 양성이라고 면역항암제 효과나 국내 사용 가능 여부가 보장되는 것은 아니에요.",
       "category": "treatment",
       "review": {
         "id": "faq.endometrial.035",
-        "version": "20261201-source-v1",
+        "version": "20261207-endo-mmr-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "endo-esgo-estro-esp-2025",
+          "endo-nci-pdq-hp",
           "nci-endometrial-hp",
           "ruby-2023",
           "nrg-gy018-2023"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -668,36 +674,40 @@
     {
       "n": 38,
       "q": "MLH1 발현 소실이 있으면 린치증후군인가요?",
-      "a": "꼭 그렇지 않아요. 종양에서 MLH1·PMS2 단백질이 함께 사라진 경우, 대부분은 나이가 들며 MLH1 유전자 스위치가 꺼지는 후천적 변화(메틸화) 때문이고 유전되지 않아요. 그래서 먼저 MLH1 메틸화 검사를 하고, 메틸화가 없으면 린치증후군을 의심해 혈액 유전자 검사와 유전 상담을 해요. MSH2·MSH6 소실은 린치증후군 가능성이 더 높아요.",
+      "a": "아니에요. MLH1과 PMS2가 함께 소실되면 종양의 MLH1 프로모터 메틸화 검사로 원인을 구분하는 데 도움을 받을 수 있어요. 메틸화가 확인됐는지, 판정이 어려웠는지, 개인과 가족의 병력이 어떤지를 함께 살펴 추가 유전검사가 필요한지 판단해요. MSH2·MSH6 소실은 다른 검사 경로를 검토하는 단서일 수 있어, 어떤 단백질에서 소실이 있었는지 결과지에서 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.038",
-        "version": "20261201-source-v1",
+        "version": "20261207-endo-mmr-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "endo-esgo-estro-esp-2025",
+          "endo-nci-lynch",
           "nci-endometrial-hp",
           "gy018-mmr-mechanism"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 39,
       "q": "린치증후군 유전자검사가 가족에게 주는 의미는 무엇인가요?",
-      "a": "린치증후군이 확인되면 본인은 대장암, 위암, 난소암, 요로암 등 다른 암 위험이 높아 맞춤 검진(예: 1~2년마다 대장내시경)이 필요해요. 부모·형제·자녀는 같은 변이를 가지고 있을 확률이 50%라서, 검사를 받으면 필요한 사람만 일찍 검진을 시작할 수 있어요. 검사 전후 유전 상담을 받고, 가족에게 결과를 알리는 방법도 상의하세요.",
+      "a": "종양에서 불일치 복구 기능 이상이 발견된 것과 혈액·침 검사 등으로 린치증후군 관련 유전성 병적 변이가 확인된 것은 달라요. 유전성 병적 변이가 확인되면 본인에게 필요한 검진과 가족이 같은 변이를 검사할지 유전상담에서 논의할 수 있어요. 종양검사 결과만을 보고 가족도 같은 변이를 가지고 있다고 단정하지 않아요.",
       "category": "followup",
       "review": {
         "id": "faq.endometrial.039",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-endo-mmr-v1",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "endo-esgo-estro-esp-2025",
+          "endo-nci-lynch",
           "nci-endometrial-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1901,6 +1911,27 @@
       "url": "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2023/updated-response-data-and-analysis-of-progression-free-survival-by-mechanism-of-mismatch-repair-loss-in-endometrial-cancer-ec-patients-pts-trea",
       "checkedAt": "2026-12-01",
       "scope": "dMMR 중 72%가 MLH1 프로모터 과메틸화(후천적), 13%가 유전자 변이"
+    },
+    "endo-esgo-estro-esp-2025": {
+      "title": "ESGO·ESTRO·ESP · 자궁내막암 진료 지침",
+      "url": "https://guidelines.esgo.org/media/2025/09/ESGO-ESTRO-ESP-Guidelines-for-EC_-LO-July-2025.pdf",
+      "organization": "유럽부인종양학회·방사선종양학회·병리학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "endo-nci-pdq-hp": {
+      "title": "NCI · 자궁내막암의 분자 분류와 진료",
+      "url": "https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "endo-nci-lynch": {
+      "title": "NCI · 부인암의 유전과 린치증후군",
+      "url": "https://www.cancer.gov/types/breast/hp/breast-ovarian-genetics-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
     }
   },
   "questionsForVisit": [

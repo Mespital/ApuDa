@@ -40,17 +40,19 @@
     {
       "n": 3,
       "q": "PET-CT 검사, 왜 중요할까요?",
-      "a": "PET-CT는 모든 림프종에 같은 방식으로 쓰는 검사가 아니에요. 호지킨림프종과 DLBCL 등 FDG(포도당 유사 물질) 섭취가 높은 아형에서는 병기와 치료 반응을 평가하는 데 중요해요. 반응 평가에 Deauville 점수를 쓰기도 해요. SLL/CLL처럼 FDG 섭취가 낮은 아형은 주로 CT를 쓰고, 일부 아형은 처음 영상의 섭취 정도와 임상 상황에 따라 선택해요. 본인의 정확한 아형과 검사 목적·시점을 혈액내과에서 확인하세요.",
+      "a": "루가노 분류(Lugano classification)는 림프종이 어디까지 퍼졌는지와 치료 뒤 반응을 평가하는 기준이에요. 호지킨림프종이나 미만성 거대B세포 림프종(DLBCL)처럼 FDG를 잘 흡수하는 아형에서는 PET-CT를 많이 사용해요. FDG가 잘 모이지 않는 아형에서는 CT가 더 적합할 때도 있어요. 같은 PET-CT라도 처음 병기를 정하는 검사와 치료 반응을 보는 검사의 목적은 달라요.",
       "review": {
         "id": "faq.lymphoma.003",
-        "version": "20261019.1",
+        "version": "20261207-lymphoma-results-v1",
         "responsibleRole": "S11",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lym-lugano-2014",
+          "lym-eha-lbcl-2025",
           "esr-lymphoma"
         ],
-        "scope": "이번 개정의 안전 안내·검사 예외 또는 병용 근거. 실제 전문의 승인 대기."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -73,18 +75,20 @@
     {
       "n": 5,
       "q": "림프종 조직검사, 왜 중요할까요?",
-      "a": "림프종은 수십 가지 아형이 있고, 아형에 따라 ‘지켜보기’부터 ‘즉시 치료’까지 치료가 완전히 달라져요. 조직검사로 면역염색(세포 표지 확인)과 유전자 이상까지 봐야 정확한 아형을 알 수 있어요. 병리보고서를 받으면 “제 정확한 아형은 무엇인가요?”를 꼭 물어보세요.",
+      "a": "림프종의 종류를 나눌 때는 조직에서 세포가 어떤 모양이고 어떻게 배열돼 있는지 살펴요. 면역조직화학염색은 특정 단백질이 있는지 보고, 필요하면 유세포분석이나 유전자·염색체 검사 결과도 함께 살펴요. 모든 환자가 같은 검사를 받는 것은 아니며, 한 가지 표지자만으로 림프종 종류를 정하지 않아요.",
       "review": {
         "id": "faq.lymphoma.005",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-lymphoma-results-v1",
         "responsibleRole": "S11",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lym-lugano-2014",
+          "lym-eha-lbcl-2025",
           "lymphoma-kcic-diagnosis",
           "lymphoma-nci-nhl-patient"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -123,17 +127,20 @@
     {
       "n": 8,
       "q": "림프종 유전자 검사, 왜 중요할까요?",
-      "a": "유전자 검사는 아형을 정확히 나누고 치료 강도를 정하는 데 쓰여요. 예를 들어 미만성 거대B세포 림프종(DLBCL)에서는 MYC·BCL2 재배열 여부가 치료 상의에 특히 중요해요. 병리보고서에 이 결과가 있는지, 결과가 치료 계획을 어떻게 바꾸는지 담당 의료진에게 물어보세요.",
+      "a": "거대B세포 림프종의 병리보고서에서 이중 발현(double expressor)은 대개 면역조직화학염색에서 MYC와 BCL2 단백질이 많이 보인다는 뜻이에요. MYC·BCL2 이중 재배열은 FISH 같은 검사로 두 유전자의 염색체 배열 변화를 확인한 결과예요. 둘은 같은 말이 아니며, 정확한 검사와 분류명을 확인한 뒤 치료 계획을 논의해요.",
       "review": {
         "id": "faq.lymphoma.008",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-lymphoma-results-v1",
         "responsibleRole": "S11",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lym-eha-lbcl-2025",
+          "lym-seer-myc-bcl2",
+          "lym-nci-aggressive-bcell",
           "lymphoma-nci-nhl-patient"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1107,50 +1114,56 @@
     {
       "n": 68,
       "q": "림프종 치료 반응평가, PET-CT·조직검사 결과를 어떻게 해석할까요?",
-      "a": "PET-CT 반응은 Deauville 점수(1~5)로 보고, 대체로 낮을수록 반응이 좋다는 뜻이에요. 다만 염증 등으로 양성처럼 보일 수 있어, 결과가 애매하면 조직검사로 확인하기도 해요. 내 점수가 치료 계획에 어떤 의미인지 담당의에게 물어보세요.",
+      "a": "치료 중간 PET와 치료 종료 PET는 시행 시점과 역할이 달라요. FDG를 잘 흡수하는 림프종에서는 도빌 점수(Deauville score) 등을 이용해 PET의 대사반응을 평가해요. 완전 대사반응(CMR)은 영상 평가 기준을 충족한 상태로 완치를 보장하지 않아요. 염증이나 회복 중인 조직도 밝게 보일 수 있으므로 결과 하나로 잔존암을 확정하지 않고 이전 영상이나 추가 검사를 함께 봐요.",
       "review": {
         "id": "faq.lymphoma.068",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-lymphoma-results-v1",
         "responsibleRole": "S11",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lym-lugano-2014",
+          "lym-eha-lbcl-2025",
           "esr-lymphoma"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 69,
       "q": "림프종 종양표지자와 CD20·EBV·세포유전학, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "림프종에는 고형암 같은 대표 종양표지자는 없고, LDH(젖산탈수소효소 — 종양 활동량을 짐작하는 수치)를 참고해요. CD20·EBV·세포유전학은 수치 변화를 따라가는 검사가 아니라 진단 때 아형과 치료를 정하는 표지예요. 수치 하나보다 영상·증상과 함께 해석하니 담당의 설명을 들어 보세요.",
+      "a": "젖산탈수소효소(lactate dehydrogenase, LDH)는 일부 림프종의 경과 평가에 참고하는 혈액 수치지만 감염이나 다른 조직 손상에서도 오를 수 있어요. 일부 림프종에 쓰는 국제예후지수(international prognostic index, IPI)는 LDH를 포함해 여러 조건을 함께 보는 위험 분류예요. 둘 다 수치 하나로 진단이나 재발을 판정하는 지표는 아니에요.",
       "review": {
         "id": "faq.lymphoma.069",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-lymphoma-results-v1",
         "responsibleRole": "S11",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lym-nci-aggressive-bcell",
+          "lym-eha-lbcl-2025",
           "lymphoma-nci-nhl-patient"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 70,
       "q": "림프종 유전자검사 결과지, CD20·EBV·세포유전학를 어떻게 읽어야 할까요?",
-      "a": "CD20 양성이면 항CD20 항체(리툭시맙 등) 치료 대상이 될 수 있다는 뜻이에요. EBV 양성은 일부 아형의 특성과 관련되고, 세포유전학(염색체 이상)에서는 DLBCL의 MYC·BCL2 재배열처럼 치료 강도를 바꾸는 항목을 봐요. 결과가 내 치료에 어떤 의미인지 담당의에게 꼭 물어보세요.",
+      "a": "CD20은 병리에서 확인하는 세포 단백질이고, EBV 검사는 엡스타인–바 바이러스와 병변의 관련성을 살피는 데 쓰여요. FISH 같은 세포유전학 검사는 염색체 배열 변화를 확인하는 방법이에요. 서로 목적이 다르며 결과 하나가 치료나 효과를 보장하지 않아요. 보고서에 어떤 검사로 어떤 결과를 확인했는지 물어보세요.",
       "review": {
         "id": "faq.lymphoma.070",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-lymphoma-results-v1",
         "responsibleRole": "S11",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lym-eha-lbcl-2025",
+          "lym-seer-myc-bcl2",
           "lymphoma-acs-immunotherapy",
           "lymphoma-nci-nhl-patient"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -2100,6 +2113,34 @@
       "checkedAt": "2026-11-17",
       "scope": "국가암지식정보센터 암정보 전화상담 1577-8899와 누리집 www.cancer.go.kr",
       "evidenceType": "primary-official-medical-source"
+    },
+    "lym-lugano-2014": {
+      "title": "Lugano · 림프종 진단·병기·반응 평가",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4979083/",
+      "organization": "루가노 국제 합의문",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "lym-eha-lbcl-2025": {
+      "title": "EHA · 거대B세포 림프종 진료 지침",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12456099/",
+      "organization": "유럽혈액학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "lym-seer-myc-bcl2": {
+      "title": "NCI SEER · MYC·BCL2 재배열 분류",
+      "url": "https://seer.cancer.gov/seertools/hemelymph/51f6cf57e3e27c3994bd531e/",
+      "organization": "미국 국립암연구소 SEER",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "lym-nci-aggressive-bcell": {
+      "title": "NCI · 공격성 B세포 비호지킨림프종",
+      "url": "https://www.cancer.gov/types/lymphoma/hp/aggressive-b-cell-lymphoma-treatment-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
     }
   },
   "editorialApproval": {

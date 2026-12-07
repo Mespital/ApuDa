@@ -82,19 +82,20 @@
     {
       "n": 5,
       "q": "눈 검사나 뇌척수액 검사가 필요한가요?",
-      "a": "눈이나 뇌척수액에도 림프종이 있을 수 있어 침범 범위를 확인합니다. 눈에 증상이 없더라도 안과 평가를 권할 수 있고, 요추천자는 뇌압·영상 소견 등 안전 조건을 먼저 확인해요. 검사를 모두 같은 날 받는 것은 아니며 본인에게 필요한 순서와 이유를 물어보세요.",
+      "a": "의료진은 안과 진찰과 뇌척수액 검사를 통해 림프종이 눈이나 뇌척수액에 있는지도 확인할 수 있어요. 눈에서는 유리체나 망막에 림프종이 있어도 증상이 없을 수 있어요. 흐리게 보이거나 눈앞에 떠다니는 점이 있다면 진료팀에 알리세요. 뇌척수액을 채취하는 요추천자는 뇌압 상승이나 뇌 병변에 의한 압박 등으로 안전하지 않을 수 있어, 영상과 상태를 먼저 확인하고 시행 여부를 정해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.005",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-pcnsl-tests-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "pcnsl-eha-esmo-diagnosis-2024",
           "eha-esmo-pcnsl-2024",
           "nci-pcnsl-hp"
         ],
-        "scope": "안과·CSF 평가와 요추천자 금기·안전 조건의 개별 판단"
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -373,35 +374,37 @@
     {
       "n": 21,
       "q": "뇌 MRI에서 조영증강이 보이면 반드시 림프종인가요?",
-      "a": "아니에요. 조영증강은 그 부위의 뇌혈관 장벽이 깨졌다는 뜻으로, 림프종뿐 아니라 교모세포종 같은 다른 뇌종양, 뇌 전이, 염증성 질환, 감염(뇌농양)에서도 보여요. 림프종은 고르게 밝고 뇌실 주변에 잘 생기는 특징이 있지만 영상만으로 확진하지 않아요. 그래서 조직검사로 진단해요. 결과지의 의심 진단과 감별 질환을 물어보세요.",
+      "a": "아니에요. 조영증강은 조영제를 넣은 뒤 MRI에서 병변이 더 뚜렷하게 보인다는 소견이에요. 림프종뿐 아니라 다른 뇌종양이나 염증에서도 나타날 수 있어요. 의료진은 병변의 위치와 모양, 다른 MRI 영상 및 검사 결과를 함께 봐요. 뇌 병변의 확진에는 보통 조직검사가 필요해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.021",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-pcnsl-tests-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "pcnsl-eha-esmo-diagnosis-2024",
           "nci-pcnsl-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 22,
       "q": "MRI의 확산강조영상(DWI)은 무엇을 알려주나요?",
-      "a": "확산강조영상은 조직 안에서 물 분자가 얼마나 자유롭게 움직이는지를 보는 MRI 기법이에요. 림프종은 세포가 빽빽해서 물 움직임이 제한돼 이 영상에서 밝게, ADC 지도에서는 어둡게 보이는 경우가 많아 다른 종양과 구분하는 단서가 돼요. 하지만 뇌경색·농양 등도 비슷하게 보일 수 있어 확진은 조직검사로 해요. 판독지에 어떤 소견이 적혔는지 확인하세요.",
+      "a": "확산강조영상(DWI)은 뇌 조직에서 물 분자가 움직이는 정도를 보는 MRI 영상이에요. 림프종에서는 물의 움직임이 제한되는 소견이 나타날 수 있어요. 의료진은 DWI와 물의 움직임을 수치화한 ADC 지도를 함께 보고, 조영 MRI의 모습과도 비교해요. DWI가 밝다는 이유만으로 림프종을 진단하지는 않아요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.022",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-pcnsl-tests-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "pcnsl-eha-esmo-diagnosis-2024",
           "nci-pcnsl-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -424,18 +427,19 @@
     {
       "n": 24,
       "q": "조직검사 부위는 어떻게 정하나요?",
-      "a": "충분한 조직을 얻으면서 말하기·움직임·시야 같은 중요한 뇌 기능을 다칠 위험이 가장 적은 병변을 골라요. 보통 정위적 생검(작은 구멍을 내고 영상 좌표로 바늘을 넣는 방법)을 하고, 큰 절제는 대개 하지 않아요. 림프종이 의심되면 생검 전에는 가능하면 스테로이드를 쓰지 않아요. 병변이 일시적으로 줄어 진단이 안 나올 수 있어서예요. 이미 먹고 있다면 스스로 끊지 말고 꼭 알리세요. 생검 후 출혈·부종 위험과 결과 시점을 물어보세요.",
+      "a": "의료진은 MRI에서 병변의 위치와 주변의 중요한 구조를 확인해, 안전하게 진단에 필요한 조직을 얻을 부위를 정해요. 정위적 뇌생검은 영상을 기준으로 그 위치의 작은 조직을 떼는 검사로, 종양 제거 수술과 목적이 달라요. 스테로이드를 이미 쓰고 있다면 결과에 영향을 줄 수 있으니 복용 사실을 알리고, 임의로 끊거나 용량을 바꾸지 마세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.024",
-        "version": "20261106-faq-review-fix-v1",
+        "version": "20261207-pcnsl-tests-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "pcnsl-eha-esmo-diagnosis-2024",
           "nci-pcnsl-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -458,35 +462,37 @@
     {
       "n": 26,
       "q": "MYD88·CD79B 검사가 필요한 환자는 누구인가요?",
-      "a": "MYD88·CD79B 변이는 원발성 중추신경계 림프종에서 흔히 발견되는 분자 특징이에요. 조직이 적어 진단이 애매할 때 보조 근거가 되고, 일부 재발 치료(BTK 억제제 등)나 임상시험 참여를 검토할 때 참고하기도 해요. 모든 환자에게 꼭 필요한 검사는 아니에요. 검사를 했는지, 결과가 치료 선택에 어떤 의미가 있는지 물어보세요.",
+      "a": "MYD88 L265P와 CD79B는 일부 중추신경계 림프종에서 볼 수 있는 유전자 변화예요. 조직검사가 어렵거나 결과를 보완할 필요가 있으면, 의료진이 뇌척수액에서 MYD88 L265P나 면역 신호 단백질인 IL-10 등을 확인할 수 있어요. 이런 결과는 진단을 돕는 단서이며, 단독으로 림프종 종류를 확진하거나 특정 약이 듣는다고 판단하지 않아요. 검체가 조직인지 뇌척수액인지, 검사 목적이 무엇인지 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.026",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-pcnsl-tests-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "pcnsl-eha-esmo-diagnosis-2024",
           "nci-pcnsl-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 27,
       "q": "뇌척수액에서 암세포가 없으면 침범도 없나요?",
-      "a": "그렇게 단정하지 못해요. 뇌척수액 검사는 림프종 세포가 적으면 잡지 못하는 경우가 있어 민감도에 한계가 있어요. 그래서 세포 검사 외에 유세포분석을 함께 하기도 하고, 척수 MRI와 증상을 종합해서 판단해요. 다만 뇌압이 높거나 큰 병변이 있으면 요추천자가 위험해 미루기도 해요. 결과의 의미와 다음 확인 계획을 물어보세요.",
+      "a": "아니에요. 뇌척수액 세포검사에서 암으로 의심되는 세포가 보이지 않아도 침범을 완전히 배제할 수 없어요. 세포검사는 세포의 모양을 보고, 유세포분석은 세포의 여러 표지를 확인해요. 의료진은 두 검사 결과와 MRI, 진찰 등을 함께 해석하고 필요한 경우 추가 평가를 정해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.pcnsl.027",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-pcnsl-tests-v1",
         "responsibleRole": "S11 교차 검토 필요 · 혈액종양(질환별 책임자 배정 대기)",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "pcnsl-eha-esmo-diagnosis-2024",
           "nci-pcnsl-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1859,6 +1865,12 @@
       "url": "https://clinicaltrials.gov/study/NCT01399372",
       "checkedAt": "2026-12-01",
       "scope": "완전반응은 스테로이드 2주 이상 미사용 조건 포함"
+    },
+    "pcnsl-eha-esmo-diagnosis-2024": {
+      "title": "EHA·ESMO · 중추신경계 림프종 진료지침",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148853/",
+      "checkedAt": "2026-12-07",
+      "scope": "조영 MRI·확산 영상·정위생검·뇌척수액·안구 평가"
     }
   },
   "questionsForVisit": [

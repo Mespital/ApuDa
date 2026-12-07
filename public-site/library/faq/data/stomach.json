@@ -141,18 +141,19 @@
     {
       "n": 9,
       "q": "위암 수술, 어떤 방법들이 있을까요?",
-      "a": "위의 아래쪽 2/3 정도를 떼는 원위부(아전) 위절제, 위 전체를 떼는 위 전절제, 조기위암에서 기능을 보존하는 유문보존·근위부 위절제가 있어요. 진행위암은 D2 림프절 절제가 표준이에요. 개복·복강경·로봇 중 방법은 병기와 병원에 따라 정하며, 로봇수술은 비용을 원무과에 확인하세요.",
+      "a": "위에 생긴 암의 위치와 범위에 따라 위의 일부를 남기거나 전부 떼는 수술을 검토할 수 있어요. 수술 기록의 D2 림프절 절제(D2 lymph node dissection)는 위 주변의 어떤 림프절 무리까지 함께 떼어냈는지 가리켜요. 전이 림프절이 두 개라는 뜻이나 2기라는 뜻이 아니에요. 남기는 위의 범위와 림프절 절제 범위가 어떻게 정해졌는지 담당 의료진에게 물어보세요. 개복·복강경·로봇 수술 중 어떤 방법을 쓰는지와 비용은 병원에 확인할 수 있어요.",
       "review": {
         "id": "faq.stomach.009",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-gastric-path-v1",
         "responsibleRole": "S03",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
-          "stomach-kncc-treatment",
-          "stomach-kgca-2024"
+          "stomach-kgca-2024",
+          "stomach-nci-pdq-hp",
+          "stomach-kncc-treatment"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -998,33 +999,36 @@
     {
       "n": 61,
       "q": "위암 병기 결정, TNM과 위험군을 어떻게 이해해야 할까요?",
-      "a": "TNM은 T(종양이 위벽에 들어간 깊이), N(림프절 전이 개수), M(원격전이 여부)을 합쳐 병기를 정하는 방식이에요. 1기는 점막·점막하 또는 근육층까지, 2~3기는 더 깊거나 림프절 전이가 있는 경우, 4기는 원격전이가 있는 경우예요. 임상 병기와 수술 후 병리 병기가 다를 수 있으니 둘 다 확인하세요.",
+      "a": "위암의 TNM은 암이 위벽을 얼마나 깊이 침범했는지(T), 영역 림프절에 얼마나 전이됐는지(N), 원격 전이가 있는지(M)를 나눠 표시해요. 수술 검체에서 pT3은 장막 바로 아래까지 침범한 상태, pT4a는 장막 표면까지 침범한 상태예요. pT4a는 그 자체로 4기나 복막 전이를 뜻하지 않아요. 결과지의 ‘검사한 림프절 수’와 ‘전이된 림프절 수’를 구분하고, 최종 병기는 T·N·M을 함께 확인하세요.",
       "review": {
         "id": "faq.stomach.061",
-        "version": "20261106-source-map-v3",
+        "version": "20261207-gastric-path-v1",
         "responsibleRole": "S03",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "stomach-nci-pdq-hp",
+          "stomach-cap-path-44",
           "stomach-acs-staging"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 62,
       "q": "위암 병리보고서에서 꼭 봐야 할 항목은 무엇일까요?",
-      "a": "침윤 깊이(점막/점막하/근육층 이상), 분화도와 조직형, 크기, 궤양 여부, 림프관·혈관 침범, 림프절 전이 개수, 절제면(경계)에 암이 남았는지를 보세요. ESD 후라면 '근치 판정'이 핵심이에요. 바이오마커(MSI·HER2 등) 결과도 함께 적혀 있는지 확인하세요.",
+      "a": "병리보고서에서는 조직형, 침범 깊이, 림프관·혈관 침범, 검사 및 전이 림프절 수, 절제연을 살펴보세요. 로렌 분류(Lauren classification)의 장형·미만형은 현미경에서 본 암의 모양을 나눈 말이에요. 저응집성 암종(poorly cohesive carcinoma)은 인환세포암을 포함하는 조직형으로, 서로 완전히 같은 말은 아니에요. 근위 절제연은 식도 방향, 원위 절제연은 십이지장 방향의 절단면이에요. 어떤 절제연에 암세포가 닿았는지와 각 소견이 내 치료에 어떤 의미인지 담당 의료진에게 확인하세요. 내시경으로 절제한 경우에는 절제가 충분했는지(근치 판정)를 별도로 확인하고, HER2·MSI 같은 바이오마커는 별도 검사 결과지도 살펴보세요.",
       "review": {
         "id": "faq.stomach.062",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-gastric-path-v1",
         "responsibleRole": "S03",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "stomach-cap-path-44",
           "stomach-kgca-2024"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -2203,6 +2207,18 @@
       "url": "https://www.jpatholtm.org/journal/view.php?number=17060",
       "checkedAt": "2026-12-07",
       "scope": "위암 EBER 제자리부합검사와 조직 내 EBV 소견"
+    },
+    "stomach-cap-path-44": {
+      "title": "CAP · 위암 병리보고서 프로토콜",
+      "url": "https://www.cap.org/wp-content/uploads/2026/07/Stomach_4.4.0.0.REL_CAPCP-1.pdf?download=true",
+      "checkedAt": "2026-12-07",
+      "scope": "조직형·침범 깊이·절제연·림프절 병리 보고"
+    },
+    "stomach-nci-pdq-hp": {
+      "title": "NCI · 위암 진료 PDQ",
+      "url": "https://www.cancer.gov/types/stomach/hp/stomach-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "위암 TNM의 T·N·M 구분"
     }
   },
   "editorialApproval": {

@@ -79,18 +79,20 @@
     {
       "n": 5,
       "q": "CT나 MRI를 찍었는데 조직검사도 필요한가요?",
-      "a": "영상은 종양의 위치와 퍼진 범위를 보는 데, 조직검사는 실제 암세포와 조직형을 확인하는 데 사용합니다. 서로 목적이 달라 한 검사로 다른 검사를 모두 대신하기 어렵습니다. 이미 조직검사를 받았다면 결과지와 영상 자료를 진료에 가져가세요.",
+      "a": "영상검사인 CT나 MRI는 종양의 위치와 주변 조직·림프절로 퍼진 범위를 살펴요. 후두내시경(laryngoscopy)은 후두와 성대를 직접 보며, 조직검사(biopsy)는 의심 부위에서 떼어낸 조직을 현미경으로 살펴 암과 조직형을 확인해요. 서로 목적이 달라 한 검사가 나머지를 모두 대신하지는 않아요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.laryngeal.005",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-laryngeal-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lar-nci-patient-pdq",
+          "lar-nci-pdq-hp",
           "nci-laryngeal"
         ],
-        "scope": "영상검사와 생검의 상호보완적 역할"
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -113,19 +115,20 @@
     {
       "n": 7,
       "q": "후두 보존 치료를 하면 목소리가 그대로 남나요?",
-      "a": "후두를 남기는 것과 목소리·삼킴 기능이 그대로 유지되는 것은 다릅니다. 선택된 환자에서 항암방사선치료 등으로 후두 보존을 시도하지만, 치료 후 기능 저하나 추가 수술 가능성도 살펴야 해요. 예상되는 음성·삼킴 결과와 재활 계획을 함께 상담하세요.",
+      "a": "후두 보존(larynx preservation)은 후두를 모두 제거하지 않는 방향으로 암을 조절하려는 목표예요. 후두가 남았다고 말하기·삼킴·호흡 기능이 이전과 똑같이 유지된다는 뜻은 아니에요. 시작 위치와 침범 범위, 치료 전 기능 등을 고려해 계획하며 예상되는 기능 변화와 재활 계획을 함께 물어보세요.",
       "category": "treatment",
       "review": {
         "id": "faq.laryngeal.007",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-laryngeal-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lar-nci-pdq-hp",
           "nci-laryngeal",
           "nci-mouth"
         ],
-        "scope": "후두 보존 치료와 기능적 결과의 구별"
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -360,52 +363,58 @@
     {
       "n": 21,
       "q": "후두의 성문·성문상부·성문하부는 무엇이 다른가요?",
-      "a": "성문은 성대가 있는 가운데 부분, 성문상부는 그 위(후두개 등), 성문하부는 성대 아래 기관으로 이어지는 부분이에요. 성문암은 일찍 목소리가 쉬어 초기에 발견되는 경우가 많고 림프절 전이가 적어요. 성문상부암은 목소리 변화가 늦고 림프절로 잘 퍼져요. 그래서 위치에 따라 치료 범위가 달라요. 결과지에 적힌 정확한 발생 부위를 확인하세요.",
+      "a": "성문(glottis)은 성대가 있는 부분, 성문상부(supraglottis)는 후두개 등을 포함한 그 위쪽, 성문하부(subglottis)는 성대 아래에서 기관으로 이어지는 부분이에요. 처음 어디에서 생겼는지와 현재 어디까지 퍼졌는지는 다른 정보예요. 후두암의 T 범주는 원래 시작한 부위에 따라 기준이 달라질 수 있어, 판독지의 두 정보를 함께 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.laryngeal.021",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-laryngeal-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lar-nci-patient-pdq",
+          "lar-nci-pdq-hp",
           "nci-laryngeal"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 22,
       "q": "후두내시경에서 보이는 병변은 모두 조직검사해야 하나요?",
-      "a": "모두는 아니에요. 성대 결절·용종·낭종, 염증, 백반증처럼 비슷하게 보이는 양성 병변이 많아요. 다만 표면이 울퉁불퉁하거나, 성대 움직임이 둔하거나, 흡연력이 있고 쉰 목소리가 3주 이상 계속되면 조직검사를 권하는 경우가 많아요. 암 확진은 조직 병리로만 해요. 내시경 사진을 받아 두고, 조직검사를 할지 경과를 볼지 이유를 물어보세요.",
+      "a": "후두내시경(laryngoscopy)은 성대와 그 주변의 모양과 움직임을 보여 줘요. 내시경에서 이상이 보여도 그 자체가 암 확진은 아니며, 필요한 경우 조직을 채취해 현미경으로 확인해요. 병변의 위치와 모양, 움직임, 증상 등을 보고 바로 조직검사를 할지 다른 평가가 필요한지 논의해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.laryngeal.022",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-laryngeal-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lar-nci-patient-pdq",
+          "lar-nci-pdq-hp",
           "nci-laryngeal"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 23,
       "q": "성대 움직임이 나쁘다는 말은 병기에 어떤 영향을 주나요?",
-      "a": "성대가 덜 움직이거나 고정되면 종양이 성대 근육이나 관절, 주변 공간까지 깊이 파고들었다는 신호일 수 있어 T병기를 높게 판단하는 근거가 돼요(예: 성대 고정은 T3 이상). 그래서 내시경으로 움직임을 직접 확인해요. 쉰 목소리만으로는 판단하지 않아요. 결과지에 성대 움직임이 '정상·제한·고정' 중 무엇으로 적혔는지 확인하세요.",
+      "a": "후두내시경에서 성대가 덜 움직이는 운동 제한(impaired vocal cord mobility)과 움직임이 관찰되지 않는 성대 고정(vocal cord fixation)은 달라요. 원발 종양의 범위인 T를 판단할 때 시작 부위와 주변 구조 침범을 함께 봐요. ‘성대 고정’ 한 마디로 전체 병기가 3기라고 판단하거나, 쉰 목소리만으로 성대 고정을 판단하지 않아요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.laryngeal.023",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-laryngeal-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lar-nci-pdq-hp",
+          "lar-cap-path-v43",
           "nci-laryngeal"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -531,18 +540,20 @@
     {
       "n": 31,
       "q": "후두암 T·N·M 병기는 각각 무엇인가요?",
-      "a": "T는 원래 종양이 후두 안에서 몇 군데 부위를 침범했는지, 성대 움직임이 어떤지, 연골이나 후두 밖으로 퍼졌는지를 봐요. N은 목 림프절 전이의 개수·크기·위치를, M은 폐 같은 먼 장기 전이를 뜻해요. 성문·성문상부·성문하부마다 T 기준이 달라요. 이 세 가지를 합쳐 1~4기로 정해요. 내 T·N·M을 결과지 기준으로 받아 두세요.",
+      "a": "T는 종양이 처음 생긴 후두 부위와 주변 침범, 성대 움직임 등의 소견을 정리해요. N은 목 림프절 전이, M은 먼 장기나 부위로의 전이를 나타내요. 성문상부·성문·성문하부에 따라 T 기준이 달라지고, 전체 병기는 T·N·M을 함께 평가해 정해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.laryngeal.031",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-laryngeal-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lar-nci-pdq-hp",
+          "lar-cap-path-v43",
           "nci-laryngeal"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -752,18 +763,20 @@
     {
       "n": 44,
       "q": "연골 침범이 의심되면 치료 전략이 달라지나요?",
-      "a": "네, 달라져요. 종양이 후두 연골(갑상연골 등)을 뚫고 후두 밖으로 나간 경우(T4a)에는 항암방사선으로 후두를 보존하는 치료의 효과가 떨어지고 후두 기능도 회복되기 어려워, 보통 후두전절제술 후 방사선치료를 권해요. 연골 안쪽만 살짝 침범한 경우는 판단이 갈리기도 해요. 영상에서 연골 침범 정도를 구체적으로 물어보세요.",
+      "a": "갑상연골(thyroid cartilage)은 후두를 둘러싼 연골이에요. 연골의 안쪽에 침범한 소견과 바깥층을 뚫거나 후두 밖으로 퍼진 소견은 같은 뜻이 아니에요. 성문주위 공간(paraglottic space)은 성대 옆 깊은 곳의 연조직 공간으로, 연골이나 후두 밖 침범과 구분해요. 어떤 부위의 침범이 의심되는지, 내시경과 영상 결과를 종합해 치료 계획에 어떻게 반영하는지 물어보세요.",
       "category": "treatment",
       "review": {
         "id": "faq.laryngeal.044",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-laryngeal-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "lar-nci-pdq-hp",
+          "lar-cap-path-v43",
           "nci-laryngeal"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1826,6 +1839,27 @@
       "url": "https://medicaljournalssweden.se/actaoncologica/article/download/42128/48940/139388",
       "checkedAt": "2026-12-01",
       "scope": "KEYNOTE-048: PD-L1 CPS ≥20·≥1에서 펨브롤리주맙 단독 생존 이득"
+    },
+    "lar-nci-patient-pdq": {
+      "title": "NCI · 환자를 위한 후두암 안내",
+      "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/laryngeal-treatment-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "lar-nci-pdq-hp": {
+      "title": "NCI · 후두암 검사와 병기",
+      "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/laryngeal-treatment-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "lar-cap-path-v43": {
+      "title": "CAP · 후두암 조직 보고서 기준",
+      "url": "https://www.cap.org/wp-content/uploads/protocols/HN.Larynx_4.3.0.0.REL_CAPCP.pdf?download=true",
+      "organization": "미국병리학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
     }
   },
   "questionsForVisit": [

@@ -136,17 +136,19 @@
     {
       "n": 9,
       "q": "유방암 수술, 어떤 방법들이 있을까요?",
-      "a": "크게 유방보존술(암 부위만 떼고 대개 방사선 추가)과 전절제술(유방 전체 제거)이 있고, 적합한 환자에서는 두 방법의 생존율이 비슷해요. 겨드랑이는 대부분 감시림프절생검(처음 암이 퍼지는 림프절만 확인)으로 시작해요. 종양 크기·위치, 유전자 결과, 본인 선호로 정하니 가능한 선택지를 물어보세요.",
+      "a": "유방암 수술은 유방을 일부 남기는 보존술과 유방을 제거하는 전절제술 등이 있어요. 겨드랑이 평가에서는 환자 상황에 따라 감시림프절 생검을 하기도 해요. 병리에서 고립 종양세포(ITC)와 림프절 미세전이는 같은 말이 아니고, 크기 등 기준에 따라 구분해요. 이 결과만으로 먼 장기 전이나 추가 수술이 확정되지 않아요. 유방과 겨드랑이 수술 범위를 각각 왜 그렇게 정하는지 물어보세요.",
       "review": {
         "id": "faq.breast.009",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-breast-response-v1",
         "responsibleRole": "S01",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "breast-cap-invasive-v411",
+          "breast-nci-pdq-release",
           "breast-nci-pdq-hp"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -978,33 +980,37 @@
     {
       "n": 61,
       "q": "유방암 병기 결정, TNM과 위험군을 어떻게 이해해야 할까요?",
-      "a": "TNM은 종양 크기(T)·림프절(N)·원격전이(M)로 정하는 해부학적 병기이고, 여기에 아형·등급을 더한 예후 병기가 따로 있어 숫자가 다를 수 있어요. 수술 전 임상 병기와 수술 후 병리 병기로 두 번 정해지기도 해요. 위험군은 아형·등급·Ki-67·유전자검사 등을 함께 봐요. 내 결과가 어느 기준인지 물어보세요.",
+      "a": "TNM은 원발 종양(T), 영역 림프절(N), 원격 전이(M)를 구분하는 표기예요. 수술 전 치료를 받은 뒤 수술 조직으로 확인한 결과에는 ypT·ypN처럼 표시할 수 있어요. ‘ypT0/is ypN0’는 유방과 확인된 림프절에 침윤암이 보이지 않는 기준의 한 예이며, 유방에 상피내암이 남은 경우도 포함할 수 있어요. 치료 후 표시와 처음 진단 시 임상 병기가 어느 시점의 결과인지 함께 확인하세요.",
       "review": {
         "id": "faq.breast.061",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-breast-response-v1",
         "responsibleRole": "S01",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "breast-cap-invasive-v411",
+          "breast-fda-pcr",
           "breast-nci-pdq-hp"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 62,
       "q": "유방암 병리보고서에서 꼭 봐야 할 항목은 무엇일까요?",
-      "a": "먼저 침윤 여부·조직형·등급·ER/PR(%)·HER2·Ki-67 여섯 가지를 보세요. 수술 후에는 종양 크기, 림프절 전이 개수, 림프관·혈관 침범(LVI), 절제면(margin)도 중요해요. HER2가 2+면 ISH 추가검사 결과까지 확인하고, 결과지 사본을 받아 모르는 단어는 진료실에서 그대로 물어보세요.",
+      "a": "조직형·등급·ER/PR·HER2와 수술 뒤 침윤암 크기·림프절·절제연 등을 함께 확인하세요. 선행치료 후의 ‘종양자리’는 원래 종양이 있던 곳으로, 그 크기가 남은 침윤암 크기와 같지는 않아요. 잔존암 부담(RCB)은 이 자리의 크기와 남은 세포 비율, 림프절 소견 등을 종합한 별도 지표예요. RCB-III 같은 범주는 유방암 3기와는 달라요.",
       "review": {
         "id": "faq.breast.062",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-breast-response-v1",
         "responsibleRole": "S01",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "breast-cap-invasive-v411",
+          "breast-mdacc-rcb",
           "breast-nci-pdq-hp"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1042,17 +1048,19 @@
     {
       "n": 65,
       "q": "유방암 치료 순서, 수술·항암·방사선 중 무엇을 먼저 할까요?",
-      "a": "아형과 병기에 따라 달라요. 대부분의 HR+/HER2− 초기암, 작은 HER2 양성·삼중음성은 수술을 먼저 해요. HER2 양성·삼중음성으로 종양이 대략 2cm 이상이거나 림프절 양성, 3기, 보존술을 위해 종양을 줄이고 싶을 때는 약물치료를 먼저 해요. 방사선은 보통 수술 뒤에 해요. \"왜 이 순서인가요?\"를 확인하세요.",
+      "a": "치료 순서는 암의 범위와 아형, 몸 상태, 치료 목표에 따라 달라요. 일부에서는 수술을 먼저 하고, 일부에서는 수술 전 약물치료를 해요. 선행치료 뒤 수술로 떼어낸 유방과 확인한 영역 림프절에서 침윤암이 보이지 않으면 기준에 따라 병리학적 완전반응(pCR)으로 기록하며, 침윤암이 확인되면 잔존 침윤암이라고 해요. 둘 다 수술 검체에서 확인한 반응을 설명하는 결과로, 그 결과 하나로 완치 여부나 다음 치료를 결정하지 않아요.",
       "review": {
         "id": "faq.breast.065",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-breast-response-v1",
         "responsibleRole": "S01",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "breast-nci-pdq-release",
+          "breast-fda-pcr",
           "breast-nci-pdq-hp"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -2095,6 +2103,34 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/38175972/",
       "checkedAt": "2026-12-07",
       "scope": "생식세포 BRCA 검사에서 VUS만으로 진료를 변경하지 않음"
+    },
+    "breast-cap-invasive-v411": {
+      "title": "CAP · 침윤성 유방암 절제 검체 병리 기준",
+      "url": "https://www.cap.org/wp-content/uploads/2026/06/Breast.Invasive.Res_4.11.0.0.REL_CAPCP.pdf?download=true",
+      "organization": "미국병리학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "breast-nci-pdq-release": {
+      "title": "NCI · 유방암 치료",
+      "url": "https://www.cancer.gov/types/breast/hp/breast-treatment-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "breast-fda-pcr": {
+      "title": "FDA · 선행치료 후 병리학적 완전반응의 정의",
+      "url": "https://www.fda.gov/media/83507/download",
+      "organization": "미국 식품의약국",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "breast-mdacc-rcb": {
+      "title": "MD Anderson · 유방암 잔존암 부담 평가",
+      "url": "https://www.mdanderson.org/for-physicians/clinical-tools-resources/clinical-calculators/residual-cancer-burden.html",
+      "organization": "MD 앤더슨 암센터",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
     }
   },
   "editorialApproval": {

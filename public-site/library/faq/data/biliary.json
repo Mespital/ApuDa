@@ -986,34 +986,38 @@
     {
       "n": 61,
       "q": "담도암·담낭암 병기 결정, TNM과 위험군을 어떻게 이해해야 할까요?",
-      "a": "담도암·담낭암의 병기는 TNM(T: 암의 깊이·크기, N: 림프절 전이, M: 먼 곳 전이)으로 정하고, 간내·간문부·원위부·담낭암마다 기준이 따로 있어요. 실제 치료 결정에는 병기와 함께 '절제 가능 / 경계 / 불가' 판단이 중요해요. 내 병기와 절제 가능성을 '내 담도암 한 장 요약'에 적어 두고 근거를 물어보세요.",
+      "a": "TNM은 암이 시작된 부위에서 얼마나 자랐는지(T), 주변 림프절에 퍼졌는지(N), 먼 곳에 전이가 있는지(M)를 나눠 기록하는 방식이에요. 간내·간문부·원위부 담관암과 담낭암은 T 기준이 서로 달라요. 담낭암에서 T1a는 점막 고유층, T1b는 근육층 침범이에요. T2a는 복막 쪽 근육층 바깥 결합조직까지 자랐지만 장막에는 닿지 않은 경우, T2b는 간 쪽 결합조직까지 자랐지만 간 조직에는 들어가지 않은 경우예요. T2b 자체가 간 전이를 뜻하지 않으며, 최종 병기와 절제 가능성은 검사 전체를 보고 의료진이 판단해요.",
       "review": {
         "id": "faq.biliary.061",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-gallbladder-path-v1",
         "responsibleRole": "S09",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "biliary-nci-gallbladder-pdq-hp",
+          "biliary-cap-gallbladder-43",
           "nci-biliary-treatment"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 62,
       "q": "담도암·담낭암 병리보고서에서 꼭 봐야 할 항목은 무엇일까요?",
-      "a": "조직형(대부분 선암), 분화도, 암의 깊이(T), 절제면 상태(R0 음성/R1 양성), 림프절 검사 수와 전이 수, 혈관·신경 침범 여부를 확인하세요. 담낭암은 낭관 절제면, 수술 중 담즙 유출 여부도 중요해요. 이 항목들이 추가 수술·보조치료를 바꾸니 모르는 용어는 그대로 진료실에서 물어보세요.",
+      "a": "조직형과 분화도, 침범 깊이, 절제연, 검사한 림프절 수와 전이 림프절 수, 림프관·혈관 및 신경 주위 침범 여부를 확인해요. 담낭암이라면 담낭관을 자른 경계인 담낭관 절제연과, 간 조직을 함께 떼어냈다면 간 조직 절제연을 따로 봐요. 절제연에 침윤암이 닿았는지와 다른 이상이 적혔는지도 구분해요. 담석 등으로 제거한 담낭에서 암이 우연히 발견됐다는 말은 발견 경로를 뜻하며, 그 자체로 병기나 추가 수술 필요성을 뜻하지 않아요. 수술 중 담즙 유출 여부는 병리 항목과 구분해 수술 기록이나 담당 의료진에게 확인하세요.",
       "review": {
         "id": "faq.biliary.062",
-        "version": "20261106-source-map-v3",
+        "version": "20261207-gallbladder-path-v1",
         "responsibleRole": "S09",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "biliary-cap-gallbladder-43",
+          "biliary-nci-gallbladder-pdq-hp",
           "common-nci-pathology",
           "common-acs-pathology"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1203,17 +1207,19 @@
     {
       "n": 74,
       "q": "담도암·담낭암 전이 위치, 간·복막 전이는 무엇을 의미할까요?",
-      "a": "간이나 복막(배 안쪽을 싸는 막)에 전이가 있으면 암이 원래 자리를 넘어 퍼졌다는 뜻으로, 보통 전신치료(항암+면역·표적치료)가 중심이 돼요. 복막 전이는 복수, 장 막힘, 배부름 같은 증상을 일으킬 수 있어요. 전이가 있어도 치료 선택지는 있으니 치료 목표와 증상 관리 계획을 함께 물어보세요.",
+      "a": "담낭암이 바로 붙어 있는 간으로 이어져 자라는 직접 침범은, 간의 다른 부위에 따로 자리 잡은 전이와 같은 말이 아니에요. 담낭의 복막 쪽 벽을 침범한 소견과 떨어진 복막에 암이 퍼진 소견도 구분해요. 담관암은 암이 시작된 위치에 따라 침범과 전이를 보는 기준이 달라요. 결과지의 ‘직접 침범’과 ‘전이’가 각각 무엇을 가리키는지, 치료 목표와 함께 담당 의료진에게 확인하세요.",
       "review": {
         "id": "faq.biliary.074",
-        "version": "20261106-source-map-v2",
+        "version": "20261207-gallbladder-path-v1",
         "responsibleRole": "S09",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "biliary-nci-gallbladder-pdq-hp",
+          "biliary-nci-extrahepatic-path-pdq",
           "biliary-acs-by-situation"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -2212,6 +2218,24 @@
       "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-zanidatamab-hrii-previously-treated-unresectable-or-metastatic-her2",
       "checkedAt": "2026-12-07",
       "scope": "담도계 암에 사용되는 HER2 조직 염색의 예시; 국내 허가와 별개"
+    },
+    "biliary-cap-gallbladder-43": {
+      "title": "CAP · 담낭암 병리보고서 프로토콜",
+      "url": "https://www.cap.org/wp-content/uploads/documents/New-Cancer-Protocols-June-2025/Gallbladder_4.3.0.0.REL_CAPCP.pdf?download=true",
+      "checkedAt": "2026-12-07",
+      "scope": "담낭암 절제연·침범 깊이·혈관과 신경 침범 병리 보고"
+    },
+    "biliary-nci-gallbladder-pdq-hp": {
+      "title": "NCI · 담낭암 진료 PDQ",
+      "url": "https://www.cancer.gov/types/gallbladder/hp/gallbladder-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "담낭암 pT 분류와 우연 발견된 암"
+    },
+    "biliary-nci-extrahepatic-path-pdq": {
+      "title": "NCI · 담관암 진료 PDQ",
+      "url": "https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "담관암 아형별 병기 표"
     }
   },
   "editorialApproval": {

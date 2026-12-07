@@ -39,52 +39,56 @@
     {
       "n": 3,
       "q": "간초음파와 AFP, 왜 중요할까요?",
-      "a": "간초음파는 간 속 혹(결절)을 찾는 검사이고, AFP(알파태아단백)는 간암에서 올라갈 수 있는 혈액 종양표지자예요. 두 검사를 함께 하면 한 가지만 할 때보다 조기 발견에 도움이 돼요. B·C형간염·간경변 같은 고위험군은 보통 6개월마다 함께 받는 것이 권장되니, 내 검사 간격을 의료진에게 확인하세요.",
+      "a": "간초음파는 간에 생긴 결절을 찾는 영상검사이고, 알파태아단백(alpha-fetoprotein, AFP)은 혈액 종양표지자예요. 일부 고위험군에서는 두 검사를 함께 써 조기 발견에 도움을 받아요. AFP는 간암이 아닌 경우에도 높을 수 있고, 정상 수치여도 간암을 배제할 수 없어요. 내가 정기검사 대상인지와 검사 간격은 담당 의료진에게 확인하세요.",
       "review": {
         "id": "faq.liver.003",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-liver-report-v1",
         "responsibleRole": "S10",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "liver-nci-diagnosis",
           "liver-klca-ncc-2022",
           "liver-kcic-national-screening"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
     },
     {
       "n": 4,
       "q": "간 CT·MRI, 어떤 경우 필요할까요?",
-      "a": "초음파나 AFP에서 이상이 보이면 조영제를 쓰는 CT나 MRI로 혹의 성격을 자세히 봐요. 간암은 조영제가 들어오고 빠지는 특징적인 모양이 있어 고위험군에서는 이 영상만으로 진단하기도 해요. 진단 뒤에는 병기 확인과 치료 효과 평가에도 쓰이니, 판독지와 영상 CD를 받아 두세요.",
+      "a": "조영 CT·MRI는 초음파 등에서 발견한 결절이 조영제를 넣은 뒤 시간에 따라 어떻게 보이는지 자세히 보는 검사예요. 간세포암 고위험군에서는 간 영상 판독 분류(Liver Imaging Reporting and Data System, LI-RADS)를 사용할 수 있어요. 동맥기 과조영(arterial phase hyperenhancement), 씻김(washout), 크기 등을 함께 봐요. LR-3은 중간 정도로 의심, LR-4는 간세포암 가능성이 높은 범주이며, 이 숫자는 암의 병기가 아니에요.",
       "review": {
         "id": "faq.liver.004",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-liver-report-v1",
         "responsibleRole": "S10",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "liver-acr-lirads",
           "liver-klca-ncc-2022",
           "liver-acs-diagnosis"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
     },
     {
       "n": 5,
       "q": "간암 조직검사, 꼭 필요할까요?",
-      "a": "늘 필요한 것은 아니에요. 간경변이나 B·C형간염이 있는 고위험군에서는 CT·MRI에서 간암의 전형적인 모양이 보이면 조직검사 없이 진단할 수 있어요. 판독지에는 'LR-5'나 '간세포암 확정' 등으로 적히는데, 표기 방식은 병원마다 다를 수 있어요. 모양이 애매하거나 다른 암 가능성이 있으면 조직검사를 고려해요. \"제 간암은 영상 진단인가요, 조직 진단인가요?\"를 물어보세요.",
+      "a": "일부 간세포암 고위험군은 조영 CT·MRI가 전형적인 영상 기준에 맞으면 조직검사 없이 진단할 수 있어요. LI-RADS 진단 체계를 적용할 수 있는 환자의 LR-5가 한 예예요. LR-M은 악성이 의심되지만 간세포암에 특이적인 소견이 아니라는 뜻이고, LR-TIV는 정맥 안 종양 조직이 보인다는 표기예요. 영상으로 종류를 가르기 어렵거나 적용 기준에 맞지 않으면 조직검사 등 추가 평가를 논의해요.",
       "review": {
         "id": "faq.liver.005",
-        "version": "20261106-source-fix-v1",
+        "version": "20261207-liver-report-v1",
         "responsibleRole": "S10",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "liver-acr-lirads",
+          "liver-aasld-hcc",
           "liver-klca-ncc-2022",
           "liver-acs-diagnosis"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
     },
     {
@@ -107,17 +111,19 @@
     {
       "n": 7,
       "q": "간경변 동반 간암, 무엇이 다를까요?",
-      "a": "간경변(간이 굳어 기능이 떨어진 상태)이 함께 있으면 '암'뿐 아니라 '남은 간이 치료를 견딜 힘'을 같이 따져야 해요. 간기능(Child-Pugh·ALBI)이 나쁠수록 수술·전신치료 선택이 좁아지고, 복수·정맥류 출혈·간성뇌증 같은 합병증 관리도 필요해요. 내 간기능 등급과 피해야 할 약을 담당의에게 확인하세요.",
+      "a": "간경변이 있으면 암의 범위와 별도로 치료를 견딜 수 있는 간기능을 평가해요. 차일드–푸(Child–Pugh) 분류는 혈액검사와 복수·간성뇌증 여부를, 알부민–빌리루빈(albumin–bilirubin, ALBI) 등급은 두 혈액 수치를 이용해요. 두 지표는 간기능을 나타내며 암의 병기와는 달라요. 진료에서 어떤 간기능 지표를 썼고 치료 선택에 어떤 영향을 주는지 물어보세요.",
       "review": {
         "id": "faq.liver.007",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-liver-report-v1",
         "responsibleRole": "S10",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "liver-aasld-hcc",
+          "liver-klca-ncc-2022",
           "liver-kcic-liver-function"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
     },
     {
@@ -1125,33 +1131,39 @@
     {
       "n": 69,
       "q": "간암 종양표지자와 AFP·PIVKA-II·HBV/HCV, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "AFP와 PIVKA-II는 간암 종양표지자로, 한 번의 수치보다 시간에 따른 추세가 중요해요. 치료 뒤 떨어지면 좋은 신호일 수 있고, 다시 오르면 영상 확인이 필요해요. 다만 간염 활동이나 일부 약(예: 와파린)에도 변할 수 있어요. HBV DNA·HCV RNA는 바이러스 양으로, 낮게 억제된 상태를 유지하는 것이 목표예요. 수치 기록표를 만들어 비교해 보세요.",
+      "a": "알파태아단백(AFP)과 PIVKA-II(DCP)는 혈액 종양표지자예요. AFP는 간염 활동 등으로, PIVKA-II는 비타민 K 부족이나 와파린 등의 영향으로 높아질 수 있어요. 치료 전후 변화를 영상과 함께 비교하되, 한 번의 상승이나 정상 수치만으로 재발 여부를 판단하지 않아요. HBV DNA와 HCV RNA는 간염 바이러스 검사로, 종양표지자와 검사 목적이 달라요.",
       "review": {
         "id": "faq.liver.069",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-liver-report-v1",
         "responsibleRole": "S10",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "liver-nci-diagnosis",
+          "liver-nci-dcp",
+          "liver-klca-ncc-2022",
           "liver-acs-diagnosis"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
     },
     {
       "n": 70,
       "q": "간암 유전자검사 결과지, AFP·PIVKA-II·HBV/HCV를 어떻게 읽어야 할까요?",
-      "a": "AFP·PIVKA-II·HBV/HCV는 유전자검사가 아니라 혈액 종양표지자와 간염 바이러스 검사예요. AFP·PIVKA-II는 기준치보다 추세를 보고, HBV DNA·HCV RNA는 검출되지 않거나 낮게 유지되는지가 중요해요. 간암에서 종양 유전자검사가 치료 선택에 쓰이는 경우는 아직 제한적이에요. 결과지의 단위·기준치와 의미를 담당의에게 물어보세요.",
+      "a": "AFP와 PIVKA-II는 혈액 종양표지자이고, HBV DNA·HCV RNA는 각각 B형·C형간염 바이러스의 유전물질을 보는 검사예요. 둘 다 암 조직의 유전자 변이를 보는 검사와는 달라요. 결과가 높거나 검출됐다는 말만으로 암이 진행했다고 판단하지 않으며, 검사 목적과 이전 값·영상과의 관계를 의료진과 확인하세요.",
       "review": {
         "id": "faq.liver.070",
-        "version": "20261106-source-map-v2",
+        "version": "20261207-liver-report-v1",
         "responsibleRole": "S10",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "liver-nci-diagnosis",
+          "liver-nci-dcp",
+          "liver-klca-ncc-2022",
           "liver-acs-diagnosis"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
     },
     {
@@ -2136,6 +2148,34 @@
       "url": "https://www.elsevier.es/en-revista-annals-hepatology-16-articulo-a-giant-calcified-hepatic-mass-S1665268119313262",
       "checkedAt": "2026-12-01",
       "scope": "색전술 후 리피오돌 축적이 석회화처럼 보임, 석회화 간 병변 감별"
+    },
+    "liver-nci-diagnosis": {
+      "title": "NCI · 간암 진단",
+      "url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/diagnosis",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "liver-acr-lirads": {
+      "title": "ACR · CT/MRI LI-RADS 진단 기준",
+      "url": "https://www.acr.org/-/media/ACR/Files/RADS/LI-RADS/LI-RADS-2018-Core.pdf",
+      "organization": "미국영상의학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "liver-aasld-hcc": {
+      "title": "AASLD · 간세포암 진료 지침",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10663390/",
+      "organization": "미국간학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "liver-nci-dcp": {
+      "title": "NCI EDRN · DCP(PIVKA-II)",
+      "url": "https://edrn.cancer.gov/data-and-resources/biomarkers/dcp/",
+      "organization": "미국 국립암연구소 EDRN",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
     }
   },
   "editorialApproval": {

@@ -46,19 +46,21 @@
     {
       "n": 3,
       "q": "왜 병리 재검과 면역염색을 하나요?",
-      "a": "전이 부위의 세포가 어떤 계열인지와 어느 장기에서 왔을 가능성이 있는지 알아보기 위해서입니다. 면역염색(immunohistochemistry)은 조직의 표지를 확인하는 검사예요. 림프종·육종 등 다른 분류가 확인되면 치료도 달라지므로 충분한 조직과 전문 병리 검토가 중요합니다.",
+      "a": "전이 부위에서 얻은 조직의 세포 모양과 여러 단백질 표지를 다시 살펴, 암의 종류와 시작했을 가능성이 있는 장기를 좁혀요. 면역염색(Immunohistochemistry)은 조직에 특정 단백질이 있는지를 색으로 표시해 보는 검사예요. 림프종이나 육종처럼 치료가 다른 종류를 구별하는 데도 도움이 돼요. 한 가지 염색 결과만으로 원발 장기를 확정하지는 않아요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.cup.003",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-cup-tests-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cup-seom-gecod-2025",
+          "cup-nci-pdq-canonical",
           "nci-cup",
           "nci-cup-hp"
         ],
-        "scope": "조직 계열·원발 단서의 병리 평가와 감별 진단"
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -153,18 +155,20 @@
     {
       "n": 9,
       "q": "NGS 검사를 하면 맞는 약을 반드시 찾나요?",
-      "a": "반드시 찾는 것은 아닙니다. 여러 유전자 변화를 보는 차세대염기서열분석(NGS)은 치료 표지나 임상시험 가능성을 찾는 데 쓰이지만, 변화가 있어도 효과가 입증된 약이 없거나 사용 조건이 맞지 않을 수 있어요. 검사의 실제 목적과 검체·기간·비용, 국내 적용 가능성을 확인하세요.",
+      "a": "아니에요. 종양 차세대염기서열분석(NGS)은 여러 유전자 변화를 조사해 치료나 임상시험을 검토할 단서를 찾는 검사예요. 변이가 나와도 치료 효과를 뒷받침하는 근거가 없거나, 해당 약의 사용 조건을 충족하지 못할 수 있어요. 원발 장기를 추정하는 검사와는 목적이 다를 수 있으니 검체와 검사 목적, 국내에서 적용 가능한지 담당 의료진에게 확인하세요.",
       "category": "treatment",
       "review": {
         "id": "faq.cup.009",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-cup-tests-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cup-seom-gecod-2025",
+          "cup-nci-biomarker-purpose",
           "nci-cup-hp"
         ],
-        "scope": "분자검사와 치료 표적의 탐색; 약 발견·국내 접근 보장 아님"
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -400,18 +404,20 @@
     {
       "n": 23,
       "q": "면역염색의 CK7·CK20 조합은 무엇을 알려주나요?",
-      "a": "CK7과 CK20은 상피세포가 만드는 단백질이고, 장기마다 둘의 조합이 달라 원발 후보를 좁히는 데 써요. 예를 들어 CK7 음성·CK20 양성이면 대장을, CK7 양성·CK20 음성이면 폐·유방·갑상선 등을 먼저 떠올려요. 하지만 예외가 많아 이 조합만으로 확정하지 않고, TTF-1·CDX2 같은 다른 표지와 영상을 함께 봐요. 결과지의 염색 조합을 확인하세요.",
+      "a": "CK7과 CK20은 암세포에서 찾아볼 수 있는 두 종류의 단백질 표지예요. 두 표지의 양성·음성 조합은 어느 장기에서 왔을지 후보를 좁히는 데 도움이 되지만, 서로 다른 암에서 같은 조합이 나올 수 있어요. 병리의사는 다른 표지와 조직 모양을 함께 보고, 의료진은 영상과 임상 정보까지 종합해 해석해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.cup.023",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-cup-tests-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cup-seom-gecod-2025",
+          "cup-nci-pdq-canonical",
           "nci-cup"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -890,18 +896,20 @@
     {
       "n": 51,
       "q": "NGS 결과에서 '변이 발견'은 무슨 뜻인가요?",
-      "a": "NGS는 종양 조직에서 수백 개 유전자의 변화를 한꺼번에 찾는 검사예요. '변이 발견'은 종양에 어떤 유전자 변화가 있다는 뜻이지만, 모두가 치료 표적은 아니에요. 결과지는 보통 '치료와 연결되는 변이', '의미가 불확실한 변이' 등으로 나뉘어요. 원발 장기를 추정하는 단서가 되기도 해요. 결과지에서 치료에 쓸 수 있는 항목이 있는지 물어보세요.",
+      "a": "‘변이 발견’은 검사한 검체에서 유전자 변화가 확인됐다는 뜻이에요. 그중 일부만 특정 약이나 임상시험을 검토할 단서가 되고, 의미가 아직 불확실한 변이(VUS)도 있어요. 치료와 연결할 때는 그 변이에 대한 근거, 검체와 암의 특성, 실제로 쓸 수 있는 조건을 함께 살펴요. 결과지에 변이가 적혔다고 약의 효과나 사용 가능성이 보장되는 것은 아니에요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.cup.051",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-cup-tests-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cup-nci-biomarker-purpose",
+          "cup-seom-gecod-2025",
           "nci-cup"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -924,35 +932,39 @@
     {
       "n": 53,
       "q": "혈액으로 하는 ctDNA 검사는 조직검사를 대신하나요?",
-      "a": "완전히 대신하지는 못해요. 혈액 ctDNA 검사는 피에 떠다니는 종양 DNA로 유전자 변이를 찾아, 조직이 부족하거나 생검이 위험할 때 유용해요. 결과도 비교적 빨리 나와요. 하지만 종양에서 나오는 DNA 양이 적으면 검출되지 않을 수 있어, 음성이라고 변이가 없다고 단정하지 않아요. 음성이면 조직 검사를 다시 할지 상의하세요.",
+      "a": "아니에요. 혈액의 순환 종양 DNA(ctDNA) 검사는 암세포에서 나온 DNA 조각을 살펴 유전자 변화의 단서를 얻는 검사예요. 혈액에서 변이가 검출되지 않아도 암이나 변이가 없다고 할 수 없어요. 암세포의 모양과 단백질을 확인하는 조직검사와 하는 일이 달라서, 조직검사를 대체할 수 있는지는 검사 목적과 검체 상태에 따라 의료진이 판단해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.cup.053",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-cup-tests-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cup-nci-biomarker-purpose",
+          "cup-nci-pdq-canonical",
           "nci-cup"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 54,
       "q": "분자검사가 원발 장기를 예측하면 확진된 것인가요?",
-      "a": "확진은 아니에요. 유전자 발현 패턴으로 원발 장기를 추정하는 분자 검사는 가능성을 알려 줄 뿐이에요. 추정 결과가 병리·영상 소견과 일치하면 그 암에 준한 치료를 검토하는 근거가 될 수 있지만, 모든 경우에 이렇게 치료한다고 결과가 좋아진다는 근거는 아직 제한적이에요. 비용과 급여도 확인이 필요해요. 결과를 치료에 어떻게 쓸지 물어보세요.",
+      "a": "아니에요. 원발 조직 추정 검사는 종양의 유전자 발현 같은 특징을 비교해 시작했을 가능성이 높은 장기를 제시하지만, 원발 장기 확진과는 달라요. 종양에서 약과 연결될 수 있는 변이를 찾는 검사도 원발 장기를 확정하는 검사가 아니에요. 결과는 조직 모양, 면역염색, 영상과 함께 해석하고, 치료 계획을 바꿀 만큼 근거가 있는지 확인하세요.",
       "category": "followup",
       "review": {
         "id": "faq.cup.054",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-cup-tests-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cup-seom-gecod-2025",
+          "cup-nci-pdq-canonical",
           "nci-cup"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -992,18 +1004,19 @@
     {
       "n": 57,
       "q": "NTRK 융합이 발견되면 어떤 의미가 있나요?",
-      "a": "NTRK 융합은 드물지만, 발견되면 암 종류와 관계없이 효과가 좋은 표적약(TRK 억제제)을 검토할 수 있는 중요한 결과예요. 원발불명암에서도 쓸 수 있어요. 다만 DNA 검사로는 놓칠 수 있어 RNA 검사나 확인 검사가 필요할 수 있어요. 국내 허가·급여 조건을 확인하고, 다른 치료와 비교해 언제 쓸지 담당의와 상의하세요.",
+      "a": "NTRK 유전자 융합은 NTRK1·NTRK2·NTRK3 중 한 유전자가 다른 유전자와 이어진 변화예요. 일부 암에서는 확인된 융합이 표적치료를 검토하는 단서가 될 수 있어요. pan-TRK 염색은 조직에서 TRK 단백질을 살피는 검사로, 염색 양성이 곧 융합 확정은 아니에요. 암종과 검사법에 따라 RNA 기반 유전자검사 등으로 확인할 수 있어요. 결과지에 염색 결과인지 실제 융합이 확인됐는지, 다음 확인이 필요한지 담당 의료진에게 물어보세요.",
       "category": "treatment",
       "review": {
         "id": "faq.cup.057",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-ntrk-context-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cup-esmo-ntrk-methods",
           "nci-cup"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1043,18 +1056,19 @@
     {
       "n": 60,
       "q": "VUS라고 쓰인 유전자 변이는 치료 표적인가요?",
-      "a": "아니에요. VUS(의미가 불확실한 변이)는 현재 지식으로는 암과 관련이 있는지, 해로운지 알 수 없는 변이예요. 그래서 이것만 보고 표적치료를 하거나 가족 유전자 검사를 하지 않아요. 연구가 쌓이면 나중에 의미가 정해지기도 해요. 결과지에 VUS가 있다면 걱정하기보다 '치료와 연결되는 변이'가 따로 있는지 먼저 확인하세요.",
+      "a": "아니에요. 의미 불확실 변이(VUS)는 변화는 발견했지만 암에 미치는 영향이나 치료 관련성을 판단할 근거가 부족하다는 뜻이에요. VUS만으로 표적치료제를 선택하지 않아요. 종양 검체에서 나온 VUS만으로 유전성 여부도 판단할 수 없어요. 보고서에서 치료 근거가 있는 변이와 아직 의미가 불확실한 변이를 어떻게 구분했는지 물어보세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.cup.060",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-cup-tests-v1",
         "responsibleRole": "추가 전문분야: 원발불명암",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "cup-nci-biomarker-purpose",
           "nci-cup"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1845,6 +1859,32 @@
       "url": "https://dbpia.nl.go.kr/book/31808/chapter/266428073",
       "checkedAt": "2026-12-01",
       "scope": "정중선 저분화암(생식세포 증후군), 경화성 뼈전이+PSA 상승 남성 선암 등 유리 아형"
+    },
+    "cup-seom-gecod-2025": {
+      "title": "SEOM·GECOD · 원발불명암 진료지침",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099792/",
+      "checkedAt": "2026-12-07",
+      "scope": "면역염색·원발 조직 추정과 종양 NGS의 목적"
+    },
+    "cup-nci-biomarker-purpose": {
+      "title": "NCI · 암 치료와 바이오마커 검사",
+      "url": "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment",
+      "checkedAt": "2026-12-07",
+      "scope": "바이오마커 검사·순환 종양 DNA·의미 불확실 변이 해석"
+    },
+    "cup-nci-pdq-canonical": {
+      "title": "NCI · 원발불명암 진료 PDQ",
+      "url": "https://www.cancer.gov/types/unknown-primary/hp/unknown-primary-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "조직 진단, 병리·분자검사 및 종양 표적의 차이"
+    },
+    "cup-esmo-ntrk-methods": {
+      "title": "ESMO · NTRK 유전자 융합 검사 방법",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31268127/",
+      "organization": "European Society for Medical Oncology",
+      "scope": "pan-TRK 단백질 염색과 분자 검사 방법의 차이",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "primary-official-medical-source"
     }
   },
   "questionsForVisit": [

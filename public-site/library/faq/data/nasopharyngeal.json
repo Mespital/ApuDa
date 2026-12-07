@@ -28,19 +28,21 @@
     {
       "n": 2,
       "q": "혈액에서 EBV가 나오면 비인두암이 확진된 건가요?",
-      "a": "혈액의 엡스타인바 바이러스(EBV) 관련 결과만으로 암을 확진하지는 않습니다. 내시경으로 병변을 확인하고 조직검사·영상 등과 함께 판단해요. EBV 항체, 혈액 EBV DNA, 조직의 EBV 검사는 서로 뜻이 달라 어떤 검사를 했는지 확인해야 합니다.",
+      "a": "아니에요. EBV 항체는 몸이 만든 면역 반응을, 혈장 EBV DNA 검사는 혈장에 떠다니는 바이러스 DNA를 확인해요. 조직 EBER 검사는 종양 조직 안의 바이러스 RNA 신호를 보는 별도 검사예요. 혈액 결과만으로 비인두암을 확진하지 않고, 의심 부위의 조직검사와 진찰·영상 등을 함께 해석해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.nasopharyngeal.002",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-npc-ebv-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "npc-nci-pdq-canonical",
+          "npc-csco-guideline",
           "nci-nasopharyngeal",
           "nci-npc-hp"
         ],
-        "scope": "EBV 관련 검사의 보조적 역할과 조직검사 필요"
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -275,18 +277,20 @@
     {
       "n": 16,
       "q": "EBV DNA 수치만 보면 치료 효과를 알 수 있나요?",
-      "a": "EBV 관련 암에서는 혈액 EBV DNA가 평가와 추적에 도움이 될 수 있지만 수치 하나만으로 완치·재발을 확정하지는 않습니다. 진찰·내시경·영상과 함께 보며, 모든 비인두암에서 같은 의미를 갖는 것도 아니에요. 내 암에서 검사가 필요한지와 결과 해석을 물어보세요.",
+      "a": "혈장 EBV DNA는 치료 전 위험도를 살피거나 치료 뒤 변화를 추적하는 데 참고할 수 있어요. 이전 검사와 비교할 때는 채혈 시점과 검체, 단위를 함께 확인하세요. 한 번의 수치나 수치의 변화만으로 치료 효과나 완치·재발을 확정하지 않으며 진찰·내시경·영상 등과 함께 해석해요.",
       "category": "followup",
       "review": {
         "id": "faq.nasopharyngeal.016",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-npc-ebv-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "npc-nci-pdq-canonical",
+          "npc-seom-ttcc-2025",
           "nci-npc-hp"
         ],
-        "scope": "EBV 관련 지표의 보조적 의미와 단독 판정 금지"
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -383,36 +387,40 @@
     {
       "n": 22,
       "q": "비인두암 조직형의 각화형·비각화형은 무엇이 다른가요?",
-      "a": "세포가 각질(케라틴)을 만드는지에 따른 병리 분류예요. 비각화형은 아시아에서 대부분을 차지하고, EBV와 관련이 깊으며 방사선·항암치료에 잘 반응하는 편이에요. 각화형은 흡연·음주와 더 관련 있고 상대적으로 드물어요. 조직형에 따라 예후 설명과 추적이 조금 달라질 수 있어요. 결과지에 적힌 정확한 조직형을 확인하세요.",
+      "a": "각화형은 현미경에서 암세포가 각질을 만드는 모습이 보이는 조직형이고, 비각화형은 뚜렷한 각질 형성이 없는 조직형이에요. 비각화형은 EBV와 관련되는 경우가 많지만 조직형만으로 내 검사 결과나 치료 반응을 예측하지 않아요. 조직형은 세포의 모양을 분류한 것이고, 병기는 암이 퍼진 범위를 평가한 결과예요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.nasopharyngeal.022",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-npc-ebv-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "npc-seom-ttcc-2025",
+          "npc-csco-guideline",
           "nci-nasopharyngeal"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 23,
       "q": "EBER 검사와 혈액 EBV DNA 검사는 같나요?",
-      "a": "아니에요. EBER 검사는 떼어 낸 종양 조직에서 EBV가 세포 안에 있는지 확인해 진단을 돕는 병리 검사예요. 혈장 EBV DNA 검사는 피 속에 떠다니는 바이러스 DNA 양을 재서, 치료 전 위험도 평가와 치료 후 추적에 참고해요. 둘은 목적이 달라 서로 대신할 수 없어요. 내가 어떤 검사를 받았고 수치가 얼마인지 기록해 두세요.",
+      "a": "아니에요. 조직 EBER 제자리부합검사(EBV-encoded RNA in situ hybridization)는 떼어낸 조직의 세포 안에서 바이러스 RNA 신호를 찾아 진단을 돕는 검사예요. 혈장 EBV DNA 검사는 혈장 속에 떠다니는 DNA 양을 재어 치료 전 평가와 치료 후 추적에 참고해요. 검체와 목적이 다르므로 서로 대신하지 못해요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.nasopharyngeal.023",
-        "version": "20261201-source-v1",
+        "version": "20261207-npc-ebv-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "npc-seom-ttcc-2025",
+          "npc-nci-pdq-canonical",
           "nci-nasopharyngeal",
           "npc-ebv-monitoring-trial"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -605,19 +613,21 @@
     {
       "n": 35,
       "q": "혈액 EBV DNA 수치가 정상인데 조직에서 암이 나올 수 있나요?",
-      "a": "네, 그럴 수 있어요. 혈액 EBV DNA는 일부 환자에게서 낮거나 검출되지 않을 수 있고, 특히 종양이 작거나 EBV와 관련 없는 유형이면 그래요. 그래서 진단은 꼭 조직검사로 해요. 치료 전 수치가 낮으면 치료 후 추적에서 이 검사의 쓸모가 줄 수 있어요. 내 치료 전 수치를 기록해 두고, 추적에 어떻게 쓸지 물어보세요.",
+      "a": "네. 혈장 EBV DNA가 ‘미검출’이면 그 혈장 검체에서 해당 검사법으로 신호를 확인하지 못했다는 뜻이에요. 비인두암을 배제한다는 뜻도, 조직 EBER 음성을 뜻하는 것도 아니에요. 진단에는 의심 부위의 조직검사가 중요하고, 치료 전부터 혈장 DNA가 검출되지 않았다면 추적에 이 검사를 어떻게 활용할지 담당 의료진에게 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.nasopharyngeal.035",
-        "version": "20261201-source-v1",
+        "version": "20261207-npc-ebv-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "npc-nci-pdq-canonical",
+          "npc-seom-ttcc-2025",
           "nci-nasopharyngeal",
           "npc-ebv-cisplatin-2020"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1221,19 +1231,21 @@
     {
       "n": 71,
       "q": "치료 후 EBV DNA가 검출되면 재발이 확실한가요?",
-      "a": "확실하다고 할 수는 없어요. 치료 후 EBV DNA가 다시 검출되거나 오르면 재발 위험이 높다는 중요한 경고 신호지만, 검사 오차나 일시적 변화일 수도 있어요. 보통 다시 검사해 추세를 보고, MRI·PET-CT·내시경으로 재발이 있는지 확인해요. 한 번의 결과로 치료를 바꾸지는 않아요. 재검 일정과 추가 검사 계획을 바로 물어보세요.",
+      "a": "치료 뒤 혈장 EBV DNA가 검출되거나 다시 올라가면 추가 평가에 참고할 수 있지만, 한 번의 결과만으로 재발을 확정하거나 치료를 바꾸지는 않아요. 의료진은 치료 전후의 결과와 채혈 시점, 진찰·내시경·영상 등을 함께 살펴보고 필요하면 재검이나 추가 평가를 정해요. 결과가 새로 나왔다면 담당 진료팀과 다음 확인 계획을 상의하세요.",
       "category": "followup",
       "review": {
         "id": "faq.nasopharyngeal.071",
-        "version": "20261201-source-v1",
+        "version": "20261207-npc-ebv-v1",
         "responsibleRole": "추가 전문분야: 두경부종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "npc-seom-ttcc-2025",
+          "npc-nci-pdq-canonical",
           "nci-nasopharyngeal",
           "npc-ebv-monitoring-trial"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1814,6 +1826,24 @@
       "url": "https://clinicaltrials.gov/study/NCT05628922",
       "checkedAt": "2026-12-01",
       "scope": "유도항암 후 검출되는 EBV DNA는 나쁜 무진행생존과 연관, 실시간 EBV DNA 모니터링의 예후 가치"
+    },
+    "npc-seom-ttcc-2025": {
+      "title": "SEOM·TTCC · 비인두암 진료지침",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13009139/",
+      "checkedAt": "2026-12-07",
+      "scope": "조직형, EBER 및 혈장 EBV DNA"
+    },
+    "npc-nci-pdq-canonical": {
+      "title": "NCI · 비인두암 진료 PDQ",
+      "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/nasopharyngeal-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "조직 확진, 혈장 EBV DNA의 활용과 한계"
+    },
+    "npc-csco-guideline": {
+      "title": "CSCO · 비인두암 진료지침",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8626602/",
+      "checkedAt": "2026-12-07",
+      "scope": "비인두암 조직형과 혈청 항체·혈장 DNA의 구분"
     }
   },
   "questionsForVisit": [

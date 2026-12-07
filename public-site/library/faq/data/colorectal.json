@@ -140,18 +140,20 @@
     {
       "n": 9,
       "q": "대장암 수술, 어떤 방법들이 있을까요?",
-      "a": "결장암은 대개 암이 있는 결장 부위와 주변 림프절을 함께 떼는 수술을 하고, 복강경·로봇 수술도 많이 해요. 직장암은 괄약근을 살리는 수술, 항문까지 떼고 영구 장루를 만드는 수술, 일부 조기암의 국소절제 등이 있어요. 아주 이른 암은 내시경 절제로 끝나기도 해요. 내 수술 방법과 장루 가능성을 수술 전에 들어 두세요.",
+      "a": "결장암과 직장암은 위치가 달라 수술 범위가 다를 수 있어요. 직장암에서는 직장과 그 주변의 직장간막을 정해진 수술층을 따라 떼는 전직장간막절제술(total mesorectal excision, TME)을 하기도 해요. TME라는 이름만으로 항문 절제나 영구 장루가 결정되는 것은 아니에요. 병변 위치와 수술 방법에 따라 항문 보존과 장루 필요성을 따로 설명받으세요.",
       "review": {
         "id": "faq.colorectal.009",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-crc-path-v1",
         "responsibleRole": "S04",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "crc-nci-colon-pdq",
+          "crc-nci-rectal-pdq",
           "colorectal-kncc-treatment",
           "colorectal-nci-colon"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -989,34 +991,38 @@
     {
       "n": 61,
       "q": "대장암 병기 결정, TNM과 위험군을 어떻게 이해해야 할까요?",
-      "a": "TNM은 암이 장벽을 얼마나 깊이 뚫었는지(T), 림프절 전이(N), 다른 장기 전이(M)로 병기를 정하는 방법이에요. 이를 묶어 1~4기로 나누고, 같은 병기 안에서도 T4·N2, 림프관 침범 같은 항목이 있으면 고위험으로 봐요. 수술 전 임상 병기와 수술 후 병리 병기가 다를 수 있어요. 내 T·N·M과 위험 요인을 물어보세요.",
+      "a": "TNM은 원발 종양 범위(T), 영역 림프절과 주변 종양 침착물(N), 원격 전이(M)를 구분해요. 보고서의 ‘검사한 림프절 수’와 ‘전이가 확인된 림프절 수’는 다른 숫자예요. 림프절 전이가 확인되지 않아도 장 주변에 종양 침착물(tumor deposits)이 있으면 N1c로 분류할 수 있어요. N1c 자체가 먼 장기 전이나 최종 병기를 뜻하지는 않아요.",
       "review": {
         "id": "faq.colorectal.061",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-crc-path-v1",
         "responsibleRole": "S04",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "crc-cap-resection-44",
+          "crc-nci-colon-pdq",
           "colorectal-nci-colon-hp",
           "colorectal-nci-colon"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
       "n": 62,
       "q": "대장암 병리보고서에서 꼭 봐야 할 항목은 무엇일까요?",
-      "a": "조직형(선암·점액선암·반지세포암)과 분화도, 장벽 침범 깊이(T), 검사한 림프절 수와 전이 개수(N), 절제면에 암이 없는지, 림프관·혈관·신경 침범, 종양 출아(budding), MMR/MSI 결과를 보세요. 이 항목들이 병기와 보조항암 여부를 정해요. 모르는 용어는 표시해 두었다가 진료실에서 그대로 질문하세요.",
+      "a": "병리보고서에서는 조직형, 장벽 침범 깊이, 검사한 림프절 수와 전이 개수, 절제연을 먼저 확인하세요. 장의 양 끝인 근위·원위 절제연과, 직장 옆쪽 경계인 원주 절제연(CRM)은 위치가 달라요. 종양 출아는 암의 침범 가장자리에 작은 세포 집단이 보이는 소견이고, 장벽 밖 정맥 침범(EMVI)은 장벽 근육층 바깥 정맥에서 암세포가 보이는 소견이에요. 이런 항목은 종양 침착물이나 원격 전이와 구분해 기록해요.",
       "review": {
         "id": "faq.colorectal.062",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-crc-path-v1",
         "responsibleRole": "S04",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "crc-cap-resection-44",
+          "crc-nci-rectal-pdq",
           "colorectal-nci-colon-hp"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -1054,18 +1060,21 @@
     {
       "n": 65,
       "q": "대장암 치료 순서, 수술·항암·방사선 중 무엇을 먼저 할까요?",
-      "a": "결장암은 대개 수술을 먼저 하고, 3기나 고위험 2기는 이후 보조항암을 해요. 국소진행 직장암은 항암·방사선을 수술 전에 먼저 하는 경우가 많고, 요즘은 전체 선행치료(TNT)도 많이 해요. dMMR이면 수술 전 면역치료가 논의되기도 하지만 아직 근거가 쌓이는 단계이고 국내 허가·급여 밖일 수 있어요. 순서는 위치·병기·MMR 결과로 정해지니 \"왜 이 순서인가요?\"를 물어보세요.",
+      "a": "결장암과 직장암의 치료 순서는 위치와 병기, 검사 결과, 몸 상태에 따라 달라요. 일부 직장암에서는 수술 전 치료를 먼저 하고, 수술 검체가 있으면 치료 후 암의 범위를 ypTNM으로 기록해요. 병리의 치료 반응 등급(TRG)은 선행치료 뒤 암이 얼마나 남았는지를 평가하며, ypTNM이나 처음 진단 때의 임상 병기와는 다른 정보예요. 어느 시점의 결과인지와 내 치료 순서를 함께 설명받으세요.",
       "review": {
         "id": "faq.colorectal.065",
-        "version": "20261106-source-fix-v1",
+        "version": "20261207-crc-path-v1",
         "responsibleRole": "S04",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "crc-cap-resection-44",
+          "crc-nci-rectal-pdq",
+          "crc-nci-colon-pdq",
           "colorectal-nci-rectal-hp",
           "colorectal-nci-colon"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
     },
     {
@@ -2102,6 +2111,27 @@
       "url": "https://training.seer.cancer.gov/colorectal/cancer-evaluation/genomic-testing.html",
       "checkedAt": "2026-12-07",
       "scope": "대장암의 KRAS·NRAS·BRAF와 MSI 검사"
+    },
+    "crc-nci-colon-pdq": {
+      "title": "NCI · 결장암 병기와 치료",
+      "url": "https://www.cancer.gov/types/colorectal/hp/colon-treatment-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "crc-nci-rectal-pdq": {
+      "title": "NCI · 직장암 병기와 치료",
+      "url": "https://www.cancer.gov/types/colorectal/hp/rectal-treatment-pdq",
+      "organization": "미국 국립암연구소",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
+    },
+    "crc-cap-resection-44": {
+      "title": "CAP · 결장·직장암 절제 검체 병리 기준",
+      "url": "https://documents.cap.org/protocols/ColoRectal_4.4.0.1.REL_CAPCP.pdf",
+      "organization": "미국병리학회",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-source"
     }
   },
   "editorialApproval": {
