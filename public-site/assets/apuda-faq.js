@@ -7,10 +7,12 @@
   var fromFamily = entrySources.length === 1 && entrySources[0] === 'family';
   var familyNav = document.getElementById('faq-family-return');
   if (familyNav && fromFamily) familyNav.hidden = false;
-  var requested = params.get('cancer');
+  var cancerParams = params.getAll('cancer');
+  var ambiguousCancer = cancerParams.length > 1;
+  var requested = cancerParams.length === 1 ? cancerParams[0] : null;
   var hasQuestionLink = /^#q\d+$/.test(location.hash);
-  var missingSharedCancer = hasQuestionLink && requested === null;
-  var chooseCancer = requested === null && (fromFamily || missingSharedCancer);
+  var missingSharedCancer = hasQuestionLink && cancerParams.length === 0;
+  var chooseCancer = ambiguousCancer || (requested === null && (fromFamily || missingSharedCancer));
   var book = chooseCancer ? null : (catalog && catalog.get(requested == null ? 'breast' : requested));
   function cancerQuery(slug) {
     return '?cancer=' + encodeURIComponent(slug) + (fromFamily ? '&from=family' : '');
@@ -239,7 +241,7 @@
   chooser.addEventListener('change', function () { if (catalog.get(chooser.value)) location.href = cancerQuery(chooser.value); });
   if (!book || !book.hasFaq) {
     document.getElementById('title').textContent = chooseCancer ? '암종별 FAQ' : '암종을 확인해 주세요';
-    document.getElementById('lead').textContent = chooseCancer ? (missingSharedCancer ? '공유 링크에 암종이 없어요. 암종을 선택한 뒤 질문을 다시 찾아주세요.' : '암종을 고르면 해당 질문과 답변을 볼 수 있어요.') : '요청한 암종의 FAQ를 찾을 수 없습니다. 위 목록에서 알맞은 암종을 선택하세요.';
+    document.getElementById('lead').textContent = ambiguousCancer ? '공유 링크에 암종이 여러 번 지정돼 있어요. 아래에서 원하는 암종을 하나 선택해 주세요.' : chooseCancer ? (missingSharedCancer ? '공유 링크에 암종이 없어요. 암종을 선택한 뒤 질문을 다시 찾아주세요.' : '암종을 고르면 해당 질문과 답변을 볼 수 있어요.') : '요청한 암종의 FAQ를 찾을 수 없습니다. 위 목록에서 알맞은 암종을 선택하세요.';
     document.getElementById('edition').textContent = '암종 선택 필요';
     document.getElementById('tools').hidden = true;
     root.innerHTML = '<div class="empty">위 목록에서 진단받은 암종을 선택해 주세요.</div>';

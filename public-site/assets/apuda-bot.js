@@ -318,10 +318,15 @@ function msiContextReply(t){
 function egfrContextReply(t){
  var raw=t.normalize('NFKC').trim().replace(/^용어(?:\s+|\s*[:：]\s*)/,'');
  var clean=raw.replace(/^(?:(?:검사\s*)?결과지에\s*(?:적힌|나온)|진료실에서\s*들은)\s*/,'');
+ // Preserve the explicitly typed eGFR spelling before lowering case.
+ clean=clean.replace(/^((?:비소세포)?폐암)\s*(?:검사\s*)?결과지에\s*(?:적힌|나온)\s*/,'$1 ');
+ var lungContext=/^(?:비소세포)?폐암\s*EGFR\b/i.test(clean);
+ var eGFRInLung=/^(?:비소세포)?폐암\s*eGFR\b/.test(clean);
  var literal=norm(clean).replace(/[?？!.。]+$/g,'').replace(/[-‐‑–−]/g,'');
  var k=glossaryQuestionKey(clean).replace(/[-‐‑–−]/g,'');
- var keys={"폐암egfr":"gene","폐암egfr변이":"gene","비소세포폐암egfr검사":"gene","암유전자egfr":"gene","egfr유전자검사":"gene","혈액검사egfr":"kidney","콩팥egfr":"kidney","신장기능egfr":"kidney","egfr여과율":"kidney","추정사구체여과율검사":"kidney","폐암egfr엑손19결실":"ex19","egfr19번엑손결실":"ex19","폐암egfr엑손20삽입":"ex20","egfr20번엑손삽입":"ex20","폐암egfrl858r":"l858","폐암egfrt790m":"t790","egfr":"compare","egfr검사":"compare","이지에프알":"compare","이쥐에프알":"compare","egfr와egfr차이":"compare","egfr과egfr차이":"compare","egfr/egfr":"compare","egfr변이":"gene","표피성장인자수용체":"gene","epidermalgrowthfactorreceptor":"gene","egfr수치":"kidney","egfr혈액검사":"kidney","사구체여과율":"kidney","추정사구체여과율":"kidney","egfr검사수치":"kidney","estimatedglomerularfiltrationrate":"kidney","콩팥여과율":"kidney","egfrexon19deletion":"ex19","egfr엑손19결실":"ex19","egfrex19del":"ex19","egfrexon20insertion":"ex20","egfr엑손20삽입":"ex20","egfrex20ins":"ex20","egfr엑손20삽입변이":"ex20","egfr엑손20":"ex20Check","egfrexon20":"ex20Check","egfr20번엑손":"ex20Check","egfrl858r":"l858","l858r":"l858","egfrt790m":"t790","t790m":"t790","egfr엑손20t790m":"t790"};
+ var keys={"폐암egfr":"gene","폐암egfr검사":"gene","비소세포폐암egfr":"gene","폐암egfr엑손20":"ex20Check","폐암egfrexon20":"ex20Check","폐암egfr변이":"gene","비소세포폐암egfr검사":"gene","암유전자egfr":"gene","egfr유전자검사":"gene","혈액검사egfr":"kidney","콩팥egfr":"kidney","신장기능egfr":"kidney","egfr여과율":"kidney","추정사구체여과율검사":"kidney","폐암egfr엑손19결실":"ex19","egfr19번엑손결실":"ex19","폐암egfr엑손20삽입":"ex20","egfr20번엑손삽입":"ex20","폐암egfrl858r":"l858","폐암egfrt790m":"t790","egfr":"compare","egfr검사":"compare","이지에프알":"compare","이쥐에프알":"compare","egfr와egfr차이":"compare","egfr과egfr차이":"compare","egfr/egfr":"compare","egfr변이":"gene","표피성장인자수용체":"gene","epidermalgrowthfactorreceptor":"gene","egfr수치":"kidney","egfr혈액검사":"kidney","사구체여과율":"kidney","추정사구체여과율":"kidney","egfr검사수치":"kidney","estimatedglomerularfiltrationrate":"kidney","콩팥여과율":"kidney","egfrexon19deletion":"ex19","egfr엑손19결실":"ex19","egfrex19del":"ex19","egfrexon20insertion":"ex20","egfr엑손20삽입":"ex20","egfrex20ins":"ex20","egfr엑손20삽입변이":"ex20","egfr엑손20":"ex20Check","egfrexon20":"ex20Check","egfr20번엑손":"ex20Check","egfrl858r":"l858","l858r":"l858","egfrt790m":"t790","t790m":"t790","egfr엑손20t790m":"t790"};
  var tag=/^eGFR(?:\s*(?:검사|뜻|가\s*뭐예요|는\s*무슨\s*뜻인가요|가\s*무슨\s*뜻인가요))?[?？!.。]*$/.test(clean)?'kidney':Object.prototype.hasOwnProperty.call(keys,literal)?keys[literal]:Object.prototype.hasOwnProperty.call(keys,k)?keys[k]:null;
+ if(eGFRInLung&&tag&&tag!=='kidney')tag='compare';
  if(!tag)return null;
  var rows={
   compare:['EGFR과 eGFR, 어느 검사인가요?','암 조직·유전자 보고서의 EGFR과 콩팥 기능을 보는 혈액검사 eGFR은 달라요. 검사 종류를 골라 주세요.',[['egfr-gene','EGFR · 암 유전자·단백질'],['egfr-kidney','eGFR · 콩팥 여과 기능']]],
@@ -333,7 +338,11 @@ function egfrContextReply(t){
   l858:['EGFR L858R','EGFR 단백질의 858번째 아미노산이 바뀌는 변이예요.',[['egfr-l858r','L858R 설명']]],
   t790:['EGFR T790M','EGFR 단백질의 790번째 아미노산이 바뀌는 변이예요. 엑손 20 삽입과는 달라요.',[['egfr-t790m','T790M 설명']]]
  };
- var row=rows[tag];return [{h:'<b>'+esc(row[0])+'</b><p>'+esc(row[1])+'</p><div class="links">'+row[2].map(function(r,i){return link(r[0][0]==='/'?r[0]:'/library/terms/#'+r[0],r[1],i===0&&tag!=='compare'&&tag!=='ex20Check')}).join('')+'</div>'}];
+ var row=rows[tag];
+ if(lungContext&&/^(?:ex19|ex20|ex20Check|l858|t790)$/.test(tag)){
+   row=[row[0],row[1],row[2].concat([['/library/faq/lung/stage-pathology/#q70','폐암 검사 결과지 FAQ']])];
+ }
+ return [{h:'<b>'+esc(row[0])+'</b><p>'+esc(row[1])+'</p><div class="links">'+row[2].map(function(r,i){return link(r[0][0]==='/'?r[0]:'/library/terms/#'+r[0],r[1],i===0&&tag!=='compare'&&tag!=='ex20Check')}).join('')+'</div>'}];
 }
 
 function brcaContextReply(t){
@@ -504,6 +513,13 @@ function krasContextReply(t){
  var k=glossaryQuestionKey(clean).replace(/[-‐‑–−]/g,'');
  var keys={"kras":"base","케이라스":"base","k라스":"base","크라스":"base","kras변이":"base","kras검사":"base","krasg12c":"c","k라스g12c":"c","케이라스g12c":"c","g12c":"c","p.gly12cys":"c","krasg12c변이":"c","케이라스지십이씨":"c","krasg12d":"d","k라스g12d":"d","케이라스g12d":"d","g12d":"d","p.gly12asp":"d","krasg12d변이":"d","krasprotooncogenep.gly12aspsubstitution":"d","폐암krasg12c":"lung","대장암krasg12c":"colon","췌장암krasg12d":"pancreas","ras야생형":"wild","대장암ras야생형":"wild","대장암krasnras야생형":"wild","raswildtype":"wild","krasg12c와g12d차이":"compare","krasg12c/g12d":"compare","g12cvsg12d":"compare","g12c와g12d차이":"compare"};
  var tag=Object.prototype.hasOwnProperty.call(keys,literal)?keys[literal]:Object.prototype.hasOwnProperty.call(keys,k)?keys[k]:null;
+ if(!tag){
+   var contextual=literal.match(/^(폐암|대장암|췌장암)(?:에서)?kras(g12c|g12d)(?:변이|결과|검사)?$/);
+   if(contextual){
+     var pair=contextual[1]+contextual[2];
+     tag=({'폐암g12c':'lung','대장암g12c':'colon','췌장암g12d':'pancreas'})[pair]||null;
+   }
+ }
  if(!tag)return null;
  var rows={
  base:['KRAS, 변이의 전체 이름을 확인하세요','같은 유전자에도 G12C와 G12D처럼 서로 다른 변화가 있어요. 결과지의 구체적인 표기와 암종을 함께 봐요.',[['kras','KRAS 뜻'],['kras-g12-compare','G12C·G12D 비교']]],
