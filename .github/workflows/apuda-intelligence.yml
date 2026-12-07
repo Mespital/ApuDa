@@ -41,6 +41,7 @@ jobs:
           node tools/apuda-seo-dashboard.mjs "$RUNNER_TEMP/apuda-audit" "$(git rev-parse HEAD)" > "$RUNNER_TEMP/apuda-audit/dashboard.html"
           node tools/apuda-seo-search-performance.mjs > "$RUNNER_TEMP/apuda-audit/search-performance-unmeasured.json"
           node tools/apuda-seo-question-inventory.mjs > "$RUNNER_TEMP/apuda-audit/question-inventory.json"
+          node tools/apuda-seo-video-candidate.mjs --out-dir "$RUNNER_TEMP/apuda-audit/video-candidate"
       - name: Report evidence and measured scope
         if: always()
         run: |
@@ -63,5 +64,6 @@ jobs:
           path: |
             ${{ runner.temp }}/apuda-audit/*.json
             ${{ runner.temp }}/apuda-audit/dashboard.html
+            ${{ runner.temp }}/apuda-audit/video-candidate/*
           if-no-files-found: warn
           retention-days: 7
