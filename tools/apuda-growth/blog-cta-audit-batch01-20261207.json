@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-07",
+  "sourceMapBlob": "57254900d1124eb3ef03253a88aab370a4c58b04",
+  "scope": "18 of 82 candidate post IDs; exact source read; only CTA candidate, no medical changes or publication; live verification pending",
+  "rows": [
+    {
+      "postId": 755,
+      "title": "갑상선암 치료 후 궁금해요: 저칼슘혈증, 운동, 식사 관리",
+      "slug": "thyroid",
+      "modified": "2026-12-06T21:10:03",
+      "faq": "https://apuda.app/library/faq/thyroid/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 갑상선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/thyroid/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_755"
+    },
+    {
+      "postId": 691,
+      "title": "위암 치료 후 덤핑증후군·운동·식사 관리 가이드",
+      "slug": "stomach",
+      "modified": "2026-12-06T18:10:02",
+      "faq": "https://apuda.app/library/faq/stomach/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 위암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/stomach/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_691"
+    },
+    {
+      "postId": 625,
+      "title": "전립선암 치료 후 요실금과 운동·식사 관리법",
+      "slug": "prostate",
+      "modified": "2026-12-06T15:10:03",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_625"
+    },
+    {
+      "postId": 561,
+      "title": "췌장암 치료 후 소화와 식사, 운동 관리법",
+      "slug": "pancreas",
+      "modified": "2026-12-06T13:13:35",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_561"
+    },
+    {
+      "postId": 497,
+      "title": "림프종 치료 후 감염·운동·식사 관리 요점",
+      "slug": "lymphoma",
+      "modified": "2026-12-06T13:19:28",
+      "faq": "https://apuda.app/library/faq/lymphoma/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 림프종 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lymphoma/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_497"
+    },
+    {
+      "postId": 439,
+      "title": "폐암 치료 후 숨 가쁨과 호흡 곤란 관리하는 법",
+      "slug": "lung",
+      "modified": "2026-12-06T08:08:49",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_439"
+    },
+    {
+      "postId": 391,
+      "title": "간암 치료 후 복수와 운동, 식사 관리법",
+      "slug": "liver",
+      "modified": "2026-12-06T08:08:57",
+      "faq": "https://apuda.app/library/faq/liver/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 간암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/liver/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_391"
+    },
+    {
+      "postId": 327,
+      "title": "신장암 치료 후 신기능 관리와 식사·운동 가이드",
+      "slug": "kidney",
+      "modified": "2026-12-06T08:08:53",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_327"
+    },
+    {
+      "postId": 267,
+      "title": "자궁내막암 치료 후 림프부종·운동·식사 관리 요점",
+      "slug": "endometrial",
+      "modified": "2026-12-06T08:08:45",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_267"
+    },
+    {
+      "postId": 221,
+      "title": "대장암 수술 후 배변·운동·식사 관리 방법",
+      "slug": "colorectal",
+      "modified": "2026-12-06T08:06:58",
+      "faq": "https://apuda.app/library/faq/colorectal/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 대장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/colorectal/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_221"
+    },
+    {
+      "postId": 165,
+      "title": "자궁경부암 치료 후 관리팁",
+      "slug": "cervical",
+      "modified": "2026-12-06T08:07:37",
+      "faq": "https://apuda.app/library/faq/cervical/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁경부암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/cervical/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_165"
+    },
+    {
+      "postId": 109,
+      "title": "유방암 치료 후 관리법: 림프부종, 운동, 식사 가이드",
+      "slug": "breast",
+      "modified": "2026-12-06T08:08:19",
+      "faq": "https://apuda.app/library/faq/breast/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 유방암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/breast/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_109"
+    },
+    {
+      "postId": 45,
+      "title": "담도암·담낭암 치료 후 황달과 운동, 식사 관리 안내",
+      "slug": "biliary",
+      "modified": "2026-12-06T08:08:14",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_45"
+    },
+    {
+      "postId": 753,
+      "title": "갑상선암 수술 후 관리: 호르몬제, 추적검사, 재발 신호",
+      "slug": "thyroid",
+      "modified": "2026-12-06T08:07:32",
+      "faq": "https://apuda.app/library/faq/thyroid/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 갑상선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/thyroid/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_753"
+    },
+    {
+      "postId": 689,
+      "title": "위암 치료 후 관리·검진·재발 신호 안내",
+      "slug": "stomach",
+      "modified": "2026-12-06T08:08:10",
+      "faq": "https://apuda.app/library/faq/stomach/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 위암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/stomach/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_689"
+    },
+    {
+      "postId": 623,
+      "title": "전립선암 유지치료와 PSA 검사, 재발 신호 확인법",
+      "slug": "prostate",
+      "modified": "2026-12-05T09:57:48",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_623"
+    },
+    {
+      "postId": 559,
+      "title": "췌장암 치료 후 유지치료와 정기검진 및 재발 신호",
+      "slug": "pancreas",
+      "modified": "2026-12-06T08:08:24",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_559"
+    },
+    {
+      "postId": 437,
+      "title": "폐암 치료 후 유지치료와 정기검진이 중요한 이유",
+      "slug": "lung",
+      "modified": "2026-12-05T09:58:24",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_437"
+    }
+  ]
+}
