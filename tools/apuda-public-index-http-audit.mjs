@@ -22,6 +22,7 @@ const report={checkedAt:new Date().toISOString(),scope:'public HTTP responses on
 
 // Distinguish observed HTTP health from search engine indexing and avoid
 // false positives for intentionally excluded, legacy, or proxied pages.
+const normalizedUrl=value=>{try{return new URL(value).href;}catch{return null;}};
 const validation=results.map(entry=>{
  const issues=[];
  if(entry.error){issues.push('request_error');return {url:entry.url,category:entry.category,issues};}
@@ -34,11 +35,11 @@ const validation=results.map(entry=>{
  if(['content','service'].includes(entry.category)&&entry.status===200){
   if(entry.altMissing>0)issues.push('static_img_missing_alt');
   if(!entry.title?.trim())issues.push('missing_title');
-  if(entry.category==='content'&&entry.url.includes('/library/first30/books/')&&/\\.html$/.test(entry.url)){
+  if(entry.category==='content'&&entry.url.includes('/library/first30/books/')&&/\.html$/.test(entry.url)){
    // The sitemap and build-seo generator intentionally select the extensionless URL.
-   const expected=entry.url.replace(/\\.html$/,'');
-   if(entry.canonical!==expected)issues.push('book_canonical_mismatch');
-  }else if(entry.category==='content'&&entry.canonical!==entry.finalUrl){
+   const expected=entry.url.replace(/\.html$/,'');
+   if(normalizedUrl(entry.canonical)!==normalizedUrl(expected))issues.push('book_canonical_mismatch');
+  }else if(entry.category==='content'&&normalizedUrl(entry.canonical)!==normalizedUrl(entry.finalUrl)){
    issues.push('content_canonical_mismatch');
   }
   const rawRobots=[...entry.robots,entry.xRobotsTag||''].join(' ').toLowerCase();
@@ -52,4 +53,5 @@ const summary={checked:results.length,byStatus:Object.fromEntries([...new Set(re
  {url:'http://www.apuda.app/',reason:'valid two-hop 301 chain; optional optimization, not blocking'}
 ],indexingVerified:false};
 console.log('APUDA_HTTP_AUDIT_VALIDATION '+JSON.stringify(summary));
+await writeFile(process.argv[2],JSON.stringify({...report,validation:summary},null,2));
 if(strict&&summary.failed.length)process.exitCode=1;
