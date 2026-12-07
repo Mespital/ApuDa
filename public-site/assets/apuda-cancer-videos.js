@@ -162,6 +162,22 @@
       {"name": "급성림프모구백혈병(ALL) 08편", "id": "EYnJAQtgw6o", "short": true, "externalOnly": true},
       {"name": "급성림프모구백혈병(ALL) 09편", "id": "udtEAQP2Uzk", "short": true, "externalOnly": true},
       {"name": "급성림프모구백혈병(ALL) 10편", "id": "QHcd9BB8bZg", "short": true, "externalOnly": true}
+    ],
+    cml: [
+      {"name":"만성골수성백혈병(CML) 치료의 결정","id":"PCScJoH06H4","externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 01편","id":"i1nvnXXQf1I","short":true,"externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 02편","id":"8DIxG0I1ZeE","short":true,"externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 03편","id":"IeKCCGAz1O0","short":true,"externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 04편","id":"mXhGEGuQ3f8","short":true,"externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 05편","id":"qNbEJqAuvRs","short":true,"externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 06편","id":"xxxwYasLKeQ","short":true,"externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 07편","id":"-nTaTg6hADY","short":true,"externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 08편","id":"5lLg22E85OA","short":true,"externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 09편","id":"avPgoecWEeE","short":true,"externalOnly":true},
+      {"name":"만성골수성백혈병(CML) 10편","id":"NX5qT0FCFSU","short":true,"externalOnly":true}
+    ],
+    hodgkin: [
+      {"name":"호지킨림프종(HL) 01편","id":"QeLf-36LHaA","short":true,"externalOnly":true}
     ]
   };
   Object.keys(catalog).forEach(function (slug) {
@@ -190,7 +206,7 @@
       return '<div class="apuda-video-list">'+videos.map(function(video){return '<a class="apuda-video-link" href="/watch/?cancer='+slug+'&amp;v='+video.id+'" data-apuda-video="'+slug+'" data-video-id="'+video.id+'" aria-haspopup="dialog" aria-label="'+esc(video.name)+' 영상과 자료 팝업 열기"><span class="apuda-video-play">'+play+'</span><span class="apuda-video-copy"><b>'+esc(video.name)+(video.short?'':' 영상 보기')+'</b><small>'+(video.externalOnly?'YouTube에서 시청 · 책자 · FAQ':'이 창에서 영상 · 책자 · FAQ')+'</small></span><span class="apuda-video-external" aria-hidden="true">▶</span></a>';}).join('')+'</div>';
     }
     var full=list.filter(function(video){return !video.short;}), short=list.filter(function(video){return video.short;});
-    return '<section class="apuda-videos" aria-label="'+esc(list[0].name)+' 유튜브 영상"><div class="apuda-videos-head"><span class="apuda-video-eyebrow">영상으로 이해하기</span><h'+heading+'>ApuDa 암종별 영상</h'+heading+'></div>'+links(full)+(short.length?'<details class="apuda-video-episodes"><summary>짧은 영상 '+short.length+'편 보기</summary>'+links(short)+'</details>':'')+'<p class="apuda-video-note">'+(slug==='biliary'?'담도암 자료와 함께 볼 수 있는 담관암 영상입니다. ':'')+'영상과 함께 같은 암종의 자료를 확인하세요.</p></section>';
+    return '<section class="apuda-videos" aria-label="'+esc(list[0].name)+' 유튜브 영상"><div class="apuda-videos-head"><span class="apuda-video-eyebrow">영상으로 이해하기</span><h'+heading+'>ApuDa 암종별 영상</h'+heading+'></div>'+links(full)+(short.length?(full.length?'<details class="apuda-video-episodes"><summary>짧은 영상 '+short.length+'편 보기</summary>'+links(short)+'</details>':links(short)):'')+'<p class="apuda-video-note">'+(slug==='biliary'?'담도암 자료와 함께 볼 수 있는 담관암 영상입니다. ':'')+'영상과 함께 같은 암종의 자료를 확인하세요.</p></section>';
   }
   global.ApuDaCancerVideos = Object.freeze({ catalog: catalog, normalize: normalize, items: items, html: html });
 })(window);
