@@ -34,7 +34,18 @@
     "publicUrl": "https://www.instagram.com/p/DgoT9cbm0kG/",
     "publishedScheduledFor": "2026-12-07T11:03:00+09:00",
     "duplicateManualRecord": 457055590,
-    "analyticsStatus": "pending verification"
+    "analyticsStatus": "reported_partial_day",
+    "analytics": {
+      "windowStart": "2026-12-07",
+      "windowEnd": "2026-12-07",
+      "organicReach": 15,
+      "organicViews": 28,
+      "organicLikes": 0,
+      "organicComments": 0,
+      "organicSaves": 0,
+      "organicShares": null,
+      "source": "Metricool IGPO06/14/28/13/08/15/27; same public URL"
+    }
   },
   "googleOverview": {
     "clicks": 50,
