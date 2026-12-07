@@ -1,0 +1,64 @@
+// Candidate-only generator. Never writes public-site or deploys.
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=p=>readFile(join(root,p),'utf8');
+const blob=s=>createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
+const paths={catalog:'public-site/assets/apuda-cancer-videos.js',dialog:'public-site/assets/apuda-video-dialog.js',guides:'public-site/assets/apuda-first30-catalog.js',evidence:'tools/apuda-growth/youtube-catalog-reconciliation-20261207.json'};
+const expected={catalog:'810707ee12a3661ce96268f969e394ebc40aefd8',dialog:'0dee9fdc86cd33cb3039ba8186bbe6d2af2ae620',guides:'daa2e7a420b778bda8f4f5b2929b5394f132b7d8'};
+const input=Object.fromEntries(await Promise.all(Object.entries(paths).map(async ([k,p])=>[k,await read(p)])));
+for(const k of Object.keys(expected))assert.equal(blob(input[k]),expected[k],k+' changed; regenerate against latest source');
+const evidence=JSON.parse(input.evidence);
+assert.equal(evidence.catalog.blob,expected.catalog);
+const context={window:{addEventListener(){}},document:{addEventListener(){}}};
+const load=(s,c)=>vm.runInNewContext(s,c,{timeout:1000});
+load(input.catalog,context);load(input.dialog,context);load(input.guides,context);
+const old=context.window.ApuDaCancerVideos.catalog;
+const oldNames=context.window.ApuDaVideoDialog.names;
+const oldIds=new Set(Object.values(old).flat().map(v=>v.id));
+assert.equal(oldIds.size,118);
+const cml=evidence.candidates.filter(v=>v.explicitTitleGroups.length===1&&v.explicitTitleGroups[0]==='cml');
+const ep=v=>Number(v.title.match(/^EP\s*(\d+)/i)?.[1]??0);
+assert.deepEqual(cml.map(ep).sort((a,b)=>a-b),Array.from({length:11},(_,i)=>i));
+const selected=[...cml,...evidence.candidates.filter(v=>['QeLf-36LHaA','nSybzEXOGl4'].includes(v.id))];
+assert.equal(selected.length,13);
+assert.equal(new Set(selected.map(v=>v.id)).size,13);
+for(const v of selected){assert.match(v.id,/^[A-Za-z0-9_-]{11}$/);assert.equal(v.url,'https://www.youtube.com/watch?v='+v.id);assert.ok(!oldIds.has(v.id));}
+const row=(name,v,short)=>({name,id:v.id,...(short?{short:true}:{}),externalOnly:true});
+const cmlRows=cml.sort((a,b)=>ep(a)-ep(b)).map(v=>row(ep(v)?'만성골수성백혈병(CML) '+String(ep(v)).padStart(2,'0')+'편':'만성골수성백혈병(CML) 치료의 결정',v,!!ep(v)));
+const hl=selected.find(v=>v.id==='QeLf-36LHaA'),sa=selected.find(v=>v.id==='nSybzEXOGl4');
+assert.deepEqual(hl.explicitTitleGroups,['hodgkin']);assert.deepEqual(sa.explicitTitleGroups,['sarcoma']);
+const hlRows=[row('호지킨림프종(HL) 01편',hl,true)];
+const replaceOnce=(s,find,repl)=>{assert.equal(s.split(find).length,2,'ambiguous patch anchor');return s.replace(find,repl);};
+const line=v=>'      '+JSON.stringify(v);
+let catalog=replaceOnce(input.catalog,'      {"name": "육종 10편", "id": "sBdIDr_T9xU", "short": true, "externalOnly": true}',line(row('육종 09편 · 골육종과 유잉육종',sa,true))+',\n      {"name": "육종 10편", "id": "sBdIDr_T9xU", "short": true, "externalOnly": true}');
+const group=(slug,list)=>'    '+slug+': [\n'+list.map(line).join(',\n')+'\n    ]';
+catalog=replaceOnce(catalog,'\n  };\n  Object.keys(catalog)',',\n'+group('cml',cmlRows)+',\n'+group('hodgkin',hlRows)+'\n  };\n  Object.keys(catalog)');
+const dialog=replaceOnce(input.dialog,"all:'급성림프모구백혈병(ALL)'};","all:'급성림프모구백혈병(ALL)',cml:'만성골수성백혈병(CML)',hodgkin:'호지킨림프종(HL)'};");
+const next={window:{addEventListener(){}},document:{addEventListener(){}}};
+load(catalog,next);load(dialog,next);load(input.guides,next);
+const api=next.window.ApuDaCancerVideos, names=next.window.ApuDaVideoDialog.names;
+const newIds=Object.values(api.catalog).flat().map(v=>v.id);
+assert.equal(newIds.length,131);assert.equal(new Set(newIds).size,131);
+for(const [slug,list] of Object.entries(old))assert.equal(JSON.stringify(api.catalog[slug].filter(v=>oldIds.has(v.id))),JSON.stringify(list),'legacy data changed: '+slug);
+for(const [slug,name] of Object.entries(oldNames))assert.equal(names[slug],name);
+assert.equal(api.items('cml').length,11);assert.equal(api.items('cml')[0].id,'PCScJoH06H4');
+assert.equal(api.items('hodgkin')[0].id,'QeLf-36LHaA');
+assert.equal(api.items('sarcoma').at(-2).id,'nSybzEXOGl4');
+for(const slug of ['cml','hodgkin','sarcoma']){
+  assert.ok(names[slug]);
+  const guide=next.window.ApuDaFirst30Catalog.get(slug);
+  assert.ok(guide?.hasFaq&&guide.faqCount===100);
+  const faq=JSON.parse(await read('public-site/library/faq/data/'+slug+'.json'));
+  assert.equal(faq.slug,slug);assert.equal(faq.items.length,100);
+  for(const v of api.items(slug))assert.ok(api.html(slug).includes('cancer='+slug+'&amp;v='+v.id));
+}
+for(const v of selected){const match=Object.values(api.catalog).flat().find(x=>x.id===v.id);assert.ok(match?.externalOnly);}
+const summary={status:'candidate_only_not_deployed',originalVideoCount:118,candidateVideoCount:131,added:13,originalGroups:Object.keys(old).length,candidateGroups:Object.keys(api.catalog).length,sourceBlobs:expected,checks:['source blob identity','exact evidence IDs','episode order','no duplicate IDs','all prior catalog rows preserved','dialog names preserved','guide and FAQ records exist','generated watch links','external-only playback'],limitations:['Video content, privacy, duration, and live playback not independently verified; short flag follows EP title convention only','Sarcoma scope is broader than soft tissue sarcoma; verify clinical resource fit before release','No live site edits; verify static HTML links and cache versioning in release batch','No vaccine mapping into cancer groups','Candidate files cannot be released without separate validation']};
+const args=process.argv.slice(2);
+if(args[0]==='--out-dir'&&args.length===2){const dir=resolve(args[1]);assert.ok(!dir.startsWith(resolve(root)),'output must be outside repository');await mkdir(dir,{recursive:true});await writeFile(join(dir,'apuda-cancer-videos.js'),catalog);await writeFile(join(dir,'apuda-video-dialog.js'),dialog);await writeFile(join(dir,'summary.json'),JSON.stringify(summary,null,2)+'\n');}else assert.deepEqual(args,['--self-test']);
+console.log(JSON.stringify(summary,null,2));
