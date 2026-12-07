@@ -4,13 +4,14 @@ on:
     paths:
       - 'public-site/**'
       - 'tools/apuda-video290-seo-check.mjs'
+      - 'tools/apuda-public-index-http-audit.mjs'
       - '.github/workflows/apuda-video290-seo.yml'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,8 +26,12 @@ jobs:
           node --check public-site/assets/apuda-video-dialog.js
           node tools/apuda-video290-seo-check.mjs > "$RUNNER_TEMP/video290-seo.json"
           cat "$RUNNER_TEMP/video290-seo.json"
+      - name: Audit public HTTP responses (read only)
+        run: node tools/apuda-public-index-http-audit.mjs "$RUNNER_TEMP/public-index-http.json"
       - uses: actions/upload-artifact@v4
         with:
           name: apuda-video290-seo
-          path: ${{ runner.temp }}/video290-seo.json
+          path: |
+            ${{ runner.temp }}/video290-seo.json
+            ${{ runner.temp }}/public-index-http.json
           retention-days: 7
