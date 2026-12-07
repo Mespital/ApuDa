@@ -26,18 +26,19 @@
   }
   function renderVideoChoices(session, videos, id) {
     session.choices.replaceChildren();
-    if(videos.some(function(v){return v.short;})){
-      var label=el('label','avd-episode-picker','영상 선택');
+    var hasShorts=videos.some(function(v){return v.short;});
+    if(hasShorts||videos.length>5){
+      var picker=el('div','avd-episode-picker'),label=el('label','','영상 선택');
       var select=el('select','avd-episode-select');select.id='avdEpisode';label.htmlFor=select.id;
       [false,true].forEach(function(isShort){
         var list=videos.filter(function(v){return !!v.short===isShort;});if(!list.length)return;
-        var group=el('optgroup');group.label=isShort?'짧은 영상':'통합편·관련 영상';
+        var group=el('optgroup');group.label=isShort?'짧은 영상':(hasShorts?'통합편·관련 영상':'전체 영상');
         list.forEach(function(v){var option=el('option','',v.name);option.value=v.id;group.appendChild(option);});
         select.appendChild(group);
       });
       select.value=id;
       select.addEventListener('change',function(){loadVideo(session.slug,select.value);var next=session.choices.querySelector('select');if(next)next.focus({preventScroll:true});});
-      label.appendChild(select);session.choices.appendChild(label);return;
+      picker.appendChild(label);picker.appendChild(select);session.choices.appendChild(picker);return;
     }
     videos.forEach(function(v){
       var button=el('button','avd-choice',v.name+' 영상');button.type='button';button.setAttribute('aria-pressed',String(v.id===id));
