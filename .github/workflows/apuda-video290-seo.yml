@@ -110,6 +110,21 @@ jobs:
           assert.ok(results.every(r=>r.status===200),'Production HTTP failure');
           assert.ok(results.find(r=>r.path==='/sitemap.xml').sitemap.xml,'Invalid sitemap');
           JS
+      - name: Verify live video catalog and homepage links
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import vm from 'node:vm';
+          const get=async p=>{const r=await fetch('https://apuda.app'+p,{signal:AbortSignal.timeout(30000)});assert.equal(r.status,200,p);return r.text();};
+          const window={};
+          vm.runInNewContext(await get('/assets/apuda-cancer-videos.js'),{window},{timeout:1000});
+          const ids=Object.values(window.ApuDaCancerVideos.catalog).flat().map(x=>x.id);
+          assert.equal(ids.length,290);assert.equal(new Set(ids).size,290);
+          const home=await get('/');
+          assert.ok(home.includes('https://pf.kakao.com/_RihxmX/chat'));
+          assert.ok(home.includes('https://blog.apuda.app/'));
+          console.log('LIVE_CONTENT',JSON.stringify({videos:ids.length,unique:new Set(ids).size,kakao:true,blog:true}));
+          JS
       - uses: actions/upload-artifact@v4
         with:
           name: apuda-video290-seo
