@@ -1,0 +1,402 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-07",
+  "collection_window": {
+    "start": "2026-12-06T09:00:00+09:00",
+    "end": "2026-12-07T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "오유경 식약처장 \"전자 첨부문서, 약사 역할 중요…규제서비스 혁신 가속\"가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 마운자로, 유연약가 협상 결렬 이후 재도전...위험분담제 대안 될까도 주요 변화로 확인됐습니다. 전체적으로는 신약·임상 · 디지털헬스 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "오유경 식약처장 \"전자 첨부문서, 약사 역할 중요…규제서비스 혁신 가속\" - 약사공론",
+      "title": "오유경 식약처장 \"전자 첨부문서, 약사 역할 중요…규제서비스 혁신 가속\"",
+      "category": [
+        "정책",
+        "식약처",
+        "허가"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-07T05:53:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "식품의약품안전처가 의약품 안전관리와 허가·심사 체계 전반에 걸쳐 정책의 현장 체감도를 높이는 데 역량을 집중한다. 전자 첨부문서 제도의 확대 과정에서 약사의 역할",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=550797"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550797"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/550797_454632_332.jpg",
+      "score": 71,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "마운자로, 유연약가 협상 결렬 이후 재도전...위험분담제 대안 될까 - 의학신문",
+      "title": "마운자로, 유연약가 협상 결렬 이후 재도전...위험분담제 대안 될까",
+      "category": [
+        "급여",
+        "약가"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-07T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 릴리의 당뇨병 신약 마운자로(성분명 터제파타이드)가 약가유연계약제를 활용한 첫 약가협상에서 합의에 이르지 못한 가운데, 급여 재",
+        "[의학신문·일간보사=이재원 기자] 릴리의 당뇨병 신약 마운자로(성분명 터제파타이드)가 약가유연계약제를 활용한 첫 약가협상에서 합의에 이르지 못한 가운데, 급여 재도전 과정에서 위험분담제(RSA)가 새로운 대안이 될 수 있을지 주목된다.",
+        "최근 학계와 의료계에서는 마운자로의 당뇨병 치료 적응증 급여 등재 필요성이 강조되는 가운데, 당뇨병과 비만 치료 목적에 따른 가격 및 공급관리 문제를 해결하기 위한 대안으로도 위험분담제가 거론되고 있다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3018158"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018158"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3018158_418965_5454.jpg",
+      "score": 54,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "재생의료 치료기술 \"2030년 허가 3건 목표\" - 약사공론",
+      "title": "재생의료 치료기술 \"2030년 허가 3건 목표\"",
+      "category": [
+        "허가",
+        "투자"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-07T05:50:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "범부처재생의료기술개발사업단이 내년부터 재생의료 치료제 제품화에 착수한다. 임상에서 성과를 낼 가능성이 높은 8개 기관에 임상시험용 시료 생산과 규제 대응, 투자",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "생산·투자 확대는 공급망 안정성과 글로벌 사업 확장, 중장기 생산능력 경쟁과 연결됩니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=550803"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550803"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/550803_454637_1939.jpg",
+      "score": 49,
+      "oncology": null
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "의약품 개발에 쓰이는 AI 모아보니…검증 기준은 과제 - 메디파나뉴스",
+      "title": "의약품 개발에 쓰이는 AI 모아보니…검증 기준은 과제",
+      "category": [
+        "허가",
+        "병원",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-07T06:02:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "신약 후보물질 선별부터 품질보고서 작성까지 의약품 개발 과정에 인공지능(AI)을 활용한 국내 사례가 소개됐다. 다만 AI로 얻은 결과를 허가·심사에 쓰려면 어느 수준까지 검증해야 하는지 불분명하다는 지적이 나왔다. 전하림 전북대학교 약학대학 교수는 4일 서울대학교 치과병원 한화홀에서 열린 '2026 한국",
+        "사진=조해진 기자 신약 후보물질 선별부터 품질보고서 작성까지 의약품 개발 과정에 인공지능(AI)을 활용한 국내 사례가 소개됐다.",
+        "다만 AI로 얻은 결과를 허가·심사에 쓰려면 어느 수준까지 검증해야 하는지 불분명하다는 지적이 나왔다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423462"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423462"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423462_331778_269.jpg",
+      "score": 48,
+      "oncology": null
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "태준제약 '뷰사이트' 허가, 노안 점안제 시장 열린다 - 약사공론",
+      "title": "태준제약 '뷰사이트' 허가, 노안 점안제 시장 열린다",
+      "category": [
+        "허가"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-07T05:53:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "녹내장 점안제의 허가 외 처방으로 시작된 국내 노안 점안제 시장에 정식 적응증을 갖춘 제품이 등장했다. 태준제약이 필로카르핀 1.2% 점안액으로 성인 노안 환자의",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=550820"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550820"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/550820_454654_419.png",
+      "score": 48,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "신약·임상",
+      "count": 5,
+      "change": "5건의 주요 이슈에서 반복적으로 확인",
+      "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+      "examples": [
+        "오유경 식약처장 \"전자 첨부문서, 약사 역할 중요…규제서비스 혁신 가속\"",
+        "마운자로, 유연약가 협상 결렬 이후 재도전...위험분담제 대안 될까"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 4,
+      "change": "4건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "오유경 식약처장 \"전자 첨부문서, 약사 역할 중요…규제서비스 혁신 가속\"",
+        "재생의료 치료기술 \"2030년 허가 3건 목표\""
+      ]
+    },
+    {
+      "title": "정책·급여",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "오유경 식약처장 \"전자 첨부문서, 약사 역할 중요…규제서비스 혁신 가속\"",
+        "마운자로, 유연약가 협상 결렬 이후 재도전...위험분담제 대안 될까"
+      ]
+    },
+    {
+      "title": "공급·유통",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "의약품 공급 안정성과 유통 대응이 현장 리스크로 부각되는 흐름",
+      "examples": [
+        "마운자로, 유연약가 협상 결렬 이후 재도전...위험분담제 대안 될까"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": [
+        {
+          "title": "[데일리팜]혁신형 인증에 걸린 &#039;연 885억 약가 방패&#039;…제약사들 총력전",
+          "published_at": "2026-12-07T06:00:56+09:00",
+          "verified": true,
+          "source_url": "https://www.dailypharm.com/user/news/345326"
+        }
+      ]
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "마운자로, 유연약가 협상 결렬 이후 재도전...위험분담제 대안 될까",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018158"
+        },
+        {
+          "title": "심초음파학회, '중증·침상·시술 중 경식도' 심초음파 3대 수가 개선 촉구",
+          "published_at": "2026-12-07T06:30:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018181"
+        },
+        {
+          "title": "의약품 공급망 강화한다지만…의약품 품절 여전히 '현재진행형'",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017813"
+        },
+        {
+          "title": "스시자로 사태로 돌아보는 글로벌 시대의 비급여 통제의 한계",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018179"
+        },
+        {
+          "title": "로비에 시들어가는 의료계",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018170"
+        },
+        {
+          "title": "병원 차세대 리더 육성 글로벌 경쟁력 키운다",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018017"
+        },
+        {
+          "title": "“20년 투자 결실 ‘악셀리오스 1’로 NGS 완결\" 로슈진단, 정밀의료 새 길 연다",
+          "published_at": "2026-12-07T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018168"
+        },
+        {
+          "title": "전공의 정원 5대5 배분에도 지역 필수의료 ‘빈자리’ 여전",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018177"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "의약품 개발에 쓰이는 AI 모아보니…검증 기준은 과제",
+          "published_at": "2026-12-07T06:02:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423462"
+        },
+        {
+          "title": "범부처재생의료기술개발사업단, 2030년 품목허가 3건 정조준",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423469"
+        },
+        {
+          "title": "실리마린 급여 기로…부광약품 간질환 시장 전략 영향 주목",
+          "published_at": "2026-12-07T06:03:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423433"
+        },
+        {
+          "title": "[신간] 임상시험의 새로운 패러다임, Estimand",
+          "published_at": "2026-12-07T07:34:09+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423476"
+        },
+        {
+          "title": "임상초음파학회의 새로운 도약…내년 대한의학회 가입 추진",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423460"
+        },
+        {
+          "title": "[수첩] 2027년, 제약업계 역사에 한 획을 긋는다",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423466"
+        },
+        {
+          "title": "\"AI가 내놓은 답, 선택은 사람이…신약개발 융합인재 필요\"",
+          "published_at": "2026-12-07T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423463"
+        },
+        {
+          "title": "제약바이오 1인당 매출 5.34억…SK바이오팜 1위",
+          "published_at": "2026-12-07T06:04:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423430"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "오유경 식약처장 \"전자 첨부문서, 약사 역할 중요…규제서비스 혁신 가속\"",
+          "published_at": "2026-12-07T05:53:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550797"
+        },
+        {
+          "title": "재생의료 치료기술 \"2030년 허가 3건 목표\"",
+          "published_at": "2026-12-07T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550803"
+        },
+        {
+          "title": "태준제약 '뷰사이트' 허가, 노안 점안제 시장 열린다",
+          "published_at": "2026-12-07T05:53:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550820"
+        },
+        {
+          "title": "실손, 공보험 보완 넘어섰나…\"공급자 참여시키고 비급여 관리해야\"",
+          "published_at": "2026-12-07T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550765"
+        },
+        {
+          "title": "비대면진료 전담약국 어떻게 막나…'하루 25건' 제한 변수",
+          "published_at": "2026-12-07T05:55:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550806"
+        },
+        {
+          "title": "AI시대 변화하는 약국…약사의 새로운 역할 모색",
+          "published_at": "2026-12-06T18:45:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550788"
+        },
+        {
+          "title": "약사·한약사 면허범위 구분 약사법개정안 '드디어' 전체회의 상정",
+          "published_at": "2026-12-07T05:54:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550792"
+        },
+        {
+          "title": "\"살이 안 빠져요, 용량 올릴까요?\"…비만치료제 시대 약국의 역할은",
+          "published_at": "2026-12-07T05:52:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=550791"
+        }
+      ]
+    }
+  ],
+  "insight": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름 동시에 디지털헬스 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}
