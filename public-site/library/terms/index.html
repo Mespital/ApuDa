@@ -48,6 +48,9 @@ button[hidden],section[hidden]{display:none}
 .results{padding-block:1.25rem}
 .result{display:block;border:1px solid var(--edge);border-radius:.85rem;background:#fff;padding:.85rem 1rem;margin:.6rem 0}
 .result h3{font-size:1.08rem;line-height:1.45;margin:.22rem 0}
+.definition{margin:.4rem 0 .65rem;color:var(--ink)}
+.suggestion{margin:.35rem 0 .3rem;padding:.4rem .7rem;background:#e9f4fa;border-left:3px solid #1658b8;color:#143d58;border-radius:.35rem}
+.sources a{font-size:.88rem;font-weight:500;color:var(--muted)}
 .category{font-size:.86rem;font-weight:750;color:#385866;margin:0}
 nav.links{display:flex;gap:.2rem 1rem;flex-wrap:wrap}
 nav.links a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:650}
@@ -82,7 +85,7 @@ footer{padding:0 0 1.2rem;color:var(--muted)}
 <button id="more" type="button" hidden>결과 더 보기</button>
 </section>
 </main>
-<footer>각 링크는 이미 공개된 교육 자료로 이어집니다. 모든 검색 표현에 별도의 설명 문서가 있는 것은 아닙니다.</footer>
+<footer>뜻을 실은 용어는 공식 출처를 함께 표시합니다. 나머지 검색 결과는 관련 교육 자료로 이어집니다.</footer>
 <script>
 (()=>{'use strict';
 const at=id=>document.getElementById(id);
@@ -114,6 +117,71 @@ const direct={
  'CARE-084':[[nci+'peripheral-neuropathy','말초신경병증 용어 사전 (미국 국립암연구소·영문)']],
  'CARE-176':[[nci+'lymphedema','림프부종 용어 사전 (미국 국립암연구소·영문)']]
 };
+const definitions={
+ "BASE-001":["Ki-67 증식지수","검사한 조직에서 세포가 얼마나 활발하게 나뉘는지 살펴보는 지표예요. 이 수치 하나만으로 암의 병기나 치료 방법을 정하지 않아요.","ki-67-proliferation-index","/library/biomarkers/","앱에서 검사·바이오마커 보기"],
+ "BASE-002":["EGFR","세포 성장 신호에 관여하는 단백질과 그 단백질을 만드는 유전자의 이름으로 쓰여요. 결과지에 변이가 적혀 있다면 구체적인 변이 이름을 함께 봐야 해요.","egfr","/library/biomarkers/?id=EGFR","앱에서 EGFR 자료 보기"],
+ "BASE-003":["KRAS","세포의 성장 신호에 관여하는 단백질을 만드는 유전자예요. 검사에서 발견된 KRAS 변이의 의미는 변이 종류와 암종에 따라 달라요.","kras-gene","/library/biomarkers/?id=KRAS","앱에서 KRAS 자료 보기"],
+ "BASE-004":["HER2","세포 성장에 관여하는 단백질이에요. 일부 암에서는 조직의 HER2 검사 결과를 치료 계획에 참고해요.","her2","/library/biomarkers/?id=HER2","앱에서 HER2 자료 보기"],
+ "BASE-005":["PD-L1","면역세포의 반응을 조절하는 데 관여하는 단백질이에요. 일부 암에서는 PD-L1 검사 결과를 면역항암치료를 고려할 때 참고해요.","pd-l1","/library/biomarkers/?id=PDL1","앱에서 PD-L1 자료 보기"],
+ "BASE-009":["차세대염기서열분석(NGS)","DNA나 RNA의 염기 배열을 여러 구간에서 한꺼번에 읽는 검사 기술이에요. 어떤 유전자와 변이를 확인할 수 있는지는 검사마다 달라요.","next-generation-sequencing","/library/biomarkers/","앱에서 검사·바이오마커 보기"],
+ "BASE-014":["선행요법","수술 같은 주된 치료에 앞서 먼저 하는 치료예요. 예를 들어 수술 전에 종양을 줄이기 위해 항암약물치료나 방사선치료를 할 수 있어요.","neoadjuvant-therapy","/library/treatment-map/","앱에서 암종별 치료 순서 보기"],
+ "BASE-015":["수술 후 보조요법","수술 같은 주된 치료 뒤에 암이 다시 생길 위험을 낮추기 위해 추가로 하는 치료예요. 항암약물치료뿐 아니라 방사선치료 등이 포함될 수 있어요.","adjuvant-therapy","/library/faq/?cancer=colorectal#q16","앱에서 보조항암 FAQ 보기 (대장암 예시)"],
+ "BASE-018":["유도요법","병을 조절하기 위해 처음에 하는 치료예요. 급성골수성백혈병에서는 병의 징후를 줄여 관해에 도달하는 것이 이 단계의 목표예요.","induction-therapy","/library/faq/?cancer=aml#q41","앱에서 관해유도치료 FAQ 보기 (AML 예시)"],
+ "BASE-019":["공고요법","초기 치료로 관해에 도달한 뒤, 검사에서 보이지 않는 암세포가 남아 있을 가능성을 줄이기 위해 이어서 하는 치료예요.","consolidation-therapy","/library/faq/?cancer=aml#q8","앱에서 공고치료 FAQ 보기 (AML 예시)"],
+ "BASE-020":["유지요법","초기 치료 뒤 얻은 치료 효과를 유지하거나 병이 다시 진행되는 것을 늦추기 위해 이어서 하는 치료예요.","maintenance-therapy","/library/treatment-map/","앱에서 암종별 치료 순서 보기"],
+ "BASE-021":["1차 치료","현재의 치료 단계에서 처음 선택하는 치료예요. 치료를 첫 번째로 받는 날이나 1회차와는 다른 말이에요.","first-line-therapy","/library/treatment-map/","앱에서 암종별 치료 순서 보기"],
+ "BASE-022":["2차 치료","1차 치료의 효과가 부족하거나 효과가 더 이상 유지되지 않을 때 뒤이어 고려하는 치료예요. 같은 치료의 두 번째 투여와는 달라요.","second-line-therapy","/library/treatment-map/","앱에서 암종별 치료 순서 보기"],
+ "BASE-023":["구제요법","앞선 치료에 병이 충분히 반응하지 않았을 때 사용하는 다른 치료를 뜻해요. 치료 목표와 방법은 암종과 상황에 따라 달라요.","salvage-therapy","/library/treatment-map/","앱에서 암종별 치료 선택 보기"],
+ "BASE-024":["치료 주기(사이클)","계획된 치료 일정이 한 번 반복되는 단위예요. 약을 받는 날과 쉬는 날이 한 주기에 함께 들어갈 수 있어요.","treatment-cycle","/library/regimens/","앱에서 항암요법별 일정 보기"],
+ "BASE-027":["항암화학요법(세포독성 항암치료)","약으로 암세포를 죽이거나 암세포가 나뉘어 늘어나는 것을 막는 치료예요. ‘케모’는 영어 chemotherapy를 줄여 부르는 말로 쓰이며, 약을 주입하는 장치인 케모포트와는 달라요.","chemotherapy","/library/regimens/","앱에서 항암요법별 가이드 보기"],
+ "BASE-028":["표적치료","암세포가 자라거나 살아남는 데 관여하는 특정 단백질이나 신호를 겨냥하는 치료예요.","targeted-therapy","/library/biomarkers/","앱에서 표적치료 관련 검사 보기"],
+ "BASE-029":["면역항암치료","면역계가 암에 대응하도록 돕는 치료예요. 여러 방식이 있고, 사용하는 치료는 암종과 검사 결과 등에 따라 달라요.","immunotherapy","/library/faq/?cancer=lung#q13","앱에서 면역항암치료 FAQ 보기 (폐암 예시)"],
+ "BASE-030":["방사선치료","높은 에너지의 방사선을 이용해 암세포를 죽이거나 종양 크기를 줄이는 치료예요.","radiation-therapy","/library/treatment-map/","앱에서 암종별 치료 선택 보기"],
+ "BASE-032":["병용요법","두 가지 이상의 약이나 치료 방법을 한 치료 계획에 함께 사용하는 방식이에요.","combination-therapy","/library/regimens/","앱에서 약을 함께 쓰는 항암요법 보기"],
+ "BASE-034":["전신치료","약 등 치료 물질이 혈액을 타고 돌아 몸 여러 곳에 영향을 주는 치료예요.","systemic-therapy","/library/treatment-map/","앱에서 암종별 치료 선택 보기"],
+ "BASE-035":["관해","치료 뒤 암의 징후가 줄거나 검사에서 더 이상 뚜렷하게 보이지 않는 상태예요. 관해가 곧 완치를 뜻하지는 않아요.","remission","/library/faq/?cancer=aml#q16","앱에서 관해와 완치의 차이 보기 (AML 예시)"],
+ "BASE-036":["완전반응(CR)","치료 뒤 평가에서 암의 징후가 더 이상 확인되지 않는 상태예요. 암세포가 하나도 남지 않았다는 뜻이나 완치와 같지는 않아요.","complete-response","/library/faq/?cancer=aml#q16","앱에서 관해와 완치의 차이 보기 (AML 예시)"],
+ "BASE-037":["부분반응(PR)","치료 뒤 종양의 크기나 몸속 암의 범위가 평가 기준에 따라 줄었지만, 암의 징후가 모두 사라지지는 않은 상태예요.","partial-response","/library/treatment-map/","앱에서 암종별 치료 과정 보기"],
+ "BASE-038":["안정병변(SD)","치료 반응을 평가했을 때 암이 의미 있게 줄지도, 커지지도 않았다고 분류한 상태예요.","stable-disease","/library/treatment-map/","앱에서 암종별 치료 과정 보기"],
+ "BASE-041":["재발","치료 뒤 한동안 확인되지 않던 암이 다시 발견된 경우를 말해요. 처음 생긴 곳 또는 다른 부위에서 발견될 수 있어요.","recurrence","/library/faq/","앱에서 암종별 FAQ 보기"],
+ "BASE-042":["전이","처음 생긴 암의 세포가 다른 부위로 퍼지는 것을 말해요. 예를 들어 유방암이 폐로 퍼진 경우에는 폐암이 아니라 유방암의 폐 전이라고 불러요.","metastasis","/library/treatment-map/","앱에서 암종별 치료 과정 보기"],
+ "BASE-045":["지지요법","암이나 암 치료로 생기는 증상과 부작용을 예방하거나 줄이고, 일상과 삶의 질을 돕는 돌봄이에요. 암을 직접 치료하는 과정과 함께 받을 수 있어요.","supportive-care","/library/faq/","앱에서 암종별 부작용·돌봄 질문 찾기"],
+ "BASE-046":["완화의료","통증 등 힘든 증상을 줄이고 환자와 가족의 삶의 질을 돕는 의료예요. 임종기에만 받는 것이 아니며 암 치료와 함께 받을 수도 있어요.","palliative-care","/library/faq/","앱에서 암종별 돌봄 질문 찾기"],
+ "BASE-050":["케모포트","피부 아래에 넣고 정맥과 연결하는 작은 장치예요. 정맥으로 항암제나 수액을 주는 데 쓰며, 항암치료 자체를 뜻하는 ‘케모’와는 달라요.","port","/library/regimens/","앱에서 항암요법 가이드 보기"],
+ "BASE-051":["장루","대변이 몸 밖으로 나오도록 수술로 배에 만든 통로예요. 연결하는 장의 위치에 따라 회장루나 결장루라고 부릅니다.","ostomy","/library/faq/?cancer=colorectal#q10","앱에서 장루 관리 FAQ 보기"],
+ "BASE-052":["조직검사","몸에서 세포나 조직을 채취해 현미경 등으로 살펴보는 검사예요. 병의 종류나 조직의 특징을 확인하는 데 쓰여요.","biopsy","/library/first30/","앱에서 암 진단 첫 30일 안내 보기"],
+ "CARE-048":["구강점막염","입 안을 덮는 점막에 염증이 생긴 상태예요. 일부 암 치료 중 생길 수 있지만, 입 안에 생긴 모든 상처가 구강점막염이라는 뜻은 아니에요.","mucositis","/library/faq/?cancer=aml#q48","앱에서 항암 중 구강 관리 FAQ 보기 (AML 예시)"],
+ "CARE-069":["탈모","머리카락이나 몸의 털이 빠지는 것을 말해요. 일부 암 치료 중에 생길 수 있지만 모든 치료에서 나타나지는 않아요.","alopecia","/library/faq/?cancer=breast#q12","앱에서 항암치료 부작용 FAQ 보기 (유방암 예시)"],
+ "CARE-084":["말초신경병증","뇌와 척수 바깥의 신경에 문제가 생긴 상태예요. 손발 저림이나 감각 저하가 나타날 수 있지만, 저림만으로 원인을 판단할 수는 없어요.","peripheral-neuropathy","/library/faq/?cancer=lung#q29","앱에서 항암 후 손발 저림 FAQ 보기 (폐암 예시)"],
+ "CARE-176":["림프부종","림프액이 조직에 쌓여 몸의 일부가 붓는 상태예요. 수술이나 방사선치료 뒤에 생길 수 있지만, 치료 후 붓기가 모두 림프부종은 아니에요.","lymphedema","/library/faq/?cancer=breast#q19","앱에서 림프부종 FAQ 보기 (유방암 예시)"],
+ "EXTRA-POLYP":["용종(폴립)","대장 안쪽처럼 몸의 표면을 덮는 조직에서 돌출되어 자라난 부분을 말해요. 용종이라는 말 자체가 암을 뜻하는 것은 아니에요.","polyp","/library/faq/?cancer=colorectal#q45","앱에서 대장용종 FAQ 보기"]
+};
+// Only reviewed spelling and transcription variants; never guess from symptoms or short acronyms.
+const corrections=new Map([
+ ['케모포토','BASE-050'],['케모포르트','BASE-050'],
+ ['내어 오즈번트','BASE-014'],['네어 오즈번트','BASE-014'],['내어 오주번트','BASE-014'],
+ ['키이67','BASE-001'],['림프 부종증','CARE-176']
+].map(([k,v])=>[normalize(k),v]));
+function correctionFor(catalog,raw,scope,results){
+ const key=queryKey(raw),id=corrections.get(key);
+ if(!id||results.some(r=>r.rank===0&&r.t.id!==id))return null;
+ const t=catalog.find(x=>x.id===id&&(scope===null||x.scope===scope));
+ if(!t)return null;
+ return [{t,hit:{label:raw.trim(),key},rank:0,corrected:true}];
+}
+const termOnly={
+ 'CARE-048':['구강점막염','oral mucositis'],
+ 'CARE-069':['탈모','alopecia'],
+ 'CARE-084':['말초신경병증','peripheral neuropathy'],
+ 'CARE-176':['림프부종','lymphedema']
+};
+function definitionFor(t,hit,rank,corrected,entered){
+ const def=definitions[t.id];
+ if(!def||rank>0)return null;
+ if(!t.id.startsWith('CARE-')||!hit||corrected)return def;
+ // Labels derived from reports of symptoms are not diagnoses; show the definition only for a term lookup.
+ return (termOnly[t.id]||[]).some(k=>normalize(k)===queryKey(entered))?def:null;
+}
 function references(topic,g,s){
  if(direct[topic.id])return direct[topic.id];
  return s===0?[side,faq]:s===1?[faq,intro]:g==='검사·결과지'?[markers,faq]:[treat,faq];
@@ -144,7 +212,8 @@ function element(tag,text,kind){
 function render(browse=false){
  const raw=ui.term.value, scope=ui.scope.value===''?null:Number(ui.scope.value);
  const key=queryKey(raw), hasInput=Boolean(raw.trim());
- const matches=hasInput?find(catalog,raw,scope):(browse&&scope!==null?catalog.filter(t=>t.scope===scope&&t.id!=='EXTRA-POLYP').map(t=>({t,hit:null,rank:-1})):[]);
+ let matches=hasInput?find(catalog,raw,scope):(browse&&scope!==null?catalog.filter(t=>t.scope===scope&&t.id!=='EXTRA-POLYP').map(t=>({t,hit:null,rank:-1})):[]);
+ if(hasInput)matches=correctionFor(catalog,raw,scope,matches)||matches;
  at('clear').hidden=!hasInput;
  at('edit-search').hidden=!hasInput;
  ui.entries.replaceChildren();ui.more.hidden=matches.length<=displayed;
@@ -153,23 +222,43 @@ function render(browse=false){
   return;
  }
  ui.status.textContent=(matches[0].rank>0?'부분 일치 · ':'')+'관련 자료 주제 '+matches.length+'개'+(matches.length>displayed?' · '+displayed+'개 표시 중':'');
- for(const {t,hit} of matches.slice(0,displayed)){
+ for(const {t,hit,rank,corrected} of matches.slice(0,displayed)){
    const node=element('article',null,'result');
    const group=data.groups[t.group];
    node.append(element('p',group,'category'));
    // A colloquial or safety-sensitive phrase is not a clinical finding or a synonym.
    const same=hit&&hit.key===normalize(t.title);
-   const headline=hit?(same?t.title:hit.label):(t.caution?t.terms[0].label:t.title);
+   const def=definitionFor(t,hit,rank,corrected,raw);
+   const headline=def?def[0]:(hit?(same?t.title:hit.label):(t.caution?t.terms[0].label:t.title));
+   if(corrected&&def)node.append(element('p','‘'+hit.label+'’는 ‘'+def[0]+'’를 의미하시는 것 같아요.','suggestion'));
    node.append(element('h3',headline));
-   if(hit&&!same&&t.scope===2&&!t.caution)node.append(element('p','연관 용어: '+t.title,'help'));
+   if(def)node.append(element('p',def[1],'definition'));
+   else if(hit&&!same&&t.scope===2&&!t.caution)node.append(element('p','연관 용어: '+t.title,'help'));
    if(t.id==='BASE-013')node.append(element('p','PC만으로는 뜻을 단정할 수 없어요. 진료기록에 적힌 전체 이름을 확인해 주세요.','help'));
-   else if(t.id==='BASE-016')node.append(element('p','‘보조요법’이라고 들었다면 진료 상황에 맞는 자료를 골라 보세요.','help'));
+   else if(t.id==='BASE-016')node.append(element('p','수술 전 치료, 수술 후 보조요법, 치료 중 증상과 부작용을 돕는 지지요법은 서로 달라요. 어느 상황에서 들은 말인지에 맞춰 골라 보세요.','help'));
+   else if(def&&t.id==='BASE-027'&&queryKey(raw)==='케모'){
+     const port=element('button','케모포트 뜻 찾기');
+     port.type='button';
+     port.addEventListener('click',()=>{ui.term.value='케모포트';showResults();});
+     node.append(port);
+   }
    const list=element('nav',null,'links');
-   list.setAttribute('aria-label','관련 자료');
-   for(const [url,label] of references(t,group,t.scope)){
+   list.setAttribute('aria-label',def?'앱에서 이어 보기':'관련 자료');
+   for(const [url,label] of def?[[def[3],def[4]]]:references(t,group,t.scope)){
       const a=element('a',label);a.href=url;
       if(url.startsWith('https:'))a.rel='noreferrer';
       list.append(a);
+   }
+   if(def){
+     const source=element('nav',null,'links sources');source.setAttribute('aria-label','용어 설명 출처');
+     const a=element('a','뜻의 출처: 미국 국립암연구소 (영문)');a.href=nci+def[2];a.rel='noreferrer';
+     source.append(a);
+     if(t.id==='EXTRA-POLYP'){
+       const kd=element('a',direct['EXTRA-POLYP'][1][1]);kd.href=direct['EXTRA-POLYP'][1][0];kd.rel='noreferrer';source.append(kd);
+     } else if(t.id==='BASE-051'){
+       const ko=element('a',direct['BASE-051'][0][1]);ko.href=direct['BASE-051'][0][0];ko.rel='noreferrer';source.append(ko);
+     }
+     node.append(list);node.append(source);ui.entries.append(node);continue;
    }
    node.append(list);ui.entries.append(node);
  }
