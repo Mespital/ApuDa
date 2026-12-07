@@ -2,7 +2,7 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const root=new URL('../',import.meta.url);
-const pilotIds=[12,221,267,327,391,439];
+const pilotIds=[12,221,267,327,391,439,755,691,625,561,497,165,45];
 function allowed(input,slug){
   const u=new URL(input);
   return u.origin==='https://apuda.app'&&!u.username&&!u.password&&!u.hash&&u.pathname==='/library/faq/'+slug+'/';
@@ -46,7 +46,7 @@ if(process.argv.includes('--self-test'))console.log(JSON.stringify({fixturesPass
 else{
   const data=JSON.parse(await readFile(new URL('tools/apuda-growth/blog-cta-audit-complete-20261207.json',root),'utf8'));
   const selected=data.rows.filter(x=>pilotIds.includes(x.postId));
-  assert.equal(selected.length,6);assert.equal(new Set(selected.map(x=>x.slug)).size,6);
+  assert.equal(selected.length,13);assert.equal(new Set(selected.map(x=>x.slug)).size,13);
   const results=[];
   for(const row of selected){
     assert.match(row.slug,/^[a-z]+$/);assert.ok(allowed(row.faq,row.slug));assert.ok(allowed(row.proposedHref,row.slug));
@@ -56,5 +56,5 @@ else{
     const tagged=await get(row.proposedHref,row.slug,row.faq);
     results.push({postId:row.postId,slug:row.slug,plain,tagged,ready:plain.status==='pass'&&tagged.status==='pass'});
   }
-  console.log(JSON.stringify({scope:'Six fixed public routes, GET only, no tracking scripts executed, no credentials, not clinical verification',checkedAt:new Date().toISOString(),ready:results.filter(x=>x.ready).length,required:6,results,releaseGate:'No automatic publication; any non-pass blocks that pilot. Re-read original post before any modification.'},null,2));
+  console.log(JSON.stringify({scope:'Thirteen fixed public routes, GET only, no tracking scripts executed, no credentials, not clinical verification',checkedAt:new Date().toISOString(),ready:results.filter(x=>x.ready).length,required:13,results,releaseGate:'No automatic publication; any non-pass blocks that pilot. Re-read original post before any modification.'},null,2));
 }
