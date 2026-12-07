@@ -52,6 +52,9 @@ jobs:
           node tools/apuda-seo-video-live-gate.mjs --self-test
           node tools/apuda-seo-video-live-gate.mjs > "$RUNNER_TEMP/apuda-audit/video-live-gate.json"
           cat "$RUNNER_TEMP/apuda-audit/video-live-gate.json"
+      - name: Verify scoped video release patch in disposable checkout
+        run: |
+          node tools/apuda-seo-video-release.mjs "$RUNNER_TEMP/apuda-audit/video-candidate"
       - name: Report evidence and measured scope
         if: always()
         run: |
@@ -74,6 +77,6 @@ jobs:
           path: |
             ${{ runner.temp }}/apuda-audit/*.json
             ${{ runner.temp }}/apuda-audit/dashboard.html
-            ${{ runner.temp }}/apuda-audit/video-candidate/*
+            ${{ runner.temp }}/apuda-audit/video-candidate/**
           if-no-files-found: warn
           retention-days: 7
