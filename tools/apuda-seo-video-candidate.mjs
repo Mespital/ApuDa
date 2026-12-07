@@ -1,5 +1,5 @@
 // Candidate-only generator. Never writes public-site or deploys.
-import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {readFile,mkdir,writeFile,readdir} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -58,7 +58,41 @@ for(const slug of ['cml','hodgkin','sarcoma']){
   for(const v of api.items(slug))assert.ok(api.html(slug).includes('cancer='+slug+'&amp;v='+v.id));
 }
 for(const v of selected){const match=Object.values(api.catalog).flat().find(x=>x.id===v.id);assert.ok(match?.externalOnly);}
-const summary={status:'candidate_only_not_deployed',originalVideoCount:118,candidateVideoCount:130,added:12,originalGroups:Object.keys(old).length,candidateGroups:Object.keys(api.catalog).length,sourceBlobs:expected,checks:['source blob identity','exact evidence IDs','episode order','no duplicate IDs','all prior catalog rows preserved','dialog names preserved','guide and FAQ records exist','generated watch links','external-only playback'],limitations:['Video content, privacy, duration, and live playback not independently verified; short flag follows EP title convention only','Sarcoma EP09 withheld because bone sarcoma and Ewing disease scope does not match soft tissue sarcoma FAQ','No live site edits; verify static HTML links and cache versioning in release batch','No vaccine mapping into cancer groups','Candidate files cannot be released without separate validation']};
+// Prepare actual page-level changes in the external candidate directory only.
+const pageChanges=new Map();
+const targets=[{slug:'cml',vol:27,name:'만성골수성백혈병',faqBlob:'cd436e6feadff7bc335297155cc677809cb2fba2',bookBlob:'624f6cdd289615aaaca5a7436a25e3289ce01afe'},{slug:'hodgkin',vol:28,name:'호지킨림프종',faqBlob:'964719767d493f7dbc1fa118a7874a8296e3872e',bookBlob:'5e76784219b00d3dbc58c0a8c94ccd55e54df43e'}];
+for(const t of targets){
+ const faq='public-site/library/faq/'+t.slug+'/index.html';
+ const book='public-site/library/first30/books/'+t.vol+'.html';
+ const fa=await read(faq),bo=await read(book);
+ assert.equal(blob(fa),t.faqBlob);assert.equal(blob(bo),t.bookBlob);
+ const link='<a class="apuda-static-video-shortcut" href="/watch/?cancer='+t.slug+'">관련 ApuDa 교육 영상 보기</a>';
+ const faqAnchor='<a href="/library/first30/books/'+t.vol+'">'+t.name+' 첫 30일 무료 안내서</a>';
+ const bookAnchor='<a class="apuda-faq-shortcut" href="/library/faq/'+t.slug+'/">'+t.name+' FAQ 100문항 보기 →</a>';
+ const faNew=replaceOnce(fa,faqAnchor,faqAnchor+' · '+link);
+ const boNew=replaceOnce(bo,bookAnchor,bookAnchor+link);
+ assert.equal(faNew.replace(' · '+link,''),fa);assert.equal(boNew.replace(link,''),bo);
+ pageChanges.set(faq,{old:fa,next:faNew});pageChanges.set(book,{old:bo,next:boNew});
+}
+async function walk(dir){
+ const result=[];
+ for(const e of await readdir(join(root,dir),{withFileTypes:true})){
+ const p=dir+'/'+e.name;
+ if(e.isDirectory())result.push(...await walk(p));
+ else if(e.isFile()&&e.name.endsWith('.html'))result.push(p);
+ }
+ return result;
+}
+const version='20261207-cml-hl-candidate';
+for(const p of await walk('public-site')){
+ const prior=pageChanges.get(p);const old=prior?.old??await read(p);
+ const current=prior?.next??old;
+ const patched=current.replace(/(src=["']\/assets\/apuda-(?:cancer-videos|video-dialog)\.js)(?:\?[^"']*)?(["'])/g,'$1?v='+version+'$2');
+ if(patched!==current)pageChanges.set(p,{old,next:patched});
+}
+assert.ok(pageChanges.has('public-site/watch/index.html'));
+const manifest=[...pageChanges].map(([path,{old,next}])=>({path,sourceBlob:blob(old),candidateBlob:blob(next)}));
+const summary={status:'candidate_only_not_deployed',originalVideoCount:118,candidateVideoCount:130,added:12,originalGroups:Object.keys(old).length,candidateGroups:Object.keys(api.catalog).length,staticCrossLinks:4,pageChanges:manifest,sourceBlobs:expected,checks:['source blob identity','exact evidence IDs','episode order','no duplicate IDs','all prior catalog rows preserved','dialog names preserved','guide and FAQ records exist','generated watch links','external-only playback'],limitations:['Video content, privacy, duration, and live playback not independently verified; short flag follows EP title convention only','Sarcoma EP09 withheld because bone sarcoma and Ewing disease scope does not match soft tissue sarcoma FAQ','No live site edits; verify static HTML links and cache versioning in release batch','No vaccine mapping into cancer groups','Candidate files cannot be released without separate validation']};
 const args=process.argv.slice(2);
-if(args[0]==='--out-dir'&&args.length===2){const dir=resolve(args[1]);assert.ok(!dir.startsWith(resolve(root)),'output must be outside repository');await mkdir(dir,{recursive:true});await writeFile(join(dir,'apuda-cancer-videos.js'),catalog);await writeFile(join(dir,'apuda-video-dialog.js'),dialog);await writeFile(join(dir,'summary.json'),JSON.stringify(summary,null,2)+'\n');}else assert.deepEqual(args,['--self-test']);
+if(args[0]==='--out-dir'&&args.length===2){const dir=resolve(args[1]);assert.ok(!dir.startsWith(resolve(root)),'output must be outside repository');await mkdir(dir,{recursive:true});await writeFile(join(dir,'apuda-cancer-videos.js'),catalog);await writeFile(join(dir,'apuda-video-dialog.js'),dialog);await writeFile(join(dir,'summary.json'),JSON.stringify(summary,null,2)+'\n');for(const [path,{next}] of pageChanges){const dest=join(dir,path);await mkdir(join(dest,'..'),{recursive:true});await writeFile(dest,next);}}else assert.deepEqual(args,['--self-test']);
 console.log(JSON.stringify(summary,null,2));
