@@ -47,6 +47,11 @@ jobs:
           node tools/apuda-seo-live-preflight.mjs --self-test
           node tools/apuda-seo-live-preflight.mjs > "$RUNNER_TEMP/apuda-audit/live-preflight.json"
           cat "$RUNNER_TEMP/apuda-audit/live-preflight.json"
+      - name: Verify candidate video metadata and related public resources
+        run: |
+          node tools/apuda-seo-video-live-gate.mjs --self-test
+          node tools/apuda-seo-video-live-gate.mjs > "$RUNNER_TEMP/apuda-audit/video-live-gate.json"
+          cat "$RUNNER_TEMP/apuda-audit/video-live-gate.json"
       - name: Report evidence and measured scope
         if: always()
         run: |
