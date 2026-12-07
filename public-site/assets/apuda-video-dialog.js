@@ -2,7 +2,7 @@
   'use strict';
   if (global.ApuDaVideoDialog) return;
   var current = null, serial = 0, apiPromise = null, cache = {};
-  var names = {breast:'유방암',lung:'폐암',stomach:'위암',colorectal:'대장암',thyroid:'갑상선암',kidney:'신장암',prostate:'전립선암',pancreas:'췌장암',biliary:'담도암',liver:'간암',lymphoma:'림프종',cervical:'자궁경부암',ovarian:'난소암',esophageal:'식도암',bladder:'방광암',sarcoma:'연부조직육종',melanoma:'흑색종',brain:'교모세포종',myeloma:'다발골수종',aml:'급성골수성백혈병(AML)',all:'급성림프모구백혈병(ALL)'};
+  var names = {breast:'유방암',lung:'폐암',stomach:'위암',colorectal:'대장암',thyroid:'갑상선암',kidney:'신장암',prostate:'전립선암',pancreas:'췌장암',biliary:'담도암',liver:'간암',lymphoma:'림프종',cervical:'자궁경부암',ovarian:'난소암',esophageal:'식도암',bladder:'방광암',sarcoma:'연부조직육종',melanoma:'흑색종',brain:'교모세포종',myeloma:'다발골수종',aml:'급성골수성백혈병(AML)',all:'급성림프모구백혈병(ALL)',cml:'만성골수성백혈병(CML)',hodgkin:'호지킨림프종(HL)'};
   function el(tag, cls, text) { var n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n; }
   function link(label, href, cls) { var a=el('a',cls||'avd-resource',label);a.href=href;return a; }
   function event(opened) { global.dispatchEvent(new CustomEvent('apuda:video-state',{detail:{open:opened}})); }
@@ -83,7 +83,7 @@
     if(slug==='brain')intro.appendChild(el('p','avd-muted','영상은 교모세포종을 다룹니다. 아래 책자와 FAQ는 교모세포종을 포함한 성인 악성 뇌종양 안내입니다.'));
     if(slug==='sarcoma')intro.appendChild(el('p','avd-muted','육종 영상과 함께 제공하는 책자와 FAQ는 연부조직육종 안내입니다.'));
     if(slug==='biliary')intro.appendChild(el('p','avd-muted','영상은 담관암을 다룹니다. 아래 자료는 담도암 안내입니다.'));
-    intro.appendChild(el('p','avd-muted','자막이 제공되는 영상은 CC 버튼에서 한국어 자막을 선택할 수 있어요. 아래 FAQ는 같은 암종의 글 자료이며 영상의 대본은 아니에요.'));
+    intro.appendChild(el('p','avd-muted','자막이 제공되는 영상은 CC 버튼에서 한국어 자막을 선택할 수 있어요. 아래 FAQ는 관련 글 자료이며 영상의 대본은 아니에요.'));
     intro.appendChild(link('영상 대신 글로 읽기',base+'faq/?cancer='+slug+'#faq-questions'));
     session.resources.appendChild(intro);
     var guide=global.ApuDaFirst30Catalog&&global.ApuDaFirst30Catalog.get(slug);var hasMini=!!(guide&&guide.hasMini);var volume=({brain:23,myeloma:24,aml:25,all:26})[slug]||Object.keys(names).indexOf(slug)+1;var guideHref=guide?guide.href:base+'first30/books/'+String(volume).padStart(2,'0');
