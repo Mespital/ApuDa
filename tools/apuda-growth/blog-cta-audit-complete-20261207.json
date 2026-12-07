@@ -1,0 +1,1497 @@
+{
+  "date": "2026-12-07",
+  "sourceMapBlob": "57254900d1124eb3ef03253a88aab370a4c58b04",
+  "batches": [
+    "tools/apuda-growth/blog-cta-audit-batch01-20261207.json",
+    "tools/apuda-growth/blog-cta-audit-batch02-20261207.json",
+    "tools/apuda-growth/blog-cta-audit-batch03-20261207.json",
+    "tools/apuda-growth/blog-cta-audit-batch04-20261207.json",
+    "tools/apuda-growth/blog-cta-audit-batch05-20261207.json"
+  ],
+  "verifiedCandidateIds": 82,
+  "uniqueIds": 82,
+  "statusCounts": {
+    "single_root_cta_review": 82
+  },
+  "scope": "WordPress original CTA audit only; source text and metadata preserved; no live URL confirmation or public edits",
+  "liveGate": "Verify 13 destination routes and UTM behavior; pilot 6 posts before batch, preserve current source and verify after write; no Netlify deployment",
+  "rows": [
+    {
+      "postId": 755,
+      "title": "갑상선암 치료 후 궁금해요: 저칼슘혈증, 운동, 식사 관리",
+      "slug": "thyroid",
+      "modified": "2026-12-06T21:10:03",
+      "faq": "https://apuda.app/library/faq/thyroid/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 갑상선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/thyroid/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_755"
+    },
+    {
+      "postId": 691,
+      "title": "위암 치료 후 덤핑증후군·운동·식사 관리 가이드",
+      "slug": "stomach",
+      "modified": "2026-12-06T18:10:02",
+      "faq": "https://apuda.app/library/faq/stomach/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 위암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/stomach/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_691"
+    },
+    {
+      "postId": 625,
+      "title": "전립선암 치료 후 요실금과 운동·식사 관리법",
+      "slug": "prostate",
+      "modified": "2026-12-06T15:10:03",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_625"
+    },
+    {
+      "postId": 561,
+      "title": "췌장암 치료 후 소화와 식사, 운동 관리법",
+      "slug": "pancreas",
+      "modified": "2026-12-06T13:13:35",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_561"
+    },
+    {
+      "postId": 497,
+      "title": "림프종 치료 후 감염·운동·식사 관리 요점",
+      "slug": "lymphoma",
+      "modified": "2026-12-06T13:19:28",
+      "faq": "https://apuda.app/library/faq/lymphoma/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 림프종 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lymphoma/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_497"
+    },
+    {
+      "postId": 439,
+      "title": "폐암 치료 후 숨 가쁨과 호흡 곤란 관리하는 법",
+      "slug": "lung",
+      "modified": "2026-12-06T08:08:49",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_439"
+    },
+    {
+      "postId": 391,
+      "title": "간암 치료 후 복수와 운동, 식사 관리법",
+      "slug": "liver",
+      "modified": "2026-12-06T08:08:57",
+      "faq": "https://apuda.app/library/faq/liver/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 간암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/liver/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_391"
+    },
+    {
+      "postId": 327,
+      "title": "신장암 치료 후 신기능 관리와 식사·운동 가이드",
+      "slug": "kidney",
+      "modified": "2026-12-06T08:08:53",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_327"
+    },
+    {
+      "postId": 267,
+      "title": "자궁내막암 치료 후 림프부종·운동·식사 관리 요점",
+      "slug": "endometrial",
+      "modified": "2026-12-06T08:08:45",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_267"
+    },
+    {
+      "postId": 221,
+      "title": "대장암 수술 후 배변·운동·식사 관리 방법",
+      "slug": "colorectal",
+      "modified": "2026-12-06T08:06:58",
+      "faq": "https://apuda.app/library/faq/colorectal/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 대장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/colorectal/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_221"
+    },
+    {
+      "postId": 165,
+      "title": "자궁경부암 치료 후 관리팁",
+      "slug": "cervical",
+      "modified": "2026-12-06T08:07:37",
+      "faq": "https://apuda.app/library/faq/cervical/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁경부암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/cervical/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_165"
+    },
+    {
+      "postId": 109,
+      "title": "유방암 치료 후 관리법: 림프부종, 운동, 식사 가이드",
+      "slug": "breast",
+      "modified": "2026-12-06T08:08:19",
+      "faq": "https://apuda.app/library/faq/breast/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 유방암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/breast/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_109"
+    },
+    {
+      "postId": 45,
+      "title": "담도암·담낭암 치료 후 황달과 운동, 식사 관리 안내",
+      "slug": "biliary",
+      "modified": "2026-12-06T08:08:14",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_45"
+    },
+    {
+      "postId": 753,
+      "title": "갑상선암 수술 후 관리: 호르몬제, 추적검사, 재발 신호",
+      "slug": "thyroid",
+      "modified": "2026-12-06T08:07:32",
+      "faq": "https://apuda.app/library/faq/thyroid/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 갑상선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/thyroid/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_753"
+    },
+    {
+      "postId": 689,
+      "title": "위암 치료 후 관리·검진·재발 신호 안내",
+      "slug": "stomach",
+      "modified": "2026-12-06T08:08:10",
+      "faq": "https://apuda.app/library/faq/stomach/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 위암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/stomach/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_689"
+    },
+    {
+      "postId": 623,
+      "title": "전립선암 유지치료와 PSA 검사, 재발 신호 확인법",
+      "slug": "prostate",
+      "modified": "2026-12-05T09:57:48",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_623"
+    },
+    {
+      "postId": 559,
+      "title": "췌장암 치료 후 유지치료와 정기검진 및 재발 신호",
+      "slug": "pancreas",
+      "modified": "2026-12-06T08:08:24",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_559"
+    },
+    {
+      "postId": 437,
+      "title": "폐암 치료 후 유지치료와 정기검진이 중요한 이유",
+      "slug": "lung",
+      "modified": "2026-12-05T09:58:24",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_437"
+    },
+    {
+      "postId": 389,
+      "title": "간암 치료 후 재발 관리와 정기검진의 중요성",
+      "slug": "liver",
+      "modified": "2026-12-05T09:58:11",
+      "faq": "https://apuda.app/library/faq/liver/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 간암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/liver/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_389"
+    },
+    {
+      "postId": 325,
+      "title": "신장암 유지치료와 정기검진, 재발 신호까지",
+      "slug": "kidney",
+      "modified": "2026-12-05T09:58:20",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_325"
+    },
+    {
+      "postId": 265,
+      "title": "자궁내막암 치료 후 유지관리와 정기검진의 중요성",
+      "slug": "endometrial",
+      "modified": "2026-12-06T08:09:21",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_265"
+    },
+    {
+      "postId": 163,
+      "title": "자궁경부암 치료와 정기 검진 안내",
+      "slug": "cervical",
+      "modified": "2026-12-06T08:09:17",
+      "faq": "https://apuda.app/library/faq/cervical/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁경부암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/cervical/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_163"
+    },
+    {
+      "postId": 107,
+      "title": "유방암 치료 후 호르몬치료와 정기검진이 중요한 이유",
+      "slug": "breast",
+      "modified": "2026-12-06T08:09:30",
+      "faq": "https://apuda.app/library/faq/breast/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 유방암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/breast/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_107"
+    },
+    {
+      "postId": 43,
+      "title": "담도암·담낭암 치료 후 관리와 재발 신호",
+      "slug": "biliary",
+      "modified": "2026-12-05T09:58:30",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_43"
+    },
+    {
+      "postId": 751,
+      "title": "갑상선암 표적치료와 적극적 감시: 어떤 치료가 나에게 맞을까?",
+      "slug": "thyroid",
+      "modified": "2026-12-07T09:38:17",
+      "faq": "https://apuda.app/library/faq/thyroid/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 갑상선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/thyroid/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_751"
+    },
+    {
+      "postId": 687,
+      "title": "위암 치료 옵션 안내",
+      "slug": "stomach",
+      "modified": "2026-12-05T09:58:54",
+      "faq": "https://apuda.app/library/faq/stomach/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 위암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/stomach/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_687"
+    },
+    {
+      "postId": 621,
+      "title": "전립선암 신약·표적·방사선치료 알아보기",
+      "slug": "prostate",
+      "modified": "2026-12-06T08:09:26",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_621"
+    },
+    {
+      "postId": 557,
+      "title": "췌장암 면역항암치료와 표적치료, 적용 대상과 최신 흐름",
+      "slug": "pancreas",
+      "modified": "2026-12-06T08:09:54",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_557"
+    },
+    {
+      "postId": 495,
+      "title": "림프종 치료: CAR‑T, 표적치료, 신약",
+      "slug": "lymphoma",
+      "modified": "2026-12-05T09:58:58",
+      "faq": "https://apuda.app/library/faq/lymphoma/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 림프종 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lymphoma/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_495"
+    },
+    {
+      "postId": 435,
+      "title": "폐암 치료법 종류: 면역항암치료, 표적치료, ADC 치료 이해하기",
+      "slug": "lung",
+      "modified": "2026-12-06T08:09:49",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_435"
+    },
+    {
+      "postId": 387,
+      "title": "간암 면역항암제와 표적치료 병용요법 이해하기",
+      "slug": "liver",
+      "modified": "2026-12-06T08:10:02",
+      "faq": "https://apuda.app/library/faq/liver/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 간암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/liver/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_387"
+    },
+    {
+      "postId": 323,
+      "title": "신장암 표적치료와 신약 흐름 알아보기",
+      "slug": "kidney",
+      "modified": "2026-12-06T08:09:58",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_323"
+    },
+    {
+      "postId": 263,
+      "title": "자궁내막암 치료: 면역·표적·호르몬 치료 가이드",
+      "slug": "endometrial",
+      "modified": "2026-12-06T08:10:40",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_263"
+    },
+    {
+      "postId": 219,
+      "title": "대장암 면역항암치료와 표적치료, 신약 치료 알아보기",
+      "slug": "colorectal",
+      "modified": "2026-12-06T08:56:51",
+      "faq": "https://apuda.app/library/faq/colorectal/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 대장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/colorectal/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_219"
+    },
+    {
+      "postId": 161,
+      "title": "자궁경부암치료면역항암표적치료신약",
+      "slug": "cervical",
+      "modified": "2026-12-06T09:27:29",
+      "faq": "https://apuda.app/library/faq/cervical/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁경부암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/cervical/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_161"
+    },
+    {
+      "postId": 105,
+      "title": "유방암의 새로운 치료법, 면역·표적·ADC 치료란?",
+      "slug": "breast",
+      "modified": "2026-12-06T09:40:55",
+      "faq": "https://apuda.app/library/faq/breast/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 유방암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/breast/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_105"
+    },
+    {
+      "postId": 41,
+      "title": "담도암 면역항암치료와 표적치료, 병용치료의 특징",
+      "slug": "biliary",
+      "modified": "2026-12-06T13:09:35",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_41"
+    },
+    {
+      "postId": 749,
+      "title": "갑상선암 치료 후 궁금해요: 목소리, 요오드 치료, 부작용",
+      "slug": "thyroid",
+      "modified": "2026-12-06T13:23:49",
+      "faq": "https://apuda.app/library/faq/thyroid/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 갑상선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/thyroid/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_749"
+    },
+    {
+      "postId": 685,
+      "title": "위암 수술 후 식사와 항암치료 핵심 정보",
+      "slug": "stomach",
+      "modified": "2026-12-06T13:27:16",
+      "faq": "https://apuda.app/library/faq/stomach/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 위암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/stomach/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_685"
+    },
+    {
+      "postId": 619,
+      "title": "전립선암 로봇수술과 호르몬치료 및 부작용 안내",
+      "slug": "prostate",
+      "modified": "2026-12-06T13:45:50",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_619"
+    },
+    {
+      "postId": 555,
+      "title": "췌장암 휘플수술과 항암치료 부작용 관리",
+      "slug": "pancreas",
+      "modified": "2026-12-06T18:12:30",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_555"
+    },
+    {
+      "postId": 433,
+      "title": "폐암 수술 후 호흡 재활과 항암치료의 모든 것",
+      "slug": "lung",
+      "modified": "2026-12-06T20:50:47",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_433"
+    },
+    {
+      "postId": 385,
+      "title": "간암 수술 후 회복과 전신치료 부작용 관리 안내",
+      "slug": "liver",
+      "modified": "2026-12-06T20:55:36",
+      "faq": "https://apuda.app/library/faq/liver/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 간암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/liver/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_385"
+    },
+    {
+      "postId": 321,
+      "title": "신장암 수술과 면역항암치료 및 부작용 안내",
+      "slug": "kidney",
+      "modified": "2026-12-06T21:59:36",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_321"
+    },
+    {
+      "postId": 261,
+      "title": "자궁내막암 수술·항암·부작용 핵심 정리",
+      "slug": "endometrial",
+      "modified": "2026-12-06T22:03:41",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_261"
+    },
+    {
+      "postId": 217,
+      "title": "대장암 장루 관리와 항암치료 및 부작용 알아보기",
+      "slug": "colorectal",
+      "modified": "2026-12-06T22:09:25",
+      "faq": "https://apuda.app/library/faq/colorectal/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 대장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/colorectal/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_217"
+    },
+    {
+      "postId": 159,
+      "title": "자궁경부암 치료: 보존 옵션과 항암치료 부작용",
+      "slug": "cervical",
+      "modified": "2026-12-06T22:13:42",
+      "faq": "https://apuda.app/library/faq/cervical/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁경부암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/cervical/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_159"
+    },
+    {
+      "postId": 103,
+      "title": "유방암 치료와 재건, 자주 묻는 궁금증 정리",
+      "slug": "breast",
+      "modified": "2026-12-06T22:20:21",
+      "faq": "https://apuda.app/library/faq/breast/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 유방암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/breast/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_103"
+    },
+    {
+      "postId": 39,
+      "title": "담도암 담낭암 치료 과정과 부작용 안내",
+      "slug": "biliary",
+      "modified": "2026-12-06T22:37:37",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_39"
+    },
+    {
+      "postId": 747,
+      "title": "갑상선암 치료, 수술부터 유전자 검사까지 궁금증 풀이",
+      "slug": "thyroid",
+      "modified": "2026-12-06T22:51:28",
+      "faq": "https://apuda.app/library/faq/thyroid/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 갑상선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/thyroid/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_747"
+    },
+    {
+      "postId": 617,
+      "title": "전립선암 전이와 수술, 유전자 검사까지 알아보기",
+      "slug": "prostate",
+      "modified": "2026-12-07T02:30:43",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_617"
+    },
+    {
+      "postId": 553,
+      "title": "췌장암 수술 가능 여부와 유전자 검사 및 수술 방법 안내",
+      "slug": "pancreas",
+      "modified": "2026-12-07T02:37:50",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_553"
+    },
+    {
+      "postId": 431,
+      "title": "폐암 환자를 위한 치료 정보: 소세포폐암, 유전자 검사, 수술",
+      "slug": "lung",
+      "modified": "2026-12-07T06:17:21",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_431"
+    },
+    {
+      "postId": 383,
+      "title": "간암과 간경변 동반 시 치료와 수술 기준",
+      "slug": "liver",
+      "modified": "2026-12-07T06:17:48",
+      "faq": "https://apuda.app/library/faq/liver/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 간암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/liver/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_383"
+    },
+    {
+      "postId": 319,
+      "title": "신장암의 전이와 유전자 검사 및 수술 방법",
+      "slug": "kidney",
+      "modified": "2026-12-07T06:21:56",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_319"
+    },
+    {
+      "postId": 259,
+      "title": "자궁내막암: 증식증과 수술 등 주요 정보",
+      "slug": "endometrial",
+      "modified": "2026-12-07T06:27:00",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_259"
+    },
+    {
+      "postId": 215,
+      "title": "대장암·직장암 차이와 치료 핵심",
+      "slug": "colorectal",
+      "modified": "2026-12-07T07:01:05",
+      "faq": "https://apuda.app/library/faq/colorectal/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 대장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/colorectal/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_215"
+    },
+    {
+      "postId": 157,
+      "title": "자궁경부암 초기·진단·수술 궁금증 정리",
+      "slug": "cervical",
+      "modified": "2026-12-07T07:01:35",
+      "faq": "https://apuda.app/library/faq/cervical/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁경부암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/cervical/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_157"
+    },
+    {
+      "postId": 37,
+      "title": "담도암과 담낭암의 차이와 유전자 검사 및 수술",
+      "slug": "biliary",
+      "modified": "2026-12-07T07:47:10",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_37"
+    },
+    {
+      "postId": 745,
+      "title": "갑상선암 검사 방법과 진단 종류 비교",
+      "slug": "thyroid",
+      "modified": "2026-12-07T08:10:55",
+      "faq": "https://apuda.app/library/faq/thyroid/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 갑상선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/thyroid/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_745"
+    },
+    {
+      "postId": 681,
+      "title": "위암 조직검사와 HER2 검사 궁금증 정리",
+      "slug": "stomach",
+      "modified": "2026-12-07T08:27:20",
+      "faq": "https://apuda.app/library/faq/stomach/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 위암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/stomach/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_681"
+    },
+    {
+      "postId": 615,
+      "title": "전립선암 진료 전 알아두는 MRI와 조직검사",
+      "slug": "prostate",
+      "modified": "2026-12-07T08:48:44",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_615"
+    },
+    {
+      "postId": 551,
+      "title": "췌장암 내시경초음파 검사와 조직검사, 유전자 확인이 필요한 이유",
+      "slug": "pancreas",
+      "modified": "2026-12-07T09:32:29",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_551"
+    },
+    {
+      "postId": 493,
+      "title": "림프종 조직검사: 필요성 &#038; 절차",
+      "slug": "lymphoma",
+      "modified": "2026-12-05T10:02:46",
+      "faq": "https://apuda.app/library/faq/lymphoma/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 림프종 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lymphoma/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_493",
+      "identityNote": "HTML ampersand entity normalized; ID, status, title, modified matched"
+    },
+    {
+      "postId": 429,
+      "title": "폐암 진단 검사, CT부터 조직검사까지",
+      "slug": "lung",
+      "modified": "2026-12-07T09:15:03",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_429"
+    },
+    {
+      "postId": 381,
+      "title": "간암 진단 검사와 B형간염의 연관성",
+      "slug": "liver",
+      "modified": "2026-12-07T13:09:42",
+      "faq": "https://apuda.app/library/faq/liver/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 간암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/liver/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_381"
+    },
+    {
+      "postId": 317,
+      "title": "신장암 진단 검사와 투명세포형 신장암의 특징",
+      "slug": "kidney",
+      "modified": "2026-12-07T09:32:58",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_317"
+    },
+    {
+      "postId": 257,
+      "title": "자궁내막암 조직검사와 중요 정보",
+      "slug": "endometrial",
+      "modified": "2026-12-05T10:03:10",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_257"
+    },
+    {
+      "postId": 213,
+      "title": "대장암 예방과 치료의 시작, 내시경부터 유전자 검사까지",
+      "slug": "colorectal",
+      "modified": "2026-12-07T13:10:10",
+      "faq": "https://apuda.app/library/faq/colorectal/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 대장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/colorectal/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_213"
+    },
+    {
+      "postId": 155,
+      "title": "자궁경부암 예방과 검사, 꼭 알아야 할 점",
+      "slug": "cervical",
+      "modified": "2026-12-05T10:03:05",
+      "faq": "https://apuda.app/library/faq/cervical/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁경부암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/cervical/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_155"
+    },
+    {
+      "postId": 35,
+      "title": "담도암 진단을 위한 정밀 검사와 유전자 변이 확인법",
+      "slug": "biliary",
+      "modified": "2026-12-05T10:03:26",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_35"
+    },
+    {
+      "postId": 679,
+      "title": "위암 초기 증상과 검사의 중요성",
+      "slug": "stomach",
+      "modified": "2026-12-05T10:03:22",
+      "faq": "https://apuda.app/library/faq/stomach/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 위암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/stomach/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_679"
+    },
+    {
+      "postId": 613,
+      "title": "전립선암 초기 증상과 위험 신호, PSA 검사가 중요한 이유",
+      "slug": "prostate",
+      "modified": "2026-12-05T10:03:30",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_613"
+    },
+    {
+      "postId": 549,
+      "title": "췌장암 초기 증상과 의심 신호, 정밀 CT 검사가 필요한 이유",
+      "slug": "pancreas",
+      "modified": "2026-12-05T10:03:36",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_549"
+    },
+    {
+      "postId": 491,
+      "title": "림프종 초기 증상과 주의해야 할 신호, PET-CT 검사 역할",
+      "slug": "lymphoma",
+      "modified": "2026-12-05T10:03:46",
+      "faq": "https://apuda.app/library/faq/lymphoma/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 림프종 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lymphoma/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_491"
+    },
+    {
+      "postId": 427,
+      "title": "폐암 초기 증상과 저선량 흉부 CT 검사의 중요성",
+      "slug": "lung",
+      "modified": "2026-12-05T10:03:42",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_427"
+    },
+    {
+      "postId": 379,
+      "title": "간암 초기 증상과 위험 신호, 조기 발견을 위한 검사",
+      "slug": "liver",
+      "modified": "2026-12-05T10:03:50",
+      "faq": "https://apuda.app/library/faq/liver/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 간암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/liver/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_379"
+    },
+    {
+      "postId": 315,
+      "title": "신장암 초기 증상과 위험 신호, 복부 CT 검사가 중요한 이유",
+      "slug": "kidney",
+      "modified": "2026-12-05T10:03:54",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_315"
+    },
+    {
+      "postId": 255,
+      "title": "자궁내막암 초기 증상과 검사의 중요성",
+      "slug": "endometrial",
+      "modified": "2026-12-05T10:04:20",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_255"
+    },
+    {
+      "postId": 211,
+      "title": "대장암 초기 증상과 분변잠혈검사 꼭 알아두세요",
+      "slug": "colorectal",
+      "modified": "2026-12-05T10:04:07",
+      "faq": "https://apuda.app/library/faq/colorectal/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 대장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/colorectal/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_211"
+    },
+    {
+      "postId": 33,
+      "title": "담도암 주요 증상인 황달과 복부 CT·MRI 검사의 필요성",
+      "slug": "biliary",
+      "modified": "2026-12-05T10:04:11",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_33"
+    },
+    {
+      "postId": 12,
+      "title": "유방암 초기 증상과 자가검진, 유방촬영술의 중요성",
+      "slug": "breast",
+      "modified": "2026-12-05T10:04:15",
+      "faq": "https://apuda.app/library/faq/breast/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 유방암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/breast/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_12"
+    }
+  ]
+}
