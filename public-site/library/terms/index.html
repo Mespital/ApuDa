@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="암 진료, 항암·방사선 치료, 수술 후에 듣는 용어와 환자 검색 표현을 찾아 관련 자료로 이동하세요. 진단과 응급 판단을 하지 않습니다.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://apuda.app/library/terms/">
+<title>암 진료 용어·환자 표현 찾기 | ApuDa</title>
+<style>
+:root{color-scheme:light;--ink:#152538;--muted:#465d70;--accent:#075780;--edge:#c4d4de;--bg:#f3f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(100% - 2rem,56rem);margin-inline:auto}
+header{padding-block:1.15rem}
+header a{font-weight:750}
+a{color:var(--accent);text-underline-offset:.19em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #913e08;outline-offset:3px}
+h1{font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.22;margin:.5rem 0 .75rem;letter-spacing:-.04em}
+p{margin:.4rem 0 .8rem}
+.tag{color:#0e5769;font-size:.85rem;font-weight:750;letter-spacing:.04em;margin:0}
+.hero{padding:clamp(1rem,4vw,2rem);background:#fff;border:1px solid var(--edge);border-radius:1.15rem}
+.help{color:var(--muted)}
+.alert{margin:1rem 0 0;padding:.7rem 1rem;background:#fff3e4;color:#59290f;border-left:.25rem solid #ae5a27;border-radius:.4rem}
+.alert a{color:#74350f;font-weight:700}
+.controls{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;margin-top:1.2rem}
+fieldset{border:0;padding:0;margin:0;min-inline-size:0}
+label{display:block;font-weight:750}
+.search-row{display:flex;gap:.55rem;margin-top:.25rem}
+input,select,button{font:inherit;color:inherit}
+input,select{background:#fff;border:1px solid #677c8d;border-radius:.6rem;padding:.65rem .7rem;min-height:2.75rem}
+input{flex:1;min-width:0}
+select{width:min(100%,18rem)}
+button{min-height:2.75rem;cursor:pointer;background:#e9f4fa;border:1px solid #759db4;color:#064968;border-radius:.6rem;padding:.45rem .8rem}
+button[hidden],section[hidden]{display:none}
+.examples{display:flex;flex-wrap:wrap;gap:.45rem;margin:.15rem 0 .3rem}
+.examples button{background:#fff;border-radius:1.4rem}
+.results{padding-block:1.25rem}
+.result{display:block;border:1px solid var(--edge);border-radius:.85rem;background:#fff;padding:.85rem 1rem;margin:.6rem 0}
+.result h3{font-size:1.08rem;line-height:1.45;margin:.22rem 0}
+.category{font-size:.86rem;font-weight:750;color:#385866;margin:0}
+nav.links{display:flex;gap:.2rem 1rem;flex-wrap:wrap}
+nav.links a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:650}
+footer{padding:0 0 1.2rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><a href="/">ApuDa 홈</a></header>
+<main>
+<section class="hero" aria-labelledby="page-title">
+<p class="tag">2층 서재 · 환자와 보호자를 위한 자료 찾기</p>
+<h1 id="page-title">암 진료 용어·환자 표현 찾기</h1>
+<p>항암치료 중이나 수술 후에 들은 말을 입력해 보세요. <strong>1,000개 검색 표현</strong>을 관련 자료 주제 <strong>280개</strong>로 묶었습니다.</p>
+<p class="help">입력은 브라우저 안에서만 처리됩니다. 이름·연락처·환자번호는 입력하지 마세요.</p>
+<div class="alert">이 검색은 진단이나 응급 판단을 하지 않습니다. 지금 상태가 위급하면 검색하지 말고 <a href="tel:119">119에 연락</a>하세요. <a href="/emergency/">ApuDa 응급 안내</a></div>
+<fieldset class="controls" id="controls" disabled>
+  <div><label for="term">찾을 용어나 표현</label>
+  <div class="search-row"><input id="term" type="search" autocomplete="off" spellcheck="false" maxlength="150" placeholder="예: 케모포트, 키67, 장루" aria-describedby="search-help"><button id="clear" type="button">지우기</button></div></div>
+  <div id="search-help" class="help">용어뿐 아니라 환자가 말하듯 쓴 표현으로도 찾을 수 있어요.</div>
+  <div class="examples" aria-label="예시 검색"><button type="button" data-example="케모포트">케모포트</button><button type="button" data-example="키67">키67</button><button type="button" data-example="장루">장루</button><button type="button" data-example="림프부종">림프부종</button></div>
+  <div><label for="scope">자료 범위</label><select id="scope"><option value="">전체</option></select></div>
+</fieldset>
+<noscript><p>용어 검색을 사용하려면 브라우저에서 자바스크립트를 켜 주세요. <a href="/library/faq/">암종별 FAQ</a>는 바로 열 수 있어요.</p></noscript>
+</section>
+<section class="results" aria-labelledby="result-title">
+<h2 id="result-title">검색 결과</h2>
+<p id="status" role="status" aria-live="polite">검색 목록을 불러오는 중입니다.</p>
+<button id="retry" type="button" hidden>목록 다시 불러오기</button>
+<div id="entries"></div>
+<button id="more" type="button" hidden>결과 더 보기</button>
+</section>
+</main>
+<footer>각 링크는 이미 공개된 교육 자료로 이어집니다. 모든 검색 표현에 별도의 설명 문서가 있는 것은 아닙니다.</footer>
+<script>
+(()=>{'use strict';
+const at=id=>document.getElementById(id);
+const ui={term:at('term'),scope:at('scope'),entries:at('entries'),status:at('status'),more:at('more'),retry:at('retry'),controls:at('controls')};
+const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/^[\s"'“”‘’]+|[\s"'“”‘’?!？！.。]+$/g,'').replace(/[\s\-‐‑–−]/g,'');
+const queryKey=s=>normalize(s).replace(/(?:뜻을알려주세요|뜻을알려줘|뜻이뭐예요|뜻이뭐야|무슨뜻인가요|무슨뜻|뜻)$/,'');
+const faq=['/library/faq/','암종별 FAQ 전체'];
+const intro=['/library/first30/','암 진단 첫 30일 안내'];
+const markers=['/library/biomarkers/','ApuDa 검사·바이오마커 자료'];
+const treat=['/library/treatment-map/','ApuDa 암종별 치료결정 지도'];
+const side=['https://www.cancer.gov/about-cancer/treatment/side-effects','암 치료 부작용 자료 모음 (미국 국립암연구소·영문)'];
+const msk='https://www.mskcc.org/ko/cancer-care/patient-education/';
+const nci='https://www.cancer.gov/publications/dictionaries/cancer-terms/def/';
+const direct={
+ 'BASE-001':[[nci+'ki-67-proliferation-index','Ki-67 용어 사전 (미국 국립암연구소·영문)']],
+ 'BASE-002':[['/library/biomarkers/?id=EGFR','ApuDa EGFR 자료']],
+ 'BASE-003':[['/library/biomarkers/?id=KRAS','ApuDa KRAS 자료']],
+ 'BASE-013':[['/library/faq/?cancer=pancreas','췌장암 자료를 찾는 경우'],['/library/faq/?cancer=prostate','전립선암 자료를 찾는 경우']],
+ 'BASE-014':[[nci+'neoadjuvant-therapy','선행요법 용어 사전 (미국 국립암연구소·영문)']],
+ 'BASE-015':[[nci+'adjuvant-therapy','수술 후 보조요법 용어 사전 (미국 국립암연구소·영문)']],
+ 'BASE-016':[[nci+'neoadjuvant-therapy','선행요법 (영문)'],[nci+'adjuvant-therapy','수술 후 보조요법 (영문)'],[nci+'supportive-care','지지요법 (영문)']],
+ 'BASE-018':[[nci+'induction-therapy','유도요법 용어 사전 (미국 국립암연구소·영문)']],
+ 'BASE-019':[[nci+'consolidation-therapy','공고요법 용어 사전 (미국 국립암연구소·영문)']],
+ 'BASE-020':[[nci+'maintenance-therapy','유지요법 용어 사전 (미국 국립암연구소·영문)']],
+ 'BASE-050':[[nci+'port','케모포트 용어 사전 (미국 국립암연구소·영문)']],
+ 'BASE-051':[[msk+'caring-for-your-ileostomy-colostomy','회장루·결장루 안내 (MSK 한국어)']],
+ 'CARE-048':[['https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-pdq','암 치료의 구강 합병증 안내 (미국 국립암연구소·영문)']],
+ 'CARE-084':[[nci+'peripheral-neuropathy','말초신경병증 용어 사전 (미국 국립암연구소·영문)']],
+ 'CARE-176':[[nci+'lymphedema','림프부종 용어 사전 (미국 국립암연구소·영문)']]
+};
+function references(topic,g,s){
+ if(direct[topic.id])return direct[topic.id];
+ return s===0?[side,faq]:s===1?[faq,intro]:g==='검사·결과지'?[markers,faq]:[treat,faq];
+}
+function prepare(input){
+ if(!input||!Array.isArray(input.scopes)||!Array.isArray(input.groups)||!Array.isArray(input.topics)||input.topics.length!==280)throw new Error('index');
+ const items=input.topics.map(([id,title,scope,group,caution,terms])=>({id,title,scope,group,caution,terms:terms.map(label=>({label,key:normalize(label)}))}));
+ if(items.reduce((n,t)=>n+t.terms.length,0)!==1000||items.some(t=>t.terms.some(a=>!a.key)))throw new Error('index coverage');
+ return items;
+}
+function find(catalog,q,scope){
+ const literal=normalize(q),key=queryKey(q);if(!key&&!literal)return [];
+ const results=[];
+ for(const t of catalog){
+   if(scope!==null&&t.scope!==scope)continue;
+   const exact=t.terms.find(a=>a.key===literal||(key&&a.key===key));
+   const hit=exact||(key.length>1?t.terms.find(a=>a.key.includes(key)):null);
+   if(hit)results.push({t,hit,rank:exact?0:hit.key.startsWith(key)?1:2});
+ }
+ results.sort((a,b)=>a.rank-b.rank);
+ if(results.some(x=>x.rank===0))return results.filter(x=>x.rank===0);
+ return results;
+}
+let catalog, data, displayed=12;
+function element(tag,text,kind){
+ const e=document.createElement(tag);if(text)e.textContent=text;if(kind)e.className=kind;return e;
+}
+function render(browse=false){
+ const raw=ui.term.value, scope=ui.scope.value===''?null:Number(ui.scope.value);
+ const key=queryKey(raw), hasInput=Boolean(raw.trim());
+ const matches=hasInput?find(catalog,raw,scope):(browse&&scope!==null?catalog.filter(t=>t.scope===scope).map(t=>({t,hit:null,rank:-1})):[]);
+ ui.entries.replaceChildren();ui.more.hidden=matches.length<=displayed;
+ if(!matches.length){
+  ui.status.textContent=hasInput?(key?(scope===null?'일치하는 표현이 없어요. 짧은 단어나 다른 표기로 검색해 보세요.':'선택한 자료 범위에 결과가 없어요. 범위를 ‘전체’로 바꿔 보세요.'):'찾을 용어나 표현을 입력해 주세요.'):'검색어를 입력하거나 예시를 선택해 주세요.';
+  return;
+ }
+ ui.status.textContent=(matches[0].rank>0?'부분 일치 · ':'')+'관련 자료 주제 '+matches.length+'개'+(matches.length>displayed?' · '+displayed+'개 표시 중':'');
+ for(const {t,hit} of matches.slice(0,displayed)){
+   const node=element('article',null,'result');
+   const group=data.groups[t.group];
+   node.append(element('p',group,'category'));
+   // A colloquial or safety-sensitive phrase is not a clinical finding or a synonym.
+   const same=hit&&hit.key===normalize(t.title);
+   const headline=hit?(same?t.title:hit.label):(t.caution?t.terms[0].label:t.title);
+   node.append(element('h3',headline));
+   if(hit&&!same&&t.scope===2&&!t.caution)node.append(element('p','연관 용어: '+t.title,'help'));
+   if(t.id==='BASE-013')node.append(element('p','PC만으로는 뜻을 단정할 수 없어요. 진료기록에 적힌 전체 이름을 확인해 주세요.','help'));
+   else if(t.id==='BASE-016')node.append(element('p','‘보조요법’이라고 들었다면 진료 상황에 맞는 자료를 골라 보세요.','help'));
+   const list=element('nav',null,'links');
+   list.setAttribute('aria-label','관련 자료');
+   for(const [url,label] of references(t,group,t.scope)){
+      const a=element('a',label);a.href=url;
+      if(url.startsWith('https:'))a.rel='noreferrer';
+      list.append(a);
+   }
+   node.append(list);ui.entries.append(node);
+ }
+}
+async function init(){
+ ui.retry.hidden=true;ui.status.textContent='검색 목록을 불러오는 중입니다.';
+ try{
+   const r=await fetch('./search-index.v1.json');
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   data=await r.json();catalog=prepare(data);
+   data.scopes.forEach((s,i)=>ui.scope.add(new Option(s,String(i))));
+   ui.controls.disabled=false;render();
+ }catch(_){
+   ui.status.textContent='검색 목록을 불러오지 못했습니다. 다시 시도하거나 아래 FAQ를 열어 주세요.';
+   const link=element('a',faq[1]);link.href=faq[0];ui.entries.replaceChildren(link);ui.retry.hidden=false;
+ }
+}
+ui.term.addEventListener('input',()=>{displayed=12;if(!ui.term.value.trim())ui.scope.value='';render();});
+ui.scope.addEventListener('change',()=>{displayed=12;render(true);});
+at('clear').addEventListener('click',()=>{ui.term.value='';ui.scope.value='';displayed=12;render();ui.term.focus();});
+ui.more.addEventListener('click',()=>{displayed+=12;render(true);});
+ui.retry.addEventListener('click',init);
+document.querySelectorAll('[data-example]').forEach(e=>e.addEventListener('click',()=>{ui.term.value=e.dataset.example;ui.scope.value='';displayed=12;render();ui.term.focus();}));
+init();
+})();
+</script>
+</body>
+</html>
