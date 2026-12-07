@@ -113,7 +113,7 @@ button.empty-primary:hover{background:#0b479c;border-color:#0b479c}
 </section>
 </main>
 <footer>
-<p>검색 표현 3,243개 · 자료 주제 678개 · 쉬운 뜻풀이 504개. 뜻을 실은 용어는 공식 출처를 함께 표시합니다. 나머지 검색 결과는 관련 교육 자료로 이어집니다.</p>
+<p>검색 표현 3,441개 · 자료 주제 716개 · 쉬운 뜻풀이 542개. 뜻을 실은 용어는 공식 출처를 함께 표시합니다. 나머지 검색 결과는 관련 교육 자료로 이어집니다.</p>
 <p class="medical-note">* 이 자료는 환자와 보호자를 위한 참고 정보입니다. 의료진의 진단·치료 또는 개인별 의학적 조언을 대신하지 않습니다.</p>
 </footer>
 <script>
@@ -148,6 +148,44 @@ const direct={
  'CARE-176':[[nci+'lymphedema','림프부종 용어 사전 (미국 국립암연구소·영문)']]
 };
 const englishNames={
+ "KID-001":"Renal cell carcinoma",
+ "KID-002":"Clear cell renal cell carcinoma",
+ "KID-003":"Papillary renal cell carcinoma",
+ "KID-004":"Chromophobe renal cell carcinoma",
+ "KID-005":"WHO/ISUP grading system for renal cell carcinoma",
+ "KID-006":"Sarcomatoid differentiation in renal cell carcinoma",
+ "KID-007":"Partial nephrectomy",
+ "KID-008":"Radical nephrectomy",
+ "KID-009":"Positive surgical margin after partial nephrectomy",
+ "KID-010":"Renal mass biopsy",
+ "OVA-001":"Cancer antigen 125",
+ "OVA-002":"Homologous recombination deficiency",
+ "OVA-003":"High-grade serous ovarian carcinoma",
+ "OVA-004":"Low-grade serous ovarian carcinoma",
+ "OVA-005":"Borderline ovarian tumor",
+ "OVA-006":"Primary cytoreductive surgery",
+ "OVA-007":"Interval cytoreductive surgery",
+ "OVA-008":"No macroscopic residual disease after ovarian cytoreductive surgery",
+ "OVA-009":"Omentectomy",
+ "OVA-010":"Primary peritoneal cancer",
+ "END-001":"Pathogenic POLE exonuclease domain mutation",
+ "END-002":"p53-abnormal endometrial cancer",
+ "END-003":"No specific molecular profile",
+ "END-004":"Mismatch repair deficiency in endometrial cancer",
+ "END-005":"Sentinel lymph node mapping in endometrial cancer",
+ "END-006":"Lymphovascular space invasion in endometrial cancer",
+ "END-007":"Endometrioid endometrial carcinoma",
+ "END-008":"Uterine serous carcinoma",
+ "KID-011":"Von Hippel–Lindau tumor suppressor gene",
+ "KID-012":"International Metastatic Renal Cell Carcinoma Database Consortium risk group",
+ "BLA-001":"Cystoscopy",
+ "BLA-002":"Urine cytology",
+ "BLA-003":"Non-muscle-invasive bladder cancer",
+ "BLA-004":"Muscle-invasive bladder cancer",
+ "BLA-005":"Bladder carcinoma in situ",
+ "BLA-006":"Transurethral resection of bladder tumor",
+ "BLA-007":"Repeat transurethral resection of bladder tumor",
+ "BLA-008":"Intravesical Bacillus Calmette–Guérin immunotherapy",
  "THY-001":"Korean Thyroid Imaging Reporting and Data System",
  "THY-002":"low-suspicion K-TIRADS category 3",
  "THY-003":"intermediate-suspicion K-TIRADS category 4",
@@ -660,18 +698,56 @@ const englishNames={
  "TRIAL-016":"institutional review board",
 };
 const definitions={
- "THY-001":["한국 갑상선 초음파 분류(K-TIRADS)","갑상선 초음파에서 결절의 모양을 보고 암이 의심되는 정도를 분류하는 한국 기준이에요. 세포를 채취해 판단하는 베데스다 분류와는 검사 방법이 다르고, 이 숫자가 암의 병기는 아니에요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","대한갑상선영상의학회"],
- "THY-002":["K-TIRADS 3: 낮은 의심 소견","갑상선 초음파에서 암이 의심되는 정도가 낮은 범주예요. 암이 없다고 확정한 결과는 아니며, 결절 크기와 다른 소견을 함께 보고 관찰 또는 추가 검사를 논의해요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","대한갑상선영상의학회"],
- "THY-003":["K-TIRADS 4: 중간 의심 소견","갑상선 초음파에서 암이 의심되는 정도가 중간인 범주예요. 조직이나 세포 검사로 확정했다는 말이 아니고, 결절 크기 등 다른 소견과 함께 다음 검사를 정해요. K-TIRADS 4와 베데스다 IV는 다른 결과예요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","대한갑상선영상의학회"],
- "THY-004":["K-TIRADS 5: 높은 의심 소견","갑상선 초음파에서 암을 의심하는 특징이 뚜렷한 범주예요. 숫자 5는 초음파 분류이며, 암이 5기라는 뜻이나 암이 확정됐다는 뜻은 아니에요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","대한갑상선영상의학회"],
- "THY-005":["갑상선 베데스다 세포검사 분류","갑상선 결절에서 가는 바늘로 채취한 세포의 상태를 여섯 범주로 보고하는 방식이에요. 초음파를 보고 매기는 K-TIRADS와 다르고, 이 번호가 진단된 갑상선암의 병기를 뜻하지는 않아요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
- "THY-006":["베데스다 I: 비진단","채취한 세포가 부족하거나 판독에 적합하지 않아 진단을 내리기 어려웠다는 뜻이에요. 양성이나 암이라고 판단한 결과가 아니며, 초음파 소견 등을 고려해 추가 검사 여부를 정해요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
- "THY-007":["베데스다 II: 양성","채취한 세포에서 비암성인 양성 소견을 보였다는 뜻이에요. 세포검사 결과를 설명하는 범주이므로, 추적관찰이 필요한지는 초음파 모습과 다른 소견도 함께 보고 정해요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
- "THY-008":["베데스다 III: 의미 불확실 비정형","세포에서 일부 평소와 다른 모양이 있지만, 그 소견만으로 양성인지 악성인지 분류하기 어렵다는 뜻이에요. AUS라고도 쓰며, 암 확정이나 음성 결과가 아니에요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
- "THY-009":["베데스다 IV: 여포성 종양","갑상선 세포검사에서 여포 형태의 종양이 의심되는 범주예요. 세포만 보고 양성 여포선종과 여포암을 확실히 나누기 어려울 수 있어요. 종양을 둘러싼 막이나 혈관을 침범했는지 살피려면 조직 평가가 필요할 수 있어요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
- "THY-010":["베데스다 V: 악성 의심","갑상선 세포검사에서 암이 의심되는 모습이 있지만, 악성으로 판독한 베데스다 VI와는 구분되는 범주예요. 이 번호로 암이 얼마나 퍼졌는지 알 수는 없어요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
- "THY-011":["베데스다 VI: 악성","채취한 갑상선 세포에서 악성으로 판단할 수 있는 소견이 나왔다는 범주예요. 이 번호가 암의 병기는 아니에요. 의료진은 암의 종류와 주변 검사 결과를 함께 보고 다음 진료를 정해요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
- "THY-012":["항갑상선글로불린 항체(TgAb)","갑상선글로불린(Tg)에 반응하는 항체예요. 분화갑상선암 치료 뒤 추적할 때 이 항체가 있으면 일부 Tg 검사 결과에 영향을 줄 수 있어 의료진이 두 결과와 변화 추세를 함께 봐요. 이 항체만으로 재발을 판단하지 않아요.","https://www.thyroid.org/professionals/laboratory-services-library/thyroglobulin-tg-assays/","/library/faq/thyroid/follow-up/","갑상선암 추적관찰 FAQ 보기","미국갑상선학회"],
+ "KID-001":["신세포암(RCC)","신장에서 소변을 만드는 가는 관 계통의 세포에서 생기는 암이에요. 신장에서 생긴 모든 종양을 뜻하지는 않으며, 신우에 생기는 요로상피암과도 달라요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/epidemiology-aetiology-and-pathology","/library/faq/kidney/stage-pathology/#q6","관련 설명 읽기 (FAQ 6번)","유럽비뇨의학회"],
+ "KID-002":["투명세포형 신세포암(ccRCC)","현미경에서 세포가 맑게 보이는 특징을 가진 신세포암의 한 종류예요. 투명세포형이라는 말은 암의 종류이지 퍼진 정도를 뜻하는 병기는 아니에요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/epidemiology-aetiology-and-pathology","/library/faq/kidney/stage-pathology/#q6","관련 설명 읽기 (FAQ 6번)","유럽비뇨의학회"],
+ "KID-003":["유두상 신세포암(pRCC)","조직의 배열에서 유두처럼 돌출된 모양이 특징인 신세포암의 한 종류예요. 투명세포형과는 별개이며, 같은 유두상 신세포암 안에서도 결과와 치료 계획이 다를 수 있어요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/epidemiology-aetiology-and-pathology","/library/faq/kidney/stage-pathology/#q6","관련 설명 읽기 (FAQ 6번)","유럽비뇨의학회"],
+ "KID-004":["혐색소성 신세포암(chRCC)","세포 모양과 염색 특징이 다른 신세포암의 한 종류예요. 투명세포형이나 유두상에 사용하는 WHO/ISUP 등급을 그대로 매기지 않아요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/epidemiology-aetiology-and-pathology","/library/faq/kidney/stage-pathology/#q6","관련 설명 읽기 (FAQ 6번)","유럽비뇨의학회"],
+ "KID-005":["신세포암 WHO/ISUP 등급","일부 신세포암에서 세포 핵의 모양 등을 보고 등급을 정하는 병리 기준이에요. 암이 어디까지 퍼졌는지 나타내는 병기와 다르고, 모든 신장암에 같은 방식으로 쓰이지 않아요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/epidemiology-aetiology-and-pathology","/library/faq/kidney/stage-pathology/#q6","관련 설명 읽기 (FAQ 6번)","유럽비뇨의학회"],
+ "KID-006":["신세포암 육종양 분화","신세포암 조직의 일부가 현미경에서 육종과 비슷하게 보이는 변화를 말해요. 여러 신세포암 유형에서 나타날 수 있고, 처음부터 신장에 생긴 육종과는 다른 말이에요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/epidemiology-aetiology-and-pathology","/library/faq/kidney/stage-pathology/#q6","관련 설명 읽기 (FAQ 6번)","유럽비뇨의학회"],
+ "KID-007":["부분 신절제술","종양이 있는 부분을 제거하고 가능한 한 나머지 신장을 남기는 수술이에요. 가능한지는 종양의 크기와 위치, 신장 기능 등을 함께 보고 판단해요.","https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq","/library/faq/kidney/treatment-plan/#q10","관련 설명 읽기 (FAQ 10번)","미국 국립암연구소"],
+ "KID-008":["근치적 신절제술","종양이 있는 신장 전체와 필요한 주변 조직을 제거하는 수술이에요. ‘근치적’은 수술 방식의 명칭이지 완치를 보장한다는 뜻이 아니에요.","https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq","/library/faq/kidney/treatment-plan/#q9","관련 설명 읽기 (FAQ 9번)","미국 국립암연구소"],
+ "KID-009":["신장암 수술 절제연 양성","부분 신절제술로 떼어낸 조직의 절단면에서 종양 세포가 확인됐다는 뜻이에요. 재발이나 전이가 확정된 것은 아니며, 다른 병리 소견과 함께 추적 계획을 정해요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/disease-management","/library/faq/kidney/treatment-plan/#q10","관련 설명 읽기 (FAQ 10번)","유럽비뇨의학회"],
+ "KID-010":["신장 종괴 조직검사","신장에 보이는 덩이에서 조직을 채취해 어떤 종류인지 확인하는 검사예요. 영상에서 덩이가 보인다고 모두 암이거나 모두 조직검사가 필요한 것은 아니에요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/diagnostic-evaluation","/library/faq/kidney/symptoms-tests/#q5","관련 설명 읽기 (FAQ 5번)","유럽비뇨의학회"],
+ "OVA-001":["난소암 종양표지자 CA-125","난소암 진료에서 참고하는 혈액 종양표지자예요. 양성 질환에서도 높아질 수 있고 정상이라고 난소암이 배제되는 것도 아니에요. 영상이나 다른 검사와 함께 해석해요.","https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-list","/library/faq/ovarian/diagnosis-pathology/#q2","관련 설명 읽기 (FAQ 2번)","미국 국립암연구소"],
+ "OVA-002":["난소암 상동재조합 결핍(HRD)","세포가 손상된 DNA를 복구하는 한 가지 기능이 제대로 작동하지 않는 상태예요. 난소암에서 종양 검사로 평가하며, HRD 양성 자체가 유전성 BRCA 변이를 뜻하지 않아요.","https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq","/library/faq/ovarian/genetics-hrd/#q5","관련 설명 읽기 (FAQ 5번)","미국 국립암연구소"],
+ "OVA-003":["고등급 장액성 난소암(HGSC)","현미경에서 고등급 장액성 특징을 보이는 난소암의 한 종류예요. 고등급은 병리 특징이고, 암이 몇 기인지는 검사와 수술 소견 등을 통해 따로 판단해요.","https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq","/library/faq/ovarian/diagnosis-pathology/#q24","관련 설명 읽기 (FAQ 24번)","미국 국립암연구소"],
+ "OVA-004":["저등급 장액성 난소암(LGSC)","고등급 장액성 난소암과 병리 특징이 다른 유형이에요. ‘저등급’이 곧 초기라는 뜻은 아니며, 치료 계획도 병기와 암의 특성을 함께 고려해요.","https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq","/library/faq/ovarian/diagnosis-pathology/#q24","관련 설명 읽기 (FAQ 24번)","미국 국립암연구소"],
+ "OVA-005":["경계성 난소종양","현미경에서 세포가 비정상적으로 자라지만 일반적인 침윤성 난소암과는 다른 병리 범주예요. 양성 낭종과도 같지 않아 정확한 병리와 추적 계획을 확인해요.","https://www.cancer.gov/types/ovarian/hp/ovarian-borderline-tumors-treatment-pdq","/library/faq/ovarian/diagnosis-pathology/#q22","관련 설명 읽기 (FAQ 22번)","미국 국립암연구소"],
+ "OVA-006":["난소암 일차 종양감축수술","선행 항암치료보다 먼저 시행해 눈에 보이는 종양을 가능한 한 제거하는 수술이에요. 수술을 먼저 할 수 있는지는 종양 분포와 수술 위험 등을 보고 판단해요.","https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq","/library/faq/ovarian/surgery/#q6","관련 설명 읽기 (FAQ 6번)","미국 국립암연구소"],
+ "OVA-007":["난소암 중간 종양감축수술","선행 항암치료를 먼저 한 뒤에 종양을 가능한 한 제거하는 수술이에요. 수술 전에 항암치료를 받았다는 점에서 일차 종양감축수술과 순서가 달라요.","https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq","/library/faq/ovarian/surgery/#q6","관련 설명 읽기 (FAQ 6번)","미국 국립암연구소"],
+ "OVA-008":["난소암 육안적 잔존종양 없음","종양감축수술을 마쳤을 때 눈으로 확인되는 종양이 남지 않았다는 뜻이에요. 미세한 암세포까지 없거나 재발하지 않는다는 뜻은 아니에요.","https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq","/library/faq/ovarian/surgery/#q37","관련 설명 읽기 (FAQ 37번)","미국 국립암연구소"],
+ "OVA-009":["대망절제술","복부 장기 앞쪽에 덮여 있는 지방성 조직인 대망을 제거하는 수술이에요. 난소암에서는 병의 범위를 확인하고 종양을 제거하는 수술의 일부가 될 수 있어요.","https://www.cancer.gov/types/ovarian/patient/ovarian-epithelial-treatment-pdq","/library/faq/ovarian/surgery/#q7","관련 설명 읽기 (FAQ 7번)","미국 국립암연구소"],
+ "OVA-010":["원발성 복막암","복부 장기를 둘러싸는 복막에서 시작한 암이에요. 다른 곳에서 시작한 암이 복막으로 퍼진 경우와는 다르며, 상피성 난소암과 비슷한 방식으로 진료하는 경우가 있어요.","https://www.cancer.gov/types/ovarian/patient/ovarian-epithelial-treatment-pdq","/library/faq/ovarian/diagnosis-pathology/#q25","관련 설명 읽기 (FAQ 25번)","미국 국립암연구소"],
+ "END-001":["자궁내막암 병적 POLE 변이(POLEmut)","자궁내막암 분자 분류에 쓰는 결과예요. POLE 유전자의 특정 부위에서 의미가 확인된 병적 변이에 해당하며, 보고서에 있는 모든 POLE 변이를 같은 뜻으로 보지는 않아요.","https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq","/library/faq/endometrial/stage-pathology/#q3","관련 설명 읽기 (FAQ 3번)","미국 국립암연구소"],
+ "END-002":["자궁내막암 p53 이상(p53abn)","자궁내막암 분자 분류의 한 유형이에요. 조직 염색에서 보이는 비정상 패턴 등으로 평가하며, 이 결과만으로 가족에게 유전됐다고 판단하지 않아요.","https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq","/library/faq/endometrial/stage-pathology/#q3","관련 설명 읽기 (FAQ 3번)","미국 국립암연구소"],
+ "END-003":["특정 분자 프로필 없음(NSMP)","자궁내막암에서 병적 POLE 변이, 불일치 복구 결핍, p53 이상에 해당하지 않을 때 분류하는 유형이에요. 검사가 실패했다거나 모든 유전자가 정상이라는 뜻은 아니에요.","https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq","/library/faq/endometrial/stage-pathology/#q3","관련 설명 읽기 (FAQ 3번)","미국 국립암연구소"],
+ "END-004":["자궁내막암 불일치 복구 결핍(MMRd)","DNA 복제 중 생긴 오류를 고치는 기능이 종양에서 떨어진 상태예요. 린치증후군과 관련될 수 있지만 다른 원인도 있어, 종양 검사 한 가지만으로 유전 여부를 확정하지 않아요.","https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq","/library/faq/endometrial/stage-pathology/#q4","관련 설명 읽기 (FAQ 4번)","미국 국립암연구소"],
+ "END-005":["자궁내막암 감시림프절 검사","암이 림프관을 따라 이동할 때 먼저 도달할 가능성이 높은 림프절을 찾아 검사하는 방법이에요. 모든 림프절을 제거하는 것과 다르며, 찾지 못하면 추가 평가 방법을 의료진이 결정해요.","https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq","/library/faq/endometrial/surgery-fertility/#q7","관련 설명 읽기 (FAQ 7번)","미국 국립암연구소"],
+ "END-006":["자궁내막암 림프혈관 공간 침범(LVSI)","현미경으로 종양 주위의 작은 림프관이나 혈관 안에서 암세포가 보이는 소견이에요. 림프절 전이나 원격 전이 자체를 확인한 결과와는 달라요.","https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq","/library/faq/endometrial/stage-pathology/#q5","관련 설명 읽기 (FAQ 5번)","미국 국립암연구소"],
+ "END-007":["자궁내막양암","자궁내막암의 조직 유형 중 하나예요. 자궁내막 조직과 비슷한 모습이 보여 붙은 이름이며, 이 이름만으로는 분화도나 병기를 알 수 없어요.","https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq","/library/faq/endometrial/stage-pathology/#q21","관련 설명 읽기 (FAQ 21번)","미국 국립암연구소"],
+ "END-008":["자궁 장액성암","자궁내막에서 생기는 암의 조직 유형 중 하나예요. 난소의 장액성암과 이름 일부가 같아도 발생 부위가 다르며, 병리와 분자 검사 소견을 함께 봐요.","https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq","/library/faq/endometrial/stage-pathology/#q21","관련 설명 읽기 (FAQ 21번)","미국 국립암연구소"],
+ "KID-011":["신세포암의 VHL 유전자","투명세포형 신세포암에서 변화를 볼 수 있는 유전자예요. 암 조직에서 발견한 변화만으로 폰히펠린다우 유전질환이라고 단정하지 않으며, 종양 결과와 유전성 검사 결과를 구분해요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/hereditary-and-syndrome-specific-rcc","/library/faq/kidney/stage-pathology/#q70","관련 설명 읽기 (FAQ 70번)","유럽비뇨의학회"],
+ "KID-012":["전이성 신세포암 IMDC 위험군","전이성 신세포암에서 전신 상태, 시간 간격과 일부 혈액검사 결과를 종합한 위험 분류예요. 암의 병기나 유전자 검사 결과가 아니며, 개인의 경과를 확정하는 수치도 아니에요.","https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/disease-management","/library/faq/kidney/stage-pathology/#q69","관련 설명 읽기 (FAQ 69번)","유럽비뇨의학회"],
+ "BLA-001":["방광경 검사","가는 내시경으로 방광 안을 직접 보는 검사예요. 의심 부위를 발견하면 조직을 채취하거나 절제해 병리검사로 확인할 수 있어요.","https://www.cancer.gov/types/bladder/diagnosis","/library/faq/bladder/hematuria-tests/#q2","관련 설명 읽기 (방광암 FAQ 2번)","미국 국립암연구소"],
+ "BLA-002":["소변 세포검사","소변에 떨어져 나온 세포를 현미경으로 살피는 검사예요. 일반 소변검사와 다르며, 음성이라도 방광암을 배제할 수 없어 방광경 등 다른 결과와 함께 봐요.","https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer/chapter/diagnosis","/library/faq/bladder/hematuria-tests/#q2","관련 설명 읽기 (방광암 FAQ 2번)","유럽비뇨의학회"],
+ "BLA-003":["비근육침윤성 방광암(NMIBC)","암이 방광의 고유근육층까지는 침범하지 않은 경우예요. 그보다 얕은 결합조직에 침범한 T1도 포함하므로 모두 같은 병기나 위험도는 아니에요.","https://www.cancer.gov/types/bladder/treatment/by-stage","/library/faq/bladder/stage-pathology/#q3","관련 설명 읽기 (방광암 FAQ 3번)","미국 국립암연구소"],
+ "BLA-004":["근육침윤성 방광암(MIBC)","암이 방광의 고유근육층까지 침범한 경우예요. 근육층을 침범했다는 사실만으로 원격 전이가 있다고 판단하지는 않아요.","https://www.cancer.gov/types/bladder/treatment/by-stage","/library/faq/bladder/stage-pathology/#q3","관련 설명 읽기 (방광암 FAQ 3번)","미국 국립암연구소"],
+ "BLA-005":["방광 상피내암(CIS)","방광 안쪽 표면에 납작하게 퍼지는 고등급 병변이에요. 근육층 침범과는 다르지만, 눈에 잘 띄지 않거나 Tis라고 해서 위험이 낮은 것은 아니에요.","https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer/chapter/diagnosis","/library/faq/bladder/stage-pathology/#q4","관련 설명 읽기 (방광암 FAQ 4번)","유럽비뇨의학회"],
+ "BLA-006":["경요도 방광종양 절제술(TURBT)","요도를 통해 내시경을 넣어 방광 종양을 떼고, 떼어낸 조직을 검사하는 시술이에요. 방광 전체를 제거하는 수술과는 달라요.","https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer/chapter/diagnosis","/library/faq/bladder/stage-pathology/#q5","관련 설명 읽기 (방광암 FAQ 5번)","유럽비뇨의학회"],
+ "BLA-007":["경요도 방광종양 재절제술","첫 TURBT 뒤 남은 종양이나 실제 침범 깊이를 확인하려고 내시경으로 한 번 더 절제하는 시술이에요. 재절제 권유가 곧 재발을 뜻하는 건 아니에요.","https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer/chapter/diagnosis","/library/faq/bladder/stage-pathology/#q5","관련 설명 읽기 (방광암 FAQ 5번)","유럽비뇨의학회"],
+ "BLA-008":["방광 내 BCG 치료","일부 비근육침윤성 방광암에 쓰는 면역치료예요. 관을 통해 BCG를 방광 안에 넣는 방식으로, 결핵 예방접종이나 정맥 항암주사와는 달라요.","https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer/chapter/disease-management","/library/faq/bladder/bcg/#q7","관련 설명 읽기 (방광암 FAQ 7번)","유럽비뇨의학회"],
+ "THY-001":["한국 갑상선 초음파 분류(K-TIRADS)","갑상선 초음파에서 결절의 모양을 보고 암이 의심되는 정도를 분류하는 한국 기준이에요. 세포를 채취해 판단하는 베데스다 분류와는 검사 방법이 다르고, 이 숫자가 암의 병기는 아니에요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/#q3","갑상선 초음파 K-TIRADS 읽기 (FAQ 3번)","대한갑상선영상의학회"],
+ "THY-002":["K-TIRADS 3: 낮은 의심 소견","갑상선 초음파에서 암이 의심되는 정도가 낮은 범주예요. 암이 없다고 확정한 결과는 아니며, 결절 크기와 다른 소견을 함께 보고 관찰 또는 추가 검사를 논의해요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/#q3","갑상선 초음파 K-TIRADS 읽기 (FAQ 3번)","대한갑상선영상의학회"],
+ "THY-003":["K-TIRADS 4: 중간 의심 소견","갑상선 초음파에서 암이 의심되는 정도가 중간인 범주예요. 조직이나 세포 검사로 확정했다는 말이 아니고, 결절 크기 등 다른 소견과 함께 다음 검사를 정해요. K-TIRADS 4와 베데스다 IV는 다른 결과예요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/#q3","갑상선 초음파 K-TIRADS 읽기 (FAQ 3번)","대한갑상선영상의학회"],
+ "THY-004":["K-TIRADS 5: 높은 의심 소견","갑상선 초음파에서 암을 의심하는 특징이 뚜렷한 범주예요. 숫자 5는 초음파 분류이며, 암이 5기라는 뜻이나 암이 확정됐다는 뜻은 아니에요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/#q3","갑상선 초음파 K-TIRADS 읽기 (FAQ 3번)","대한갑상선영상의학회"],
+ "THY-005":["갑상선 베데스다 세포검사 분류","갑상선 결절에서 가는 바늘로 채취한 세포의 상태를 여섯 범주로 보고하는 방식이에요. 초음파를 보고 매기는 K-TIRADS와 다르고, 이 번호가 진단된 갑상선암의 병기를 뜻하지는 않아요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/#q4","갑상선 베데스다 분류 읽기 (FAQ 4번)","베데스다 세포병리 분류 3판"],
+ "THY-006":["베데스다 I: 비진단","채취한 세포가 부족하거나 판독에 적합하지 않아 진단을 내리기 어려웠다는 뜻이에요. 양성이나 암이라고 판단한 결과가 아니며, 초음파 소견 등을 고려해 추가 검사 여부를 정해요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/#q4","갑상선 베데스다 분류 읽기 (FAQ 4번)","베데스다 세포병리 분류 3판"],
+ "THY-007":["베데스다 II: 양성","채취한 세포에서 비암성인 양성 소견을 보였다는 뜻이에요. 세포검사 결과를 설명하는 범주이므로, 추적관찰이 필요한지는 초음파 모습과 다른 소견도 함께 보고 정해요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/#q4","갑상선 베데스다 분류 읽기 (FAQ 4번)","베데스다 세포병리 분류 3판"],
+ "THY-008":["베데스다 III: 의미 불확실 비정형","세포에서 일부 평소와 다른 모양이 있지만, 그 소견만으로 양성인지 악성인지 분류하기 어렵다는 뜻이에요. AUS라고도 쓰며, 암 확정이나 음성 결과가 아니에요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/#q4","갑상선 베데스다 분류 읽기 (FAQ 4번)","베데스다 세포병리 분류 3판"],
+ "THY-009":["베데스다 IV: 여포성 종양","갑상선 세포검사에서 여포 형태의 종양이 의심되는 범주예요. 세포만 보고 양성 여포선종과 여포암을 확실히 나누기 어려울 수 있어요. 종양을 둘러싼 막이나 혈관을 침범했는지 살피려면 조직 평가가 필요할 수 있어요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/#q4","갑상선 베데스다 분류 읽기 (FAQ 4번)","베데스다 세포병리 분류 3판"],
+ "THY-010":["베데스다 V: 악성 의심","갑상선 세포검사에서 암이 의심되는 모습이 있지만, 악성으로 판독한 베데스다 VI와는 구분되는 범주예요. 이 번호로 암이 얼마나 퍼졌는지 알 수는 없어요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/#q4","갑상선 베데스다 분류 읽기 (FAQ 4번)","베데스다 세포병리 분류 3판"],
+ "THY-011":["베데스다 VI: 악성","채취한 갑상선 세포에서 악성으로 판단할 수 있는 소견이 나왔다는 범주예요. 이 번호가 암의 병기는 아니에요. 의료진은 암의 종류와 주변 검사 결과를 함께 보고 다음 진료를 정해요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/#q4","갑상선 베데스다 분류 읽기 (FAQ 4번)","베데스다 세포병리 분류 3판"],
+ "THY-012":["항갑상선글로불린 항체(TgAb)","갑상선글로불린(Tg)에 반응하는 항체예요. 분화갑상선암 치료 뒤 추적할 때 이 항체가 있으면 일부 Tg 검사 결과에 영향을 줄 수 있어 의료진이 두 결과와 변화 추세를 함께 봐요. 이 항체만으로 재발을 판단하지 않아요.","https://www.thyroid.org/professionals/laboratory-services-library/thyroglobulin-tg-assays/","/library/faq/thyroid/follow-up/#q17","갑상선암 수술 뒤 Tg·TgAb (FAQ 17번)","미국갑상선학회"],
 
  "PRO-001":["PSA 밀도(PSAD)","혈액 PSA 수치를 영상 등으로 추정한 전립선 부피로 나눈 값이에요. 전립선 크기를 함께 고려하기 위한 지표이며, 이 값만으로 암이나 조직검사 필요성을 확정하지는 않아요.","https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation","/library/faq/prostate/stage-pathology/#q69","전립선암 PSA 수치 읽기 (FAQ 69번)","유럽비뇨의학회(EAU)"],
  "PRO-002":["PSA 변화 속도(PSAV)","시간이 지나면서 PSA 값이 얼마나 변했는지를 나타내요. 검사 간격이나 전립선 염증 등의 영향도 살펴야 하며, 변화 속도 하나만으로 암을 판단하지 않아요.","https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/","/library/faq/prostate/stage-pathology/#q69","전립선암 PSA 수치 읽기 (FAQ 69번)","미국비뇨의학회(AUA)·비뇨기종양학회(SUO)"],
@@ -1258,9 +1334,9 @@ function references(topic,g,s){
  return s===0?[side,faq]:s===1?[faq,intro]:g==='검사·결과지'?[markers,faq]:[treat,faq];
 }
 function prepare(input){
- if(!input||!Array.isArray(input.scopes)||!Array.isArray(input.groups)||!Array.isArray(input.topics)||input.topics.length!==678)throw new Error('index');
+ if(!input||!Array.isArray(input.scopes)||!Array.isArray(input.groups)||!Array.isArray(input.topics)||input.topics.length!==716)throw new Error('index');
  const items=input.topics.map(([id,title,scope,group,caution,terms])=>({id,title,scope,group,caution,terms:terms.map(label=>({label,key:normalize(label)}))}));
- if(items.reduce((n,t)=>n+t.terms.length,0)!==3243||items.some(t=>t.terms.some(a=>!a.key)))throw new Error('index coverage');
+ if(items.reduce((n,t)=>n+t.terms.length,0)!==3441||items.some(t=>t.terms.some(a=>!a.key)))throw new Error('index coverage');
  return items;
 }
 function find(catalog,q,scope){
@@ -1836,7 +1912,7 @@ function render(browse=false){
    }
    if(def){
      const source=element('nav',null,'links sources');source.setAttribute('aria-label','용어 설명 출처');
-     const a=element('a','뜻의 출처: '+(def[5]||'미국 국립암연구소')+' ('+(def[6]||'영문')+')');a.href=["https://www.mskcc.org/ko/cancer-care/patient-education/","https://www.fda.gov/media/71195/download","https://www.fda.gov/medical-devices/in-vitro-diagnostics/companion-diagnostics","https://www.eviq.org.au/getmedia/bdf52944-2073-47e0-ba0e-5587b97f83e9/eviQ-PI-3083-Understanding-chemotherapy-v4.pdf.aspx?ext=.pdf","https://staging.seer.cancer.gov/eod_public/input/3.0/appendix/lvi/","https://staging.seer.cancer.gov/eod_public/input/3.4/colon_8th_2018_2026/perineural_invasion/","https://www.radiologyinfo.org/en/info/","https://www.acr.org/-/media/ACR/Files/Practice-Parameters/CT-LungCaScr.pdf","https://www.acr.org/-/media/ACR/Files/RADS/LI-RADS/CTMRI-LI-RADS-v2018-Core.pdf","https://www.acr.org/-/media/ACR/Files/Practice-Parameters/fdg-pet-ct.pdf","https://snmmi.org/common/Uploaded%20files/Web/Clinical%20Practice/Appropriate%20Use%20Criteria/jnm197988_v1.pdf","https://www.ilrog.org/guidelines/#hodgkin-lymphoma","https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S016C.pdf","https://www.acr.org/-/media/ACR/Files/RADS/PI-RADS/PIRADS-V2-1.pdf","https://medlineplus.gov/lab-tests/","https://www.mskcc.org/cancer-care/patient-education/","https://www.niddk.nih.gov/health-information/digestive-diseases/","https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/","https://clinicaltrials.gov/study-basics/glossary","https://mfds.go.kr/wpge/m_664/de010204l003.do","https://www.mfds.go.kr/brd/m_1060/view.do?seq=15825","https://www.cancer.go.kr/lay1/S1T786C784/contents.do","https://cancercontrol.cancer.gov/ocs/definitions","https://database.ich.org/sites/default/files/E2A_Guideline.pdf","https://www.fda.gov/safety/reporting-serious-problems-fda/what-serious-adverse-event","https://www.fda.gov/media/187065/download","https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events","https://healthcaredelivery.cancer.gov/pro-ctcae/measurement.html","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma","https://medlineplus.gov/lab-tests/free-light-chains/","https://medlineplus.gov/lab-tests/immunofixation-ife-blood-test/","https://repository.icr.ac.uk/items/7ba7286a-ba7f-42f8-aa48-5b17750a55ef","https://www.myeloma.org/resource-library/international-myeloma-working-group-imwg-uniform-response-criteria-multiple","https://www.myeloma.org/resource-library/international-myeloma-working-group-consensus-criteria-response-minimal-residual","https://medlineplus.gov/lab-tests/beta-2-microglobulin-b2m-tumor-marker-test/","https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-test/","https://www.cap.org/cap-guidelines/her2-testing-in-breast-cancer-2023-guideline-update/","https://www.cap.org/cap-guidelines/estrogen-and-progesterone-receptor-testing-in-breast-cancer-guideline-update/","https://www.accessdata.fda.gov/cdrh_docs/pdf/P990081S055C.pdf",'https://www.cancer.gov/',"https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","https://www.cancer.gov/about-cancer/treatment/types/agnostic-cancer-therapies-hp-pdq","https://pubmed.ncbi.nlm.nih.gov/17625570/","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/","https://training.seer.cancer.gov/colorectal/cancer-evaluation/genomic-testing.html","https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185/","https://www.accessdata.fda.gov/cdrh_docs/pdf19/P190032S001D.pdf","https://pmc.ncbi.nlm.nih.gov/articles/PMC12591311/","https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment","https://www.cap.org/wp-content/uploads/documents/Molecular-PT-Recommendations_2026.pdf?download=true#page=10","https://www.cancer.gov/publications/dictionaries/genetics-dictionary/def/chip","https://www.cap.org/cap-guidelines/her2-testing-and-clinical-decision-making-in-gastroesophageal-adenocarcinoma/","https://www.cancer.gov/types/stomach","https://www.cancer.gov/types/stomach/hp/stomach-treatment-pdq","https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P230018","https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S006C.pdf#page=8","https://www.jpatholtm.org/journal/view.php?number=17060","https://www.cancer.gov/types/pancreatic/stages","https://www.cancer.gov/types/pancreatic/diagnosis","https://www.cancer.gov/types/pancreatic/treatment","https://www.asge.org/home/resources/publications/guidelines/american-society-for-gastrointestinal-endoscopy-guideline-on-the-role-of-endoscopy-in-the-diagnosis-and-management-of-solid-pancreatic-masses--summary-and-recommendations","https://acsearch.acr.org/docs/3099847/Narrative/","https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/","https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq","https://www.cancer.gov/types/liver/bile-duct-cancer/diagnosis","https://www.cancer.gov/about-cancer/treatment/drugs/zanidatamab-hrii","https://www.cancer.gov/types/gallbladder/hp/gallbladder-treatment-pdq","https://www.radiologyinfo.org/en/info/biliary","https://www.accessdata.fda.gov/cdrh_docs/pdf16/P160045S035B.pdf#page=2","https://www.cancer.gov/types/prostate/hp/prostate-treatment-pdq","https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation","https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS","https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","https://pubmed.ncbi.nlm.nih.gov/37427847/","https://www.thyroid.org/professionals/laboratory-services-library/thyroglobulin-tg-assays/"].some(prefix=>def[2].startsWith(prefix))?def[2]:nci+def[2];a.rel='noreferrer';
+     const a=element('a','뜻의 출처: '+(def[5]||'미국 국립암연구소')+' ('+(def[6]||'영문')+')');a.href=["https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/","https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq","https://www.cancer.gov/types/ovarian/hp/ovarian-borderline-tumors-treatment-pdq","https://www.cancer.gov/types/ovarian/patient/ovarian-epithelial-treatment-pdq","https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq","https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-list","https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq","https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer/chapter/","https://www.mskcc.org/ko/cancer-care/patient-education/","https://www.fda.gov/media/71195/download","https://www.fda.gov/medical-devices/in-vitro-diagnostics/companion-diagnostics","https://www.eviq.org.au/getmedia/bdf52944-2073-47e0-ba0e-5587b97f83e9/eviQ-PI-3083-Understanding-chemotherapy-v4.pdf.aspx?ext=.pdf","https://staging.seer.cancer.gov/eod_public/input/3.0/appendix/lvi/","https://staging.seer.cancer.gov/eod_public/input/3.4/colon_8th_2018_2026/perineural_invasion/","https://www.radiologyinfo.org/en/info/","https://www.acr.org/-/media/ACR/Files/Practice-Parameters/CT-LungCaScr.pdf","https://www.acr.org/-/media/ACR/Files/RADS/LI-RADS/CTMRI-LI-RADS-v2018-Core.pdf","https://www.acr.org/-/media/ACR/Files/Practice-Parameters/fdg-pet-ct.pdf","https://snmmi.org/common/Uploaded%20files/Web/Clinical%20Practice/Appropriate%20Use%20Criteria/jnm197988_v1.pdf","https://www.ilrog.org/guidelines/#hodgkin-lymphoma","https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S016C.pdf","https://www.acr.org/-/media/ACR/Files/RADS/PI-RADS/PIRADS-V2-1.pdf","https://medlineplus.gov/lab-tests/","https://www.mskcc.org/cancer-care/patient-education/","https://www.niddk.nih.gov/health-information/digestive-diseases/","https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/","https://clinicaltrials.gov/study-basics/glossary","https://mfds.go.kr/wpge/m_664/de010204l003.do","https://www.mfds.go.kr/brd/m_1060/view.do?seq=15825","https://www.cancer.go.kr/lay1/S1T786C784/contents.do","https://cancercontrol.cancer.gov/ocs/definitions","https://database.ich.org/sites/default/files/E2A_Guideline.pdf","https://www.fda.gov/safety/reporting-serious-problems-fda/what-serious-adverse-event","https://www.fda.gov/media/187065/download","https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events","https://healthcaredelivery.cancer.gov/pro-ctcae/measurement.html","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma","https://medlineplus.gov/lab-tests/free-light-chains/","https://medlineplus.gov/lab-tests/immunofixation-ife-blood-test/","https://repository.icr.ac.uk/items/7ba7286a-ba7f-42f8-aa48-5b17750a55ef","https://www.myeloma.org/resource-library/international-myeloma-working-group-imwg-uniform-response-criteria-multiple","https://www.myeloma.org/resource-library/international-myeloma-working-group-consensus-criteria-response-minimal-residual","https://medlineplus.gov/lab-tests/beta-2-microglobulin-b2m-tumor-marker-test/","https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-test/","https://www.cap.org/cap-guidelines/her2-testing-in-breast-cancer-2023-guideline-update/","https://www.cap.org/cap-guidelines/estrogen-and-progesterone-receptor-testing-in-breast-cancer-guideline-update/","https://www.accessdata.fda.gov/cdrh_docs/pdf/P990081S055C.pdf",'https://www.cancer.gov/',"https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","https://www.cancer.gov/about-cancer/treatment/types/agnostic-cancer-therapies-hp-pdq","https://pubmed.ncbi.nlm.nih.gov/17625570/","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/","https://training.seer.cancer.gov/colorectal/cancer-evaluation/genomic-testing.html","https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185/","https://www.accessdata.fda.gov/cdrh_docs/pdf19/P190032S001D.pdf","https://pmc.ncbi.nlm.nih.gov/articles/PMC12591311/","https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment","https://www.cap.org/wp-content/uploads/documents/Molecular-PT-Recommendations_2026.pdf?download=true#page=10","https://www.cancer.gov/publications/dictionaries/genetics-dictionary/def/chip","https://www.cap.org/cap-guidelines/her2-testing-and-clinical-decision-making-in-gastroesophageal-adenocarcinoma/","https://www.cancer.gov/types/stomach","https://www.cancer.gov/types/stomach/hp/stomach-treatment-pdq","https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P230018","https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S006C.pdf#page=8","https://www.jpatholtm.org/journal/view.php?number=17060","https://www.cancer.gov/types/pancreatic/stages","https://www.cancer.gov/types/pancreatic/diagnosis","https://www.cancer.gov/types/pancreatic/treatment","https://www.asge.org/home/resources/publications/guidelines/american-society-for-gastrointestinal-endoscopy-guideline-on-the-role-of-endoscopy-in-the-diagnosis-and-management-of-solid-pancreatic-masses--summary-and-recommendations","https://acsearch.acr.org/docs/3099847/Narrative/","https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/","https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq","https://www.cancer.gov/types/liver/bile-duct-cancer/diagnosis","https://www.cancer.gov/about-cancer/treatment/drugs/zanidatamab-hrii","https://www.cancer.gov/types/gallbladder/hp/gallbladder-treatment-pdq","https://www.radiologyinfo.org/en/info/biliary","https://www.accessdata.fda.gov/cdrh_docs/pdf16/P160045S035B.pdf#page=2","https://www.cancer.gov/types/prostate/hp/prostate-treatment-pdq","https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation","https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS","https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","https://pubmed.ncbi.nlm.nih.gov/37427847/","https://www.thyroid.org/professionals/laboratory-services-library/thyroglobulin-tg-assays/"].some(prefix=>def[2].startsWith(prefix))?def[2]:nci+def[2];a.rel='noreferrer';
      source.append(a);
      if(t.id==='EXTRA-POLYP'){
        const kd=element('a',direct['EXTRA-POLYP'][1][1]);kd.href=direct['EXTRA-POLYP'][1][0];kd.rel='noreferrer';source.append(kd);
@@ -1904,6 +1980,44 @@ function initBrowse(){
 
 // Only fixed public glossary shortcuts are accepted; never read a search query from the URL.
 const glossaryShortcuts={
+ "rcc-kidney":"RCC",
+ "clear-cell-rcc":"ccRCC",
+ "papillary-rcc":"유두상 신세포암",
+ "chromophobe-rcc":"chRCC",
+ "isup-rcc":"ISUP grade",
+ "sarcomatoid-rcc":"신세포암 육종양 분화",
+ "partial-nephrectomy":"부분 신절제술",
+ "radical-nephrectomy":"근치적 신절제술",
+ "kidney-positive-margin":"신장암 절제연 양성",
+ "renal-mass-biopsy":"신장 종괴 조직검사",
+ "ca125-ovarian":"CA-125",
+ "ovarian-hrd":"난소암 HRD",
+ "ovarian-hgsc":"HGSC",
+ "ovarian-lgsc":"LGSC",
+ "ovarian-borderline":"경계성 난소종양",
+ "ovarian-primary-debulking":"일차 종양감축수술",
+ "ovarian-interval-debulking":"중간 종양감축수술",
+ "ovarian-no-visible-residual":"난소암 R0",
+ "ovarian-omentectomy":"대망절제술",
+ "peritoneal-primary":"원발성 복막암",
+ "endo-polemut":"POLEmut",
+ "endo-p53-abnormal":"p53abn",
+ "endo-nsmp":"NSMP",
+ "endo-mmrd":"자궁내막암 MMRd",
+ "endo-sentinel":"자궁내막암 감시림프절",
+ "endo-lvsi":"자궁내막암 LVSI",
+ "endo-endometrioid":"자궁내막양암",
+ "endo-serous":"자궁 장액성암",
+ "kidney-vhl":"신장암 VHL",
+ "kidney-imdc":"IMDC",
+ "cystoscopy":"방광경",
+ "urine-cytology":"소변 세포검사",
+ "nmibc":"NMIBC",
+ "mibc":"MIBC",
+ "bladder-cis":"방광 CIS",
+ "turbt":"TURBT",
+ "repeat-turbt":"재절제 TURBT",
+ "bladder-bcg":"방광 내 BCG 치료",
  "k-tirads":"K-TIRADS",
  "k-tirads-3":"K-TIRADS 3",
  "k-tirads-4":"K-TIRADS 4",
@@ -2022,7 +2136,7 @@ async function init(){
  at('browse').hidden=true;
  ui.retry.hidden=true;ui.status.textContent='검색 목록을 불러오는 중입니다.';
  try{
-   const r=await fetch('./search-index.v3.json');
+   const r=await fetch('./search-index.v3.json?v=20261207-five-cancers');
    if(!r.ok)throw new Error('HTTP '+r.status);
    data=await r.json();catalog=prepare(data);copyIndex=prepareCopied(catalog);
    data.scopes.forEach((s,i)=>ui.scope.add(new Option(s,String(i))));

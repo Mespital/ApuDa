@@ -46,55 +46,55 @@
     {
       "n": 3,
       "q": "MMR·p53·POLE 같은 검사는 왜 하나요?",
-      "a": "암세포의 DNA 복구와 성장 특성을 살펴 분자분류(molecular classification)를 정하는 데 도움을 줘요. 조직형·근육층 침범·림프절 등과 함께 재발 위험과 추가 치료를 판단하는 자료예요. 모든 결과를 유전성 암이나 특정 약의 자동 대상이라고 해석하지 마세요.",
+      "a": "자궁내막암에서는 종양 검사 결과를 종합해 병적 POLE 변이(POLEmut), 불일치 복구 결핍(MMRd), p53 이상(p53abn), 특정 분자 프로필 없음(NSMP) 등으로 분류해요. NSMP는 검사 실패나 모든 유전자가 정상이라는 뜻이 아니에요. 조직형·침범 범위 등과 함께 보며, 종양의 분자 분류만으로 유전성 암이나 특정 치료 대상이 확정되진 않아요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.003",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-endometrial-hp",
           "nci-genetics"
         ],
-        "scope": "MMR·p53·POLE 같은 검사는 왜 하나요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
       "n": 4,
       "q": "MMR 이상이면 가족도 린치증후군인가요?",
-      "a": "그 결과만으로 가족에게 유전된다고 확정할 수는 없어요. MMR은 DNA 오류를 고치는 기능이며, 이상 원인이 종양에만 생긴 변화인지 유전성인지를 추가로 구분해야 해요. 린치증후군 가능성에 대한 유전상담과 필요한 혈액검사를 담당의에게 물어보세요.",
+      "a": "아니에요. 종양에서 불일치 복구 결핍(mismatch repair deficiency, MMRd)이 발견돼도 종양에만 생긴 변화인지 유전성인지 따로 확인해야 해요. 예를 들어 MLH1과 PMS2 단백질이 함께 소실된 경우에는 MLH1 메틸화 검사 등이 원인 구분에 도움이 될 수 있어요. 어떤 단백질이 소실됐고 추가 검사나 유전상담이 필요한지 물어보세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.004",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-endometrial-hp",
           "nhs-womb-tests",
           "nci-genetics"
         ],
-        "scope": "MMR 이상이면 가족도 린치증후군인가요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
       "n": 5,
       "q": "병기와 분화도는 무엇이 다른가요?",
-      "a": "병기(stage)는 암이 어디까지 퍼졌는지를, 분화도(grade)는 암세포가 현미경에서 얼마나 비정상적으로 보이는지를 설명해요. 자궁내막암에서는 조직형·림프혈관 침범·분자분류도 중요해요. 병기 숫자 하나만으로 추가 치료나 예후를 단정하지 않아요.",
+      "a": "병기(stage)는 암의 침범과 퍼진 범위를, 분화도(grade)는 현미경으로 본 암세포와 조직의 모습을 설명해요. 림프혈관 공간 침범(lymphovascular space invasion, LVSI)은 종양 주위의 작은 림프관 또는 혈관에서 암세포를 본 소견으로, 림프절 전이나 원격 전이와 같은 뜻이 아니에요. 의료진은 분자 분류를 포함한 여러 결과를 함께 봐요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.005",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-endometrial-hp"
         ],
-        "scope": "병기와 분화도는 무엇이 다른가요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -118,19 +118,19 @@
     {
       "n": 7,
       "q": "림프절 검사는 왜 필요하며 모두 많이 떼나요?",
-      "a": "암의 퍼짐과 추가 치료 필요성을 평가하기 위한 것이지만 림프절 평가 방식은 위험도와 수술 소견에 따라 달라요. 모든 환자가 똑같은 범위로 제거받는 것은 아니에요. 검사 목적과 예정 범위, 다리 부종 같은 합병증에 대해 질문하세요.",
+      "a": "감시림프절 지도화(sentinel lymph node mapping)는 림프액이 처음 흐르는 림프절을 찾아 검사하는 방식이에요. 림프절을 넓게 제거하는 수술과 범위가 다르며, 모두에게 같은 방식이 적용되는 것은 아니에요. 감시림프절이 확인되지 않을 때 계획과 검사 목적을 수술 전에 물어보세요.",
       "category": "treatment",
       "review": {
         "id": "faq.endometrial.007",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
-          "nci-endometrial",
-          "nci-endometrial-hp"
+          "nci-endometrial-hp",
+          "nci-endometrial"
         ],
-        "scope": "림프절 검사는 왜 필요하며 모두 많이 떼나요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -368,18 +368,18 @@
     {
       "n": 21,
       "q": "자궁내막양암과 장액성암은 어떤 차이가 있나요?",
-      "a": "자궁내막양암은 가장 흔한 유형으로, 에스트로겐과 관련이 깊고 저등급이면 대개 천천히 자라며 초기에 발견되는 경우가 많아요. 장액성암은 드물지만 공격적인 유형으로, 초기처럼 보여도 복막이나 림프절로 일찍 퍼질 수 있어 수술 범위가 넓고 항암치료를 함께 하는 경우가 많아요. 그래서 조직형과 분자분류가 치료 결정에 중요해요. 결과지의 조직형과 등급을 확인하세요.",
+      "a": "자궁내막양암(endometrioid endometrial carcinoma)과 자궁 장액성암(uterine serous carcinoma)은 현미경으로 본 조직 유형이 달라요. 자궁 장액성암과 난소 장액성암도 같은 진단명이 아니에요. 조직형만으로 개별 경과를 정하지 않고 병기·분화도·분자 분류를 함께 살펴요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.021",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-endometrial-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -593,20 +593,20 @@
     {
       "n": 34,
       "q": "POLE 변이가 있으면 치료를 아예 안 받아도 되나요?",
-      "a": "꼭 그렇지 않아요. 병적인 POLE 변이가 있는 자궁내막암은 등급이 높아 보여도 재발 위험이 매우 낮은 분자군이라, 초기 병기라면 수술 후 보조치료를 줄이거나 생략하는 방향이 연구와 지침에서 검토돼요. 하지만 병기, 진행 범위, 변이가 실제 병적 변이인지에 따라 달라서 자동으로 정해지지 않아요. 내 경우 보조치료를 줄일 수 있는지 물어보세요.",
+      "a": "아니에요. 분자 분류에서 말하는 POLEmut는 POLE의 특정 부위에서 확인된 병적 변이를 뜻해요. 결과지에 POLE라는 이름이 있다고 모두 해당하는 것이 아니고, 치료 여부도 변이의 의미와 병기를 포함한 다른 병리 결과에 따라 달라져요. “제 결과가 POLEmut 분류에 해당하고 수술 후 계획에 어떤 영향이 있나요?”라고 물어보세요.",
       "category": "treatment",
       "review": {
         "id": "faq.endometrial.034",
-        "version": "20261201-source-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-endometrial-hp",
           "figo-2023-endometrial",
           "ec-molecular-position-2026"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -703,19 +703,19 @@
     {
       "n": 40,
       "q": "분자검사를 수술 전에 못 했다면 수술 후 할 수 있나요?",
-      "a": "대개 할 수 있어요. 수술로 떼어 낸 자궁 조직이나 보관된 조직검사 블록으로 POLE, MMR, p53 같은 분자검사를 추가로 할 수 있어요. 분자분류 결과에 따라 보조치료를 줄이거나 강화할 수 있어서 요즘은 중요하게 봐요. 검사 재료가 충분한지, 결과가 언제 나오는지, 결과가 보조치료 결정에 어떤 영향을 줄지 담당의에게 물어보세요.",
+      "a": "수술 전에 검사하지 못했어도, 수술로 떼어낸 조직이나 보관한 조직검사 검체에서 분자검사를 시행할 수 있는 경우가 있어요. 검사 가능 여부는 조직의 상태와 양, 이미 시행한 검사 종류에 따라 달라요. 결과가 언제 나오고 어떤 치료 결정에 참고하는지 물어보세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.endometrial.040",
-        "version": "20261201-source-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-endometrial-hp",
           "esgo-estro-esp-2025"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {

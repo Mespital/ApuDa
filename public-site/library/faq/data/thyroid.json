@@ -38,35 +38,38 @@
     },
     {
       "n": 3,
-      "q": "갑상선 초음파, 왜 중요할까요?",
-      "a": "갑상선은 목 앞 얕은 곳에 있어서 초음파로 결절의 크기·모양·경계·석회화·혈류를 자세히 볼 수 있어요. 이 소견으로 악성 가능성 등급(K-TIRADS)을 매기고, 세포검사가 필요한지, 목 림프절로 퍼졌는지도 확인해요. 등급은 확진이 아니니, 판독지 사본을 받아 등급과 다음 단계를 의료진과 함께 확인하세요.",
+      "q": "갑상선 초음파에서 K-TIRADS 등급은 무엇을 뜻하나요?",
+      "a": "한국 갑상선 초음파 분류(K-TIRADS)는 결절의 모양·경계·구성, 석회화 같은 특징을 보고 암이 의심되는 정도를 나타내요. 예를 들어 K-TIRADS 4는 초음파에서 중간 정도로 의심되는 범주예요. 암이 확인됐다거나 4기라는 뜻은 아니에요. 베데스다 IV는 가는 바늘로 채취한 세포를 보는 별도 검사 분류예요. 추가 검사나 관찰이 필요한지는 결절의 크기, 주변 림프절과 다른 진료 정보를 함께 보고 정해요. 결과지에서 분류 이름과 검사 날짜를 함께 확인하세요.",
       "review": {
         "id": "faq.thyroid.003",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-thyroid-results-v1",
         "responsibleRole": "S05",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "thyroid-kjr-ktirads",
-          "thyroid-acs-diagnosis"
+          "thy-k-tirads",
+          "thy-kta-nodules",
+          "thy-bethesda"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 4,
-      "q": "갑상선 세침흡인검사(FNA), 왜 필요할까요?",
-      "a": "세침흡인검사(FNA, 가는 바늘로 결절 세포를 뽑아 보는 검사)는 초음파로 의심되는 결절이 실제로 암인지 가리는 기본 검사예요. 결과는 Bethesda 1~6단계(1 진단불가 / 2 양성 / 3 비정형 / 4 여포종양 / 5 악성 의심 / 6 악성)로 나와요. 결과지에서 Bethesda 몇 단계인지 확인하고, 다음 단계를 물어보세요.",
+      "q": "갑상선 세침흡인검사의 베데스다 분류는 어떻게 읽나요?",
+      "a": "세침흡인검사(fine-needle aspiration, FNA)는 가는 바늘로 결절의 세포를 채취해 보는 검사예요. 베데스다는 이 세포검사를 보고하는 분류예요. I 비진단, II 양성(비암성 소견), III 의미 불확실 비정형, IV 여포성 종양, V 악성 의심, VI 악성으로 나눠요. 비진단은 판독하기 어려웠다는 뜻이지 양성이라는 뜻이 아니에요. IV는 세포에서 여포성 종양 소견이 보인 것으로, 그 결과만으로 여포암이라고 확정하지 않아요. 추가 검사 필요성은 초음파와 세포검사 결과를 함께 보고 정해요. 중심침생검(core needle biopsy, CNB)의 조직 결과는 베데스다 세포검사와 같은 분류로 읽지 않아요.",
       "review": {
         "id": "faq.thyroid.004",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-thyroid-results-v1",
         "responsibleRole": "S05",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "thyroid-acs-diagnosis"
+          "thy-bethesda",
+          "thy-kta-nodules",
+          "thy-kta-cnb"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -274,18 +277,19 @@
     },
     {
       "n": 17,
-      "q": "갑상선암 치료 후 초음파 추적검사, 왜 중요할까요?",
-      "a": "갑상선암 재발은 주로 목 림프절이나 수술 자리에서 생기고, 초음파가 이를 가장 잘 찾아내요. 전절제를 했다면 혈액 티로글로불린(갑상선 세포가 만드는 단백질)과 그 항체를 함께 봐요. 일찍 찾을수록 치료가 수월하니, 추적 간격은 위험도와 치료 반응에 따라 정해져요. 다음 초음파 시기를 기록해 두세요.",
+      "q": "분화갑상선암 수술 뒤 목 초음파와 Tg·TgAb 검사는 무엇을 보나요?",
+      "a": "목 초음파는 갑상선이 있던 자리와 주변 림프절에 의심되는 변화가 있는지 살펴요. 혈액 티로글로불린(thyroglobulin, Tg)은 전절제 후 추적에 참고하며, 항갑상선글로불린 항체(TgAb)가 있으면 일부 Tg 검사가 실제보다 낮게 나올 수 있어 함께 확인해요. 한쪽만 절제했다면 남은 정상 갑상선도 Tg를 만들기 때문에 전절제한 사람과 같은 기준으로 읽지 않아요. 추적 간격과 필요한 검사는 수술 범위, 재발 위험도, 이전 검사 소견에 따라 달라져요.",
       "review": {
         "id": "faq.thyroid.017",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-thyroid-results-v1",
         "responsibleRole": "S05",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "thyroid-acs-diagnosis"
+          "thy-ata-dtc",
+          "thy-ata-tg"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -1106,34 +1110,37 @@
     },
     {
       "n": 68,
-      "q": "갑상선암 치료 반응평가, 갑상선 초음파·요오드 스캔 결과를 어떻게 해석할까요?",
-      "a": "치료 후에는 초음파에 남은 병변이 없는지, 혈액 티로글로불린과 그 항체가 낮게 유지되는지로 반응을 평가해요. 요오드 스캔(전신 스캔)은 남은 조직이나 전이가 요오드를 흡수하는지 보여줘요. 결과를 종합해 ‘반응 좋음·불확실·생화학적 불완전·구조적 불완전’ 등으로 나누며, 좋으면 추적 간격과 TSH 목표가 완화될 수 있어요.",
+      "q": "갑상선암 치료 뒤 초음파·혈액검사·요오드 스캔은 어떻게 함께 보나요?",
+      "a": "분화갑상선암의 추적에서 목 초음파는 수술 자리와 림프절의 변화가 있는지 확인해요. Tg와 TgAb는 수술 범위와 혈액검사 조건에 맞춰 해석하는 참고 자료예요. 방사성요오드 전신 스캔은 필요한 경우 요오드를 흡수하는 부위가 있는지 보는 검사로, 모두에게 항상 하는 검사는 아니에요. 의료진은 치료 이력과 영상, 혈액검사 추세를 함께 보고 치료 반응과 추적 계획을 정해요. Tg가 한 번 낮거나 높게 나온 것만으로 재발 여부를 확정하지 않아요.",
       "review": {
         "id": "faq.thyroid.068",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-thyroid-results-v1",
         "responsibleRole": "S05",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "thyroid-acs-diagnosis"
+          "thy-ata-dtc",
+          "thy-ata-tg"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 69,
-      "q": "갑상선암 종양표지자와 BRAF·RET/NTRK, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "분화암에서 수치로 보는 표지자는 혈액 티로글로불린(전절제 후 오르면 재발 가능성 신호)과 그 항체이고, 수질암은 칼시토닌·CEA예요. 한 번 수치보다 시간에 따른 추세(두 배가 되는 속도)가 중요해요. BRAF·RET·NTRK는 수치가 아니라 변이가 있는지를 보는 유전자 검사로, 표적치료 선택에 써요. 내 수치의 변화 추세를 물어보세요.",
+      "q": "갑상선암 추적에서 Tg·TgAb와 유전자 검사 결과는 어떻게 다른가요?",
+      "a": "티로글로불린(Tg)과 항갑상선글로불린 항체(TgAb)는 분화갑상선암 치료 뒤 필요할 때 확인하는 혈액검사예요. TgAb는 일부 Tg 검사값에 영향을 줄 수 있으므로, Tg와 TgAb 추세를 영상과 같이 살펴요. 수질암에서는 주로 칼시토닌(calcitonin)과 암배아항원(CEA)을 참고해요. BRAF·RET·NTRK 검사는 특정 유전자의 변화나 융합을 확인하는 검사로, 추적 혈액검사 수치와는 목적이 달라요. 어떤 수치를 추적하고 어떻게 해석하는지 진료실에서 확인하세요.",
       "review": {
         "id": "faq.thyroid.069",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-thyroid-results-v1",
         "responsibleRole": "S05",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "thyroid-acs-diagnosis"
+          "thy-ata-dtc",
+          "thy-ata-tg",
+          "thy-nci-pdq"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -2012,6 +2019,55 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/23599025/",
       "checkedAt": "2026-12-01",
       "scope": "조영제 요오드가 방사성요오드 흡수와 경쟁해 치료를 지연시킬 수 있음"
+    },
+    "thy-k-tirads": {
+      "title": "대한갑상선영상의학회 · K-TIRADS 합의 권고",
+      "organization": "대한갑상선영상의학회",
+      "url": "https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713",
+      "checkedAt": "2026-12-07",
+      "scope": "갑상선 초음파 분류와 조직검사 검토"
+    },
+    "thy-kta-nodules": {
+      "title": "대한갑상선학회 · 갑상선 결절 진료 지침 요약",
+      "organization": "대한갑상선학회",
+      "url": "https://www.e-enm.org/journal/view.php?doi=10.3803/EnM.2024.1938",
+      "checkedAt": "2026-12-07",
+      "scope": "초음파·세침흡인검사·중심침생검을 고려하는 상황"
+    },
+    "thy-bethesda": {
+      "title": "2023년 베데스다 갑상선 세포검사 분류 3판",
+      "organization": "Bethesda 분류 연구진",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37427847/",
+      "checkedAt": "2026-12-07",
+      "scope": "세침흡인검사 6개 분류의 공식 이름과 적용"
+    },
+    "thy-kta-cnb": {
+      "title": "대한갑상선학회 · 중심침생검 진료 지침",
+      "organization": "대한갑상선학회",
+      "url": "https://www.jpatholtm.org/journal/view.php?number=16885&viewtype=pubreader",
+      "checkedAt": "2026-12-07",
+      "scope": "중심침생검의 병리 진단 및 세포검사와의 차이"
+    },
+    "thy-ata-dtc": {
+      "title": "미국갑상선학회 · 성인 분화갑상선암 지침 (2025 PDF)",
+      "organization": "미국갑상선학회",
+      "url": "https://thyca.org/wp-content/uploads/DTCGuidelines.pdf",
+      "checkedAt": "2026-12-07",
+      "scope": "수술 범위에 따른 추적검사, Tg·TgAb·초음파와 요오드 검사"
+    },
+    "thy-ata-tg": {
+      "title": "미국갑상선학회 · 티로글로불린 검사 안내",
+      "organization": "미국갑상선학회",
+      "url": "https://www.thyroid.org/professionals/laboratory-services-library/thyroglobulin-tg-assays/",
+      "checkedAt": "2026-12-07",
+      "scope": "일부 Tg 검사에 대한 TgAb 간섭"
+    },
+    "thy-nci-pdq": {
+      "title": "NCI · 갑상선암 치료 PDQ",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/thyroid/hp/thyroid-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "분화암 및 수질암 추적 지표와 분자검사 검토"
     }
   },
   "editorialApproval": {

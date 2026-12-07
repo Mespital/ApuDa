@@ -28,19 +28,20 @@
     {
       "n": 2,
       "q": "CA-125 수치가 높으면 난소암이 확실한가요?",
-      "a": "CA-125는 진단과 치료 경과를 돕는 혈액검사이지, 수치 하나로 암을 확진하는 검사는 아니에요. 자궁내막증 같은 양성 질환에서도 높을 수 있고 난소암인데 높지 않을 수도 있어요. 초음파·영상·조직검사와 증상을 함께 봐야 해요.",
+      "a": "CA-125(cancer antigen 125)는 난소암 평가와 치료 뒤 경과를 살필 때 참고하는 혈액 표지자예요. 자궁내막증 같은 양성 질환에서도 높게 나올 수 있고, 난소암이 있어도 높지 않을 수 있어요. 수치 하나로 암이나 재발을 확정하지 않고 영상·증상·이전 결과와 함께 봐요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.002",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "nci-ovarian-ca125",
           "nci-ovarian-hp",
           "nhs-ovarian-tests"
         ],
-        "scope": "CA-125 수치가 높으면 난소암이 확실한가요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -82,55 +83,56 @@
     {
       "n": 5,
       "q": "BRCA와 HRD 결과는 어떤 뜻인가요?",
-      "a": "BRCA는 DNA 복구에 관여하는 유전자이고, HRD는 암세포의 특정 DNA 복구 기능이 약해진 상태를 뜻해요. 일부 약물치료를 논의하는 단서지만 양성이라고 특정 약이 자동으로 결정되지는 않아요. 검사 방법·조직형·치료 반응과 국내 적용 기준을 함께 확인해야 해요.",
+      "a": "BRCA1·BRCA2는 DNA 복구에 관여하는 유전자이고, 상동재조합 결핍(homologous recombination deficiency, HRD)은 종양의 특정 DNA 복구 기능이 떨어진 상태를 말해요. HRD 양성이라고 유전성 BRCA 변이가 확인된 것은 아니에요. 결과지가 종양 검사인지 유전성 검사인지, 결과가 치료 상담에 어떻게 쓰이는지 물어보세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.005",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-ovarian-hp",
           "nci-genetics"
         ],
-        "scope": "BRCA와 HRD 결과는 어떤 뜻인가요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
       "n": 6,
       "q": "수술을 먼저 하는 경우와 항암치료를 먼저 하는 경우는 왜 다른가요?",
-      "a": "처음부터 충분히 암을 제거할 수 있는지와 수술을 견딜 건강상태를 함께 판단하기 때문이에요. 수술 후 항암치료를 하기도 하고, 먼저 항암치료로 병을 줄인 뒤 수술하기도 해요. 순서가 다르다고 치료를 포기했다는 뜻은 아니에요.",
+      "a": "항암치료보다 먼저 종양을 줄이는 수술을 일차 종양감축수술(primary cytoreductive surgery), 선행 항암치료 뒤에 하는 수술을 중간 종양감축수술(interval cytoreductive surgery)이라고 해요. 어느 순서가 알맞은지는 종양이 분포한 곳, 안전하게 제거할 가능성과 환자의 상태를 함께 보고 판단해요. 항암을 먼저 한다고 수술을 포기했다는 뜻은 아니에요.",
       "category": "treatment",
       "review": {
         "id": "faq.ovarian.006",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "nci-ovarian-hp",
           "nci-ovarian",
           "nhs-ovarian-treatment"
         ],
-        "scope": "수술을 먼저 하는 경우와 항암치료를 먼저 하는 경우는 왜 다른가요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
       "n": 7,
       "q": "난소암 수술에서 장이나 다른 장기를 함께 떼기도 하나요?",
-      "a": "배 안에 퍼진 암을 줄이기 위해 일부 환자에서는 장·복막·그물막 등 추가 부위의 수술을 논의해요. 모두에게 같은 수술을 하는 것은 아니에요. 예상 절제 범위, 장루 가능성, 회복 과정과 합병증을 수술 전에 구체적으로 물어보세요.",
+      "a": "일부 수술에서는 암의 범위를 평가하거나 종양을 제거하기 위해 장이나 복막, 대망처럼 난소 밖 조직도 함께 절제할 수 있어요. 대망절제술(omentectomy)은 장기 앞을 덮는 지방성 조직인 대망을 떼는 수술이에요. 실제 절제 범위와 장루 가능성 등은 내 수술에 무엇이 해당하는지 물어보세요.",
       "category": "treatment",
       "review": {
         "id": "faq.ovarian.007",
-        "version": "20261102-corefaq-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "independent-ai-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-ovarian",
           "nhs-ovarian-treatment"
         ],
-        "scope": "난소암 수술에서 장이나 다른 장기를 함께 떼기도 하나요?에 관한 공식 근거 대조. 일반 환자교육이며 개별 치료·국내 허가·급여를 판정하지 않음."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -382,18 +384,19 @@
     {
       "n": 22,
       "q": "경계성 난소종양도 일반 난소암과 같은 항암치료를 받나요?",
-      "a": "아니에요. 경계성 난소종양은 세포가 비정상적이지만 주변 조직을 파고드는 침윤이 없는 종양으로, 대부분 천천히 자라고 경과가 좋아요. 그래서 대개 수술만으로 치료하고 항암치료는 거의 하지 않아요. 젊은 환자는 한쪽 난소나 자궁을 남기는 가임력 보존 수술도 흔히 검토해요. 수술 후 최종 병리에서 침윤 여부와 병기를 확인하고, 임신 계획을 함께 상담하세요.",
+      "a": "경계성 난소종양(borderline ovarian tumor)은 병리에서 일반적인 침윤성 난소암과 구분하는 종양이에요. 양성 낭종과도 같지 않아요. 치료와 추적은 최종 병리, 난소 밖 병변 여부, 수술 범위와 임신 계획 등에 따라 달라요. 침윤성 난소암과 같은 방식으로 항암치료를 받는다고 생각할 필요는 없어요.",
       "category": "treatment",
       "review": {
         "id": "faq.ovarian.022",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "nci-ovarian-borderline",
           "nci-ovarian-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -416,35 +419,36 @@
     {
       "n": 24,
       "q": "고등급 장액성암과 저등급 장액성암은 왜 구별하나요?",
-      "a": "두 암은 이름만 비슷하고 사실상 다른 병이에요. 고등급 장액성암은 난소암의 가장 흔한 유형(대략 70% 안팎)으로 빨리 자라고 백금 항암치료에 잘 반응하며, BRCA·HRD 같은 검사가 PARP 억제제 사용에 중요해요. 저등급 장액성암은 천천히 자라고 젊은 환자에 많으며 항암 반응이 낮은 편이라, 호르몬치료나 일부 표적치료를 검토해요. 병리 결과를 확인하세요.",
+      "a": "고등급 장액성암(high-grade serous carcinoma)과 저등급 장액성암(low-grade serous carcinoma)은 현미경 소견과 질환 특성이 다른 유형이에요. 저등급은 초기 병기라는 뜻이 아니며, 고등급도 그 이름만으로 암이 얼마나 퍼졌는지 알 수 없어요. 정확한 조직형과 병기를 각각 확인하세요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.024",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-ovarian-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
       "n": 25,
       "q": "난관암 또는 원발성 복막암이라고 적히면 난소암 치료와 달라지나요?",
-      "a": "대부분 같은 원칙으로 치료해요. 고등급 장액성암은 실제로 난관 끝에서 시작하는 경우가 많다고 알려져, 상피성 난소암, 난관암, 원발성 복막암을 하나의 병처럼 보고 같은 병기 체계와 수술·항암 원칙을 적용해요. 다만 조직형과 몸 상태에 따라 세부 계획을 정해요. 진단명이 달라도 BRCA·HRD 검사와 유지치료 원칙은 대개 같아요. 내 조직형을 확인하세요.",
+      "a": "난관에서 시작한 암이나 복막에서 시작한 원발성 복막암(primary peritoneal cancer)은 상피성 난소암과 비슷한 병기·치료 원칙을 적용하는 경우가 있어요. 다만 원발성 복막암은 다른 장기에서 생긴 암이 복막으로 퍼진 것과는 다른 진단명이에요. 내 조직형과 병기에 맞춰 세부 계획을 설명받으세요.",
       "category": "treatment",
       "review": {
         "id": "faq.ovarian.025",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "nci-ovarian",
           "nci-ovarian-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -639,19 +643,19 @@
     {
       "n": 37,
       "q": "수술기록지의 R0 또는 잔존종양 0은 무슨 뜻인가요?",
-      "a": "수술 후 배 안에 눈에 보이는 암이 하나도 남지 않았다는 뜻이에요. 난소암에서 가장 중요한 예후 요인 중 하나로, 잔존 종양이 없을수록 결과가 좋아요. 1cm 미만으로 남은 경우(최적 감축)와 구분해 기록해요. 다만 현미경 수준의 암세포까지 없다는 뜻은 아니라서, 수술 후 항암치료는 대부분 필요해요. 수술 기록지의 잔존 종양 표기를 확인하세요.",
+      "a": "난소암 종양감축수술에서 R0나 잔존종양 0이라고 기록하면, 보통 수술을 마쳤을 때 눈으로 보이는 종양이 남지 않았다는 뜻이에요. 현미경 수준의 암세포가 없거나 재발하지 않는다는 뜻은 아니에요. 수술 기록의 잔존종양과 병리 보고서의 절제연 표기는 서로 가리키는 범위가 다르니 각각 확인하세요.",
       "category": "treatment",
       "review": {
         "id": "faq.ovarian.037",
-        "version": "20261201-source-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "targeted-source-check",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-ovarian-hp",
           "esgo-esmo-esp-ovarian-2024"
         ],
-        "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -1425,18 +1429,18 @@
     {
       "n": 83,
       "q": "완전절제를 했다는 말과 병리 절제연 음성은 같은가요?",
-      "a": "아니에요. 완전절제(잔존 종양 없음)는 수술 후 배 안 전체에 눈에 보이는 암이 남지 않았다는 수술 소견이에요. 절제연 음성은 떼어 낸 각각의 조직 가장자리에서 현미경으로 암세포가 보이지 않았다는 병리 결과예요. 난소암에서는 수술 기록의 잔존 종양 여부가 더 중요한 예후 지표로 쓰여요. 수술 기록과 병리 기록을 함께 설명받으세요.",
+      "a": "난소암 종양감축수술의 ‘육안적 잔존종양 없음’은 수술을 마쳤을 때 눈으로 확인되는 종양이 없었다는 소견이에요. 병리의 ‘절제연 음성’은 검사한 절단면에서 현미경으로 암세포가 발견되지 않았다는 뜻이에요. 같은 결과가 아니고 어느 쪽도 몸 전체에 암세포가 없음을 보장하지 않아요.",
       "category": "diagnosis",
       "review": {
         "id": "faq.ovarian.083",
-        "version": "20261106-faq-upgrade-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "추가 전문분야: 부인종양",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-editorial-draft-not-independently-reviewed",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "nci-ovarian-hp"
         ],
-        "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -1862,6 +1866,20 @@
       "url": "https://cdn.clinicaltrials.gov/large-docs/13/NCT01968213/Prot_002.pdf",
       "checkedAt": "2026-12-01",
       "scope": "백금·탁산 6~8주기가 표준, 중간 종양감축술은 3~4주기 후"
+    },
+    "nci-ovarian-ca125": {
+      "title": "NCI · Tumor Marker Tests in Common Use",
+      "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-list",
+      "organization": "National Cancer Institute",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-patient-guidance"
+    },
+    "nci-ovarian-borderline": {
+      "title": "NCI · Ovarian Borderline Tumors",
+      "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-borderline-tumors-treatment-pdq",
+      "organization": "National Cancer Institute",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "official-patient-guidance"
     }
   },
   "questionsForVisit": [

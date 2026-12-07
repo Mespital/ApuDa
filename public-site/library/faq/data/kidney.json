@@ -71,33 +71,36 @@
     {
       "n": 5,
       "q": "신장 조직검사, 꼭 필요할까요?",
-      "a": "모든 환자에게 필요한 것은 아니에요. 4cm 이하 작은 신종양 중 일부는 수술 후 양성으로 나오기 때문에, 감시나 국소소작(고주파·냉동)을 고를 때는 조직검사가 결정에 도움이 될 수 있어요. 반면 영상에서 암이 뚜렷하고 수술을 할 예정이면 생략하기도 해요. \"제 경우 조직검사가 치료 선택을 바꾸나요?\"라고 물어보세요.",
+      "a": "영상에서 신장에 덩이가 보여도 모든 사람에게 신장 종괴 조직검사(renal mass biopsy)가 필요한 건 아니에요. 조직을 확인했을 때 관찰·수술·다른 치료 중 선택이 달라지는지, 채취에 따른 부담은 무엇인지 함께 판단해요. “제 경우 검사 결과가 치료 선택을 어떻게 바꾸나요?”라고 물어보세요.",
       "review": {
         "id": "faq.kidney.005",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "S06",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "eau-rcc-diagnostic",
+          "kidney-nci-pdq",
           "kidney-acs-tests"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
       "n": 6,
       "q": "투명세포형 신장암이란 무엇인가요?",
-      "a": "투명세포형 신세포암은 신장암 중 가장 흔한 조직형이에요. 현미경으로 보면 세포가 맑게 보여 이런 이름이 붙었어요. 혈관을 만드는 신호와 관련된 VHL 유전자 변화가 흔해서, 혈관신생억제제(표적치료)와 면역치료가 잘 연구된 유형이에요. 병리보고서에서 조직형과 등급을 확인하고 의료진과 치료 방향을 이야기해 보세요.",
+      "a": "투명세포형 신세포암(clear cell renal cell carcinoma)은 현미경에서 세포가 맑게 보이는 가장 흔한 신세포암 유형이에요. 유두상·혐색소성 신세포암은 다른 유형이에요. 조직형은 어떤 암인지, 등급은 세포의 모습, 병기는 암이 어디까지 퍼졌는지를 설명해요. WHO/ISUP 등급은 일부 유형에서 사용하며, 혐색소성에는 같은 기준을 적용하지 않아요.",
       "review": {
         "id": "faq.kidney.006",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "S06",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "eau-rcc-pathology",
           "kidney-acs-by-stage"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -137,34 +140,36 @@
     {
       "n": 9,
       "q": "신장암 수술, 어떤 방법들이 있을까요?",
-      "a": "종양만 떼어 신장을 지키는 부분신절제술과, 신장 전체를 떼는 근치적 신절제술이 있어요. 방법은 복강경·로봇·개복 중 종양 크기와 위치에 맞춰 정해요. 작은 종양은 수술 대신 감시나 국소소작(고주파·냉동)을 고르기도 해요. 로봇 수술은 비급여 항목이 많을 수 있으니 예상 비용을 원무과에 확인하세요.",
+      "a": "부분 신절제술(partial nephrectomy)은 종양이 있는 부분을 제거하고 나머지 신장을 보존하는 수술이고, 근치적 신절제술(radical nephrectomy)은 신장 전체와 필요한 주변 조직을 제거하는 수술이에요. ‘개복·복강경·로봇’은 접근 방식이라, 신장을 얼마나 제거하는지와는 다른 구분이에요. 종양의 크기와 위치, 신장 기능, 전신 상태를 함께 봐요.",
       "review": {
         "id": "faq.kidney.009",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "S06",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "kidney-nci-pdq",
+          "eau-rcc-management",
           "kidney-acs-by-stage"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
       "n": 10,
       "q": "부분 신절제술, 왜 중요할까요?",
-      "a": "부분신절제술은 종양만 떼고 남은 신장을 보존하는 수술이에요. 신장 기능을 지키는 것이 장기적으로 고혈압·심장질환·만성콩팥병 위험을 줄이는 데 중요해서, 가능하면 우선 고려해요. 다만 종양 위치에 따라 난이도가 달라요. \"제 종양은 부분절제가 가능한가요? 수술 후 신장 기능은 어떻게 될까요?\"를 물어보세요.",
+      "a": "부분 신절제술(partial nephrectomy)은 가능한 한 남은 신장 조직을 보존하는 수술이에요. 수술 후 병리에서 절제연 양성(positive surgical margin)은 떼어낸 조직의 가장자리에 암세포가 보였다는 말이지 재발이나 전이가 확정됐다는 뜻은 아니에요. 판독 결과의 범위와 앞으로 어떤 추적검사를 하는지 물어보세요.",
       "review": {
         "id": "faq.kidney.010",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "S06",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
-          "kidney-nci-pdq"
+          "kidney-nci-pdq",
+          "eau-rcc-management"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -1118,33 +1123,37 @@
     {
       "n": 69,
       "q": "신장암 종양표지자와 clear cell·VHL·IMDC risk, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "신장암은 혈액으로 추적하는 표준 종양표지자가 없어서 영상검사가 중심이에요. clear cell은 조직형, VHL은 투명세포형에 흔한 유전자 변화, IMDC risk는 전이성에서 진단~치료 간격, 전신상태, 혈색소·칼슘·호중구·혈소판 수치로 정하는 위험군이에요. 혈액 수치 변화는 위험군·부작용 판단에 쓰이니 담당의와 함께 보세요.",
+      "a": "신세포암의 경과는 영상과 임상 소견을 함께 살펴요. IMDC 위험군은 전이성 신세포암에서 전신 상태, 진단부터 치료 시작까지의 간격, 혈색소·칼슘·호중구·혈소판 정보를 이용한 분류예요. 종양표지자 수치 하나나 암의 병기와는 다르며, 추적 혈액검사 값 하나로 암이 커졌는지 판단하지 않아요.",
       "review": {
         "id": "faq.kidney.069",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "S06",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "eau-rcc-management",
           "kidney-acs-tests"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
       "n": 70,
       "q": "신장암 유전자검사 결과지, clear cell·VHL·IMDC risk를 어떻게 읽어야 할까요?",
-      "a": "clear cell(투명세포)은 가장 흔한 조직형으로, 면역·혈관신생억제 치료가 잘 연구됐어요. VHL은 종양 조직의 변화(흔함)인지, 태어날 때부터 가진 유전 변이(유전성)인지 구분해야 해요. IMDC risk는 유전자 결과가 아니라 임상 위험군(양호/중간/불량)이에요. \"제 결과가 치료나 가족 검진을 바꾸나요?\"를 물어보세요.",
+      "a": "투명세포형(clear cell)은 조직을 보고 정한 암의 종류예요. 종양에서 VHL 변화가 보이는 것과 태어날 때부터 가진 유전성 VHL 변이는 구분해요. IMDC 위험군은 전이성 신세포암의 임상 분류로, 유전자 검사 결과가 아니에요. 결과지에서 검사 대상이 종양 조직인지 유전성 검사인지 확인해 보세요.",
       "review": {
         "id": "faq.kidney.070",
-        "version": "20261106-source-map-v2",
+        "version": "20261207-search-faq-batch",
         "responsibleRole": "S06",
         "clinicalApproval": "pending",
-        "aiCheck": "ai-topic-source-mapped-not-line-verified",
+        "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
+          "eau-rcc-pathology",
+          "eau-rcc-hereditary",
+          "eau-rcc-management",
           "kidney-acs-detection"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "공식 출처를 대조한 AI 사전점검. 환자·보호자 교육용이며 개별 진단·치료 또는 국내 허가·급여를 판정하지 않음."
       }
     },
     {
@@ -2094,6 +2103,34 @@
       "checkedAt": "2026-11-17",
       "scope": "국가암지식정보센터 암정보 전화상담 1577-8899와 누리집 www.cancer.go.kr",
       "evidenceType": "primary-official-medical-source"
+    },
+    "eau-rcc-diagnostic": {
+      "title": "EAU · Renal cell carcinoma: Diagnostic evaluation",
+      "url": "https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/diagnostic-evaluation",
+      "organization": "European Association of Urology",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "professional-society-guideline"
+    },
+    "eau-rcc-pathology": {
+      "title": "EAU · Renal cell carcinoma: Pathology",
+      "url": "https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/epidemiology-aetiology-and-pathology",
+      "organization": "European Association of Urology",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "professional-society-guideline"
+    },
+    "eau-rcc-management": {
+      "title": "EAU · Renal cell carcinoma: Disease management",
+      "url": "https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/disease-management",
+      "organization": "European Association of Urology",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "professional-society-guideline"
+    },
+    "eau-rcc-hereditary": {
+      "title": "EAU · Hereditary renal cell carcinoma",
+      "url": "https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/hereditary-and-syndrome-specific-rcc",
+      "organization": "European Association of Urology",
+      "checkedAt": "2026-12-07",
+      "evidenceType": "professional-society-guideline"
     }
   },
   "editorialApproval": {
