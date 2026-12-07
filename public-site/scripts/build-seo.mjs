@@ -60,7 +60,7 @@ for (const file of dataFiles) {
 // Every topic below is represented by questions in the corresponding FAQ.
 const faqSeo = {
   all: { topics: 'B·T세포 아형·유전자검사', summary: 'B세포형과 T세포형, BCR::ABL1 검사, 병기와 치료 과정에서 궁금한 점을 질문별로 정리했습니다.' },
-  aml: { topics: '골수검사·APL·유전자검사', summary: '진단에 필요한 혈액·골수검사, APL 구분과 유전자검사 결과를 어떻게 이해할지 살펴봅니다.' },
+  aml: { topics: '(AML)·APL 구분·골수검사', summary: '진단에 필요한 혈액·골수검사, APL 구분과 유전자검사 결과를 어떻게 이해할지 살펴봅니다.' },
   biliary: { topics: '황달·CT·ERCP 검사', summary: '황달과 위험 신호, 복부 CT·MRI, ERCP·MRCP 검사에 관한 질문을 모았습니다.' },
   bladder: { topics: '혈뇨·방광내시경·병기', summary: '혈뇨, 방광내시경, 비근육침윤성과 근육침윤성 구분에 관한 질문을 확인할 수 있습니다.' },
   brain: { topics: 'MRI·WHO 등급·분자진단', summary: 'MRI와 확진 과정, WHO 등급, IDH·1p/19q 등 분자검사에 관한 질문을 살펴봅니다.' },
@@ -78,12 +78,12 @@ const faqSeo = {
   lung: { topics: '초기 증상·저선량 CT·조직검사', summary: '폐암 증상, 저선량 흉부 CT와 조직검사, 진단 후 치료 준비에 관한 질문을 정리했습니다.' },
   lymphoma: { topics: '림프절 조직검사·PET-CT·병기', summary: '림프절 조직검사, PET-CT, 병기와 치료 준비에 관한 질문을 살펴봅니다.' },
   melanoma: { topics: '피부 병변·조직검사·병리', summary: '피부 점과 병변의 변화, 조직검사, 병리보고서의 두께와 궤양에 관한 질문을 모았습니다.' },
-  myeloma: { topics: 'MGUS·CRAB·골수검사', summary: 'MGUS와 무증상 골수종, CRAB·SLiM 기준, 골수검사에 관한 질문을 정리했습니다.' },
+  myeloma: { topics: 'CRAB·SLiM·MGUS·골수검사', summary: 'MGUS와 무증상 골수종, CRAB·SLiM 기준, 골수검사에 관한 질문을 정리했습니다.' },
   nasopharyngeal: { topics: 'EBV·목 멍울·조직검사', summary: 'EBV 검사, 목의 멍울과 비인두암 진단 과정에 관한 질문을 살펴봅니다.' },
   oral: { topics: '입안 상처·조직검사·림프절', summary: '낫지 않는 입안 상처, 조직검사, 목 림프절 평가에 관한 질문을 정리했습니다.' },
   ovarian: { topics: 'CA-125·초음파·유전검사', summary: 'CA-125 수치와 초음파·CT 검사, 유전성 암 검사 상담에 관한 질문을 모았습니다.' },
   pancreas: { topics: '증상·췌장 CT·내시경초음파', summary: '췌장암 증상, 췌장 CT와 내시경초음파(EUS), 치료 준비에 관한 질문을 정리했습니다.' },
-  pcnsl: { topics: '뇌 MRI·조직검사·스테로이드', summary: '뇌 MRI와 조직검사, 진단 전 스테로이드 사용, 전신 평가에 관한 질문을 살펴봅니다.' },
+  pcnsl: { topics: '(PCNSL)·뇌 MRI·조직검사', summary: '뇌 MRI와 조직검사, 진단 전 스테로이드 사용, 전신 평가에 관한 질문을 살펴봅니다.' },
   prostate: { topics: 'PSA·전립선 MRI·조직검사', summary: 'PSA 수치와 전립선 MRI·조직검사, 치료 준비에 관한 질문을 모았습니다.' },
   sarcoma: { topics: '멍울·MRI·조직검사', summary: '연부조직 멍울, MRI와 조직검사, 병리 재검에 관한 질문을 정리했습니다.' },
   stomach: { topics: '증상·위내시경·조직검사', summary: '위암 증상, 위내시경과 조직검사, 진단 후 치료 준비에 관한 질문을 살펴봅니다.' },
