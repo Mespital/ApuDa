@@ -27,7 +27,7 @@ jobs:
           node tools/apuda-video290-seo-check.mjs > "$RUNNER_TEMP/video290-seo.json"
           cat "$RUNNER_TEMP/video290-seo.json"
       - name: Audit public HTTP responses (read only)
-        run: node tools/apuda-public-index-http-audit.mjs "$RUNNER_TEMP/public-index-http.json"
+        run: node tools/apuda-public-index-http-audit.mjs "$RUNNER_TEMP/public-index-http.json" --strict
       - uses: actions/upload-artifact@v4
         with:
           name: apuda-video290-seo
