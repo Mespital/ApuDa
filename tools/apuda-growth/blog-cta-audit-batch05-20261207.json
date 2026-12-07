@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-07",
+  "sourceMapBlob": "57254900d1124eb3ef03253a88aab370a4c58b04",
+  "scope": "Candidate indices 66-81 of 82; exact source read; no publication; live verification pending",
+  "rows": [
+    {
+      "postId": 317,
+      "title": "신장암 진단 검사와 투명세포형 신장암의 특징",
+      "slug": "kidney",
+      "modified": "2026-12-07T09:32:58",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_317"
+    },
+    {
+      "postId": 257,
+      "title": "자궁내막암 조직검사와 중요 정보",
+      "slug": "endometrial",
+      "modified": "2026-12-05T10:03:10",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_257"
+    },
+    {
+      "postId": 213,
+      "title": "대장암 예방과 치료의 시작, 내시경부터 유전자 검사까지",
+      "slug": "colorectal",
+      "modified": "2026-12-07T13:10:10",
+      "faq": "https://apuda.app/library/faq/colorectal/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 대장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/colorectal/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_213"
+    },
+    {
+      "postId": 155,
+      "title": "자궁경부암 예방과 검사, 꼭 알아야 할 점",
+      "slug": "cervical",
+      "modified": "2026-12-05T10:03:05",
+      "faq": "https://apuda.app/library/faq/cervical/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁경부암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/cervical/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_155"
+    },
+    {
+      "postId": 35,
+      "title": "담도암 진단을 위한 정밀 검사와 유전자 변이 확인법",
+      "slug": "biliary",
+      "modified": "2026-12-05T10:03:26",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_35"
+    },
+    {
+      "postId": 679,
+      "title": "위암 초기 증상과 검사의 중요성",
+      "slug": "stomach",
+      "modified": "2026-12-05T10:03:22",
+      "faq": "https://apuda.app/library/faq/stomach/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 위암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/stomach/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_679"
+    },
+    {
+      "postId": 613,
+      "title": "전립선암 초기 증상과 위험 신호, PSA 검사가 중요한 이유",
+      "slug": "prostate",
+      "modified": "2026-12-05T10:03:30",
+      "faq": "https://apuda.app/library/faq/prostate/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 전립선암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/prostate/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_613"
+    },
+    {
+      "postId": 549,
+      "title": "췌장암 초기 증상과 의심 신호, 정밀 CT 검사가 필요한 이유",
+      "slug": "pancreas",
+      "modified": "2026-12-05T10:03:36",
+      "faq": "https://apuda.app/library/faq/pancreas/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 췌장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/pancreas/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_549"
+    },
+    {
+      "postId": 491,
+      "title": "림프종 초기 증상과 주의해야 할 신호, PET-CT 검사 역할",
+      "slug": "lymphoma",
+      "modified": "2026-12-05T10:03:46",
+      "faq": "https://apuda.app/library/faq/lymphoma/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 림프종 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lymphoma/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_491"
+    },
+    {
+      "postId": 427,
+      "title": "폐암 초기 증상과 저선량 흉부 CT 검사의 중요성",
+      "slug": "lung",
+      "modified": "2026-12-05T10:03:42",
+      "faq": "https://apuda.app/library/faq/lung/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 폐암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/lung/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_427"
+    },
+    {
+      "postId": 379,
+      "title": "간암 초기 증상과 위험 신호, 조기 발견을 위한 검사",
+      "slug": "liver",
+      "modified": "2026-12-05T10:03:50",
+      "faq": "https://apuda.app/library/faq/liver/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 간암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/liver/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_379"
+    },
+    {
+      "postId": 315,
+      "title": "신장암 초기 증상과 위험 신호, 복부 CT 검사가 중요한 이유",
+      "slug": "kidney",
+      "modified": "2026-12-05T10:03:54",
+      "faq": "https://apuda.app/library/faq/kidney/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 신장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/kidney/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_315"
+    },
+    {
+      "postId": 255,
+      "title": "자궁내막암 초기 증상과 검사의 중요성",
+      "slug": "endometrial",
+      "modified": "2026-12-05T10:04:20",
+      "faq": "https://apuda.app/library/faq/endometrial/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 자궁내막암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/endometrial/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_255"
+    },
+    {
+      "postId": 211,
+      "title": "대장암 초기 증상과 분변잠혈검사 꼭 알아두세요",
+      "slug": "colorectal",
+      "modified": "2026-12-05T10:04:07",
+      "faq": "https://apuda.app/library/faq/colorectal/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 대장암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/colorectal/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_211"
+    },
+    {
+      "postId": 33,
+      "title": "담도암 주요 증상인 황달과 복부 CT·MRI 검사의 필요성",
+      "slug": "biliary",
+      "modified": "2026-12-05T10:04:11",
+      "faq": "https://apuda.app/library/faq/biliary/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 담도암·담낭암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/biliary/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_33"
+    },
+    {
+      "postId": 12,
+      "title": "유방암 초기 증상과 자가검진, 유방촬영술의 중요성",
+      "slug": "breast",
+      "modified": "2026-12-05T10:04:15",
+      "faq": "https://apuda.app/library/faq/breast/",
+      "originalRootLinks": [
+        {
+          "href": "https://apuda.app",
+          "text": "▶ apuda.app 에서 유방암 정보 더 보기"
+        }
+      ],
+      "existingFaqLinks": 0,
+      "otherOwnedLinks": [],
+      "status": "single_root_cta_review",
+      "liveStatus": "not_verified",
+      "proposedHref": "https://apuda.app/library/faq/breast/?utm_source=blog&utm_medium=referral&utm_campaign=patient_education&utm_content=post_12"
+    }
+  ]
+}
