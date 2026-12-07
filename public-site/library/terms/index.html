@@ -69,7 +69,7 @@ footer{padding:0 0 1.2rem;color:var(--muted)}
   <div><label for="term">찾을 용어나 표현</label>
   <div class="search-row"><input id="term" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="150" placeholder="예: 용종, 케모포트" aria-describedby="search-help"><button class="search-submit" id="search" type="submit">검색</button></div></div>
   <div class="form-note"><p id="search-help" class="help">용어나 말하듯 쓴 표현을 입력하세요.</p><button id="clear" class="clear" type="button" hidden>지우기</button></div>
-  <div class="examples" aria-label="예시 검색"><button type="button" data-example="용종">용종</button><button type="button" data-example="케모포트">케모포트</button><button type="button" data-example="키67">키67</button><button type="button" data-example="장루">장루</button><button type="button" data-example="림프부종">림프부종</button></div>
+  <div class="examples" aria-label="예시 검색"><button type="button" data-example="병기">병기</button><button type="button" data-example="절제면">절제면</button><button type="button" data-example="용종">용종</button><button type="button" data-example="케모포트">케모포트</button><button type="button" data-example="키67">키67</button><button type="button" data-example="장루">장루</button><button type="button" data-example="림프부종">림프부종</button></div>
   <div><label for="scope">자료 범위</label><select id="scope"><option value="">전체</option></select></div>
 </fieldset>
 </form>
@@ -85,7 +85,7 @@ footer{padding:0 0 1.2rem;color:var(--muted)}
 <button id="more" type="button" hidden>결과 더 보기</button>
 </section>
 </main>
-<footer>뜻을 실은 용어는 공식 출처를 함께 표시합니다. 나머지 검색 결과는 관련 교육 자료로 이어집니다.</footer>
+<footer>검색 표현 1,100개 · 자료 주제 300개. 뜻을 실은 용어는 공식 출처를 함께 표시합니다. 나머지 검색 결과는 관련 교육 자료로 이어집니다.</footer>
 <script>
 (()=>{'use strict';
 const at=id=>document.getElementById(id);
@@ -118,6 +118,38 @@ const direct={
  'CARE-176':[[nci+'lymphedema','림프부종 용어 사전 (미국 국립암연구소·영문)']]
 };
 const definitions={
+ "DX-001":["병기","암이 생긴 부위에서 얼마나 자랐고 주변이나 다른 부위로 퍼졌는지를 정리한 단계예요. 현미경으로 세포 모양을 평가하는 조직학적 등급과는 다른 말이에요.","https://www.cancer.gov/about-cancer/diagnosis-staging/staging","/library/first30/","앱에서 암종별 진단 첫 30일 안내 보기"],
+ "DX-002":["TNM 병기","여러 암에서 암의 범위를 기록하는 방식이에요. T는 처음 생긴 종양의 크기나 범위, N은 주변 림프절 침범, M은 먼 부위로 퍼졌는지를 나타냅니다. 모든 암이 TNM을 쓰는 건 아니에요.","https://www.cancer.gov/about-cancer/diagnosis-staging/staging","/library/first30/","앱에서 암종별 진단 첫 30일 안내 보기"],
+ "DX-003":["조직학적 등급","현미경으로 본 암세포와 조직의 특징을 바탕으로 매긴 등급이에요. 암이 퍼진 범위를 뜻하는 병기와는 구분해요.","tumor-grade","/library/first30/","앱에서 암종별 진단 첫 30일 안내 보기"],
+ "DX-004":["절제면","수술로 떼어낸 조직의 가장자리예요. 병리검사에서 그 가장자리에 암세포가 있는지 확인해 절제 상태를 평가하는 데 참고해요.","margin","/library/faq/?cancer=colorectal","앱에서 대장암 조직검사·수술 FAQ 보기 (예시)"],
+ "DX-005":["림프절","몸 곳곳에 있는 작은 기관으로, 면역 반응에 관여해요. 암 진료에서는 어떤 림프절에 암세포가 있는지 살펴 병기 평가에 참고해요.","lymph-node","/library/first30/","앱에서 암종별 검사·병기 안내 보기"],
+ "DX-006":["감시림프절 생검","암세포가 처음 퍼질 가능성이 높은 림프절을 찾아 떼어내고, 암세포가 있는지 현미경 등으로 살펴보는 검사예요.","sentinel-lymph-node-biopsy","/library/faq/?cancer=breast","앱에서 유방암 검사·수술 FAQ 보기 (예시)"],
+ "DX-007":["액체생검","혈액 등 체액에서 종양에서 나온 유전물질이나 세포 등을 찾아보는 검사예요. 조직검사를 대신할 수 있는지는 암종과 검사 목적에 따라 달라요.","liquid-biopsy","/library/biomarkers/","앱에서 바이오마커 검사 찾아보기"],
+ "DX-008":["순환종양 DNA(ctDNA)","종양세포에서 혈액으로 나온 작은 DNA 조각을 말해요. 이를 검사하는 목적과 결과의 의미는 암종과 진료 상황에 따라 달라요.","circulating-tumor-dna","/library/biomarkers/","앱에서 바이오마커 검사 찾아보기"],
+ "DX-009":["종양표지자","혈액이나 조직 등에서 확인하는 물질이나 변화로, 일부 암의 진단 보조나 치료 경과 관찰에 쓰여요. 수치 하나로 암을 확진하지는 않아요.","tumor-marker","/library/biomarkers/","앱에서 검사·바이오마커 찾아보기"],
+ "DX-010":["면역조직화학검사(IHC)","항체를 이용해 조직 안에 특정 단백질 등이 있는지 염색으로 확인하는 검사예요. 암의 종류를 구분하거나 치료에 참고할 정보를 얻는 데 쓰여요.","immunohistochemistry","/library/biomarkers/","앱에서 HER2 등 검사 찾아보기"],
+ "DX-011":["형광제자리부합법(FISH)","형광 표시를 붙인 탐침을 이용해 세포 속 특정 DNA 부위를 살펴보는 검사예요. 검사 목적에 따라 유전자 복제 수나 염색체 변화를 확인하는 데 쓰여요.","fish","/library/biomarkers/","앱에서 바이오마커 검사 찾아보기"],
+ "DX-012":["컴퓨터단층촬영(CT)","여러 각도에서 찍은 X선 영상을 컴퓨터로 합쳐 몸 안을 단면으로 보는 검사예요. 검사 목적에 따라 조영제를 사용하기도 해요.","ct-scan","/library/first30/","앱에서 암종별 검사 안내 보기"],
+ "DX-013":["자기공명영상(MRI)","강한 자기장과 전파를 이용해 몸 안을 자세히 보는 영상검사예요. 몸의 어느 부위를 왜 확인하는지는 진료 상황에 따라 달라요.","mri","/library/first30/","앱에서 암종별 검사 안내 보기"],
+ "DX-014":["양전자방출단층촬영(PET)","소량의 방사성 추적자를 이용해 몸 안에서 물질이 얼마나 모이는지 영상으로 보는 검사예요. 영상 결과만으로 암 여부를 단정하지는 않아요.","pet-scan","/library/first30/","앱에서 암종별 검사 안내 보기"],
+ "DX-015":["PET-CT","물질의 분포를 보여주는 PET 영상과 몸의 구조를 보여주는 CT 영상을 함께 얻는 검사예요. 두 영상의 정보를 함께 보며 위치와 상태를 살펴요.","pet-ct-scan","/library/first30/","앱에서 암종별 검사 안내 보기"],
+ "DX-016":["조직형","현미경으로 본 세포와 조직의 특징을 바탕으로 구분한 암의 종류예요. 같은 장기에서 시작한 암이라도 조직형은 다를 수 있어요.","histology","/library/first30/","앱에서 암종별 진단 안내 보기"],
+ "DX-017":["분화도","현미경으로 본 암세포가 정상 조직의 세포와 얼마나 닮았는지를 나타내는 말이에요. 분화도와 조직학적 등급의 관계는 암종마다 달라요.","differentiation","/library/faq/?cancer=colorectal","앱에서 대장암 조직검사 FAQ 보기 (예시)"],
+ "DX-018":["바이오마커 검사","조직이나 혈액 등에서 유전자, 단백질 같은 표지자를 확인하는 검사예요. 어떤 표지자를 검사하고 어떻게 활용하는지는 암종과 진료 목적에 따라 달라요.","biomarker-testing","/library/biomarkers/","앱에서 바이오마커 검사 찾아보기"],
+ "DX-019":["병리보고서","채취하거나 수술로 떼어낸 세포·조직을 검사한 결과를 정리한 문서예요. 암의 종류나 조직 특징 등이 기록될 수 있어요.","pathology-report","/library/first30/","앱에서 진단 직후 검사 결과 확인하기"],
+ "BASE-007":["현미부수체 불안정성(MSI)과 불일치 복구 결함(dMMR)","MSI는 반복되는 DNA 구간의 길이가 달라진 상태를 뜻해요. dMMR은 DNA 복구 기능에 이상이 있다는 말이에요. 관련이 있지만 검사가 보는 대상은 다를 수 있어요.","microsatellite-instability","/library/biomarkers/","앱에서 MSI·MMR 관련 검사 보기"],
+ "BASE-008":["ALK","세포 성장 신호와 관련된 단백질을 만드는 유전자예요. 일부 암에서는 ALK 융합이나 재배열이 있는지 검사해 치료 선택에 참고해요.","alk-gene","/library/biomarkers/","앱에서 ALK 관련 검사 보기"],
+ "BASE-010":["BRAF","세포가 자라고 나뉘는 신호에 관여하는 단백질을 만드는 유전자예요. BRAF 변이의 의미는 구체적인 변이와 암종을 함께 봐야 알 수 있어요.","braf-gene","/library/biomarkers/","앱에서 BRAF 관련 검사 보기"],
+ "BASE-011":["전립선특이항원(PSA)","전립선에서 만들어지는 단백질로 혈액검사에서 측정할 수 있어요. PSA 상승만으로 전립선암을 진단하지는 않아요.","psa","/library/faq/?cancer=prostate","앱에서 전립선암 검사 FAQ 보기"],
+ "BASE-012":["종양변이부담(TMB)","암세포의 DNA에 생긴 변이가 얼마나 많은지 나타내는 지표예요. 검사 방법과 암종에 따라 결과의 쓰임이 달라요.","tumor-mutational-burden","/library/biomarkers/","앱에서 바이오마커 검사 보기"],
+ "BASE-039":["질병 진행(PD)","치료 경과를 평가했을 때 암이 커지거나 더 퍼지는 등 병이 진행한 것으로 분류한 상태예요. 적용하는 평가 기준은 상황에 따라 달라요.","progressive-disease","/library/treatment-map/","앱에서 암종별 치료 과정 보기"],
+ "BASE-040":["병리학적 완전반응(pCR)","치료 뒤 수술이나 조직검사로 얻은 조직에서, 정해진 기준에 따라 암의 징후가 확인되지 않은 상태예요. 병리검사 결과를 말하며 완치를 보장한다는 뜻은 아니에요.","pathologic-complete-response","/library/first30/","앱에서 암종별 검사·치료 안내 보기"],
+ "BASE-044":["측정가능 잔존질환(MRD)","치료 중이나 치료 뒤에 아주 적은 수의 암세포가 남아 있는 상태를 말해요. 감도가 높은 검사로 확인하며, 주로 백혈병 같은 혈액암에서 쓰여요.","minimal-residual-disease","/library/faq/?cancer=aml#q64","앱에서 MRD와 공고치료 FAQ 보기 (AML 예시)"],
+ "BASE-047":["호중구 감소증","감염에 맞서는 백혈구의 한 종류인 호중구가 정상보다 적은 상태예요. 이 용어만으로 현재 감염 여부를 판단할 수는 없어요.","neutropenia","/library/faq/?cancer=aml","앱에서 혈액검사·부작용 FAQ 보기 (AML 예시)"],
+ "BASE-048":["절대호중구수(ANC)","혈액에 호중구가 얼마나 있는지 나타내는 수치예요. 해석할 때는 수치의 단위, 검사 결과의 변화, 치료 상황을 함께 확인해요.","absolute-neutrophil-count","/library/faq/?cancer=aml","앱에서 혈액검사 FAQ 보기 (AML 예시)"],
+ "BASE-053":["생식세포 변이","난자나 정자를 통해 다음 세대로 전달될 수 있는 유전자 변화예요. 암 조직에서 변이를 처음 발견했다고 해서 유전성 여부가 바로 확정되는 것은 아니에요.","germline-mutation","/library/biomarkers/","앱에서 유전자 검사 자료 보기"],
+ "BASE-054":["체세포 변이","살아가는 동안 몸의 세포에서 생긴 유전자 변화예요. 생식세포의 변이와 달리 자녀에게 유전되지 않아요.","somatic-mutation","/library/biomarkers/","앱에서 유전자 검사 자료 보기"],
+ "BASE-055":["수행상태(PS)","걷기, 식사, 자기 돌봄처럼 평소 생활을 어느 정도 할 수 있는지를 의료진이 평가한 상태예요. ECOG는 이를 평가하는 방법 중 하나예요.","performance-status","/library/treatment-map/","앱에서 암종별 치료 과정 보기"],
  "BASE-001":["Ki-67 증식지수","검사한 조직에서 세포가 얼마나 활발하게 나뉘는지 살펴보는 지표예요. 이 수치 하나만으로 암의 병기나 치료 방법을 정하지 않아요.","ki-67-proliferation-index","/library/biomarkers/","앱에서 검사·바이오마커 보기"],
  "BASE-002":["EGFR","세포 성장 신호에 관여하는 단백질과 그 단백질을 만드는 유전자의 이름으로 쓰여요. 결과지에 변이가 적혀 있다면 구체적인 변이 이름을 함께 봐야 해요.","egfr","/library/biomarkers/?id=EGFR","앱에서 EGFR 자료 보기"],
  "BASE-003":["KRAS","세포의 성장 신호에 관여하는 단백질을 만드는 유전자예요. 검사에서 발견된 KRAS 변이의 의미는 변이 종류와 암종에 따라 달라요.","kras-gene","/library/biomarkers/?id=KRAS","앱에서 KRAS 자료 보기"],
@@ -187,9 +219,9 @@ function references(topic,g,s){
  return s===0?[side,faq]:s===1?[faq,intro]:g==='검사·결과지'?[markers,faq]:[treat,faq];
 }
 function prepare(input){
- if(!input||!Array.isArray(input.scopes)||!Array.isArray(input.groups)||!Array.isArray(input.topics)||input.topics.length!==280)throw new Error('index');
+ if(!input||!Array.isArray(input.scopes)||!Array.isArray(input.groups)||!Array.isArray(input.topics)||input.topics.length!==300)throw new Error('index');
  const items=input.topics.map(([id,title,scope,group,caution,terms])=>({id,title,scope,group,caution,terms:terms.map(label=>({label,key:normalize(label)}))}));
- if(items.reduce((n,t)=>n+t.terms.length,0)!==1000||items.some(t=>t.terms.some(a=>!a.key)))throw new Error('index coverage');
+ if(items.reduce((n,t)=>n+t.terms.length,0)!==1100||items.some(t=>t.terms.some(a=>!a.key)))throw new Error('index coverage');
  return items;
 }
 function find(catalog,q,scope){
@@ -212,7 +244,7 @@ function element(tag,text,kind){
 function render(browse=false){
  const raw=ui.term.value, scope=ui.scope.value===''?null:Number(ui.scope.value);
  const key=queryKey(raw), hasInput=Boolean(raw.trim());
- let matches=hasInput?find(catalog,raw,scope):(browse&&scope!==null?catalog.filter(t=>t.scope===scope&&t.id!=='EXTRA-POLYP').map(t=>({t,hit:null,rank:-1})):[]);
+ let matches=hasInput?find(catalog,raw,scope):(browse&&scope!==null?catalog.filter(t=>t.scope===scope).map(t=>({t,hit:null,rank:-1})):[]);
  if(hasInput)matches=correctionFor(catalog,raw,scope,matches)||matches;
  at('clear').hidden=!hasInput;
  at('edit-search').hidden=!hasInput;
@@ -251,7 +283,7 @@ function render(browse=false){
    }
    if(def){
      const source=element('nav',null,'links sources');source.setAttribute('aria-label','용어 설명 출처');
-     const a=element('a','뜻의 출처: 미국 국립암연구소 (영문)');a.href=nci+def[2];a.rel='noreferrer';
+     const a=element('a','뜻의 출처: 미국 국립암연구소 (영문)');a.href=def[2].startsWith('https://www.cancer.gov/')?def[2]:nci+def[2];a.rel='noreferrer';
      source.append(a);
      if(t.id==='EXTRA-POLYP'){
        const kd=element('a',direct['EXTRA-POLYP'][1][1]);kd.href=direct['EXTRA-POLYP'][1][0];kd.rel='noreferrer';source.append(kd);
@@ -266,11 +298,9 @@ function render(browse=false){
 async function init(){
  ui.retry.hidden=true;ui.status.textContent='검색 목록을 불러오는 중입니다.';
  try{
-   const r=await fetch('./search-index.v1.json');
+   const r=await fetch('./search-index.v2.json');
    if(!r.ok)throw new Error('HTTP '+r.status);
    data=await r.json();catalog=prepare(data);
-   // These additional links are independent of the published 1,000-expression index.
-   catalog.push({id:'EXTRA-POLYP',title:'용종',scope:data.scopes.indexOf('기존 암 진료 용어'),group:data.groups.indexOf('검사·결과지'),caution:0,terms:['용종','폴립','대장용종'].map(label=>({label,key:normalize(label)}))});
    data.scopes.forEach((s,i)=>ui.scope.add(new Option(s,String(i))));
    ui.controls.disabled=false;render();
  }catch(_){

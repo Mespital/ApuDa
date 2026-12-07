@@ -151,8 +151,8 @@ function infoRoute(t){
   if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
   var key=infoKey(t);
   var groups=['치료 과정 용어','수술 용어','부작용 용어'];
-  if(key==='전체용어검색'||key==='1000개용어검색'||key==='환자표현검색')return [{h:'<b>암 진료 용어·환자 표현 검색</b><p>환자 검색 표현 1,000개에서 관련 자료를 찾을 수 있어요. 증상이나 검사 결과를 판단하는 기능은 아니에요.</p><div class="links">'+link('/library/terms/','1,000개 표현 검색 열기',true)+'</div>'}];
-  if(key==='암용어찾기')return [{h:'<b>암 용어 찾기</b><p>결과지나 진료실에서 들은 말을 입력하거나 아래에서 골라 보세요.</p><div class="links">'+link('/library/terms/','1,000개 표현 검색 열기',true)+'</div><div class="qr">'+groups.concat(['Ki-67','EGFR','K라스','PC','AML','CML','LC/BC','선행요법','보조요법']).map(function(k){return q(k)}).join('')+'</div>'}];
+  if(key==='전체용어검색'||key==='1000개용어검색'||key==='1100개용어검색'||key==='환자표현검색')return [{h:'<b>암 진료 용어·환자 표현 검색</b><p>환자가 자주 쓰는 표현으로 관련 용어와 자료를 찾을 수 있어요. 증상이나 검사 결과를 판단하는 기능은 아니에요.</p><div class="links">'+link('/library/terms/','전체 용어 검색 열기',true)+'</div>'}];
+  if(key==='암용어찾기')return [{h:'<b>암 용어 찾기</b><p>결과지나 진료실에서 들은 말을 입력하거나 아래에서 골라 보세요.</p><div class="links">'+link('/library/terms/','전체 용어 검색 열기',true)+'</div><div class="qr">'+groups.concat(['Ki-67','EGFR','K라스','PC','AML','CML','LC/BC','선행요법','보조요법']).map(function(k){return q(k)}).join('')+'</div>'}];
   var group=groups.find(function(g){return key===norm(g)});
   if(group)return [{h:'<b>'+esc(group)+'</b><p>뜻과 관련 자료를 확인할 용어를 고르세요. 지금 겪는 증상에 대한 판단은 하지 않아요.</p><div class="qr">'+educationTerms.filter(function(e){return e[0]===group}).map(function(e){return q(e[1],'용어 '+e[1])}).join('')+'</div>'}];
   var prefixed=t.normalize('NFKC').match(/^용어(?:\s+|\s*[:：]\s*)(.+)$/);
