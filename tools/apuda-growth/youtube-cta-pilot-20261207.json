@@ -1,0 +1,537 @@
+{
+  "date": "2026-12-07",
+  "source": {
+    "youtube": "Metricool published-in-range metadata",
+    "returnedRows": 106,
+    "guideCatalogBlob": "daa2e7a420b778bda8f4f5b2929b5394f132b7d8",
+    "sitemapBlob": "44b822412be94c0ae26284dd452298870adfa9ee"
+  },
+  "policy": [
+    "https://support.google.com/youtube/answer/13748639",
+    "https://support.google.com/youtube/answer/14075157"
+  ],
+  "status": "draft_only_no_youtube_edits",
+  "channelId": "UC2UFPnwdcsTZMnEm15EMqIA",
+  "channelProfileCandidate": {
+    "label": "ApuDa 무료 암 환자교육",
+    "url": "https://apuda.app/?utm_source=youtube&utm_medium=profile&utm_campaign=patient_education"
+  },
+  "series": [
+    {
+      "slug": "lung",
+      "name": "폐암",
+      "full": {
+        "id": "eNAIVxDwTyY",
+        "title": "폐암치료의 결정",
+        "watchUrl": "https://www.youtube.com/watch?v=eNAIVxDwTyY",
+        "studioUrl": "https://studio.youtube.com/video/eNAIVxDwTyY/edit",
+        "faqUrl": "https://apuda.app/library/faq/lung/?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=eNAIVxDwTyY_faq",
+        "guideUrl": "https://apuda.app/library/first30/books/02?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=eNAIVxDwTyY_guide",
+        "guideInSitemap": true,
+        "appendOnlyText": "\n\n[ApuDa 무료 환자교육 자료]\n폐암 FAQ 100문항: https://apuda.app/library/faq/lung/?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=eNAIVxDwTyY_faq\n암 진단 첫 30일 무료 핵심 안내서: https://apuda.app/library/first30/books/02?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=eNAIVxDwTyY_guide\n환자교육용 참고자료이며 개인별 진단·치료를 대신하지 않습니다. 문항별 전문의 검토 범위는 자료에서 확인하세요.\n아플 때 찾는 곳, 아프다.",
+        "status": "review_existing_description_and_live_links_before_append"
+      },
+      "episodes": [
+        {
+          "episode": 1,
+          "id": "BYlEK3IeIBg",
+          "title": "Ep01 폐암 치료, 무엇으로 결정할까",
+          "watchUrl": "https://www.youtube.com/watch?v=BYlEK3IeIBg",
+          "studioUrl": "https://studio.youtube.com/video/BYlEK3IeIBg/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 2,
+          "id": "iGZDfhx3-yM",
+          "title": "Ep02 비소세포폐암과 소세포폐암",
+          "watchUrl": "https://www.youtube.com/watch?v=iGZDfhx3-yM",
+          "studioUrl": "https://studio.youtube.com/video/iGZDfhx3-yM/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 3,
+          "id": "XRmFzt-a0Hc",
+          "title": "Ep03 병기가 치료를 바꾼다",
+          "watchUrl": "https://www.youtube.com/watch?v=XRmFzt-a0Hc",
+          "studioUrl": "https://studio.youtube.com/video/XRmFzt-a0Hc/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 4,
+          "id": "cNMKNI01fIw",
+          "title": "Ep04 유전자 검사와 PD L1",
+          "watchUrl": "https://www.youtube.com/watch?v=cNMKNI01fIw",
+          "studioUrl": "https://studio.youtube.com/video/cNMKNI01fIw/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 5,
+          "id": "sFY7FdtH7GU",
+          "title": "Ep05 초기 폐암의 수술 결정",
+          "watchUrl": "https://www.youtube.com/watch?v=sFY7FdtH7GU",
+          "studioUrl": "https://studio.youtube.com/video/sFY7FdtH7GU/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 6,
+          "id": "6uwkgE6XnjY",
+          "title": "Ep06 수술이 어려운 3기 폐암",
+          "watchUrl": "https://www.youtube.com/watch?v=6uwkgE6XnjY",
+          "studioUrl": "https://studio.youtube.com/video/6uwkgE6XnjY/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 7,
+          "id": "Co26rdac1_E",
+          "title": "Ep07 4기 폐암과 표적치료",
+          "watchUrl": "https://www.youtube.com/watch?v=Co26rdac1_E",
+          "studioUrl": "https://studio.youtube.com/video/Co26rdac1_E/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 8,
+          "id": "5UWrSVPzNaM",
+          "title": "Ep08 면역항암제와 세포독성항암제",
+          "watchUrl": "https://www.youtube.com/watch?v=5UWrSVPzNaM",
+          "studioUrl": "https://studio.youtube.com/video/5UWrSVPzNaM/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 9,
+          "id": "73JkiSmx_5s",
+          "title": "Ep09 소세포폐암 치료 결정",
+          "watchUrl": "https://www.youtube.com/watch?v=73JkiSmx_5s",
+          "studioUrl": "https://studio.youtube.com/video/73JkiSmx_5s/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 10,
+          "id": "vftlRvfeQrM",
+          "title": "Ep10 나에게 맞는 치료 선택",
+          "watchUrl": "https://www.youtube.com/watch?v=vftlRvfeQrM",
+          "studioUrl": "https://studio.youtube.com/video/vftlRvfeQrM/edit",
+          "relatedVideoCandidate": "eNAIVxDwTyY",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        }
+      ]
+    },
+    {
+      "slug": "aml",
+      "name": "급성골수성백혈병(AML)",
+      "full": {
+        "id": "cv0EnjOR9ho",
+        "title": "ApuDa 급성골수성백혈병AML",
+        "watchUrl": "https://www.youtube.com/watch?v=cv0EnjOR9ho",
+        "studioUrl": "https://studio.youtube.com/video/cv0EnjOR9ho/edit",
+        "faqUrl": "https://apuda.app/library/faq/aml/?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=cv0EnjOR9ho_faq",
+        "guideUrl": "https://apuda.app/library/first30/books/25?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=cv0EnjOR9ho_guide",
+        "guideInSitemap": true,
+        "appendOnlyText": "\n\n[ApuDa 무료 환자교육 자료]\n급성골수성백혈병(AML) FAQ 100문항: https://apuda.app/library/faq/aml/?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=cv0EnjOR9ho_faq\n암 진단 첫 30일 무료 핵심 안내서: https://apuda.app/library/first30/books/25?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=cv0EnjOR9ho_guide\n환자교육용 참고자료이며 개인별 진단·치료를 대신하지 않습니다. 문항별 전문의 검토 범위는 자료에서 확인하세요.\n아플 때 찾는 곳, 아프다.",
+        "status": "review_existing_description_and_live_links_before_append"
+      },
+      "episodes": [
+        {
+          "episode": 1,
+          "id": "0IcAH6xu6Gg",
+          "title": "Ep01 급성골수성백혈병AML",
+          "watchUrl": "https://www.youtube.com/watch?v=0IcAH6xu6Gg",
+          "studioUrl": "https://studio.youtube.com/video/0IcAH6xu6Gg/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 2,
+          "id": "YrReN3yCei8",
+          "title": "Ep02 급성골수성백혈병AML",
+          "watchUrl": "https://www.youtube.com/watch?v=YrReN3yCei8",
+          "studioUrl": "https://studio.youtube.com/video/YrReN3yCei8/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 3,
+          "id": "pQ_vZovb1-k",
+          "title": "Ep03 급성골수성백혈병AML",
+          "watchUrl": "https://www.youtube.com/watch?v=pQ_vZovb1-k",
+          "studioUrl": "https://studio.youtube.com/video/pQ_vZovb1-k/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 4,
+          "id": "DJBky01oUrU",
+          "title": "Ep04 급성골수성백혈병AML",
+          "watchUrl": "https://www.youtube.com/watch?v=DJBky01oUrU",
+          "studioUrl": "https://studio.youtube.com/video/DJBky01oUrU/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 5,
+          "id": "7cSZNt_Gu7E",
+          "title": "Ep05 급성골수성백혈병AML",
+          "watchUrl": "https://www.youtube.com/watch?v=7cSZNt_Gu7E",
+          "studioUrl": "https://studio.youtube.com/video/7cSZNt_Gu7E/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 6,
+          "id": "9MGwcHp9lPg",
+          "title": "Ep06 급성골수성백혈병AML",
+          "watchUrl": "https://www.youtube.com/watch?v=9MGwcHp9lPg",
+          "studioUrl": "https://studio.youtube.com/video/9MGwcHp9lPg/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 7,
+          "id": "tVtprktSLUQ",
+          "title": "Ep07 급성골수성백혈병AML",
+          "watchUrl": "https://www.youtube.com/watch?v=tVtprktSLUQ",
+          "studioUrl": "https://studio.youtube.com/video/tVtprktSLUQ/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 8,
+          "id": "oy6RZ9NN0Yw",
+          "title": "Ep08 급성골수성백혈병AML #apuda",
+          "watchUrl": "https://www.youtube.com/watch?v=oy6RZ9NN0Yw",
+          "studioUrl": "https://studio.youtube.com/video/oy6RZ9NN0Yw/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 9,
+          "id": "96DNQtx5bgo",
+          "title": "Ep09 급성골수성백혈병AML",
+          "watchUrl": "https://www.youtube.com/watch?v=96DNQtx5bgo",
+          "studioUrl": "https://studio.youtube.com/video/96DNQtx5bgo/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 10,
+          "id": "e60eD_A_yVg",
+          "title": "Ep10 급성골수성백혈병AML",
+          "watchUrl": "https://www.youtube.com/watch?v=e60eD_A_yVg",
+          "studioUrl": "https://studio.youtube.com/video/e60eD_A_yVg/edit",
+          "relatedVideoCandidate": "cv0EnjOR9ho",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        }
+      ]
+    },
+    {
+      "slug": "all",
+      "name": "급성림프모구백혈병(ALL)",
+      "full": {
+        "id": "xxyhLIljklo",
+        "title": "ApuDa 급성림프모구백혈병ALL 치료의 결정",
+        "watchUrl": "https://www.youtube.com/watch?v=xxyhLIljklo",
+        "studioUrl": "https://studio.youtube.com/video/xxyhLIljklo/edit",
+        "faqUrl": "https://apuda.app/library/faq/all/?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=xxyhLIljklo_faq",
+        "guideUrl": "https://apuda.app/library/first30/books/26?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=xxyhLIljklo_guide",
+        "guideInSitemap": true,
+        "appendOnlyText": "\n\n[ApuDa 무료 환자교육 자료]\n급성림프모구백혈병(ALL) FAQ 100문항: https://apuda.app/library/faq/all/?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=xxyhLIljklo_faq\n암 진단 첫 30일 무료 핵심 안내서: https://apuda.app/library/first30/books/26?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=xxyhLIljklo_guide\n환자교육용 참고자료이며 개인별 진단·치료를 대신하지 않습니다. 문항별 전문의 검토 범위는 자료에서 확인하세요.\n아플 때 찾는 곳, 아프다.",
+        "status": "review_existing_description_and_live_links_before_append"
+      },
+      "episodes": [
+        {
+          "episode": 1,
+          "id": "Fii9ZNoXmfo",
+          "title": "Ep01 급성림프모구백혈병ALL #apuda",
+          "watchUrl": "https://www.youtube.com/watch?v=Fii9ZNoXmfo",
+          "studioUrl": "https://studio.youtube.com/video/Fii9ZNoXmfo/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 2,
+          "id": "V1Vz6Ih4gwU",
+          "title": "Ep02 급성림프모구백혈병ALL #아프다",
+          "watchUrl": "https://www.youtube.com/watch?v=V1Vz6Ih4gwU",
+          "studioUrl": "https://studio.youtube.com/video/V1Vz6Ih4gwU/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 3,
+          "id": "653eUaLdsqE",
+          "title": "Ep03 급성림프모구백혈병ALL",
+          "watchUrl": "https://www.youtube.com/watch?v=653eUaLdsqE",
+          "studioUrl": "https://studio.youtube.com/video/653eUaLdsqE/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 4,
+          "id": "B9_FWGiFDE4",
+          "title": "Ep04 급성림프모구백혈병ALL",
+          "watchUrl": "https://www.youtube.com/watch?v=B9_FWGiFDE4",
+          "studioUrl": "https://studio.youtube.com/video/B9_FWGiFDE4/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 5,
+          "id": "U-KHj_KG8Mk",
+          "title": "Ep05 급성림프모구백혈병ALL",
+          "watchUrl": "https://www.youtube.com/watch?v=U-KHj_KG8Mk",
+          "studioUrl": "https://studio.youtube.com/video/U-KHj_KG8Mk/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 6,
+          "id": "MDvWzj9mBV8",
+          "title": "Ep06 급성림프모구백혈병ALL",
+          "watchUrl": "https://www.youtube.com/watch?v=MDvWzj9mBV8",
+          "studioUrl": "https://studio.youtube.com/video/MDvWzj9mBV8/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 7,
+          "id": "PBwEBS9IzpU",
+          "title": "Ep07 급성림프모구백혈병ALL #아프다",
+          "watchUrl": "https://www.youtube.com/watch?v=PBwEBS9IzpU",
+          "studioUrl": "https://studio.youtube.com/video/PBwEBS9IzpU/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 8,
+          "id": "EYnJAQtgw6o",
+          "title": "Ep08 급성림프모구백혈병ALL",
+          "watchUrl": "https://www.youtube.com/watch?v=EYnJAQtgw6o",
+          "studioUrl": "https://studio.youtube.com/video/EYnJAQtgw6o/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 9,
+          "id": "udtEAQP2Uzk",
+          "title": "Ep09 급성림프모구백혈병ALL",
+          "watchUrl": "https://www.youtube.com/watch?v=udtEAQP2Uzk",
+          "studioUrl": "https://studio.youtube.com/video/udtEAQP2Uzk/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 10,
+          "id": "QHcd9BB8bZg",
+          "title": "Ep10 급성림프모구백혈병ALL #아프다",
+          "watchUrl": "https://www.youtube.com/watch?v=QHcd9BB8bZg",
+          "studioUrl": "https://studio.youtube.com/video/QHcd9BB8bZg/edit",
+          "relatedVideoCandidate": "xxyhLIljklo",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        }
+      ]
+    },
+    {
+      "slug": "cml",
+      "name": "만성골수성백혈병(CML)",
+      "full": {
+        "id": "PCScJoH06H4",
+        "title": "ApuDa 만성골수성백혈병CML  치료의 결정",
+        "watchUrl": "https://www.youtube.com/watch?v=PCScJoH06H4",
+        "studioUrl": "https://studio.youtube.com/video/PCScJoH06H4/edit",
+        "faqUrl": "https://apuda.app/library/faq/cml/?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=PCScJoH06H4_faq",
+        "guideUrl": "https://apuda.app/library/first30/books/27?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=PCScJoH06H4_guide",
+        "guideInSitemap": true,
+        "appendOnlyText": "\n\n[ApuDa 무료 환자교육 자료]\n만성골수성백혈병(CML) FAQ 100문항: https://apuda.app/library/faq/cml/?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=PCScJoH06H4_faq\n암 진단 첫 30일 무료 핵심 안내서: https://apuda.app/library/first30/books/27?utm_source=youtube&utm_medium=organic_video&utm_campaign=patient_education&utm_content=PCScJoH06H4_guide\n환자교육용 참고자료이며 개인별 진단·치료를 대신하지 않습니다. 문항별 전문의 검토 범위는 자료에서 확인하세요.\n아플 때 찾는 곳, 아프다.",
+        "status": "review_existing_description_and_live_links_before_append"
+      },
+      "episodes": [
+        {
+          "episode": 1,
+          "id": "i1nvnXXQf1I",
+          "title": "Ep01 만성골수성백혈병CML",
+          "watchUrl": "https://www.youtube.com/watch?v=i1nvnXXQf1I",
+          "studioUrl": "https://studio.youtube.com/video/i1nvnXXQf1I/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 2,
+          "id": "8DIxG0I1ZeE",
+          "title": "Ep02 만성골수성백혈병CML",
+          "watchUrl": "https://www.youtube.com/watch?v=8DIxG0I1ZeE",
+          "studioUrl": "https://studio.youtube.com/video/8DIxG0I1ZeE/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 3,
+          "id": "IeKCCGAz1O0",
+          "title": "Ep03 만성골수성백혈병CML",
+          "watchUrl": "https://www.youtube.com/watch?v=IeKCCGAz1O0",
+          "studioUrl": "https://studio.youtube.com/video/IeKCCGAz1O0/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 4,
+          "id": "mXhGEGuQ3f8",
+          "title": "Ep04 만성골수성백혈병CML",
+          "watchUrl": "https://www.youtube.com/watch?v=mXhGEGuQ3f8",
+          "studioUrl": "https://studio.youtube.com/video/mXhGEGuQ3f8/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 5,
+          "id": "qNbEJqAuvRs",
+          "title": "Ep05 만성골수성백혈병CML",
+          "watchUrl": "https://www.youtube.com/watch?v=qNbEJqAuvRs",
+          "studioUrl": "https://studio.youtube.com/video/qNbEJqAuvRs/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 6,
+          "id": "xxxwYasLKeQ",
+          "title": "Ep06 만성골수성백혈병CML",
+          "watchUrl": "https://www.youtube.com/watch?v=xxxwYasLKeQ",
+          "studioUrl": "https://studio.youtube.com/video/xxxwYasLKeQ/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 7,
+          "id": "-nTaTg6hADY",
+          "title": "Ep07 만성골수성백혈병CML #아프다",
+          "watchUrl": "https://www.youtube.com/watch?v=-nTaTg6hADY",
+          "studioUrl": "https://studio.youtube.com/video/-nTaTg6hADY/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 8,
+          "id": "5lLg22E85OA",
+          "title": "Ep08 만성골수성백혈병CML #아프다",
+          "watchUrl": "https://www.youtube.com/watch?v=5lLg22E85OA",
+          "studioUrl": "https://studio.youtube.com/video/5lLg22E85OA/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 9,
+          "id": "avPgoecWEeE",
+          "title": "Ep09 만성골수성백혈병CML",
+          "watchUrl": "https://www.youtube.com/watch?v=avPgoecWEeE",
+          "studioUrl": "https://studio.youtube.com/video/avPgoecWEeE/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        },
+        {
+          "episode": 10,
+          "id": "NX5qT0FCFSU",
+          "title": "Ep10 만성골수성백혈병CML",
+          "watchUrl": "https://www.youtube.com/watch?v=NX5qT0FCFSU",
+          "studioUrl": "https://studio.youtube.com/video/NX5qT0FCFSU/edit",
+          "relatedVideoCandidate": "PCScJoH06H4",
+          "relatedVideoEligibility": "unverified",
+          "appendOnlyText": "같은 암종의 통합 교육 영상과 무료 안내서는 관련 동영상 및 채널 프로필의 ApuDa 링크를 확인하세요.",
+          "status": "verify_actual_short_type_and_existing_related_video_before_change"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No existing descriptions read or replaced; preserve current medical content, links, timestamps and corrections; check combined 5000-character limit",
+    "EP titles are not proof of Shorts format; verify type and existing related video in Studio",
+    "Long video type, advanced feature eligibility and public/unlisted state unverified",
+    "FAQ route is in repository sitemap, not live HTTP verification; validate UTM and destination before publication",
+    "GA4 or other first-party attribution not verified; tagged URLs alone do not prove visits",
+    "Do not attribute Shorts traffic to individual Short via full-video UTM"
+  ]
+}
