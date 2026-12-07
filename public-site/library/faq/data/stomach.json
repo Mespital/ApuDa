@@ -87,18 +87,19 @@
     },
     {
       "n": 6,
-      "q": "HER2 양성 위암이란 무엇인가요?",
-      "a": "HER2는 암세포 표면 단백질로, 이것이 많은 위암을 HER2 양성이라고 해요. 면역염색(IHC) 3+이거나 2+이면서 ISH 검사 양성일 때 양성으로 판정해요. 주로 진행·전이성 위암에서 항암에 HER2 표적치료(대표 예: 트라스투주맙)를 더하는 근거가 돼요. 국내 허가·급여는 2026년 10월 기준 담당의에게 확인하세요.",
+      "q": "위암 HER2 결과지에서 IHC 2+는 양성인가요?",
+      "a": "위암에서 HER2 면역조직화학검사(immunohistochemistry, IHC) 2+는 양성인지 추가 확인이 필요한 결과예요. IHC는 암세포 막의 HER2 단백질을 보고, 제자리부합검사(in situ hybridization, ISH)는 HER2 유전자 증폭 여부를 봐요. 위암의 검사 기준에 따라 일반적으로 IHC 3+ 또는 IHC 2+이면서 ISH에서 증폭이 확인된 경우를 HER2 양성으로 판단해요. 같은 종양 안에서도 염색이 고르지 않을 수 있고, 위암과 유방암의 판독 기준을 그대로 바꿔 적용하지 않아요. 진료실에서 “ISH가 필요한지, 어느 조직을 검사했는지” 확인해 보세요.",
       "review": {
         "id": "faq.stomach.006",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-gastric-biomarkers-v1",
         "responsibleRole": "S03",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "stomach-kgca-2024"
+          "gst-cap-her2",
+          "gst-nci-treatment"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -120,18 +121,21 @@
     },
     {
       "n": 8,
-      "q": "위암 유전자 검사, 왜 중요할까요?",
-      "a": "위암의 유전자·바이오마커 검사(MSI/MMR, HER2, PD-L1, Claudin 18.2)는 어떤 약이 도움이 될지 고르는 데 쓰여요. 특히 MSI/MMR은 국제 지침에서 진단 시 모든 환자에게 권고하며, 린치증후군(유전성 암 증후군) 선별에도 쓰여요. 국내 시행·급여는 병원에 확인하고, 결과를 기록해 두세요.",
+      "q": "위암·위식도접합부암에서 HER2·MSI·PD-L1·CLDN18.2 검사는 왜 하나요?",
+      "a": "위식도접합부(gastroesophageal junction, GEJ)는 식도와 위가 만나는 곳이에요. 위암이나 위식도접합부 선암에서 이러한 표지자 검사는 치료를 고르는 데 참고하지만 모두 유전자 변이 검사는 아니에요. PD-L1과 클라우딘 18.2(claudin 18 isoform 2)는 주로 조직의 단백질 염색으로 확인해요. HER2는 단백질 염색을 하고 필요하면 유전자 증폭을 확인해요. MSI는 종양 DNA 반복 구간의 변화를, MMR 면역조직화학검사는 DNA 복구 단백질이 보이는지 살펴요. 어떤 검사가 필요한지는 암의 정확한 위치와 종류, 병기, 치료 상황 등을 함께 보고 정해요.",
       "review": {
         "id": "faq.stomach.008",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-gastric-biomarkers-v1",
         "responsibleRole": "S03",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "stomach-kgca-2024"
+          "gst-nci-stomach",
+          "gst-nci-treatment",
+          "gst-cap-her2",
+          "gst-cap-msi"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -1123,35 +1127,40 @@
     },
     {
       "n": 69,
-      "q": "위암 종양표지자와 HER2·MSI·PD-L1, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "CEA·CA19-9 같은 종양표지자는 진단보다 추적에 참고하는 수치로, 한 번의 변화보다 추세를 보는 것이 좋아요. 영상과 증상을 함께 봐야 해요. HER2·MSI·PD-L1은 치료 약을 고르는 조직 검사 결과로, 혈액 수치처럼 자주 바뀌며 보는 것이 아니에요. 재발 시 재검이 필요한지 담당의에게 확인하세요.",
+      "q": "위암에서 혈액 종양표지자와 조직 바이오마커는 어떻게 다른가요?",
+      "a": "암배아항원(carcinoembryonic antigen, CEA)이나 당항원 19-9(carbohydrate antigen 19-9, CA19-9)는 혈액 종양표지자예요. 경과를 살피는 데 참고할 수 있지만, 한 번의 수치만으로 위암이나 재발을 확인하거나 배제할 수 없어요. 필요하면 그동안의 변화와 영상·진찰 소견을 함께 살펴요. HER2·PD-L1·CLDN18.2와 MSI·MMR은 종양 검체에서 암의 특성을 평가하는 검사로, 혈액 종양표지자처럼 수치의 오르내림을 보는 검사는 아니에요. 재검이 필요한지는 진료 상황에 따라 달라요.",
       "review": {
         "id": "faq.stomach.069",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-gastric-biomarkers-v1",
         "responsibleRole": "S03",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "stomach-nci-treatment",
-          "stomach-kgca-2024"
+          "gst-nci-markers",
+          "gst-nci-treatment"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 70,
-      "q": "위암 유전자검사 결과지, HER2·MSI·PD-L1를 어떻게 읽어야 할까요?",
-      "a": "HER2는 IHC 3+이거나 2+이면서 ISH 양성이면 양성이에요. MSI는 MSI-H(또는 dMMR)면 면역치료 반응 가능성이 있고 린치증후군 선별이 필요할 수 있어요. PD-L1은 CPS 점수와 검사 항체명을 함께 적어 두세요. 생검 조직이 작으면 결과가 부위마다 다를 수 있으니 의미를 담당의에게 확인하세요.",
+      "q": "위암 검사 결과지의 HER2·MSI·PD-L1 CPS·CLDN18.2는 어떻게 읽나요?",
+      "a": "HER2는 IHC 점수와 필요한 경우 ISH 증폭 결과를 함께 확인해요. MSI-H는 종양 DNA 반복 구간의 불안정성이 크다는 뜻이고, dMMR은 DNA 불일치 복구 기능이 떨어졌다는 뜻이에요. 서로 관련 있지만 같은 검사 결과는 아니며, 이 결과만으로 유전성 암을 확정하지 않아요. PD-L1 종합 양성 점수(combined positive score, CPS)는 염색된 암세포와 일부 면역세포를 세어 계산하고, 치료가 들을 확률을 나타내지는 않아요. CLDN18.2 양성은 조직 염색이 사용한 검사의 판독 기준을 충족했다는 뜻이에요. 결과지에 EBER가 적혀 있다면, 종양세포의 엡스타인–바 바이러스(EBV) 관련 소견을 보는 별도 조직 검사예요. 진료실에서 “어떤 조직을 검사했고, 이 결과로 더 확인해야 할 검사가 있나요?”라고 물어보세요.",
       "review": {
         "id": "faq.stomach.070",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-gastric-biomarkers-v1",
         "responsibleRole": "S03",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "stomach-kgca-2024"
+          "gst-cap-her2",
+          "gst-cap-msi",
+          "gst-nci-treatment",
+          "gst-fda-cps",
+          "gst-fda-cldn",
+          "gst-ksp-pathology"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -2138,6 +2147,62 @@
       "url": "https://link.springer.com/doi/10.1186/s12876-016-0528-y",
       "checkedAt": "2026-12-01",
       "scope": "젊은 연령 위암에서 진행 위암 비율이 상대적으로 높음"
+    },
+    "gst-cap-her2": {
+      "title": "CAP · 위·식도 선암 HER2 검사 지침 (2026)",
+      "organization": "미국병리학회",
+      "url": "https://www.cap.org/cap-guidelines/her2-testing-and-clinical-decision-making-in-gastroesophageal-adenocarcinoma/",
+      "checkedAt": "2026-12-07",
+      "scope": "IHC와 ISH, 검체·염색 이질성 및 위암 판독"
+    },
+    "gst-nci-stomach": {
+      "title": "NCI · 위암과 위식도접합부암 소개",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/stomach",
+      "checkedAt": "2026-12-07",
+      "scope": "위식도접합부 위치·선암의 분류"
+    },
+    "gst-nci-treatment": {
+      "title": "NCI · 위암 치료 PDQ",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/stomach/hp/stomach-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "위암·위식도접합부암의 HER2·MSI·MMR·PD-L1·CLDN18.2 확인"
+    },
+    "gst-cap-msi": {
+      "title": "CAP · MSI·MMR 검사 지침",
+      "organization": "미국병리학회",
+      "url": "https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/",
+      "checkedAt": "2026-12-07",
+      "scope": "MSI와 MMR의 검체·검사 방식, 유전성 확정과 구분"
+    },
+    "gst-nci-markers": {
+      "title": "NCI · 주요 종양표지자 검사",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-list",
+      "checkedAt": "2026-12-07",
+      "scope": "CEA·CA19-9 등 표지자의 역할"
+    },
+    "gst-fda-cps": {
+      "title": "FDA · 위암에서 PD-L1 CPS 계산 방식",
+      "organization": "미국 식품의약국",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S006C.pdf#page=8",
+      "checkedAt": "2026-12-07",
+      "scope": "위암 및 위식도접합부 선암의 PD-L1 CPS 계산"
+    },
+    "gst-fda-cldn": {
+      "title": "FDA · 위암 CLDN18 단백질 염색 검사",
+      "organization": "미국 식품의약국",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P230018",
+      "checkedAt": "2026-12-07",
+      "scope": "위암 및 위식도접합부 선암 조직 염색의 용도"
+    },
+    "gst-ksp-pathology": {
+      "title": "대한병리학회 · 위암 표준 병리 보고서 2판",
+      "organization": "대한병리학회 위장관병리연구회",
+      "url": "https://www.jpatholtm.org/journal/view.php?number=17060",
+      "checkedAt": "2026-12-07",
+      "scope": "위암 EBER 제자리부합검사와 조직 내 EBV 소견"
     }
   },
   "editorialApproval": {

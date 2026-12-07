@@ -121,18 +121,20 @@
     },
     {
       "n": 8,
-      "q": "폐암 유전자 검사, 왜 중요할까요?",
-      "a": "비소세포폐암은 유전자(드라이버 변이)와 PD-L1 결과에 따라 치료가 크게 달라져요. EGFR·ALK·ROS1 등 변이가 있으면 표적치료제를, 없으면 면역치료 중심을 고려하고, 수술 예정인 분도 수술 전후 약물 선택에 영향을 줘요. 결과는 수일~수주 걸리니 'NGS·PD-L1 검사가 의뢰됐는지, 결과는 언제 나오는지' 꼭 확인하세요.",
+      "q": "비소세포폐암에서 유전자 검사와 PD-L1 검사는 왜 하나요?",
+      "a": "두 검사는 치료를 정하는 데 참고하지만 보는 대상이 달라요. 유전자 검사는 EGFR·ALK·ROS1 같은 유전자의 변이나 융합을 찾고, PD-L1(programmed death-ligand 1) 검사는 암 조직에서 단백질이 얼마나 발현되는지 확인해요. 표적이 될 수 있는 유전자 변화가 검출되지 않았다고 해서 면역치료를 바로 정하는 것은 아니에요. 의료진은 병기, 암세포 종류, PD-L1 결과, 이전 치료와 몸 상태 등을 함께 살펴요. 진료실에서 “어떤 검사를 의뢰했고, 치료를 결정하기 전에 어떤 결과를 확인하나요?”라고 물어보세요.",
       "review": {
         "id": "faq.lung.008",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-lung-biomarker-reading-v1",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lung-nci-nsclc"
+          "lung-nci-nsclc",
+          "lung-nci-nsclc-hp",
+          "lung-cap-pdl1"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -1109,34 +1111,38 @@
     },
     {
       "n": 69,
-      "q": "폐암 종양표지자와 EGFR·ALK·ROS1·BRAF·MET·RET·NTRK·PD-L1, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "EGFR·ALK·ROS1·BRAF·MET·RET·NTRK는 수치가 아니라 '변이가 있는지·어떤 종류인지'를 보는 결과예요. PD-L1은 %로 나오며 1% 미만/1~49%/50% 이상으로 나눠 해석해요. CEA 같은 혈액 종양표지자는 참고용이라 한 번의 오르내림보다 영상 검사와 함께 흐름을 보니, 변화의 의미는 담당의에게 확인하세요.",
+      "q": "폐암에서 혈액 종양표지자·유전자 변이·PD-L1 결과는 어떻게 다른가요?",
+      "a": "암배아항원(carcinoembryonic antigen, CEA) 같은 혈액 종양표지자와, 특정 유전자 변이나 융합을 찾는 검사 및 PD-L1 단백질 검사는 서로 다른 정보를 줘요. 혈액 종양표지자를 추적하는 경우에는 한 번의 수치만으로 암이 줄었거나 커졌다고 판단하지 않고, 변화 추세와 영상·증상을 함께 봐요. PD-L1 결과에 종양세포 양성 비율(tumor proportion score, TPS)이 적혀 있다면, 검사한 조직의 살아 있는 암세포 중 PD-L1 염색이 양성인 세포의 비율이에요. 암의 크기나 치료가 들을 확률을 나타내는 숫자는 아니에요.",
       "review": {
         "id": "faq.lung.069",
-        "version": "20261106-source-map-v2",
+        "version": "20261207-lung-biomarker-reading-v1",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lung-nci-nsclc"
+          "lung-cap-pdl1",
+          "lung-fda-tps-report",
+          "lung-nci-tumor-markers"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 70,
-      "q": "폐암 유전자검사 결과지, EGFR·ALK·ROS1·BRAF·MET·RET·NTRK·PD-L1를 어떻게 읽어야 할까요?",
-      "a": "먼저 각 유전자에 '변이 있음/없음(검출 안 됨)'을 확인하고, 있으면 세부 표기(예: EGFR 엑손19 결손, L858R, KRAS G12C)까지 그대로 적어 두세요. ALK·ROS1·RET·NTRK는 '융합'으로 표시돼요. PD-L1은 TPS %를 보고, 검사 방법(조직 NGS·액체생검)과 '이 결과로 해당되는 치료가 무엇인지' 담당의에게 물어보세요.",
+      "q": "폐암 검사 결과지에서 EGFR·ALK·KRAS와 PD-L1은 어떻게 읽나요?",
+      "a": "유전자 검사에서 변이 이름(예: EGFR 엑손 19 결실, KRAS G12C)과 검체가 조직인지 혈액인지 확인하세요. “미검출”은 해당 검사에서 찾지 못했다는 뜻이에요. 특히 혈액으로 하는 액체생검(liquid biopsy)에서 미검출이어도 종양에 변이가 없다고 단정할 수 없고, 필요하면 의료진이 조직검사를 검토해요. “검체 부족”이나 “판독 불가”도 미검출과는 달라요. PD-L1은 유전자 변이가 아니라 조직의 단백질 검사 결과예요. 진료실에서 “검사한 항목은 무엇이고, 확인을 위해 추가로 필요한 검사가 있나요?”라고 물어보세요.",
       "review": {
         "id": "faq.lung.070",
-        "version": "20261106-source-map-v2",
+        "version": "20261207-lung-biomarker-reading-v1",
         "responsibleRole": "S02",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "lung-nci-nsclc"
+          "lung-nci-nsclc-hp",
+          "lung-cap-pdl1",
+          "lung-fda-plasma-test"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -2004,6 +2010,41 @@
       "url": "https://apuda.app/emergency/",
       "checkedAt": "2026-12-05",
       "scope": "심한 호흡곤란·의식 저하·멈추지 않는 출혈에 119 우선"
+    },
+    "lung-nci-nsclc-hp": {
+      "title": "NCI · 비소세포폐암 치료 PDQ (의료인용)",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "병기·조직형 및 유전자와 PD-L1 등 치료 고려 요인"
+    },
+    "lung-cap-pdl1": {
+      "title": "CAP · 폐암 PD-L1 검사 지침",
+      "organization": "미국병리학회",
+      "url": "https://www.cap.org/cap-guidelines/pd-l1-and-tmb-testing-of-patients-with-lung-cancer-for-immunooncology-therapies/",
+      "checkedAt": "2026-12-07",
+      "scope": "진행성 비소세포폐암의 PD-L1 조직 단백질 검사와 유전자 검사 구별"
+    },
+    "lung-fda-tps-report": {
+      "title": "FDA · 폐암 PD-L1 검사에서 TPS의 뜻",
+      "organization": "미국 식품의약국",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150013S001",
+      "checkedAt": "2026-12-07",
+      "scope": "PD-L1 IHC TPS의 염색 양성 암세포 비율"
+    },
+    "lung-nci-tumor-markers": {
+      "title": "NCI · 종양표지자 안내",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-fact-sheet",
+      "checkedAt": "2026-12-07",
+      "scope": "혈액 종양표지자 해석과 추적 측정의 한계"
+    },
+    "lung-fda-plasma-test": {
+      "title": "FDA · 혈액 기반 검사 허가 문서 (미검출 한계)",
+      "organization": "미국 식품의약국",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMA/pma.cfm?ID=P190032",
+      "checkedAt": "2026-12-07",
+      "scope": "혈액 검체 미검출과 종양에 변이가 없다는 판단 구별. 국내 검사 허가·급여 기준 아님."
     }
   },
   "editorialApproval": {

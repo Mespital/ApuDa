@@ -87,35 +87,37 @@
     },
     {
       "n": 6,
-      "q": "FGFR2 담도암이란 무엇인가요?",
-      "a": "FGFR2 융합은 암세포의 FGFR2 유전자가 다른 유전자와 붙어 암 성장을 돕는 변화로, 주로 간내 담관암에서 발견돼요. 이 변화가 있으면 FGFR 억제제라는 표적치료를 1차 치료 이후 다음 치료로 검토할 수 있어요. 국내 허가·급여 여부는 바뀔 수 있으니(2026년 10월 기준) 결과가 나오면 사용 가능 여부와 비용, 임상시험을 함께 물어보세요.",
+      "q": "담관암 결과지의 FGFR2 융합·재배열은 무슨 뜻인가요?",
+      "a": "FGFR2(섬유아세포 성장인자 수용체 2, fibroblast growth factor receptor 2) 융합은 FGFR2 유전자의 일부가 다른 유전자와 이어지는 변화예요. 재배열(rearrangement)은 유전자 구조가 바뀐 결과를 가리키는 더 넓은 표현이에요. 결과지에 FGFR2라는 이름이 있는 것과 융합이나 재배열이 실제로 검출됐다는 것은 달라요. 이런 변화는 특히 간내 담관암에서 치료를 검토할 때 참고할 수 있지만, 결과 하나만으로 어떤 약을 쓸지 정하지는 않아요. 진료실에서 “검출된 변화의 정확한 이름은 무엇인가요?”라고 물어보세요.",
       "review": {
         "id": "faq.biliary.006",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-biliary-tests-v1",
         "responsibleRole": "S09",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "nci-biliary-treatment"
+          "bil-nci-pdq",
+          "bil-fda-fgfr2"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 7,
-      "q": "담낭암과 담도암, 무엇이 다를까요?",
-      "a": "담도암은 담즙이 흐르는 길 전체에 생기는 암을 말하고, 위치에 따라 간내·간문부·원위부 담관암과 담낭암(쓸개암)으로 나눠요. 담낭암은 담석 때문에 담낭을 뗐다가 우연히 발견되는 경우가 있고, HER2 변화가 상대적으로 많아요. 위치마다 수술 방법이 다르니 내 암이 어디에 생겼는지 먼저 확인하세요.",
+      "q": "담도계 암, 담관암, 담낭암은 어떻게 다른가요?",
+      "a": "담도계 암(biliary tract cancer)은 담관암과 담낭암 등을 묶어 부르는 표현이에요. 담관암(cholangiocarcinoma)은 담즙이 지나가는 관에서 시작해요. 간 안쪽에서 시작하면 간내 담관암, 간의 좌우 담관이 만나는 부위 주변이면 간문부 담관암, 간 밖 담관의 아래쪽에서 시작하면 원위부 담관암이라고 해요. 담낭암(gallbladder cancer)은 담즙을 저장하는 주머니인 담낭에서 시작해요. 자료마다 ‘담도암’을 쓰는 범위가 다를 수 있어, 진단서에서 암이 시작된 위치를 확인하는 것이 좋아요.",
       "review": {
         "id": "faq.biliary.007",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-biliary-tests-v1",
         "responsibleRole": "S09",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "biliary-nci-gallbladder-pt",
-          "biliary-kcic-types"
+          "bil-nci-types",
+          "bil-nci-gallbladder",
+          "bil-nci-btc"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -1097,50 +1099,56 @@
     },
     {
       "n": 68,
-      "q": "담도암·담낭암 치료 반응평가, MRCP·ERCP·CT 결과를 어떻게 해석할까요?",
-      "a": "CT는 종양 크기·새 병변을 기준(RECIST 등)에 따라 비교하고, MRCP·ERCP는 담관이 얼마나 좁아졌는지와 스텐트 상태를 보여줘요. 스텐트·염증 때문에 영상이 실제보다 나빠 보이거나 좋아 보일 수 있어 혈액검사·증상과 함께 해석해요. '이전보다 좋아졌나요, 그대로인가요, 나빠졌나요? 치료를 바꿔야 하나요?'를 물어보세요.",
+      "q": "담도암에서 CT·MRCP·ERCP는 각각 무엇을 보나요?",
+      "a": "CT(컴퓨터단층촬영)는 종양 위치와 크기, 새로 보이는 병변 등을 이전 영상과 비교하는 데 쓰여요. 자기공명 담췌관조영술(magnetic resonance cholangiopancreatography, MRCP)은 MRI로 담관·췌관의 모양과 막힌 위치를 보는 검사이며, 검사 자체로 담즙을 빼지는 않아요. 내시경 역행 담췌관 조영술(endoscopic retrograde cholangiopancreatography, ERCP)은 내시경과 엑스선으로 담관을 평가하고, 필요하면 스텐트 등으로 배액할 수 있는 시술이에요. 피부를 통해 담즙이 흐르도록 관을 넣는 경피경간 담도 배액술(PTBD)도 별도 시술이에요. 담관이 넓어졌거나 좁아졌다는 결과 하나만으로 암의 진행이나 치료 반응을 판단하지 않아요.",
       "review": {
         "id": "faq.biliary.068",
-        "version": "20261106-source-map-v3",
+        "version": "20261207-biliary-tests-v1",
         "responsibleRole": "S09",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "common-recist11"
+          "bil-nci-diagnosis",
+          "bil-radiology-interventions"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 69,
-      "q": "담도암·담낭암 종양표지자와 CA19-9·FGFR2·IDH1·HER2, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "CA19-9는 피검사 수치라 오르내림을 추적하지만, FGFR2·IDH1·HER2는 조직의 유전자·단백질 결과라 보통 한 번 확인하는 항목이에요. CA19-9는 황달·담관염만으로도 높아질 수 있어 한 번의 수치보다 배액 후의 추세와 영상을 함께 봐요. 수치가 올랐다면 '황달 영향인지, 영상과 맞는지'를 확인하세요.",
+      "q": "담도암·담낭암에서 CA19-9 수치와 유전자 검사 결과는 어떻게 다른가요?",
+      "a": "당항원 19-9(carbohydrate antigen 19-9, CA19-9)는 혈액에서 재는 종양표지자예요. 담관이 막히거나 감염이 있을 때도 높아질 수 있어, 한 번의 수치만으로 암의 진행이나 재발을 확인하거나 배제하지 못해요. 의료진은 이전 수치, 담관이 막혔는지나 배액을 했는지, 영상과 증상을 함께 봐요. FGFR2·IDH1·HER2 결과는 종양의 유전자 변화나 단백질 발현 등을 본 결과로, CA19-9와는 검사 목적도 해석도 달라요.",
       "review": {
         "id": "faq.biliary.069",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-biliary-tests-v1",
         "responsibleRole": "S09",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "biliary-acs-diagnosis"
+          "bil-medline-ca199",
+          "bil-nci-pdq",
+          "bil-nci-biomarkers"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 70,
-      "q": "담도암·담낭암 유전자검사 결과지, CA19-9·FGFR2·IDH1·HER2를 어떻게 읽어야 할까요?",
-      "a": "FGFR2는 '융합(fusion)', IDH1은 'R132' 같은 변이, HER2는 '과발현/증폭' 여부를 찾아보세요. CA19-9는 유전자 결과가 아닌 혈액 종양표지자예요. '임상적 의미 불확실(VUS)'은 치료 근거가 되지 않는 경우가 많으니, 결과지를 들고 '표적치료로 이어지는 변화가 있나요? 국내 사용 가능 여부와 임상시험은요?'를 물어보세요.",
+      "q": "담도암 결과지에서 FGFR2·IDH1·HER2의 어떤 표기를 확인하나요?",
+      "a": "FGFR2는 융합이나 재배열이 검출됐는지, IDH1은 R132 같은 위치에서 어떤 변이가 적혀 있는지 확인해요. HER2의 단백질 발현(면역조직화학검사, IHC), 유전자 사본 수가 늘어난 증폭, 유전자 염기서열 변이는 서로 다른 결과예요. CA19-9는 이와 별개의 혈액 종양표지자예요. 의미 불확실 변이(variant of uncertain significance, VUS)는 그 결과만으로 치료를 바꾸는 근거가 아니에요. 진료실에서 “무엇을 검사했고, 이 결과가 지금 치료를 정하는 데 어떤 의미가 있나요?”라고 물어보세요.",
       "review": {
         "id": "faq.biliary.070",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-biliary-tests-v1",
         "responsibleRole": "S09",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "biliary-acs-diagnosis"
+          "bil-nci-pdq",
+          "bil-fda-idh1",
+          "bil-nci-biomarkers",
+          "bil-fda-her2"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -2127,6 +2135,83 @@
       "url": "https://www.ccjm.org/content/ccjom/89/6/315.full.pdf",
       "checkedAt": "2026-12-01",
       "scope": "폐쇄성·비폐쇄성 담관 확장 원인(담석·종양·낭종, 고령·담낭절제·마약성 진통제), 황달·간수치 이상 시 추가 평가"
+    },
+    "bil-nci-pdq": {
+      "title": "NCI · 담관암 치료 PDQ",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "담관암의 위치 및 종양 검사 표기의 진료 맥락"
+    },
+    "bil-fda-fgfr2": {
+      "title": "FDA · 담관암의 FGFR2 융합·재배열 자료",
+      "organization": "미국 식품의약국",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-lirafugratinib-previously-treated-unresectable-locally-advanced-or-metastatic",
+      "checkedAt": "2026-12-07",
+      "scope": "FGFR2 융합과 그 밖의 재배열 표기 구분; 국내 허가와 별개"
+    },
+    "bil-nci-types": {
+      "title": "NCI · 담관암의 발생 부위",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/liver/bile-duct-cancer",
+      "checkedAt": "2026-12-07",
+      "scope": "간내·간문부·원위부 담관암 구분"
+    },
+    "bil-nci-gallbladder": {
+      "title": "NCI · 담낭암 치료 및 암종 정의",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/gallbladder/hp/gallbladder-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "담낭암의 발생과 담관암 구분"
+    },
+    "bil-nci-btc": {
+      "title": "NCI · 담도계 암의 범위 예시",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/about-cancer/treatment/drugs/zanidatamab-hrii",
+      "checkedAt": "2026-12-07",
+      "scope": "담도계 암에 담관암과 담낭암을 포함하는 용례; 약제의 국내 사용 근거로 제시하지 않음"
+    },
+    "bil-nci-diagnosis": {
+      "title": "NCI · 담관암 검사와 진단",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/liver/bile-duct-cancer/diagnosis",
+      "checkedAt": "2026-12-07",
+      "scope": "CT, MRCP과 ERCP의 검사 방법 차이"
+    },
+    "bil-radiology-interventions": {
+      "title": "RadiologyInfo · 담도 배액과 시술",
+      "organization": "미국영상의학회·북미영상의학회",
+      "url": "https://www.radiologyinfo.org/en/info/biliary",
+      "checkedAt": "2026-12-07",
+      "scope": "ERCP·PTBD의 배액과 영상 검사 구별"
+    },
+    "bil-medline-ca199": {
+      "title": "MedlinePlus · CA19-9 혈액 검사",
+      "organization": "미국 국립의학도서관",
+      "url": "https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/",
+      "checkedAt": "2026-12-07",
+      "scope": "담관 폐쇄·감염 등 비암성 원인과 단독 진단 한계"
+    },
+    "bil-nci-biomarkers": {
+      "title": "NCI · 암 치료를 위한 바이오마커 검사",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment",
+      "checkedAt": "2026-12-07",
+      "scope": "종양 단백질·유전자 검사 구분과 VUS 해석"
+    },
+    "bil-fda-idh1": {
+      "title": "FDA · 담관암 IDH1 R132 변이 검사",
+      "organization": "미국 식품의약국",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/P160045S035B.pdf#page=2",
+      "checkedAt": "2026-12-07",
+      "scope": "IDH1 R132 변이 표기 예시"
+    },
+    "bil-fda-her2": {
+      "title": "FDA · 담도계 암 HER2 조직 염색",
+      "organization": "미국 식품의약국",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-zanidatamab-hrii-previously-treated-unresectable-or-metastatic-her2",
+      "checkedAt": "2026-12-07",
+      "scope": "담도계 암에 사용되는 HER2 조직 염색의 예시; 국내 허가와 별개"
     }
   },
   "editorialApproval": {

@@ -104,18 +104,20 @@
     },
     {
       "n": 7,
-      "q": "절제 가능 췌장암, 무엇이 다를까요?",
-      "a": "절제 가능 췌장암은 종양이 주요 동맥에 닿지 않고, 정맥에는 닿지 않거나 조금만(둘레의 절반 미만) 닿아 수술로 떼어낼 수 있는 상태예요. 보통 수술 → 보조항암(약 6개월 범주) 순서로 가고, CA19-9가 매우 높거나 체중감소·통증이 심하면 수술 전 항암을 먼저 논의해요. 내 경우 어느 순서인지 물어보세요.",
+      "q": "췌장암에서 절제 가능·경계성 절제 가능·국소 진행은 어떻게 다른가요?",
+      "a": "절제 가능(resectable)은 검사 결과를 바탕으로 수술로 제거할 수 있을 것으로 평가한 상태예요. 경계성 절제 가능(borderline resectable)은 종양과 주변 혈관의 관계 때문에 바로 수술로 완전히 제거하기 어려울 수 있다는 뜻이에요. 수술이 불가능하다고 확정한 것은 아니며, 먼저 치료한 뒤 다시 평가하기도 해요. 국소 진행(locally advanced)은 먼 장기로 퍼진 것이 확인되지는 않았지만, 평가 시점에 주변 주요 혈관 등을 침범해 수술로 제거하기 어려운 상태예요. 영상에 ‘혈관과 닿아 있다’는 말만으로 분류를 정하지 않아요. 의료진은 췌장 전용 CT 등에서 본 혈관과 종양의 관계, 전이 여부, 몸 상태를 함께 검토해 치료 순서를 정해요. 진료실에서 “현재 어떤 분류이고, 그 판단의 근거는 무엇인가요?”라고 물어보세요.",
       "review": {
         "id": "faq.pancreas.007",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-pancreas-tests-v1",
         "responsibleRole": "S08",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "pancreas-nci-extent"
+          "pan-nci-stages",
+          "pan-nci-pdq-hp",
+          "pan-acr-imaging"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -1119,34 +1121,39 @@
     },
     {
       "n": 69,
-      "q": "췌장암 종양표지자와 CA19-9·BRCA·MSI, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "CA19-9는 혈액 종양표지자로, 치료 전후 추세를 보는 데 쓰여요. 황달이 있으면 높게 나올 수 있고, 인구의 약 5~10%인 루이스 음성 체질은 암이 있어도 잘 오르지 않아요. 한 번의 수치보다 변화 흐름을 영상과 함께 봐요. BRCA·MSI는 수치가 아닌 유전자검사 결과로, 치료 선택에 쓰여요.",
+      "q": "췌장암에서 CA19-9 수치를 어떻게 읽나요?",
+      "a": "당항원 19-9(carbohydrate antigen 19-9, CA19-9)는 혈액에서 재는 종양표지자예요. 췌장암 치료 경과나 추적관찰에 참고하지만, 담관이 막히는 등 암이 아닌 이유로도 높아질 수 있고, 췌장암이 있어도 높지 않을 수 있어요. 한 번의 수치만으로 재발을 확인하거나 배제할 수 없어요. 담당 의료진은 이전 수치와 비교하고 영상·증상·담관이 막혔는지 등을 함께 봐요. BRCA 유전자 변이와 MSI·MMR은 CA19-9처럼 혈액에서 재는 종양표지자 수치가 아니라, 다른 검사에서 확인하는 정보예요.",
       "review": {
         "id": "faq.pancreas.069",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-pancreas-tests-v1",
         "responsibleRole": "S08",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "pancreas-nci-diagnosis"
+          "pan-medline-ca199",
+          "pan-nci-pdq-hp"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 70,
-      "q": "췌장암 유전자검사 결과지, CA19-9·BRCA·MSI를 어떻게 읽어야 할까요?",
-      "a": "결과지는 크게 배선(타고난) 검사와 종양(NGS) 검사로 나뉘어요. 배선에서는 BRCA1·2, PALB2 등에 '병적 변이'가 있는지, 종양 검사에서는 KRAS 변이 여부와 MSI-H/dMMR, 드문 표적 변이를 봐요. '의미 불명 변이(VUS)'는 대개 치료 근거로 쓰지 않아요. 결과 요약을 기록지에 적고 설명을 요청하세요.",
+      "q": "췌장암 결과지에서 유전성 검사와 종양 바이오마커 검사는 어떻게 다른가요?",
+      "a": "유전성 검사(germline genetic testing)는 보통 혈액이나 타액으로 BRCA1·BRCA2·PALB2 같은 유전자에 태어날 때부터 지닌 병적 변이가 있는지 알아봐요. 종양 바이오마커 검사(tumor biomarker testing)는 암 조직이나 일부 혈액 검사에서 종양의 특징을 살펴 치료 선택에 참고해요. 종양 검사에서 BRCA 변이가 나왔다는 것만으로 물려받은 변이라고 확정할 수 없고, 종양 검사에서 미검출이어도 유전성 가능성이 배제되는 것은 아니에요. MSI는 종양 DNA의 반복 구간 변화를, MMR 조직 염색은 DNA 복구 단백질이 유지되는지를 확인해요. 의미 불확실 변이(variant of uncertain significance, VUS)는 그 결과만으로 치료를 바꾸는 근거가 아니에요. 진료실에서 “이번 검사가 무엇을 본 결과이고, 유전성 확인 검사가 따로 필요한가요?”라고 물어보세요.",
       "review": {
         "id": "faq.pancreas.070",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-pancreas-tests-v1",
         "responsibleRole": "S08",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "pancreas-nci-diagnosis"
+          "pan-nci-testing",
+          "pan-nci-genetic-testing",
+          "pan-nci-biomarkers",
+          "pan-nci-genetics-overview",
+          "pan-cap-msi"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -2105,6 +2112,69 @@
       "checkedAt": "2026-11-17",
       "scope": "국가암지식정보센터 암정보 전화상담 1577-8899와 누리집 www.cancer.go.kr",
       "evidenceType": "primary-official-medical-source"
+    },
+    "pan-nci-stages": {
+      "title": "NCI · 췌장암 병기와 절제 가능성",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/pancreatic/stages",
+      "checkedAt": "2026-12-07",
+      "scope": "절제 가능성, 국소 진행과 원격 전이 구분"
+    },
+    "pan-nci-pdq-hp": {
+      "title": "NCI · 췌장암 치료 PDQ",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/pancreatic/hp/pancreatic-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "치료 순서·절제 가능성과 CA19-9 한계"
+    },
+    "pan-acr-imaging": {
+      "title": "ACR · 췌관선암 영상 검사 지침",
+      "organization": "미국영상의학회",
+      "url": "https://acsearch.acr.org/docs/3099847/Narrative/",
+      "checkedAt": "2026-12-07",
+      "scope": "췌장 전용 영상과 병기·절제 가능성 검토"
+    },
+    "pan-medline-ca199": {
+      "title": "MedlinePlus · CA19-9 혈액 검사",
+      "organization": "미국 국립의학도서관",
+      "url": "https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/",
+      "checkedAt": "2026-12-07",
+      "scope": "담관 폐쇄 등 비암성 원인과 단독 진단 한계"
+    },
+    "pan-nci-testing": {
+      "title": "NCI · 췌장암 검사와 진단",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/pancreatic/diagnosis",
+      "checkedAt": "2026-12-07",
+      "scope": "췌장암의 유전성 검사와 종양 분자 검사 구분"
+    },
+    "pan-nci-genetic-testing": {
+      "title": "NCI · 유전성 암 위험 검사",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics/genetic-testing-fact-sheet",
+      "checkedAt": "2026-12-07",
+      "scope": "유전성 변이 검사·검체·종양 검사와의 차이"
+    },
+    "pan-nci-biomarkers": {
+      "title": "NCI · 암 치료를 위한 바이오마커 검사",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment",
+      "checkedAt": "2026-12-07",
+      "scope": "종양 검사 목적·검체 및 VUS 해석"
+    },
+    "pan-nci-genetics-overview": {
+      "title": "NCI · 암 유전 개요 PDQ",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/publications/pdq/information-summaries/genetics/overview-hp-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "종양 검사 결과만으로 유전성을 확정하거나 배제할 수 없는 이유"
+    },
+    "pan-cap-msi": {
+      "title": "CAP · MSI·MMR 검사 지침",
+      "organization": "미국병리학회",
+      "url": "https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/",
+      "checkedAt": "2026-12-07",
+      "scope": "MSI와 MMR 검사의 검사 대상 차이"
     }
   },
   "editorialApproval": {

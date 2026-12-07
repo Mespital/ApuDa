@@ -87,18 +87,20 @@
     },
     {
       "n": 6,
-      "q": "MSI-H 대장암이란 무엇인가요?",
-      "a": "MSI-H(고빈도 현미부수체 불안정성)는 DNA 복제 오류를 고치는 기능(MMR)이 고장 난 상태(dMMR)를 말해요. 대장암 전체의 약 15% 정도에서 보여요. 면역항암치료가 잘 듣는 경우가 많아 치료 순서가 바뀔 수 있고, 린치증후군 같은 유전 여부를 살피는 단서도 돼요. 치료 시작 전에 결과를 꼭 확인하세요.",
+      "q": "대장암에서 MSI-H와 dMMR은 어떻게 다른가요?",
+      "a": "MSI-H(고빈도 현미부수체 불안정성, microsatellite instability-high)는 종양 DNA의 짧은 반복 구간이 많이 달라졌다는 검사 결과예요. dMMR(불일치 복구 결핍, deficient mismatch repair)은 DNA 복제 오류를 바로잡는 기능이 떨어졌다는 뜻이에요. 조직 염색에서 복구 단백질이 보이지 않는 패턴으로 이를 평가할 수 있어요. 두 결과는 함께 나오는 경우가 많지만 같은 검사는 아니고, 결과가 서로 다르면 의료진이 검사 방법과 검체를 다시 살펴요. 둘 다 치료 검토나 린치 증후군 선별에 참고할 수 있지만, 이 결과만으로 유전성인지 확정하지 않아요.",
       "review": {
         "id": "faq.colorectal.006",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-colorectal-msi-mmr-v1",
         "responsibleRole": "S04",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "colorectal-nci-colon-hp"
+          "crc-cap-msi-mmr",
+          "crc-nci-genetics",
+          "crc-nci-colon-treatment"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -119,18 +121,20 @@
     },
     {
       "n": 8,
-      "q": "대장암 유전자 검사, 왜 중요할까요?",
-      "a": "MMR/MSI 검사는 모든 대장암 환자에게 권고되며, 치료 순서를 바꾸고 유전(린치증후군) 선별에도 쓰여요. 전이성이라면 RAS(KRAS·NRAS)·BRAF·HER2 결과에 따라 쓸 수 있는 표적치료가 달라져요. 젊은 나이에 진단됐거나 가족력이 있으면 유전상담도 받아 보세요. 어떤 검사를 했고 결과가 언제 나오는지 확인하세요.",
+      "q": "대장암에서 MSI·MMR 검사와 유전자 변이 검사는 왜 하나요?",
+      "a": "종양의 MSI·MMR 결과는 병기에 따른 치료 검토와 유전성 질환 선별에 참고해요. 전이성 대장암에서는 KRAS·NRAS·BRAF처럼 치료 선택에 참고할 유전자 변이를 별도로 확인할 수 있어요. 종양 조직의 검사 결과는 물려받은 유전자 변화가 있는지 확인하는 유전성 검사와 달라요. 예를 들어 MLH1과 PMS2가 함께 소실돼도 원인은 여러 가지라, 추가 종양검사나 유전 상담이 필요한지는 다른 결과와 개인·가족력을 함께 보고 판단해요. 진료실에서 “이번 검사가 치료 선택용인지, 유전성 여부도 살펴야 하는지” 물어보세요.",
       "review": {
         "id": "faq.colorectal.008",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-colorectal-msi-mmr-v1",
         "responsibleRole": "S04",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "colorectal-nci-colon-hp"
+          "crc-cap-msi-mmr",
+          "crc-nci-genetics",
+          "crc-seer-genomic"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -1114,35 +1118,38 @@
     },
     {
       "n": 69,
-      "q": "대장암 종양표지자와 RAS/BRAF·MSI, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "CEA는 추적에 쓰는 종양표지자로, 한 번의 수치보다 여러 번의 변화 흐름이 중요해요. 흡연·염증 등으로도 오를 수 있고, 정상이어도 암이 없다는 뜻은 아니에요. RAS/BRAF·MSI는 수치가 아니라 있고 없음을 보는 유전자 결과로, 치료 선택에 쓰여요. CEA가 계속 오르면 영상검사 계획을 담당의와 상의하세요.",
+      "q": "대장암에서 CEA·RAS/BRAF·MSI 검사 결과는 어떻게 다른가요?",
+      "a": "암배아항원(carcinoembryonic antigen, CEA)은 일부 환자에서 치료 경과나 재발을 살피는 데 참고하는 혈액 종양표지자예요. CEA 하나만으로 재발을 확인하거나 배제할 수 없고, 필요한 경우 반복 검사에서 보이는 추세와 영상·진찰 소견을 함께 봐요. RAS·BRAF 검사는 특정 유전자 변이를, MSI 검사는 종양 DNA의 반복 구간이 얼마나 불안정한지를 봐요. 두 결과를 CEA처럼 오르내리는 혈액 수치로 읽는 것은 아니에요.",
       "review": {
         "id": "faq.colorectal.069",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-colorectal-msi-mmr-v1",
         "responsibleRole": "S04",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "colorectal-acs-survivor",
-          "colorectal-nci-colon-hp"
+          "crc-nci-cea",
+          "crc-nci-colon-treatment",
+          "crc-seer-genomic"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 70,
-      "q": "대장암 유전자검사 결과지, RAS/BRAF·MSI를 어떻게 읽어야 할까요?",
-      "a": "MMR은 네 단백질(MLH1·PMS2·MSH2·MSH6)이 보이면 정상(pMMR), 하나라도 소실되면 dMMR이에요. MSI는 MSI-H(높음)이거나 MSS(안정)로 적혀요. RAS는 '야생형(변이 없음)'이면 항EGFR 항체를 고려할 수 있고, BRAF V600E 변이가 있으면 맞춤 표적치료를 써요. 결과와 함께 유전상담이 필요한지도 물어보세요.",
+      "q": "대장암 검사 결과지의 pMMR·MSI-H·MSI-L·MSS·RAS 야생형은 어떻게 읽나요?",
+      "a": "MMR 면역조직화학검사(MMR immunohistochemistry)는 암 조직에서 MLH1·PMS2·MSH2·MSH6 복구 단백질의 발현이 유지됐는지, 소실됐는지 확인해요. pMMR은 복구 기능이 보존된 것으로 평가한 결과예요. MSI 검사에는 방법에 따라 고빈도 불안정성(MSI-H), 저빈도 불안정성(MSI-L), 안정형(MSS)으로 표시될 수 있고, MSI-L은 MSI-H와 같은 결과가 아니에요. RAS 야생형(RAS wild type)은 검사 범위에서 KRAS·NRAS의 해당 변이가 확인되지 않았다는 뜻이지, 모든 유전자가 정상이라는 뜻은 아니에요. 특정 약을 쓸 수 있는지는 이 표기 하나로 정하지 않아요. 진료실에서 “어떤 방법으로 검사했고, 추가 확인이 필요한 결과가 있나요?”라고 물어보세요.",
       "review": {
         "id": "faq.colorectal.070",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-colorectal-msi-mmr-v1",
         "responsibleRole": "S04",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "colorectal-nci-colon-hp"
+          "crc-cap-msi-mmr",
+          "crc-nci-genetics",
+          "crc-seer-genomic"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -2060,6 +2067,41 @@
       "checkedAt": "2026-11-17",
       "scope": "식약처 승인 임상시험을 모집 상태·시험 단계·실시기관 지역으로 검색",
       "evidenceType": "primary-official-medical-source"
+    },
+    "crc-cap-msi-mmr": {
+      "title": "CAP · MSI·MMR 검사 지침",
+      "organization": "미국병리학회",
+      "url": "https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/",
+      "checkedAt": "2026-12-07",
+      "scope": "종양 MSI 검사와 MMR IHC의 검사 대상 및 서로 다른 결과의 확인"
+    },
+    "crc-nci-genetics": {
+      "title": "NCI · 대장암 유전 자료 PDQ",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "MSI 분류, 린치 증후군 선별과 생식세포 검사, 복구 단백질 소실 원인"
+    },
+    "crc-nci-colon-treatment": {
+      "title": "NCI · 결장암 치료 PDQ",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/colorectal/hp/colon-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "MSI-H·dMMR의 치료 검토와 병기·재발 관련 판단"
+    },
+    "crc-nci-cea": {
+      "title": "NCI · 자주 쓰이는 암 표지자와 CEA",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-list",
+      "checkedAt": "2026-12-07",
+      "scope": "대장암에서 CEA의 경과 관찰 역할"
+    },
+    "crc-seer-genomic": {
+      "title": "NCI SEER · 대장암 유전자 검사",
+      "organization": "미국 국립암연구소",
+      "url": "https://training.seer.cancer.gov/colorectal/cancer-evaluation/genomic-testing.html",
+      "checkedAt": "2026-12-07",
+      "scope": "대장암의 KRAS·NRAS·BRAF와 MSI 검사"
     }
   },
   "editorialApproval": {

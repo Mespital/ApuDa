@@ -997,18 +997,19 @@
     },
     {
       "n": 62,
-      "q": "전립선암 병리보고서에서 꼭 봐야 할 항목은 무엇일까요?",
-      "a": "조직검사 보고서에서는 등급군(GG)과 글리슨 점수, 양성 코어 수와 비율, 코어별 암 침범 정도, 신경주위 침범 여부 등을 보세요. 수술 후 보고서에서는 절제면 양성 여부, 전립선 밖 침범, 정낭 침범, 림프절 전이가 중요해요. 모르는 용어는 표시해 진료실에서 그대로 물어보세요.",
+      "q": "전립선 조직검사에서 글리슨 3+4와 4+3은 어떻게 다른가요?",
+      "a": "글리슨 점수(Gleason score)는 전립선암 세포의 배열을 조직에서 평가한 값이에요. 3+4=7은 유형 3이 더 많은 등급군 2, 4+3=7은 유형 4가 더 많은 등급군 3이에요. 합계는 같지만 같은 등급군은 아니에요. 등급군(Grade Group)은 조직의 모양을 분류한 것이고, 병기(stage)는 암이 얼마나 퍼졌는지 등을 종합해 판단한 결과예요. 검사 방법도 확인해 보세요. MRI 표적 조직검사는 의심 부위를 겨냥하고, 체계적 조직검사는 전립선 여러 구역에서 검체를 채취해요. 수술 뒤 보고서라면 절제면, 전립선 밖 침범, 정낭이나 림프절 결과도 함께 확인해요. 진료실에서 “어떤 검체에서 나온 점수이고 어느 부위에서 암이 확인됐나요?”라고 물어보세요.",
       "review": {
         "id": "faq.prostate.062",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-prostate-report-v1",
         "responsibleRole": "S07",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "prostate-nci-patient"
+          "pro-nci-pdq",
+          "pro-eau-diagnosis"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -1094,52 +1095,57 @@
     },
     {
       "n": 68,
-      "q": "전립선암 치료 반응평가, 전립선 MRI·PSMA PET 결과를 어떻게 해석할까요?",
-      "a": "MRI는 전립선 안의 병변 크기·위치와 주변 침범을, PSMA PET은 림프절·뼈 등 전이 여부를 보는 데 주로 써요. 다만 PSMA PET에서 보이는 것이 곧 확정 전이는 아니에요. 판독 표현(의심/가능성/확실)을 그대로 적고, 그 결과로 치료 방향이 바뀌는지 확인하세요. 반응 평가는 영상과 PSA를 함께 봐요.",
+      "q": "전립선 MRI의 PI-RADS와 PSMA PET은 무엇을 보나요?",
+      "a": "전립선 MRI는 전립선 안의 의심 부위와 주변 조직을 살펴요. PI-RADS(Prostate Imaging Reporting and Data System)는 MRI에서 의미 있는 암이 얼마나 의심되는지 표현한 분류이지, 확정 진단이나 병기가 아니에요. PSMA PET(prostate-specific membrane antigen positron emission tomography)은 PSMA에 결합하는 물질을 이용해 전이 또는 재발이 의심되는 위치를 살피는 영상 검사예요. 영상에 보이는 부위를 모두 전이로 단정하지는 않아요. 검사 목적, 이전 검사와 비교한 변화, PSA와 치료 이력 등을 함께 보고 해석해요.",
       "review": {
         "id": "faq.prostate.068",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-prostate-report-v1",
         "responsibleRole": "S07",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "prostate-acs-psa-after",
-          "prostate-kcic-diagnosis"
+          "pro-acr-pirads",
+          "pro-eau-diagnosis",
+          "pro-nci-psmapet"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 69,
-      "q": "전립선암 종양표지자와 PSA·Gleason·BRCA/HRR, 수치 변화는 어떻게 봐야 할까요?",
-      "a": "이 중 수치로 변하는 것은 PSA예요. 치료 후 PSA가 떨어지는지, 다시 오른다면 얼마나 빨리 오르는지(배가 시간)가 중요해요. 글리슨 점수(등급군)는 조직검사·수술 결과로 정해지는 등급이고, BRCA/HRR은 유전자 변이 유무라 혈액 수치처럼 오르내리지 않아요. 한 번의 수치보다 추세를 기록해 의료진과 함께 보세요.",
+      "q": "전립선암에서 PSA 수치·밀도·변화 속도는 어떻게 다른가요?",
+      "a": "전립선특이항원(prostate-specific antigen, PSA)은 혈액 검사 수치예요. 전립선비대증이나 염증 등으로도 높아질 수 있어, 한 번의 수치만으로 암을 진단하지 않아요. PSA 밀도(PSA density)는 이 수치를 전립선 부피로 나눈 값이고, PSA 변화 속도(PSA velocity)는 일정 기간 얼마나 변했는지 보여줘요. 유리 PSA 비율(percent free PSA)은 전체 PSA 중 단백질에 붙지 않은 PSA의 비율로, 밀도와 다른 지표예요. 치료 뒤 PSA 수치는 수술을 했는지 방사선치료를 받았는지, 검사 시점과 이전 결과가 어땠는지에 따라 다르게 해석해요. 수치가 한 번 올랐다는 사실만으로 재발을 확정하지 않아요.",
       "review": {
         "id": "faq.prostate.069",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-prostate-report-v1",
         "responsibleRole": "S07",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "prostate-acs-psa-after"
+          "pro-nci-psa",
+          "pro-eau-diagnosis",
+          "pro-nci-pdq"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
       "n": 70,
-      "q": "전립선암 유전자검사 결과지, PSA·Gleason·BRCA/HRR를 어떻게 읽어야 할까요?",
-      "a": "결과지는 항목별로 나눠 보세요. PSA는 혈액 수치, 글리슨 점수·등급군은 병리 결과, BRCA/HRR은 유전검사 결과예요. 유전검사에서는 '병적 변이(pathogenic)', '의미불명 변이(VUS)'를 구분하고, 타고난 배선 변이인지 암조직에만 있는 체세포 변이인지 확인하세요. 치료와 가족 검사에 어떤 의미인지 물어보세요.",
+      "q": "전립선암 결과지에서 PSA·글리슨과 BRCA/HRR은 어떻게 다른가요?",
+      "a": "PSA는 혈액 수치이고, 글리슨 점수와 등급군은 조직을 본 병리 결과예요. BRCA1·BRCA2는 DNA 손상을 복구하는 방식 중 하나인 상동재조합 복구(homologous recombination repair, HRR)에 관여하는 유전자예요. 종양 검사에서 BRCA 변이를 찾았다고 해서 물려받은 변이라고 확정하지는 않아요. 필요하면 태어날 때부터 지닌 변이를 확인하는 유전성 검사를 별도로 해요. 의미 불확실 변이(variant of uncertain significance, VUS)는 그 결과만으로 치료를 바꾸는 근거가 아니에요. 진료실에서 “이번 검사가 종양을 본 것인지, 유전성 확인이 따로 필요한지” 물어보세요.",
       "review": {
         "id": "faq.prostate.070",
-        "version": "20261106-source-map-v1",
+        "version": "20261207-prostate-report-v1",
         "responsibleRole": "S07",
         "clinicalApproval": "pending",
         "aiCheck": "ai-topic-source-mapped-not-line-verified",
         "sourceRefs": [
-          "prostate-nci-genetics",
-          "prostate-acs-targeted"
+          "pro-nci-psa",
+          "pro-nci-pdq",
+          "pro-nci-genetics",
+          "pro-nci-biomarkers"
         ],
-        "scope": "기존 MINI v3.2 기반 문항. 2026-11-06 AI가 공식 자료와 주제를 대조하고 내용 충돌 여부를 점검했습니다(문장 단위 검증·최신 국내 허가·급여 확인·실제 전문의 검토는 아직 완료되지 않았습니다)."
+        "scope": "2026-12-07 AI 사전점검: 해당 문항의 표현을 공식 자료와 대조했습니다. 실제 전문의 검토 및 국내 허가·급여 검토는 포함하지 않습니다."
       }
     },
     {
@@ -1999,6 +2005,55 @@
       "checkedAt": "2026-11-17",
       "scope": "국가암지식정보센터 암정보 전화상담 1577-8899와 누리집 www.cancer.go.kr",
       "evidenceType": "primary-official-medical-source"
+    },
+    "pro-nci-pdq": {
+      "title": "NCI · 전립선암 치료 PDQ",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/prostate/hp/prostate-treatment-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "글리슨 점수·등급군·병기 및 치료 뒤 PSA"
+    },
+    "pro-eau-diagnosis": {
+      "title": "EAU · 전립선암 검사와 진단 지침",
+      "organization": "유럽비뇨의학회",
+      "url": "https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation",
+      "checkedAt": "2026-12-07",
+      "scope": "전립선 MRI·표적 및 체계적 생검, PSA 밀도와 유리 PSA"
+    },
+    "pro-acr-pirads": {
+      "title": "ACR · 전립선 MRI PI-RADS 분류",
+      "organization": "미국영상의학회",
+      "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS",
+      "checkedAt": "2026-12-07",
+      "scope": "MRI 판독 분류와 검사의 한계"
+    },
+    "pro-nci-psmapet": {
+      "title": "NCI · PSMA PET 영상검사",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/psma-pet-scan",
+      "checkedAt": "2026-12-07",
+      "scope": "PSMA PET을 활용한 재발·전이 위치 확인"
+    },
+    "pro-nci-psa": {
+      "title": "NCI · PSA 혈액 검사 안내",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/prostate/psa-fact-sheet",
+      "checkedAt": "2026-12-07",
+      "scope": "비암성 PSA 상승과 치료 후 추적 관찰"
+    },
+    "pro-nci-genetics": {
+      "title": "NCI · 전립선암 유전 PDQ",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/types/prostate/hp/prostate-genetics-pdq",
+      "checkedAt": "2026-12-07",
+      "scope": "BRCA·HRR과 종양·생식세포 검사 구분"
+    },
+    "pro-nci-biomarkers": {
+      "title": "NCI · 암 치료를 위한 바이오마커 검사",
+      "organization": "미국 국립암연구소",
+      "url": "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment",
+      "checkedAt": "2026-12-07",
+      "scope": "종양 검사와 VUS 해석"
     }
   },
   "editorialApproval": {

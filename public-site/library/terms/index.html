@@ -55,6 +55,21 @@ button[hidden],section[hidden]{display:none}
 nav.links{display:flex;gap:.2rem 1rem;flex-wrap:wrap}
 nav.links a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:650}
 footer{padding:0 0 1.2rem;color:var(--muted)}
+.browse{margin:.75rem 0 0;padding:.1rem .8rem .15rem;border:1px solid var(--edge);border-radius:.75rem;background:#f8fbfd}
+.browse[hidden],.browse-list[hidden],.browse-nav[hidden]{display:none}
+.browse summary{cursor:pointer;min-height:2.75rem;padding:.56rem 0;color:#064968;font-weight:750}
+.browse summary:focus-visible,#browse-status:focus-visible{outline:3px solid #913e08;outline-offset:3px}
+.browse select{width:min(100%,28rem)}
+.browse-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.45rem;list-style:none;margin:.5rem 0;padding:0}
+.browse-list button{width:100%;height:100%;background:#fff;text-align:left}
+.browse-nav{display:flex;flex-wrap:wrap;gap:.55rem;padding:.2rem 0 .6rem}
+.browse-nav button:disabled{opacity:.55;cursor:default}
+.medical-note{margin:.25rem 0 .8rem;padding:.65rem .85rem;border-left:3px solid #67818e;background:#eaf2f5;color:#243d4b;font-size:.93rem}
+.term-english{display:block;margin-top:.12rem;font-size:.89em;font-weight:550;color:#3f5968}
+.empty-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem .8rem;margin:.55rem 0 .75rem}
+.empty-actions a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:650}
+button.empty-primary{background:#1658b8;color:#fff;border-color:#1658b8;font-weight:750}
+button.empty-primary:hover{background:#0b479c;border-color:#0b479c}
 </style>
 </head>
 <body>
@@ -67,14 +82,26 @@ footer{padding:0 0 1.2rem;color:var(--muted)}
 <form id="lookup-form" role="search" aria-label="암 진료 용어 검색" autocomplete="off">
 <fieldset class="controls" id="controls" disabled>
   <div><label for="term">찾을 용어나 표현</label>
-  <div class="search-row"><input id="term" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="150" placeholder="예: 용종, 케모포트" aria-describedby="search-help"><button class="search-submit" id="search" type="submit">검색</button></div></div>
-  <div class="form-note"><p id="search-help" class="help">용어나 말하듯 쓴 표현을 입력하세요.</p><button id="clear" class="clear" type="button" hidden>지우기</button></div>
+  <div class="search-row"><input id="term" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="200" placeholder="예: 용종, 케모포트" aria-describedby="search-help"><button class="search-submit" id="search" type="submit">검색</button></div></div>
+  <div class="form-note"><p id="search-help" class="help">용어, 영문 풀네임 또는 ‘케모포트가 뭐예요?’처럼 입력해 보세요.</p><button id="clear" class="clear" type="button" hidden>지우기</button></div>
   <div class="examples" aria-label="예시 검색"><button type="button" data-example="병기">병기</button><button type="button" data-example="절제면">절제면</button><button type="button" data-example="용종">용종</button><button type="button" data-example="케모포트">케모포트</button><button type="button" data-example="키67">키67</button><button type="button" data-example="장루">장루</button><button type="button" data-example="림프부종">림프부종</button></div>
   <div><label for="scope">자료 범위</label><select id="scope"><option value="">전체</option></select></div>
 </fieldset>
 </form>
 <div class="alert">이 검색은 진단이나 응급 판단을 하지 않습니다. 지금 상태가 위급하면 검색하지 말고 <a href="tel:119">119에 연락</a>하세요. <a href="/emergency/">ApuDa 응급 안내</a></div>
 <p class="help">검색어는 브라우저 안에서만 처리됩니다. 이름·연락처·환자번호는 입력하지 마세요.</p>
+<details class="browse" id="browse" hidden>
+  <summary>주제별 용어 보기</summary>
+  <p class="help">검색어가 떠오르지 않으면 주제를 고른 뒤 용어를 눌러 보세요.</p>
+  <label for="browse-group">용어 주제</label>
+  <select id="browse-group"><option value="">주제를 선택하세요</option></select>
+  <p id="browse-status" class="help" role="status" tabindex="-1"></p>
+  <ul id="browse-list" class="browse-list" role="list" aria-label="이 주제의 용어" hidden></ul>
+  <div id="browse-nav" class="browse-nav" role="group" aria-label="용어 목록 페이지" hidden>
+    <button id="browse-prev" type="button">이전 용어</button>
+    <button id="browse-next" type="button">다음 용어</button>
+  </div>
+</details>
 <noscript><p>용어 검색을 사용하려면 브라우저에서 자바스크립트를 켜 주세요. <a href="/library/faq/">암종별 FAQ</a>는 바로 열 수 있어요.</p></noscript>
 </section>
 <section class="results" aria-labelledby="result-title">
@@ -85,7 +112,10 @@ footer{padding:0 0 1.2rem;color:var(--muted)}
 <button id="more" type="button" hidden>결과 더 보기</button>
 </section>
 </main>
-<footer>검색 표현 1,100개 · 자료 주제 300개 · 쉬운 뜻풀이 100개. 뜻을 실은 용어는 공식 출처를 함께 표시합니다. 나머지 검색 결과는 관련 교육 자료로 이어집니다.</footer>
+<footer>
+<p>검색 표현 3,243개 · 자료 주제 678개 · 쉬운 뜻풀이 504개. 뜻을 실은 용어는 공식 출처를 함께 표시합니다. 나머지 검색 결과는 관련 교육 자료로 이어집니다.</p>
+<p class="medical-note">* 이 자료는 환자와 보호자를 위한 참고 정보입니다. 의료진의 진단·치료 또는 개인별 의학적 조언을 대신하지 않습니다.</p>
+</footer>
 <script>
 (()=>{'use strict';
 const at=id=>document.getElementById(id);
@@ -103,7 +133,7 @@ const direct={
  'BASE-001':[[nci+'ki-67-proliferation-index','Ki-67 용어 사전 (미국 국립암연구소·영문)']],
  'BASE-002':[['/library/biomarkers/?id=EGFR','ApuDa EGFR 자료']],
  'BASE-003':[['/library/biomarkers/?id=KRAS','ApuDa KRAS 자료']],
- 'BASE-013':[['/library/faq/?cancer=pancreas','췌장암 자료를 찾는 경우'],['/library/faq/?cancer=prostate','전립선암 자료를 찾는 경우']],
+ 'BASE-013':[['/library/faq/?cancer=pancreas','췌장암 자료 (pancreatic cancer)'],['/library/faq/?cancer=prostate','전립선암 자료 (prostate cancer)']],
  'BASE-014':[[nci+'neoadjuvant-therapy','선행요법 용어 사전 (미국 국립암연구소·영문)']],
  'BASE-015':[[nci+'adjuvant-therapy','수술 후 보조요법 용어 사전 (미국 국립암연구소·영문)']],
  'BASE-016':[[nci+'neoadjuvant-therapy','선행요법 (영문)'],[nci+'adjuvant-therapy','수술 후 보조요법 (영문)'],[nci+'supportive-care','지지요법 (영문)']],
@@ -117,7 +147,931 @@ const direct={
  'CARE-084':[[nci+'peripheral-neuropathy','말초신경병증 용어 사전 (미국 국립암연구소·영문)']],
  'CARE-176':[[nci+'lymphedema','림프부종 용어 사전 (미국 국립암연구소·영문)']]
 };
+const englishNames={
+ "THY-001":"Korean Thyroid Imaging Reporting and Data System",
+ "THY-002":"low-suspicion K-TIRADS category 3",
+ "THY-003":"intermediate-suspicion K-TIRADS category 4",
+ "THY-004":"high-suspicion K-TIRADS category 5",
+ "THY-005":"The Bethesda System for Reporting Thyroid Cytopathology",
+ "THY-006":"Bethesda category I nondiagnostic",
+ "THY-007":"Bethesda category II benign",
+ "THY-008":"Bethesda category III atypia of undetermined significance",
+ "THY-009":"Bethesda category IV follicular neoplasm",
+ "THY-010":"Bethesda category V suspicious for malignancy",
+ "THY-011":"Bethesda category VI malignant",
+ "THY-012":"anti-thyroglobulin antibody",
+
+ "PRO-001":"prostate-specific antigen density",
+ "PRO-002":"prostate-specific antigen velocity",
+ "PRO-003":"percent free prostate-specific antigen",
+ "PRO-004":"Prostate Imaging Reporting and Data System",
+ "PRO-005":"multiparametric magnetic resonance imaging of the prostate",
+ "PRO-006":"Gleason score",
+ "PRO-007":"prostate cancer grade group",
+ "PRO-008":"Gleason score 3 plus 4 with predominant pattern 3",
+ "PRO-009":"Gleason score 4 plus 3 with predominant pattern 4",
+ "PRO-010":"MRI-targeted prostate biopsy",
+ "PRO-011":"systematic prostate biopsy",
+ "PRO-012":"prostate-specific membrane antigen positron emission tomography",
+
+ "BIL-001":"biliary tract cancer",
+ "BIL-002":"cholangiocarcinoma",
+ "BIL-003":"intrahepatic cholangiocarcinoma",
+ "BIL-004":"perihilar cholangiocarcinoma",
+ "BIL-005":"distal cholangiocarcinoma",
+ "BIL-006":"gallbladder cancer",
+ "BIL-007":"fibroblast growth factor receptor 2 fusion or rearrangement",
+ "BIL-008":"isocitrate dehydrogenase 1 codon 132 variant",
+ "BIL-009":"biliary tract cancer HER2 immunohistochemistry",
+ "BIL-010":"magnetic resonance cholangiopancreatography",
+ "BIL-011":"percutaneous transhepatic biliary drainage",
+ "BIL-012":"bile duct obstruction",
+
+ "PAN-001":"pancreatic ductal adenocarcinoma",
+ "PAN-002":"resectable pancreatic cancer",
+ "PAN-003":"borderline resectable pancreatic cancer",
+ "PAN-004":"locally advanced pancreatic cancer",
+ "PAN-005":"pancreatic protocol computed tomography",
+ "PAN-006":"endoscopic ultrasound",
+ "PAN-007":"endoscopic ultrasound-guided fine-needle biopsy",
+ "PAN-008":"endoscopic retrograde cholangiopancreatography",
+ "PAN-009":"biliary stent",
+ "PAN-010":"carbohydrate antigen 19-9",
+ "PAN-011":"pancreaticoduodenectomy",
+ "PAN-012":"distal pancreatectomy",
+
+ "GST-001":"gastroesophageal junction",
+ "GST-002":"gastroesophageal junction adenocarcinoma",
+ "GST-003":"gastric cancer HER2 immunohistochemistry",
+ "GST-004":"gastric cancer HER2 immunohistochemistry score 2+",
+ "GST-005":"gastric cancer HER2 in situ hybridization",
+ "GST-006":"gastric cancer HER2 expression heterogeneity",
+ "GST-007":"claudin 18 isoform 2",
+ "GST-008":"claudin 18 isoform 2 immunohistochemistry",
+ "GST-009":"claudin 18 isoform 2 positive",
+ "GST-010":"gastric cancer programmed death-ligand 1 combined positive score",
+ "GST-011":"Epstein–Barr virus-associated gastric carcinoma",
+ "GST-012":"Epstein–Barr virus-encoded small RNA in situ hybridization",
+
+ "RPT-001":"cell-free deoxyribonucleic acid",
+ "RPT-002":"variant allele frequency",
+ "RPT-003":"plasma tumor fraction",
+ "RPT-004":"tumor cellularity",
+ "RPT-005":"limit of detection",
+ "RPT-006":"read depth",
+ "RPT-007":"coverage breadth",
+ "RPT-008":"quantity not sufficient",
+ "RPT-009":"indeterminate genomic test result",
+ "RPT-010":"clonal hematopoiesis of indeterminate potential",
+ "RPT-011":"paired tumor-normal sequencing",
+ "RPT-012":"RNA-based next-generation sequencing",
+
+ "CRC-001":"proficient mismatch repair",
+ "CRC-002":"microsatellite stable",
+ "CRC-003":"microsatellite instability low",
+ "CRC-004":"mismatch repair immunohistochemistry",
+ "CRC-005":"microsatellite instability polymerase chain reaction test",
+ "CRC-006":"MLH1 and PMS2 protein loss",
+ "CRC-007":"MSH2 and MSH6 protein loss",
+ "CRC-008":"isolated PMS2 protein loss",
+ "CRC-009":"isolated MSH6 protein loss",
+ "CRC-010":"MLH1 promoter methylation",
+ "CRC-011":"Lynch syndrome",
+ "CRC-012":"RAS wild type",
+
+ "LNG-001":"driver alteration",
+ "LNG-002":"epidermal growth factor receptor exon 19 deletion",
+ "LNG-003":"epidermal growth factor receptor p.Leu858Arg substitution",
+ "LNG-004":"epidermal growth factor receptor exon 20 insertion",
+ "LNG-005":"epidermal growth factor receptor p.Thr790Met substitution",
+ "LNG-006":"ROS proto-oncogene 1 receptor tyrosine kinase gene fusion",
+ "LNG-007":"RET proto-oncogene gene fusion",
+ "LNG-008":"MET proto-oncogene exon 14 skipping",
+ "LNG-009":"KRAS proto-oncogene p.Gly12Cys substitution",
+ "LNG-010":"B-Raf proto-oncogene p.Val600Glu substitution",
+ "LNG-011":"neurotrophic tyrosine receptor kinase gene fusion",
+ "LNG-012":"echinoderm microtubule-associated protein-like 4–anaplastic lymphoma kinase fusion",
+
+ "BR-001":"estrogen receptor",
+ "BR-002":"progesterone receptor",
+ "BR-003":"hormone receptor-positive breast cancer",
+ "BR-004":"estrogen receptor low positive",
+ "BR-005":"HER2 immunohistochemistry",
+ "BR-006":"HER2 immunohistochemistry score 2+",
+ "BR-007":"HER2 in situ hybridization",
+ "BR-008":"HER2-positive breast cancer",
+ "BR-009":"HER2-low expression",
+ "BR-010":"HER2-ultralow expression",
+ "BR-011":"luminal A breast cancer",
+ "BR-012":"luminal B breast cancer",
+ "MST-001":"International Staging System",
+ "MST-002":"Revised International Staging System",
+ "MST-003":"Second Revision of the International Staging System",
+ "MST-004":"beta-2 microglobulin",
+ "MST-005":"lactate dehydrogenase",
+ "MST-006":"deletion of chromosome 17p",
+ "MST-007":"translocation between chromosomes 4 and 14",
+ "MST-008":"translocation between chromosomes 14 and 16",
+ "MST-009":"chromosome 1q gain or amplification",
+ "MST-010":"very good partial response",
+ "MST-011":"stringent complete response",
+ "MST-012":"measurable residual disease negativity",
+ "MYE-001":"plasma cell",
+ "MYE-002":"monoclonal protein",
+ "MYE-003":"M-spike",
+ "MYE-004":"serum protein electrophoresis",
+ "MYE-005":"immunofixation electrophoresis",
+ "MYE-006":"serum free light chains",
+ "MYE-007":"free light chain ratio",
+ "MYE-008":"monoclonal gammopathy of undetermined significance",
+ "MYE-009":"smoldering multiple myeloma",
+ "MYE-010":"calcium elevation, renal impairment, anemia, and bone lesions",
+ "MYE-011":"SLiM-CRAB criteria",
+ "MYE-012":"lytic bone lesion",
+ "MYE-013":"Bence Jones protein",
+ "MYE-014":"plasmacytoma",
+ "MYE-015":"multiple myeloma",
+ "ALL-001":"B-cell acute lymphoblastic leukemia",
+ "ALL-002":"T-cell acute lymphoblastic leukemia",
+ "ALL-003":"Philadelphia chromosome-positive acute lymphoblastic leukemia",
+ "ALL-004":"Philadelphia chromosome-like acute lymphoblastic leukemia",
+ "ALL-005":"lymphoblast",
+ "ALL-006":"flow cytometry",
+ "ALL-007":"lumbar puncture",
+ "ALL-008":"cerebrospinal fluid",
+ "ALL-009":"intrathecal chemotherapy",
+ "ALL-010":"central nervous system prophylaxis",
+ "ALL-011":"cluster of differentiation 19",
+ "ALL-012":"cluster of differentiation 22",
+ "ALL-013":"colony-stimulating factor",
+ "AML-001":"blast cell",
+ "AML-002":"karyotype analysis",
+ "AML-003":"European LeukemiaNet genetic risk classification",
+ "AML-004":"FMS-like tyrosine kinase 3",
+ "AML-005":"FLT3 internal tandem duplication",
+ "AML-006":"FLT3 tyrosine kinase domain mutation",
+ "AML-007":"nucleophosmin 1",
+ "AML-008":"CCAAT enhancer binding protein alpha",
+ "AML-009":"core binding factor acute myeloid leukemia",
+ "AML-010":"acute promyelocytic leukemia",
+ "AML-011":"PML::RARA fusion gene",
+ "AML-012":"myeloid sarcoma",
+ "CML-001":"BCR::ABL1 fusion gene",
+ "CML-002":"Philadelphia chromosome",
+ "CML-003":"quantitative polymerase chain reaction for BCR::ABL1",
+ "CML-004":"International Scale for BCR::ABL1",
+ "CML-005":"major molecular response",
+ "CML-006":"deep molecular response",
+ "CML-007":"molecular response 4",
+ "CML-008":"molecular response 4.5",
+ "CML-009":"treatment-free remission",
+ "CML-010":"DNA mismatch repair",
+ "CML-011":"complete cytogenetic response",
+ "CML-012":"complete hematologic response",
+ "ONCO-001":"acute myeloid leukemia",
+ "ONCO-002":"acute lymphoblastic leukemia",
+ "ONCO-003":"chronic myeloid leukemia",
+ "ONCO-004":"chronic lymphocytic leukemia",
+ "ONCO-005":"non-small cell lung cancer",
+ "ONCO-006":"small cell lung cancer",
+ "ONCO-007":"triple-negative breast cancer",
+ "ONCO-008":"glioblastoma",
+ "ONCO-009":"diffuse large B-cell lymphoma",
+ "ONCO-010":"primary central nervous system lymphoma",
+ "ONCO-011":"lung cancer",
+ "ONCO-012":"breast cancer",
+ "BASE-001":"Ki-67 proliferation index",
+ "BASE-002":"epidermal growth factor receptor",
+ "BASE-003":"KRAS proto-oncogene, GTPase",
+ "BASE-004":"human epidermal growth factor receptor 2",
+ "BASE-005":"programmed death-ligand 1",
+ "BASE-006":"BRCA1 DNA repair associated; BRCA2 DNA repair associated",
+ "BASE-007":"microsatellite instability and mismatch repair deficiency",
+ "BASE-008":"anaplastic lymphoma kinase",
+ "BASE-009":"next-generation sequencing",
+ "BASE-010":"B-Raf proto-oncogene, serine/threonine kinase",
+ "BASE-011":"prostate-specific antigen",
+ "BASE-012":"tumor mutational burden",
+ "BASE-014":"neoadjuvant therapy",
+ "BASE-015":"adjuvant therapy",
+ "BASE-017":"perioperative therapy",
+ "BASE-018":"induction therapy",
+ "BASE-019":"consolidation therapy",
+ "BASE-020":"maintenance therapy",
+ "BASE-021":"first-line therapy",
+ "BASE-022":"second-line therapy",
+ "BASE-023":"salvage therapy",
+ "BASE-024":"treatment cycle",
+ "BASE-025":"concurrent chemoradiotherapy",
+ "BASE-026":"chemoradiation",
+ "BASE-027":"chemotherapy",
+ "BASE-028":"targeted therapy",
+ "BASE-029":"immunotherapy",
+ "BASE-030":"radiation therapy",
+ "BASE-031":"endocrine therapy",
+ "BASE-032":"combination therapy",
+ "BASE-033":"monotherapy",
+ "BASE-034":"systemic therapy",
+ "BASE-035":"remission",
+ "BASE-036":"complete response",
+ "BASE-037":"partial response",
+ "BASE-038":"stable disease",
+ "BASE-039":"progressive disease",
+ "BASE-040":"pathologic complete response",
+ "BASE-041":"recurrence",
+ "BASE-042":"metastasis",
+ "BASE-043":"refractory cancer",
+ "BASE-044":"measurable residual disease",
+ "BASE-045":"supportive care",
+ "BASE-046":"palliative care",
+ "BASE-047":"neutropenia",
+ "BASE-048":"absolute neutrophil count",
+ "BASE-049":"febrile neutropenia",
+ "BASE-050":"implantable venous access port",
+ "BASE-051":"ostomy",
+ "BASE-052":"biopsy",
+ "BASE-053":"germline mutation",
+ "BASE-054":"somatic mutation",
+ "BASE-055":"performance status",
+ "CARE-003":"leukopenia",
+ "CARE-004":"lymphopenia",
+ "CARE-005":"myelosuppression",
+ "CARE-006":"blood count nadir",
+ "CARE-007":"white blood cell growth factor",
+ "CARE-008":"anemia",
+ "CARE-010":"thrombocytopenia",
+ "CARE-032":"nausea",
+ "CARE-034":"anticipatory nausea and vomiting",
+ "CARE-035":"delayed nausea and vomiting",
+ "CARE-036":"antiemetic",
+ "CARE-037":"diarrhea",
+ "CARE-038":"constipation",
+ "CARE-048":"oral mucositis",
+ "CARE-050":"xerostomia",
+ "CARE-056":"dysphagia",
+ "CARE-059":"dysgeusia",
+ "CARE-067":"enteral nutrition",
+ "CARE-068":"parenteral nutrition",
+ "CARE-069":"alopecia",
+ "CARE-075":"hand-foot syndrome",
+ "CARE-084":"peripheral neuropathy",
+ "CARE-096":"tinnitus",
+ "CARE-104":"cancer-related fatigue",
+ "CARE-106":"insomnia",
+ "CARE-112":"hot flash",
+ "CARE-114":"edema",
+ "CARE-124":"immune-related adverse event",
+ "CARE-127":"immune-related hepatitis",
+ "CARE-128":"immune-related nephritis",
+ "CARE-129":"immune-related thyroid dysfunction",
+ "CARE-131":"immune-related hypophysitis",
+ "CARE-134":"radiation dermatitis",
+ "CARE-142":"wound dressing",
+ "CARE-143":"skin adhesive and wound closure strips",
+ "CARE-144":"staple and suture removal",
+ "CARE-148":"wound hematoma",
+ "CARE-149":"seroma",
+ "CARE-152":"drain output recording",
+ "CARE-153":"surgical drain removal",
+ "CARE-161":"patient-controlled analgesia",
+ "CARE-166":"incentive spirometer",
+ "CARE-167":"atelectasis",
+ "CARE-176":"lymphedema",
+ "CARE-182":"dumping syndrome",
+ "CARE-185":"nutritional follow-up after gastrectomy",
+ "CARE-186":"reflux after esophagectomy",
+ "CARE-189":"exocrine pancreatic insufficiency",
+ "CARE-190":"pancreatic enzyme replacement therapy",
+ "CARE-201":"ostomy reversal",
+ "CARE-202":"low anterior resection syndrome",
+ "CARE-203":"bowel movement clustering",
+ "CARE-207":"pleural effusion",
+ "CELL-001":"hematopoietic stem cell transplantation",
+ "CELL-002":"autologous hematopoietic stem cell transplantation",
+ "CELL-003":"allogeneic hematopoietic stem cell transplantation",
+ "CELL-004":"human leukocyte antigen and histocompatibility testing",
+ "CELL-005":"conditioning regimen",
+ "CELL-006":"stem cell engraftment",
+ "CELL-007":"donor chimerism testing",
+ "CELL-008":"graft-versus-host disease",
+ "CELL-009":"graft-versus-leukemia effect",
+ "CELL-010":"chimeric antigen receptor T-cell therapy",
+ "CELL-011":"leukapheresis",
+ "CELL-012":"bridging therapy before chimeric antigen receptor T-cell therapy",
+ "CELL-013":"lymphodepleting chemotherapy",
+ "CELL-014":"cytokine release syndrome",
+ "CELL-015":"immune effector cell-associated neurotoxicity syndrome",
+ "DX-001":"cancer stage",
+ "DX-002":"tumor, node, metastasis staging",
+ "DX-003":"histologic grade",
+ "DX-004":"surgical margin",
+ "DX-005":"lymph node",
+ "DX-006":"sentinel lymph node biopsy",
+ "DX-007":"liquid biopsy",
+ "DX-008":"circulating tumor deoxyribonucleic acid",
+ "DX-009":"tumor marker",
+ "DX-010":"immunohistochemistry",
+ "DX-011":"fluorescence in situ hybridization",
+ "DX-012":"computed tomography",
+ "DX-013":"magnetic resonance imaging",
+ "DX-014":"positron emission tomography",
+ "DX-015":"positron emission tomography–computed tomography",
+ "DX-016":"histologic type",
+ "DX-017":"tumor differentiation",
+ "DX-018":"biomarker testing",
+ "DX-019":"pathology report",
+ "EXTRA-POLYP":"polyp",
+ "GEN-001":"variant of uncertain significance",
+ "GEN-002":"pathogenic variant",
+ "GEN-003":"gene fusion",
+ "GEN-004":"gene amplification",
+ "GEN-005":"copy-number variant",
+ "GEN-006":"actionable variant",
+ "GEN-007":"companion diagnostic",
+ "GEN-008":"no variant detected",
+ "GEN-009":"microsatellite instability-high",
+ "GEN-010":"mismatch repair deficiency",
+ "GEN-011":"high tumor mutational burden",
+ "GEN-012":"genetic counseling",
+ "GEN-013":"negative hereditary cancer genetic test result",
+ "HL-001":"B symptoms",
+ "HL-002":"bulky disease",
+ "HL-003":"early-stage favorable Hodgkin lymphoma",
+ "HL-004":"early-stage unfavorable Hodgkin lymphoma",
+ "HL-005":"erythrocyte sedimentation rate",
+ "HL-006":"baseline positron emission tomography–computed tomography",
+ "HL-007":"interim positron emission tomography–computed tomography",
+ "HL-008":"end-of-treatment positron emission tomography–computed tomography",
+ "HL-009":"Deauville score",
+ "HL-010":"post-treatment residual mass",
+ "HL-011":"doxorubicin, bleomycin, vinblastine, and dacarbazine",
+ "HL-012":"doxorubicin, vinblastine, and dacarbazine",
+ "HL-013":"involved-site radiation therapy",
+ "HL-014":"positron emission tomography response-adapted treatment",
+ "IMG-001":"findings",
+ "IMG-002":"impression",
+ "IMG-003":"comparison with prior imaging",
+ "IMG-004":"pulmonary nodule",
+ "IMG-005":"indeterminate pulmonary nodule",
+ "IMG-006":"incidental finding",
+ "IMG-007":"ground-glass opacity",
+ "IMG-008":"contrast agent",
+ "IMG-009":"contrast enhancement",
+ "IMG-010":"noncontrast computed tomography",
+ "IMG-011":"low-dose computed tomography",
+ "IMG-012":"increased fluorodeoxyglucose uptake",
+ "IMG-013":"standardized uptake value",
+ "IMM-001":"immune checkpoint",
+ "IMM-002":"immune checkpoint inhibitor",
+ "IMM-003":"programmed cell death protein 1",
+ "IMM-004":"programmed death-ligand 2",
+ "IMM-005":"cytotoxic T-lymphocyte-associated protein 4",
+ "IMM-006":"programmed cell death protein 1 inhibitor",
+ "IMM-007":"programmed death-ligand 1 inhibitor",
+ "IMM-008":"tumor proportion score",
+ "IMM-009":"combined positive score",
+ "LAB-001":"complete blood count",
+ "LAB-002":"complete blood count with differential",
+ "LAB-003":"hemoglobin",
+ "LAB-004":"platelet count",
+ "LAB-005":"pancytopenia",
+ "LAB-006":"creatinine",
+ "LAB-007":"estimated glomerular filtration rate",
+ "LAB-008":"blood urea nitrogen",
+ "LAB-009":"liver function tests",
+ "LAB-010":"alanine aminotransferase",
+ "LAB-011":"aspartate aminotransferase",
+ "LAB-012":"bilirubin",
+ "LAB-013":"electrolyte panel",
+ "LAB-014":"C-reactive protein",
+ "LAB-015":"albumin",
+ "PATH-001":"excisional biopsy",
+ "PATH-002":"incisional biopsy",
+ "PATH-003":"core needle biopsy",
+ "PATH-004":"fine-needle aspiration",
+ "PATH-005":"cytology",
+ "PATH-006":"frozen section examination",
+ "PATH-007":"permanent section",
+ "PATH-008":"positive surgical margin",
+ "PATH-009":"negative surgical margin",
+ "PATH-010":"lymphovascular invasion",
+ "PATH-011":"perineural invasion",
+ "PATH-012":"carcinoma in situ",
+ "PATH-013":"invasive cancer",
+ "PATH-014":"Reed–Sternberg cell",
+ "PATH-015":"cluster of differentiation 30",
+ "PATH-016":"immunophenotyping",
+ "PREV-001":"chemotherapy-induced nausea and vomiting",
+ "PREV-002":"acute nausea and vomiting",
+ "PREV-005":"breakthrough nausea and vomiting",
+ "PREV-007":"antiemetic prophylaxis",
+ "PREV-008":"rescue antiemetic",
+ "PREV-009":"5-hydroxytryptamine type 3 receptor antagonist",
+ "PREV-010":"neurokinin-1 receptor antagonist",
+ "PREV-011":"granulocyte colony-stimulating factor",
+ "PREV-012":"pegfilgrastim",
+ "RAD-001":"external beam radiation therapy",
+ "RAD-002":"brachytherapy",
+ "RAD-003":"computed tomography simulation",
+ "RAD-004":"fractionation",
+ "RAD-005":"hypofractionated radiation therapy",
+ "RAD-006":"three-dimensional conformal radiation therapy",
+ "RAD-007":"intensity-modulated radiation therapy",
+ "RAD-008":"image-guided radiation therapy",
+ "RAD-009":"stereotactic body radiation therapy / stereotactic ablative radiotherapy",
+ "RAD-010":"stereotactic radiosurgery",
+ "RAD-011":"proton beam radiation therapy",
+ "RAD-012":"radiation boost",
+ "RAD-013":"deep inspiration breath hold",
+ "RAD-014":"total body irradiation",
+ "RESP-001":"objective response rate",
+ "RESP-002":"duration of response",
+ "RESP-003":"progression-free survival",
+ "RESP-004":"overall survival",
+ "RESP-005":"disease-free survival",
+ "RESP-006":"event-free survival",
+ "RESP-007":"time to progression",
+ "RESP-008":"median overall survival",
+ "RESP-009":"overall survival rate",
+ "RESP-010":"Response Evaluation Criteria in Solid Tumors",
+ "RESP-011":"residual disease",
+ "RESP-012":"cure",
+ "RESP-013":"polymerase chain reaction",
+ "SAFE-001":"adverse event",
+ "SAFE-002":"adverse drug reaction",
+ "SAFE-003":"serious adverse event",
+ "SAFE-004":"treatment-emergent adverse event",
+ "SAFE-005":"treatment-related adverse event",
+ "SAFE-006":"Common Terminology Criteria for Adverse Events",
+ "SAFE-007":"adverse event severity grade",
+ "SAFE-008":"patient-reported outcome",
+ "SAFE-009":"Patient-Reported Outcomes version of the Common Terminology Criteria for Adverse Events",
+ "SAFE-010":"dose-limiting toxicity",
+ "SAFE-011":"maximum tolerated dose",
+ "SCH-001":"line of therapy",
+ "SCH-004":"chemotherapy regimen",
+ "SCH-006":"planned treatment break",
+ "SCH-007":"treatment delay",
+ "SCH-008":"chemotherapy dose reduction",
+ "SCH-009":"intravenous infusion",
+ "SCH-010":"continuous infusion",
+ "SCH-011":"oral chemotherapy",
+ "SCH-012":"dose-dense chemotherapy",
+ "SCH-013":"treatment schedule",
+ "SURV-001":"follow-up care",
+ "SURV-002":"survivorship care plan",
+ "SURV-003":"cancer treatment summary",
+ "SURV-004":"late effect",
+ "SURV-005":"long-term effects",
+ "SURV-006":"second primary cancer",
+ "SURV-007":"recurrence surveillance",
+ "SURV-008":"cardiotoxicity",
+ "SURV-009":"pulmonary toxicity",
+ "SURV-010":"fertility preservation",
+ "SURV-012":"fear of cancer recurrence",
+ "TARG-001":"antibody-drug conjugate",
+ "TARG-002":"apparent diffusion coefficient",
+ "TARG-003":"monoclonal antibody",
+ "TARG-004":"bispecific antibody",
+ "TARG-005":"bispecific T-cell engager",
+ "TARG-006":"tyrosine kinase inhibitor",
+ "TARG-007":"small-molecule targeted therapy",
+ "TARG-008":"cluster of differentiation 20",
+ "TARG-009":"B-cell maturation antigen",
+ "TARG-010":"brentuximab vedotin",
+ "TARG-011":"trastuzumab deruxtecan",
+ "TARG-012":"trastuzumab emtansine",
+ "TARG-013":"human epidermal growth factor receptor 2-targeted therapy",
+ "TRIAL-001":"clinical trial",
+ "TRIAL-002":"phase 1 clinical trial",
+ "TRIAL-003":"phase 2 clinical trial",
+ "TRIAL-004":"phase 3 clinical trial",
+ "TRIAL-005":"phase 4 clinical trial",
+ "TRIAL-006":"randomization",
+ "TRIAL-007":"control group",
+ "TRIAL-008":"placebo",
+ "TRIAL-009":"standard treatment",
+ "TRIAL-010":"eligibility criteria",
+ "TRIAL-011":"trial eligibility screening",
+ "TRIAL-012":"informed consent",
+ "TRIAL-013":"blinding",
+ "TRIAL-014":"open-label trial",
+ "TRIAL-015":"clinical trial protocol",
+ "TRIAL-016":"institutional review board",
+};
 const definitions={
+ "THY-001":["한국 갑상선 초음파 분류(K-TIRADS)","갑상선 초음파에서 결절의 모양을 보고 암이 의심되는 정도를 분류하는 한국 기준이에요. 세포를 채취해 판단하는 베데스다 분류와는 검사 방법이 다르고, 이 숫자가 암의 병기는 아니에요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","대한갑상선영상의학회"],
+ "THY-002":["K-TIRADS 3: 낮은 의심 소견","갑상선 초음파에서 암이 의심되는 정도가 낮은 범주예요. 암이 없다고 확정한 결과는 아니며, 결절 크기와 다른 소견을 함께 보고 관찰 또는 추가 검사를 논의해요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","대한갑상선영상의학회"],
+ "THY-003":["K-TIRADS 4: 중간 의심 소견","갑상선 초음파에서 암이 의심되는 정도가 중간인 범주예요. 조직이나 세포 검사로 확정했다는 말이 아니고, 결절 크기 등 다른 소견과 함께 다음 검사를 정해요. K-TIRADS 4와 베데스다 IV는 다른 결과예요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","대한갑상선영상의학회"],
+ "THY-004":["K-TIRADS 5: 높은 의심 소견","갑상선 초음파에서 암을 의심하는 특징이 뚜렷한 범주예요. 숫자 5는 초음파 분류이며, 암이 5기라는 뜻이나 암이 확정됐다는 뜻은 아니에요.","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","대한갑상선영상의학회"],
+ "THY-005":["갑상선 베데스다 세포검사 분류","갑상선 결절에서 가는 바늘로 채취한 세포의 상태를 여섯 범주로 보고하는 방식이에요. 초음파를 보고 매기는 K-TIRADS와 다르고, 이 번호가 진단된 갑상선암의 병기를 뜻하지는 않아요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
+ "THY-006":["베데스다 I: 비진단","채취한 세포가 부족하거나 판독에 적합하지 않아 진단을 내리기 어려웠다는 뜻이에요. 양성이나 암이라고 판단한 결과가 아니며, 초음파 소견 등을 고려해 추가 검사 여부를 정해요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
+ "THY-007":["베데스다 II: 양성","채취한 세포에서 비암성인 양성 소견을 보였다는 뜻이에요. 세포검사 결과를 설명하는 범주이므로, 추적관찰이 필요한지는 초음파 모습과 다른 소견도 함께 보고 정해요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
+ "THY-008":["베데스다 III: 의미 불확실 비정형","세포에서 일부 평소와 다른 모양이 있지만, 그 소견만으로 양성인지 악성인지 분류하기 어렵다는 뜻이에요. AUS라고도 쓰며, 암 확정이나 음성 결과가 아니에요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
+ "THY-009":["베데스다 IV: 여포성 종양","갑상선 세포검사에서 여포 형태의 종양이 의심되는 범주예요. 세포만 보고 양성 여포선종과 여포암을 확실히 나누기 어려울 수 있어요. 종양을 둘러싼 막이나 혈관을 침범했는지 살피려면 조직 평가가 필요할 수 있어요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
+ "THY-010":["베데스다 V: 악성 의심","갑상선 세포검사에서 암이 의심되는 모습이 있지만, 악성으로 판독한 베데스다 VI와는 구분되는 범주예요. 이 번호로 암이 얼마나 퍼졌는지 알 수는 없어요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
+ "THY-011":["베데스다 VI: 악성","채취한 갑상선 세포에서 악성으로 판단할 수 있는 소견이 나왔다는 범주예요. 이 번호가 암의 병기는 아니에요. 의료진은 암의 종류와 주변 검사 결과를 함께 보고 다음 진료를 정해요.","https://pubmed.ncbi.nlm.nih.gov/37427847/","/library/faq/thyroid/symptoms-tests/","갑상선 검사 FAQ 보기","베데스다 세포병리 분류 3판"],
+ "THY-012":["항갑상선글로불린 항체(TgAb)","갑상선글로불린(Tg)에 반응하는 항체예요. 분화갑상선암 치료 뒤 추적할 때 이 항체가 있으면 일부 Tg 검사 결과에 영향을 줄 수 있어 의료진이 두 결과와 변화 추세를 함께 봐요. 이 항체만으로 재발을 판단하지 않아요.","https://www.thyroid.org/professionals/laboratory-services-library/thyroglobulin-tg-assays/","/library/faq/thyroid/follow-up/","갑상선암 추적관찰 FAQ 보기","미국갑상선학회"],
+
+ "PRO-001":["PSA 밀도(PSAD)","혈액 PSA 수치를 영상 등으로 추정한 전립선 부피로 나눈 값이에요. 전립선 크기를 함께 고려하기 위한 지표이며, 이 값만으로 암이나 조직검사 필요성을 확정하지는 않아요.","https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation","/library/faq/prostate/stage-pathology/#q69","전립선암 PSA 수치 읽기 (FAQ 69번)","유럽비뇨의학회(EAU)"],
+ "PRO-002":["PSA 변화 속도(PSAV)","시간이 지나면서 PSA 값이 얼마나 변했는지를 나타내요. 검사 간격이나 전립선 염증 등의 영향도 살펴야 하며, 변화 속도 하나만으로 암을 판단하지 않아요.","https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/","/library/faq/prostate/stage-pathology/#q69","전립선암 PSA 수치 읽기 (FAQ 69번)","미국비뇨의학회(AUA)·비뇨기종양학회(SUO)"],
+ "PRO-003":["유리 PSA 비율(percent free PSA)","혈액의 전체 PSA 중 단백질에 붙지 않은 PSA가 차지하는 비율이에요. 전립선암 가능성을 평가할 때 다른 정보와 함께 참고하며, 총 PSA 수치나 PSA 밀도와는 달라요.","https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation","/library/faq/prostate/stage-pathology/#q69","전립선암 PSA 수치 읽기 (FAQ 69번)","유럽비뇨의학회(EAU)"],
+ "PRO-004":["전립선 MRI 판독 분류(PI-RADS)","전립선 MRI에서 임상적으로 중요한 암이 의심되는 정도를 공통 기준으로 분류해 적는 방식이에요. MRI 소견에 관한 분류이지 암의 병기나 조직검사 확정 결과는 아니에요.","https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS","/library/faq/prostate/stage-pathology/#q68","전립선 MRI와 PSMA PET (FAQ 68번)","미국영상의학회(ACR)"],
+ "PRO-005":["다중매개변수 전립선 MRI(mpMRI)","서로 다른 정보를 보여 주는 여러 MRI 영상을 함께 평가하는 검사예요. 전립선에서 의심되는 부위를 파악하는 데 도움이 되지만, 영상만으로 암을 확정하거나 완전히 배제할 수는 없어요.","https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS","/library/faq/prostate/stage-pathology/#q68","전립선 MRI와 PSMA PET (FAQ 68번)","미국영상의학회(ACR)"],
+ "PRO-006":["글리슨 점수(Gleason score)","전립선암 조직에서 암세포가 배열된 모양을 평가한 등급을 조합한 점수예요. 합계가 같아도 앞뒤에 적힌 유형이 다르면 뜻이 달라요. MRI 점수나 암이 퍼진 범위를 뜻하는 병기와는 구별해요.","https://www.cancer.gov/types/prostate/hp/prostate-treatment-pdq","/library/faq/prostate/stage-pathology/#q62","전립선암 글리슨 점수·조직검사 (FAQ 62번)","미국 국립암연구소(NCI)"],
+ "PRO-007":["전립선암 병리 등급군(Grade Group)","글리슨 유형과 점수를 바탕으로 전립선암 조직의 모양을 다섯 등급군으로 나눈 분류예요. 병리 결과의 등급군과 암이 얼마나 퍼졌는지 나타내는 병기는 서로 다른 정보예요.","https://www.cancer.gov/types/prostate/hp/prostate-treatment-pdq","/library/faq/prostate/stage-pathology/#q62","전립선암 글리슨 점수·조직검사 (FAQ 62번)","미국 국립암연구소(NCI)"],
+ "PRO-008":["글리슨 3+4=7","글리슨 유형 3이 우세하고 유형 4가 일부 보이는 결과로, 등급군 2에 해당해요. 합계가 같은 4+3=7과 구분하며, 이 표기만으로 병기나 치료를 정하지 않아요.","https://www.cancer.gov/types/prostate/hp/prostate-treatment-pdq","/library/faq/prostate/stage-pathology/#q62","전립선암 글리슨 점수·조직검사 (FAQ 62번)","미국 국립암연구소(NCI)"],
+ "PRO-009":["글리슨 4+3=7","글리슨 유형 4가 우세하고 유형 3이 일부 보이는 결과로, 등급군 3에 해당해요. 총점이 7이어도 유형 3이 우세한 3+4=7과는 다른 등급군이에요.","https://www.cancer.gov/types/prostate/hp/prostate-treatment-pdq","/library/faq/prostate/stage-pathology/#q62","전립선암 글리슨 점수·조직검사 (FAQ 62번)","미국 국립암연구소(NCI)"],
+ "PRO-010":["전립선 MRI 표적 조직검사","MRI에서 의심스럽게 보인 특정 부위를 겨냥해 조직을 채취하는 검사예요. 전립선의 여러 구역을 정해 채취하는 체계적 조직검사와 구별되며, 필요에 따라 두 방식을 함께 하기도 해요.","https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation","/library/faq/prostate/stage-pathology/#q62","전립선암 글리슨 점수·조직검사 (FAQ 62번)","유럽비뇨의학회(EAU)"],
+ "PRO-011":["전립선 체계적 조직검사","MRI에서 보이는 특정 부위만을 겨냥하지 않고, 전립선의 여러 구역에서 계획에 따라 조직을 채취하는 검사예요. 언제 표적 조직검사와 함께 할지는 검사 결과와 진료 상황을 보고 정해요.","https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation","/library/faq/prostate/stage-pathology/#q62","전립선암 글리슨 점수·조직검사 (FAQ 62번)","유럽비뇨의학회(EAU)"],
+ "PRO-012":["PSMA PET 영상검사","전립선특이막항원(PSMA)에 결합하는 물질로 몸 안에서 의심되는 부위를 찾아보는 영상 검사예요. 일부 환자의 병기 평가나 재발 위치를 찾는 데 쓰며, 혈액 PSA 검사와는 달라요.","psma-pet-scan","/library/faq/prostate/stage-pathology/#q68","전립선 MRI와 PSMA PET (FAQ 68번)","미국 국립암연구소(NCI)"],
+
+ "BIL-001":["담도계 암(BTC)","담즙이 지나가는 담관에 생기는 암과, 담즙을 저장하는 담낭에 생기는 암 등을 묶어 부르는 말이에요. 담도암이라는 표현의 범위는 문서마다 다를 수 있어 정확한 발생 부위를 확인해요.","https://www.cancer.gov/about-cancer/treatment/drugs/zanidatamab-hrii","/library/faq/biliary/stage-pathology/#q7","담관암과 담낭암 구분 (FAQ 7번)","미국 국립암연구소(NCI)"],
+ "BIL-002":["담관암(CCA)","담즙이 지나가는 관인 담관에서 시작하는 암이에요. 시작한 위치에 따라 간내·간문부·원위부 담관암으로 나누며, 담낭에서 시작한 암과는 구별해요.","https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq","/library/faq/biliary/stage-pathology/#q7","담관암과 담낭암 구분 (FAQ 7번)","미국 국립암연구소(NCI)"],
+ "BIL-003":["간내 담관암(iCCA)","간 안쪽의 담관에서 시작하는 암이에요. 간에 생겼다고 해서 간세포에서 시작하는 간세포암과 같은 병은 아니에요.","https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq","/library/faq/biliary/stage-pathology/#q7","담관암과 담낭암 구분 (FAQ 7번)","미국 국립암연구소(NCI)"],
+ "BIL-004":["간문부 담관암(pCCA)","간의 좌우 담관이 만나는 간문부 주변에서 시작하는 담관암이에요. 간문부 담관암을 클라츠킨 종양이라고도 불러요.","https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq","/library/faq/biliary/stage-pathology/#q7","담관암과 담낭암 구분 (FAQ 7번)","미국 국립암연구소(NCI)"],
+ "BIL-005":["원위부 담관암(dCCA)","간 밖 담관 중 십이지장에 가까운 아래쪽에서 시작하는 담관암이에요. 췌장 가까이에서 발견될 수 있지만, 시작한 조직과 위치에 따라 췌장암과 구별해요.","https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq","/library/faq/biliary/stage-pathology/#q7","담관암과 담낭암 구분 (FAQ 7번)","미국 국립암연구소(NCI)"],
+ "BIL-006":["담낭암","담즙을 저장하는 주머니인 담낭에서 시작하는 암이에요. 담관에서 시작하는 담관암과는 발생 부위가 다르고, 병기와 치료도 별도로 확인해요.","https://www.cancer.gov/types/gallbladder/hp/gallbladder-treatment-pdq","/library/faq/biliary/stage-pathology/#q7","담관암과 담낭암 구분 (FAQ 7번)","미국 국립암연구소(NCI)"],
+ "BIL-007":["FGFR2 융합·재배열","FGFR2 유전자에서 구조가 바뀐 결과예요. 융합은 FGFR2의 일부가 다른 유전자와 이어진 경우이며, 재배열이라는 말이 항상 같은 융합을 뜻하지는 않아요. 유전자 이름만 적혀 있다면 변화가 확인됐다는 뜻은 아니에요.","https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq","/library/faq/biliary/stage-pathology/#q6","담관암 FGFR2 결과 읽기 (FAQ 6번)","미국 국립암연구소(NCI)"],
+ "BIL-008":["담관암 IDH1 R132 변이","IDH1 단백질의 132번째 자리인 아르기닌(R)이 다른 아미노산으로 바뀌는 종류의 변이예요. 결과지에는 어떤 아미노산으로 바뀌었는지까지 적힐 수 있어요. 이 이름만으로 치료가 정해지는 것은 아니에요.","https://www.accessdata.fda.gov/cdrh_docs/pdf16/P160045S035B.pdf#page=2","/library/faq/biliary/stage-pathology/#q70","담도암 변이 결과 읽기 (FAQ 70번)","미국 FDA 검사 자료"],
+ "BIL-009":["담도암 HER2 단백질 염색","담도계 암 조직에서 HER2 단백질이 얼마나 보이는지 확인하는 검사예요. HER2 단백질 염색, 유전자 증폭, 유전자의 글자가 바뀐 변이는 각각 보는 대상이 달라요.","https://www.cancer.gov/about-cancer/treatment/drugs/zanidatamab-hrii","/library/faq/biliary/stage-pathology/#q70","담도암 변이 결과 읽기 (FAQ 70번)","미국 국립암연구소(NCI)"],
+ "BIL-010":["자기공명 담췌관조영술(MRCP)","MRI로 담관과 췌관의 모양을 보는 영상 검사예요. 좁아진 곳이나 막힌 곳을 살피는 데 쓰여요. 내시경을 넣는 ERCP와 달리 영상으로 보는 검사이며, 검사 자체로 담즙을 빼지는 않아요.","https://www.cancer.gov/types/liver/bile-duct-cancer/diagnosis","/library/faq/biliary/stage-pathology/#q68","담도암 CT·MRCP·ERCP 비교 (FAQ 68번)","미국 국립암연구소(NCI)"],
+ "BIL-011":["경피경간 담도 배액술(PTBD)","피부를 통해 간 안의 담관에 가는 관을 넣어 담즙이 흐르도록 돕는 시술이에요. 몸 밖으로 나오는 배액관을 쓸 수도 있어요. 막힘을 완화하는 처치이며, 암을 직접 제거하는 시술은 아니에요.","https://www.radiologyinfo.org/en/info/biliary","/library/faq/biliary/stage-pathology/#q68","담도암 CT·MRCP·ERCP 비교 (FAQ 68번)","미국영상의학회·북미영상의학회"],
+ "BIL-012":["담관 막힘","담즙이 지나가는 담관이 좁아지거나 막힌 상태예요. 암뿐 아니라 담석 등 다른 원인도 있어서, 결과지에 막힘이 있다고만 적혀 있으면 그 말만으로 암이라고 판단할 수 없어요.","https://www.radiologyinfo.org/en/info/biliary","/library/faq/biliary/stage-pathology/#q68","담도암 CT·MRCP·ERCP 비교 (FAQ 68번)","미국영상의학회·북미영상의학회"],
+
+ "PAN-001":["췌관선암(PDAC)","췌장의 관을 이루는 세포에서 시작하는 유형으로, 가장 흔한 췌장암이에요. 췌장 신경내분비종양처럼 췌장에 생기는 다른 종류의 종양과는 구분해요.","pdac","/library/faq/pancreas/stage-pathology/","췌장암 종류·병기 FAQ 보기","미국 국립암연구소(NCI)"],
+ "PAN-002":["절제 가능 췌장암","영상과 다른 검사에서 암을 수술로 제거할 수 있을 것으로 평가한 상태예요. 수술이 실제로 가능한지는 다른 부위로 퍼졌는지, 주변 혈관과의 관계, 몸 상태 등을 함께 보고 의료진이 판단해요.","https://www.cancer.gov/types/pancreatic/stages","/library/faq/pancreas/stage-pathology/#q7","췌장암 절제 가능성 비교 (FAQ 7번)","미국 국립암연구소(NCI)"],
+ "PAN-003":["경계성 절제 가능 췌장암","암이 주변 혈관과 맞닿아 있어 바로 수술했을 때 완전히 제거하기 어려울 수 있는 상태예요. 절제 불가와 같은 뜻은 아니며, 의료진은 수술 전 치료와 이후 재평가를 고려할 수 있어요.","https://www.cancer.gov/types/pancreatic/stages","/library/faq/pancreas/stage-pathology/#q7","췌장암 절제 가능성 비교 (FAQ 7번)","미국 국립암연구소(NCI)"],
+ "PAN-004":["국소 진행 췌장암","다른 장기로 멀리 퍼진 것이 확인되지는 않았지만, 췌장 주변 주요 혈관이나 조직을 침범해 평가 시점에 수술로 제거하기 어렵다고 판단한 상태예요. 다른 장기로 퍼진 전이성 췌장암과는 구분해요.","https://www.cancer.gov/types/pancreatic/stages","/library/faq/pancreas/stage-pathology/#q7","췌장암 절제 가능성 비교 (FAQ 7번)","미국 국립암연구소(NCI)"],
+ "PAN-005":["췌장 전용 CT","췌장과 주변 혈관을 자세히 보기 위해 췌장에 맞춘 방식으로 촬영하는 CT예요. 종양의 위치와 주변 혈관 관계를 살피는 데 도움이 되지만, 결과만 보고 환자가 수술 가능성을 스스로 판단할 수는 없어요.","https://acsearch.acr.org/docs/3099847/Narrative/","/library/faq/pancreas/stage-pathology/#q7","췌장암 절제 가능성 비교 (FAQ 7번)","미국영상의학회(ACR)"],
+ "PAN-006":["내시경초음파(EUS)","끝에 초음파 장치가 달린 내시경으로 몸 안에서 장기를 가까이 보는 검사예요. 췌장은 위나 십이지장 가까이에서 살펴볼 수 있고, 필요한 경우 같은 검사 중 조직을 채취하기도 해요.","https://www.cancer.gov/types/pancreatic/diagnosis","/library/faq/pancreas/symptoms-tests/","췌장암 검사 FAQ 보기","미국 국립암연구소(NCI)"],
+ "PAN-007":["내시경초음파 유도 조직생검(EUS-FNB)","내시경초음파로 위치를 보면서 가는 바늘로 조직 조각을 채취하는 검사예요. 초음파로 보기만 하는 것과 다르고, 주로 세포를 채취하는 미세침흡인검사(FNA)와도 검체를 얻는 방식이 달라요.","https://www.asge.org/home/resources/publications/guidelines/american-society-for-gastrointestinal-endoscopy-guideline-on-the-role-of-endoscopy-in-the-diagnosis-and-management-of-solid-pancreatic-masses--summary-and-recommendations","/library/faq/pancreas/symptoms-tests/","췌장암 검사 FAQ 보기","미국소화기내시경학회(ASGE)"],
+ "PAN-008":["내시경 역행 담췌관 조영술(ERCP)","내시경과 엑스선을 이용해 담관이나 췌관을 확인하는 시술이에요. 담관이 막혔을 때는 담즙이 흐르도록 관을 넣는 처치를 함께 할 수 있어요. 일반 내시경초음파(EUS)와는 다른 시술이에요.","https://www.cancer.gov/types/pancreatic/diagnosis","/library/faq/pancreas/symptoms-tests/","췌장암 검사 FAQ 보기","미국 국립암연구소(NCI)"],
+ "PAN-009":["담도 스텐트","막히거나 좁아진 담관을 열어 담즙이 흐르도록 넣는 작은 관이에요. 황달 등 막힘과 관련된 문제를 줄이는 데 쓰일 수 있지만, 스텐트가 암 자체를 없애지는 않아요.","https://www.cancer.gov/types/pancreatic/treatment","/library/faq/pancreas/treatment-plan/","췌장암 치료·수술 FAQ 보기","미국 국립암연구소(NCI)"],
+ "PAN-010":["당항원 19-9(CA19-9)","췌장암 등에서 치료 경과나 추적관찰에 참고할 수 있는 혈액 종양표지자예요. 담관이 막히는 등 암이 아닌 이유로도 높아질 수 있고, 한 번의 수치만으로 암이나 재발을 확정할 수 없어요.","https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/","/library/faq/pancreas/stage-pathology/#q69","췌장암 CA19-9 수치 읽기 (FAQ 69번)","미국 국립의학도서관(MedlinePlus)"],
+ "PAN-011":["췌십이지장절제술(휘플 수술)","췌장 머리 쪽에 생긴 암 등에서 췌장 머리와 십이지장, 담관 일부 등을 함께 제거하는 수술이에요. 실제 절제 범위는 암의 위치와 수술 방법에 따라 달라질 수 있어요.","https://www.cancer.gov/types/pancreatic/treatment","/library/faq/pancreas/treatment-plan/","췌장암 치료·수술 FAQ 보기","미국 국립암연구소(NCI)"],
+ "PAN-012":["원위부 췌장절제술","췌장 꼬리 쪽을 중심으로 일부를 제거하는 수술이에요. 췌장 몸통 일부나 비장을 함께 제거할 수도 있어요. 췌장 머리와 십이지장을 제거하는 휘플 수술과는 범위가 달라요.","https://www.cancer.gov/types/pancreatic/treatment","/library/faq/pancreas/treatment-plan/","췌장암 치료·수술 FAQ 보기","미국 국립암연구소(NCI)"],
+
+ "GST-001":["위식도접합부(GEJ)","식도와 위가 만나는 경계 부위예요. GEJ만 적혀 있다면 보통 위치를 가리키며, 그 글자만으로 암의 종류나 병기를 알 수 없어요.","gastroesophageal-junction","/library/faq/stomach/stage-pathology/#q8","위암·위식도접합부암 검사 안내 (FAQ 8번)","미국 국립암연구소(NCI)"],
+ "GST-002":["위식도접합부 선암(GEJ 선암)","식도와 위가 만나는 부위에 생긴 선암이에요. 정확한 위치와 조직 소견은 병기 분류와 치료를 검토할 때 함께 확인해요.","https://www.cancer.gov/types/stomach","/library/faq/stomach/stage-pathology/#q8","위암·위식도접합부암 검사 안내 (FAQ 8번)","미국 국립암연구소(NCI)"],
+ "GST-003":["위암 HER2 단백질 염색","위암 조직에서 암세포의 HER2 단백질이 어떻게 염색되는지 보는 검사예요. 결과에 0, 1+, 2+, 3+가 적힐 수 있어요. 위암과 유방암은 염색을 읽는 세부 기준이 달라요.","https://www.cap.org/cap-guidelines/her2-testing-and-clinical-decision-making-in-gastroesophageal-adenocarcinoma/","/library/faq/stomach/stage-pathology/#q6","위암 HER2 검사 결과 읽기 (FAQ 6번)","미국병리학회(CAP)"],
+ "GST-004":["위암 HER2 IHC 2+","위암에서 HER2 단백질 염색만으로 양성 여부를 정하기 어려운 점수예요. 보통 HER2 유전자 증폭을 보는 ISH로 추가 확인하며, 2+만으로 양성이라고 하지 않아요.","https://www.cap.org/cap-guidelines/her2-testing-and-clinical-decision-making-in-gastroesophageal-adenocarcinoma/","/library/faq/stomach/stage-pathology/#q6","위암 HER2 검사 결과 읽기 (FAQ 6번)","미국병리학회(CAP)"],
+ "GST-005":["위암 HER2 유전자 증폭 검사","위암 조직에서 HER2 유전자 수가 늘어났는지 확인하는 검사예요. 제자리부합검사(ISH)를 사용하며, HER2 단백질을 보는 면역조직화학검사(IHC)와는 확인하는 대상이 달라요.","https://www.cap.org/cap-guidelines/her2-testing-and-clinical-decision-making-in-gastroesophageal-adenocarcinoma/","/library/faq/stomach/stage-pathology/#q6","위암 HER2 검사 결과 읽기 (FAQ 6번)","미국병리학회(CAP)"],
+ "GST-006":["위암 HER2 발현의 부위별 차이","같은 위암 조직이라도 HER2가 많이 보이는 부분과 적게 보이는 부분이 섞여 있을 수 있어요. 검사에 사용한 조직의 위치나 양에 따라 결과가 다를 수 있어 의료진이 어떤 검체를 검사했는지 함께 확인해요.","https://www.cap.org/cap-guidelines/her2-testing-and-clinical-decision-making-in-gastroesophageal-adenocarcinoma/","/library/faq/stomach/stage-pathology/#q6","위암 HER2 검사 결과 읽기 (FAQ 6번)","미국병리학회(CAP)"],
+ "GST-007":["클라우딘 18.2(CLDN18.2)","세포 사이를 밀착시키는 데 관여하는 단백질의 한 형태로, 위 조직에서 주로 나타나요. 일부 위암·위식도접합부암에서 암 조직의 발현을 검사해 치료 검토에 참고할 수 있어요.","https://www.cancer.gov/types/stomach/hp/stomach-treatment-pdq","/library/faq/stomach/stage-pathology/#q70","위암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소(NCI)"],
+ "GST-008":["CLDN18.2 단백질 염색","위암 등에서 암 조직을 염색해 해당 단백질이 암세포의 막에 얼마나, 어느 정도 강하게 보이는지 확인해요. 유전자 변이를 읽는 검사와는 다르고, 정해진 판독 기준은 검사법에 따라 확인해요.","https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P230018","/library/faq/stomach/stage-pathology/#q70","위암 검사 결과지 읽기 (FAQ 70번)","미국 FDA 검사 자료"],
+ "GST-009":["CLDN18.2 양성","조직 검사에서 CLDN18.2 단백질 염색이 사용한 검사의 양성 기준에 맞았다는 뜻이에요. 결과 하나만으로 특정 치료가 결정되지는 않고, 암종과 병기, 다른 검사 결과를 함께 살펴요.","https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P230018","/library/faq/stomach/stage-pathology/#q70","위암 검사 결과지 읽기 (FAQ 70번)","미국 FDA 검사 자료"],
+ "GST-010":["위암 PD-L1 종합 양성 점수(PD-L1 CPS)","위암 조직에서 PD-L1에 염색된 암세포와 일부 면역세포를 세고, 살아 있는 전체 암세포 수를 기준으로 계산하는 점수예요. 암세포만 세는 TPS와는 계산이 다르고, 치료 성공 확률을 뜻하지 않아요.","https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S006C.pdf#page=8","/library/faq/stomach/stage-pathology/#q70","위암 검사 결과지 읽기 (FAQ 70번)","미국 FDA 검사 자료"],
+ "GST-011":["엡스타인–바 바이러스 관련 위암(EBV 관련 위암)","일부 위암에서 종양세포 안에 EBV 관련 물질이 확인되는 유형이에요. 혈액에서 과거 감염의 흔적이 확인되는 것과는 다르며, 이 소견만으로 치료를 정하지 않아요.","https://www.jpatholtm.org/journal/view.php?number=17060","/library/faq/stomach/stage-pathology/#q70","위암 검사 결과지 읽기 (FAQ 70번)","대한병리학회 위암 표준 보고서"],
+ "GST-012":["EBER 제자리부합검사(EBER ISH)","조직 안에서 EBV가 만드는 작은 RNA인 EBER가 어느 세포에 있는지 보는 검사예요. 위암에서는 암세포 안에 신호가 있는지를 살펴 EBV 관련 위암인지 평가할 때 사용해요.","https://www.jpatholtm.org/journal/view.php?number=17060","/library/faq/stomach/stage-pathology/#q70","위암 검사 결과지 읽기 (FAQ 70번)","대한병리학회 위암 표준 보고서"],
+
+ "RPT-001":["세포유리 DNA(cfDNA)","혈액 같은 체액에 세포 밖으로 나와 있는 DNA 조각이에요. 정상 세포에서도 나올 수 있어요. 그중 암세포에서 나온 조각이 순환종양 DNA(ctDNA)예요.","https://www.accessdata.fda.gov/cdrh_docs/pdf19/P190032S001D.pdf","/library/biomarkers/","ApuDa 바이오마커 안내 보기","미국 FDA 검사 자료"],
+ "RPT-002":["변이 대립유전자 비율(VAF)","검사에서 해당 위치를 읽은 DNA 기록 중 변이가 있는 기록의 비율이에요. 암세포가 몸에 얼마나 있는지, 검사한 조직의 암세포 비율이 얼마인지를 직접 나타내는 수치는 아니에요.","https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185/","/library/biomarkers/","ApuDa 바이오마커 안내 보기","AMP·CAP 합의 지침"],
+ "RPT-003":["혈장 종양 DNA 분율","혈장 속 전체 세포유리 DNA 중 종양에서 나온 DNA의 비율을 추정한 값이에요. 한 변이의 VAF나 몸 전체에 있는 암의 양과는 같은 숫자가 아니에요.","https://pmc.ncbi.nlm.nih.gov/articles/PMC12591311/","/library/biomarkers/","ApuDa 바이오마커 안내 보기","ctDNA 원연구"],
+ "RPT-004":["조직 내 종양세포 비율","검사에 쓰는 조직에서 전체 세포 중 종양세포가 차지하는 비율을 말해요. 한 변이가 있는 DNA 기록의 비율(VAF)이나 혈액 속 종양 DNA 분율과는 구분해요.","https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185/","/library/biomarkers/","ApuDa 바이오마커 안내 보기","AMP·CAP 합의 지침"],
+ "RPT-005":["검출 한계(LoD)","검사가 정해진 조건에서 변이를 검출할 수 있다고 평가된 가장 낮은 수준이에요. 검사법이나 변이 종류에 따라 달라요. 이보다 낮으면 변이가 있어도 검출되지 않을 수 있어요.","https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185/","/library/biomarkers/","ApuDa 바이오마커 안내 보기","AMP·CAP 합의 지침"],
+ "RPT-006":["염기서열 읽기 깊이","특정 DNA 위치가 검사 기록에서 몇 번 읽혔는지를 나타내요. 같은 검사 안에서도 구간마다 다를 수 있고, 읽은 횟수 하나만으로 검사 전체의 정확도를 판단하지는 않아요.","https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185/","/library/biomarkers/","ApuDa 바이오마커 안내 보기","AMP·CAP 합의 지침"],
+ "RPT-007":["분석 범위 충족률","검사 대상으로 정한 DNA 구간 중, 필요한 읽기 기준을 충족한 범위가 얼마나 되는지 나타내는 표현이에요. 특정 위치를 몇 번 읽었는지 나타내는 읽기 깊이와는 구분해요.","https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185/","/library/biomarkers/","ApuDa 바이오마커 안내 보기","AMP·CAP 합의 지침"],
+ "RPT-008":["검체량 부족(QNS)","검사에 필요한 만큼의 조직, 혈액 또는 분석할 DNA가 확보되지 않았다는 뜻이에요. 결과를 낼 수 없거나 일부 항목만 나올 수 있고, 변이가 미검출됐다는 의미는 아니에요.","https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment","/library/faq/lung/stage-pathology/#q70","폐암 FAQ 예시: 미검출과 판정 불가","미국 국립암연구소(NCI)"],
+ "RPT-009":["유전자검사 판정 불가","검사에서 해당 항목이 검출인지 미검출인지 결론 내리지 못했다는 뜻이에요. 결과지에 적힌 원인과 해당 항목을 확인하고, 추가 검사가 필요한지 의료진에게 물어보세요.","https://pmc.ncbi.nlm.nih.gov/articles/PMC12591311/","/library/faq/lung/stage-pathology/#q70","폐암 FAQ 예시: 미검출과 판정 불가","ctDNA 원연구"],
+ "RPT-010":["의미 불확실 클론성 조혈(CHIP)","혈액세포를 만드는 줄기세포에 생긴 변이를 가진 세포들이 늘어난 상태를 말해요. CHIP 자체는 혈액암 진단이 아니에요. 혈액에서 검출된 변이가 고형암에서 나왔다고 바로 단정할 수 없는 이유 중 하나예요.","https://www.cancer.gov/publications/dictionaries/genetics-dictionary/def/chip","/library/biomarkers/","ApuDa 바이오마커 안내 보기","미국 국립암연구소(NCI)"],
+ "RPT-011":["종양·정상 검체 쌍 검사","같은 사람의 종양 검체와 비종양 검체를 비교해, 종양에서 생긴 변화와 원래 갖고 있던 변화의 구분에 도움을 주는 검사예요. 유전성 결과는 검사 목적과 확인 절차를 함께 봐야 해요.","https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment","/library/biomarkers/","ApuDa 바이오마커 안내 보기","미국 국립암연구소(NCI)"],
+ "RPT-012":["RNA 기반 차세대염기서열분석","유전정보를 옮기는 RNA를 분석하는 검사예요. 검사 종류에 따라 두 유전자가 이어진 융합이나, 특정 구간이 빠지는 변화가 RNA에 어떻게 나타나는지 확인하는 데 쓰여요.","https://www.cap.org/wp-content/uploads/documents/Molecular-PT-Recommendations_2026.pdf?download=true#page=10","/library/biomarkers/","ApuDa 바이오마커 안내 보기","미국병리학회(CAP)"],
+
+ "CRC-001":["불일치 복구 기능 보존(pMMR)","종양의 DNA 불일치 복구 기능이 보존된 것으로 평가한 결과예요. 조직 염색에서는 보통 검사한 복구 단백질의 발현이 유지된 것으로 보고해요. 이 결과 하나가 모든 유전성 암 가능성을 배제하는 것은 아니에요.","https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/","/library/faq/colorectal/stage-pathology/#q70","대장암 검사 결과지 읽기 (FAQ 70번)","미국병리학회(CAP)"],
+ "CRC-002":["현미부수체 안정형(MSS)","종양 DNA의 짧은 반복 구간을 검사했을 때, 그 검사 기준에서 불안정성으로 분류되지 않았다는 뜻이에요. 조직의 복구 단백질을 염색해 보는 pMMR 검사와는 확인하는 대상이 달라요.","https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/","/library/faq/colorectal/stage-pathology/#q70","대장암 검사 결과지 읽기 (FAQ 70번)","미국병리학회(CAP)"],
+ "CRC-003":["저빈도 현미부수체 불안정성(MSI-L)","검사한 짧은 DNA 반복 구간 중 제한적으로 변화가 보여, 해당 검사에서 낮은 수준으로 분류한 결과예요. 높은 수준의 불안정성(MSI-H)과는 같은 분류가 아니에요.","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","/library/faq/colorectal/stage-pathology/#q70","대장암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소(NCI)"],
+ "CRC-004":["불일치 복구 단백질 면역조직화학검사(MMR IHC)","암 조직에 염색을 해 MLH1, PMS2, MSH2, MSH6 같은 DNA 복구 단백질이 유지됐는지 살피는 검사예요. 단백질 염색 결과는 해당 유전자의 변이를 직접 읽는 검사 결과와 구별해요.","https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/","/library/faq/colorectal/stage-pathology/#q6","대장암 MSI와 MMR의 차이 (FAQ 6번)","미국병리학회(CAP)"],
+ "CRC-005":["현미부수체 불안정성 PCR 검사(MSI-PCR)","종양 DNA의 짧은 반복 구간을 PCR로 분석해 길이 변화를 살피는 검사예요. 암 조직에서 복구 단백질을 염색하는 MMR IHC와는 다른 방법이에요.","https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/","/library/faq/colorectal/stage-pathology/#q6","대장암 MSI와 MMR의 차이 (FAQ 6번)","미국병리학회(CAP)"],
+ "CRC-006":["MLH1·PMS2 단백질 소실","암 조직의 염색에서 두 복구 단백질의 발현이 보이지 않는 패턴이에요. MLH1이 작동하지 않는 이유는 여러 가지라, 이 결과만으로 린치 증후군을 확정하지 않아요.","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","/library/faq/colorectal/stage-pathology/#q8","대장암 MSI·MMR 및 유전자 검사 (FAQ 8번)","미국 국립암연구소(NCI)"],
+ "CRC-007":["MSH2·MSH6 단백질 소실","암 조직의 염색에서 MSH2와 MSH6 두 단백질의 발현이 보이지 않는 패턴이에요. 의료진은 검사 결과와 개인·가족력을 살펴 유전 상담과 추가 검사 필요성을 판단해요.","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","/library/faq/colorectal/stage-pathology/#q8","대장암 MSI·MMR 및 유전자 검사 (FAQ 8번)","미국 국립암연구소(NCI)"],
+ "CRC-008":["PMS2 단독 소실","불일치 복구 단백질 염색에서 다른 표지와 달리 PMS2 발현만 보이지 않는 결과예요. PMS2 유전자에 가족에게서 물려받은 변이가 있다는 확정 결과는 아니에요.","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","/library/faq/colorectal/stage-pathology/#q8","대장암 MSI·MMR 및 유전자 검사 (FAQ 8번)","미국 국립암연구소(NCI)"],
+ "CRC-009":["MSH6 단독 소실","불일치 복구 단백질 염색에서 MSH6 발현만 보이지 않는 결과예요. 유전성 여부는 이 글자만으로 정하지 않고, 검체와 검사 결과를 의료진이 함께 평가해요.","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","/library/faq/colorectal/stage-pathology/#q8","대장암 MSI·MMR 및 유전자 검사 (FAQ 8번)","미국 국립암연구소(NCI)"],
+ "CRC-010":["MLH1 프로모터 메틸화","MLH1 유전자의 작동을 조절하는 부위에 화학적인 표시가 붙은 상태예요. 종양에서 MLH1 단백질이 줄어드는 원인 중 하나로, 유전자 글자가 바뀐 것과 같은 뜻은 아니에요.","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","/library/faq/colorectal/stage-pathology/#q8","대장암 MSI·MMR 및 유전자 검사 (FAQ 8번)","미국 국립암연구소(NCI)"],
+ "CRC-011":["린치 증후군(Lynch syndrome)","DNA 복구 관련 유전자의 병적 변이 등으로 대장암·자궁내막암 등 일부 암의 위험이 높아지는 유전성 질환이에요. 종양이 MSI-H이거나 dMMR이라고 해서 곧바로 린치 증후군으로 진단하지 않아요.","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","/library/faq/colorectal/stage-pathology/#q8","대장암 MSI·MMR 및 유전자 검사 (FAQ 8번)","미국 국립암연구소(NCI)"],
+ "CRC-012":["RAS 야생형","대장암 검사에서 보통 검사 범위 내 KRAS와 NRAS의 특정 변이가 확인되지 않았다는 뜻이에요. 검사하지 않은 부위나 다른 유전자까지 모두 정상이라는 뜻은 아니에요.","https://training.seer.cancer.gov/colorectal/cancer-evaluation/genomic-testing.html","/library/faq/colorectal/stage-pathology/#q70","대장암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소(NCI)"],
+
+ "LNG-001":["암 성장에 관여하는 드라이버 변이","암세포의 성장이나 생존을 이끄는 유전자 변화를 말해요. 검사에서 찾은 모든 변이가 드라이버인 것은 아니고, 드라이버가 있다고 표적치료가 항상 가능한 것도 아니에요.","driver-mutation","/library/faq/lung/stage-pathology/#q8","폐암 유전자 검사와 PD-L1 검사 (FAQ 8번)","미국 국립암연구소"],
+ "LNG-002":["EGFR 엑손 19 결실","EGFR 유전자의 엑손 19라는 구간에서 일부가 빠진 변화예요. 엑손 20 삽입이나 L858R과는 다른 검사 결과이므로, 결과지에 적힌 세부 이름을 확인해요.","https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-003":["EGFR L858R","EGFR 단백질의 858번째 자리가 류신(L)에서 아르기닌(R)으로 바뀌는 변이예요. 엑손 21에서 생기며, 다른 EGFR 변이를 모두 뜻하는 표기는 아니에요.","https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-004":["EGFR 엑손 20 삽입","EGFR 유전자의 엑손 20 구간에 유전정보가 더해진 변화예요. 같은 엑손 20에 있을 수 있는 T790M과는 다르고, 엑손 19 결실과도 구별해요.","https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-005":["EGFR T790M","EGFR 단백질의 790번째 자리가 트레오닌(T)에서 메티오닌(M)으로 바뀌는 변이예요. 일부 EGFR 표적치료 후 내성과 관련해 발견되기도 하지만, 검사 시점과 치료 이력을 같이 봐야 해요.","https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-006":["ROS1 유전자 융합","ROS1 유전자의 일부가 다른 유전자와 이어진 변화예요. 결과지에 ‘ROS1 재배열’이나 융합에 함께 관여한 유전자의 이름이 적힐 수 있어요.","https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-007":["RET 유전자 융합","RET 유전자의 일부가 다른 유전자와 이어진 변화예요. 유전자 글자 하나가 바뀐 RET 점변이와는 같은 결과가 아니에요.","https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-008":["MET 엑손 14 건너뛰기","유전정보가 RNA로 정리되는 과정에서 MET의 엑손 14 구간이 빠지는 변화예요. MET 유전자 사본 수가 늘어난 ‘MET 증폭’과는 다른 결과예요.","https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-009":["KRAS G12C","KRAS 단백질의 12번째 자리가 글리신(G)에서 시스테인(C)으로 바뀌는 변이예요. 같은 12번째 자리가 바뀌더라도 G12D와는 다른 결과예요.","https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-010":["BRAF V600E","BRAF 단백질의 600번째 자리가 발린(V)에서 글루탐산(E)으로 바뀌는 변이예요. 모든 BRAF 변이가 V600E인 것은 아니고, 의미는 암종과 함께 살펴요.","https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-011":["NTRK 유전자 융합","NTRK1·NTRK2·NTRK3 중 한 유전자의 일부가 다른 유전자와 이어진 변화예요. NTRK 유전자에 다른 종류의 변화가 있다는 말만으로 융합이라고 할 수 없어요.","https://www.cancer.gov/about-cancer/treatment/types/agnostic-cancer-therapies-hp-pdq","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","미국 국립암연구소"],
+ "LNG-012":["EML4–ALK 유전자 융합","EML4와 ALK라는 두 유전자의 일부가 이어진 변화예요. ALK 융합의 한 종류로, ALK와 이어지는 유전자가 항상 EML4인 것은 아니에요.","https://pubmed.ncbi.nlm.nih.gov/17625570/","/library/faq/lung/stage-pathology/#q70","폐암 검사 결과지 읽기 (FAQ 70번)","Nature 원연구"],
+
+ "BR-001":["에스트로겐 수용체(ER)","에스트로겐이라는 호르몬의 신호를 받아들이는 단백질이에요. 유방암 조직에서 ER이 있는 세포를 확인해 암의 특징과 치료를 검토하는 데 참고해요.","https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests","/library/faq/?cancer=breast#q62","병리보고서에서 확인하는 항목 (유방암 FAQ)","미국 국립암연구소","영문"],
+ "BR-002":["프로게스테론 수용체(PR)","프로게스테론이라는 호르몬의 신호를 받아들이는 단백질이에요. 유방암 결과지에서 ER과 함께 살펴보는 경우가 많아요. 치료 반응에서 PR이라고 적으면 ‘부분반응’을 뜻할 수 있어요.","https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests","/library/faq/?cancer=breast#q62","병리보고서에서 확인하는 항목 (유방암 FAQ)","미국 국립암연구소","영문"],
+ "BR-003":["호르몬 수용체 양성 유방암(HR+)","유방암 조직에서 ER이나 PR 중 적어도 하나가 양성이라는 뜻이에요. HER2 결과는 별도로 살피고, 치료는 검사 결과와 다른 진료 정보를 함께 보고 결정해요.","https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests","/library/faq/?cancer=breast#q62","병리보고서에서 확인하는 항목 (유방암 FAQ)","미국 국립암연구소","영문"],
+ "BR-004":["ER 저양성","유방암 조직검사에서 ER이 양성이지만 염색되는 암세포의 비율이 낮을 때 쓰는 보고 표현이에요. ER 음성과 같지 않지만, 치료 의미를 다른 ER 양성 결과와 똑같다고 단정하지 않아요.","https://www.cap.org/cap-guidelines/estrogen-and-progesterone-receptor-testing-in-breast-cancer-guideline-update/","/library/faq/breast/stage-pathology/#q70","유방암 검사 결과지 읽기 (유방암 FAQ 70번)","미국 병리학회(CAP)","영문"],
+ "BR-005":["HER2 면역조직화학검사(HER2 IHC)","암세포 표면에 있는 HER2 단백질이 얼마나, 어떤 형태로 염색되는지 보는 조직검사예요. 0, 1+, 2+, 3+ 같은 점수로 보고할 수 있어요. 이는 암의 병기 숫자가 아니에요.","https://www.cap.org/cap-guidelines/her2-testing-in-breast-cancer-2023-guideline-update/","/library/faq/breast/stage-pathology/#q70","유방암 검사 결과지 읽기 (유방암 FAQ 70번)","미국 병리학회(CAP)","영문"],
+ "BR-006":["HER2 IHC 2+","유방암의 HER2 단백질 염색검사에서 양성 여부를 추가로 확인해야 하는 점수예요. 보통 ISH로 HER2 유전자 증폭 여부를 함께 살피므로, 2+만으로 HER2 양성이라고 해석하지 않아요.","https://www.cap.org/cap-guidelines/her2-testing-in-breast-cancer-2023-guideline-update/","/library/faq/breast/stage-pathology/#q70","유방암 검사 결과지 읽기 (유방암 FAQ 70번)","미국 병리학회(CAP)","영문"],
+ "BR-007":["HER2 제자리부합검사(HER2 ISH)","조직 안에서 HER2 유전자가 얼마나 늘어나 있는지 살펴보는 검사예요. HER2 단백질을 보는 IHC와는 평가 대상이 달라요. FISH는 ISH의 한 방식이에요.","https://www.cap.org/cap-guidelines/her2-testing-in-breast-cancer-2023-guideline-update/","/library/faq/breast/stage-pathology/#q70","유방암 검사 결과지 읽기 (유방암 FAQ 70번)","미국 병리학회(CAP)","영문"],
+ "BR-008":["HER2 양성 유방암","유방암 조직에서 HER2 단백질이 많이 발현되거나 HER2 유전자 증폭이 확인되어, 검사 기준에 따라 양성으로 판정된 경우를 말해요. HER2 저발현이라는 표현과는 달라요.","https://www.cap.org/cap-guidelines/her2-testing-in-breast-cancer-2023-guideline-update/","/library/faq/?cancer=breast#q6","HER2 양성과 저발현의 차이 (유방암 FAQ)","미국 병리학회(CAP)","영문"],
+ "BR-009":["HER2 저발현(HER2-low)","유방암에서 일부 연구나 치료 문서가 IHC 1+ 또는 IHC 2+이면서 ISH 음성인 결과를 묶어 부르는 표현이에요. 기존 검사 기준에서 HER2 양성이라는 뜻이 아니며, 이 표기만으로 특정 치료를 받을 수 있는지 알 수 없어요.","https://www.accessdata.fda.gov/cdrh_docs/pdf/P990081S055C.pdf","/library/faq/?cancer=breast#q6","HER2 양성과 저발현의 차이 (유방암 FAQ)","미국 식품의약국(FDA)","영문 PDF"],
+ "BR-010":["HER2 초저발현(HER2-ultralow)","일부 유방암 연구와 치료 문서에서 HER2 IHC 점수는 0이지만 암세포 막에 염색이 보이는 경우를 가리키는 표현이에요. IHC 0이 모두 초저발현이라는 뜻은 아니에요.","https://www.accessdata.fda.gov/cdrh_docs/pdf/P990081S055C.pdf","/library/faq/?cancer=breast#q6","HER2 양성과 저발현의 차이 (관련 유방암 FAQ)","미국 식품의약국(FDA)","영문 PDF"],
+ "BR-011":["루미날 A형 유방암","유방암 세포에서 여러 유전자가 얼마나 작동하는지 본 결과로 나누는 분자 아형 중 하나예요. 진료에서는 ER·PR·HER2 같은 검사로 비슷한 유형을 추정해 부르기도 하지만, 추정 분류와 유전자 발현으로 정한 아형은 항상 같지는 않아요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/luminal-a-breast-cancer","/library/first30/books/01","유방암 진단 첫 30일 (유방암 전체)","미국 국립암연구소","영문"],
+ "BR-012":["루미날 B형 유방암","유전자 발현으로 나누는 유방암 분자 아형 중 하나로, 루미날 A형과 비교해 세포 증식과 관련된 유전자 활동이 더 높은 경향이 있어요. 개인의 아형이나 예후를 Ki-67 한 가지로 정하지 않아요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/luminal-b-breast-cancer","/library/first30/books/01","유방암 진단 첫 30일 (유방암 전체)","미국 국립암연구소","영문"],
+ "MST-001":["국제 병기 분류(ISS)","다발골수종에서 혈액의 베타2 미세글로불린과 알부민을 함께 보고 병기를 나누는 체계예요. 고형암이 얼마나 퍼졌는지 나타내는 병기와는 의미가 달라요.","https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq","/library/faq/?cancer=myeloma#q28","ISS와 개정 병기 분류 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MST-002":["개정 국제 병기 분류(R-ISS)","기존 ISS에 혈액의 LDH와 일부 염색체 변화 정보를 추가한 다발골수종 병기 분류예요. 어떤 검사 한 가지가 아니라 결과를 조합해 분류해요.","https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq","/library/faq/?cancer=myeloma#q28","R-ISS와 R2-ISS (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MST-003":["2차 개정 국제 병기 분류(R2-ISS)","기존 병기 체계를 다시 보완한 다발골수종 분류예요. 1q 증가를 포함해 여러 검사 소견에 서로 다른 비중을 두고 나눠요. R-ISS와는 구분하는 방식이 달라요.","https://repository.icr.ac.uk/items/7ba7286a-ba7f-42f8-aa48-5b17750a55ef","/library/faq/?cancer=myeloma#q28","R-ISS와 R2-ISS (다발골수종 FAQ)","유럽골수종네트워크(EMN) 원저","영문"],
+ "MST-004":["베타2 미세글로불린(β2M)","혈액검사로 측정할 수 있는 단백질이에요. 다발골수종 병기 분류에 쓰이지만 신장 기능 등에도 영향을 받으므로, 이 수치 하나만으로 병기나 치료 반응을 알 수 없어요.","https://medlineplus.gov/lab-tests/beta-2-microglobulin-b2m-tumor-marker-test/","/library/faq/?cancer=myeloma#q29","베타2 미세글로불린 수치의 의미 (다발골수종 FAQ)","미국 국립의학도서관 MedlinePlus","영문"],
+ "MST-005":["젖산탈수소효소(LDH)","여러 조직의 세포에 있는 효소예요. 혈액의 LDH가 높아지는 이유는 다양하며, 다발골수종에서는 다른 검사와 함께 병기 분류를 돕는 항목으로 쓰여요.","https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-test/","/library/faq/?cancer=myeloma#q30","LDH 결과의 의미 (다발골수종 FAQ)","미국 국립의학도서관 MedlinePlus","영문"],
+ "MST-006":["17번 염색체 짧은 팔 결실(del17p)","염색체 검사에서 17번 염색체의 짧은 팔 일부가 없어졌다는 뜻이에요. 다발골수종의 위험도를 살필 때 참고하는 소견이며, TP53 유전자에 변이가 있다는 말과 완전히 같은 뜻은 아니에요.","https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq","/library/faq/?cancer=myeloma#q26","FISH에서 보는 염색체 변화 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MST-007":["4번·14번 염색체 전좌[t(4;14)]","4번과 14번 염색체 사이에 일부 유전물질의 위치가 바뀌었다는 뜻이에요. 다발골수종의 염색체 검사에서 볼 수 있는 소견으로, 다른 검사와 함께 해석해요.","https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq","/library/faq/?cancer=myeloma#q26","FISH에서 보는 염색체 변화 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MST-008":["14번·16번 염색체 전좌[t(14;16)]","14번과 16번 염색체 사이에 일부 유전물질의 위치가 바뀌었다는 뜻이에요. 다발골수종 검사 결과에서 볼 수 있으며, 비슷하게 적힌 t(4;14)와는 다른 변화예요.","https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq","/library/faq/?cancer=myeloma#q26","FISH에서 보는 염색체 변화 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MST-009":["1번 염색체 긴 팔 증가(1q+)","1번 염색체의 긴 팔 일부가 일반적인 경우보다 더 많은 복제본으로 있다는 뜻이에요. 검사실에서 'gain'과 'amplification'을 구분해 표시하는 경우에는 보고서의 원래 표기를 확인하세요.","https://repository.icr.ac.uk/items/7ba7286a-ba7f-42f8-aa48-5b17750a55ef","/library/faq/?cancer=myeloma#q26","FISH에서 보는 염색체 변화 (다발골수종 FAQ)","유럽골수종네트워크(EMN) 원저","영문"],
+ "MST-010":["매우 좋은 부분반응(VGPR)","다발골수종 치료 뒤 M단백 등이 정해진 기준에 맞게 많이 줄어든 반응 단계예요. 부분반응보다 깊은 반응이지만 완전반응이나 완치를 뜻하지는 않아요.","https://www.myeloma.org/resource-library/international-myeloma-working-group-imwg-uniform-response-criteria-multiple","/library/faq/?cancer=myeloma#q65","부분반응과 완전반응의 차이 (관련 자료) (다발골수종 FAQ)","국제골수종연구그룹(IMWG)","영문"],
+ "MST-011":["엄격한 완전반응(sCR)","다발골수종에서 완전반응에 해당하면서 유리경쇄 비율과 골수 검사에서 추가 기준도 충족한 상태를 말해요. MRD 음성이나 완치와 같은 말은 아니에요.","https://www.myeloma.org/resource-library/international-myeloma-working-group-imwg-uniform-response-criteria-multiple","/library/faq/?cancer=myeloma#q65","부분반응과 완전반응의 차이 (관련 자료) (다발골수종 FAQ)","국제골수종연구그룹(IMWG)","영문"],
+ "MST-012":["측정가능 잔존질환 음성(MRD 음성)","치료 뒤 아주 민감한 검사에서도 검사한 검체에서 남은 골수종 세포가 검출되지 않았다는 뜻이에요. 검사 방법, 민감도와 채취한 부위에 따라 의미가 달라질 수 있으며, 몸 전체에 암세포가 전혀 없다는 증명은 아니에요.","https://www.myeloma.org/resource-library/international-myeloma-working-group-consensus-criteria-response-minimal-residual","/library/faq/?cancer=myeloma#q67","MRD 음성과 다른 검사 결과의 관계 (다발골수종 FAQ)","국제골수종연구그룹(IMWG)","영문"],
+ "MYE-001":["형질세포","면역세포인 B세포가 자라 만들어지는 세포로, 우리 몸을 보호하는 항체를 만들어요. 다발골수종은 비정상적인 형질세포가 늘어나는 질환이에요. 형질세포가 보인다는 사실만으로 다발골수종을 뜻하지는 않아요.","plasma-cell","/library/faq/?cancer=myeloma#q21","골수의 형질세포 비율이란 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MYE-002":["M단백","한 종류의 형질세포 집단에서 만들어지는 단백질이에요. 항체 전체 또는 항체의 일부로 검출될 수 있어요. 다발골수종뿐 아니라 MGUS 등에서도 보일 수 있어서 검출만으로 암을 진단하지 않아요.","m-protein","/library/faq/?cancer=myeloma#q22","M단백이란 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MYE-003":["M 스파이크","단백전기영동 검사 그래프에서 M단백이 모여 뾰족하게 보이는 부분을 말해요. 이 모양이나 수치는 다른 검사 결과와 함께 봐야 하고, 뚜렷한 봉우리가 없다고 해서 모든 관련 질환이 배제되는 것도 아니에요.","https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma","/library/faq/?cancer=myeloma#q23","단백전기영동과 면역고정 차이 (다발골수종 FAQ)","국제골수종연구그룹(IMWG)","영문"],
+ "MYE-004":["혈청 단백전기영동(SPEP)","혈액의 액체 부분인 혈청에 들어 있는 단백질을 여러 무리로 나눠 보는 검사예요. M단백이 의심되는 모양이 있는지 보고, 필요하면 면역고정이나 유리경쇄 검사와 함께 확인해요.","https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma","/library/faq/?cancer=myeloma#q23","단백전기영동과 면역고정 차이 (다발골수종 FAQ)","국제골수종연구그룹(IMWG)","영문"],
+ "MYE-005":["면역고정 전기영동(IFE)","혈액이나 소변에 있는 단클론성 단백질의 유형을 확인하는 데 쓰는 검사예요. 어떤 종류인지 보는 데 도움이 되며, M단백 양과 다른 검사 결과는 별도로 함께 확인해요.","https://medlineplus.gov/lab-tests/immunofixation-ife-blood-test/","/library/faq/?cancer=myeloma#q23","단백전기영동과 면역고정 차이 (다발골수종 FAQ)","미국 국립의학도서관 MedlinePlus","영문"],
+ "MYE-006":["혈청 유리경쇄(sFLC)","항체에는 경쇄라는 작은 단백질 부분이 있어요. 그중 항체에 붙지 않고 혈액에 떠 있는 것이 유리경쇄예요. 검사에서는 카파와 람다를 나눠 재고, 두 종류의 비율도 살펴요.","https://medlineplus.gov/lab-tests/free-light-chains/","/library/faq/?cancer=myeloma#q24","유리경쇄와 카파·람다 비율 (다발골수종 FAQ)","미국 국립의학도서관 MedlinePlus","영문"],
+ "MYE-007":["유리경쇄 비율(FLC ratio)","검사 결과에서 두 종류의 유리경쇄 양을 비교한 비율이에요. 일반 결과지의 카파/람다 비율과 골수종 기준에서 말하는 관련/비관련 경쇄 비율은 방향이 같지 않을 수 있어요. 신장 기능과 검사 방법도 함께 확인해요.","https://medlineplus.gov/lab-tests/free-light-chains/","/library/faq/?cancer=myeloma#q24","유리경쇄와 카파·람다 비율 (다발골수종 FAQ)","미국 국립의학도서관 MedlinePlus","영문"],
+ "MYE-008":["의의불명 단클론감마글로불린병증(MGUS)","단클론성 단백질이 검출되지만, 다발골수종 등 관련 질환의 진단 기준에는 해당하지 않는 상태예요. MGUS는 다발골수종과 같은 말이 아니에요. 필요한 추적 여부와 간격은 진료팀이 판단해요.","mgus","/library/faq/?cancer=myeloma#q2","MGUS와 무증상 골수종 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MYE-009":["무증상 다발골수종(SMM)","형질세포나 M단백의 양이 일정 기준에 해당하지만, 관련 장기 손상이나 활동성 골수종을 가리키는 기준이 없는 상태예요. ‘증상이 없다’는 말만으로 이 상태를 정하지는 않아요.","smoldering-myeloma","/library/faq/?cancer=myeloma#q2","MGUS와 무증상 골수종 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MYE-010":["CRAB 기준","다발골수종에서 관련 장기 손상이 있는지 살피는 네 가지 항목이에요. 혈중 칼슘 상승, 신장 기능 저하, 빈혈, 뼈 병변을 뜻해요. 같은 이상이 다른 원인으로도 생길 수 있어 원인을 함께 확인해야 해요.","https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma","/library/faq/?cancer=myeloma#q4","CRAB과 SLiM 기준 (다발골수종 FAQ)","국제골수종연구그룹(IMWG)","영문"],
+ "MYE-011":["SLiM-CRAB 기준","다발골수종을 진단할 때 관련 장기 손상(CRAB)뿐 아니라 골수의 형질세포, 유리경쇄 비율, MRI 소견에서 정해진 기준에 해당하는지도 함께 보는 틀이에요. 결과 하나를 이 목록에 끼워 맞춰 스스로 진단하는 기준은 아니에요.","https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma","/library/faq/?cancer=myeloma#q4","CRAB과 SLiM 기준 (다발골수종 FAQ)","국제골수종연구그룹(IMWG)","영문"],
+ "MYE-012":["용해성 뼈 병변","뼈 일부가 소실된 것처럼 보이는 영상 소견이에요. 다발골수종에서 확인될 수 있지만, 이 소견만으로 원인을 알 수는 없어요.","lytic-lesion","/library/faq/?cancer=myeloma#q32","뼈 병변을 보는 검사 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MYE-013":["벤스존스 단백","소변에서 발견되는 단클론성 유리경쇄를 가리키는 말이에요. 골수종 관련 검사에서 확인할 수 있지만 단백질이 보였다는 사실만으로 다발골수종을 뜻하지는 않아요.","bence-jones-protein","/library/faq/?cancer=myeloma#q24","유리경쇄와 카파·람다 비율 (관련 자료) (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MYE-014":["형질세포종","비정상적인 형질세포가 뼈나 다른 조직에서 덩어리를 만든 상태예요. 한 곳에만 있는 경우와 다발골수종에 동반된 경우가 있어 다른 검사와 영상 결과를 함께 확인해요.","plasmacytoma","/library/faq/?cancer=myeloma#q34","형질세포종과 다발골수종 차이 (다발골수종 FAQ)","미국 국립암연구소","영문"],
+ "MYE-015":["다발골수종","항체를 만드는 형질세포에서 시작하는 혈액암이에요. 골수검사, 혈액·소변검사, 영상 결과 등을 종합해 진단해요. M단백이 검출되거나 뼈 통증이 있다는 사실만으로 확정하지 않아요.","multiple-myeloma","/library/first30/books/24","다발골수종 진단 첫 30일","미국 국립암연구소","영문"],
+ "ALL-001":["B세포 급성림프모구백혈병(B-ALL)","B림프구가 될 미성숙 세포에서 시작하는 급성림프모구백혈병이에요. 혈액이나 골수의 세포 표지와 유전자 검사 등을 함께 확인해 정확한 아형을 구분해요.","https://www.cancer.gov/types/leukemia/hp/adult-all-treatment-pdq","/library/faq/?cancer=all#q2","B세포형과 T세포형의 차이 (ALL FAQ)"],
+ "ALL-002":["T세포 급성림프모구백혈병(T-ALL)","T림프구가 될 미성숙 세포에서 시작하는 급성림프모구백혈병이에요. B세포형과는 암세포가 속한 계열이 달라요. 조직이나 혈액·골수 검사에서 세포의 특징을 확인해 구분해요.","https://www.cancer.gov/types/leukemia/hp/adult-all-treatment-pdq","/library/faq/?cancer=all#q2","B세포형과 T세포형의 차이 (ALL FAQ)"],
+ "ALL-003":["필라델피아 염색체 양성 ALL(Ph+ ALL)","급성림프모구백혈병 가운데 BCR::ABL1 융합 유전자가 확인되는 유형이에요. 같은 유전자 변화가 CML에서도 보일 수 있어 병의 종류는 다른 검사와 병력을 함께 보고 구분해요.","https://www.cancer.gov/types/leukemia/hp/adult-all-treatment-pdq","/library/faq/?cancer=all#q3","필라델피아 염색체와 BCR::ABL1 (ALL FAQ)"],
+ "ALL-004":["필라델피아 염색체 유사형 ALL(Ph-like ALL)","필라델피아 양성 ALL과 비슷한 유전자 활동 양상을 보이지만, BCR::ABL1 융합은 없는 B세포 급성림프모구백혈병의 한 유형이에요. 비슷하다는 이름이 같은 진단이나 같은 치료를 뜻하지는 않아요.","https://www.cancer.gov/types/leukemia/hp/child-all-treatment-pdq","/library/faq/?cancer=all#q26","Ph-like ALL이란 (ALL FAQ)"],
+ "ALL-005":["림프모구","아직 성숙하지 않은 림프계 세포예요. 급성림프모구백혈병에서는 이 미성숙 세포가 비정상적으로 늘어나요. 림프모구라는 용어 하나만으로 백혈병이라고 판단하지 않아요.","lymphoblast","/library/faq/?cancer=all#q2","혈액세포 계열을 구분하는 검사 (ALL FAQ)"],
+ "ALL-006":["유세포분석","세포가 가진 표지나 특성을 하나씩 읽어 여러 종류의 세포를 구분하는 검사법이에요. 백혈병의 세포 계열이나 치료 뒤 남아 있는 비정상 세포를 평가할 때 쓰일 수 있어요.","flow-cytometry","/library/faq/?cancer=all#q23","유세포분석과 표지자 검사 (ALL FAQ)"],
+ "ALL-007":["요추천자","허리 아래쪽에서 뇌척수액에 접근하는 의료 처치예요. 뇌척수액을 채취해 검사하거나, 필요한 경우 그 공간에 약을 투여할 때 쓰여요. 골수검사와는 다른 처치예요.","lumbar-puncture","/library/faq/?cancer=all#q5","허리에서 뇌척수액을 검사하는 이유 (ALL FAQ)"],
+ "ALL-008":["뇌척수액(CSF)","뇌와 척수를 둘러싸 보호하는 액체예요. 필요하면 의료진이 이 액체에 백혈병 세포 등이 있는지 검사해요. 혈구 생성을 돕는 집락자극인자도 CSF로 줄여 쓸 수 있어 맥락을 확인해야 해요.","cerebrospinal-fluid","/library/faq/?cancer=all#q5","뇌척수액을 검사하는 이유 (ALL FAQ)"],
+ "ALL-009":["척수강 내 항암치료","뇌척수액이 있는 공간에 항암제를 투여하는 치료예요. 정맥으로 넣거나 먹는 항암제와 투여 경로가 달라요. 받을 이유와 일정은 진료팀에서 안내해요.","intrathecal-chemotherapy","/library/faq/?cancer=all#q7","중추신경계와 척수강 내 치료 (ALL FAQ)"],
+ "ALL-010":["중추신경계 예방치료","급성림프모구백혈병 세포가 뇌와 척수 주변에서 문제를 일으킬 위험을 낮추기 위한 치료를 말해요. 예방치료를 받는다고 해서 이미 중추신경계에 백혈병 세포가 확인됐다는 뜻은 아니에요.","https://www.cancer.gov/types/leukemia/hp/adult-all-treatment-pdq","/library/faq/?cancer=all#q7","중추신경계 예방치료 (ALL FAQ)"],
+ "ALL-011":["CD19","B세포 표면에 나타날 수 있는 표지예요. 급성림프모구백혈병에서 세포 계열을 구분하는 데 참고하고, 일부 치료가 이 표지를 표적으로 삼아요. CD19라는 결과만으로 암의 종류나 치료를 결정하지는 않아요.","https://www.cancer.gov/about-cancer/treatment/drugs/blinatumomab","/library/faq/?cancer=all#q23","유세포분석으로 확인하는 표지자 (ALL FAQ)"],
+ "ALL-012":["CD22","B세포 표면에 나타날 수 있는 표지 중 하나예요. B세포 급성림프모구백혈병에서 특징을 확인하는 데 참고하고, 일부 치료에서 표적으로 삼아요. CD19와 CD22는 서로 다른 단백질이에요.","https://www.cancer.gov/about-cancer/treatment/drugs/inotuzumabozogamicin","/library/faq/?cancer=all#q23","유세포분석으로 확인하는 표지자 (ALL FAQ)"],
+ "ALL-013":["집락자극인자(CSF)","골수가 혈액세포를 만들도록 돕는 신호 물질을 말해요. 호중구 생성을 돕는 G-CSF가 이 계열의 예예요. 뇌척수액의 약자 CSF와는 뜻이 달라요.","colony-stimulating-factor","/library/regimens/","항암요법별 관리 자료 (관련 자료)"],
+ "AML-001":["모세포","아직 성숙하지 않은 초기 혈액세포를 가리켜요. 골수나 혈액검사에서 모세포의 비율과 특징을 확인할 수 있어요. 그 비율 하나만으로 백혈병의 종류나 상태를 정하지는 않아요.","blast","/library/faq/?cancer=aml#q21","아세포 비율이란 (AML FAQ)","미국 국립암연구소","영문"],
+ "AML-002":["핵형 검사","세포의 염색체 수와 모양을 살피는 검사예요. 염색체의 일부가 바뀌거나 없어졌는지 등을 볼 수 있지만, 모든 작은 유전자 변이까지 대신 찾아주는 검사는 아니에요.","karyotype","/library/faq/?cancer=aml#q28","염색체 핵형검사와 NGS 차이 (AML FAQ)","미국 국립암연구소","영문"],
+ "AML-003":["ELN 유전학적 위험 분류","급성골수성백혈병에서 염색체와 유전자 검사 결과를 바탕으로 위험군을 나누는 틀이에요. 암이 얼마나 퍼졌는지를 말하는 병기와는 달라요. 사용한 기준과 치료 상황에 따라 의료진의 설명이 필요해요.","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","/library/faq/?cancer=aml#q29","AML의 유전학적 위험군 (AML FAQ)","유럽백혈병네트워크(ELN)","영문 PDF"],
+ "AML-004":["FLT3 유전자","혈액세포의 성장 신호에 관여하는 단백질을 만드는 유전자예요. AML에서는 FLT3의 변화가 있는지 검사할 수 있어요. 결과지에서 ITD인지 TKD인지처럼 변이 종류도 함께 확인해요.","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","/library/faq/?cancer=aml#q24","FLT3 변이를 확인하는 이유 (AML FAQ)","유럽백혈병네트워크(ELN)","영문 PDF"],
+ "AML-005":["FLT3 내부 직렬 중복(FLT3-ITD)","FLT3 유전자의 일부가 바로 이어서 반복된 형태의 변화예요. FLT3-TKD 변이와는 종류가 달라요. 이 검사 결과만으로 개인의 위험군이나 치료를 정하지 않아요.","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","/library/faq/?cancer=aml#q24","FLT3의 ITD와 TKD (AML FAQ)","유럽백혈병네트워크(ELN)","영문 PDF"],
+ "AML-006":["FLT3 티로신키나제 영역 변이(FLT3-TKD)","FLT3 단백질에서 신호를 전달하는 부위에 영향을 주는 유전자 변이를 가리켜요. 유전자 일부가 반복되는 FLT3-ITD와 구별해서 기록해요.","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","/library/faq/?cancer=aml#q24","FLT3의 ITD와 TKD (AML FAQ)","유럽백혈병네트워크(ELN)","영문 PDF"],
+ "AML-007":["NPM1 유전자","뉴클레오포스민이라는 단백질을 만드는 유전자예요. AML에서는 NPM1에 변화가 있는지 확인해 백혈병의 유형을 구분하는 데 참고해요. 치료 반응을 추적할 때도 의료진이 참고하는 경우가 있어요.","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","/library/faq/?cancer=aml#q4","AML에서 유전자검사를 하는 이유 (AML FAQ)","유럽백혈병네트워크(ELN)","영문 PDF"],
+ "AML-008":["CEBPA 유전자","혈액세포의 성숙에 관여하는 유전자예요. AML 진료에서는 CEBPA에 변이가 있는지뿐 아니라 변이가 어느 부분에 어떤 형태로 생겼는지도 함께 봐요.","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","/library/faq/?cancer=aml#q26","CEBPA 결과 읽기 (AML FAQ)","유럽백혈병네트워크(ELN)","영문 PDF"],
+ "AML-009":["핵심결합인자 급성골수성백혈병(CBF-AML)","특정 염색체 변화가 있는 AML의 한 범주예요. 결과지에 RUNX1::RUNX1T1 또는 CBFB::MYH11 같은 이름이 적힐 수 있어요. 정확한 아형과 위험군은 다른 검사와 함께 확인해요.","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","/library/faq/?cancer=aml#q28","AML의 염색체 검사와 NGS (AML FAQ)","유럽백혈병네트워크(ELN)","영문 PDF"],
+ "AML-010":["급성전골수구성백혈병(APL)","급성골수성백혈병(AML)의 한 아형이에요. 특징적인 유전자 변화가 있고, 초기 출혈 위험 때문에 신속한 전문 진료가 중요해요.","acute-promyelocytic-leukemia","/library/faq/?cancer=aml#q3","APL이 다른 AML과 다른 점 (AML FAQ)","미국 국립암연구소","영문"],
+ "AML-011":["PML::RARA 융합 유전자","PML과 RARA라는 유전자의 일부가 이어진 변화예요. 급성전골수구성백혈병(APL)의 진단을 확인할 때 중요한 표지자예요. 다른 결과와 함께 의료진이 해석해요.","https://www.cancer.gov/types/leukemia/hp/adult-aml-treatment-pdq","/library/faq/?cancer=aml#q32","APL과 PML::RARA (AML FAQ)","미국 국립암연구소","영문"],
+ "AML-012":["골수성 육종","골수계의 미성숙한 혈액세포가 골수 밖의 조직에서 덩어리를 이루는 질환이에요. 이름에 ‘육종’이 들어 있지만 연부조직육종과는 다른 질환이며, AML과 관련해 발견될 수 있어요.","myeloid-sarcoma","/library/faq/?cancer=aml","관련 AML 공통 FAQ (골수성 육종 전용 아님)","미국 국립암연구소","영문"],
+ "CML-001":["BCR::ABL1 융합 유전자","BCR과 ABL1이라는 두 유전자의 일부가 이어져 생기는 융합 유전자예요. CML 진단과 치료 반응 확인에 쓰이지만, 같은 융합이 다른 종류의 백혈병에서 발견되기도 해 검사 하나만으로 암종을 단정하지 않아요.","philadelphia-chromosome","/library/faq/?cancer=cml#q2","BCR::ABL1 유전자와 유전 여부 (CML FAQ)","미국 국립암연구소","영문"],
+ "CML-002":["필라델피아 염색체(Ph 염색체)","9번과 22번 염색체의 일부가 서로 자리를 바꿀 때 생기는 바뀐 22번 염색체를 말해요. 이 과정에서 BCR::ABL1 융합이 생길 수 있어요. ‘Ph 양성’은 검사에서 해당 변화가 확인됐다는 뜻으로 쓰여요.","philadelphia-chromosome","/library/faq/?cancer=cml#q26","염색체 검사와 정량 PCR 차이 (CML FAQ)","미국 국립암연구소","영문"],
+ "CML-003":["BCR::ABL1 정량 PCR 검사","혈액 등에 있는 BCR::ABL1의 유전자 메시지인 RNA 양을 측정해 CML 치료 반응을 추적하는 검사예요. 진단 때 확인한 융합 유형과 이전 검사 결과를 함께 참고해요.","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","/library/faq/?cancer=cml#q16","BCR::ABL1 정량 PCR 결과 (CML FAQ)","유럽백혈병네트워크(ELN)","영문"],
+ "CML-004":["국제척도(IS)","CML 추적검사에서 BCR::ABL1 수치를 공통 기준에 맞춰 보고하는 방식이에요. 결과지의 IS 퍼센트는 표준화한 비율이며, 전체 혈액세포 가운데 백혈병 세포가 차지하는 퍼센트와 같지 않아요.","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","/library/faq/?cancer=cml#q28","결과지의 국제척도(IS) (CML FAQ)","유럽백혈병네트워크(ELN)","영문"],
+ "CML-005":["주요 분자반응(MMR)","CML 치료 뒤 BCR::ABL1 값이 국제척도에서 정해진 수준 이하로 낮아진 상태를 말해요. 치료 반응을 설명하는 말이지 백혈병 세포가 완전히 없어졌다거나 약을 중단할 수 있다는 뜻은 아니에요.","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","/library/faq/?cancer=cml#q17","CML의 주요 분자반응 (CML FAQ)","유럽백혈병네트워크(ELN)","영문"],
+ "CML-006":["깊은 분자반응(DMR)","CML 치료 뒤 BCR::ABL1 값이 매우 낮아진 상태로, MR4 또는 그보다 깊은 분자반응을 말해요. 낮은 값이 검출되는 경우에도 이 범주에 들 수 있어요.","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","/library/faq/?cancer=cml#q31","MMR과 깊은 분자반응의 차이 (CML FAQ)","유럽백혈병네트워크(ELN)","영문"],
+ "CML-007":["분자반응 MR4","CML에서 BCR::ABL1이 아주 낮은 수준에 도달했을 때 쓰는 깊은 분자반응 단계예요. 검출되지 않았을 때도 검사로 얼마나 작은 양까지 확인할 수 있었는지를 함께 봐요.","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","/library/faq/?cancer=cml#q31","깊은 분자반응과 MR4 (CML FAQ)","유럽백혈병네트워크(ELN)","영문"],
+ "CML-008":["분자반응 MR4.5","MR4보다 더 낮은 수준을 평가하는 깊은 분자반응 단계예요. 검사 민감도가 충분해야 구분할 수 있고, 이 한 가지 결과만으로 완치나 약 중단 여부를 판단할 수 없어요.","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","/library/faq/?cancer=cml#q31","깊은 분자반응과 검사 민감도 (CML FAQ)","유럽백혈병네트워크(ELN)","영문"],
+ "CML-009":["치료 없이 유지되는 관해(TFR)","치료팀과 상의해 CML 표적치료제를 중단한 뒤에도 약을 다시 시작하지 않은 상태에서 분자반응이 유지되는 것을 말해요. 약을 끊어도 된다는 뜻은 아니며, 중단이 결정된 뒤에도 정기적인 분자검사가 필요해요.","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","/library/faq/?cancer=cml#q82","약 중단 후 반응을 추적하는 경우 (CML FAQ)","유럽백혈병네트워크(ELN)","영문"],
+ "CML-010":["DNA 불일치 복구(MMR)","세포가 DNA를 복제할 때 잘못 짝지어진 부분 등을 찾아 고치는 과정이에요. 이 기능이 부족한 상태를 dMMR이라고 해요. CML의 ‘주요 분자반응’도 MMR로 줄여 쓰지만 뜻은 달라요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dmmr","/library/faq/?cancer=colorectal#q6","MSI와 불일치 복구 관련 FAQ (대장암 예시)","미국 국립암연구소","영문"],
+ "CML-011":["완전 세포유전학적 반응(CCyR)","CML 치료 뒤 염색체를 보는 검사에서 관찰한 세포에 필라델피아 염색체가 보이지 않는 상태예요. BCR::ABL1 RNA 양을 보는 분자반응 검사와는 검사 방법이 달라요.","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","/library/faq/?cancer=cml#q26","염색체 검사와 정량 PCR 차이 (CML FAQ)","유럽백혈병네트워크(ELN)","영문"],
+ "CML-012":["완전 혈액학적 반응(CHR)","CML 치료 뒤 혈구 수와 백혈병으로 인한 비장 비대 등이 정해진 기준에 맞게 회복된 상태예요. 혈구 수가 정상이어도 BCR::ABL1 분자검사를 함께 추적할 수 있어요.","https://www.cancer.gov/types/leukemia/hp/cml-treatment-pdq","/library/faq/?cancer=cml#q5","혈액학적 반응과 분자반응 차이 (CML FAQ)","미국 국립암연구소","영문"],
+ "ONCO-001":["급성골수성백혈병(AML)","골수에서 혈액세포가 만들어지는 과정에 생기는 백혈병이에요. 골수계의 미성숙한 세포가 늘어나면서 정상 혈액세포를 만드는 데 영향을 줄 수 있어요.","acute-myeloid-leukemia","/library/first30/books/25","급성골수성백혈병 첫 30일 안내"],
+ "ONCO-002":["급성림프모구백혈병(ALL)","림프구가 될 미성숙 세포가 골수와 혈액에 비정상적으로 늘어나는 급성 백혈병이에요. AML과는 암세포가 속한 혈액세포 계열이 달라요.","all","/library/first30/books/26","급성림프모구백혈병 첫 30일 안내"],
+ "ONCO-003":["만성골수성백혈병(CML)","혈액세포를 만드는 골수에서 시작하는 만성 백혈병이에요. 진단할 때 BCR::ABL1 유전자 융합이 있는지 확인하는 것이 중요해요.","cml","/library/first30/books/27","만성골수성백혈병 첫 30일 안내"],
+ "ONCO-004":["만성림프구성백혈병(CLL)","주로 B림프구라는 백혈구에서 시작하는 만성 백혈병이에요. 혈액과 골수 등을 살펴 진단하며, CML이나 ALL과는 다른 병이에요.","cll","/library/faq/","아프다 암종별 FAQ 목록 (CLL 전용 안내는 아님)"],
+ "ONCO-005":["비소세포폐암(NSCLC)","폐암을 크게 나눌 때 소세포폐암과 구별하는 이름이에요. 폐선암이나 편평상피폐암 등이 이 범주에 들어가며, 비소세포폐암이라는 이름만으로 자세한 유형을 알 수는 없어요.","non-small-cell-lung-cancer","/library/first30/books/02","폐암 첫 30일 안내 (폐암 전체)"],
+ "ONCO-006":["소세포폐암(SCLC)","암세포의 생김새와 특성으로 구분하는 폐암의 한 종류예요. 비소세포폐암과는 다른 분류이며, 이름만으로 병기나 치료 방법을 알 수는 없어요.","small-cell-lung-cancer","/library/first30/books/02","폐암 첫 30일 안내 (폐암 전체)"],
+ "ONCO-007":["삼중음성유방암(TNBC)","유방암의 한 유형이에요. 암세포 검사에서 에스트로겐 수용체(ER)와 프로게스테론 수용체(PR)가 음성이고 HER2도 음성으로 분류돼요. ‘삼중음성’은 암이 없다는 뜻이 아니에요.","tnbc","/library/first30/books/01","유방암 첫 30일 안내 (유방암 전체, TNBC 전용 아님)"],
+ "ONCO-008":["교모세포종(GBM)","뇌에 생길 수 있는 악성 신경교종의 한 종류예요. 진단은 조직검사와 분자검사 결과를 함께 보고 판단하며, 영상만으로 이 이름을 확정하는 것은 아니에요.","glioblastoma","/library/first30/books/23","성인 악성 뇌종양 첫 30일 안내 (교모세포종 포함)"],
+ "ONCO-009":["미만성 거대 B세포 림프종(DLBCL)","면역세포인 B세포에서 시작하는 비호지킨림프종의 한 종류예요. 자세한 분류에는 조직검사와 세포의 특징을 확인하는 검사가 필요해요.","diffuse-large-b-cell-lymphoma","/library/faq/?cancer=lymphoma","림프종 공통 FAQ (이 아형의 전용 안내는 아님)"],
+ "ONCO-010":["원발성 중추신경계 림프종(PCNSL)","뇌, 척수, 뇌를 둘러싼 막, 눈 등에서 시작하는 림프종이에요. 다른 장기에서 시작한 림프종이 나중에 중추신경계로 퍼진 경우와 구별해요.","primary-central-nervous-system-lymphoma","/library/faq/?cancer=lymphoma","림프종 공통 FAQ (이 아형의 전용 안내는 아님)"],
+ "ONCO-011":["폐암","폐에서 시작하는 암을 가리켜요. 크게 비소세포폐암과 소세포폐암으로 나눠요. 다른 장기에서 생긴 암이 폐로 퍼진 경우는 원래 생긴 암의 폐 전이라고 구분해요.","lung-cancer","/library/first30/books/02","폐암 첫 30일 안내"],
+ "ONCO-012":["유방암","유방 조직에서 시작하는 암이에요. 조직검사에서 암세포의 특성을 확인하며, 같은 유방암이라도 암의 유형은 다를 수 있어요.","breast-cancer","/library/first30/books/01","유방암 첫 30일 안내"],
+ "PREV-001":["항암치료로 인한 메스꺼움·구토(CINV)","항암화학요법 때문에 나타나는 메스꺼움이나 구토를 가리켜요. 메스꺼움이 있어도 토하지 않을 수 있어요. 항암 중에 생겼다고 해서 모든 메스꺼움이나 구토가 약 때문인 것은 아니에요.","https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting","/library/faq/?cancer=lung#q85","오심·구토 예방약 FAQ (폐암 예시)","미국 국립암연구소","영문"],
+ "PREV-002":["급성 오심·구토","항암화학요법을 시작한 뒤 첫 24시간 안에 나타나는 메스꺼움이나 구토를 말해요. 여기서 ‘급성’은 증상이 얼마나 심한지가 아니라 언제 시작했는지를 가리켜요.","https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting","/library/faq/?cancer=lung#q85","오심·구토 예방약 FAQ (폐암 예시)","미국 국립암연구소","영문"],
+ "CARE-035":["지연성 오심·구토","항암화학요법을 시작하고 24시간이 지난 뒤에 나타나는 메스꺼움이나 구토를 말해요. 치료 당일 괜찮았다고 해서 그 뒤에 생길 수 없는 것은 아니에요.","https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting","/library/faq/?cancer=lung#q85","오심·구토 예방약 FAQ (폐암 예시)","미국 국립암연구소","영문"],
+ "CARE-034":["예기성 오심·구토","이전에 항암치료를 받은 경험이 있는 사람이 다음 치료를 받기 전부터 느끼는 메스꺼움이나 구토예요. 병원 냄새나 치료실에 들어가는 상황 등이 계기가 될 수 있어요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/anticipatory-nausea-and-vomiting","/library/faq/?cancer=lung#q85","오심·구토 예방약 FAQ (폐암 예시)","미국 국립암연구소","영문"],
+ "PREV-005":["돌발성 오심·구토","예방 목적으로 구토를 막는 약을 썼는데도 나타나는 메스꺼움이나 구토예요. 의료진이 추가로 대처할 방법을 검토할 수 있어요. 투여 날짜와 증상이 시작된 때를 기록하면 상담에 도움이 돼요.","https://www.cancer.gov/about-cancer/treatment/side-effects/nausea/nausea-hp-pdq","/library/faq/?cancer=lung#q85","오심·구토 예방약 FAQ (폐암 예시)","미국 국립암연구소","영문"],
+ "PREV-007":["예방용 항구토제","메스꺼움이나 구토가 생기기 전에 예방할 목적으로 쓰는 약이에요. 항암 당일뿐 아니라 이후에도 일정에 맞춰 쓰도록 안내받을 수 있어요. 언제 쓰는지는 처방받은 안내를 확인하세요.","https://www.cancer.gov/about-cancer/treatment/side-effects/nausea/nausea-hp-pdq","/library/faq/?cancer=lung#q85","오심·구토 예방약 FAQ (폐암 예시)","미국 국립암연구소","영문"],
+ "PREV-008":["증상 시 추가 항구토제(구제약)","메스꺼움이나 구토가 생겼을 때 증상을 줄이기 위해 추가로 쓰도록 안내받는 항구토제예요. 정해진 시간에 쓰는 예방약과 역할이 다르므로 어떤 상황에 써야 하는지 처방 안내를 확인하세요.","https://www.cancer.gov/about-cancer/treatment/side-effects/nausea/nausea-hp-pdq","/library/faq/?cancer=lung#q85","오심·구토 예방약 FAQ (폐암 예시)","미국 국립암연구소","영문"],
+ "PREV-009":["5-HT3 수용체 차단제","메스꺼움과 구토에 관여하는 세로토닌 신호의 일부를 차단하는 항구토제 계열이에요. 온단세트론과 팔로노세트론이 이 계열의 예예요.","https://www.cancer.gov/about-cancer/treatment/side-effects/nausea/nausea-hp-pdq","/library/faq/?cancer=lung#q85","오심·구토 예방약 FAQ (폐암 예시)","미국 국립암연구소","영문"],
+ "PREV-010":["NK1 수용체 차단제","구토 신호를 전달하는 물질인 서브스턴스 P가 NK1 수용체에 작용하는 것을 막는 항구토제 계열이에요. 아프레피탄트가 이 계열의 예예요.","https://www.cancer.gov/about-cancer/treatment/side-effects/nausea/nausea-hp-pdq","/library/faq/?cancer=lung#q85","오심·구토 예방약 FAQ (폐암 예시)","미국 국립암연구소","영문"],
+ "PREV-011":["호중구 생성을 돕는 약(G-CSF)","골수가 감염 방어에 중요한 백혈구인 호중구를 만드는 데 도움을 주는 성분 계열이에요. 일부 항암치료 뒤 호중구 감소 위험을 줄이는 데 쓰며, 사용 시점은 치료 계획에 따라 달라요. 항생제를 대신하는 약은 아니에요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/g-csf","/library/faq/?cancer=lymphoma#q19","치료 후 감염 위험 FAQ (림프종 예시)","미국 국립암연구소","영문"],
+ "PREV-012":["페그필그라스팀","필그라스팀보다 몸에 오래 머물도록 만든 G-CSF 계열의 약이에요. 골수가 호중구를 만드는 데 도움을 줘요. 약 이름이 비슷하더라도 투여 일정이 같다는 뜻은 아니에요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pegfilgrastim","/library/faq/?cancer=lymphoma#q19","치료 후 감염 위험 FAQ (림프종 예시)","미국 국립암연구소","영문"],
+ "SAFE-001":["이상사례(AE)","치료나 연구 중에 생긴 원치 않는 증상, 질환 또는 검사 수치 변화예요. 시간상 치료 중에 일어났다는 기록이며, 약이 원인이라는 뜻은 아니에요.","https://database.ich.org/sites/default/files/E2A_Guideline.pdf","/library/faq/?cancer=lung#q12","항암치료 중 나타날 수 있는 변화 (폐암 FAQ 예시)","국제의약품규제조화위원회(ICH)","영문"],
+ "SAFE-002":["약물이상반응(ADR)","약과 관련이 있을 가능성이 있다고 판단한 해로운 반응이에요. 약이 원인인지 아직 따지지 않고 기록하는 이상사례(AE)와 구분하는 표현이에요.","https://database.ich.org/sites/default/files/E2A_Guideline.pdf","/library/faq/?cancer=lung#q12","항암치료 중 나타날 수 있는 변화 (폐암 FAQ 예시)","국제의약품규제조화위원회(ICH)","영문"],
+ "SAFE-003":["중대한 이상사례(SAE)","사망, 생명 위협, 입원이나 입원 연장 등 정해진 결과를 기준으로 분류하는 이상사례예요. 증상이 얼마나 심한지를 나타내는 등급과는 기준이 달라요. 약이 원인이라는 뜻도 아니에요.","https://www.fda.gov/safety/reporting-serious-problems-fda/what-serious-adverse-event","/library/faq/?cancer=lung#q12","항암치료 중 나타날 수 있는 변화 (폐암 FAQ 예시)","미국 식품의약국","영문"],
+ "SAFE-004":["치료 중 발생 이상사례(TEAE)","연구 치료가 시작된 뒤 새로 나타났거나 시작 전보다 악화된 이상사례를 뜻해요. 어느 기간까지 기록하는지는 연구마다 정하며, 치료가 원인이라고 판단한 표현은 아니에요.","https://www.fda.gov/media/187065/download","/library/faq/?cancer=lung#q71","임상시험 참여 전 확인할 것 (폐암 FAQ 예시)","미국 식품의약국","영문"],
+ "SAFE-005":["치료 관련 이상사례(TRAE)","연구자가 치료와 관련성이 있다고 평가한 이상사례를 뜻해요. 연구 치료 뒤 생겼다는 이유만으로 모두 치료 관련으로 분류하는 것은 아니에요. 어떤 관련성 기준을 사용했는지는 연구마다 확인해야 해요.","https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events","/library/faq/?cancer=lung#q71","임상시험 참여 전 확인할 것 (폐암 FAQ 예시)","미국 국립암연구소","영문"],
+ "SAFE-006":["이상사례 등급 기준(CTCAE)","항암 연구 등에서 증상이나 검사 이상을 일관되게 기록할 수 있도록 항목별 등급 기준을 정리한 도구예요. 같은 등급이어도 어떤 이상인지에 따라 기준이 달라요.","https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events","/library/faq/?cancer=lung#q12","항암치료 중 나타날 수 있는 변화 (폐암 FAQ 예시)","미국 국립암연구소","영문"],
+ "SAFE-007":["이상사례의 심한 정도(grade)","어떤 증상이나 검사 이상이 얼마나 심한지를 나타내는 등급이에요. 예를 들어 ‘3등급 이상사례’는 암이 3기라는 뜻이 아니에요. 등급 기준은 항목마다 달라요.","https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events","/library/faq/?cancer=lung#q12","항암치료 중 나타날 수 있는 변화 (폐암 FAQ 예시)","미국 국립암연구소","영문"],
+ "SAFE-008":["환자 보고 결과(PRO)","몸 상태, 증상, 일상에 미치는 영향 등을 환자 본인이 직접 보고한 결과예요. 진료팀의 관찰이나 검사 결과와 함께 환자가 겪는 불편을 파악하는 데 쓰여요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/patient-reported-outcome","/note-guide/#features-title","환자수첩으로 몸 상태 기록하기 (일상 기록 안내)","미국 국립암연구소","영문"],
+ "SAFE-009":["환자가 답하는 부작용 설문(PRO-CTCAE)","환자가 느낀 부작용을 직접 보고하도록 미국 국립암연구소가 만든 설문 도구예요. 항목에 따라 얼마나 자주, 얼마나 심하게, 일상에 얼마나 영향을 줬는지 등을 물어요. 의료진의 CTCAE 평가를 보완하는 자료예요.","https://healthcaredelivery.cancer.gov/pro-ctcae/measurement.html","/note-guide/#features-title","환자수첩으로 몸 상태 기록하기 (일상 기록 안내)","미국 국립암연구소","영문"],
+ "SAFE-010":["용량 제한 독성(DLT)","초기 연구에서 미리 정한 기준에 따라, 더 높은 용량을 시험하기 어렵게 만드는 부작용을 말해요. 어떤 부작용을 어느 기간 동안 볼지는 연구 계획에 정해요. 개인이 약 용량을 바꾸는 기준은 아니에요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dose-limiting","/library/faq/?cancer=lung#q71","임상시험 참여 전 확인할 것 (폐암 FAQ 예시)","미국 국립암연구소","영문"],
+ "SAFE-011":["최대 내약 용량(MTD)","초기 연구에서 특정 투여 일정과 평가 기준을 적용했을 때, 받아들이기 어려운 부작용을 지나치게 일으키지 않는 것으로 판단한 가장 높은 용량이에요. 모든 환자에게 맞는 용량이나 실제 권장 용량이라는 뜻은 아니에요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/maximum-tolerated-dose","/library/faq/?cancer=lung#q71","임상시험 참여 전 확인할 것 (폐암 FAQ 예시)","미국 국립암연구소","영문"],
+ "SURV-001":["추적 진료", "치료 후 몸의 변화, 치료 부작용, 원래 암이 돌아왔는지 등을 확인하고 다음 관리를 상의하는 진료예요. 진료 간격과 필요한 검사는 암의 종류와 받은 치료에 따라 달라요.", "https://www.cancer.gov/about-cancer/coping/survivorship/follow-up-care", "/library/faq/?cancer=hodgkin#q18", "치료 후 추적이 필요한 이유 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-002":["치료 후 관리 계획", "치료가 끝난 뒤 어떤 진료와 검사를 받을지, 몸의 변화가 생기면 어디에 연락할지 등을 적어 둔 계획이에요. 이전 치료 내용을 모은 치료 요약서와 함께 보관하면 다음 진료에서 참고할 수 있어요.", "https://www.cancer.gov/about-cancer/coping/survivorship/follow-up-care", "/library/faq/?cancer=hodgkin#q18", "치료 후 추적이 필요한 이유 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-003":["암 치료 요약서", "진단명과 진단 시기, 수술·약물·방사선 치료 기록 등을 간추린 문서예요. 앞으로의 검사 일정을 정하는 관리 계획과 달리, 지금까지 받은 치료를 새 의료진에게 전할 때 도움이 돼요.", "https://www.cancer.gov/about-cancer/coping/survivorship/follow-up-care", "/library/faq/?cancer=hodgkin#q99", "장기 추적에 보관할 기록 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-004":["지연 부작용", "암이나 암 치료의 영향으로 치료가 끝나고 한동안 지나서 드러나는 건강 문제예요. 치료 중 시작해 계속 남는 부작용과는 구별해 말하기도 해요.", "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/late-effect", "/library/faq/?cancer=hodgkin#q18", "치료 후 추적이 필요한 이유 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-005":["지속되는 부작용", "암 치료 중이나 직후에 시작해 치료가 끝난 뒤에도 오래 남는 불편이나 건강 문제를 뜻해요. 나중에 처음 나타나는 지연 부작용과 시작 시점이 달라요. ‘장기 부작용’이라는 표현은 두 경우를 모두 가리킬 때도 있어요.", "https://cancercontrol.cancer.gov/ocs/definitions", "/library/faq/?cancer=hodgkin#q74", "치료 뒤 오래 남는 피로 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-006":["두 번째 원발암(이차암)", "이전에 앓았던 암이 되돌아오거나 다른 장기로 퍼진 게 아니라, 새로 시작된 별개의 암이에요. 새 병변을 발견했다고 해서 곧바로 이차암이나 재발이라고 단정하지는 않아요.", "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/second-primary-cancer", "/library/faq/?cancer=hodgkin#q82", "치료 후 이차암 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-007":["치료 후 재발 감시", "치료 뒤 원래 암이 돌아오는지 정해진 계획에 따라 살피는 과정이에요. 모든 사람이 매번 같은 영상검사를 받는다는 뜻은 아니에요. 어떤 진료나 검사가 필요한지는 암의 종류와 상황에 따라 달라요.", "https://www.cancer.gov/about-cancer/coping/survivorship/follow-up-care", "/library/faq/?cancer=hodgkin#q66", "추적 PET 검사 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-008":["심장 독성", "일부 항암 치료나 방사선 치료가 심장 기능에 영향을 주는 것을 말해요. 어떤 영향을 살필지는 받은 치료와 기존 심장 질환 등 개인 상황에 따라 달라요.", "https://www.cancer.gov/about-cancer/coping/survivorship/late-effects", "/library/faq/?cancer=hodgkin#q69", "치료 후 심장 추적 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-009":["폐 독성", "치료의 영향으로 폐에 염증이나 손상이 생기거나 폐 기능이 떨어지는 것을 말해요. 기침이나 숨참만으로 폐 독성인지 다른 원인인지 구분할 수 없어요.", "https://www.cancer.gov/about-cancer/coping/survivorship/late-effects", "/library/faq/?cancer=hodgkin#q18", "치료 후 추적이 필요한 이유 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-010":["가임력 보존", "치료가 나중에 임신하거나 아이를 갖는 능력에 영향을 줄 수 있을 때, 미래의 가능성을 지키는 방법을 알아보는 일이에요. 관심이 있다면 치료를 시작하기 전에 치료팀과 상의하는 것이 중요해요. 임신 가능성을 보장하는 것은 아니에요.", "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/fertility-preservation", "/library/faq/?cancer=hodgkin#q9", "치료 전 가임력 보존 상담 (호지킨림프종 FAQ 예시)", "미국 국립암연구소", "영문"],
+ "SURV-011":["암생존자 통합지지", "암 치료를 마친 뒤 겪는 피로, 마음의 어려움, 일상이나 직장 복귀 등에 대해 상담·교육과 필요한 지원을 연결하는 서비스예요. 치료 병원의 추적 진료를 대신하지 않아요.", "https://www.cancer.go.kr/lay1/S1T786C784/contents.do", "/support/#more", "앱에서 암생존자 통합지지 안내 보기", "국가암정보센터", "한국어"],
+ "SURV-012":["재발에 대한 두려움", "치료가 끝난 뒤 암이 다시 생기지 않을까 걱정되는 마음이에요. 특히 검사를 앞두고 커질 수 있어요. 걱정이 재발의 증거는 아니며, 일상에 지장을 준다면 진료팀이나 암생존자통합지지센터에 상담할 수 있어요.", "https://www.cancer.go.kr/lay1/S1T786C784/contents.do", "/library/faq/?cancer=hodgkin#q80", "재발 불안 상담 (호지킨림프종 FAQ 예시)", "국가암정보센터", "한국어"],
+ "TRIAL-001":["임상시험", "새 치료나 검사 등이 사람에게 어떻게 작용하는지 정해진 계획에 따라 알아보는 연구예요. 암 치료 임상시험에 참여한다고 해서 새 치료를 받거나 효과를 얻는 것이 보장되지는 않아요.", "https://mfds.go.kr/wpge/m_664/de010204l003.do", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "식품의약품안전처", "한국어"],
+ "TRIAL-002":["임상시험 1상", "사람에게 연구 중인 치료를 사용하면서 어떤 부작용이 나타나고 어느 용량을 견딜 수 있는지 주로 살펴보는 단계예요. 개인에게 효과가 입증됐다는 뜻은 아니에요.", "https://www.cancer.gov/research/participate/clinical-trials/how-trials-work", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "미국 국립암연구소", "영문"],
+ "TRIAL-003":["임상시험 2상", "특정 암에서 종양이 줄어드는 등 연구 중인 치료의 효과 신호를 살피고 부작용도 계속 확인하는 단계예요.", "https://clinicaltrials.gov/study-basics/glossary", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "ClinicalTrials.gov", "영문"],
+ "TRIAL-004":["임상시험 3상", "연구 중인 치료를 표준치료 등 비교 대상과 견주어 효과와 부작용을 평가하는 단계예요. 3상이라는 말은 암이 3기라는 뜻도, 약이 허가됐다는 뜻도 아니에요.", "https://www.cancer.gov/research/participate/clinical-trials/how-trials-work", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "미국 국립암연구소", "영문"],
+ "TRIAL-005":["임상시험 4상", "치료제가 허가된 뒤 추가 정보를 얻기 위해 하는 연구예요. 예를 들어 실제 사용에서 장기 안전성을 더 살펴볼 수 있어요.", "https://clinicaltrials.gov/study-basics/glossary", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "ClinicalTrials.gov", "영문"],
+ "TRIAL-006":["무작위 배정", "연구 참여자가 어느 연구군에 들어갈지 개인이 선택하지 않고 우연에 따른 절차로 정하는 방식이에요. 눈가림과는 별개이며 각 군에 배정될 확률이 항상 같지는 않아요.", "https://www.cancer.gov/research/participate/clinical-trials/how-trials-work", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "미국 국립암연구소", "영문"],
+ "TRIAL-007":["대조군", "연구 중인 치료와 비교하는 그룹이에요. 연구에 따라 표준치료를 받거나 기존 치료에 위약을 추가하는 등 방식이 달라요. 무조건 치료를 받지 않는다는 뜻은 아니에요.", "https://www.cancer.gov/research/participate/clinical-trials/how-trials-work", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "미국 국립암연구소", "영문"],
+ "TRIAL-008":["위약", "연구 중인 약의 활성 성분이 없는 비교용 제제예요. 암 치료 연구에서는 표준치료에 위약을 더한 군과 표준치료에 새 약을 더한 군을 비교할 때도 있어요. 내가 받게 될 치료는 연구마다 다르니 설명서를 확인하세요.", "https://www.cancer.gov/research/participate/clinical-trials/how-trials-work", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "미국 국립암연구소", "영문"],
+ "TRIAL-009":["표준치료", "특정 상황에서 근거를 바탕으로 일반적으로 받아들여지는 치료예요. 암 종류, 병기, 검사 결과나 이전 치료에 따라 달라져요. 임상시험에서 연구 중인 치료와 비교할 때 사용되기도 해요.", "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/standard-treatment", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "미국 국립암연구소", "영문"],
+ "TRIAL-010":["참여 기준(선정·제외 기준)", "임상시험에 누가 참여할 수 있는지 정한 조건이에요. 필요한 조건을 선정 기준, 참여할 수 없는 조건을 제외 기준이라고 해요. 모집 공고를 봤거나 조건 일부가 맞아도 참여가 확정되는 것은 아니에요.", "https://www.cancer.gov/research/participate/clinical-trials/what-to-expect", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "미국 국립암연구소", "영문"],
+ "TRIAL-011":["임상시험 참여 전 확인(스크리닝)", "연구에 필요한 조건에 맞는지 병력과 검사 결과 등을 확인하는 과정이에요. 이 단계만으로 연구 참여나 치료 시작이 확정되지는 않아요. 암을 조기에 발견하기 위한 검진과는 다른 뜻이에요.", "https://www.cancer.gov/research/participate/clinical-trials/what-to-expect", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "미국 국립암연구소", "영문"],
+ "TRIAL-012":["임상시험 참여 동의", "연구 목적, 검사 일정, 예상되는 위험과 대안 등을 설명받고 스스로 참여 여부를 결정하는 과정이에요. 서명만을 뜻하지 않고 참여한 뒤에도 철회를 요청할 수 있어요.", "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15825", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "식품의약품안전처", "한국어"],
+ "TRIAL-013":["눈가림(맹검)", "치료 비교에 영향을 줄 수 있는 선입견을 줄이려고 배정 정보를 일부 사람에게 알려주지 않는 방식이에요. 이중눈가림이라도 정확히 누가 배정 정보를 모르는지는 연구 설명서에서 확인할 수 있어요.", "https://clinicaltrials.gov/study-basics/glossary", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "ClinicalTrials.gov", "영문"],
+ "TRIAL-014":["공개 시험(오픈라벨)", "배정된 치료가 무엇인지 참여자와 연구팀에 숨기지 않는 임상시험이에요. 공개라는 말은 내 진료 정보가 외부에 공개된다거나 무작위 배정이 없다는 뜻이 아니에요.", "https://clinicaltrials.gov/study-basics/glossary", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "ClinicalTrials.gov", "영문"],
+ "TRIAL-015":["임상시험계획서(프로토콜)", "연구 목적, 참여 기준, 치료·검사 일정, 평가 방법 등을 정해 둔 연구 계획서예요. 임상시험 참여 동의서는 이 계획 중 참여자가 결정에 필요한 내용을 설명하는 문서예요.", "https://mfds.go.kr/wpge/m_664/de010204l003.do", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "식품의약품안전처", "한국어"],
+ "TRIAL-016":["임상시험심사위원회(IRB)", "참여자의 권리와 안전을 보호할 수 있는지 임상시험 계획과 동의 설명 등을 심사하는 위원회예요. 위원회 심사를 통과했다는 사실이 연구 중인 치료의 효과나 개인의 참여를 보장하지는 않아요.", "https://www.cancer.gov/research/participate/clinical-trials/safety", "/library/faq/?cancer=lung#q71", "앱에서 이어 보기: 폐암 임상시험 FAQ (참여 전 확인 예시)", "미국 국립암연구소", "영문"],
+ "TARG-001":["항체약물접합체(ADC)","특정 표지를 알아보는 항체에 약물을 연결한 치료제예요. 항체는 표지를 찾아가고, 연결된 약물은 암세포를 손상시키는 역할을 해요. 모든 항체 치료제가 ADC인 것은 아니에요.","antibody-drug-conjugate","/library/faq/?cancer=hodgkin#q42","브렌툭시맙 베도틴 FAQ (ADC 예시)"],
+ "TARG-002":["겉보기 확산계수(영상 ADC)","MRI에서 물 분자가 조직 안에서 얼마나 움직이는지 추정해 나타낸 값이에요. 영상 소견과 함께 해석하는 값이며, 항체약물접합체를 뜻하는 ADC와는 다른 말이에요.","https://www.acr.org/-/media/ACR/Files/RADS/PI-RADS/PIRADS-V2-1.pdf","/library/faq/?cancer=brain#q44","뇌 MRI 판독 FAQ (관련 자료)","미국영상의학회 ACR"],
+ "TARG-003":["단클론항체","특정 표적을 알아보도록 만든 항체를 말해요. 항체가 표적 신호를 차단하거나 면역계가 세포를 알아보도록 돕는 등, 어떤 역할을 하는지는 약마다 달라요.","monoclonal-antibody","/library/faq/?cancer=lymphoma#q14","림프종 표적치료 FAQ (관련 자료)"],
+ "TARG-004":["이중특이항체","서로 다른 두 표적을 알아보는 항체예요. 일부 항암제는 암세포의 표지와 T세포의 표지를 하나씩 붙잡아 두 세포가 가까이 만나도록 도와요.","bispecific-antibody","/library/faq/?cancer=myeloma#q74","이중특이항체와 CAR-T 차이 FAQ"],
+ "TARG-005":["이중특이 T세포 유도체(BiTE)","한쪽은 T세포의 표지, 다른 쪽은 암세포의 표지에 결합하는 이중특이 치료제의 한 형태예요. 환자에게 T세포 자체를 주입하는 CAR-T와는 달라요.","bispecific-t-cell-engager","/library/faq/?cancer=myeloma#q74","이중특이항체와 CAR-T 차이 FAQ"],
+ "TARG-006":["티로신키나제 억제제(TKI)","세포가 자라고 분열할 때 신호를 전달하는 효소 중 일부를 막는 약이에요. 어떤 효소나 신호를 막는지는 약마다 달라요.","tyrosine-kinase-inhibitor","/library/faq/?cancer=cml#q6","TKI의 역할 FAQ (만성골수성백혈병 예시)"],
+ "TARG-007":["소분자 표적치료제","크기가 작은 분자로 특정 단백질 등의 작용을 조절하는 치료제예요. 세포 안의 표적에 작용할 수 있어, 주로 세포 표면 표지를 알아보는 항체 치료제와 차이가 있어요.","https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies","/library/faq/?cancer=lung#q14","폐암 표적치료 FAQ (관련 자료)"],
+ "TARG-008":["CD20","여러 정상 B세포와 일부 B세포 림프종 세포의 표면에 있는 단백질이에요. 이를 표적으로 하는 항체 약이 있지만, CD20 양성만으로 림프종 종류나 사용할 약을 단정하지 않아요.","cd20","/library/faq/?cancer=lymphoma#q69","CD20 등 림프종 표지자 FAQ"],
+ "TARG-009":["BCMA","형질세포 등에서 발견되는 표면 단백질이에요. 다발성골수종을 치료하는 일부 CAR-T와 이중특이항체가 이 단백질을 표적으로 삼아요.","https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq","/library/faq/?cancer=myeloma#q74","이중특이항체와 CAR-T 차이 FAQ (관련 자료)"],
+ "TARG-010":["브렌툭시맙 베도틴(BV)","CD30이라는 표지를 알아보는 항체에 암세포를 손상시키는 약물을 연결한 ADC예요. CD30이라는 검사 표지 자체나 PD-1 억제제를 뜻하지는 않아요.","https://www.cancer.gov/publications/dictionaries/cancer-drug/def/brentuximab-vedotin","/library/faq/?cancer=hodgkin#q42","브렌툭시맙 베도틴 FAQ"],
+ "TARG-011":["트라스투주맙 데룩스테칸(T-DXd)","HER2를 알아보는 항체에 세포를 손상시키는 약물을 연결한 ADC예요. 이름이 비슷한 T-DM1과는 연결된 약 성분이 달라 같은 치료제가 아니에요.","https://www.cancer.gov/publications/dictionaries/cancer-drug/def/trastuzumab-deruxtecan","/library/faq/?cancer=breast#q14","유방암 표적치료 FAQ (관련 자료)"],
+ "TARG-012":["트라스투주맙 엠탄신(T-DM1)","HER2를 알아보는 항체에 엠탄신을 연결한 ADC예요. 트라스투주맙 단독이나 T-DXd와 같은 약은 아니에요.","https://www.cancer.gov/publications/dictionaries/cancer-drug/def/trastuzumab-emtansine","/library/faq/?cancer=breast#q14","유방암 표적치료 FAQ (관련 자료)"],
+ "TARG-013":["HER2 표적치료","HER2 단백질이나 그 신호를 표적으로 삼는 치료를 묶어 부르는 말이에요. 항체, ADC, 소분자 약 등 여러 종류가 있고, HER2 검사 결과 하나만으로 특정 약을 선택하지는 않아요.","https://www.cancer.gov/types/breast/treatment/targeted-therapy","/library/faq/?cancer=breast#q14","유방암 표적치료 FAQ"],
+ "IMM-001":["면역관문","면역 반응이 필요 이상으로 커지지 않게 조절하는 신호 체계예요. 암세포가 이 신호를 이용해 면역세포의 공격을 피하는 경우도 있어요.","https://www.cancer.gov/about-cancer/treatment/types/immunotherapy/checkpoint-inhibitors","/library/faq/?cancer=hodgkin#q43","PD-1 억제제 FAQ (호지킨림프종 예시)"],
+ "IMM-002":["면역관문억제제(ICI)","면역세포의 활동을 줄이는 특정 신호를 차단해, 면역세포가 암세포를 알아보고 공격하는 데 도움을 주는 약이에요. 모든 면역항암제가 면역관문억제제인 것은 아니에요.","immune-checkpoint-inhibitor","/library/faq/?cancer=lung#q13","면역항암치료 FAQ (폐암 예시)"],
+ "IMM-003":["PD-1","주로 면역세포의 표면에 있는 단백질로, 다른 단백질의 신호를 받는 수용체예요. PD-L1이나 PD-L2가 결합하면 면역세포의 활동을 줄이는 신호가 전달될 수 있어요.","pd-1","/library/faq/?cancer=hodgkin#q43","PD-1 억제제 FAQ (호지킨림프종 예시)"],
+ "IMM-004":["PD-L2","면역세포의 PD-1 수용체에 신호를 전달할 수 있는 단백질 중 하나예요. PD-L1과 같은 단백질이 아니고, 검사 결과지의 PD-L1 점수도 PD-L2를 뜻하지 않아요.","https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nivolumab","/library/faq/?cancer=hodgkin#q43","PD-1 억제제 FAQ (관련 자료)"],
+ "IMM-005":["CTLA-4","T세포의 활성화가 지나치지 않도록 조절하는 단백질이에요. 면역관문에 해당하지만 PD-1과 같은 수용체는 아니에요.","ctla-4","/library/faq/?cancer=lung#q13","면역항암치료 FAQ (관련 자료)"],
+ "IMM-006":["PD-1 억제제","PD-1 수용체를 표적으로 삼아 PD-L1이나 PD-L2에서 오는 억제 신호를 차단하는 약이에요. PD-L1 자체에 결합하는 약과 차단하는 위치가 달라요.","https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nivolumab","/library/faq/?cancer=hodgkin#q43","PD-1 억제제 FAQ"],
+ "IMM-007":["PD-L1 억제제","PD-L1 단백질에 결합해 PD-1으로 전달되는 억제 신호를 차단하는 약이에요. PD-1 억제제와 같은 약은 아니며, 어떤 치료제가 적합한지는 상황에 따라 달라요.","https://www.cancer.gov/about-cancer/treatment/types/immunotherapy/checkpoint-inhibitors","/library/faq/?cancer=lung#q13","면역항암치료 FAQ (관련 자료)"],
+ "IMM-008":["종양세포 양성 비율(TPS)","살아 있는 종양세포 중 PD-L1에 양성으로 염색된 종양세포의 비율이에요. 일부 면역세포까지 포함하는 CPS와는 계산 방식이 다르며 숫자를 서로 바꿔 읽지 않아요.","https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S016C.pdf","/library/faq/?cancer=esophageal#q45","PD-L1 CPS와 TPS 비교 FAQ","미국 식품의약국"],
+ "IMM-009":["종합 양성 점수(CPS)","PD-L1에 양성으로 염색된 종양세포와 일부 면역세포를 함께 세고, 전체 살아 있는 종양세포 수를 기준으로 구하는 점수예요. 양성 종양세포의 비율을 뜻하는 TPS와 달라요.","https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S016C.pdf","/library/faq/?cancer=esophageal#q45","PD-L1 CPS와 TPS 비교 FAQ","미국 식품의약국"],
+ "CARE-124":["면역 관련 이상반응(irAE)","면역관문억제제를 비롯한 일부 면역치료 뒤, 면역 반응이 정상 조직에도 영향을 주어 생기는 부작용을 말해요. 나타나는 부위와 시기가 달라질 수 있어요.","https://www.cancer.gov/about-cancer/treatment/side-effects/organ-inflammation","/library/faq/?cancer=hodgkin#q49","면역치료 부작용 FAQ"],
+ "CARE-127":["면역치료 관련 간염","면역치료와 관련해 간에 염증이 생기는 이상반응이에요. 간 수치가 올라갔다는 말만으로 면역 관련 간염인지, 다른 원인인지 구분할 수 없어요.","https://www.cancer.gov/about-cancer/treatment/side-effects/organ-inflammation","/library/faq/?cancer=hodgkin#q49","면역치료 부작용 FAQ (관련 자료)"],
+ "CARE-128":["면역치료 관련 신장염","면역치료와 관련해 콩팥에 염증이 생기는 이상반응이에요. 크레아티닌이 올라가는 원인은 여러 가지라 그 수치만으로 신장염을 판단하지 않아요.","https://www.cancer.gov/about-cancer/treatment/side-effects/organ-inflammation","/library/faq/?cancer=hodgkin#q49","면역치료 부작용 FAQ (관련 자료)"],
+ "CARE-129":["면역치료 관련 갑상선 이상","면역치료와 관련해 갑상선 호르몬이 너무 많거나 적어질 수 있는 이상반응이에요. 검사값의 종류와 변화한 시점에 따라 의미가 달라요.","https://www.cancer.gov/about-cancer/treatment/side-effects/organ-inflammation","/library/faq/?cancer=hodgkin#q95","면역치료 뒤 갑상선 이상 FAQ"],
+ "CARE-131":["면역치료 관련 뇌하수체염","여러 호르몬을 조절하는 뇌하수체에 면역치료와 관련된 염증이 생기는 이상반응이에요. 갑상선 자체의 문제와는 다르며, 어떤 호르몬에 영향이 있는지는 검사로 확인해요.","https://www.cancer.gov/about-cancer/treatment/side-effects/organ-inflammation","/library/faq/?cancer=hodgkin#q95","면역치료 뒤 호르몬 이상 FAQ (관련 자료)"],
+ "HL-001":["B증상","림프종의 병기를 기록할 때 확인하는 특정 전신 증상으로, 원인을 설명하기 어려운 발열, 옷이나 침구가 젖을 정도의 야간 발한, 의도하지 않은 체중 감소가 포함돼요. 치료 중 생긴 열을 스스로 B증상이라고 판단하면 안 돼요.","https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq","/library/faq/?cancer=hodgkin#q3","B증상과 치료 중 발열 FAQ","미국 국립암연구소"],
+ "HL-002":["큰 종괴(벌키 병변)","림프종에서 일정 기준을 넘는 크기의 병변을 말해요. 기준은 병변 위치와 적용하는 분류에 따라 달라질 수 있고, 큰 종괴가 있다는 말이 곧 진행 병기라는 뜻은 아니에요.","https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq","/library/faq/?cancer=hodgkin#q35","초기 유리군·불리군 FAQ","미국 국립암연구소"],
+ "HL-003":["초기 유리군","초기 고전적 호지킨림프종 중 적용하는 기준에서 치료 계획에 영향을 주는 불리한 위험 요소가 없는 그룹이에요. 병기와 함께 보며, 치료가 필요 없거나 완치가 보장된다는 뜻은 아니에요.","https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq","/library/faq/?cancer=hodgkin#q35","초기 유리군·불리군 FAQ","미국 국립암연구소"],
+ "HL-004":["초기 불리군","초기 고전적 호지킨림프종 중 큰 종괴나 검사 수치 등 적용 기준에 따른 위험 요소가 있는 그룹이에요. 같은 초기 병기 안의 분류이며, 곧바로 진행 병기나 불치라는 의미는 아니에요.","https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq","/library/faq/?cancer=hodgkin#q35","초기 유리군·불리군 FAQ","미국 국립암연구소"],
+ "HL-005":["적혈구침강속도(ESR)","혈액을 담은 관에서 적혈구가 일정 시간 동안 얼마나 내려가는지 보는 검사예요. 염증 등의 영향을 받을 수 있으며, ESR 하나로 림프종 유무나 활동 정도를 판단하지 않아요.","https://medlineplus.gov/lab-tests/erythrocyte-sedimentation-rate-esr/","/library/faq/?cancer=hodgkin#q35","초기 위험 분류 FAQ (호지킨림프종 예시)","미국 국립의학도서관 MedlinePlus"],
+ "HL-006":["치료 전 기준 PET-CT","치료 시작 전에 병이 어느 부위에 있는지 파악하고 나중의 검사와 비교할 기준을 마련하는 PET-CT예요. 치료 뒤 반응을 보는 검사와는 시점과 목적이 달라요.","https://snmmi.org/common/Uploaded%20files/Web/Clinical%20Practice/Appropriate%20Use%20Criteria/jnm197988_v1.pdf","/library/faq/?cancer=hodgkin#q5","치료 전 PET-CT FAQ","미국 핵의학·분자영상학회 SNMMI"],
+ "HL-007":["중간 PET-CT","치료가 진행되는 도중에 반응을 확인하는 PET-CT예요. 결과가 좋아졌다고 바로 치료를 끝내거나 줄인다는 뜻은 아니며, 치료 계획과 함께 해석해요.","https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq","/library/faq/?cancer=hodgkin#q8","중간 PET-CT FAQ","미국 국립암연구소"],
+ "HL-008":["치료 종료 PET-CT","계획된 치료가 끝난 뒤 반응을 평가하기 위해 시행하는 PET-CT예요. 치료 중간에 찍는 PET이나, 이후 추적관찰 때 찍는 영상과 같은 목적은 아니에요.","https://snmmi.org/common/Uploaded%20files/Web/Clinical%20Practice/Appropriate%20Use%20Criteria/jnm197988_v1.pdf","/library/faq/?cancer=hodgkin#q38","치료 후 남은 덩이와 반응 평가 FAQ (관련 자료)","미국 핵의학·분자영상학회 SNMMI"],
+ "HL-009":["도빌 점수(Deauville)","림프종 PET에서 병변의 FDG 섭취를 가슴 중앙 혈관의 혈액과 간 등 기준 부위와 비교해 1~5점으로 나타내는 방식이에요. 같은 숫자라도 검사 시점과 치료 계획에 따라 해석이 달라질 수 있어요.","https://snmmi.org/common/Uploaded%20files/Web/Clinical%20Practice/Appropriate%20Use%20Criteria/jnm197988_v1.pdf","/library/faq/?cancer=hodgkin#q36","도빌 점수 FAQ","미국 핵의학·분자영상학회 SNMMI"],
+ "HL-010":["치료 후 잔여 종괴","치료가 끝난 뒤에도 영상에서 남아 보이는 덩이를 뜻해요. 흉터 조직일 수도 있어 덩이의 크기만으로 활성 림프종이나 재발을 판단하지 않아요.","https://snmmi.org/common/Uploaded%20files/Web/Clinical%20Practice/Appropriate%20Use%20Criteria/jnm197988_v1.pdf","/library/faq/?cancer=hodgkin#q38","치료 후 남은 종괴 FAQ","미국 핵의학·분자영상학회 SNMMI"],
+ "HL-011":["ABVD 요법","독소루비신, 블레오마이신, 빈블라스틴, 다카바진을 함께 쓰는 호지킨림프종 항암요법의 이름이에요. 약 이름을 묶은 약자이며, 투여 일정이나 횟수를 뜻하지는 않아요.","abvd","/library/faq/?cancer=hodgkin#q41","ABVD와 AVD 비교 FAQ"],
+ "HL-012":["AVD 요법","독소루비신, 빈블라스틴, 다카바진을 묶은 항암요법의 이름이에요. ABVD와 비교하면 블레오마이신이 들어 있지 않아요. 어떤 요법을 쓸지는 환자 상황에 따라 결정해요.","https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq","/library/faq/?cancer=hodgkin#q41","ABVD와 AVD 비교 FAQ","미국 국립암연구소"],
+ "HL-013":["침범 부위 방사선치료(ISRT)","치료 전에 림프종이 확인된 부위 등을 바탕으로 방사선을 줄 범위를 정하는 방법이에요. 항암 뒤 남은 덩이만 보고 범위를 정하는 것은 아니에요.","https://www.ilrog.org/guidelines/#hodgkin-lymphoma","/library/faq/?cancer=hodgkin#q47","방사선 조사범위 FAQ","국제림프종방사선종양학그룹 ILROG"],
+ "HL-014":["PET 반응에 따른 치료 조정","치료 도중 PET 반응을 다른 정보와 함께 살펴 정해진 계획에 따라 치료를 유지하거나 바꾸는 접근이에요. PET 점수 하나만 보고 약을 줄이거나 방사선을 생략하는 방식은 아니에요.","https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq","/library/faq/?cancer=hodgkin#q45","중간 PET 후 치료 변경 FAQ","미국 국립암연구소"],
+ "IMG-001":["영상 판독 소견(Findings)","영상의학과 전문의가 사진을 보고 장기별로 관찰한 내용을 적는 부분이에요. 정상으로 보이는 부분과 변화가 있는 부분을 모두 담을 수 있어요.","https://www.radiologyinfo.org/en/info/all-about-your-radiology-report","/library/faq/?cancer=lung#q68","영상 결과 읽기 FAQ (폐암 예시)","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-002":["영상 판독 결론(Impression)","영상에서 중요한 소견을 모아서 정리한 부분이에요. 의심하는 원인이나 다음 확인 방법이 들어갈 수 있지만, 결론에 적힌 추정이 확정 진단인 것은 아니에요.","https://www.radiologyinfo.org/en/info/all-about-your-radiology-report","/library/faq/?cancer=lung#q68","영상 결과 읽기 FAQ (폐암 예시)","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-003":["이전 영상과 비교(Comparison)","현재 검사와 비교한 이전 검사의 날짜나 종류를 적는 항목이에요. ‘변화 없음’은 그 비교 대상과 비교해서 변화가 보이지 않았다는 뜻이지 이상이 없다는 뜻은 아니에요.","https://www.radiologyinfo.org/en/info/all-about-your-radiology-report","/library/faq/?cancer=lung#q68","영상 결과 읽기 FAQ (폐암 예시)","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-004":["폐결절","폐의 영상에서 보이는 작고 둥근 모양의 부분을 뜻해요. 염증이 지나간 흔적이나 다른 원인도 있을 수 있어 결절이 보인다고 폐암으로 확정하지 않아요.","https://www.radiologyinfo.org/en/info/lung-nodules","/library/faq/?cancer=lung#q45","폐결절 FAQ","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-005":["성격이 불분명한 폐결절","영상에서 폐결절이 보이지만 그 검사만으로 원인이나 성격을 확실히 구분하기 어렵다는 뜻이에요. ‘미결정’은 암이나 전이가 확정됐다는 말이 아니에요.","https://www.radiologyinfo.org/en/info/acs-incidental-pulmonary-nodule","/library/faq/?cancer=lung#q45","폐결절 FAQ","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-006":["우연 소견","PET이나 CT 등을 찍은 원래 목적과는 별개로 발견한 소견이에요. 치료가 필요한지 여부는 발견된 위치와 모양, 이전 자료 등을 함께 봐야 해요.","https://www.radiologyinfo.org/en/info/all-about-your-radiology-report","/library/faq/?cancer=lung#q45","우연히 발견될 수 있는 폐결절 FAQ (관련 자료)","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-007":["간유리음영(GGO)","폐 CT에서 뿌옇게 보이지만 그 안쪽 혈관이나 기관지 윤곽이 아직 보이는 모양을 말해요. 병명이 아니라 영상에서 보이는 모습으로, 원인은 여러 가지예요.","https://www.acr.org/-/media/ACR/Files/Practice-Parameters/CT-LungCaScr.pdf","/library/faq/?cancer=lung#q45","폐결절 FAQ (관련 자료)","미국영상의학회 ACR"],
+ "IMG-008":["영상검사 조영제","영상검사에서 조직이나 혈관이 더 잘 구별되도록 사용하는 물질이에요. 검사 종류에 따라 쓰는 조영제와 투여 방식이 다를 수 있어요.","https://www.radiologyinfo.org/en/info/safety-contrast","/library/faq/?cancer=lung#q4","흉부 CT FAQ (폐암 예시)","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-009":["조영증강","조영제 사용 뒤 특정 부위가 영상에서 더 밝거나 뚜렷하게 보이는 현상이에요. 조영증강이 있다는 소견만으로 암이거나 재발했다고 판단하지 않아요.","https://www.acr.org/-/media/ACR/Files/RADS/LI-RADS/CTMRI-LI-RADS-v2018-Core.pdf","/library/faq/?cancer=brain#q44","조영증강·T2/FLAIR FAQ (뇌종양 예시)","미국영상의학회 ACR"],
+ "IMG-010":["비조영 CT","조영제를 쓰지 않고 찍는 CT예요. ‘비조영’은 조영제 사용 여부를 말하고, 방사선량을 줄인 ‘저선량’과는 다른 표현이에요.","https://www.radiologyinfo.org/en/info/chestct","/library/faq/?cancer=lung#q4","흉부 CT FAQ (폐암 예시)","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-011":["저선량 CT(LDCT)","일반적인 CT보다 적은 방사선량으로 촬영하는 방식이에요. 폐암 선별검사에 쓰일 수 있지만, 이미 발견된 병변을 자세히 보는 검사와 목적이 다를 수 있어요.","https://www.radiologyinfo.org/en/info/screening-lung","/library/faq/?cancer=lung#q3","저선량 흉부 CT FAQ","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-012":["FDG 섭취 증가","FDG라는 포도당과 비슷한 추적 물질이 PET에서 해당 부위에 많이 모였다는 뜻이에요. 암뿐 아니라 염증이나 감염에서도 나타날 수 있어 그 소견만으로 전이를 확정하지 않아요.","https://www.radiologyinfo.org/en/info/htr-your-pet-ct-radiology-report","/library/faq/?cancer=lymphoma#q46","PET 양성의 의미 FAQ (림프종 예시)","미국영상의학회·북미영상의학회 RadiologyInfo"],
+ "IMG-013":["표준섭취계수(SUV)","PET에서 추적 물질이 해당 부위에 얼마나 모였는지를 정해진 방식으로 나타낸 값이에요. SUVmax는 해당 부위에서 가장 높은 값이에요. 검사 조건과 부위에 따라 달라져, 수치 하나로 암인지 판단하지 않아요.","https://www.acr.org/-/media/ACR/Files/Practice-Parameters/fdg-pet-ct.pdf","/library/faq/?cancer=lymphoma#q46","PET 양성의 의미 FAQ (림프종 관련 자료)","미국영상의학회 ACR"],
+ "PATH-001":["절제생검","검사하려는 멍울이나 림프절 등 병변 전체를 떼어 병리검사에 보내는 방법이에요. 조직 전체의 구조를 볼 수 있지만, 이 검사에서 병변을 뗐다고 치료까지 끝났다는 뜻은 아니에요.","excisional-biopsy","/library/faq/?cancer=hodgkin#q2","림프절 조직을 충분히 확인하는 이유 (호지킨림프종 예시)"],
+ "PATH-002":["절개생검","병변을 모두 떼는 대신 일부를 잘라 병리검사에 보내는 방법이에요. 병변 전체를 떼어 검사하는 절제생검과 구분해요.","incisional-biopsy","/library/faq/?cancer=lymphoma#q5","조직검사 FAQ (림프종 관련 자료)"],
+ "PATH-003":["중심침생검(CNB)","속이 빈 바늘을 써서 조직을 작은 기둥 모양으로 떼는 검사예요. 세포를 주로 흡인하는 세침흡인검사와 달리 떼어 낸 부분의 조직 구조도 볼 수 있어요.","core-needle-biopsy","/library/faq/?cancer=hodgkin#q24","바늘 검사 후 추가 조직검사 FAQ (호지킨림프종 예시)"],
+ "PATH-004":["세침흡인검사(FNA)","가는 바늘로 병변에서 세포나 액체를 뽑아 보는 검사예요. 질환에 따라 이 검사가 유용하지만, 조직 구조를 봐야 할 때는 별도의 조직검사가 필요할 수 있어요.","fine-needle-aspiration-biopsy","/library/faq/?cancer=hodgkin#q24","바늘 검사 후 추가 조직검사 FAQ (호지킨림프종 예시)"],
+ "PATH-005":["세포검사","검체에서 얻은 개별 세포나 작은 세포 무리의 모양을 보는 검사예요. 조직의 배열이나 구조를 보는 조직검사와는 확인하는 정보가 달라요.","cytology","/library/faq/?cancer=hodgkin#q24","세포 채취 후 추가 조직검사 FAQ (관련 자료)"],
+ "PATH-006":["동결절편검사","떼어 낸 조직을 빠르게 얼린 뒤 얇게 잘라 판독하는 검사예요. 수술 중 판단에 도움을 줄 수 있지만, 더 자세한 영구절편 검사 결과와는 구분해요.","https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet","/library/faq/?cancer=colorectal#q62","병리보고서 읽기 FAQ (대장암 관련 자료)"],
+ "PATH-007":["영구절편","조직 모양이 잘 보존되도록 처리해 만든 현미경 표본이에요. 빠르게 확인하는 동결절편보다 세부 구조를 자세히 살피는 데 주로 쓰여요.","https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet","/library/faq/?cancer=colorectal#q62","병리보고서 읽기 FAQ (대장암 관련 자료)"],
+ "PATH-008":["절제면 양성","떼어 낸 조직의 잘린 가장자리에 암세포가 보였다는 뜻이에요. 암이 남아 있을 가능성을 검토하는 단서이지, 이 결과만으로 원격전이를 뜻하지 않아요.","margin","/library/faq/?cancer=breast#q62","병리보고서의 절제면 FAQ (유방암 예시)"],
+ "PATH-009":["절제면 음성","검사한 조직의 잘린 가장자리에서 암세포가 보이지 않았다는 뜻이에요. 절제면에 대한 결과이지 몸 전체에 암세포가 없거나 재발하지 않는다는 뜻은 아니에요.","margin","/library/faq/?cancer=breast#q62","병리보고서의 절제면 FAQ (유방암 예시)"],
+ "PATH-010":["림프혈관 침범(LVI)","현미경 검사에서 암세포가 작은 혈관이나 림프관 안에서 발견된 상태예요. 림프절 전이나 다른 장기로의 전이가 확인됐다는 뜻과는 달라요.","https://staging.seer.cancer.gov/eod_public/input/3.0/appendix/lvi/","/library/faq/?cancer=colorectal#q62","병리보고서 읽기 FAQ (대장암 예시)","미국 국립암연구소 SEER"],
+ "PATH-011":["신경주위 침범(PNI)","현미경 검사에서 암세포가 신경을 둘러싼 부분이나 신경 안으로 퍼진 것이 보이거나, 신경 둘레를 감싸 자라는 모습이 확인된 상태예요. 신경통이 있다는 말과는 달라요.","https://staging.seer.cancer.gov/eod_public/input/3.4/colon_8th_2018_2026/perineural_invasion/","/library/faq/?cancer=colorectal#q62","병리보고서 읽기 FAQ (대장암 관련 자료)","미국 국립암연구소 SEER"],
+ "PATH-012":["제자리암(상피내암)","비정상 세포가 처음 생긴 상피층 안에 머물고, 그 경계를 넘어 주변 조직으로 파고들지 않은 상태예요. 침윤암과는 구분해서 읽어요.","carcinoma-in-situ","/library/faq/?cancer=breast#q62","병리보고서 읽기 FAQ (유방암 관련 자료)"],
+ "PATH-013":["침윤암","암세포가 처음 생긴 조직의 경계를 넘어 그 주변 조직으로 파고든 상태예요. 침윤이 있다고 해서 반드시 다른 장기로 전이됐다는 뜻은 아니에요.","invasive-cancer","/library/faq/?cancer=breast#q62","병리보고서 읽기 FAQ (유방암 관련 자료)"],
+ "PATH-014":["리드-스턴버그 세포(RS 세포)","고전적 호지킨림프종 조직에서 볼 수 있는 크고 비정상적인 세포예요. 병리 전문의는 이 세포의 생김새와 주변 조직, 여러 표지자를 함께 확인해요.","hodgkin-and-reed-sternberg-cell","/library/faq/?cancer=hodgkin#q21","리드-스턴버그 세포 FAQ"],
+ "PATH-015":["CD30","세포 표면에서 검사할 수 있는 단백질 표지자예요. 고전적 호지킨림프종에서 흔히 확인되지만 다른 상황에서도 보일 수 있어, CD30 양성만으로 확진할 수 없어요.","https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq","/library/faq/?cancer=hodgkin#q25","CD30·CD15 병리 표지 FAQ"],
+ "PATH-016":["면역표현형 검사","세포 표면이나 내부에 어떤 단백질 표지자가 있는지 여러 가지를 확인해 세포의 종류와 특징을 파악하는 검사예요. 표지자 하나보다 여러 결과의 조합을 함께 봐요.","immunophenotyping","/library/faq/?cancer=aml#q23","면역표현형과 유전자검사 FAQ (AML 예시)"],
+ "SCH-001":["치료 차수","특정 치료 상황에서 치료 전략을 시행한 순서를 말해요. 같은 약이나 조합을 여러 주기 반복하는 것을 차수가 바뀌었다고 하지는 않아요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/second-line-therapy","/library/faq/?cancer=lung#q65","치료 순서 FAQ (폐암 예시)"],
+ "SCH-004":["항암요법(레지멘)","어떤 약을 어떤 일정과 방식으로 쓰는지를 묶어 부르는 치료 계획이에요. 약 하나를 쓰는 계획도, 여러 약을 조합한 계획도 있어요.","regimen","/library/regimens/","아프다 암종별 항암요법 안내"],
+ "SCH-005":["항암 일정표의 주기·날짜 표기","예를 들어 C1D1에서 C는 주기, D는 그 주기가 시작된 뒤의 날짜를 뜻해요. C1D1은 첫 주기의 첫날, C2D1은 두 번째 주기의 첫날이지 2차 치료라는 뜻은 아니에요.","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/treatment-schedule","/library/regimens/","아프다 암종별 항암요법 안내"],
+ "SCH-006":["계획된 휴약·휴식 기간","치료 주기 안에서 약을 복용하거나 주입하지 않도록 미리 정해 놓은 기간이에요. 부작용 때문에 원래 일정을 미루는 ‘치료 연기’와는 구분해요.","https://www.cancer.gov/about-cancer/treatment/types/chemotherapy","/library/regimens/","아프다 암종별 항암요법 안내"],
+ "SCH-007":["치료 연기","예정된 치료일보다 다음 치료를 뒤로 미루는 것을 말해요. 혈액검사 결과나 부작용 등 여러 이유가 있을 수 있으며 치료가 영구 종료됐다는 뜻은 아니에요.","https://www.eviq.org.au/getmedia/bdf52944-2073-47e0-ba0e-5587b97f83e9/eviQ-PI-3083-Understanding-chemotherapy-v4.pdf.aspx?ext=.pdf","/library/faq/?cancer=colorectal#q12","항암 부작용 FAQ (대장암 관련 자료)","호주 캔서 인스티튜트 NSW eviQ"],
+ "SCH-008":["항암제 용량 감량","치료팀이 계획했던 것보다 항암제의 양을 줄여 투여하는 조정이에요. 치료일을 미루는 것과 다르며, 감량 자체가 치료가 실패했다는 뜻은 아니에요.","https://www.eviq.org.au/getmedia/bdf52944-2073-47e0-ba0e-5587b97f83e9/eviQ-PI-3083-Understanding-chemotherapy-v4.pdf.aspx?ext=.pdf","/library/faq/?cancer=colorectal#q83","신장·간 기능과 약제 용량 FAQ (대장암 예시)","호주 캔서 인스티튜트 NSW eviQ"],
+ "SCH-009":["정맥 주입(IV infusion)","약이나 수액을 정맥으로 넣는 방식이에요. 투여 경로를 뜻하는 말로, 이 말만으로 주입에 얼마나 걸리는지는 알 수 없어요.","intravenous-infusion","/library/regimens/","아프다 암종별 항암요법 안내"],
+ "SCH-010":["지속 주입","약이나 수액을 정해진 시간 동안 중단 없이 천천히 넣는 방식이에요. 주입 펌프를 쓰는 경우가 있으며, 실제 주입 시간은 치료 계획마다 달라요.","continuous-infusion","/library/regimens/","아프다 암종별 항암요법 안내"],
+ "SCH-011":["경구 항암치료","입으로 먹는 약을 사용하는 항암치료예요. ‘경구’는 약을 먹는 경로를 뜻하고, 정맥으로 맞는 치료보다 약하거나 관리가 덜 필요하다는 뜻은 아니에요.","oral-chemotherapy","/library/regimens/","아프다 암종별 항암요법 안내"],
+ "SCH-012":["용량밀집 항암치료","기존 일정과 비교해 치료 사이의 간격을 짧게 하는 방식이에요. 이름만으로 한 번에 투여하는 양까지 늘린다는 뜻은 아니에요.","dose-dense-chemotherapy","/library/faq/?cancer=breast#q11","항암치료 FAQ (유방암 관련 자료)"],
+ "SCH-013":["항암 치료 일정","약을 투여하거나 복용하는 날짜와 간격을 정해 둔 계획이에요. 같은 치료에 약을 쓰는 날과 쓰지 않는 날이 함께 포함될 수 있어요.","treatment-schedule","/library/regimens/","아프다 암종별 항암요법 안내"],
+ "GEN-001":["임상적 의미가 불확실한 변이(VUS)","유전자에서 변화가 발견됐지만, 현재 근거로는 질병과 관련 있는지 판단하기 어려운 경우예요. VUS만으로 유전성 암이나 치료 대상이라고 단정하지 않아요.","variant-of-uncertain-significance","/library/faq/?cancer=breast#q8","BRCA 유전자검사 FAQ (유방암 관련 자료)"],
+ "GEN-002":["병적 변이","질병에 영향을 준다는 근거가 충분한 유전자 변이 분류예요. 종양 검사에서 이 분류가 나왔다고 해서 유전된 변이이거나 특정 약을 쓸 수 있다는 뜻은 아니에요.","pathogenic-variant","/library/faq/?cancer=breast#q8","BRCA 유전자검사 FAQ (유방암 관련 자료)"],
+ "GEN-003":["유전자 융합","원래 따로 있던 두 유전자의 일부가 연결된 상태예요. ‘융합’이라고만 적혀 있으면 어떤 유전자들이 연결됐는지와 그 변화의 의미를 함께 확인해요.","fusion-gene","/library/faq/?cancer=lung#q70","유전자검사 결과지 FAQ (폐암 예시)"],
+ "GEN-004":["유전자 증폭","특정 유전자의 복제본 수가 늘어난 변화예요. DNA 글자 하나가 바뀐 변이와는 다른 종류의 변화이며, 증폭이 있다고 항상 같은 치료를 받는 것은 아니에요.","gene-amplification","/library/faq/?cancer=breast#q70","검사 결과지 FAQ (유방암 예시)"],
+ "GEN-005":["복제수 변이(CNV)","DNA의 어떤 구간이 원래보다 더 많거나 적게 있는 변화를 뜻해요. 복제수 증가뿐 아니라 감소도 포함하는 말이에요.","https://www.cancer.gov/publications/dictionaries/genetics-dictionary/def/copy-number-variant","/library/faq/?cancer=breast#q70","검사 결과지 FAQ (유방암 관련 자료)"],
+ "GEN-006":["치료 선택에 참고할 수 있는 변이","해당 암에서 약물이나 임상시험을 검토할 근거가 될 수 있는 변이예요. 실제 치료 대상인지 여부는 암종, 치료 이력, 근거 수준 등을 함께 확인해야 해요.","https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment","/library/faq/?cancer=lung#q70","유전자검사 결과지 FAQ (폐암 예시)"],
+ "GEN-007":["동반진단(CDx)","특정 치료제를 안전하고 효과적으로 쓸 수 있는지 판단하는 데 필요한 정보를 주는 검사예요. 검사 결과만으로 치료 적격이나 국내 보험 적용이 정해지는 것은 아니에요.","https://www.fda.gov/medical-devices/in-vitro-diagnostics/companion-diagnostics","/library/faq/?cancer=lung#q70","유전자검사 결과지 FAQ (폐암 관련 자료)","미국 식품의약국"],
+ "GEN-008":["변이 미검출","검사한 검체에서 그 검사가 찾도록 설계된 변화가 검출되지 않았다는 뜻이에요. 검사 범위 밖의 변화나 검출 한계보다 적은 변화가 없다는 뜻은 아니에요.","https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment","/library/faq/?cancer=lung#q70","유전자검사 결과지 FAQ (폐암 예시)"],
+ "GEN-009":["고빈도 현미부수체 불안정성(MSI-H)","암세포 DNA에서 짧은 반복 구간의 길이 변화가 많이 확인됐다는 검사 결과예요. 유전성 암을 확정하는 결과는 아니며 검사 방법과 암종을 함께 확인해요.","microsatellite-instability-high-cancer","/library/faq/?cancer=colorectal#q6","MSI-H 대장암 FAQ"],
+ "GEN-010":["DNA 불일치 복구 결핍(dMMR)","DNA를 복제할 때 생긴 오류를 고치는 기능이 제대로 작동하지 않는 상태예요. MSI-H와 관련 있지만, dMMR은 오류를 고치는 기능을 설명하는 말이에요.","mismatch-repair-deficiency","/library/faq/?cancer=colorectal#q6","MSI-H·복구 이상 FAQ (대장암 예시)"],
+ "GEN-011":["높은 종양 변이 부담(TMB-high)","검사한 종양 DNA에서 일정 길이당 발견된 변이 수가, 해당 검사나 연구에서 정한 ‘높음’ 기준에 해당한다는 뜻이에요. 이 결과만으로 면역치료 효과나 적격을 확정하지 않아요.","tumor-mutational-burden","/library/faq/?cancer=lung#q13","면역항암치료 FAQ (폐암 관련 자료)"],
+ "GEN-012":["유전 상담","개인과 가족의 병력, 유전자 검사 결과나 검사의 한계를 상담하는 과정이에요. 유전 상담을 받는다는 사실 자체가 유전성 암이라는 뜻은 아니에요.","https://www.cancer.gov/publications/dictionaries/genetics-dictionary/def/genetic-counseling","/library/faq/?cancer=breast#q8","BRCA 유전자검사 FAQ (유방암 관련 자료)"],
+ "GEN-013":["유전성 암 검사 음성","유전성 암 검사에서 검사 대상인 병적 변이가 확인되지 않았다는 결과예요. 가족에게서 이미 알려진 변이가 있는지에 따라 뜻이 달라지며, 음성이 모든 암 위험이 없다는 뜻은 아니에요.","https://www.cancer.gov/about-cancer/causes-prevention/genetics/genetic-testing-fact-sheet","/library/faq/?cancer=breast#q8","BRCA 유전자검사 FAQ (유방암 관련 자료)"],
+ "CELL-001":["조혈모세포이식(HSCT)","혈액세포를 만드는 조혈모세포를 주입해 몸이 새 혈액세포를 만들도록 돕는 치료예요. 자신의 세포를 쓰면 자가이식, 다른 사람의 세포를 쓰면 동종이식이에요.","stem-cell-transplant","/library/faq/?cancer=aml#q9","조혈모세포이식 FAQ (AML 예시)"],
+ "CELL-002":["자가 조혈모세포이식","환자 자신의 조혈모세포를 미리 모아 두었다가 치료 후 다시 넣는 방식이에요. 다른 사람의 세포를 받는 동종이식과 구분해요.","autologous-stem-cell-transplant","/library/faq/?cancer=myeloma#q59","자가이식에서 세포를 다시 넣는 이유 (다발성골수종 예시)"],
+ "CELL-003":["동종 조혈모세포이식","가족이나 다른 공여자에게서 받은 조혈모세포를 이식하는 방식이에요. 공여자의 혈액세포가 자리 잡으면 새 혈액세포를 만들기 시작해요.","allogeneic-stem-cell-transplant","/library/faq/?cancer=all#q52","동종이식 FAQ (ALL 예시)"],
+ "CELL-004":["HLA(사람백혈구항원)와 조직적합성 검사","HLA는 면역계가 내 몸과 외부를 구별하는 데 관여하는 세포 표지예요. 동종이식 전에는 환자와 공여자의 HLA 유형이 얼마나 맞는지 확인해요. 일반 혈액형과는 다른 검사예요.","human-leukocyte-antigen","/library/faq/?cancer=aml#q68","HLA 검사 FAQ (AML 예시)"],
+ "CELL-005":["이식 전 전처치","조혈모세포를 넣기 전에 받는 항암 또는 방사선치료를 말해요. 새 세포가 자리 잡을 수 있게 준비하고, 질환을 줄이는 데도 쓰일 수 있어요.","conditioning-regimen","/library/faq/?cancer=aml#q71","이식 전 전처치 FAQ (AML 예시)"],
+ "CELL-006":["생착","이식한 조혈모세포가 몸 안에서 자리 잡고 새 혈액세포를 만들기 시작하는 것을 말해요. 생착이 되었다고 면역 기능이 바로 모두 회복되는 것은 아니에요.","stem-cell-engraftment","/library/faq/?cancer=myeloma#q61","이식 후 입원·회복 FAQ (다발성골수종 예시)"],
+ "CELL-007":["키메리즘 검사","동종이식 뒤 혈액세포 가운데 공여자에게서 온 세포가 어느 정도인지 살피는 검사예요. 비율의 의미는 검사한 세포 종류와 시점에 따라 달라질 수 있어요.","https://www.cancer.gov/types/childhood-cancers/hp-stem-cell-transplant/allogeneic","/library/faq/?cancer=all#q52","동종이식 FAQ (ALL 관련 자료)"],
+ "CELL-008":["이식편대숙주병(GVHD)","동종이식 후 공여자에게서 온 면역세포가 환자의 정상 조직을 공격하는 합병증이에요. 주로 어떤 장기가 영향을 받았는지에 따라 양상이 달라질 수 있어요.","graft-versus-host-disease","/library/faq/?cancer=aml#q70","GVHD FAQ (AML 예시)"],
+ "CELL-009":["이식편대백혈병 효과(GVL)","동종이식에서 공여자의 면역세포가 몸에 남은 백혈병 세포를 공격하는 효과를 뜻해요. 환자의 정상 조직을 공격하는 이식편대숙주병과는 뜻이 달라요.","https://www.cancer.gov/about-cancer/treatment/types/stem-cell-transplant","/library/faq/?cancer=aml#q69","이식편대백혈병 효과 FAQ (AML 예시)"],
+ "CELL-010":["CAR-T 세포치료","암세포의 특정 표지를 알아보도록 바꾼 T세포를 환자에게 주입하는 면역치료예요. 피를 만드는 세포를 넣는 조혈모세포이식과는 목적과 방법이 달라요.","car-t-cell-therapy","/library/faq/?cancer=all#q49","CAR-T 치료 과정 FAQ (ALL 예시)"],
+ "CELL-011":["백혈구성분채집","혈액에서 백혈구를 모으고 나머지 혈액 성분은 몸으로 돌려보내는 과정이에요. CAR-T 치료 준비에서는 이 방식으로 T세포가 든 백혈구를 모을 수 있어요.","leukapheresis","/library/faq/?cancer=all#q49","CAR-T 치료 과정 FAQ (ALL 예시)"],
+ "CELL-012":["CAR-T 가교치료","CAR-T 세포를 준비하는 동안 암을 조절할 필요가 있을 때 받는 치료예요. 세포 주입 직전에 몸을 준비하는 림프구 감소 항암요법과는 목적이 달라요.","https://www.mskcc.org/ko/cancer-care/patient-education/car-cell-therapy-guide-adult-patients-caregivers","/library/faq/?cancer=all#q49","CAR-T 치료 과정 FAQ (ALL 예시)","메모리얼 슬론 케터링 암센터","한국어"],
+ "CELL-013":["림프구 감소 항암요법","일부 CAR-T 치료에서 세포 주입 전에 기존 림프구 수를 줄여 주입한 세포가 활동하기 좋은 환경을 마련하는 항암치료예요. 가교치료나 검사 결과의 ‘림프구 감소’ 자체와는 다른 말이에요.","https://www.mskcc.org/ko/cancer-care/patient-education/car-cell-therapy-guide-adult-patients-caregivers","/library/faq/?cancer=all#q49","CAR-T 치료 과정 FAQ (ALL 예시)","메모리얼 슬론 케터링 암센터","한국어"],
+ "CELL-014":["사이토카인 방출 증후군(CRS)","CAR-T 같은 치료 뒤 면역세포가 신호물질을 많이 내보내면서 몸 전체에 염증 반응이 생기는 합병증이에요. 발열만으로는 이 상태인지 감염인지 구분할 수 없어요.","cytokine-release-syndrome","/library/faq/?cancer=all#q50","CAR-T 뒤 고열·저혈압 FAQ (ALL 예시)"],
+ "CELL-015":["면역효과세포 관련 신경독성 증후군(ICANS)","CAR-T 같은 면역세포치료 뒤 나타날 수 있는 신경계 합병증이에요. 말을 하거나 글씨를 쓰기 어렵고 혼란스러워지는 등 평소와 다른 변화가 나타날 수 있어요.","https://www.mskcc.org/cancer-care/patient-education/icans-know-signs-act-quickly","/library/faq/?cancer=all#q51","면역치료 뒤 언어 변화 FAQ (ALL 예시)","메모리얼 슬론 케터링 암센터"],
+ "RAD-001":["외부 방사선치료","몸 밖의 장비에서 방사선 빔을 보내 몸 안의 정해진 부위를 치료하는 방법이에요. 방사선원을 몸 안에 두는 근접치료와는 달라요.","external-radiation-therapy","/library/faq/?cancer=breast#q67","방사선치료 FAQ (유방암 예시)"],
+ "RAD-002":["근접방사선치료(브라키테라피)","작은 방사선원을 종양 안이나 가까운 곳에 두어 치료하는 방식이에요. 방사선원을 두는 기간과 방법은 치료 종류에 따라 달라요.","brachytherapy","/library/faq/?cancer=cervical#q67","방사선치료 FAQ (자궁경부암 예시)"],
+ "RAD-003":["모의치료 CT(계획 CT)","방사선치료를 시작하기 전에 치료할 위치와 자세를 정하기 위해 촬영하는 CT예요. 이 촬영 시간은 실제 방사선치료 회차가 아니에요.","https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/external-beam","/library/faq/?cancer=brain#q36","치료할 때 같은 자세를 쓰는 이유 (뇌종양 예시)"],
+ "RAD-004":["분할 조사","계획된 방사선량을 여러 차례로 나누어 치료하는 방식이에요. 나눈 치료 한 번을 영어로 fraction이라고 해요.","fractionation","/library/faq/?cancer=breast#q67","방사선치료 FAQ (유방암 예시)"],
+ "RAD-005":["저분할 방사선치료","일반적인 분할 방식과 비교해 한 번에 더 많은 양을 주고 치료 횟수를 줄이는 방식이에요. 이름에 ‘저분할’이 들어가도 한 번에 받는 양이 적다는 뜻은 아니에요.","hypofractionated-radiation-therapy","/library/faq/?cancer=breast#q67","방사선치료 FAQ (유방암 예시)"],
+ "RAD-006":["3차원 입체조형 방사선치료(3D-CRT)","촬영 영상으로 치료 부위의 입체 모양을 파악한 뒤, 그 모양에 맞춰 여러 방향에서 방사선을 보내는 치료예요.","3-dimensional-conformal-radiation-therapy","/library/faq/?cancer=lung#q67","방사선치료 FAQ (폐암 예시)"],
+ "RAD-007":["세기조절 방사선치료(IMRT)","방사선 빔 안에서도 위치마다 세기를 다르게 조절하는 치료 방식이에요. 치료 부위에 계획된 선량을 주면서 주변 정상 조직에 닿는 양을 줄이는 데 도움이 돼요.","intensity-modulated-radiation-therapy","/library/faq/?cancer=breast#q67","방사선치료 FAQ (유방암 예시)"],
+ "RAD-008":["영상유도 방사선치료(IGRT)","치료 직전이나 도중에 영상을 찍어 치료할 곳의 위치를 확인하고 필요하면 자세나 위치를 맞추는 방식이에요. 빔의 세기를 조절하는 IMRT와는 역할이 다르며 함께 쓰기도 해요.","image-guided-radiation-therapy","/library/faq/?cancer=brain#q36","치료 자세와 위치 확인 FAQ (뇌종양 예시)"],
+ "RAD-009":["정위체부 방사선치료(SBRT·SABR)","폐나 척추 등 뇌 밖의 작은 표적에 방사선을 정밀하게 집중하는 치료예요. 보통 치료 횟수는 일반적인 분할 치료보다 적어요.","stereotactic-body-radiation-therapy","/library/faq/?cancer=lung#q67","방사선치료 FAQ (폐암 예시)"],
+ "RAD-010":["정위 방사선수술(SRS)","주로 뇌의 작은 표적에 여러 방향에서 방사선을 정밀하게 집중하는 치료예요. 이름에 ‘수술’이 들어가지만 칼로 절개하는 수술은 아니에요.","stereotactic-radiosurgery","/library/faq/?cancer=brain#q35","뇌종양 방사선치료 범위 FAQ (관련 자료)"],
+ "RAD-011":["양성자치료","엑스선 대신 양성자라는 입자를 사용하는 외부 방사선치료예요. 어떤 경우에 도움이 되는지는 종양 위치와 주변 조직 등 치료 조건에 따라 달라요.","proton-beam-radiation-therapy","/library/faq/?cancer=brain#q35","뇌종양 방사선치료 범위 FAQ (관련 자료)"],
+ "RAD-012":["부스트(추가 조사)","치료 부위 전체가 아니라, 더 치료할 필요가 있다고 정한 작은 범위에 방사선을 추가하는 것을 말해요. 부스트가 필요한지는 치료 계획에 따라 달라요.","https://www.mskcc.org/ko/cancer-care/patient-education/radiation-therapy-breast-chest-wall","/library/faq/?cancer=breast#q67","방사선치료 FAQ (유방암 예시)","메모리얼 슬론 케터링 암센터","한국어"],
+ "RAD-013":["깊은 들숨 숨참기(DIBH)","숨을 깊게 들이쉰 뒤 잠시 멈춘 상태에서 방사선을 조사하는 방법이에요. 일부 왼쪽 유방암 치료에서 심장이 받는 방사선량을 줄이는 데 쓰여요.","https://www.mskcc.org/ko/cancer-care/patient-education/radiation-therapy-breast-chest-wall","/library/faq/?cancer=breast#q67","방사선치료 FAQ (유방암 예시)","메모리얼 슬론 케터링 암센터","한국어"],
+ "RAD-014":["전신 방사선 조사(TBI)","몸 전체에 방사선을 주는 치료를 뜻해요. 조혈모세포이식 전 전처치의 일부로 쓰기도 하지만 모든 이식에서 하는 것은 아니에요.","total-body-irradiation","/library/faq/?cancer=aml#q71","이식 전 전처치 FAQ (AML 예시)"],
+ "RESP-001":["객관적 반응률(ORR)","연구에서 정한 기준에 따라 완전반응 또는 부분반응을 보인 사람의 비율이에요. 암이 커지지 않고 유지된 안정병변은 여기에 포함하지 않아요.","objective-response-rate","/library/faq/?cancer=lung#q68","치료 반응평가 FAQ (폐암 예시)"],
+ "RESP-002":["반응지속기간(DoR)","치료에 반응한 사람만 놓고, 처음 반응이 확인된 뒤 그 반응이 얼마나 오래 이어졌는지 보는 지표예요. 언제까지로 계산하는지는 연구 기준을 확인해야 해요.","https://www.fda.gov/media/71195/download","/library/faq/?cancer=lung#q71","임상시험 FAQ (폐암 예시)","미국 식품의약국"],
+ "RESP-003":["무진행 생존기간(PFS)","치료나 연구의 정해진 시작점부터 암이 진행하거나 사망할 때까지의 기간이에요. PFS가 길었다고 해서 전체 생존기간도 그만큼 늘었다는 뜻은 아니에요.","progression-free-survival","/library/faq/?cancer=lung#q71","임상시험 FAQ (폐암 예시)"],
+ "RESP-004":["전체 생존기간(OS)","진단, 치료 시작 또는 연구 배정처럼 정해진 시작점부터 사망까지의 기간이에요. 연구에서는 사망 원인과 관계없이 계산해요.","overall-survival","/library/faq/?cancer=lung#q71","임상시험 FAQ (폐암 예시)"],
+ "RESP-005":["무병 생존기간(DFS)","치료 후 암의 징후 없이 지낸 기간을 보는 지표예요. 재발이나 사망 등 어떤 사건을 종료로 계산하는지는 연구마다 정의를 확인해야 해요.","disease-free-survival","/library/faq/?cancer=breast#q41","치료 후 추적검사 FAQ (유방암 예시)"],
+ "RESP-006":["무사건 생존기간(EFS)","연구 시작점부터 연구에서 정한 사건이 처음 생길 때까지의 기간이에요. 어떤 연구는 재발 외에도 치료 실패나 사망을 사건에 포함해요.","event-free-survival","/library/faq/?cancer=aml#q19","임상시험 상담 FAQ (AML 예시)"],
+ "RESP-007":["진행까지의 시간(TTP)","정해진 시작점부터 암이 진행하기까지 얼마나 걸렸는지 보는 지표예요. 일반적으로 진행 전에 사망한 경우까지 같은 사건으로 세는 PFS와는 계산 기준이 달라요.","time-to-progression","/library/faq/?cancer=lung#q71","임상시험 FAQ (폐암 예시)"],
+ "RESP-008":["전체 생존기간 중앙값","연구 집단에서 추정한 생존율이 50%에 이르는 시점이에요. 환자 한 사람에게 남은 시간이나 집단의 평균 생존기간을 뜻하지 않아요.","median-overall-survival","/library/faq/?cancer=lung#q71","임상시험 FAQ (폐암 예시)"],
+ "RESP-009":["전체 생존율","연구 집단에서 시작점 이후 특정 시점까지 살아 있는 사람의 비율을 뜻해요. 몇 년 동안 관찰한 값인지, 어떤 환자 집단의 수치인지 함께 봐야 해요.","overall-survival-rate","/library/faq/?cancer=breast#q64","치료 목표 FAQ (유방암 관련 자료)"],
+ "RESP-010":["고형암 반응평가기준(RECIST)","영상 검사에서 종양 크기의 변화와 새 병변 등을 바탕으로 치료 반응을 나누는 표준 기준 중 하나예요. 모든 암에 같은 평가 기준을 쓰는 것은 아니에요.","recist","/library/faq/?cancer=lung#q68","영상으로 보는 치료 반응 FAQ (폐암 예시)"],
+ "RESP-011":["잔존질환","치료 후에도 암이 남아 있는 상태를 말해요. 남은 암을 아주 민감한 검사로 측정할 때 쓰는 미세잔존질환(MRD)보다 넓은 표현이에요.","residual-disease","/library/faq/?cancer=aml#q17","미세잔존질환 FAQ (AML 관련 자료)"],
+ "RESP-012":["완치","일반적으로 치료로 암이 없어져 다시 돌아오지 않는 상태를 뜻해요. 현재 검사에서 암이 보이지 않는다는 결과만으로 이후 재발 가능성까지 단정할 수는 없어요.","https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis","/library/faq/?cancer=aml#q16","관해와 완치의 차이 FAQ (AML 예시)"],
+ "RESP-013":["중합효소연쇄반응 검사(PCR)","찾으려는 DNA 구간을 여러 번 복제해 적은 양도 검출할 수 있게 하는 검사 기법이에요. 치료 후 병리 결과를 나타내는 pCR과는 다른 말이에요.","polymerase-chain-reaction","/library/faq/?cancer=aml#q63","PCR을 쓰는 미세잔존질환 검사 FAQ (AML 예시)"],
+ "CARE-004":["림프구 감소","림프구는 면역에 관여하는 백혈구의 한 종류예요. 림프구 감소는 혈액 속 림프구 수가 낮은 상태를 뜻하며, 호중구 감소와는 다른 말이에요.","lymphopenia","/library/faq/?cancer=aml#q35","혈구 수치 이해하기 (AML 관련 FAQ)"],
+ "CARE-006":["최저혈구 시기(나디르)","치료 뒤 혈구 수치가 가장 낮아지는 시기를 말해요. 어느 혈구를 보는지, 어떤 치료를 받는지에 따라 시기가 달라질 수 있어요.","https://www.mskcc.org/cancer-care/patient-education/managing-your-chemotherapy-side-effects","/library/faq/?cancer=aml#q35","혈구 수치 이해하기 (AML 관련 FAQ)","메모리얼 슬론 케터링 암센터"],
+ "LAB-001":["일반혈액검사(CBC)","혈액의 백혈구·적혈구·혈소판 수와 헤모글로빈 등을 함께 확인하는 검사예요. 이 검사만으로 암이 있는지 판단하지는 않아요.","complete-blood-count","/library/faq/?cancer=aml#q2","혈액검사와 진단 FAQ (AML 예시)"],
+ "LAB-002":["백혈구 감별계산(CBC with differential)","백혈구를 호중구·림프구 등 종류별로 나누어 확인하는 검사예요. 결과지에 비율과 실제 개수가 따로 표시될 수 있어요.","cbc-with-differential","/library/faq/?cancer=aml#q2","혈액검사와 진단 FAQ (AML 예시)"],
+ "LAB-003":["헤모글로빈(Hb)","적혈구 안에서 산소를 운반하는 단백질이에요. 혈액검사 결과지에는 Hb나 Hgb로 표시되기도 해요.","hemoglobin","/library/faq/?cancer=aml#q89","빈혈 관련 FAQ (AML 예시)"],
+ "LAB-004":["혈소판 수(PLT)","피가 날 때 지혈에 관여하는 혈소판이 혈액에 얼마나 있는지 나타내는 값이에요. PLT 수치 자체가 혈소판 감소증을 뜻하지는 않아요.","https://medlineplus.gov/lab-tests/complete-blood-count-cbc/","/library/faq/?cancer=aml#q12","혈소판과 출혈 관련 FAQ (AML 예시)","미국 국립의학도서관 MedlinePlus"],
+ "LAB-005":["범혈구감소증","적혈구·백혈구·혈소판이 모두 감소한 상태를 가리켜요. 한 종류만 낮다는 뜻은 아니고, 원인은 따로 확인해요.","pancytopenia","/library/faq/?cancer=aml#q35","혈구 수치 이해하기 (AML 관련 FAQ)"],
+ "LAB-006":["크레아티닌(Cr)","근육에서 생기는 노폐물로, 콩팥이 혈액에서 걸러내요. 혈액 속 크레아티닌은 콩팥 기능을 살피는 데 쓰이며 근육량 등도 수치에 영향을 줄 수 있어요.","https://medlineplus.gov/lab-tests/creatinine-test/","/library/faq/?cancer=kidney#q19","콩팥 기능 관련 FAQ (신장암 예시)","미국 국립의학도서관 MedlinePlus"],
+ "LAB-007":["추정 사구체여과율(eGFR)","콩팥이 혈액을 얼마나 잘 걸러내는지 추정한 값이에요. 혈액검사 값 등을 바탕으로 계산하며, 암 유전자 검사에 나오는 EGFR과는 달라요.","https://medlineplus.gov/lab-tests/estimated-glomerular-filtration-rate-egfr-and-gfr-tests/","/library/faq/?cancer=kidney#q19","콩팥 기능 관련 FAQ (신장암 예시)","미국 국립의학도서관 MedlinePlus"],
+ "LAB-008":["혈중요소질소(BUN)","단백질을 분해할 때 생기는 노폐물인 요소에 포함된 질소의 양을 혈액에서 측정한 값이에요. 콩팥 기능을 확인할 때 쓰지만 수분 상태 등도 수치에 영향을 줄 수 있어요.","blood-urea-nitrogen","/library/faq/?cancer=aml#q14","콩팥 기능·전해질 FAQ (AML 예시)"],
+ "LAB-009":["간기능검사","간 관련 효소나 빌리루빈, 알부민 등을 혈액에서 확인하는 여러 검사를 묶어 부르는 말이에요. 항목마다 살피는 내용이 달라요.","https://medlineplus.gov/lab-tests/liver-function-tests/","/library/faq/?cancer=liver#q17","간암 치료 후 추적검사 FAQ (관련 자료)","미국 국립의학도서관 MedlinePlus"],
+ "LAB-010":["ALT(알라닌 아미노전이효소)","주로 간세포에 있는 효소예요. 혈액 속 ALT가 높으면 간세포 손상의 단서가 될 수 있지만, 이것만으로 원인을 알 수는 없어요.","https://medlineplus.gov/lab-tests/alt-blood-test/","/library/faq/?cancer=liver#q17","간암 치료 후 추적검사 FAQ (관련 자료)","미국 국립의학도서관 MedlinePlus"],
+ "LAB-011":["AST(아스파르테이트 아미노전이효소)","간뿐 아니라 근육 등 여러 조직에도 있는 효소예요. 혈액 속 AST가 높아도 간이 원인이라고 바로 단정할 수 없어요.","https://medlineplus.gov/lab-tests/ast-test/","/library/faq/?cancer=liver#q17","간암 치료 후 추적검사 FAQ (관련 자료)","미국 국립의학도서관 MedlinePlus"],
+ "LAB-012":["빌리루빈","오래된 적혈구가 분해될 때 생기는 노란색 물질이에요. 간에서 처리되며, 결과지에 총빌리루빈과 직접 빌리루빈이 따로 표시되기도 해요.","bilirubin","/library/faq/?cancer=liver#q17","간암 치료 후 추적검사 FAQ (관련 자료)"],
+ "LAB-013":["전해질 검사","나트륨·칼륨처럼 몸에서 전기를 띠는 물질의 양을 혈액에서 확인하는 검사예요. 전해질은 수분 균형과 신경·근육 기능에 관여해요.","https://medlineplus.gov/lab-tests/electrolyte-panel/","/library/faq/?cancer=aml#q14","콩팥 기능·전해질 FAQ (AML 예시)","미국 국립의학도서관 MedlinePlus"],
+ "LAB-014":["C반응성 단백(CRP)","몸에 염증이 있을 때 높아질 수 있는 혈액검사 항목이에요. 감염을 포함해 여러 원인으로 높아질 수 있어, CRP만으로 원인을 알 수 없어요.","https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/","/library/faq/?cancer=aml#q11","항암 중 발열 FAQ (관련 자료)","미국 국립의학도서관 MedlinePlus"],
+ "LAB-015":["알부민(Albumin)","간에서 만드는 혈액 단백질이에요. 혈관 안에 수분을 유지하는 데 도움을 주며, 낮은 결과가 곧바로 영양 부족만을 뜻하지는 않아요.","https://medlineplus.gov/lab-tests/albumin-blood-test/","/library/faq/?cancer=liver#q17","간암 치료 후 추적검사 FAQ (관련 자료)","미국 국립의학도서관 MedlinePlus"],
+ "CARE-142":["상처 드레싱","수술 상처를 덮고 보호하는 거즈나 붙이는 덮개예요. 상처와 수술에 따라 드레싱 종류와 교체 방법은 달라요.","https://www.mskcc.org/cancer-care/patient-education/caring-skin-procedure-with-sutures","/library/faq/?cancer=colorectal#q9","대장암 수술 FAQ (관련 자료)","메모리얼 슬론 케터링 암센터"],
+ "CARE-143":["피부접착제·봉합 테이프","수술로 절개한 피부 가장자리를 붙여 상처가 아물도록 돕는 접착제나 얇은 의료용 테이프예요.","https://www.mskcc.org/cancer-care/patient-education/about-your-low-anterior-resection-surgery","/library/faq/?cancer=colorectal#q9","대장암 수술 FAQ (관련 자료)","메모리얼 슬론 케터링 암센터"],
+ "CARE-144":["스테이플·봉합사 제거","스테이플은 상처를 닫는 작은 의료용 금속 고정물이고, 봉합사는 상처를 꿰매는 실이에요. 저절로 녹는 실도 있어 모두 제거하는 것은 아니에요.","https://www.mskcc.org/cancer-care/patient-education/about-your-low-anterior-resection-surgery","/library/faq/?cancer=colorectal#q9","대장암 수술 FAQ (관련 자료)","메모리얼 슬론 케터링 암센터"],
+ "CARE-152":["배액량 기록","배액관은 수술 부위에 고일 수 있는 액체를 몸 밖으로 빼는 관이에요. 배액량 기록은 관을 통해 나온 액체의 양을 적는 일이에요.","https://www.mskcc.org/cancer-care/patient-education/caring-your-jackson-pratt-drain","/library/faq/?cancer=breast#q9","유방암 수술 FAQ (관련 자료)","메모리얼 슬론 케터링 암센터"],
+ "CARE-153":["배액관 제거","수술 부위의 액체를 빼던 관을 의료진이 빼는 일이에요. 제거 시점은 수술 종류와 배액 상태 등에 따라 달라요.","https://www.mskcc.org/cancer-care/patient-education/caring-your-jackson-pratt-drain","/library/faq/?cancer=breast#q9","유방암 수술 FAQ (관련 자료)","메모리얼 슬론 케터링 암센터"],
+ "CARE-161":["자가통증조절기(PCA)","의료진이 미리 설정한 범위 안에서 환자가 버튼을 눌러 진통제를 받을 수 있게 하는 장치예요.","https://www.mskcc.org/cancer-care/patient-education/patient-controlled-analgesia-pca","/library/faq/?cancer=colorectal#q9","대장암 수술 FAQ (관련 자료)","메모리얼 슬론 케터링 암센터"],
+ "CARE-166":["호흡운동 기구(인센티브 스파이로미터)","천천히 깊게 숨을 들이쉬는 연습을 돕는 기구예요. 폐 기능을 진단하는 검사가 아니라 호흡 연습에 쓰는 장치예요.","https://www.mskcc.org/cancer-care/patient-education/how-use-your-incentive-spirometer","/library/faq/?cancer=lung#q10","폐 절제 후 호흡 재활 FAQ","메모리얼 슬론 케터링 암센터"],
+ "CARE-167":["무기폐","폐의 일부 또는 전체가 충분히 펴지지 않은 상태예요. 수술이나 마취 뒤에 생길 수 있지만 다른 원인도 있을 수 있어요.","atelectasis","/library/faq/?cancer=lung#q19","폐암 치료 후 호흡곤란 FAQ (관련 자료)"],
+ "CARE-182":["덤핑증후군","위에 있던 음식이 소장으로 너무 빨리 이동해 식후에 여러 불편이 나타나는 상태예요. 위나 식도 수술 뒤에 생길 수 있지만 식후 불편이 모두 덤핑증후군인 것은 아니에요.","https://www.niddk.nih.gov/health-information/digestive-diseases/dumping-syndrome/symptoms-causes","/library/faq/?cancer=stomach#q19","위암 치료 후 덤핑증후군 FAQ","미국 국립당뇨병·소화기·신장질환연구소"],
+ "CARE-185":["위절제 후 영양 추적","위 수술 뒤 먹는 양과 체중, 혈액검사 등을 확인해 영양이 부족해지는지 살피는 일이에요. 수술 범위에 따라 철분이나 비타민 B12 등을 확인하기도 해요.","https://www.mskcc.org/cancer-care/patient-education/eating-after-your-gastrectomy","/library/faq/?cancer=stomach#q32","위암 치료 후 빈혈·영양 FAQ","메모리얼 슬론 케터링 암센터"],
+ "CARE-186":["식도절제 후 역류","식도 수술 뒤 위의 내용물이 목 쪽으로 다시 올라오는 것을 말해요. 수술로 식도와 위가 연결되는 구조가 달라지면서 생길 수 있어요.","https://www.mskcc.org/cancer-care/patient-education/nutrition-during-treatment-esophageal-cancer","/library/faq/?cancer=esophageal#q34","식도절제 후 소화관 연결 FAQ (관련 자료)","메모리얼 슬론 케터링 암센터"],
+ "CARE-189":["췌장외분비 기능부전(EPI)","음식을 분해하는 췌장 소화효소가 충분히 작용하지 않아 영양분의 소화와 흡수가 어려워지는 상태예요.","https://www.niddk.nih.gov/health-information/digestive-diseases/exocrine-pancreatic-insufficiency","/library/faq/?cancer=pancreas#q19","췌장암 치료 후 소화불량 FAQ","미국 국립당뇨병·소화기·신장질환연구소"],
+ "CARE-190":["췌장효소 보충(PERT)","췌장의 소화효소가 부족할 때, 소화와 영양분 흡수를 돕도록 처방된 효소제를 쓰는 치료예요.","https://www.niddk.nih.gov/health-information/digestive-diseases/exocrine-pancreatic-insufficiency/treatment","/library/faq/?cancer=pancreas#q19","췌장암 치료 후 소화불량 FAQ","미국 국립당뇨병·소화기·신장질환연구소"],
+ "CARE-201":["장루 복원 수술","임시 장루로 대변이 나오던 통로를 닫고 장을 연결해 다시 항문 쪽으로 대변이 지나가도록 하는 수술이에요. 모든 장루를 복원할 수 있는 것은 아니에요.","https://www.mskcc.org/cancer-care/patient-education/about-your-ileostomy-closure-surgery-01","/library/faq/?cancer=colorectal#q10","대장암 장루 관리 FAQ (관련 자료)","메모리얼 슬론 케터링 암센터"],
+ "CARE-202":["저위전방절제증후군(LARS)","직장 일부 또는 전부를 제거하는 수술 뒤 나타날 수 있는 배변 문제를 묶어 부르는 말이에요. 변을 참기 어렵거나 짧은 시간에 여러 번 보는 등 양상은 사람마다 달라요.","https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/colorectal-low-anterior-resection-syndrome-lars","/library/faq/?cancer=colorectal#q19","대장암 치료 후 배변 변화 FAQ","영국 NHS 노던 케어 얼라이언스"],
+ "CARE-203":["군집 배변","짧은 시간에 여러 번 대변을 나누어 보는 배변 패턴이에요. 횟수가 많다는 뜻이지, 반드시 묽은 변을 본다는 뜻은 아니에요.","https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/colorectal-low-anterior-resection-syndrome-lars","/library/faq/?cancer=colorectal#q19","대장암 치료 후 배변 변화 FAQ","영국 NHS 노던 케어 얼라이언스"],
+ "CARE-207":["흉수","폐 표면과 가슴 안쪽 벽을 덮는 두 막 사이에 액체가 고인 상태예요. 액체가 있다는 뜻이지, 그 자체로 암 때문이라는 뜻은 아니에요.","pleural-effusion","/library/faq/?cancer=lung#q19","폐암 치료 후 호흡곤란 FAQ (관련 자료)"],
  "BASE-006":["BRCA1·BRCA2","손상된 DNA를 복구하는 데 관여하는 단백질을 만드는 유전자예요. 변이가 어디에서 발견됐는지에 따라 뜻이 달라요. 종양에서 변이가 나왔다고 유전성이라는 뜻은 아니에요.","https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet","/library/faq/?cancer=breast#q8","앱에서 BRCA 검사 FAQ 보기 (유방암 예시)"],
  "BASE-017":["수술 전후 치료","수술 전과 후를 아우르는 치료 계획이에요. 수술 전에 하는 치료와 수술 뒤에 하는 치료의 목적은 다를 수 있고, 모두가 두 시기의 치료를 받는 것은 아니에요.","perioperative","/library/treatment-map/","앱에서 암종별 치료 순서 보기"],
  "BASE-025":["동시 항암방사선치료(CCRT)","항암약물치료와 방사선치료를 같은 기간에 하는 방식이에요. 두 치료를 함께 하는 기간이 있다는 뜻이지, 매일 두 치료를 모두 받는다는 뜻은 아니에요.","concurrent-therapy","/library/faq/?cancer=lung","앱에서 폐암 치료 FAQ 보기 (예시)"],
@@ -221,6 +1175,10 @@ const definitions={
 };
 // Only reviewed spelling and transcription variants; never guess from symptoms or short acronyms.
 const corrections=new Map([
+ ['항구토재','CARE-036'],['페그필그라스팀팀','PREV-012'],
+ ['CTCAEE','SAFE-006'],['약물이상반응응','SAFE-002'],
+ ['이차암암','SURV-006'],['가임력보존존','SURV-010'],
+ ['무자귀배정','TRIAL-006'],['이중맹검검','TRIAL-013'],
  ['케모포토','BASE-050'],['케모포르트','BASE-050'],
  ['내어 오즈번트','BASE-014'],['네어 오즈번트','BASE-014'],['내어 오주번트','BASE-014'],
  ['키이67','BASE-001'],['림프 부종증','CARE-176']
@@ -233,13 +1191,39 @@ function correctionFor(catalog,raw,scope,results){
  return [{t,hit:{label:raw.trim(),key},rank:0,corrected:true}];
 }
 const termOnly={
+ "CARE-035":["지연성 오심","지연성 오심·구토","지연성 메스꺼움","delayed nausea and vomiting","지연성 항암 구토"],
+ "CARE-034":["예기성 오심","예기성 오심·구토","예기성 구토","anticipatory nausea and vomiting","항암 전 예기성 메스꺼움"],
+ "CARE-036":["항구토제","항구토약","항오심제","구토 억제제","antiemetic","안티에메틱"],
+ "CARE-124":["면역 관련 이상반응","irAE","면역 관련 부작용","immune-related adverse event"],
+ "CARE-127":["면역치료 관련 간염","면역성 간염"],
+ "CARE-128":["면역치료 관련 신장염"],
+ "CARE-129":["면역치료 관련 갑상선 이상"],
+ "CARE-131":["면역치료 관련 뇌하수체염","면역항암 뇌하수체 염증"],
+ "CARE-004":["림프구 감소","림프구 저하","림프구감소증"],
+ "CARE-006":["최저혈구 시기","나디르","nadir"],
+ "CARE-142":["상처 드레싱"],
+ "CARE-143":["피부접착제·봉합 테이프","피부접착제","봉합 테이프"],
+ "CARE-144":["스테이플·봉합사 제거"],
+ "CARE-152":["배액량 기록"],
+ "CARE-153":["배액관 제거"],
+ "CARE-161":["자가통증조절기","PCA 버튼","무통주사 버튼"],
+ "CARE-166":["호흡운동 기구","인센티브 스파이로미터"],
+ "CARE-167":["무기폐 관련 표현","무기폐","무기폐가 뭐예요"],
+ "CARE-182":["덤핑증후군 관련 표현","덤핑증후군"],
+ "CARE-185":["위절제 후 영양 추적"],
+ "CARE-186":["식도절제 후 역류"],
+ "CARE-189":["췌장외분비 기능부전 관련 표현","췌장외분비 기능부전","EPI"],
+ "CARE-190":["췌장효소 보충","췌장 효소제","PERT"],
+ "CARE-201":["장루 복원 수술 상담","장루 복원 수술","장루 복원"],
+ "CARE-202":["저위전방절제증후군 관련 표현","저위전방절제증후군","LARS"],
+ "CARE-203":["군집 배변"],
+ "CARE-207":["흉수 관련 표현","흉수"],
  "CARE-003":["백혈구 감소","WBC 감소"],
  "CARE-005":["골수억제"],
  "CARE-007":["백혈구 촉진제"],
  "CARE-008":["빈혈"],
  "CARE-010":["혈소판 감소","PLT 감소"],
  "CARE-032":["오심"],
- "CARE-036":["항구토제"],
  "CARE-037":["설사"],
  "CARE-038":["변비"],
  "CARE-050":["구강건조"],
@@ -266,16 +1250,17 @@ function definitionFor(t,hit,rank,corrected,entered){
  if(!def||rank>0)return null;
  if(!t.id.startsWith('CARE-')||!hit||corrected)return def;
  // Labels derived from reports of symptoms are not diagnoses; show the definition only for a term lookup.
- return (termOnly[t.id]||[]).some(k=>normalize(k)===queryKey(entered))?def:null;
+ const key=queryKey(entered);
+ return ((Object.hasOwn(englishNames,t.id)&&key===normalize(englishNames[t.id]))||(termOnly[t.id]||[]).some(k=>normalize(k)===key))?def:null;
 }
 function references(topic,g,s){
  if(direct[topic.id])return direct[topic.id];
  return s===0?[side,faq]:s===1?[faq,intro]:g==='검사·결과지'?[markers,faq]:[treat,faq];
 }
 function prepare(input){
- if(!input||!Array.isArray(input.scopes)||!Array.isArray(input.groups)||!Array.isArray(input.topics)||input.topics.length!==300)throw new Error('index');
+ if(!input||!Array.isArray(input.scopes)||!Array.isArray(input.groups)||!Array.isArray(input.topics)||input.topics.length!==678)throw new Error('index');
  const items=input.topics.map(([id,title,scope,group,caution,terms])=>({id,title,scope,group,caution,terms:terms.map(label=>({label,key:normalize(label)}))}));
- if(items.reduce((n,t)=>n+t.terms.length,0)!==1100||items.some(t=>t.terms.some(a=>!a.key)))throw new Error('index coverage');
+ if(items.reduce((n,t)=>n+t.terms.length,0)!==3243||items.some(t=>t.terms.some(a=>!a.key)))throw new Error('index coverage');
  return items;
 }
 function find(catalog,q,scope){
@@ -291,38 +1276,552 @@ function find(catalog,q,scope){
  if(results.some(x=>x.rank===0))return results.filter(x=>x.rank===0);
  return results;
 }
-let catalog, data, displayed=12;
+let catalog, data, copyIndex=new Map(), displayed=12;
+const choices={
+ "er":["ER이 어느 뜻인가요?",[["유방암 결과지 · 에스트로겐 수용체","에스트로겐 수용체"]],"유방암 결과지의 ER은 에스트로겐 수용체를 말해요. 다른 맥락에서는 응급실을 가리킬 수도 있어요."],
+ "pr":["PR이 어느 뜻인가요?",[["유방암 결과지 · 프로게스테론 수용체","프로게스테론 수용체"],["치료 반응 · 부분반응","부분반응"]],"같은 약자라도 조직검사와 치료 반응 평가에서 뜻이 달라요."],
+ "csf":["CSF가 어느 뜻인가요?",[["검사 · 뇌척수액","뇌척수액"],["혈구 생성 · 집락자극인자","집락자극인자"]],"뇌척수액 검사인지, 혈액세포를 만드는 데 관여하는 물질인지 진료기록의 전체 표기를 확인해 주세요."],
+ "mmr":["MMR이 어느 뜻인가요?",[["CML · 주요 분자반응","주요 분자반응"],["유전자 검사 · DNA 불일치 복구","DNA 불일치 복구"]],"진료기록에서 어디에 적힌 약자인지에 맞춰 고르세요. 예방접종에서 MMR은 홍역·유행성이하선염·풍진 백신을 가리켜요."],
+ "lc":["LC로 폐암 자료를 찾으시나요?",[["폐암 뜻풀이","폐암"]],"LC는 이 앱에서 폐암 자료를 찾는 약자로 쓸 때의 선택지예요. 진료기록의 전체 이름을 확인해 주세요."],
+ "bc":["BC로 유방암 자료를 찾으시나요?",[["유방암 뜻풀이","유방암"]],"BC는 이 앱에서 유방암 자료를 찾는 약자로 쓸 때의 선택지예요. 진료기록의 전체 이름을 확인해 주세요."],
+ "lcbc":["LC와 BC를 따로 찾아보세요.",[["LC · 폐암 자료","폐암"],["BC · 유방암 자료","유방암"]],"LCBC를 하나의 진단명으로 해석하지 않아요. 찾으려는 자료를 골라 주세요."],
+  adc:['ADC, 어느 뜻을 찾으세요?',[['치료제 · 항체약물접합체','항체약물접합체'],['MRI · 겉보기 확산계수','MRI ADC']]],
+  egfr:['EGFR과 eGFR, 어떤 검사인가요?',[['EGFR · 암 유전자·단백질','표피성장인자수용체'],['eGFR · 콩팥 여과 기능','eGFR 수치']]],
+  pcr:['pCR과 PCR, 어느 뜻을 찾으세요?',[['pCR · 치료 후 병리 결과','병리학적 완전반응'],['PCR · 유전물질을 확인하는 검사','PCR 검사']]]
+};
+
+function choiceKey(key){if(key==='피알'||key==='피아르')return 'pr';return /^(?:lc(?:[/,·+&]|와|과)?bc|bc(?:[/,·+&]|와|과)?lc)$/.test(key)?'lcbc':key;}
+function englishHeadingParts(title,en){
+ const suffix=title.match(/^(.+?)\s*\(([^()]+)\)$/);
+ let ko=title,abbr='';
+ if(suffix && /^(?:[A-Z][A-Z0-9-]{1,14}|[A-Z0-9]{2,4}-[A-Z0-9]{2,8}|eGFR|pCR|ctDNA|dMMR|DoR|irAE|BiTE|CDx|sCR|del17p|1q\+|β2M|HER2 IHC|HER2 ISH|HR\+|HER2-low|HER2-ultralow|sFLC|FLC ratio|Ph\+ ALL|Ph-like ALL|CBF-AML|FLT3-ITD|FLT3-TKD|CCyR|T-DXd|T-DM1|SBRT·SABR)$/.test(suffix[2])){
+   ko=suffix[1];abbr=', '+suffix[2];
+ }else if(suffix&&normalize(suffix[2])===normalize(en)){
+   ko=suffix[1];
+ }
+ return {ko,english:'('+en+abbr+')'};
+}
+function termHeading(id,title,hasDefinition){
+ const node=element('h3');
+ const en=hasDefinition&&Object.hasOwn(englishNames,id)?englishNames[id]:null;
+ if(!en){node.append(element('span',title,'term-ko'));return node;}
+ const parts=englishHeadingParts(title,en);
+ const visible=element('span',parts.ko,'term-ko');
+ const english=element('span',parts.english,'term-english');english.lang='en';
+ node.append(visible,document.createTextNode(' '),english);
+ return node;
+}
+function prepareCopied(items){
+ const exact=new Map(),reserved=new Map(),conflicts=new Set();
+ for(const t of items)for(const hit of t.terms)reserved.set(hit.key,t.id);
+ for(const t of items){
+   if(!Object.hasOwn(englishNames,t.id))continue;
+   const en=englishNames[t.id],title=definitions[t.id][0];
+   const parts=englishHeadingParts(title,en);
+   const forms=[parts.ko+' '+parts.english,parts.english,parts.english.slice(1,-1),title+' ('+en+')'];
+   for(const form of forms){
+     const key=queryKey(form),owner=reserved.get(key);
+     if(!key||Object.hasOwn(choices,key)||(owner&&owner!==t.id))continue;
+     if(exact.has(key)&&exact.get(key).id!==t.id){conflicts.add(key);continue;}
+     exact.set(key,t);
+   }
+ }
+ for(const key of conflicts)exact.delete(key);
+ return exact;
+}
+function findUserTerm(items,input,scope,copied){
+ const match=find(items,input,scope);
+ if(match.some(row=>row.rank===0))return match;
+ const key=queryKey(input),t=copied.get(key);
+ if(!t||(scope!==null&&scope!==t.scope))return match;
+ return [{t,hit:{label:englishNames[t.id],key},rank:0,fromCopy:true}];
+}
 function element(tag,text,kind){
  const e=document.createElement(tag);if(text)e.textContent=text;if(kind)e.className=kind;return e;
 }
+function termButtons(items,label){
+ const actions=element('div',null,'examples');
+ actions.setAttribute('role','group');actions.setAttribute('aria-label',label);
+ for(const [label,value] of items){
+  const b=element('button',label);b.type='button';
+  b.addEventListener('click',()=>{ui.term.value=value;showResults();});actions.append(b);
+ }
+ return actions;
+}
+const relatedTerms={
+ "THY-001":[["K-TIRADS 3: 낮은 의심 소견","K-TIRADS 3"],["K-TIRADS 4: 중간 의심 소견","K-TIRADS 4"],["K-TIRADS 5: 높은 의심 소견","K-TIRADS 5"],["갑상선 베데스다 세포검사 분류","갑상선 베데스다"]],
+ "THY-002":[["K-TIRADS 4: 중간 의심 소견","K-TIRADS 4"],["갑상선 베데스다 세포검사 분류","갑상선 베데스다"]],
+ "THY-003":[["한국 갑상선 초음파 분류(K-TIRADS)","K-TIRADS"],["K-TIRADS 5: 높은 의심 소견","K-TIRADS 5"],["베데스다 IV: 여포성 종양","베데스다 IV"]],
+ "THY-004":[["한국 갑상선 초음파 분류(K-TIRADS)","K-TIRADS"],["K-TIRADS 4: 중간 의심 소견","K-TIRADS 4"],["베데스다 V: 악성 의심","베데스다 V"]],
+ "THY-005":[["베데스다 I: 비진단","베데스다 I"],["베데스다 III: 의미 불확실 비정형","베데스다 III"],["베데스다 IV: 여포성 종양","베데스다 IV"],["베데스다 V: 악성 의심","베데스다 V"],["세침흡인검사(FNA) 뜻풀이","FNA"]],
+ "THY-006":[["갑상선 베데스다 세포검사 분류","갑상선 베데스다"],["베데스다 II: 양성","베데스다 II"],["베데스다 III: 의미 불확실 비정형","베데스다 III"],["중심침생검(CNB) 뜻풀이","CNB"]],
+ "THY-007":[["갑상선 베데스다 세포검사 분류","갑상선 베데스다"],["베데스다 I: 비진단","베데스다 I"]],
+ "THY-008":[["갑상선 베데스다 세포검사 분류","갑상선 베데스다"],["베데스다 IV: 여포성 종양","베데스다 IV"]],
+ "THY-009":[["갑상선 베데스다 세포검사 분류","갑상선 베데스다"],["베데스다 III: 의미 불확실 비정형","베데스다 III"],["K-TIRADS 4: 중간 의심 소견","K-TIRADS 4"]],
+ "THY-010":[["갑상선 베데스다 세포검사 분류","갑상선 베데스다"],["베데스다 VI: 악성","베데스다 VI"],["K-TIRADS 5: 높은 의심 소견","K-TIRADS 5"]],
+ "THY-011":[["갑상선 베데스다 세포검사 분류","갑상선 베데스다"],["베데스다 V: 악성 의심","베데스다 V"]],
+
+ "PRO-001":[["PSA 변화 속도(PSAV)","PSAV"],["유리 PSA 비율(percent free PSA)","유리 PSA 비율"],["PSA 기본 뜻풀이","PSA"]],
+ "PRO-002":[["PSA 밀도(PSAD)","PSAD"],["유리 PSA 비율(percent free PSA)","유리 PSA 비율"],["PSA 기본 뜻풀이","PSA"]],
+ "PRO-003":[["PSA 밀도(PSAD)","PSAD"],["PSA 변화 속도(PSAV)","PSAV"],["PSA 기본 뜻풀이","PSA"]],
+ "PRO-004":[["다중매개변수 전립선 MRI(mpMRI)","mpMRI"],["전립선 MRI 표적 조직검사","전립선 MRI 표적 조직검사"]],
+ "PRO-005":[["전립선 MRI 판독 분류(PI-RADS)","PI-RADS"],["전립선 MRI 표적 조직검사","전립선 MRI 표적 조직검사"]],
+ "PRO-006":[["전립선암 병리 등급군(Grade Group)","Grade Group"],["글리슨 3+4=7","Gleason 3+4"],["글리슨 4+3=7","Gleason 4+3"]],
+ "PRO-007":[["글리슨 점수(Gleason score)","글리슨 점수"],["글리슨 3+4=7","Gleason 3+4"],["글리슨 4+3=7","Gleason 4+3"]],
+ "PRO-008":[["글리슨 4+3=7","Gleason 4+3"],["전립선암 병리 등급군(Grade Group)","Grade Group"]],
+ "PRO-009":[["글리슨 3+4=7","Gleason 3+4"],["전립선암 병리 등급군(Grade Group)","Grade Group"]],
+ "PRO-010":[["전립선 체계적 조직검사","전립선 체계적 조직검사"],["전립선 MRI 판독 분류(PI-RADS)","PI-RADS"]],
+ "PRO-011":[["전립선 MRI 표적 조직검사","전립선 MRI 표적 조직검사"]],
+ "PRO-012":[["다중매개변수 전립선 MRI(mpMRI)","mpMRI"],["PSA 기본 뜻풀이","PSA"]],
+
+ "BIL-001":[["담관암(CCA)","CCA"],["담낭암","담낭암"]],
+ "BIL-002":[["간내 담관암(iCCA)","iCCA"],["간문부 담관암(pCCA)","pCCA"],["원위부 담관암(dCCA)","dCCA"]],
+ "BIL-003":[["담관암(CCA)","CCA"],["FGFR2 융합·재배열","FGFR2 융합"],["담관암 IDH1 R132 변이","IDH1 R132"]],
+ "BIL-004":[["간내 담관암(iCCA)","iCCA"],["원위부 담관암(dCCA)","dCCA"]],
+ "BIL-005":[["간문부 담관암(pCCA)","pCCA"],["담낭암","담낭암"]],
+ "BIL-006":[["담도계 암(BTC)","BTC"],["담관암(CCA)","CCA"]],
+ "BIL-007":[["담관암 IDH1 R132 변이","IDH1 R132"],["간내 담관암(iCCA)","iCCA"]],
+ "BIL-008":[["FGFR2 융합·재배열","FGFR2 융합"]],
+ "BIL-009":[["담도계 암(BTC)","BTC"],["FGFR2 융합·재배열","FGFR2 융합"]],
+ "BIL-010":[["경피경간 담도 배액술(PTBD)","PTBD"],["담관 막힘","담관 막힘"],["ERCP와 비교","ERCP"]],
+ "BIL-011":[["담관 막힘","담관 막힘"],["담도 스텐트와 비교","담도 스텐트"]],
+ "BIL-012":[["자기공명 담췌관조영술(MRCP)","MRCP"],["경피경간 담도 배액술(PTBD)","PTBD"]],
+
+ "PAN-001":[["절제 가능 췌장암","절제 가능 췌장암"],["경계성 절제 가능 췌장암","경계성 절제 가능 췌장암"]],
+ "PAN-002":[["경계성 절제 가능 췌장암","경계성 절제 가능 췌장암"],["국소 진행 췌장암","국소 진행 췌장암"]],
+ "PAN-003":[["절제 가능 췌장암","절제 가능 췌장암"],["국소 진행 췌장암","국소 진행 췌장암"]],
+ "PAN-004":[["경계성 절제 가능 췌장암","경계성 절제 가능 췌장암"],["췌장 전용 CT","췌장 전용 CT"]],
+ "PAN-005":[["경계성 절제 가능 췌장암","경계성 절제 가능 췌장암"],["내시경초음파(EUS)","EUS"]],
+ "PAN-006":[["내시경초음파 유도 조직생검(EUS-FNB)","EUS-FNB"],["내시경 역행 담췌관 조영술(ERCP)","ERCP"]],
+ "PAN-007":[["내시경초음파(EUS)","EUS"]],
+ "PAN-008":[["내시경초음파(EUS)","EUS"],["담도 스텐트","담도 스텐트"]],
+ "PAN-009":[["내시경 역행 담췌관 조영술(ERCP)","ERCP"]],
+ "PAN-010":[["췌장 전용 CT","췌장 전용 CT"]],
+ "PAN-011":[["원위부 췌장절제술","원위부 췌장절제술"],["췌장효소 보충(PERT)","PERT"]],
+ "PAN-012":[["췌십이지장절제술(휘플 수술)","휘플 수술"],["췌장효소 보충(PERT)","PERT"]],
+
+ "GST-001":[["위식도접합부 선암(GEJ 선암)","GEJ 선암"]],
+ "GST-002":[["위식도접합부(GEJ)","GEJ"],["위암 HER2 단백질 염색","위암 HER2 IHC"]],
+ "GST-003":[["위암 HER2 IHC 2+","위암 HER2 2+"],["위암 HER2 유전자 증폭 검사","위암 HER2 ISH"],["위암 HER2 발현의 부위별 차이","위암 HER2 이질성"]],
+ "GST-004":[["위암 HER2 단백질 염색","위암 HER2 IHC"],["위암 HER2 유전자 증폭 검사","위암 HER2 ISH"],["유방암 HER2 IHC 2+ 설명과 비교","HER2 IHC 2+"]],
+ "GST-005":[["위암 HER2 IHC 2+","위암 HER2 2+"],["위암 HER2 발현의 부위별 차이","위암 HER2 이질성"]],
+ "GST-006":[["위암 HER2 단백질 염색","위암 HER2 IHC"],["위암 HER2 유전자 증폭 검사","위암 HER2 ISH"]],
+ "GST-007":[["CLDN18.2 단백질 염색","CLDN18.2 IHC"],["CLDN18.2 양성","CLDN18.2 양성"]],
+ "GST-008":[["클라우딘 18.2(CLDN18.2)","CLDN18.2"],["CLDN18.2 양성","CLDN18.2 양성"]],
+ "GST-009":[["CLDN18.2 단백질 염색","CLDN18.2 IHC"],["위암 PD-L1 종합 양성 점수(PD-L1 CPS)","위암 PD-L1 CPS"]],
+ "GST-010":[["CLDN18.2 단백질 염색","CLDN18.2 IHC"],["위암 HER2 단백질 염색","위암 HER2 IHC"],["폐암 등에서 쓰는 TPS와 비교","PD-L1 TPS"]],
+ "GST-011":[["EBER 제자리부합검사(EBER ISH)","EBER ISH"]],
+ "GST-012":[["엡스타인–바 바이러스 관련 위암(EBV 관련 위암)","EBV 관련 위암"]],
+
+ "RPT-001":[["순환종양 DNA(ctDNA)","ctDNA"],["혈장 종양 DNA 분율","혈장 종양 DNA 분율"],["의미 불확실 클론성 조혈(CHIP)","CHIP"]],
+ "RPT-002":[["혈장 종양 DNA 분율","혈장 종양 DNA 분율"],["조직 내 종양세포 비율","조직 내 종양세포 비율"]],
+ "RPT-003":[["세포유리 DNA(cfDNA)","cfDNA"],["변이 대립유전자 비율(VAF)","VAF"]],
+ "RPT-004":[["변이 대립유전자 비율(VAF)","VAF"],["검출 한계(LoD)","LoD"]],
+ "RPT-005":[["염기서열 읽기 깊이","read depth"],["유전자검사 판정 불가","유전자검사 판정 불가"]],
+ "RPT-006":[["분석 범위 충족률","분석 범위 충족률"],["검출 한계(LoD)","LoD"]],
+ "RPT-007":[["염기서열 읽기 깊이","read depth"],["검출 한계(LoD)","LoD"]],
+ "RPT-008":[["유전자검사 판정 불가","유전자검사 판정 불가"],["검출 한계(LoD)","LoD"],["변이 미검출","변이 미검출"]],
+ "RPT-009":[["검체량 부족(QNS)","QNS"],["검출 한계(LoD)","LoD"],["변이 미검출","변이 미검출"]],
+ "RPT-010":[["세포유리 DNA(cfDNA)","cfDNA"],["종양·정상 검체 쌍 검사","종양 정상 검체 쌍 검사"]],
+ "RPT-011":[["의미 불확실 클론성 조혈(CHIP)","CHIP"]],
+ "RPT-012":[["염기서열 읽기 깊이","read depth"],["NGS","NGS"]],
+
+ "CRC-001":[["현미부수체 안정형(MSS)","MSS"],["불일치 복구 단백질 면역조직화학검사(MMR IHC)","MMR IHC"]],
+ "CRC-002":[["저빈도 현미부수체 불안정성(MSI-L)","MSI-L"],["현미부수체 불안정성 PCR 검사(MSI-PCR)","MSI-PCR"]],
+ "CRC-003":[["현미부수체 안정형(MSS)","MSS"],["현미부수체 불안정성 PCR 검사(MSI-PCR)","MSI-PCR"]],
+ "CRC-004":[["현미부수체 불안정성 PCR 검사(MSI-PCR)","MSI-PCR"],["MLH1·PMS2 단백질 소실","MLH1 PMS2 소실"]],
+ "CRC-005":[["불일치 복구 단백질 면역조직화학검사(MMR IHC)","MMR IHC"],["저빈도 현미부수체 불안정성(MSI-L)","MSI-L"]],
+ "CRC-006":[["MLH1 프로모터 메틸화","MLH1 프로모터 메틸화"],["린치 증후군(Lynch syndrome)","린치 증후군"]],
+ "CRC-007":[["MSH6 단독 소실","MSH6 단독 소실"],["린치 증후군(Lynch syndrome)","린치 증후군"]],
+ "CRC-008":[["MLH1·PMS2 단백질 소실","MLH1 PMS2 소실"],["린치 증후군(Lynch syndrome)","린치 증후군"]],
+ "CRC-009":[["MSH2·MSH6 단백질 소실","MSH2 MSH6 소실"],["린치 증후군(Lynch syndrome)","린치 증후군"]],
+ "CRC-010":[["MLH1·PMS2 단백질 소실","MLH1 PMS2 소실"],["린치 증후군(Lynch syndrome)","린치 증후군"]],
+ "CRC-011":[["MLH1·PMS2 단백질 소실","MLH1 PMS2 소실"],["MSH2·MSH6 단백질 소실","MSH2 MSH6 소실"]],
+
+ "LNG-001":[["EGFR 엑손 19 결실","EGFR 엑손 19 결실"],["ROS1 유전자 융합","ROS1 융합"]],
+ "LNG-002":[["EGFR L858R","EGFR L858R"],["EGFR 엑손 20 삽입","EGFR 엑손 20 삽입"]],
+ "LNG-003":[["EGFR 엑손 19 결실","EGFR 엑손 19 결실"],["EGFR T790M","EGFR T790M"]],
+ "LNG-004":[["EGFR 엑손 19 결실","EGFR 엑손 19 결실"],["EGFR T790M","EGFR T790M"]],
+ "LNG-005":[["EGFR L858R","EGFR L858R"],["EGFR 엑손 20 삽입","EGFR 엑손 20 삽입"]],
+ "LNG-006":[["RET 유전자 융합","RET 융합"],["EML4–ALK 유전자 융합","EML4–ALK 유전자 융합"]],
+ "LNG-007":[["ROS1 유전자 융합","ROS1 융합"],["NTRK 유전자 융합","NTRK 융합"]],
+ "LNG-008":[["암 성장에 관여하는 드라이버 변이","드라이버 변이"]],
+ "LNG-009":[["BRAF V600E","BRAF V600E"],["암 성장에 관여하는 드라이버 변이","드라이버 변이"]],
+ "LNG-010":[["KRAS G12C","KRAS G12C"],["암 성장에 관여하는 드라이버 변이","드라이버 변이"]],
+ "LNG-011":[["ROS1 유전자 융합","ROS1 융합"],["RET 유전자 융합","RET 융합"]],
+ "LNG-012":[["ROS1 유전자 융합","ROS1 융합"],["RET 유전자 융합","RET 융합"]],
+
+ "BR-001":[["프로게스테론 수용체(PR)","프로게스테론 수용체"],["호르몬 수용체 양성 유방암(HR+)","HR+"],["ER 저양성","ER 저양성"]],
+ "BR-002":[["에스트로겐 수용체(ER)","에스트로겐 수용체"],["호르몬 수용체 양성 유방암(HR+)","HR+"],["부분반응(PR)","부분반응"]],
+ "BR-003":[["에스트로겐 수용체(ER)","에스트로겐 수용체"],["프로게스테론 수용체(PR)","프로게스테론 수용체"],["루미날 A형 유방암","루미날 A"],["루미날 B형 유방암","루미날 B"]],
+ "BR-004":[["에스트로겐 수용체(ER)","에스트로겐 수용체"],["호르몬 수용체 양성 유방암(HR+)","HR+"]],
+ "BR-005":[["HER2 IHC 2+","HER2 IHC 2+"],["HER2 제자리부합검사(HER2 ISH)","HER2 ISH"]],
+ "BR-006":[["HER2 제자리부합검사(HER2 ISH)","HER2 ISH"],["HER2 양성 유방암","HER2 양성 유방암"],["HER2 저발현(HER2-low)","HER2 저발현"]],
+ "BR-007":[["HER2 면역조직화학검사(HER2 IHC)","HER2 IHC"],["HER2 IHC 2+","HER2 IHC 2+"],["HER2 양성 유방암","HER2 양성 유방암"],["형광제자리부합법(FISH)","FISH"]],
+ "BR-008":[["HER2 IHC 2+","HER2 IHC 2+"],["HER2 저발현(HER2-low)","HER2 저발현"],["HER2 초저발현(HER2-ultralow)","HER2 초저발현"]],
+ "BR-009":[["HER2 양성 유방암","HER2 양성 유방암"],["HER2 초저발현(HER2-ultralow)","HER2 초저발현"],["HER2 IHC 2+","HER2 IHC 2+"]],
+ "BR-010":[["HER2 양성 유방암","HER2 양성 유방암"],["HER2 저발현(HER2-low)","HER2 저발현"]],
+ "BR-011":[["루미날 B형 유방암","루미날 B"],["호르몬 수용체 양성 유방암(HR+)","HR+"],["Ki-67 증식지수","Ki-67"]],
+ "BR-012":[["루미날 A형 유방암","루미날 A"],["호르몬 수용체 양성 유방암(HR+)","HR+"],["Ki-67 증식지수","Ki-67"]],
+ "MST-001":[["개정 국제 병기 분류(R-ISS)","R-ISS"],["2차 개정 국제 병기 분류(R2-ISS)","R2-ISS"],["베타2 미세글로불린(β2M)","베타2 미세글로불린"]],
+ "MST-002":[["국제 병기 분류(ISS)","ISS"],["2차 개정 국제 병기 분류(R2-ISS)","R2-ISS"],["젖산탈수소효소(LDH)","LDH"]],
+ "MST-003":[["개정 국제 병기 분류(R-ISS)","R-ISS"],["1번 염색체 긴 팔 증가(1q+)","1q+"]],
+ "MST-004":[["국제 병기 분류(ISS)","ISS"],["젖산탈수소효소(LDH)","LDH"]],
+ "MST-005":[["개정 국제 병기 분류(R-ISS)","R-ISS"],["베타2 미세글로불린(β2M)","베타2 미세글로불린"]],
+ "MST-006":[["4번·14번 염색체 전좌[t(4;14)]","t(4;14)"],["14번·16번 염색체 전좌[t(14;16)]","t(14;16)"],["1번 염색체 긴 팔 증가(1q+)","1q+"],["형광제자리부합법(FISH)","FISH"]],
+ "MST-007":[["17번 염색체 짧은 팔 결실(del17p)","del17p"],["14번·16번 염색체 전좌[t(14;16)]","t(14;16)"],["형광제자리부합법(FISH)","FISH"]],
+ "MST-008":[["4번·14번 염색체 전좌[t(4;14)]","t(4;14)"],["17번 염색체 짧은 팔 결실(del17p)","del17p"],["형광제자리부합법(FISH)","FISH"]],
+ "MST-009":[["2차 개정 국제 병기 분류(R2-ISS)","R2-ISS"],["17번 염색체 짧은 팔 결실(del17p)","del17p"],["형광제자리부합법(FISH)","FISH"]],
+ "MST-010":[["엄격한 완전반응(sCR)","sCR"],["측정가능 잔존질환 음성(MRD 음성)","MRD 음성"]],
+ "MST-011":[["매우 좋은 부분반응(VGPR)","VGPR"],["측정가능 잔존질환 음성(MRD 음성)","MRD 음성"]],
+ "MST-012":[["엄격한 완전반응(sCR)","sCR"],["매우 좋은 부분반응(VGPR)","VGPR"],["측정가능 잔존질환(MRD)","MRD"]],
+ "MYE-001":[["다발골수종","다발골수종"],["형질세포종","형질세포종"]],
+ "MYE-002":[["M 스파이크","M스파이크"],["혈청 단백전기영동(SPEP)","SPEP"],["의의불명 단클론감마글로불린병증(MGUS)","MGUS"]],
+ "MYE-003":[["M단백","M단백"],["혈청 단백전기영동(SPEP)","SPEP"],["면역고정 전기영동(IFE)","IFE"]],
+ "MYE-004":[["M 스파이크","M스파이크"],["면역고정 전기영동(IFE)","IFE"],["혈청 유리경쇄(sFLC)","혈청 유리경쇄"]],
+ "MYE-005":[["혈청 단백전기영동(SPEP)","SPEP"],["M단백","M단백"]],
+ "MYE-006":[["유리경쇄 비율(FLC ratio)","유리경쇄 비율"],["벤스존스 단백","벤스존스 단백"]],
+ "MYE-007":[["혈청 유리경쇄(sFLC)","혈청 유리경쇄"],["SLiM-CRAB 기준","SLiM-CRAB"]],
+ "MYE-008":[["무증상 다발골수종(SMM)","SMM"],["다발골수종","다발골수종"]],
+ "MYE-009":[["의의불명 단클론감마글로불린병증(MGUS)","MGUS"],["SLiM-CRAB 기준","SLiM-CRAB"]],
+ "MYE-010":[["SLiM-CRAB 기준","SLiM-CRAB"],["용해성 뼈 병변","용해성 뼈 병변"]],
+ "MYE-011":[["CRAB 기준","CRAB"],["유리경쇄 비율(FLC ratio)","유리경쇄 비율"]],
+ "MYE-012":[["CRAB 기준","CRAB"],["형질세포종","형질세포종"]],
+ "MYE-013":[["혈청 유리경쇄(sFLC)","혈청 유리경쇄"],["면역고정 전기영동(IFE)","IFE"]],
+ "MYE-014":[["형질세포","형질세포"],["다발골수종","다발골수종"]],
+ "MYE-015":[["M단백","M단백"],["의의불명 단클론감마글로불린병증(MGUS)","MGUS"],["무증상 다발골수종(SMM)","SMM"],["SLiM-CRAB 기준","SLiM-CRAB"],["형질세포종","형질세포종"],["개정 국제 병기 분류(R-ISS)","R-ISS"],["매우 좋은 부분반응(VGPR)","VGPR"]],
+ "ALL-001":[["T세포 급성림프모구백혈병(T-ALL)","T-ALL"],["유세포분석","유세포분석"]],
+ "ALL-002":[["B세포 급성림프모구백혈병(B-ALL)","B-ALL"],["유세포분석","유세포분석"]],
+ "ALL-003":[["필라델피아 염색체 유사형 ALL(Ph-like ALL)","Ph-like ALL"],["B세포 급성림프모구백혈병(B-ALL)","B-ALL"],["BCR::ABL1 융합 유전자","BCR::ABL1"]],
+ "ALL-004":[["필라델피아 염색체 양성 ALL(Ph+ ALL)","Ph+ ALL"],["B세포 급성림프모구백혈병(B-ALL)","B-ALL"]],
+ "ALL-005":[["B세포 급성림프모구백혈병(B-ALL)","B-ALL"],["T세포 급성림프모구백혈병(T-ALL)","T-ALL"]],
+ "ALL-006":[["B세포 급성림프모구백혈병(B-ALL)","B-ALL"],["T세포 급성림프모구백혈병(T-ALL)","T-ALL"],["CD19","CD19"],["CD22","CD22"]],
+ "ALL-007":[["뇌척수액(CSF)","뇌척수액"],["척수강 내 항암치료","척수강 내 항암치료"]],
+ "ALL-008":[["요추천자","요추천자"],["집락자극인자(CSF)","집락자극인자"]],
+ "ALL-009":[["요추천자","요추천자"],["중추신경계 예방치료","중추신경계 예방치료"]],
+ "ALL-010":[["척수강 내 항암치료","척수강 내 항암치료"],["뇌척수액(CSF)","뇌척수액"]],
+ "ALL-011":[["CD22","CD22"],["유세포분석","유세포분석"]],
+ "ALL-012":[["CD19","CD19"],["유세포분석","유세포분석"]],
+ "ALL-013":[["뇌척수액(CSF)","뇌척수액"],["호중구 생성을 돕는 약(G-CSF)","G-CSF"]],
+ "AML-001":[["핵형 검사","핵형 검사"],["ELN 유전학적 위험 분류","ELN 위험군"]],
+ "AML-002":[["ELN 유전학적 위험 분류","ELN 위험군"],["핵심결합인자 급성골수성백혈병(CBF-AML)","CBF-AML"]],
+ "AML-003":[["핵형 검사","핵형 검사"],["FLT3 내부 직렬 중복(FLT3-ITD)","FLT3-ITD"],["NPM1 유전자","NPM1"]],
+ "AML-004":[["FLT3 내부 직렬 중복(FLT3-ITD)","FLT3-ITD"],["FLT3 티로신키나제 영역 변이(FLT3-TKD)","FLT3-TKD"]],
+ "AML-005":[["FLT3 유전자","FLT3"],["FLT3 티로신키나제 영역 변이(FLT3-TKD)","FLT3-TKD"]],
+ "AML-006":[["FLT3 유전자","FLT3"],["FLT3 내부 직렬 중복(FLT3-ITD)","FLT3-ITD"]],
+ "AML-007":[["FLT3 유전자","FLT3"],["CEBPA 유전자","CEBPA"],["측정가능 잔존질환(MRD)","MRD"]],
+ "AML-008":[["NPM1 유전자","NPM1"],["ELN 유전학적 위험 분류","ELN 위험군"]],
+ "AML-009":[["핵형 검사","핵형 검사"],["ELN 유전학적 위험 분류","ELN 위험군"]],
+ "AML-010":[["PML::RARA 융합 유전자","PML::RARA"],["급성골수성백혈병(AML)","AML"]],
+ "AML-011":[["급성전골수구성백혈병(APL)","APL"],["핵심결합인자 급성골수성백혈병(CBF-AML)","CBF-AML"]],
+ "AML-012":[["모세포","모세포"]],
+ "CML-001":[["필라델피아 염색체(Ph 염색체)","필라델피아 염색체"],["BCR::ABL1 정량 PCR 검사","BCR::ABL1 정량 PCR"]],
+ "CML-002":[["BCR::ABL1 융합 유전자","BCR::ABL1"],["완전 세포유전학적 반응(CCyR)","완전 세포유전학적 반응"]],
+ "CML-003":[["국제척도(IS)","BCR::ABL1 국제척도"],["주요 분자반응(MMR)","주요 분자반응"]],
+ "CML-004":[["BCR::ABL1 정량 PCR 검사","BCR::ABL1 정량 PCR"],["주요 분자반응(MMR)","주요 분자반응"]],
+ "CML-005":[["깊은 분자반응(DMR)","깊은 분자반응"],["치료 없이 유지되는 관해(TFR)","TFR"],["DNA 불일치 복구(MMR)","DNA 불일치 복구"]],
+ "CML-006":[["주요 분자반응(MMR)","주요 분자반응"],["분자반응 MR4","MR4"],["분자반응 MR4.5","MR4.5"]],
+ "CML-007":[["깊은 분자반응(DMR)","깊은 분자반응"],["분자반응 MR4.5","MR4.5"]],
+ "CML-008":[["깊은 분자반응(DMR)","깊은 분자반응"],["분자반응 MR4","MR4"]],
+ "CML-009":[["주요 분자반응(MMR)","주요 분자반응"],["깊은 분자반응(DMR)","깊은 분자반응"]],
+ "CML-010":[["주요 분자반응(MMR)","주요 분자반응"],["DNA 불일치 복구 결핍(dMMR)","DNA 불일치 복구 결핍"]],
+ "CML-011":[["BCR::ABL1 정량 PCR 검사","BCR::ABL1 정량 PCR"],["완전 혈액학적 반응(CHR)","완전 혈액학적 반응"]],
+ "CML-012":[["주요 분자반응(MMR)","주요 분자반응"],["완전 세포유전학적 반응(CCyR)","완전 세포유전학적 반응"]],
+ "ONCO-001":[["급성림프모구백혈병(ALL)","급성림프모구백혈병"],["만성골수성백혈병(CML)","만성골수성백혈병"],["FLT3 유전자","FLT3"],["ELN 유전학적 위험 분류","ELN 위험군"],["급성전골수구성백혈병(APL)","APL"]],
+ "ONCO-002":[["급성골수성백혈병(AML)","급성골수성백혈병"],["만성림프구성백혈병(CLL)","만성림프구성백혈병"],["B세포 급성림프모구백혈병(B-ALL)","B-ALL"],["T세포 급성림프모구백혈병(T-ALL)","T-ALL"],["중추신경계 예방치료","중추신경계 예방치료"]],
+ "ONCO-003":[["급성골수성백혈병(AML)","급성골수성백혈병"],["만성림프구성백혈병(CLL)","만성림프구성백혈병"],["BCR::ABL1 융합 유전자","BCR::ABL1"],["주요 분자반응(MMR)","주요 분자반응"]],
+ "ONCO-004":[["급성림프모구백혈병(ALL)","급성림프모구백혈병"],["만성골수성백혈병(CML)","만성골수성백혈병"]],
+ "ONCO-005":[["소세포폐암(SCLC)","소세포폐암"],["폐암","폐암"]],
+ "ONCO-006":[["비소세포폐암(NSCLC)","비소세포폐암"],["폐암","폐암"]],
+ "ONCO-007":[["유방암","유방암"]],
+ "ONCO-008":[["원발성 중추신경계 림프종(PCNSL)","원발성 중추신경계 림프종"]],
+ "ONCO-009":[["원발성 중추신경계 림프종(PCNSL)","원발성 중추신경계 림프종"]],
+ "ONCO-010":[["미만성 거대 B세포 림프종(DLBCL)","미만성 거대 B세포 림프종"],["교모세포종(GBM)","교모세포종"]],
+ "ONCO-011":[["비소세포폐암(NSCLC)","비소세포폐암"],["소세포폐암(SCLC)","소세포폐암"]],
+ "ONCO-012":[["삼중음성유방암(TNBC)","삼중음성유방암"],["에스트로겐 수용체(ER)","에스트로겐 수용체"],["HER2 저발현(HER2-low)","HER2 저발현"]],
+ "PREV-001":[["급성 오심·구토","급성 오심"],["지연성 오심·구토","지연성 오심·구토"],["예기성 오심·구토","예기성 오심"]],
+ "PREV-002":[["지연성 오심·구토","지연성 오심·구토"],["항암치료로 인한 메스꺼움·구토(CINV)","CINV"]],
+ "CARE-035":[["급성 오심·구토","급성 오심"],["예방용 항구토제","예방용 항구토제"]],
+ "CARE-034":[["항암치료로 인한 메스꺼움·구토(CINV)","CINV"],["예방용 항구토제","예방용 항구토제"]],
+ "PREV-005":[["예방용 항구토제","예방용 항구토제"],["증상 시 추가 항구토제(구제약)","추가 항구토제"]],
+ "CARE-036":[["예방용 항구토제","예방용 항구토제"],["증상 시 추가 항구토제(구제약)","추가 항구토제"],["5-HT3 수용체 차단제","5-HT3 수용체 차단제"],["NK1 수용체 차단제","NK1 수용체 차단제"]],
+ "PREV-007":[["증상 시 추가 항구토제(구제약)","추가 항구토제"],["항구토제","항구토제"]],
+ "PREV-008":[["예방용 항구토제","예방용 항구토제"],["돌발성 오심·구토","돌발성 오심"]],
+ "PREV-009":[["NK1 수용체 차단제","NK1 수용체 차단제"],["항구토제","항구토제"]],
+ "PREV-010":[["5-HT3 수용체 차단제","5-HT3 수용체 차단제"],["항구토제","항구토제"]],
+ "PREV-011":[["페그필그라스팀","페그필그라스팀"],["호중구 감소증","호중구 감소"]],
+ "PREV-012":[["호중구 생성을 돕는 약(G-CSF)","G-CSF"]],
+ "CARE-007":[["호중구 생성을 돕는 약(G-CSF)","G-CSF"],["페그필그라스팀","페그필그라스팀"]],
+ "CARE-032":[["급성 오심·구토","급성 오심"],["지연성 오심·구토","지연성 오심·구토"],["예기성 오심·구토","예기성 오심"]],
+ "SAFE-001":[["약물이상반응(ADR)","약물이상반응"],["중대한 이상사례(SAE)","중대한 이상사례"],["치료 중 발생 이상사례(TEAE)","TEAE"]],
+ "SAFE-002":[["이상사례(AE)","이상사례"],["치료 관련 이상사례(TRAE)","TRAE"]],
+ "SAFE-003":[["이상사례(AE)","이상사례"],["이상사례의 심한 정도(grade)","이상사례 등급"]],
+ "SAFE-004":[["치료 관련 이상사례(TRAE)","TRAE"],["이상사례(AE)","이상사례"]],
+ "SAFE-005":[["치료 중 발생 이상사례(TEAE)","TEAE"],["약물이상반응(ADR)","약물이상반응"]],
+ "SAFE-006":[["이상사례의 심한 정도(grade)","이상사례 등급"],["환자가 답하는 부작용 설문(PRO-CTCAE)","PRO-CTCAE"]],
+ "SAFE-007":[["중대한 이상사례(SAE)","중대한 이상사례"],["이상사례 등급 기준(CTCAE)","CTCAE"]],
+ "SAFE-008":[["환자가 답하는 부작용 설문(PRO-CTCAE)","PRO-CTCAE"]],
+ "SAFE-009":[["이상사례 등급 기준(CTCAE)","CTCAE"],["환자 보고 결과(PRO)","환자 보고 결과"]],
+ "SAFE-010":[["최대 내약 용량(MTD)","MTD"],["임상시험 1상","1상"]],
+ "SAFE-011":[["용량 제한 독성(DLT)","DLT"]],
+ "SURV-001":[["치료 후 관리 계획", "치료 후 관리 계획"], ["치료 후 재발 감시", "치료 후 재발 감시"]],
+ "SURV-002":[["추적 진료", "추적 진료"], ["암 치료 요약서", "암 치료 요약서"]],
+ "SURV-003":[["치료 후 관리 계획", "치료 후 관리 계획"]],
+ "SURV-004":[["지속되는 부작용", "지속되는 부작용"], ["추적 진료", "추적 진료"]],
+ "SURV-005":[["지연 부작용", "지연 부작용"], ["추적 진료", "추적 진료"]],
+ "SURV-006":[["재발", "재발"], ["치료 후 재발 감시", "치료 후 재발 감시"], ["추적 진료", "추적 진료"]],
+ "SURV-007":[["추적 진료", "추적 진료"], ["두 번째 원발암(이차암)", "두 번째 원발암"]],
+ "SURV-008":[["지연 부작용", "지연 부작용"], ["추적 진료", "추적 진료"]],
+ "SURV-009":[["지연 부작용", "지연 부작용"], ["추적 진료", "추적 진료"]],
+ "SURV-010":[["암 치료 요약서", "암 치료 요약서"]],
+ "SURV-011":[["재발에 대한 두려움", "재발에 대한 두려움"], ["추적 진료", "추적 진료"]],
+ "SURV-012":[["암생존자 통합지지", "암생존자 통합지지"], ["치료 후 재발 감시", "치료 후 재발 감시"]],
+ "BASE-041":[["두 번째 원발암(이차암)", "이차암"], ["치료 후 재발 감시", "재발 감시"]],
+ "TRIAL-001":[["참여 기준(선정·제외 기준)", "임상시험 참여 기준"], ["임상시험 참여 동의", "임상시험 동의서"]],
+ "TRIAL-002":[["임상시험 2상","2상"],["임상시험 3상","3상"],["임상시험 4상","4상"],["용량 제한 독성(DLT)","DLT"]],
+ "TRIAL-003":[["임상시험 1상", "1상"], ["임상시험 3상", "3상"]],
+ "TRIAL-004":[["임상시험 1상", "1상"], ["임상시험 2상", "2상"], ["임상시험 4상", "4상"]],
+ "TRIAL-005":[["임상시험 3상", "3상"]],
+ "TRIAL-006":[["대조군", "대조군"], ["눈가림(맹검)", "눈가림"]],
+ "TRIAL-007":[["위약", "위약"], ["표준치료", "표준치료"]],
+ "TRIAL-008":[["대조군", "대조군"], ["표준치료", "표준치료"]],
+ "TRIAL-009":[["대조군", "대조군"]],
+ "TRIAL-010":[["임상시험 참여 전 확인(스크리닝)", "임상시험 스크리닝"], ["임상시험 참여 동의", "임상시험 동의서"]],
+ "TRIAL-011":[["참여 기준(선정·제외 기준)", "임상시험 참여 기준"], ["임상시험 참여 동의", "임상시험 동의서"]],
+ "TRIAL-012":[["참여 기준(선정·제외 기준)", "임상시험 참여 기준"], ["임상시험계획서(프로토콜)", "임상시험계획서"], ["임상시험심사위원회(IRB)", "IRB"]],
+ "TRIAL-013":[["무작위 배정", "무작위 배정"], ["공개 시험(오픈라벨)", "공개 시험"]],
+ "TRIAL-014":[["무작위 배정", "무작위 배정"], ["눈가림(맹검)", "눈가림"]],
+ "TRIAL-015":[["임상시험 참여 동의", "임상시험 동의서"], ["임상시험심사위원회(IRB)", "IRB"]],
+ "TRIAL-016":[["임상시험 참여 동의", "임상시험 동의서"], ["임상시험계획서(프로토콜)", "임상시험계획서"]],
+ "BASE-028":[["항체약물접합체(ADC)","항체약물접합체"],["티로신키나제 억제제(TKI)","TKI"],["단클론항체","단클론항체"]],
+ "BASE-004":[["HER2 표적치료","HER2 표적치료"],["HER2 IHC 2+","HER2 IHC 2+"],["HER2 저발현(HER2-low)","HER2 저발현"],["HER2 초저발현(HER2-ultralow)","HER2 초저발현"]],
+ "TARG-001":[["이중특이항체","이중특이항체"],["영상 ADC","MRI ADC"]],
+ "TARG-002":[["항체약물접합체(ADC)","항체약물접합체"]],
+ "TARG-004":[["CAR-T 세포치료","CAR-T"],["항체약물접합체(ADC)","항체약물접합체"]],
+ "TARG-009":[["이중특이항체","이중특이항체"],["CAR-T 세포치료","CAR-T"]],
+ "TARG-010":[["CD30","CD30"],["항체약물접합체(ADC)","항체약물접합체"]],
+ "TARG-011":[["T-DM1","T-DM1"]],
+ "TARG-012":[["T-DXd","T-DXd"]],
+ "BASE-005":[["PD-1","PD-1"],["TPS","TPS"],["CPS","CPS"]],
+ "BASE-029":[["면역관문억제제","면역관문억제제"],["면역 관련 이상반응","면역 관련 이상반응"]],
+ "IMM-001":[["면역관문억제제","면역관문억제제"]],
+ "IMM-002":[["PD-1 억제제","PD-1 억제제"],["면역 관련 이상반응","면역 관련 이상반응"]],
+ "IMM-003":[["PD-L1","PD-L1"],["PD-L2","PD-L2"]],
+ "IMM-006":[["PD-L1 억제제","PD-L1 억제제"]],
+ "IMM-007":[["PD-1 억제제","PD-1 억제제"]],
+ "IMM-008":[["CPS","CPS"]],
+ "IMM-009":[["TPS","TPS"]],
+ "CARE-129":[["면역치료 관련 뇌하수체염","면역치료 관련 뇌하수체염"]],
+ "HL-001":[["초기 불리군","초기 불리군"]],
+ "HL-002":[["초기 불리군","초기 불리군"],["잔여 종괴","잔여 종괴"]],
+ "HL-003":[["초기 불리군","초기 불리군"],["큰 종괴","큰 종괴"]],
+ "HL-004":[["초기 유리군","초기 유리군"],["적혈구침강속도(ESR)","ESR"]],
+ "HL-006":[["중간 PET-CT","중간 PET-CT"]],
+ "HL-007":[["도빌 점수","도빌 점수"],["치료 종료 PET-CT","치료 종료 PET"]],
+ "HL-008":[["중간 PET-CT","중간 PET-CT"],["잔여 종괴","잔여 종괴"]],
+ "HL-009":[["중간 PET-CT","중간 PET-CT"],["FDG 섭취 증가","FDG 섭취 증가"]],
+ "HL-011":[["AVD 요법","AVD"]],
+ "HL-012":[["ABVD 요법","ABVD"]],
+ "HL-014":[["중간 PET-CT","중간 PET-CT"],["도빌 점수","도빌 점수"]],
+ "DX-012":[["비조영 CT","비조영 CT"],["저선량 CT","저선량 CT"]],
+ "DX-013":[["조영제","조영제"],["조영증강","조영증강"]],
+ "DX-014":[["FDG 섭취 증가","FDG 섭취 증가"],["SUV","SUV"]],
+ "DX-015":[["FDG 섭취 증가","FDG 섭취 증가"],["SUV","SUV"]],
+ "IMG-001":[["영상 판독 결론","영상 판독 결론"],["이전 영상과 비교","이전 영상과 비교"]],
+ "IMG-002":[["영상 판독 소견","영상 판독 소견"]],
+ "IMG-004":[["미결정 폐결절","미결정 폐결절"],["간유리음영","간유리음영"]],
+ "IMG-005":[["폐결절","폐결절"]],
+ "IMG-008":[["조영증강","조영증강"],["비조영 CT","비조영 CT"]],
+ "IMG-009":[["조영제","조영제"]],
+ "IMG-010":[["저선량 CT","저선량 CT"]],
+ "IMG-011":[["비조영 CT","비조영 CT"]],
+ "IMG-012":[["표준섭취계수(SUV)","SUV"]],
+ "IMG-013":[["FDG 섭취 증가","FDG 섭취 증가"]],
+ "BASE-052":[["절제생검","절제생검"],["중심침생검","중심침생검"],["세침흡인검사","세침흡인검사"]],
+ "DX-004":[["절제면 양성","절제면 양성"],["절제면 음성","절제면 음성"]],
+ "PATH-001":[["절개생검","절개생검"],["중심침생검","중심침생검"]],
+ "PATH-002":[["절제생검","절제생검"]],
+ "PATH-003":[["세침흡인검사(FNA)","세침흡인검사"]],
+ "PATH-004":[["중심침생검(CNB)","중심침생검"],["세포검사","세포검사"]],
+ "PATH-006":[["영구절편","영구절편"]],
+ "PATH-007":[["동결절편검사","동결절편검사"]],
+ "PATH-008":[["절제면 음성","절제면 음성"]],
+ "PATH-009":[["절제면 양성","절제면 양성"]],
+ "PATH-012":[["침윤암","침윤암"]],
+ "PATH-013":[["제자리암","제자리암"]],
+ "PATH-014":[["CD30","CD30"]],
+ "PATH-015":[["리드-스턴버그 세포","리드-스턴버그 세포"],["면역표현형 검사","면역표현형"]],
+ "BASE-024":[["치료 차수","치료 차수"],["C1D1 표기","C1D1"]],
+ "SCH-001":[["치료 주기","치료 주기"],["1차 치료","1차 치료"],["2차 치료","2차 치료"]],
+ "BASE-021":[["치료 주기","치료 주기"],["2차 치료","2차 치료"]],
+ "BASE-022":[["1차 치료","1차 치료"],["C2D1 표기","C2D1"]],
+ "SCH-005":[["치료 차수","치료 차수"],["치료 주기","치료 주기"]],
+ "SCH-006":[["치료 연기","치료 연기"]],
+ "SCH-007":[["계획된 휴약","계획된 휴약"],["항암제 용량 감량","항암제 용량 감량"]],
+ "SCH-008":[["치료 연기","치료 연기"]],
+ "SCH-009":[["지속 주입","지속 주입"],["경구 항암치료","경구 항암치료"]],
+ "SCH-013":[["C1D1 표기","C1D1"],["계획된 휴약","계획된 휴약"]],
+ "BASE-007":[["MSI-H 자세히","고빈도 현미부수체 불안정성"],["dMMR 자세히","불일치 복구 결핍"]],
+ "BASE-009":[["VUS·의미 불확실 변이","VUS"],["변이 미검출","변이 미검출"]],
+ "BASE-012":[["TMB-high","TMB-high"]],
+ "BASE-053":[["체세포 변이","체세포 변이"],["유전성 암 검사 음성","유전성 암 검사 음성"]],
+ "BASE-054":[["생식세포 변이","생식세포 변이"]],
+ "GEN-001":[["병적 변이","병적 변이"],["유전 상담","유전 상담"]],
+ "GEN-002":[["VUS·의미 불확실 변이","VUS"]],
+ "GEN-003":[["유전자 증폭","유전자 증폭"]],
+ "GEN-004":[["복제수 변이(CNV)","CNV"]],
+ "GEN-006":[["동반진단(CDx)","동반진단"]],
+ "GEN-008":[["유전성 암 검사 음성","유전성 암 검사 음성"]],
+ "GEN-009":[["DNA 불일치 복구 결핍(dMMR)","불일치 복구 결핍"]],
+ "GEN-010":[["고빈도 현미부수체 불안정성(MSI-H)","고빈도 현미부수체 불안정성"]],
+ "GEN-013":[["변이 미검출","변이 미검출"]],
+ "CELL-001":[["자가이식","자가이식"],["동종이식","동종이식"]],
+ "CELL-002":[["동종이식","동종이식"],["생착","생착"]],
+ "CELL-003":[["자가이식","자가이식"],["HLA 검사","HLA 검사"]],
+ "CELL-006":[["키메리즘 검사","키메리즘 검사"]],
+ "CELL-008":[["이식편대백혈병 효과(GVL)","GVL"]],
+ "CELL-009":[["이식편대숙주병(GVHD)","GVHD"]],
+ "CELL-010":[["백혈구성분채집","백혈구성분채집"],["가교치료","가교치료"],["림프구 감소 항암요법","림프구 감소 항암요법"]],
+ "CELL-012":[["림프구 감소 항암요법","림프구 감소 항암요법"]],
+ "CELL-013":[["가교치료","가교치료"]],
+ "CELL-014":[["신경독성 증후군(ICANS)","ICANS"]],
+ "CELL-015":[["사이토카인 방출 증후군(CRS)","CRS"]],
+ "BASE-030":[["모의치료 CT","모의치료 CT"],["분할 조사","분할 조사"],["외부 방사선치료","외부 방사선치료"]],
+ "RAD-001":[["근접방사선치료","근접방사선치료"],["모의치료 CT","모의치료 CT"]],
+ "RAD-002":[["외부 방사선치료","외부 방사선치료"]],
+ "RAD-003":[["영상유도 방사선치료(IGRT)","IGRT"]],
+ "RAD-004":[["저분할 방사선치료","저분할 방사선치료"]],
+ "RAD-005":[["분할 조사","분할 조사"]],
+ "RAD-007":[["영상유도 방사선치료(IGRT)","IGRT"]],
+ "RAD-008":[["세기조절 방사선치료(IMRT)","IMRT"]],
+ "RAD-009":[["정위 방사선수술(SRS)","SRS"]],
+ "RAD-010":[["정위체부 방사선치료(SBRT)","SBRT"]],
+ 'RESP-001':[['반응지속기간(DoR)','반응지속기간']],
+ 'RESP-002':[['객관적 반응률(ORR)','객관적 반응률']],
+ 'RESP-003':[['전체 생존기간(OS)','전체 생존기간'],['진행까지의 시간(TTP)','진행까지의 시간']],
+ 'RESP-004':[['무진행 생존기간(PFS)','무진행 생존기간'],['생존기간 중앙값','생존기간 중앙값']],
+ 'BASE-036':[['병리학적 완전반응(pCR)','병리학적 완전반응'],['완치','완치']],
+ 'BASE-040':[['완전반응(CR)','완전반응'],['PCR 검사','PCR 검사']],
+ 'RESP-012':[['관해','관해'],['완전반응(CR)','완전반응']]
+};
+// Only strip known ways of asking what a term means. Never infer a term from symptoms or values.
+function termQuestionCandidates(raw){
+ const literal=normalize(raw);
+ const forms=[];
+ const english=literal.match(/^(?:whatis|whatdoes)([a-z][a-z0-9.,/()’'–-]*?)(mean)?$/);
+ if(english&&(literal.startsWith('whatis')||english[2]))forms.push(english[1]);
+ const korean=literal.match(/^(.+?)(?:무슨뜻(?:이에요|이예요|인가요|이죠|이야|입니까|인지요)?|어떤뜻(?:이에요|인가요|이죠|입니까)?|무슨말(?:이에요|인가요|이죠|입니까)?|뭐(?:예요|에요|죠|야)|뭔가요|무엇(?:인가요|이죠|입니까)|(?:뜻|의미)(?:을|를)?(?:좀)?(?:알려(?:주세요|줘요|줘)|설명해(?:주세요|줘요|줘))|(?:좀)?설명해(?:주세요|줘요|줘))$/);
+ if(korean){
+   const full=korean[1];
+   const unprefixed=full.replace(/^(?:(?:진료실|병원)에서들은|(?:검사)?결과지에(?:적힌|나온)|의료진이말한|의사가말한)/,'');
+   for(const stem of new Set([full,unprefixed])){
+     forms.push(stem);
+     forms.push(stem.replace(/(?:이라고|라는|이란|란|은|는|이|가|을|를|의)$/,''));
+     if(/^(?:[a-z0-9]+(?:[.:-][a-z0-9]+)*)라고$/.test(stem))forms.push(stem.slice(0,-2));
+   }
+ }
+ return [...new Set(forms.filter(v=>v.length>0&&v!==literal))];
+}
+function findTermQuestion(items,raw,scope,copied){
+ for(const term of termQuestionCandidates(raw)){
+   const key=choiceKey(queryKey(term));
+   if(Object.hasOwn(choices,key)&&(scope===null||scope===2))return {term,key,matches:[]};
+   const exact=findUserTerm(items,term,scope,copied).filter(row=>row.rank===0);
+   if(exact.length!==1)continue;
+   const r=exact[0];
+   if(r.t.id==='BASE-013'||r.t.id==='BASE-016'||definitionFor(r.t,r.hit,r.rank,false,r.fromCopy?englishNames[r.t.id]:term)){
+     return {term,key,matches:exact};
+   }
+ }
+ return null;
+}
+
+function resolveTermLookup(items,raw,scope,copied){
+ let key=choiceKey(queryKey(raw)),lookup=raw,fromQuestion=false;
+ let matches=findUserTerm(items,raw,scope,copied);
+ matches=correctionFor(items,raw,scope,matches)||matches;
+ if(!Object.hasOwn(choices,key)&&!matches.some(r=>r.rank===0)){
+   const question=findTermQuestion(items,raw,scope,copied);
+   if(question){lookup=question.term;key=question.key;matches=question.matches;fromQuestion=true;}
+ }
+ const choice=(scope===null||scope===2)&&Object.hasOwn(choices,key)?choices[key]:null;
+ return {key,lookup,fromQuestion,matches,choice};
+}
+function showNoTermResults(raw,scope,key){
+ if(!raw.trim()){
+   ui.status.textContent='검색어를 입력하거나 예시를 선택해 주세요.';
+   return;
+ }
+ if(!key){
+   ui.status.textContent='찾을 용어나 표현을 입력해 주세요.';
+   return;
+ }
+ const wider=scope===null?null:resolveTermLookup(catalog,raw,null,copyIndex);
+ const hasWider=Boolean(wider&&(wider.matches.length||wider.choice));
+ ui.status.textContent=hasWider
+   ?'선택한 범위에는 없지만 전체 자료에서 찾을 수 있어요.'
+   :'일치하는 표현이 없어요. 알고 있는 용어 하나나 다른 표기로 다시 찾아보세요.';
+ const actions=element('div',null,'empty-actions');
+ actions.setAttribute('role','group');actions.setAttribute('aria-label','더 찾는 방법');
+ if(hasWider){
+   const all=element('button','전체 자료에서 다시 찾기','empty-primary');all.type='button';
+   all.addEventListener('click',()=>{ui.scope.value='';showResults();});actions.append(all);
+ }
+ const browse=at('browse');
+ if(!browse.hidden){
+   const choose=element('button','주제별 목록 열기');choose.type='button';
+   choose.addEventListener('click',()=>{
+     browse.open=true;
+     const summary=browse.querySelector('summary');
+     summary.focus({preventScroll:true});
+     summary.scrollIntoView({block:'nearest',behavior:'instant'});
+   });
+   actions.append(choose);
+ }
+ const a=element('a','암종별 FAQ 열기');a.href=faq[0];actions.append(a);
+ ui.entries.append(actions);
+}
 function render(browse=false){
- const raw=ui.term.value, scope=ui.scope.value===''?null:Number(ui.scope.value);
- const key=queryKey(raw), hasInput=Boolean(raw.trim());
- let matches=hasInput?find(catalog,raw,scope):(browse&&scope!==null?catalog.filter(t=>t.scope===scope).map(t=>({t,hit:null,rank:-1})):[]);
- if(hasInput)matches=correctionFor(catalog,raw,scope,matches)||matches;
+ const raw=ui.term.value,scope=ui.scope.value===''?null:Number(ui.scope.value);
+ const hasInput=Boolean(raw.trim());
+ const {key,lookup,fromQuestion,matches,choice}=hasInput?resolveTermLookup(catalog,raw,scope,copyIndex):{
+   key:'',lookup:raw,fromQuestion:false,choice:null,
+   matches:browse&&scope!==null?catalog.filter(t=>t.scope===scope).map(t=>({t,hit:null,rank:-1})):[]
+ };
  at('clear').hidden=!hasInput;
  at('edit-search').hidden=!hasInput;
  ui.entries.replaceChildren();ui.more.hidden=matches.length<=displayed;
+ if(choice){
+  ui.more.hidden=true;
+  ui.status.textContent=key==='mmr'?'문맥에 따라 뜻이 달라요.':choice[1].length===1?'약자만으로 뜻을 단정할 수 없어요.':'서로 다른 두 용어가 있어요.';
+  const card=element('article',null,'result');
+  card.append(element('h3',choice[0]));
+  card.append(element('p',choice[2]||'대소문자만으로는 뜻을 단정할 수 없어요. 결과지의 검사 이름이나 진료 상황을 보고 선택해 주세요.','help'));
+  card.append(termButtons(choice[1],'찾으려는 용어 선택'));if(key==='mmr'){
+    const vaccine=element('nav',null,'links');
+    const a=element('a','예방접종 안내 (MMR 백신을 찾는 경우)');a.href='/care/vaccine/';vaccine.append(a);card.append(vaccine);
+  }ui.entries.append(card);return;
+ }
  if(!matches.length){
-  ui.status.textContent=hasInput?(key?(scope===null?'일치하는 표현이 없어요. 짧은 단어나 다른 표기로 검색해 보세요.':'선택한 자료 범위에 결과가 없어요. 범위를 ‘전체’로 바꿔 보세요.'):'찾을 용어나 표현을 입력해 주세요.'):'검색어를 입력하거나 예시를 선택해 주세요.';
+  showNoTermResults(raw,scope,key);
   return;
  }
- ui.status.textContent=(matches[0].rank>0?'부분 일치 · ':'')+'관련 자료 주제 '+matches.length+'개'+(matches.length>displayed?' · '+displayed+'개 표시 중':'');
- for(const {t,hit,rank,corrected} of matches.slice(0,displayed)){
+ ui.status.textContent=(fromQuestion?'문장에서 찾은 용어 · ':matches[0].rank>0?'부분 일치 · ':'')+'관련 자료 주제 '+matches.length+'개'+(matches.length>displayed?' · '+displayed+'개 표시 중':'');
+ for(const {t,hit,rank,corrected,fromCopy} of matches.slice(0,displayed)){
    const node=element('article',null,'result');
    const group=data.groups[t.group];
    node.append(element('p',group,'category'));
    // A colloquial or safety-sensitive phrase is not a clinical finding or a synonym.
    const same=hit&&hit.key===normalize(t.title);
-   const def=definitionFor(t,hit,rank,corrected,raw);
+   const def=definitionFor(t,hit,rank,corrected,fromCopy?englishNames[t.id]:lookup);
    const headline=def?def[0]:(hit?(same?t.title:hit.label):(t.caution?t.terms[0].label:t.title));
    if(corrected&&def)node.append(element('p','‘'+hit.label+'’는 ‘'+def[0]+'’를 의미하시는 것 같아요.','suggestion'));
-   node.append(element('h3',headline));
+   node.append(termHeading(t.id,headline,Boolean(def)));
    if(def)node.append(element('p',def[1],'definition'));
    else if(hit&&!same&&t.scope===2&&!t.caution)node.append(element('p','연관 용어: '+t.title,'help'));
    if(t.id==='BASE-013')node.append(element('p','PC만으로는 뜻을 단정할 수 없어요. 진료기록에 적힌 전체 이름을 확인해 주세요.','help'));
    else if(t.id==='BASE-016')node.append(element('p','수술 전 치료, 수술 후 보조요법, 치료 중 증상과 부작용을 돕는 지지요법은 서로 달라요. 어느 상황에서 들은 말인지에 맞춰 골라 보세요.','help'));
-   else if(def&&t.id==='BASE-027'&&queryKey(raw)==='케모'){
+   else if(def&&t.id==='BASE-027'&&queryKey(lookup)==='케모'){
      const port=element('button','케모포트 뜻 찾기');
      port.type='button';
      port.addEventListener('click',()=>{ui.term.value='케모포트';showResults();});
@@ -337,26 +1836,199 @@ function render(browse=false){
    }
    if(def){
      const source=element('nav',null,'links sources');source.setAttribute('aria-label','용어 설명 출처');
-     const a=element('a','뜻의 출처: 미국 국립암연구소 (영문)');a.href=def[2].startsWith('https://www.cancer.gov/')?def[2]:nci+def[2];a.rel='noreferrer';
+     const a=element('a','뜻의 출처: '+(def[5]||'미국 국립암연구소')+' ('+(def[6]||'영문')+')');a.href=["https://www.mskcc.org/ko/cancer-care/patient-education/","https://www.fda.gov/media/71195/download","https://www.fda.gov/medical-devices/in-vitro-diagnostics/companion-diagnostics","https://www.eviq.org.au/getmedia/bdf52944-2073-47e0-ba0e-5587b97f83e9/eviQ-PI-3083-Understanding-chemotherapy-v4.pdf.aspx?ext=.pdf","https://staging.seer.cancer.gov/eod_public/input/3.0/appendix/lvi/","https://staging.seer.cancer.gov/eod_public/input/3.4/colon_8th_2018_2026/perineural_invasion/","https://www.radiologyinfo.org/en/info/","https://www.acr.org/-/media/ACR/Files/Practice-Parameters/CT-LungCaScr.pdf","https://www.acr.org/-/media/ACR/Files/RADS/LI-RADS/CTMRI-LI-RADS-v2018-Core.pdf","https://www.acr.org/-/media/ACR/Files/Practice-Parameters/fdg-pet-ct.pdf","https://snmmi.org/common/Uploaded%20files/Web/Clinical%20Practice/Appropriate%20Use%20Criteria/jnm197988_v1.pdf","https://www.ilrog.org/guidelines/#hodgkin-lymphoma","https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S016C.pdf","https://www.acr.org/-/media/ACR/Files/RADS/PI-RADS/PIRADS-V2-1.pdf","https://medlineplus.gov/lab-tests/","https://www.mskcc.org/cancer-care/patient-education/","https://www.niddk.nih.gov/health-information/digestive-diseases/","https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/","https://clinicaltrials.gov/study-basics/glossary","https://mfds.go.kr/wpge/m_664/de010204l003.do","https://www.mfds.go.kr/brd/m_1060/view.do?seq=15825","https://www.cancer.go.kr/lay1/S1T786C784/contents.do","https://cancercontrol.cancer.gov/ocs/definitions","https://database.ich.org/sites/default/files/E2A_Guideline.pdf","https://www.fda.gov/safety/reporting-serious-problems-fda/what-serious-adverse-event","https://www.fda.gov/media/187065/download","https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events","https://healthcaredelivery.cancer.gov/pro-ctcae/measurement.html","https://www.leukemia-net.org/leukemias/cml/recommendations/e8078/infoboxContent11504/ApperleyetalLeukemia2025CMLELN2025GuidelinesforRx.pdf","https://www.leukemia-net.org/sites/leukemia-net/content/e58/e480/e481/e11514/Doehner_H.etal_Blood2022.DiagnosisandmanagementofAMLinadults-2022recommendationsfromaninternationalexpertpanelonbehalfoftheELN.pdf","https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma","https://medlineplus.gov/lab-tests/free-light-chains/","https://medlineplus.gov/lab-tests/immunofixation-ife-blood-test/","https://repository.icr.ac.uk/items/7ba7286a-ba7f-42f8-aa48-5b17750a55ef","https://www.myeloma.org/resource-library/international-myeloma-working-group-imwg-uniform-response-criteria-multiple","https://www.myeloma.org/resource-library/international-myeloma-working-group-consensus-criteria-response-minimal-residual","https://medlineplus.gov/lab-tests/beta-2-microglobulin-b2m-tumor-marker-test/","https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-test/","https://www.cap.org/cap-guidelines/her2-testing-in-breast-cancer-2023-guideline-update/","https://www.cap.org/cap-guidelines/estrogen-and-progesterone-receptor-testing-in-breast-cancer-guideline-update/","https://www.accessdata.fda.gov/cdrh_docs/pdf/P990081S055C.pdf",'https://www.cancer.gov/',"https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq","https://www.cancer.gov/about-cancer/treatment/types/agnostic-cancer-therapies-hp-pdq","https://pubmed.ncbi.nlm.nih.gov/17625570/","https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq","https://www.cap.org/cap-guidelines/mismatch-repair-and-microsatellite-instability-testing-for-immune-checkpoint-inhibitor-therapy/","https://training.seer.cancer.gov/colorectal/cancer-evaluation/genomic-testing.html","https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185/","https://www.accessdata.fda.gov/cdrh_docs/pdf19/P190032S001D.pdf","https://pmc.ncbi.nlm.nih.gov/articles/PMC12591311/","https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment","https://www.cap.org/wp-content/uploads/documents/Molecular-PT-Recommendations_2026.pdf?download=true#page=10","https://www.cancer.gov/publications/dictionaries/genetics-dictionary/def/chip","https://www.cap.org/cap-guidelines/her2-testing-and-clinical-decision-making-in-gastroesophageal-adenocarcinoma/","https://www.cancer.gov/types/stomach","https://www.cancer.gov/types/stomach/hp/stomach-treatment-pdq","https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P230018","https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S006C.pdf#page=8","https://www.jpatholtm.org/journal/view.php?number=17060","https://www.cancer.gov/types/pancreatic/stages","https://www.cancer.gov/types/pancreatic/diagnosis","https://www.cancer.gov/types/pancreatic/treatment","https://www.asge.org/home/resources/publications/guidelines/american-society-for-gastrointestinal-endoscopy-guideline-on-the-role-of-endoscopy-in-the-diagnosis-and-management-of-solid-pancreatic-masses--summary-and-recommendations","https://acsearch.acr.org/docs/3099847/Narrative/","https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/","https://www.cancer.gov/types/liver/hp/bile-duct-treatment-pdq","https://www.cancer.gov/types/liver/bile-duct-cancer/diagnosis","https://www.cancer.gov/about-cancer/treatment/drugs/zanidatamab-hrii","https://www.cancer.gov/types/gallbladder/hp/gallbladder-treatment-pdq","https://www.radiologyinfo.org/en/info/biliary","https://www.accessdata.fda.gov/cdrh_docs/pdf16/P160045S035B.pdf#page=2","https://www.cancer.gov/types/prostate/hp/prostate-treatment-pdq","https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation","https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS","https://pmc.ncbi.nlm.nih.gov/articles/PMC11060750/","https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713","https://pubmed.ncbi.nlm.nih.gov/37427847/","https://www.thyroid.org/professionals/laboratory-services-library/thyroglobulin-tg-assays/"].some(prefix=>def[2].startsWith(prefix))?def[2]:nci+def[2];a.rel='noreferrer';
      source.append(a);
      if(t.id==='EXTRA-POLYP'){
        const kd=element('a',direct['EXTRA-POLYP'][1][1]);kd.href=direct['EXTRA-POLYP'][1][0];kd.rel='noreferrer';source.append(kd);
      } else if(t.id==='BASE-051'){
        const ko=element('a',direct['BASE-051'][0][1]);ko.href=direct['BASE-051'][0][0];ko.rel='noreferrer';source.append(ko);
      }
-     node.append(list);node.append(source);ui.entries.append(node);continue;
+     node.append(list);node.append(source);
+     if(relatedTerms[t.id])node.append(termButtons(relatedTerms[t.id],'비슷한 용어 비교'));
+     ui.entries.append(node);continue;
    }
    node.append(list);ui.entries.append(node);
  }
 }
+const browsePageSize=12;
+let browseGroups=new Map(),browsePage=0;
+function collectBrowseGroups(items){
+ const groups=new Map();
+ for(const t of items){
+   const def=definitions[t.id];if(!def)continue;
+   // Use an exact, unambiguous lookup; never turn a symptom report into a medical term.
+   const term=t.terms.find(hit=>!Object.hasOwn(choices,queryKey(hit.label))&&definitionFor(t,hit,0,false,hit.label));
+   if(!term)continue;
+   if(!groups.has(t.group))groups.set(t.group,[]);
+   groups.get(t.group).push({id:t.id,title:def[0],query:term.label});
+ }
+ const collator=new Intl.Collator('ko',{numeric:true});
+ for(const rows of groups.values())rows.sort((a,b)=>collator.compare(a.title,b.title));
+ return groups;
+}
+function showBrowsePage(moveFocus=false){
+ const select=at('browse-group'),status=at('browse-status'),list=at('browse-list'),nav=at('browse-nav');
+ const rows=select.value===''?[]:(browseGroups.get(Number(select.value))||[]);
+ const totalPages=Math.ceil(rows.length/browsePageSize);
+ browsePage=Math.max(0,Math.min(browsePage,totalPages-1));
+ const start=browsePage*browsePageSize,end=Math.min(start+browsePageSize,rows.length);
+ status.textContent=rows.length?`뜻풀이 ${rows.length}개 중 ${start+1}–${end}번째`:'주제를 고르면 쉬운 뜻풀이 목록이 나와요.';
+ list.replaceChildren();list.hidden=!rows.length;
+ for(const row of rows.slice(start,end)){
+   const li=element('li'),btn=element('button',row.title);btn.type='button';
+   btn.addEventListener('click',()=>{
+     ui.term.value=row.query;ui.scope.value='';
+     at('browse').open=false;
+     showResults();
+   });
+   li.append(btn);list.append(li);
+ }
+ nav.hidden=totalPages<2;
+ at('browse-prev').disabled=browsePage===0;
+ at('browse-next').disabled=browsePage>=totalPages-1;
+ if(moveFocus){
+   status.focus({preventScroll:true});
+   status.scrollIntoView({block:'nearest',behavior:'instant'});
+ }
+}
+function initBrowse(){
+ browseGroups=collectBrowseGroups(catalog);
+ const select=at('browse-group');
+ select.options.length=1;
+ const collator=new Intl.Collator('ko');
+ const order=[...browseGroups.keys()].sort((a,b)=>collator.compare(data.groups[a],data.groups[b]));
+ for(const group of order)select.add(new Option(`${data.groups[group]} (${browseGroups.get(group).length}개)`,String(group)));
+ browsePage=0;showBrowsePage();
+ at('browse').hidden=!order.length;
+}
+
+// Only fixed public glossary shortcuts are accepted; never read a search query from the URL.
+const glossaryShortcuts={
+ "k-tirads":"K-TIRADS",
+ "k-tirads-3":"K-TIRADS 3",
+ "k-tirads-4":"K-TIRADS 4",
+ "k-tirads-5":"K-TIRADS 5",
+ "thyroid-bethesda":"갑상선 베데스다",
+ "bethesda-thyroid-1":"베데스다 I",
+ "bethesda-thyroid-2":"베데스다 II",
+ "bethesda-thyroid-3":"베데스다 III",
+ "bethesda-thyroid-4":"베데스다 IV",
+ "bethesda-thyroid-5":"베데스다 V",
+ "bethesda-thyroid-6":"베데스다 VI",
+ "thyroglobulin-antibody":"TgAb",
+
+ "psa-density":"PSAD",
+ "psa-velocity":"PSAV",
+ "percent-free-psa":"유리 PSA 비율",
+ "pi-rads":"PI-RADS",
+ "prostate-mpmri":"mpMRI",
+ "gleason-score":"글리슨 점수",
+ "prostate-grade-group":"Grade Group",
+ "gleason-3-plus-4":"Gleason 3+4",
+ "gleason-4-plus-3":"Gleason 4+3",
+ "mri-targeted-prostate-biopsy":"전립선 MRI 표적 조직검사",
+ "systematic-prostate-biopsy":"전립선 체계적 조직검사",
+ "psma-pet":"PSMA PET",
+
+ "biliary-tract-cancer":"BTC",
+ "cholangiocarcinoma":"CCA",
+ "intrahepatic-cca":"iCCA",
+ "perihilar-cca":"pCCA",
+ "distal-cca":"dCCA",
+ "gallbladder-cancer":"담낭암",
+ "fgfr2-fusion":"FGFR2 융합",
+ "idh1-r132":"IDH1 R132",
+ "biliary-her2-ihc":"담도암 HER2 IHC",
+ "mrcp":"MRCP",
+ "ptbd":"PTBD",
+ "biliary-obstruction":"담관 막힘",
+
+ "pdac":"PDAC",
+ "pancreas-resectable":"절제 가능 췌장암",
+ "pancreas-borderline":"경계성 절제 가능 췌장암",
+ "pancreas-locally-advanced":"국소 진행 췌장암",
+ "pancreas-protocol-ct":"췌장 전용 CT",
+ "pancreas-eus":"EUS",
+ "pancreas-eus-fnb":"EUS-FNB",
+ "pancreas-ercp":"ERCP",
+ "biliary-stent":"담도 스텐트",
+ "ca19-9":"CA19-9",
+ "whipple":"휘플 수술",
+ "distal-pancreatectomy":"원위부 췌장절제술",
+
+ "gej":"GEJ",
+ "gej-adenocarcinoma":"GEJ 선암",
+ "gastric-her2-ihc":"위암 HER2 IHC",
+ "gastric-her2-2plus":"위암 HER2 2+",
+ "gastric-her2-ish":"위암 HER2 ISH",
+ "gastric-her2-heterogeneity":"위암 HER2 이질성",
+ "cldn18-2":"CLDN18.2",
+ "cldn18-2-ihc":"CLDN18.2 IHC",
+ "cldn18-2-positive":"CLDN18.2 양성",
+ "gastric-pdl1-cps":"위암 PD-L1 CPS",
+ "ebv-gastric":"EBV 관련 위암",
+ "eber-ish":"EBER ISH",
+
+ "cfdna":"cfDNA",
+ "vaf":"VAF",
+ "plasma-tumor-fraction":"혈장 종양 DNA 분율",
+ "tumor-cellularity":"조직 내 종양세포 비율",
+ "lod":"LoD",
+ "read-depth":"read depth",
+ "coverage-breadth":"분석 범위 충족률",
+ "qns":"QNS",
+ "genomic-indeterminate":"유전자검사 판정 불가",
+ "chip":"CHIP",
+ "paired-tumor-normal":"종양 정상 검체 쌍 검사",
+ "rna-based-ngs":"RNA 기반 NGS",
+
+ "pmmr":"pMMR",
+ "mss":"MSS",
+ "msi-low":"MSI-L",
+ "mmr-ihc":"MMR IHC",
+ "msi-pcr":"MSI-PCR",
+ "mlh1-pms2-loss":"MLH1 PMS2 소실",
+ "msh2-msh6-loss":"MSH2 MSH6 소실",
+ "pms2-only-loss":"PMS2 단독 소실",
+ "msh6-only-loss":"MSH6 단독 소실",
+ "mlh1-methylation":"MLH1 프로모터 메틸화",
+ "lynch-syndrome":"린치 증후군",
+ "ras-wild-type":"RAS 야생형",
+
+ "lung-driver":"드라이버 변이",
+ "egfr-exon19-deletion":"EGFR 엑손 19 결실",
+ "egfr-l858r":"EGFR L858R",
+ "egfr-exon20-insertion":"EGFR 엑손 20 삽입",
+ "egfr-t790m":"EGFR T790M",
+ "ros1-fusion":"ROS1 융합",
+ "ret-fusion":"RET 융합",
+ "met-exon14-skipping":"MET 엑손 14 건너뛰기",
+ "kras-g12c":"KRAS G12C",
+ "braf-v600e":"BRAF V600E",
+ "ntrk-fusion":"NTRK 융합",
+ "eml4-alk":"EML4–ALK 유전자 융합",
+"ki67":"Ki-67","egfr":"EGFR","kras":"KRAS","pc":"PC","adc":"ADC","pcr":"pCR","egfr-kidney":"eGFR 수치","neoadjuvant":"선행요법","adjuvant":"수술 후 보조요법","supportive-care":"지지요법","adjunct":"보조요법","chemoport":"케모포트","induction":"유도요법","consolidation":"공고요법","maintenance":"유지요법","salvage":"구제요법","cycle":"치료 주기","first-line":"1차 치료","second-line":"2차 치료","complete-response":"완전반응","remission":"관해","ostomy":"장루","margin":"절제면","slnb":"감시림프절 생검","mucositis":"구강점막염","neuropathy":"말초신경병증","lymphedema":"림프부종","alopecia":"탈모","radiation-dermatitis":"방사선 피부염","dysgeusia":"미각 변화","xerostomia":"구강건조","cinv":"CINV","ctcae":"CTCAE","g-csf":"G-CSF","aml":"AML","all":"ALL","cml":"CML","cll":"CLL","nsclc":"NSCLC","sclc":"SCLC","tnbc":"TNBC","gbm":"GBM","dlbcl":"DLBCL","pcnsl":"PCNSL","lung":"폐암","breast":"유방암","lc":"LC","bc":"BC","lcbc":"LCBC"};
+function openGlossaryShortcut(){
+ if(!catalog)return false;
+ const code=location.hash.slice(1);
+ if(!Object.hasOwn(glossaryShortcuts,code))return false;
+ ui.term.value=glossaryShortcuts[code];
+ ui.scope.value='';
+ showResults();
+ return true;
+}
+
 async function init(){
+ at('browse').hidden=true;
  ui.retry.hidden=true;ui.status.textContent='검색 목록을 불러오는 중입니다.';
  try{
-   const r=await fetch('./search-index.v2.json');
+   const r=await fetch('./search-index.v3.json');
    if(!r.ok)throw new Error('HTTP '+r.status);
-   data=await r.json();catalog=prepare(data);
+   data=await r.json();catalog=prepare(data);copyIndex=prepareCopied(catalog);
    data.scopes.forEach((s,i)=>ui.scope.add(new Option(s,String(i))));
    ui.controls.disabled=false;render();
+   try{initBrowse();}catch(_){at('browse').hidden=true;}
+   openGlossaryShortcut();
  }catch(_){
    ui.status.textContent='검색 목록을 불러오지 못했습니다. 다시 시도하거나 아래 FAQ를 열어 주세요.';
    const link=element('a',faq[1]);link.href=faq[0];ui.entries.replaceChildren(link);ui.retry.hidden=false;
@@ -383,7 +2055,12 @@ at('clear').addEventListener('click',()=>{ui.term.value='';ui.scope.value='';dis
 at('edit-search').addEventListener('click',()=>ui.term.focus());
 ui.more.addEventListener('click',()=>{displayed+=12;render(true);});
 ui.retry.addEventListener('click',init);
+at('browse-group').addEventListener('change',()=>{browsePage=0;showBrowsePage();});
+at('browse-prev').addEventListener('click',()=>{browsePage--;showBrowsePage(true);});
+at('browse-next').addEventListener('click',()=>{browsePage++;showBrowsePage(true);});
+
 document.querySelectorAll('[data-example]').forEach(e=>e.addEventListener('click',()=>{ui.term.value=e.dataset.example;ui.scope.value='';showResults();}));
+window.addEventListener('hashchange',openGlossaryShortcut);
 init();
 })();
 </script>
