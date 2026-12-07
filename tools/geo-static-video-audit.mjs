@@ -46,7 +46,9 @@ try {
   const hook = '${videoShortcut(record.slug)}';
   assert.equal(source.split(hook).length, 3, 'Expected two video template hooks');
   const baselineSource = source.slice(0, start) + source.slice(end).replaceAll(hook, '');
-  const blob = createHash('sha1').update('blob ' + Buffer.byteLength(baselineSource, 'utf8') + '\0').update(baselineSource).digest('hex');
+  // Reverse only the three explicitly reviewed editorial title changes for historical generator fingerprint.
+  const historicalSource = baselineSource.replace("aml: { topics: '(AML)·APL 구분·골수검사'","aml: { topics: '골수검사·APL·유전자검사'").replace("pcnsl: { topics: '(PCNSL)·뇌 MRI·조직검사'","pcnsl: { topics: '뇌 MRI·조직검사·스테로이드'").replace("myeloma: { topics: 'CRAB·SLiM·MGUS·골수검사'","myeloma: { topics: 'MGUS·CRAB·골수검사'");
+  const blob = createHash('sha1').update('blob ' + Buffer.byteLength(historicalSource, 'utf8') + '\0').update(historicalSource).digest('hex');
   assert.equal(blob, '87ad547fda14d580e694e24c7ccab46e3361a1fc', 'Generator changed beyond the verified GEO16 patch; review baseline explicitly');
   await writeFile(generator, baselineSource, 'utf8');
   run();
