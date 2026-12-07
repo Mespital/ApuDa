@@ -41,7 +41,22 @@ jobs:
           node tools/apuda-seo-dashboard.mjs "$RUNNER_TEMP/apuda-audit" "$(git rev-parse HEAD)" > "$RUNNER_TEMP/apuda-audit/dashboard.html"
           node tools/apuda-seo-search-performance.mjs > "$RUNNER_TEMP/apuda-audit/search-performance-unmeasured.json"
           node tools/apuda-seo-question-inventory.mjs > "$RUNNER_TEMP/apuda-audit/question-inventory.json"
-          node tools/apuda-seo-video-candidate.mjs --out-dir "$RUNNER_TEMP/apuda-audit/video-candidate"
+      - name: Determine video release lifecycle
+        id: video
+        run: |
+          catalog="$(git hash-object public-site/assets/apuda-cancer-videos.js)"
+          case "$catalog" in
+            810707ee12a3661ce96268f969e394ebc40aefd8)
+              echo "phase=candidate" >> "$GITHUB_OUTPUT"
+              node tools/apuda-seo-video-candidate.mjs --out-dir "$RUNNER_TEMP/apuda-audit/video-candidate"
+              ;;
+            49fbbb66d94be935d81a5b92c4e32ec5617be0f6)
+              echo "phase=released" >> "$GITHUB_OUTPUT"
+              node tools/apuda-seo-video-released-check.mjs > "$RUNNER_TEMP/apuda-audit/video-released-check.json"
+              cat "$RUNNER_TEMP/apuda-audit/video-released-check.json"
+              ;;
+            *) echo "Unknown video catalog revision; explicit review required"; exit 1 ;;
+          esac
       - name: Check public pilot destinations without publishing
         run: |
           node tools/apuda-seo-live-preflight.mjs --self-test
@@ -53,6 +68,7 @@ jobs:
           node tools/apuda-seo-video-live-gate.mjs > "$RUNNER_TEMP/apuda-audit/video-live-gate.json"
           cat "$RUNNER_TEMP/apuda-audit/video-live-gate.json"
       - name: Verify scoped video release patch in disposable checkout
+        if: steps.video.outputs.phase == 'candidate'
         run: |
           node tools/apuda-seo-video-release.mjs "$RUNNER_TEMP/apuda-audit/video-candidate"
       - name: Report evidence and measured scope
