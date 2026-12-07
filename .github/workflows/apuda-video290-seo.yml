@@ -26,6 +26,30 @@ jobs:
           node --check public-site/assets/apuda-video-dialog.js
           node tools/apuda-video290-seo-check.mjs > "$RUNNER_TEMP/video290-seo.json"
           cat "$RUNNER_TEMP/video290-seo.json"
+      - name: Verify 30 cancer FAQ and guide preservation
+        run: |
+          node --input-type=module <<'JS'
+          import {readFile} from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          const root='public-site';
+          const catalog=await readFile(root+'/assets/apuda-first30-catalog.js','utf8');
+          const slugs=[...catalog.matchAll(/"slug":\s*"([^"]+)"/g)].map(m=>m[1]);
+          assert.equal(slugs.length,30);assert.equal(new Set(slugs).size,30);
+          let total=0;
+          for(const slug of slugs){
+            const html=await readFile(root+'/library/faq/'+slug+'/index.html','utf8');
+            const ids=[...html.matchAll(/<details\b[^>]*\bid="q(\d+)"/g)].map(m=>Number(m[1]));
+            assert.equal(ids.length,100,slug);assert.equal(new Set(ids).size,100,slug);
+            total+=ids.length;
+          }
+          for(let i=1;i<=30;i++){
+            const id=String(i).padStart(2,'0');
+            const html=await readFile(root+'/library/first30/books/'+id+'.html','utf8');
+            assert.ok(html.includes('https://apuda.app/library/first30/books/'+id),id);
+          }
+          assert.equal(total,3000);
+          console.log('PRESERVATION',JSON.stringify({faq:total,groups:slugs.length,guides:30}));
+          JS
       - name: Audit public HTTP responses (read only)
         run: node tools/apuda-public-index-http-audit.mjs "$RUNNER_TEMP/public-index-http.json" --strict
       - name: Mobile Chromium and canonical endpoint smoke test
