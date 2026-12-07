@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-07",
+  "scope": "Seven existing published posts, href-only edits",
+  "pilotRun": 47758042888,
+  "rollbackBlob": "096bb841a0a26fb3aa05134ee6616f0201c4656a",
+  "passed": 6,
+  "rows": [
+    {
+      "id": 755,
+      "slug": "thyroid",
+      "link": "https://blog.apuda.app/%ea%b0%91%ec%83%81%ec%84%a0%ec%95%94-%ec%b9%98%eb%a3%8c-%ed%9b%84-%ea%b6%81%ea%b8%88%ed%95%b4%ec%9a%94-%ec%a0%80%ec%b9%bc%ec%8a%98%ed%98%88%ec%a6%9d-%ec%9a%b4%eb%8f%99-%ec%8b%9d%ec%82%ac-%ea%b4%80/",
+      "modified": "2026-12-07T14:42:42",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 691,
+      "slug": "stomach",
+      "link": "https://blog.apuda.app/%ec%9c%84%ec%95%94-%ec%b9%98%eb%a3%8c-%ed%9b%84-%eb%8d%a4%ed%95%91%ec%a6%9d%ed%9b%84%ea%b5%b0%c2%b7%ec%9a%b4%eb%8f%99%c2%b7%ec%8b%9d%ec%82%ac-%ea%b4%80%eb%a6%ac-%ea%b0%80%ec%9d%b4%eb%93%9c/",
+      "modified": "2026-12-07T14:42:54",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 625,
+      "slug": "prostate",
+      "link": "https://blog.apuda.app/%ec%a0%84%eb%a6%bd%ec%84%a0%ec%95%94-%ec%b9%98%eb%a3%8c-%ed%9b%84-%ec%9a%94%ec%8b%a4%ea%b8%88%ea%b3%bc-%ec%9a%b4%eb%8f%99%c2%b7%ec%8b%9d%ec%82%ac-%ea%b4%80%eb%a6%ac%eb%b2%95/",
+      "modified": "2026-12-07T14:44:02",
+      "status": "publish",
+      "exactCandidateMatch": false,
+      "onlyHrefChanged": false,
+      "metadataPreserved": false
+    },
+    {
+      "id": 561,
+      "slug": "pancreas",
+      "link": "https://blog.apuda.app/%ec%b7%8c%ec%9e%a5%ec%95%94-%ec%b9%98%eb%a3%8c-%ed%9b%84-%ec%86%8c%ed%99%94%ec%99%80-%ec%8b%9d%ec%82%ac-%ec%9a%b4%eb%8f%99-%ea%b4%80%eb%a6%ac%eb%b2%95/",
+      "modified": "2026-12-07T14:43:17",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 497,
+      "slug": "lymphoma",
+      "link": "https://blog.apuda.app/%eb%a6%bc%ed%94%84%ec%a2%85-%ec%b9%98%eb%a3%8c-%ed%9b%84-%ea%b0%90%ec%97%bc%c2%b7%ec%9a%b4%eb%8f%99%c2%b7%ec%8b%9d%ec%82%ac-%ea%b4%80%eb%a6%ac-%ec%9a%94%ec%a0%90/",
+      "modified": "2026-12-07T14:43:38",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 165,
+      "slug": "cervical",
+      "link": "https://blog.apuda.app/%ec%9e%90%ea%b6%81%ea%b2%bd%eb%b6%80%ec%95%94-%ec%b9%98%eb%a3%8c-%ed%9b%84-%ea%b4%80%eb%a6%ac%ed%8c%81/",
+      "modified": "2026-12-07T14:43:49",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 45,
+      "slug": "biliary",
+      "link": "https://blog.apuda.app/%eb%8b%b4%eb%8f%84%ec%95%94%c2%b7%eb%8b%b4%eb%82%ad%ec%95%94-%ec%b9%98%eb%a3%8c-%ed%9b%84-%ed%99%a9%eb%8b%ac%ea%b3%bc-%ec%9a%b4%eb%8f%99-%ec%8b%9d%ec%82%ac-%ea%b4%80%eb%a6%ac-%ec%95%88%eb%82%b4/",
+      "modified": "2026-12-07T14:44:00",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    }
+  ],
+  "limitations": [
+    "All seven exact destination URLs passed live HTTP preflight",
+    "Public rendered HTML verified after each write through WordPress API, not browser cache",
+    "No visit or conversion lift measured",
+    "No Netlify deployment"
+  ]
+}
