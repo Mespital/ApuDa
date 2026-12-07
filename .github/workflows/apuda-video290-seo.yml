@@ -28,6 +28,43 @@ jobs:
           cat "$RUNNER_TEMP/video290-seo.json"
       - name: Audit public HTTP responses (read only)
         run: node tools/apuda-public-index-http-audit.mjs "$RUNNER_TEMP/public-index-http.json" --strict
+      - name: Mobile Chromium and canonical endpoint smoke test
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/apuda-browser" playwright
+          cd "$RUNNER_TEMP/apuda-browser"
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --directory "$GITHUB_WORKSPACE/public-site" > "$RUNNER_TEMP/apuda-http.log" 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser = await chromium.launch();
+          const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+          try {
+            for (const path of ['/', '/watch/', '/library/faq/endometrial/', '/library/first30/']) {
+              const response = await page.goto('http://127.0.0.1:8765'+path,{waitUntil:'domcontentloaded'});
+              assert.equal(response.status(),200,path);
+              await page.waitForTimeout(800);
+              const result = await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).length}));
+              console.log('MOBILE',path,JSON.stringify(result));
+              assert.ok(result.width<=result.viewport+2,'horizontal overflow '+path);
+              assert.equal(result.missingAlt,0,path);
+            }
+            for (const id of ['06','12','19','21','27']) {
+              const url='https://apuda.app/library/first30/books/'+id;
+              const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+              const html=await response.text();
+              const canonical=[...html.matchAll(/<link\b[^>]*>/gi)].find(m=>/rel=["']canonical["']/i.test(m[0]))?.[0].match(/href=["']([^"']+)["']/i)?.[1];
+              console.log('BOOK',url,response.status,canonical);
+              assert.equal(response.status,200);assert.equal(canonical,url);
+            }
+            for(const url of ['https://apuda.app/risk/','https://apuda.app/support/v4/','https://apuda-cancercheck.netlify.app/','https://apuda-support.netlify.app/']){
+              const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+              const html=await response.text();
+              console.log('SERVICE',url,response.status,[...html.matchAll(/<link\b[^>]*>/gi)].find(m=>/rel=["']canonical["']/i.test(m[0]))?.[0]??'missing canonical');
+              assert.equal(response.status,200);
+            }
+          } finally { await browser.close(); }
+          JS
       - uses: actions/upload-artifact@v4
         with:
           name: apuda-video290-seo
