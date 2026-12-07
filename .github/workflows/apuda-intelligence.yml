@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test all seven analyzers
+      - name: Test all eight analyzers
         run: |
           node tools/apuda-seo-intelligence.mjs --self-test
           node tools/apuda-seo-query-coverage.mjs --self-test
@@ -28,6 +28,7 @@ jobs:
           node tools/apuda-seo-growth-plan.mjs --self-test
           node tools/apuda-seo-dashboard.mjs --self-test
           node tools/apuda-seo-search-performance.mjs --self-test
+          node tools/apuda-seo-question-inventory.mjs --self-test
       - name: Run read-only static audit and FAQ coverage
         run: |
           mkdir -p "$RUNNER_TEMP/apuda-audit"
@@ -39,16 +40,17 @@ jobs:
           node tools/apuda-seo-growth-plan.mjs "$RUNNER_TEMP/apuda-audit/static-audit.json" "$RUNNER_TEMP/apuda-audit/editorial-plan.json" > "$RUNNER_TEMP/apuda-audit/growth-plan.json"
           node tools/apuda-seo-dashboard.mjs "$RUNNER_TEMP/apuda-audit" "$(git rev-parse HEAD)" > "$RUNNER_TEMP/apuda-audit/dashboard.html"
           node tools/apuda-seo-search-performance.mjs > "$RUNNER_TEMP/apuda-audit/search-performance-unmeasured.json"
+          node tools/apuda-seo-question-inventory.mjs > "$RUNNER_TEMP/apuda-audit/question-inventory.json"
       - name: Report evidence and measured scope
         if: always()
         run: |
           node --input-type=module -e '
             import {readFileSync} from "node:fs";
             const dir=process.env.RUNNER_TEMP+"/apuda-audit/";
-            for (const name of ["query-coverage","static-audit","editorial-plan","ai-baseline-unmeasured","growth-plan"]) {
+            for (const name of ["query-coverage","static-audit","editorial-plan","ai-baseline-unmeasured","growth-plan","question-inventory"]) {
               try {
                 const x=JSON.parse(readFileSync(dir+name+".json","utf8"));
-                const {results,pages,issues,unmeasured,clinicalReviewStatus,actionRows,staticReviewFindings,unmeasuredRoutes,groups,...summary}=x;
+                const {results,pages,issues,unmeasured,clinicalReviewStatus,actionRows,staticReviewFindings,unmeasuredRoutes,groups,rows,...summary}=x;
                 console.log(name,JSON.stringify(summary,null,2));
                 if(name==="editorial-plan")console.log("editorial candidates",JSON.stringify({review:x.actionRows.filter(r=>r.priority!=="P3_reuse_review").map(r=>({id:r.id,priority:r.priority,questionHits:r.questionHits,answerOnlyHits:r.answerOnlyHits,hubToInspect:r.hubToInspect})),staticFindings:x.staticReviewFindings,unmeasured:x.unmeasuredRoutes},null,2));
               } catch(e) { console.log(name,"report unavailable:",e.code??e.message); }
