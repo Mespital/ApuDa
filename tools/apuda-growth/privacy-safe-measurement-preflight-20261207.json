@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-07",
+  "status": "repository_preflight_only",
+  "sourceAuditBlob": "abbc17fcfc4716085799db944574cdb481eb92c9",
+  "sitemapBlob": "44b822412be94c0ae26284dd452298870adfa9ee",
+  "privacyPolicyBlob": "fdc2ba602586f014883fc458f4e7d557d289dd9b",
+  "homeBlob": "49ae32b3e3ee7610015de42ea785613eab43276b",
+  "privacyPolicy": "No advertising or analytics tracking tools; no tracking cookies; Netlify access logs disclosed",
+  "measurement": {
+    "wordpress": {
+      "views": [
+        14,
+        18,
+        17
+      ],
+      "dates": [
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "partialEnd": true,
+      "referrersReturned": 0,
+      "interpretation": "No rows is not proof of no referrals"
+    },
+    "metricoolWebsite": {
+      "rows": 1,
+      "date": "2026-12-07",
+      "pageViewsReported": 0,
+      "visitsReported": 0,
+      "visitorsReported": 0,
+      "trafficSourceRows": 0,
+      "interpretation": "Coverage unverified; not evidence of actual homepage traffic zero"
+    },
+    "mainWebsiteConversion": null,
+    "ga4Installed": "not observed in four sampled HTML files; conditional gtag call only"
+  },
+  "routing": {
+    "postCandidates": 82,
+    "uniqueDiseaseRoutes": 13,
+    "checks": [
+      {
+        "slug": "biliary",
+        "url": "https://apuda.app/library/faq/biliary/",
+        "posts": 7,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "569c44c2bff92ddb7528f1b7400bcb567013957f",
+        "liveHttp": null
+      },
+      {
+        "slug": "breast",
+        "url": "https://apuda.app/library/faq/breast/",
+        "posts": 5,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "d9abaced29bef93b0767f138b71d51ff1b7a40d6",
+        "liveHttp": null
+      },
+      {
+        "slug": "cervical",
+        "url": "https://apuda.app/library/faq/cervical/",
+        "posts": 6,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "a9eec566202c8ba4aa15661afd155081259e4a29",
+        "liveHttp": null
+      },
+      {
+        "slug": "colorectal",
+        "url": "https://apuda.app/library/faq/colorectal/",
+        "posts": 6,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "4ac0e39edb508df263b3a500471685c57d193b28",
+        "liveHttp": null
+      },
+      {
+        "slug": "endometrial",
+        "url": "https://apuda.app/library/faq/endometrial/",
+        "posts": 7,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "7e867f49f2e0fa2b55c5859d0a790f8f76fec237",
+        "liveHttp": null
+      },
+      {
+        "slug": "kidney",
+        "url": "https://apuda.app/library/faq/kidney/",
+        "posts": 7,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "548898014327acdda636629b85a398b382f970a3",
+        "liveHttp": null
+      },
+      {
+        "slug": "liver",
+        "url": "https://apuda.app/library/faq/liver/",
+        "posts": 7,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "ae24d3cccb44eac920d90d760878139068729ce1",
+        "liveHttp": null
+      },
+      {
+        "slug": "lung",
+        "url": "https://apuda.app/library/faq/lung/",
+        "posts": 7,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "9b84a35144d893207b386198b2b1ca9b0c500a54",
+        "liveHttp": null
+      },
+      {
+        "slug": "lymphoma",
+        "url": "https://apuda.app/library/faq/lymphoma/",
+        "posts": 4,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "2cd9897dd8efe4c9df26f7d9958fded610e7dade",
+        "liveHttp": null
+      },
+      {
+        "slug": "pancreas",
+        "url": "https://apuda.app/library/faq/pancreas/",
+        "posts": 7,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "e4002e1bdff6a3e41459b1dce445d50509be477a",
+        "liveHttp": null
+      },
+      {
+        "slug": "prostate",
+        "url": "https://apuda.app/library/faq/prostate/",
+        "posts": 7,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "d15d93f384947da0132bc1d8e1b2df56e193fe4b",
+        "liveHttp": null
+      },
+      {
+        "slug": "stomach",
+        "url": "https://apuda.app/library/faq/stomach/",
+        "posts": 6,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "37ee3005aacf303e905d4d4b5e358842b4c514de",
+        "liveHttp": null
+      },
+      {
+        "slug": "thyroid",
+        "url": "https://apuda.app/library/faq/thyroid/",
+        "posts": 6,
+        "inSitemap": true,
+        "repositoryFileRead": true,
+        "canonicalMatches": true,
+        "blob": "c10eb21862b6d0b9d7d0f84f668f2510a7a6280b",
+        "liveHttp": null
+      }
+    ]
+  },
+  "releaseGate": [
+    "Do not add tracking scripts or cookies without separate privacy assessment and explicit approval",
+    "Use existing platform aggregate reports; verify authorized aggregate hosting statistics if available; no new paid services",
+    "Do not export health-interest paths or queries combined with user identifiers, advertising identifiers or cross-platform identities",
+    "Preserve existing policy and source clinical text",
+    "Before WordPress pilot, verify public HTTP final destination and query handling, compare actual current content, record rollback source, verify after write",
+    "No public edit or deployment performed"
+  ],
+  "next": "Pilot six original CTA candidates after live route and privacy review; if first-party aggregate attribution remains unavailable report conversion unknown"
+}
