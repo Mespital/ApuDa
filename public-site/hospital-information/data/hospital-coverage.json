@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T04:05:45+00:00",
+  "checked_at": "2026-12-08T08:03:45+00:00",
   "registered_hospitals": 30,
   "hospitals_with_matched_doctors": 8,
   "matched_doctors": 488,
@@ -73,8 +73,8 @@
       "official_staff_url": "https://www.brmh.org/custom/doctor_search.do?site=001&user_code=010019000",
       "matched_doctors": 18,
       "source_status": "VERIFIED_MATCHES",
-      "directory_http": 200,
-      "diagnostic": null,
+      "directory_http": null,
+      "diagnostic": "ConnectionError",
       "candidate_links": []
     },
     {
@@ -169,8 +169,8 @@
       "official_staff_url": null,
       "matched_doctors": 0,
       "source_status": "REVIEW_REQUIRED",
-      "directory_http": 200,
-      "diagnostic": "no-public-static-doctor-links-found",
+      "directory_http": null,
+      "diagnostic": "ConnectTimeout",
       "candidate_links": []
     },
     {
@@ -301,8 +301,8 @@
       "official_staff_url": null,
       "matched_doctors": 0,
       "source_status": "REVIEW_REQUIRED",
-      "directory_http": 302,
-      "diagnostic": "directory-http-302",
+      "directory_http": null,
+      "diagnostic": "ConnectTimeout",
       "candidate_links": []
     },
     {
