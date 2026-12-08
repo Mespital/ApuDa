@@ -84,11 +84,16 @@ if(DS.globalSearch!=='true')loadOnc();
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
 function norm(s){return String(s||'').toLowerCase().replace(/\s+/g,'')}
 function noteHandoff(text,label,primary){return '<button type="button" class="'+(primary?'go p':'go')+'" data-note-handoff="'+esc(text)+'">'+esc(label)+' →</button>'}
-function link(url,label,primary,koreanLabel){if(url.indexOf('/note/?say=')===0){var text='';try{text=decodeURIComponent(url.slice('/note/?say='.length));}catch(ignore){}return noteHandoff(text,label,primary);}var ext=/^https?:/.test(url)&&url.indexOf(location.origin)!==0&&!(BASE&&url.indexOf(BASE)===0);return '<a class="'+(primary?'go p':'go')+'" href="'+esc(/^\//.test(url)?A(url):url)+'"' +(ext?' target="_blank" rel="noopener"':'')+(koreanLabel?' hreflang="ko" data-apuda-ko-resource':'')+'>'+
-  (koreanLabel?'<span class="result-link-label">'+esc(label)+' <span aria-hidden="true">→</span></span><span class="result-language">'+esc(koreanLabel)+'</span>':esc(label)+(ext?' ↗':' →'))+'</a>'}
+function link(url,label,primary,languageLabel,targetLang){if(url.indexOf('/note/?say=')===0){var text='';try{text=decodeURIComponent(url.slice('/note/?say='.length));}catch(ignore){}return noteHandoff(text,label,primary);}var ext=/^https?:/.test(url)&&url.indexOf(location.origin)!==0&&!(BASE&&url.indexOf(BASE)===0);return '<a class="'+(primary?'go p':'go')+'" href="'+esc(/^\//.test(url)?A(url):url)+'"' +(ext?' target="_blank" rel="noopener"':'')+(languageLabel?(targetLang==='en'?' hreflang="en" data-apuda-en-resource':' hreflang="ko" data-apuda-ko-resource'):'')+'>'+
+  (languageLabel?'<span class="result-link-label">'+esc(label)+' <span aria-hidden="true">'+(ext?'↗':'→')+'</span></span> <span class="result-language">'+esc(languageLabel)+'</span>':esc(label)+(ext?' ↗':' →'))+'</a>'}
 function koreanResourceLink(lang,url,label,primary){
   var language={en:'Korean',ja:'韓国語','zh-Hans':'韩语','zh-Hant':'韓文'}[lang];
   return link(url,label,primary,language);
+}
+function englishEducationLink(lang,url,label,primary){
+  var badges={en:'English',ja:'英語','zh-Hans':'英语','zh-Hant':'英文'};
+  var badge=badges[lang];
+  return badge?link(url,label.replace(/（(?:英語|英文)）/g,'').trim(),primary,badge,'en'):link(url,label,primary);
 }
 function handoff(text){var destination=new URL(A('/note/?tab=today'),location.href);if(destination.origin===location.origin){try{sessionStorage.setItem('apuda_note_handoff_v1',JSON.stringify({text:String(text),at:Date.now()}));location.assign(destination.href);return;}catch(ignore){}}
   var copied=function(){destination.searchParams.set('paste','1');location.assign(destination.href);};
@@ -871,7 +876,17 @@ function internationalPilotLookup(raw,preferredLanguages){
   var pageLang=document.documentElement.lang;
   var selected=matches.find(function(r){return r.lang===pageLang;})||matches[0];
   var ui=internationalUI[selected.lang];
-  return [{h:'<div lang="'+selected.lang+'"><b>'+esc(ui[0]+': '+selected.label)+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+koreanResourceLink(selected.lang,'/library/terms/#term-'+selected.id.toLowerCase(),localizedResourceOnly.has(selected.id)?ui[0]:ui[3],true)+'</div></div>'}];
+  var cancerIds={'ONCO-011':'lung','ONCO-012':'breast','BIL-006':'biliary','MYE-015':'myeloma'};
+  var cancerId=cancerIds[selected.id], resources='';
+  // For an exact cancer name only, keep the definition and offer the catalog's related reading.
+  if(!preferredLanguages&&cancerId){
+    var i=['en','ja','zh-Hans','zh-Hant'].indexOf(selected.lang);
+    var cancer=internationalCancer.find(function(row){
+      return row[0]===cancerId&&i>=0&&row[i+2].split('|').some(function(alias){return normalizeLabel(alias)===key;});
+    });
+    if(cancer)resources=koreanResourceLink(selected.lang,'/library/faq/?cancer='+cancer[0]+'#faq-questions',ui[1],false)+koreanResourceLink(selected.lang,'/library/first30/books/'+cancer[1],ui[2],false);
+  }
+  return [{h:'<div lang="'+selected.lang+'"><b>'+esc(ui[0]+': '+selected.label)+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+koreanResourceLink(selected.lang,'/library/terms/#term-'+selected.id.toLowerCase(),localizedResourceOnly.has(selected.id)?ui[0]:ui[3],true)+resources+'</div></div>'}];
 }
 /* Isolated draft for clinical review. Do not promote without reviewer approval. */
 function crisisDraft(q){
@@ -996,7 +1011,7 @@ function localizedSwellingComparison(raw){
   ];
   var row=rows.find(function(r){return r[1].includes(q);});
   if(!row)return null;
-  return [{h:'<div lang="'+row[0]+'"><p>'+esc(row[2])+'</p><div class="links">'+link('https://www.cancer.gov/about-cancer/treatment/side-effects/edema',row[3]+' '+row[5],false)+link('https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems',row[4]+' '+row[5],false)+'</div></div>'}];
+  return [{h:'<div lang="'+row[0]+'"><p>'+esc(row[2])+'</p><div class="links">'+englishEducationLink(row[0],'https://www.cancer.gov/about-cancer/treatment/side-effects/edema',row[3]+' '+row[5],false)+englishEducationLink(row[0],'https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems',row[4]+' '+row[5],false)+'</div></div>'}];
 }
 function localizedFecalImpactionEducation(raw){
   if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX)||raw.length>160)return null;
@@ -1010,7 +1025,7 @@ function localizedFecalImpactionEducation(raw){
   ];
   var row=rows.find(function(r){return r[1].includes(q);});
   if(!row)return null;
-  return [{h:'<div lang="'+row[0]+'"><p>'+esc(row[2])+'</p><div class="links">'+link('https://www.cancer.gov/about-cancer/treatment/side-effects/constipation',row[3],false)+'</div></div>'}];
+  return [{h:'<div lang="'+row[0]+'"><p>'+esc(row[2])+'</p><div class="links">'+englishEducationLink(row[0],'https://www.cancer.gov/about-cancer/treatment/side-effects/constipation',row[3],false)+'</div></div>'}];
 }
 var safeEducationTerms=[["CARE-015","https://www.cancer.gov/about-cancer/treatment/side-effects/infection","NCI","치료 중 피부 감염 교육 자료","skin infection education during cancer treatment","がん治療中の皮膚感染症の資料","癌症治疗期间皮肤感染科普","癌症治療期間皮膚感染衛教"],["CARE-016","https://www.cancer.gov/about-cancer/treatment/side-effects/infection","NCI","치료 중 호흡기 감염 교육 자료","respiratory infection education during cancer treatment","がん治療中の呼吸器感染症の資料","癌症治疗期间呼吸道感染科普","癌症治療期間呼吸道感染衛教"],["CARE-094","https://www.cancer.gov/rare-brain-spine-tumor/living/symptoms/headache","NCI","암 치료 중 두통 교육 자료","headache education during cancer treatment","がん治療中の頭痛の資料","癌症治疗期间头痛科普","癌症治療期間頭痛衛教"],["CARE-095","https://medlineplus.gov/ency/article/003093.htm","MedlinePlus","어지럼 교육 자료","dizziness education","めまいの資料","头晕科普","頭暈衛教"],["CARE-115","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dyspnea","NCI","활동 중 숨참 용어 뜻","what does shortness of breath on exertion mean","動いたときの息切れの用語解説","活动时气短的术语解释","活動時氣短的術語解說"],["CARE-117","https://medlineplus.gov/ency/article/003081.htm","MedlinePlus","심계항진 교육 자료","heart palpitations education","動悸の資料","心悸科普","心悸衛教"]];
 function localizedFocusedEducation(raw){
@@ -1030,7 +1045,7 @@ function localizedFocusedEducation(raw){
     var row=safeEducationTerms[j],i=row.slice(3).indexOf(q);
     if(i<0)continue;
     var scope=row[0]==='CARE-094'?' · '+headacheScope[i]:'';
-    return [{h:'<div data-apuda-education="'+esc(row[0])+'" lang="'+langs[i]+'"><b>'+esc(row[i+3])+'</b><p class="sm">'+esc(notices[i])+'</p>'+link(row[1],row[2]+' · '+labels[i]+scope,true)+'</div>'}];
+    return [{h:'<div data-apuda-education="'+esc(row[0])+'" lang="'+langs[i]+'"><b>'+esc(row[i+3])+'</b><p class="sm">'+esc(notices[i])+'</p>'+englishEducationLink(langs[i],row[1],row[2]+' · '+labels[i]+scope,true)+'</div>'}];
   }
   return null;
 }
@@ -1176,15 +1191,321 @@ function internationalAcronymContext(raw){
   }
   return [{h:'<div lang="'+lang+'" data-apuda-acronym-context="'+id+'"><b>'+esc(ui[0]+': '+title)+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+koreanResourceLink(lang,href,button,true)+'</div></div>'}];
 }
+// Recognize a report-shaped search without interpreting or transmitting the value.
+function internationalEgfrReport(raw){
+  var q=String(raw||'').normalize('NFKC').trim().replace(/[?!。！？]+$/,'').trim();
+  if(q.length>100)return null;
+  var match=q.match(/^(egfr)\s*[:=]?\s*[<>≤≥]?\s*\d{1,3}(?:[.,]\d{1,3})?(?:\s*(ml\s*\/\s*min\s*\/\s*1[.,]73\s*m\s*\^?\s*2))?$/i);
+  if(!match)return null;
+  var lang=globalLang||document.documentElement.lang;
+  if(!Object.hasOwn(internationalUI,lang))return null;
+  if(match[1]!=='eGFR'||!match[2]){
+    return internationalAcronymQuestion({en:'What is EGFR?',ja:'EGFRとは','zh-Hans':'什么是EGFR','zh-Hant':'什麼是EGFR'}[lang]);
+  }
+  var ui=internationalUI[lang],id='LAB-007';
+  var note={
+    en:'This search links to an explanation of the test. It does not interpret your number.',
+    ja:'検査の用語解説を表示します。入力された数値の判定は行いません。',
+    'zh-Hans':'此搜索仅提供检查术语的解释，不解读您输入的数值。',
+    'zh-Hant':'此搜尋僅提供檢查用語的解釋，不解讀您輸入的數值。'
+  }[lang];
+  return [{h:'<div lang="'+lang+'" data-apuda-egfr-report><b>'+esc(ui[0]+': '+internationalPilotLabels[id][lang])+'</b><p>'+esc(note)+'</p><p class="sm">'+esc(ui[4])+'</p><div class="links">'+koreanResourceLink(lang,'/library/terms/#term-lab-007',ui[3],true)+'</div></div>'}];
+}
+// Catalog-level searches never infer a cancer type.
+function localizedGuideIndex(raw){
+  var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?!.。？！]+$/,'').trim().replace(/\s+/g,' ');
+  if(!q||q.length>120)return null;
+  var rows=[
+    ['en',['first 30 days','first 30 days guide','first 30 days after diagnosis','first 30 days after cancer diagnosis','newly diagnosed with cancer'],['cancer faq','cancer faqs','cancer questions and answers'],'Choose a cancer type to find the relevant material.'],
+    ['ja',['診断後の最初の30日','診断後最初の30日','がん診断後の最初の30日','がんと診断されたばかり','がん診断後30日ガイド'],['がんのよくある質問','がんのfaq','がんの質問と回答'],'該当するがんの種類を選んで資料をご覧ください。'],
+    ['zh-Hans',['确诊后前30天','确诊后前30天指南','癌症确诊后前30天','刚确诊癌症','癌症确诊初期指南'],['癌症常见问题','癌症faq','癌症问答'],'请选择相应癌种查看资料。'],
+    ['zh-Hant',['確診後前30天','確診後前30天指南','癌症確診後前30天','剛確診癌症','癌症確診初期指南'],['癌症常見問題','癌症faq','癌症問答'],'請選擇相應癌別查看資料。']
+  ];
+  var hits=rows.filter(function(r){return r[1].includes(q)||r[2].includes(q);});
+  var row=hits.find(function(r){return r[0]===(globalLang||document.documentElement.lang);})||hits[0];
+  if(!row)return null;
+  var lang=row[0],ui=internationalUI[lang],guide=row[1].includes(q);
+  var href=guide?'/library/first30/':'/library/faq/';
+  return [{h:'<div lang="'+lang+'" data-apuda-guide-index><b>'+esc(row[3])+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+koreanResourceLink(lang,href,guide?ui[2]:ui[1],true)+'</div></div>'}];
+}
+// Offer the requested resource for each possible reading, without guessing an acronym.
+function localizedAmbiguousCancerResource(lang,key,faq){
+  var pc=/^pc$/i.test(key);
+  if(!pc&&!/^(?:lc\s*(?:[\/,+・·&]\s*)?bc|bc\s*(?:[\/,+・·&]\s*)?lc)$/i.test(key))return null;
+  var i=['en','ja','zh-Hans','zh-Hant'].indexOf(lang);
+  if(i<0)return null;
+  var ui=internationalUI[lang];
+  var prompt=['Choose the cancer you meant:','お探しのがんを選んでください。','请选择要查找的癌种：','請選擇要查找的癌別：'][i];
+  var links=(pc?['pancreas','prostate']:['lung','breast']).map(function(id,j){
+    var cancer=internationalCancer.find(function(row){return row[0]===id;});
+    var title=(pc?'':j?'BC · ':'LC · ')+cancer[i+2].split('|')[0];
+    var href=faq?'/library/faq/?cancer='+id+'#faq-questions':'/library/first30/books/'+cancer[1];
+    return koreanResourceLink(lang,href,title+' · '+(faq?ui[1]:ui[2]),false);
+  }).join('');
+  return [{h:'<div lang="'+lang+'" data-apuda-ambiguous-resource><b>'+esc(prompt)+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+links+'</div></div>'}];
+}
+// Route complete navigation requests using the existing cancer catalog.
+function localizedCancerResourceRequest(q){
+  var shapes=[
+    ['en',/^(?:i was just diagnosed with |i just got diagnosed with |(?:i was )?newly diagnosed with )(.+)$/,/^(?:the )?first 30 days after (?:a )?(.+) diagnosis$/],
+    ['ja',/^(.+)と診断されたばかり(?:です)?$/,/^(.+)の診断後の?最初の30日(?:ガイド)?$/],
+    ['zh-Hans',/^(?:我)?刚(?:被)?确诊(?:为)?(.+)$/,/^(.+)确诊后的?前30天(?:指南)?$/],
+    ['zh-Hant',/^(?:我)?剛(?:被)?確診(?:為)?(.+)$/,/^(.+)確診後的?前30天(?:指南)?$/]
+  ];
+  var faqShapes=[
+    [/^where can i (?:find|read) (?:the )?(?:faqs?|frequently asked questions) (?:about|for) (.+)$/, /^show me (?:the )?(?:faqs?|frequently asked questions) (?:about|for) (.+)$/],
+    [/^(.+)のよくある質問を見たい(?:です)?$/, /^(.+)のfaqはどこですか$/],
+    [/^(?:我)?想看看?(.+)的常见问题$/, /^哪里可以(?:查看|找到)(.+)的常见问题$/],
+    [/^(?:我)?想看看?(.+)的常見問題$/, /^哪裡可以(?:查看|找到)(.+)的常見問題$/]
+  ];
+  var matches=[], choices=[];
+  shapes.forEach(function(row,i){
+    var value=i===0?q:q.replace(/\s+/g,'');
+    var faq=value.match(faqShapes[i][0])||value.match(faqShapes[i][1]);
+    var m=faq||value.match(row[1])||value.match(row[2]);
+    if(!m)return;
+    var choice=localizedAmbiguousCancerResource(row[0],m[1],!!faq);
+    if(choice){choices.push({lang:row[0],result:choice});return;}
+    internationalCancer.forEach(function(cancer){
+      if(cancer[i+2].split('|').includes(m[1]))matches.push({faq:!!faq,lang:row[0],cancer:cancer,label:cancer[i+2].split('|')[0]});
+    });
+  });
+  if(choices.length===1&&!matches.length){
+    var warning=i18nUrgent(q,choices[0].lang);
+    return warning?[{c:'red',h:'<p lang="'+choices[0].lang+'">'+esc(warning)+'</p>'}]:choices[0].result;
+  }
+  if(matches.length!==1)return null;
+  var hit=matches[0],lang=hit.lang,ui=internationalUI[lang];
+  var urgent=i18nUrgent(q,lang);
+  if(urgent)return [{c:'red',h:'<p lang="'+lang+'">'+esc(urgent)+'</p>'}];
+  var g=koreanResourceLink(lang,'/library/first30/books/'+hit.cancer[1],ui[2],!hit.faq);
+  var f=koreanResourceLink(lang,'/library/faq/?cancer='+hit.cancer[0]+'#faq-questions',ui[1],hit.faq);
+  return [{h:'<div lang="'+lang+'" '+(hit.faq?'data-apuda-specific-faq':'data-apuda-new-diagnosis')+'><b>'+esc(ui[0]+': '+hit.label)+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+(hit.faq?f+g:g+f)+'</div></div>'}];
+}
+// Broader cancer names and look-alike terms are not aliases for a specific diagnosis.
+function localizedCancerNameGuard(raw){
+  var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?!。！？.]+$/,'').trim();
+  if(q.length>120)return null;
+  var rows=[
+    ['en',/^(?:what is |information about )?uterine cancer(?: faq| first 30 days)?$/,'Uterine cancer is a broad term. Check the specific name in your report before choosing a cancer guide.','NCI: Uterine cancer'],
+    ['ja',/^子宮(?:がん|癌)(?:とは|のよくある質問|の最初の30日)?$/,'「子宮がん」だけでは種類を特定できません。資料を選ぶ前に、検査報告書の正式な名前をご確認ください。','米国国立がん研究所：子宮がん'],
+    ['zh-Hans',/^(?:什么是)?子宫癌(?:常见问题|确诊后前30天)?$/,'“子宫癌”并不指某一种具体癌症。选择资料前，请核对检查报告上的完整名称。','美国国家癌症研究所：子宫癌'],
+    ['zh-Hant',/^(?:什麼是)?子宮癌(?:常見問題|確診後前30天)?$/,'「子宮癌」並非單指一種癌症。選擇資料前，請核對檢查報告上的完整名稱。','美國國家癌症研究所：子宮癌']
+  ];
+  var hits=rows.filter(function(r){return r[1].test(q);});
+  var pageLanguage=globalLang||document.documentElement.lang;
+  var row=hits.find(function(r){return r[0]===pageLanguage;})||
+    (hits.length===1?hits[0]:pageLanguage==='zh-Hans'?hits.find(function(r){return r[0]==='zh-Hant';}):null);
+  var url='https://www.cancer.gov/types/uterine',kind='uterine';
+  if(/^(?:what is |information about )?endocrine cancer(?: faq)?$/.test(q)){
+    row=['en',null,'Endocrine cancer and endometrial cancer are different terms. Check the exact wording in your report.','NCI: Endocrine cancer'];
+    url='https://www.cancer.gov/publications/dictionaries/cancer-terms/def/endocrine-cancer';kind='endocrine';
+  }
+  if(!row)return null;
+  return [{h:'<div lang="'+row[0]+'" data-apuda-cancer-name-guard="'+kind+'"><p>'+esc(row[2])+'</p><div class="links">'+englishEducationLink(row[0],url,row[3],true)+'</div></div>'}];
+}
+function localizedBrainNameGuide(raw){
+  var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?!.。？！]+$/,'').trim().replace(/\s+/g,' ');
+  if(!q||q.length>120)return null;
+  var rows=[
+    ['en',/^(?:what is (?:a )?)?brain tumou?rs?(?: faq)?$/,/^(?:what is )?(?:glioblastoma(?: multiforme)?|gbm)(?: faq| first 30 days)?$/,'A brain tumor may be benign or malignant. This term alone does not identify a specific type.','NCI: Brain tumor','Glioblastoma (GBM)','The linked ApuDa resources cover adult malignant brain tumors, including glioblastoma.'],
+    ['ja',/^脳腫瘍(?:とは|のよくある質問)?$/,/^(?:膠芽腫|gbm)(?:とは|のよくある質問|の最初の30日)?$/,'脳腫瘍には良性と悪性があります。この言葉だけでは種類を特定できません。','米国国立がん研究所：脳腫瘍','膠芽腫（GBM）','リンク先は、膠芽腫を含む成人の悪性脳腫瘍の資料です。'],
+    ['zh-Hans',/^(?:什么是)?脑肿瘤(?:常见问题)?$/,/^(?:什么是)?(?:胶质母细胞瘤|gbm)(?:常见问题|确诊后前30天)?$/,'脑肿瘤有良性和恶性之分。仅凭这个词无法确定具体类型。','美国国家癌症研究所：脑肿瘤','胶质母细胞瘤（GBM）','链接资料介绍成人恶性脑肿瘤，其中包括胶质母细胞瘤。'],
+    ['zh-Hant',/^(?:什麼是)?腦腫瘤(?:常見問題)?$/,/^(?:什麼是)?(?:膠質母細胞瘤|gbm)(?:常見問題|確診後前30天)?$/,'腦腫瘤有良性和惡性之分。僅憑這個詞無法確定具體類型。','美國國家癌症研究所：腦腫瘤','膠質母細胞瘤（GBM）','連結資料介紹成人惡性腦腫瘤，其中包括膠質母細胞瘤。']
+  ];
+  if(q==='gbm'&&/^ko(?:-|$)/i.test(document.documentElement.lang))return null;
+  var hits=rows.filter(function(r){return r[1].test(q)||r[2].test(q);});
+  var row=hits.find(function(r){return r[0]===(globalLang||document.documentElement.lang);})||hits[0];
+  if(!row)return null;
+  var lang=row[0],ui=internationalUI[lang];
+  if(row[1].test(q)){
+    var overview=englishEducationLink(lang,'https://www.cancer.gov/publications/dictionaries/cancer-terms/def/brain-tumor',row[4],true);
+    return [{h:'<div lang="'+lang+'" data-apuda-brain-name="broad"><p>'+esc(row[3])+'</p><div class="links">'+overview+'</div></div>'}];
+  }
+  var guide=/(?:first 30 days|の最初の30日|确诊后前30天|確診後前30天)$/.test(q);
+  var f=koreanResourceLink(lang,'/library/faq/?cancer=brain#faq-questions',ui[1],!guide);
+  var g=koreanResourceLink(lang,'/library/first30/books/23',ui[2],guide);
+  return [{h:'<div lang="'+lang+'" data-apuda-brain-name="gbm"><b>'+esc(row[5])+'</b><p>'+esc(row[6])+'</p><p class="sm">'+esc(ui[4])+'</p><div class="links">'+(guide?g+f:f+g)+'</div></div>'}];
+}
+function localizedSarcomaNameGuide(raw){
+  var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?!.。？！]+$/,'').trim().replace(/\s+/g,' ');
+  if(!q||q.length>120)return null;
+  var rows=[
+    ['en',/^(?:what is (?:a )?)?(sarcoma|osteosarcoma|liposarcoma)(?: faq)?$/,['Sarcoma can start in bone or soft tissue. Check the specific name in your report before choosing a guide.','Osteosarcoma is a bone cancer.','Liposarcoma is a type of soft tissue sarcoma.'],['Sarcoma','Osteosarcoma','Liposarcoma'],'ApuDa FAQ: Lipoma and liposarcoma'],
+    ['ja',/^(肉腫|骨肉腫|脂肪肉腫)(?:とは|のよくある質問)?$/,['肉腫は骨や軟部組織に発生します。資料を選ぶ前に、検査報告書の正式な名前をご確認ください。','骨肉腫は骨に発生するがんです。','脂肪肉腫は軟部肉腫の一種です。'],['肉腫','骨肉腫','脂肪肉腫'],'ApuDaのFAQ：脂肪腫と脂肪肉腫'],
+    ['zh-Hans',/^(?:什么是)?(肉瘤|骨肉瘤|脂肪肉瘤)(?:常见问题)?$/,['肉瘤可发生于骨或软组织。选择资料前，请核对检查报告上的完整名称。','骨肉瘤是一种骨癌。','脂肪肉瘤是一种软组织肉瘤。'],['肉瘤','骨肉瘤','脂肪肉瘤'],'ApuDa 常见问题：脂肪瘤与脂肪肉瘤'],
+    ['zh-Hant',/^(?:什麼是)?(肉瘤|骨肉瘤|脂肪肉瘤)(?:常見問題)?$/,['肉瘤可發生於骨或軟組織。選擇資料前，請核對檢查報告上的完整名稱。','骨肉瘤是一種骨癌。','脂肪肉瘤是一種軟組織肉瘤。'],['肉瘤','骨肉瘤','脂肪肉瘤'],'ApuDa 常見問題：脂肪瘤與脂肪肉瘤']
+  ];
+  var hits=rows.filter(function(r){return r[1].test(q);});
+  var row=hits.find(function(r){return r[0]===(globalLang||document.documentElement.lang);})||hits[0];
+  if(!row)return null;
+  var lang=row[0],key=q.match(row[1])[1];
+  var idx=/^(?:osteo|骨)/.test(key)?1:/^(?:lipo|脂肪)/.test(key)?2:0;
+  var id=['sarcoma','osteosarcoma','liposarcoma'][idx];
+  var labels={en:'NCI: ',ja:'米国国立がん研究所：','zh-Hans':'美国国家癌症研究所：','zh-Hant':'美國國家癌症研究所：'};
+  var source=englishEducationLink(lang,'https://www.cancer.gov/publications/dictionaries/cancer-terms/def/'+id,labels[lang]+row[3][idx],true);
+  var related=idx===2?koreanResourceLink(lang,'/library/faq/?cancer=sarcoma#q22',row[4],false):'';
+  return [{h:'<div lang="'+lang+'" data-apuda-sarcoma-name="'+id+'"><p>'+esc(row[2][idx])+'</p><div class="links">'+source+related+'</div></div>'}];
+}
+// Keep the direction of spread explicit; the liver is not always the primary site.
+function localizedLiverNameGuide(raw){
+  var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?!.。？！]+$/,'').trim().replace(/\s+/g,' ');
+  if(!q||q.length>120)return null;
+  if(q==='hcc'&&/^ko(?:-|$)/i.test(document.documentElement.lang))return null;
+  var rows=[
+    ['en',/^(?:what (?:is|are) )?(?:liver metastas(?:is|es)|cancer spread to (?:the )?liver|secondary liver cancer)(?: faq)?$/,/^(?:what is )?(?:hepatocellular carcinoma|hcc|primary liver cancer)(?: faq| first 30 days)?$/,'Cancer that has spread to the liver started elsewhere. Do not use a primary liver cancer guide in place of information about the cancer that started it.','NCI: Primary and secondary liver cancer','ApuDa glossary: Metastasis','ApuDa: Primary liver cancer resources'],
+    ['ja',/^(?:肝転移|肝臓へのがんの転移|転移性肝がん)(?:とは|のよくある質問)?$/,/^(?:肝細胞がん|肝細胞癌|原発性肝がん|hcc)(?:とは|のよくある質問|の最初の30日)?$/,'肝転移は、ほかの部位で発生したがんが肝臓に広がったことを指します。肝臓から始まるがんとは区別して、元のがんの資料をご確認ください。','米国国立がん研究所：原発性肝がんと肝転移','ApuDa用語集：転移','ApuDa：原発性肝がんの資料'],
+    ['zh-Hans',/^(?:什么是)?(?:肝转移|癌症转移到肝脏|转移性肝癌)(?:常见问题)?$/,/^(?:什么是)?(?:肝细胞癌|原发性肝癌|hcc)(?:常见问题|确诊后前30天)?$/,'肝转移指起源于身体其他部位的癌症扩散到了肝脏。请区分原发性肝癌，并查阅原发癌种的资料。','美国国家癌症研究所：原发性肝癌与肝转移','ApuDa 术语表：转移','ApuDa：原发性肝癌资料'],
+    ['zh-Hant',/^(?:什麼是)?(?:肝轉移|癌症轉移到肝臟|轉移性肝癌)(?:常見問題)?$/,/^(?:什麼是)?(?:肝細胞癌|原發性肝癌|hcc)(?:常見問題|確診後前30天)?$/,'肝轉移指起源於身體其他部位的癌症擴散到了肝臟。請區分原發性肝癌，並查閱原發癌別的資料。','美國國家癌症研究所：原發性肝癌與肝轉移','ApuDa 術語表：轉移','ApuDa：原發性肝癌資料']
+  ];
+  var pageLanguage=globalLang||document.documentElement.lang;
+  var hits=rows.filter(function(r){return r[1].test(q)||r[2].test(q);});
+  var row=hits.find(function(r){return r[0]===pageLanguage;})||hits[0];
+  var source='https://www.cancer.gov/publications/dictionaries/cancer-terms/def/liver-cancer';
+  if(/^(?:what is )?metastatic liver cancer(?: faq)?$/.test(q)){
+    return [{h:'<div lang="en" data-apuda-liver-name="ambiguous"><p>Check where the cancer started. Cancer that spread to the liver is different from cancer that started in the liver and then spread elsewhere.</p><div class="links">'+englishEducationLink('en',source,'NCI: Primary and secondary liver cancer',true)+'</div></div>'}];
+  }
+  if(!row)return null;
+  var lang=row[0],ui=internationalUI[lang];
+  if(row[1].test(q)){
+    return [{h:'<div lang="'+lang+'" data-apuda-liver-name="spread"><p>'+esc(row[3])+'</p><div class="links">'+englishEducationLink(lang,source,row[4],true)+koreanResourceLink(lang,'/library/terms/#term-base-042',row[5],false)+'</div></div>'}];
+  }
+  var first=/first 30 days|最初の30日|前30天/.test(q);
+  var f=koreanResourceLink(lang,'/library/faq/?cancer=liver#faq-questions',ui[1],!first);
+  var g=koreanResourceLink(lang,'/library/first30/books/10',ui[2],first);
+  return [{h:'<div lang="'+lang+'" data-apuda-liver-name="primary"><b>'+esc(row[6])+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+(first?g+f:f+g)+'</div></div>'}];
+}
+// Read the stated primary site from a complete directional phrase; never infer it.
+function localizedMetastasisOrigin(raw){
+  var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?!.。？！]+$/,'').trim().replace(/\s+/g,' ');
+  if(!q||q.length>140)return null;
+  var rows=[
+    ['en',/^(.+?) (?:has )?spread to (?:the )?(liver|brain|lungs?|bones?)$/,/^(liver|brain|lung|bone) metastas(?:is|es) from (.+)$/,['colon cancer','rectal cancer'],'This is general information about the cancer named in your search, not a diagnosis or a guide specific to liver metastases.','FAQ: ','Metastasis glossary','This is general information about the cancer named in your search, not a diagnosis or a guide specific to where it spread.'],
+    ['ja',/^(.+?)(?:が(肝臓|脳|肺|骨)(?:へ|に)転移(?:した|しました)?|の(肝|脳|肺|骨)転移)$/,/^(.+?)からの(肝|脳|肺|骨)転移$/,['結腸がん','直腸がん'],'入力したがんの一般資料です。診断や肝転移に特化したガイドではありません。','よくある質問：','用語集：転移','入力したがんの一般資料です。診断や転移先に特化したガイドではありません。'],
+    ['zh-Hans',/^(.+?)转移到(肝(?:脏)?|脑(?:部)?|肺(?:部)?|骨(?:骼)?)$/,/^由(.+?)引起的(肝|脑|肺|骨)转移$/,['结肠癌','直肠癌'],'这里提供您输入的癌种的一般资料，不用于诊断，也不是专门的肝转移指南。','常见问题：','术语表：转移','这里提供您输入的癌种的一般资料，不用于诊断，也不针对特定转移部位。'],
+    ['zh-Hant',/^(.+?)轉移到(肝(?:臟)?|腦(?:部)?|肺(?:部)?|骨(?:骼)?)$/,/^由(.+?)引起的(肝|腦|肺|骨)轉移$/,['結腸癌','直腸癌'],'這裡提供您輸入的癌別的一般資料，不用於診斷，也不是專門的肝轉移指南。','常見問題：','術語表：轉移','這裡提供您輸入的癌別的一般資料，不用於診斷，也不針對特定轉移部位。']
+  ];
+  var sites={liver:'liver',brain:'brain',lung:'lung',lungs:'lung',bone:'bone',bones:'bone',
+    '肝':'liver','肝臓':'liver','肝脏':'liver','肝臟':'liver','脳':'brain','脑':'brain','脑部':'brain','腦':'brain','腦部':'brain',
+    '肺':'lung','肺部':'lung','骨':'bone','骨骼':'bone'};
+  var hits=[];
+  rows.forEach(function(row,i){
+    var inverse=q.match(row[2]),m=inverse||q.match(row[1]);
+    if(!m)return;
+    var name=inverse&&i===0?m[2]:m[1];
+    var place=inverse&&i===0?m[1]:(m[2]||m[3]);
+    var site=Object.hasOwn(sites,place)?sites[place]:null;
+    if(!site)return;
+    var matches=internationalCancer.filter(function(c){
+      return c[0]!==site&&!(site==='brain'&&c[0]==='pcnsl')&&(c[i+2].split('|').includes(name)||(c[0]==='colorectal'&&row[3].includes(name)));
+    });
+    matches.forEach(function(c){hits.push({copy:row,lang:row[0],slug:c[0],site:site,title:c[i+2].split('|')[0]});});
+  });
+  if(!hits.length||new Set(hits.map(function(h){return h.slug+'|'+h.site;})).size!==1)return null;
+  var hit=hits.find(function(h){return h.lang===(globalLang||document.documentElement.lang);})||hits[0];
+  var faq=koreanResourceLink(hit.lang,'/library/faq/?cancer='+hit.slug+'#faq-questions',hit.copy[5]+hit.title,true);
+  var terms=koreanResourceLink(hit.lang,'/library/terms/#term-base-042',hit.copy[6],false);
+  return [{h:'<div lang="'+hit.lang+'" data-apuda-metastasis-origin="'+hit.slug+'" data-apuda-metastasis-site="'+hit.site+'"'+(hit.site==='liver'?' data-apuda-liver-origin="'+hit.slug+'"':'')+'><p>'+esc(hit.copy[hit.site==='liver'?4:7])+'</p><div class="links">'+faq+terms+'</div></div>'}];
+}
+// Match complete Korean phrases only when both the original cancer and destination are stated.
+function koreanMetastasisOrigin(raw){
+  var q=raw.normalize('NFKC').trim().replace(/[?!.。？！]+$/,'').trim().replace(/\s+/g,'');
+  if(!q||q.length>80)return null;
+  var m=q.match(/^(.+?)(?:이|가|에서)(간장?|폐|뇌|뼈|골)(?:으로|로|에)(?:전이(?:(?:됐|되었|했)(?:어요|습니다|대요)?|된건가요|(?:됐|되었|했)다고(?:해요|합니다)?)?|퍼졌(?:어요|습니다|대요|다고(?:해요|합니다))?)$/)
+    ||q.match(/^(.+?)(?:의)?(간장?|폐|뇌|뼈|골)전이(?:가뭔가요|란|뜻)?$/);
+  if(!m)return null;
+  var aliases={'결장암':'대장암','직장암':'대장암','갑상샘암':'갑상선암','콩팥암':'신장암','간세포암':'간암'};
+  var sites={'간':'liver','간장':'liver','폐':'lung','뇌':'brain','뼈':'bone','골':'bone'};
+  var name=Object.hasOwn(aliases,m[1])?aliases[m[1]]:m[1],site=sites[m[2]];
+  var cancer=CANCER.find(function(c){return c[1]===name;});
+  if(!cancer||cancer[0]===site)return null;
+  return [{h:'<div lang="ko" data-apuda-metastasis-origin="'+cancer[0]+'" data-apuda-metastasis-site="'+site+'"><p>입력하신 원래 암의 일반 자료와 전이 뜻풀이를 연결했어요. 이 검색만으로 전이 여부를 판단할 수 없으며, 아래 FAQ는 전이 부위별 치료 안내가 아닙니다.</p><div class="links">'+link('/library/faq/?cancer='+cancer[0]+'#faq-questions',cancer[1]+' 자주 묻는 질문',true)+link('/library/terms/#term-base-042','용어집: 전이')+'</div></div>'}];
+}
+
+function koreanMetastasisUnspecified(raw){
+  var q=raw.normalize('NFKC').trim().replace(/[?!.。？！]+$/,'').replace(/\s+/g,'');
+  if(!q||q.length>50)return null;
+  var ask='(?:란|뜻(?:이뭐예요)?|이란|가뭐예요|가뭔가요|무슨뜻인가요|무슨뜻|뭐예요|뜻을알려주세요)?';
+  var destination=new RegExp('^(간(?:장)?|폐|뇌|뼈|골)(?:의|에|으로|로)?전이(?:(?:됐|되었)(?:어요|습니다|대요)|'+ask+')$').exec(q);
+  var ambiguous=new RegExp('^전이성(간암|폐암|뇌암|골암|뼈암)'+ask+'$').exec(q);
+  if(!destination&&!ambiguous)return null;
+  var copy=destination?'이 표현에서는 암이 어디로 퍼졌는지를 말해요. 어떤 암에서 시작됐는지는 이 표현만으로 알 수 없어요.':'이 표현만으로는 이 부위에서 시작한 암이 다른 곳으로 퍼졌는지, 다른 곳에서 시작한 암이 이 부위로 퍼졌는지 확정할 수 없어요.';
+  return [{h:'<div lang="ko" data-apuda-metastasis-unspecified="'+(destination?'destination':'ambiguous')+'"><b>'+(destination?'전이 부위와 처음 생긴 암은 달라요':'처음 생긴 암과 전이 부위를 구분해요')+'</b><p>'+esc(copy)+'</p><p class="sm">검사 결과에서 처음 진단받은 암과 전이 부위를 확인해 주세요. 예: “유방암이 뼈로 전이”.</p><div class="links">'+link('/library/terms/#term-base-042','용어집: 전이',true)+link('https://www.cancer.gov/types/metastatic-cancer','미국 국립암연구소: 전이암 안내 (영문)')+'</div></div>'}];
+}
+
+// Korean aliases are exact matches from the public First 30 Days catalog.
+var koreanResourceCatalog=[
+  ["breast","01","유방암"],
+  ["lung","02","폐암"],
+  ["stomach","03","위암"],
+  ["colorectal","04","대장암"],
+  ["thyroid","05","갑상선암"],
+  ["kidney","06","신장암"],
+  ["prostate","07","전립선암"],
+  ["pancreas","08","췌장암"],
+  ["biliary","09","담도암"],
+  ["liver","10","간암"],
+  ["lymphoma","11","림프종"],
+  ["cervical","12","자궁경부암"],
+  ["ovarian","13","난소암"],
+  ["endometrial","14","자궁내막암"],
+  ["esophageal","15","식도암"],
+  ["bladder","16","방광암"],
+  ["testicular","17","고환암"],
+  ["oral","18","구강암"],
+  ["laryngeal","19","후두암"],
+  ["nasopharyngeal","20","비인두암"],
+  ["melanoma","21","악성 흑색종"],
+  ["sarcoma","22","연부조직육종"],
+  ["brain","23","성인 악성 뇌종양"],
+  ["myeloma","24","다발성골수종"],
+  ["aml","25","급성골수성백혈병"],
+  ["all","26","급성림프모구백혈병"],
+  ["cml","27","만성골수성백혈병"],
+  ["hodgkin","28","호지킨림프종"],
+  ["pcnsl","29","원발성 중추신경계 림프종"],
+  ["cup","30","원발불명암"]
+];
+function koreanCancerResourceRequest(raw){
+  var q=raw.normalize('NFKC').trim().toLowerCase().replace(/[?!.。？！]+$/,'').replace(/\s+/g,'');
+  if(!q||q.length>100)return null;
+  var faq=q.match(/^(.+?)(?:의)?(?:faqs?|자주묻는질문)(?:을?보고싶어요|알려주세요|어디에있나요)?$/);
+  var guide=q.match(/^(.+?)(?:의)?(?:진단(?:받은)?후)?첫30일(?:안내서?|가이드|책)?(?:을?보고싶어요|알려주세요)?$/);
+  var diagnosis=q.match(/^(?:방금|최근에?)?(.+?)(?:으로|로)?진단받(?:았어요|았습니다)$/);
+  var match=faq||guide||diagnosis;
+  if(!match)return null;
+  var key=match[1];
+  var aliases={
+    '직장암':['colorectal','직장암을 포함한 대장암'],'결장암':['colorectal','결장암을 포함한 대장암'],
+    '갑상샘암':['thyroid'],'콩팥암':['kidney'],'다발골수종':['myeloma'],'급성림프구성백혈병':['all'],
+    '교모세포종':['brain','교모세포종을 포함한 성인 악성 뇌종양'],
+    '비소세포폐암':['lung','비소세포폐암을 포함한 폐암'],'담관암':['biliary','담관암을 포함한 담도암']
+  };
+  var alias=Object.hasOwn(aliases,key)?aliases[key]:null;
+  var row=koreanResourceCatalog.find(function(r){return alias?r[0]===alias[0]:norm(r[2])===key;});
+  if(!row)return null;
+  var name=alias&&alias[1]||row[2];
+  var f=link('/library/faq/?cancer='+row[0]+'#faq-questions',name+' 자주 묻는 질문',!!faq);
+  var g=link('/library/first30/books/'+row[1],name+' 진단 첫 30일 안내',!faq);
+  return [{h:'<div lang="ko" data-apuda-ko-resources="'+row[0]+'" data-apuda-ko-resource-first="'+(faq?'faq':'guide')+'"><b>'+esc(name)+' 자료</b><p class="sm">환자와 보호자를 위한 일반 안내예요. 개인의 진단이나 치료 판단을 대신하지 않아요.</p><div class="links">'+(faq?f+g:g+f)+'</div></div>'}];
+}
 function internationalResources(raw){
   var priorityDraft=localizedPriorityDraft(raw);if(priorityDraft)return priorityDraft;
   if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX)||raw.length>180)return null;
+  var nameGuard=localizedCancerNameGuard(raw);if(nameGuard)return nameGuard;
+  var brainName=localizedBrainNameGuide(raw);if(brainName)return brainName;
+  var sarcomaName=localizedSarcomaNameGuide(raw);if(sarcomaName)return sarcomaName;
+  var liverName=localizedLiverNameGuide(raw);if(liverName)return liverName;
+  var statedOrigin=localizedMetastasisOrigin(raw);if(statedOrigin)return statedOrigin;
+  var indexGuide=localizedGuideIndex(raw);if(indexGuide)return indexGuide;
   var acronymQuestion=internationalAcronymQuestion(raw);if(acronymQuestion)return acronymQuestion;
-  if(/[가-힣]/.test(raw))return mixedDefinitionQuestion(raw);
+  if(/[가-힣]/.test(raw))return koreanMetastasisOrigin(raw)||koreanMetastasisUnspecified(raw)||koreanCancerResourceRequest(raw)||mixedDefinitionQuestion(raw);
   var comparison=localizedCareComparison(raw);if(comparison)return comparison;
   var pilot=internationalPilotLookup(raw);if(pilot)return pilot;
+  var egfrReport=internationalEgfrReport(raw);if(egfrReport)return egfrReport;
   var acronymContext=internationalAcronymContext(raw);if(acronymContext)return acronymContext;
   var q=raw.normalize('NFKC').toLowerCase().replace(/[\u2010-\u2015]/g,'-').replace(/\s+/g,' ').replace(/[?!。！？]+$/,'').trim();
+  var resourceRequest=localizedCancerResourceRequest(q.replace(/[.]+$/,'').trim());if(resourceRequest)return resourceRequest;
   var exactEnglishTopic=q.replace(/(?: faq| frequently asked questions| first 30 days(?: guide)?| guide)$/,'');
   var en=internationalCancer.some(function(row){return row[2].split('|').includes(exactEnglishTopic);})||q.match(/^(?:what is |what does |show me |find |information about |i |my |we )/)||q.match(/\b(?:cancer|leukemia|leukaemia|therapy|care|symptoms|help|cannot|breathing)\b/);
   var ja=/[ぁ-ゖァ-ヺ]|髄|術前補助|術後補助療法|膵/.test(q);
@@ -1223,26 +1544,85 @@ function internationalResources(raw){
   } else if(term)resourceLinks=koreanResourceLink(lang,'/library/terms/#'+term[0],ui[3],true);
   if(!hit&&!term){var definitionQuestion=internationalDefinitionQuestion(q)||mixedDefinitionQuestion(raw);if(definitionQuestion)return definitionQuestion;}
   if(!hit&&!term&&!zh&&!/^(?:what is |what does |show me |find |information about )/.test(q)&&!(/\b(?:i |my |me |can't |cannot )/.test(q)))return null;
-  return [{h:'<div lang="'+lang+'">'+(resourceLinks?'<b>'+esc(ui[0]+': '+title)+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+resourceLinks+'</div>':'<p>'+esc(ui[5])+'</p>')+'</div>'}];
+  return [{noMatch:!resourceLinks,h:'<div lang="'+lang+'">'+(resourceLinks?'<b>'+esc(ui[0]+': '+title)+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+resourceLinks+'</div>':'<p>'+esc(ui[5])+'</p>')+'</div>'}];
 }
 
 var globalChrome={
-  en:['ApuDa resource search','Cancer name or medical term','Search','Close','Try “lung cancer FAQ” or “what is Ki-67?”','General information only. In an emergency, call your local emergency number.'],
-  ja:['ApuDa がん情報検索','がんの名前または医療用語','検索','閉じる','例：「乳がんのよくある質問」「術前補助療法とは」','参考情報です。緊急時は現地の救急番号に連絡してください。'],
-  'zh-Hans':['ApuDa 癌症资料搜索','癌症名称或医学术语','搜索','关闭','例如：“肺癌常见问题”或“什么是支持治疗？”','仅供参考。遇到紧急情况请联系当地急救部门。']
+  en:['ApuDa resource search','Cancer name or medical term','Search','Close','Enter a cancer name or type the abbreviation as printed, or choose an example. Check the language label on resource links.','General information only. In an emergency, call your local emergency number.'],
+  ja:['ApuDa がん情報検索','がんの名前または医療用語','検索','閉じる','がんの名前や、検査票に記載されたとおりの略語を入力するか、検索例を選んでください。資料の言語はリンクの表示をご確認ください。','参考情報です。緊急時は現地の救急番号に連絡してください。'],
+  'zh-Hans':['ApuDa 癌症资料搜索','癌症名称或医学术语','搜索','关闭','请输入癌症名称或按报告原样输入缩写，也可选择下方的搜索示例。请查看资料链接上的语言标识。','仅供参考。遇到紧急情况请联系当地急救部门。']
 };
 var globalLang=DS.globalSearch==='true'&&Object.hasOwn(globalChrome,document.documentElement.lang)?document.documentElement.lang:null;
 var chrome=globalLang&&globalChrome[globalLang];
+var globalRetryCopy={
+  en:['No matching resource found.','Edit search','Lung cancer FAQ','What is Ki-67?'],
+  ja:['一致する資料が見つかりませんでした。','検索語を修正','乳がんのよくある質問','術前補助療法とは'],
+  'zh-Hans':['没有找到匹配的资料。','修改搜索词','肺癌常见问题','什么是支持治疗？'],
+  'zh-Hant':['找不到相符的資料。','修改搜尋詞','肺癌常見問題','什麼是支持療法？']
+};
+// Only switch the no-result reply on clear question markers. Keep short or mixed terms
+// in the interface language; this does not affect routing or translate user input.
+function globalRetryLanguage(raw){
+  var q=String(raw||'').normalize('NFKC').trim();
+  if(!q||q.length>180||/[가-힣]/.test(q))return globalLang;
+  if(/[ぁ-ゖァ-ヺ]/.test(q)&&/(?:とは|って何|どこですか|教えて)(?:ですか)?[?？。!！]*$/.test(q))return 'ja';
+  if(!/[ぁ-ゖァ-ヺ]/.test(q)){
+    var hant=/^(?:什麼是|請問|哪裡可以)|(?:是什麼|是什麼意思)[?？。!！]*$/.test(q);
+    var hans=/^(?:什么是|请问|哪里可以)|(?:是什么意思|是什么)[?？。!！]*$/.test(q);
+    if(hant!==hans)return hant?'zh-Hant':'zh-Hans';
+  }
+  if(/^(?:what is |what does |where can i (?:find|read) )/i.test(q)&&!(/\p{Script=Han}|[ぁ-ゖァ-ヺ]/u.test(q)))return 'en';
+  return globalLang;
+}
+function globalNoMatch(raw){
+  var lang=globalRetryLanguage(raw),copy=globalRetryCopy[lang],ui=internationalUI[lang];
+  var browse={
+    en:'Or browse by cancer type:',
+    ja:'がんの種類から探す：',
+    'zh-Hans':'也可以按癌种查找：',
+    'zh-Hant':'也可依癌別查找：'
+  }[lang];
+  var catalogs=koreanResourceLink(lang,'/library/faq/',ui[1],false)+
+    koreanResourceLink(lang,'/library/first30/',ui[2],false);
+  return [{h:'<div lang="'+lang+'" data-apuda-no-match><b>'+esc(copy[0])+'</b><p class="sm">'+esc(ui[5])+'</p>'+
+    '<div class="qr global-retry"><button type="button" class="qb" data-edit-search>'+esc(copy[1])+'</button>'+q(copy[2])+q(copy[3])+'</div>'+
+    '<p class="sm">'+esc(browse)+'</p><div class="links" data-apuda-browse-catalogs>'+catalogs+'</div></div>'}];
+}
 function globalAcronym(raw){
   var key=String(raw||'').normalize('NFKC').trim().replace(/[?!。！？]+$/,'').trim();
   var known={aml:'aml',cml:'cml',cup:'cup',pcnsl:'pcnsl'};
-  var slug=key==='ALL'?'all':Object.hasOwn(known,key.toLowerCase())?known[key.toLowerCase()]:null;
   var i=['en','ja','zh-Hans','zh-Hant'].indexOf(globalLang),ui=internationalUI[globalLang];
+  if(/^(?:LC\s*(?:[\/,+・·&]\s*)?BC|BC\s*(?:[\/,+・·&]\s*)?LC)$/i.test(key)){
+    var lcBcPrompt={en:'Choose the cancer resource you meant:',ja:'お探しのがんを選んでください。','zh-Hans':'请选择要查找的癌症资料：'};
+    var pair=['lung','breast'].map(function(id,j){
+      var row=internationalCancer.find(function(r){return r[0]===id;});
+      var name=row[i+2].split('|')[0];
+      return koreanResourceLink(globalLang,'/library/faq/?cancer='+id+'#faq-questions',(j?'BC':'LC')+' · '+name,false);
+    }).join('');
+    return [{h:'<div lang="'+globalLang+'"><b>'+esc(lcBcPrompt[globalLang])+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+pair+'</div></div>'}];
+  }
+  var request=key.match(/^([a-z]+)\s+(faq|first 30 days(?: guide)?)$/i)||
+    key.match(/^([a-z]+)\s*(のよくある質問|常见问题|の最初の30日(?:ガイド)?|确诊后前30天(?:指南)?)$/i);
+  var choiceCommand=key.match(/^(.+?)\s+(faq|first 30 days(?: guide)?)$/i)||
+    key.match(/^(.+?)\s*(のよくある質問|常见问题|常見問題|の最初の30日(?:ガイド)?|确诊后前30天(?:指南)?|確診後前30天(?:指南)?)$/i);
+  if(choiceCommand){
+    var wantsFaq=/^(?:faq|のよくある質問|常见问题|常見問題)$/i.test(choiceCommand[2]);
+    // Keep the existing English PC FAQ presentation; add missing localized and guide paths.
+    if(!(wantsFaq&&/^pc$/i.test(choiceCommand[1])&&/^faq$/i.test(choiceCommand[2]))){
+      var choice=localizedAmbiguousCancerResource(globalLang,choiceCommand[1],wantsFaq);
+      if(choice)return choice;
+    }
+  }
+  var shortName=request?request[1]:key;
+  var guideFirst=!!(request&&/(?:first 30 days|最初の30日|确诊后前30天)/i.test(request[2]));
+  var slug=shortName==='ALL'?'all':Object.hasOwn(known,shortName.toLowerCase())?known[shortName.toLowerCase()]:null;
   if(slug){
     var row=internationalCancer.find(function(r){return r[0]===slug;});
     if(!row)return null;
     var title=row[2+i].split('|')[0];
-    return [{h:'<div lang="'+globalLang+'"><b>'+esc(title)+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+koreanResourceLink(globalLang,'/library/faq/?cancer='+slug+'#faq-questions',ui[1],true)+koreanResourceLink(globalLang,'/library/first30/books/'+row[1],ui[2],false)+'</div></div>'}];
+    var faqLink=koreanResourceLink(globalLang,'/library/faq/?cancer='+slug+'#faq-questions',ui[1],!guideFirst);
+    var guideLink=koreanResourceLink(globalLang,'/library/first30/books/'+row[1],ui[2],guideFirst);
+    return [{h:'<div lang="'+globalLang+'"><b>'+esc(title)+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+(guideFirst?guideLink+faqLink:faqLink+guideLink)+'</div></div>'}];
   }
   if(!/^pc(?:\s+(?:faq|info))?$/i.test(key))return null;
   var choices={en:['PC can have more than one meaning. Which cancer do you mean?','Pancreatic cancer','Prostate cancer'],ja:['PC は複数の意味を持つ略語です。どちらのがんですか？','膵臓がん','前立腺がん'],'zh-Hans':['PC 可能有多个含义。您想了解哪种癌症？','胰腺癌','前列腺癌']};
@@ -1607,7 +1987,8 @@ function replyBeforeContextContact(raw){
     var acronym=globalAcronym(raw);
     if(acronym)return acronym;
     var globalResult=internationalResources(String(raw||'').trim());
-    return globalResult||[{h:'<p lang="'+globalLang+'">'+esc(internationalUI[globalLang][5])+'</p>'}];
+    if(globalResult&&!globalResult.every(function(row){return row.noMatch;}))return globalResult;
+    return globalNoMatch(raw);
   }
   var t=String(raw||'').trim(),n=norm(t),cc=curCancer(),out=[];
   if(!t)return [{h:'무엇을 도와드릴까요?'}];
@@ -1720,40 +2101,138 @@ var CSS=':host{all:initial}*{box-sizing:border-box;font-family:-apple-system,Bli
 '.mg{max-width:92%;padding:11px 13px;border-radius:16px;word-break:keep-all;overflow-wrap:anywhere}.me{align-self:flex-end;background:#246bfe;color:#fff;border-bottom-right-radius:5px}.bt{align-self:flex-start;background:#fff;border:1px solid #e3eaf3;border-bottom-left-radius:5px}.bt.red{background:#fff1f0;border-color:#fecaca}'+
 '.mg ul,.mg ol{margin:6px 0;padding-left:20px}.mg p{margin:6px 0}.sm{font-size:12.5px;color:#6b7a90}'+
 '.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.go{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid #cddcf2;background:#fff;color:#0d4fb9;font-size:13px;font-weight:900;text-decoration:none;cursor:pointer}.go.p{background:#246bfe;border-color:#246bfe;color:#fff}.go.red{background:#d92d20;border-color:#d92d20;color:#fff}'+
-'.go[data-apuda-ko-resource]{max-width:100%;min-width:0;min-height:44px;padding:7px 10px;gap:8px;justify-content:space-between;font-size:14px;line-height:1.35}.go.p[data-apuda-ko-resource]{background:#0d4fb9;border-color:#0d4fb9}.result-link-label{min-width:0;overflow-wrap:anywhere}.result-language{flex:none;white-space:nowrap;font-size:.85em;font-weight:750;padding:3px 6px;border-radius:7px;background:#e7eef9;color:#203a60}.go[data-apuda-ko-resource]:focus-visible{outline:2px solid #102846;outline-offset:2px}'+
-'@media(max-width:560px){.go[data-apuda-ko-resource]{flex:1 1 100%;min-height:48px}}'+
+'.go:is([data-apuda-ko-resource],[data-apuda-en-resource]){max-width:100%;min-width:0;min-height:44px;padding:7px 10px;gap:8px;justify-content:space-between;font-size:14px;line-height:1.35}.go.p:is([data-apuda-ko-resource],[data-apuda-en-resource]){background:#0d4fb9;border-color:#0d4fb9}.result-link-label{min-width:0;overflow-wrap:anywhere}.result-language{flex:none;white-space:nowrap;font-size:.85em;font-weight:750;padding:3px 6px;border-radius:7px;background:#e7eef9;color:#203a60}.go:is([data-apuda-ko-resource],[data-apuda-en-resource]):focus-visible{outline:2px solid #102846;outline-offset:2px}'+
+'@media(max-width:560px){.go:is([data-apuda-ko-resource],[data-apuda-en-resource]){flex:1 1 100%;min-height:48px}}'+
 '.qr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qb{border:0;background:#eaf2ff;color:#0d4fb9;border-radius:999px;min-height:38px;padding:0 12px;font-size:13px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}'+
 '.site{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eef2f7}.site:first-of-type{border-top:0}.si{width:36px;height:36px;border-radius:11px;background:#eef5ff;display:grid;place-items:center;font-size:18px;flex:0 0 auto}.sb{flex:1;min-width:0}.sb b{display:block;font-size:14px;line-height:1.35}.sb em{font-style:normal;color:#246bfe;font-size:11px;font-weight:900}.sb small{display:block;font-size:12px;color:#6b7a90;line-height:1.4}.site .go{min-height:34px;padding:0 10px;font-size:12px;flex:0 0 auto}'+
 '.grp{margin:12px 0 2px;font-size:11px;font-weight:900;color:#246bfe;letter-spacing:.06em}'+
 '.ch{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 2px;scrollbar-width:none}.ch::-webkit-scrollbar{display:none}.ch button{flex:0 0 auto;border:1px solid #dbe5f2;background:#fff;border-radius:999px;height:38px;padding:0 12px;font-size:13px;font-weight:900;color:#2c3e57;cursor:pointer}'+
 'form{display:flex;gap:8px;padding:8px 12px 12px;background:#f6f9fd}form input{flex:1;min-width:0;height:48px;border:1.5px solid #cdd9ea;border-radius:14px;padding:0 14px;font-size:16px;outline:none;color:#14213a;background:#fff}form input:focus{border-color:#246bfe}form button{width:48px;height:48px;border:0;border-radius:14px;background:#246bfe;color:#fff;font-size:18px;font-weight:900;cursor:pointer}'+
+'.global-search-input:focus-visible{outline:2px solid #102846;outline-offset:2px}'+
+'.global-search-submit{width:auto;min-width:64px;padding:0 12px;background:#0d4fb9;font-size:14px;white-space:nowrap}.global-search-submit:focus-visible{outline:2px solid #102846;outline-offset:2px}'+
+'.global-retry .qb{min-height:44px}.global-retry .qb:focus-visible{outline:2px solid #102846;outline-offset:2px}'+
+'.starter-examples{flex:none;margin:0 12px 8px}.starter-examples[hidden]{display:none}.starter-title{display:block;margin-bottom:4px;font-size:13px;font-weight:750}.starter-examples .qr{margin-top:0}.starter-examples .qb{max-width:100%;white-space:normal}'+
+'.global-result-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none;margin:0 12px 4px}.global-result-actions[hidden]{display:none}.latest-result,.clear-search{min-height:44px;max-width:100%;padding:0 12px;border:1px solid #cddcf2;border-radius:10px;color:#0d4fb9;background:#fff;font-size:13px;font-weight:750;cursor:pointer}.latest-result:focus-visible,.clear-search:focus-visible{outline:2px solid #102846;outline-offset:2px}.bt[tabindex]:focus{outline:2px solid #102846;outline-offset:2px}'+
 '.ft{font-size:10.5px;color:#8594a8;text-align:center;padding:0 12px 10px}'+
 '@media(max-width:560px){.fab{height:52px;padding:0 15px 0 12px;font-size:14px;bottom:calc(14px + env(safe-area-inset-bottom));right:14px}.fab.left{left:14px}.fab b{display:none}.fab{width:56px;height:56px;padding:0;justify-content:center}.pn,.pn.left{left:0;right:0;bottom:0;width:100%;height:100dvh;border-radius:0}}'+
+'.apuda-live-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}'+
 '@media print{.fab,.pn{display:none!important}}';
 
+var starterLabels={en:'Example searches',ja:'検索例','zh-Hans':'搜索示例'};
+var clearSearchLabels={en:'Clear this search session',ja:'今回の検索を消去', 'zh-Hans':'清空本次搜索'};
+var latestResultLabels={en:'Go to latest result',ja:'最新の結果へ', 'zh-Hans':'转到最新结果'};
 var host=document.createElement('div');host.id='apuda-bot';var root=host.attachShadow({mode:'open'});
 var left=DS.pos==='left';
-root.innerHTML=chrome?('<style>'+CSS+'</style><section class="pn" role="dialog" aria-label="'+esc(chrome[0])+'"><div class="hd"><i aria-hidden="true">A</i><div><b>'+esc(chrome[0])+'</b></div><button class="x" type="button" aria-label="'+esc(chrome[3])+'">✕</button></div><div class="th" aria-live="polite"></div><form><input aria-label="'+esc(chrome[1])+'" placeholder="'+esc(chrome[1])+'" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="'+esc(chrome[2])+'">🔍</button></form><div class="ft">'+esc(chrome[5])+'</div></section>'):('<style>'+CSS+'</style>'+
+root.innerHTML=chrome?('<style>'+CSS+'</style><section class="pn" role="dialog" aria-label="'+esc(chrome[0])+'"><div class="hd"><i aria-hidden="true">A</i><div><b>'+esc(chrome[0])+'</b></div><button class="x" type="button" aria-label="'+esc(chrome[3])+'">✕</button></div><div class="th"></div><div class="apuda-live-only global-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="apuda-live-only global-alert" role="alert" aria-atomic="true"></div><form><input class="global-search-input" aria-label="'+esc(chrome[1])+'" placeholder="'+esc(chrome[1])+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search"><button class="global-search-submit" type="submit">'+esc(chrome[2])+'</button></form><div class="starter-examples global-retry" role="group" aria-label="'+esc(starterLabels[globalLang])+'"><span class="starter-title" aria-hidden="true">'+esc(starterLabels[globalLang])+'</span><div class="qr">'+q(globalRetryCopy[globalLang][2])+q(globalRetryCopy[globalLang][3])+'</div></div><div class="global-result-actions" hidden><button type="button" class="latest-result">'+esc(latestResultLabels[globalLang])+'</button><button type="button" class="clear-search">'+esc(clearSearchLabels[globalLang])+'</button></div><div class="ft">'+esc(chrome[5])+'</div></section>'):('<style>'+CSS+'</style>'+
  (DS.launcher==='none'?'':'<button class="fab'+(left?' left':'')+'" aria-label="ApuDa 길잡이 열기"><span>🧭</span><b>'+(CTX==='home'?'무엇을 도와드릴까요?':'길잡이')+'</b></button>')+
  '<section class="pn'+(left?' left':'')+'" role="dialog" aria-label="ApuDa 길잡이"><div class="hd"><i>A</i><div><b>'+esc(C.t)+'</b><small>ApuDa.app · 어디든 안내해 드려요</small></div><button class="m" data-say="전체 메뉴">전체 메뉴</button><button class="x" aria-label="닫기">✕</button></div>'+
  '<div class="th" aria-live="polite"></div><div class="ch">'+C.chips.map(function(c){return '<button data-say="'+esc(c[1])+'">'+esc(c[0])+'</button>'}).join('')+'</div>'+
  '<form><input placeholder="예) 폐암 정보 · 펨브롤리주맙 · 치료비 지원" aria-label="길잡이에게 묻기" enterkeyhint="send"><button aria-label="보내기">↑</button></form><div class="ft">참고용 일반 정보예요 · 진료·진단·처방을 대신하지 않아요 · 입력은 이 기기에서 처리해요 · 노트 이동 시 확인 후 기록해요 · 응급 시 119</div></section>');
 var pn=root.querySelector('.pn'),th=root.querySelector('.th'),inp=root.querySelector('input'),started=false;
 function add(cls,h){var d=document.createElement('div');d.className='mg '+cls;d.innerHTML=h;th.appendChild(d);th.scrollTop=th.scrollHeight;return d}
-function say(text,silentUser){if(!silentUser)add('me',esc(text));if(chrome){reply(text).forEach(function(r){add('bt'+(r.c?' '+r.c:''),r.h)});return;}var go=function(){reply(text).forEach(function(r){add('bt'+(r.c?' '+r.c:''),r.h)})};if(!ONC&&/[a-z가-힣]/i.test(text))loadOnc().then(go);else go()}
-var globalOpener=null;
-function open(text){pn.classList.add('on');if(chrome){if(!started){started=true;add('bt','<p>'+esc(chrome[4])+'</p>')}root.querySelector('.x').focus();if(text)say(text);return;}if(!started){started=true;add('bt',typeof C.g==='function'?C.g():C.g)}if(text)say(text);setTimeout(function(){if(matchMedia('(min-width:561px)').matches)inp.focus()},50)}
-function close(){var wasOpen=pn.classList.contains('on');pn.classList.remove('on');if(chrome&&wasOpen&&globalOpener&&globalOpener.isConnected)globalOpener.focus()}
+var resultJump=root.querySelector('.latest-result'),starterExamples=root.querySelector('.starter-examples'),resultActions=root.querySelector('.global-result-actions'),latestResult=null;
+// Announce a short update instead of automatically reading the query and entire reply.
+var globalStatus=root.querySelector('.global-status'),globalAlert=root.querySelector('.global-alert'),announceTask=null;
+var resultAnnouncements={
+  en:['New search result.','No exact match. Search again or browse by cancer type.','Urgent guidance. Go to the latest result now.'],
+  ja:['新しい検索結果があります。','一致する資料がありません。再検索するか、がんの種類から探せます。','緊急の案内があります。最新の結果を今すぐ確認してください。'],
+  'zh-Hans':['有新的搜索结果。','未找到匹配资料。可重新搜索或按癌种查找。','有紧急提示。请立即查看最新结果。'],
+  'zh-Hant':['有新的搜尋結果。','找不到相符資料。可重新搜尋或依癌別查找。','有緊急提示。請立即查看最新結果。'],
+  ko:['새 검색 결과가 있습니다.','일치하는 자료가 없습니다. 다시 검색하거나 암종별로 찾아보세요.','긴급 안내가 있습니다. 지금 최신 결과를 확인하세요.']
+};
+function clearResultAnnouncement(){
+  if(!globalStatus)return;
+  clearTimeout(announceTask);announceTask=null;
+  globalStatus.textContent='';globalAlert.textContent='';
+}
+function announceResult(node,urgent){
+  clearResultAnnouncement();
+  var marked=node.querySelector('[lang]'),lang=marked&&marked.lang;
+  if(!Object.hasOwn(resultAnnouncements,lang))lang=globalLang;
+  var region=urgent?globalAlert:globalStatus;
+  var message=resultAnnouncements[lang][urgent?2:node.querySelector('[data-apuda-no-match]')?1:0];
+  region.lang=lang;
+  // A separate update after clearing lets repeated identical notices be announced.
+  announceTask=setTimeout(function(){if(pn.classList.contains('on'))region.textContent=message;announceTask=null;},40);
+}
+function showLatestResult(){
+  if(!latestResult)return;
+  latestResult.focus({preventScroll:true});
+  th.scrollTop+=latestResult.getBoundingClientRect().top-th.getBoundingClientRect().top-8;
+}
+if(resultJump){
+  resultJump.onclick=showLatestResult;
+  root.querySelector('.clear-search').onclick=function(){
+    latestResult=null;
+    clearResultAnnouncement();
+    th.replaceChildren();
+    inp.value='';
+    imeActive=false;imeKey=false;clearTimeout(imeTimer);
+    resultActions.hidden=true;starterExamples.hidden=false;
+    add('bt','<p>'+esc(chrome[4])+'</p>');
+    inp.focus();
+  };
+}
+function say(text,silentUser){if(!silentUser)add('me',esc(text));if(chrome){
+  var first=null,urgent=false;reply(text).forEach(function(r){var node=add('bt'+(r.c?' '+r.c:''),r.h);if(!first)first=node;if(r.c==='red')urgent=true;});
+  if(first){if(latestResult)latestResult.removeAttribute('tabindex');latestResult=first;latestResult.tabIndex=-1;resultActions.hidden=false;starterExamples.hidden=true;announceResult(first,urgent)}
+  return;}var go=function(){reply(text).forEach(function(r){add('bt'+(r.c?' '+r.c:''),r.h)})};if(!ONC&&/[a-z가-힣]/i.test(text))loadOnc().then(go);else go()}
+var globalOpener=null,globalReturnKey='apudaGlobalSearchReturn';
+function globalReturnState(pending){
+  try{
+    var state=history.state;
+    if(state!==null&&Object.getPrototypeOf(state)!==Object.prototype)return;
+    var next=Object.assign({},state);
+    if(pending)next[globalReturnKey]=true;else delete next[globalReturnKey];
+    history.replaceState(next,''); // UI flag only; never store the query or results.
+  }catch(ignore){}
+}
+if(chrome)window.addEventListener('pageshow',function(e){
+  if(!history.state||history.state[globalReturnKey]!==true)return;
+  globalReturnState(false);
+  var entry=performance.getEntriesByType('navigation')[0];
+  if((e.persisted||(entry&&entry.type==='back_forward'))&&!pn.classList.contains('on')){
+    globalOpener=document.querySelector('[data-apuda-global-open]');open();
+  }
+});
+function open(text,keyboardOpen){pn.classList.add('on');if(chrome){if(globalOpener)globalOpener.setAttribute('aria-expanded','true');if(!started){started=true;add('bt','<p>'+esc(chrome[4])+'</p>')}(keyboardOpen?inp:root.querySelector('.x')).focus();if(text)say(text);return;}if(!started){started=true;add('bt',typeof C.g==='function'?C.g():C.g)}if(text)say(text);setTimeout(function(){if(matchMedia('(min-width:561px)').matches)inp.focus()},50)}
+function close(){var wasOpen=pn.classList.contains('on');pn.classList.remove('on');if(chrome)clearResultAnnouncement();if(chrome&&wasOpen&&globalOpener&&globalOpener.isConnected){globalOpener.setAttribute('aria-expanded','false');globalOpener.focus()}}
 var fab=root.querySelector('.fab');if(fab)fab.onclick=function(){pn.classList.contains('on')?close():open()};
 root.querySelector('.x').onclick=close;
-root.querySelector('form').onsubmit=function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;inp.value='';say(v)};
-root.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(b){e.preventDefault();say(b.dataset.say);return}
+var imeActive=false,imeKey=false,imeTimer=null;
+function withinIme(e){return imeActive||imeKey||e.isComposing||e.keyCode===229}
+if(chrome){
+  inp.addEventListener('compositionstart',function(){imeActive=true});
+  inp.addEventListener('compositionend',function(){imeActive=false});
+  inp.addEventListener('blur',function(){imeActive=false});
+  inp.addEventListener('keydown',function(e){
+    if(!withinIme(e))return;
+    if(e.key!=='Enter'&&e.key!=='Escape'&&e.code!=='Enter'&&e.code!=='NumpadEnter'&&e.keyCode!==229)return;
+    // Let the IME commit/cancel. Suppress only the form or panel action from this key.
+    imeKey=true;clearTimeout(imeTimer);imeTimer=setTimeout(function(){imeKey=false},0);
+  });
+}
+root.querySelector('form').onsubmit=function(e){e.preventDefault();if(chrome&&(imeActive||imeKey))return;var v=inp.value.trim();if(!v)return;inp.value='';say(v)};
+root.addEventListener('click',function(e){
+  var edit=e.target.closest('[data-edit-search]');
+  if(chrome&&edit){
+    var bubble=edit.closest('.mg'),previous=bubble&&bubble.previousElementSibling;
+    if(previous&&previous.classList.contains('me'))inp.value=previous.textContent;
+    inp.focus();inp.select();return;
+  }
+  var b=e.target.closest('[data-say]');if(b){e.preventDefault();say(b.dataset.say);if(chrome&&b.closest('.starter-examples'))showLatestResult();return}
   var transfer=e.target.closest('[data-note-handoff]');if(transfer){e.preventDefault();handoff(transfer.dataset.noteHandoff);return}
   var nb=e.target.closest('[data-note]');if(nb&&window.sendText){window.sendText(nb.dataset.note);close();return}
   var cb=e.target.closest('[data-click]');if(cb){var el=document.querySelector(cb.dataset.click);if(el){close();el.click()}return}
-  if(e.target.closest('a.go,a.qb')&&!/target/.test(e.target.closest('a').outerHTML))setTimeout(close,50)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-function mount(){document.body.appendChild(host);if(chrome){var button=document.querySelector('[data-apuda-global-open]');if(button){button.addEventListener('click',function(){globalOpener=button;open()});button.closest('section').hidden=false}}}
+  var resource=e.target.closest('a.go,a.qb');
+  if(!resource)return;
+  if(chrome&&resource.hasAttribute('data-apuda-ko-resource')&&resource.origin===location.origin&&!resource.target){
+    if(!e.defaultPrevented&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)globalReturnState(true);
+    return;
+  }
+  if(!/target/.test(resource.outerHTML))setTimeout(close,50)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(!chrome||!withinIme(e)))close()});
+function mount(){document.body.appendChild(host);if(chrome){var button=document.querySelector('[data-apuda-global-open]');if(button){button.setAttribute('aria-expanded','false');button.addEventListener('click',function(e){globalOpener=button;open(null,e.detail===0)});button.closest('section').hidden=false}}}
 if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 window.ApudaBot={open:open,close:close,ask:function(t){open(t)},context:CTX};
 })();
