@@ -163,6 +163,7 @@
     lymphoma: [
       {"name": "림프종", "id": "UJe95LBjXgQ"},
       {"name": "림프종 아형 구분", "id": "C-U62IjZgXQ"},
+      {"name":"원발성 중추신경계 림프종(PCNSL) 통합편","id":"LgXX_4fRxLo","externalOnly":true},
       {"name": "림프종 투병 중이라면 꼭 알아야 할 3가지", "id": "nOk0qxWtaHM", "externalOnly": true},
       {"name":"림프종 아형 구분 1","id":"-c7CkacTCHI","externalOnly":true},
       {"name":"림프종DLBCL 치료의 결정 1","id":"wDpZvBLHm3Q","externalOnly":true},
@@ -336,6 +337,7 @@
       {"name":"백혈구가 계속 높다면? 하나의 유전자 스위치가 만든 CML","id":"lQ-7ILNcoR4","externalOnly":true}
     ],
     hodgkin: [
+      {"name":"호지킨림프종(HL) 치료의 결정 통합편","id":"IpxtQ4UQ9ow","externalOnly":true},
       {"name":"호지킨림프종(HL) 01편","id":"QeLf-36LHaA","short":true,"externalOnly":true}
     ],
     endometrial: [
