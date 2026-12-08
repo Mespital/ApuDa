@@ -7,7 +7,7 @@
     "code": "7010087",
     "homepage": "https://seocho.sen.hs.kr/"
   },
-  "checked_at": "2026-12-08T04:52:40.408716+00:00",
+  "checked_at": "2026-12-08T17:55:41.922604+00:00",
   "keyed": true,
   "school_year": 2026,
   "grade": 1,
@@ -79,6 +79,11 @@
     },
     {
       "date": "2027-02-06",
+      "title": "설날",
+      "off": true
+    },
+    {
+      "date": "2027-02-07",
       "title": "설날",
       "off": true
     }
@@ -584,5 +589,5 @@
     "NEIS": "true",
     "DATA": "false"
   },
-  "last_success_at": "2026-12-08T04:52:40.408716+00:00"
+  "last_success_at": "2026-12-08T17:55:41.922604+00:00"
 }
