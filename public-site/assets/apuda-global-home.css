@@ -1,0 +1,9 @@
+.apuda-global-home-language{position:relative;flex:none;color:#0b5fa5;letter-spacing:normal}
+.apuda-global-home-language summary{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;min-width:44px;min-height:44px;cursor:pointer;border-radius:12px;font-size:11px;font-weight:800;list-style:none}
+.apuda-global-home-language summary::-webkit-details-marker{display:none}
+.apuda-global-home-menu{position:absolute;right:0;top:calc(100% + 8px);width:min(250px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow:auto;background:#fff;color:#10243a;border:1px solid #8ca8c4;border-radius:12px;padding:10px;box-shadow:0 8px 24px #10243a26;font-size:14px;line-height:1.5}
+.apuda-global-home-menu p{font-weight:800;margin:0 0 4px}
+.apuda-global-home-menu a{display:flex;align-items:center;min-height:44px;padding:6px 8px;color:#0b5fa5;text-decoration:underline;border-radius:6px}
+.apuda-global-home-menu a[aria-current]{background:#eaf3ff;font-weight:800}
+.apuda-global-home-menu small{display:block;margin-top:6px;font-size:12px}
+.apuda-global-home-language :focus-visible{outline:3px solid #0b5fa5;outline-offset:2px}
