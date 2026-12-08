@@ -978,7 +978,60 @@ function localizedPriorityDraft(raw){
   }
   return null;
 }
+/* Unpublished educational candidate: do not infer a diagnosis from symptoms. */
+function localizedSwellingComparison(raw){
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX)||raw.length>180)return null;
+  var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?？。.!！]+$/,'').trim().replace(/\s+/g,' ');
+  var rows=[
+    ['ko',['손발 붓기와 저림 차이','손발 붓기와 저림의 차이'],'붓기와 저림은 서로 다른 증상이고 함께 나타날 수 있어요. 이 비교만으로 원인을 알 수는 없어요.','손발이 붓는 증상: 부종 안내','손발이 저리거나 감각이 둔해지는 증상: 말초신경병증 안내','(영문)'],
+    ['en',['difference between swelling and numbness in hands and feet','hand and foot swelling vs numbness'],'Swelling and numbness describe different symptoms and can occur together. This comparison cannot determine a cause.','Swelling: information about edema','Tingling or numbness: information about peripheral neuropathy',''],
+    ['ja',['手足のむくみとしびれの違い'],'むくみとしびれは異なる症状で、同時に起こることもあります。この比較だけでは原因はわかりません。','手足のむくみ：浮腫の資料','手足のしびれや感覚の低下：末梢神経障害の資料','（英語）'],
+    ['zh-Hans',['手脚肿胀和麻木的区别'],'肿胀和麻木是不同的症状，也可能同时出现。仅凭这项比较无法判断原因。','手脚肿胀：水肿资料','手脚刺痛或麻木：周围神经病变资料','（英文）'],
+    ['zh-Hant',['手腳腫脹和麻木的差別'],'腫脹和麻木是不同的症狀，也可能同時出現。僅憑這項比較無法判斷原因。','手腳腫脹：水腫資料','手腳刺痛或麻木：周邊神經病變資料','（英文）']
+  ];
+  var row=rows.find(function(r){return r[1].includes(q);});
+  if(!row)return null;
+  return [{h:'<div lang="'+row[0]+'"><p>'+esc(row[2])+'</p><div class="links">'+link('https://www.cancer.gov/about-cancer/treatment/side-effects/edema',row[3]+' '+row[5],false)+link('https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems',row[4]+' '+row[5],false)+'</div></div>'}];
+}
+function localizedFecalImpactionEducation(raw){
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX)||raw.length>160)return null;
+  var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?？。.!！]+$/,'').trim().replace(/\s+/g,' ');
+  var rows=[
+    ['ko',['분변매복 뜻','분변 매복 뜻','분변매복이란','분변매복이 뭐예요'],'분변매복은 굳은 대변이 쌓여 장이나 직장을 막는 상태를 말해요. 변비가 있다는 말만으로 분변매복을 판단할 수는 없어요.','미국 국립암연구소: 변비와 분변매복 안내 (영어)'],
+    ['en',['what is fecal impaction','what is faecal impaction','meaning of fecal impaction'],'Fecal impaction is a blockage caused by hardened stool. Constipation alone does not tell you whether you have an impaction.','National Cancer Institute: constipation and fecal impaction'],
+    ['ja',['便塞栓とは','便塞栓の意味','糞便塞栓とは'],'便塞栓とは、硬くなった便がたまって腸や直腸をふさぐ状態です。便秘があるだけでは便塞栓かどうかは判断できません。','米国国立がん研究所：便秘と便塞栓の資料（英語）'],
+    ['zh-Hans',['什么是粪便嵌塞','粪便嵌塞是什么意思'],'粪便嵌塞是指变硬的粪便堆积并堵塞肠道或直肠。仅凭便秘不能判断是否发生了粪便嵌塞。','美国国家癌症研究所：便秘与粪便嵌塞（英文）'],
+    ['zh-Hant',['什麼是糞便嵌塞','糞便嵌塞是什麼意思'],'糞便嵌塞是指變硬的糞便堆積並堵塞腸道或直腸。不能只憑便祕判斷是否發生糞便嵌塞。','美國國家癌症研究所：便祕與糞便嵌塞（英文）']
+  ];
+  var row=rows.find(function(r){return r[1].includes(q);});
+  if(!row)return null;
+  return [{h:'<div lang="'+row[0]+'"><p>'+esc(row[2])+'</p><div class="links">'+link('https://www.cancer.gov/about-cancer/treatment/side-effects/constipation',row[3],false)+'</div></div>'}];
+}
+var safeEducationTerms=[["CARE-015","https://www.cancer.gov/about-cancer/treatment/side-effects/infection","NCI","치료 중 피부 감염 교육 자료","skin infection education during cancer treatment","がん治療中の皮膚感染症の資料","癌症治疗期间皮肤感染科普","癌症治療期間皮膚感染衛教"],["CARE-016","https://www.cancer.gov/about-cancer/treatment/side-effects/infection","NCI","치료 중 호흡기 감염 교육 자료","respiratory infection education during cancer treatment","がん治療中の呼吸器感染症の資料","癌症治疗期间呼吸道感染科普","癌症治療期間呼吸道感染衛教"],["CARE-094","https://www.cancer.gov/rare-brain-spine-tumor/living/symptoms/headache","NCI","암 치료 중 두통 교육 자료","headache education during cancer treatment","がん治療中の頭痛の資料","癌症治疗期间头痛科普","癌症治療期間頭痛衛教"],["CARE-095","https://medlineplus.gov/ency/article/003093.htm","MedlinePlus","어지럼 교육 자료","dizziness education","めまいの資料","头晕科普","頭暈衛教"],["CARE-115","https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dyspnea","NCI","활동 중 숨참 용어 뜻","what does shortness of breath on exertion mean","動いたときの息切れの用語解説","活动时气短的术语解释","活動時氣短的術語解說"],["CARE-117","https://medlineplus.gov/ency/article/003081.htm","MedlinePlus","심계항진 교육 자료","heart palpitations education","動悸の資料","心悸科普","心悸衛教"]];
+function localizedFocusedEducation(raw){
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX)||raw.length>160)return null;
+  var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?？。.!！]+$/,'').trim().replace(/\s+/g,' ');
+  var langs=['ko','en','ja','zh-Hans','zh-Hant'];
+  var labels=['참고 자료 · 영어','Educational information','参考資料（英語）','参考资料（英文）','參考資料（英文）'];
+  var notices=[
+    '이 자료는 일반 교육용이며, 지금 나타나는 증상의 원인이나 긴급 여부를 판단하지 않아요.',
+    'This resource is for education. It does not assess current symptoms or determine whether they are urgent.',
+    'この資料は一般向けの参考情報です。現在の症状の原因や緊急性を判断するものではありません。',
+    '此资料仅供学习参考，不能判断目前症状的原因或紧急程度。',
+    '此資料僅供衛教參考，不能判斷目前症狀的原因或緊急程度。'
+  ];
+  var headacheScope=['뇌·척추 종양 환자용 자료','Resource for people with brain or spine tumors','脳・脊髄腫瘍の方向け','面向脑或脊髓肿瘤患者','供腦或脊髓腫瘤患者參考'];
+  for(var j=0;j<safeEducationTerms.length;j++){
+    var row=safeEducationTerms[j],i=row.slice(3).indexOf(q);
+    if(i<0)continue;
+    var scope=row[0]==='CARE-094'?' · '+headacheScope[i]:'';
+    return [{h:'<div data-apuda-education="'+esc(row[0])+'" lang="'+langs[i]+'"><b>'+esc(row[i+3])+'</b><p class="sm">'+esc(notices[i])+'</p>'+link(row[1],row[2]+' · '+labels[i]+scope,true)+'</div>'}];
+  }
+  return null;
+}
 function localizedCareComparison(raw){
+  var focusedEducation=localizedFocusedEducation(raw);if(focusedEducation)return focusedEducation;
+  var teaching=localizedSwellingComparison(raw)||localizedFecalImpactionEducation(raw);if(teaching)return teaching;
   if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX)||raw.length>180)return null;
   var q=raw.normalize('NFKC').toLowerCase().trim().replace(/[?？。.!！]+$/,'').trim().replace(/\s+/g,' ');
   var options=[
@@ -1062,7 +1115,359 @@ function globalAcronym(raw){
   if(!copy)return null;
   return [{h:'<div lang="'+globalLang+'"><b>'+esc(copy[0])+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+link('/library/faq/?cancer=pancreas#faq-questions',copy[1],false)+link('/library/faq/?cancer=prostate#faq-questions',copy[2],false)+'</div></div>'}];
 }
+/* Unpublished emergency-priority candidate. Never infer a diagnosis or country. */
+function explicitEmergencyReview(raw){
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+  var q=String(raw||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'");
+  if(!q||q.length>400)return null;
+  var pageLang=document.documentElement.lang.toLowerCase();
+  var kind=/[가-힣]/.test(q)?'ko':/[ぁ-ゖァ-ヺ]/.test(q)?'ja':/\p{Script=Han}/u.test(q)?
+    (/^(?:zh-hant|zh-tw|zh-hk)(?:-|$)/.test(pageLang)||/[無體劇發療現頸無靜傷覺暈聲]/.test(q)?'zh-Hant':'zh-Hans'):'en';
+  var text={
+    ko:'이 증상이 지금 나타나고 있다면 챗봇 답변을 기다리지 말고 현지 응급전화로 즉시 연락하세요. 한국에 있다면 119입니다.',
+    en:'If this is happening now, call your local emergency number immediately. Do not wait for a chatbot response.',
+    ja:'今この症状がある場合は、チャットの返答を待たず、現地の救急番号にすぐ連絡してください。',
+    'zh-Hans':'如果现在有这些症状，请立即拨打当地急救电话，不要等待聊天机器人的回复。',
+    'zh-Hant':'如果現在有這些症狀，請立刻撥打當地緊急救護電話，不要等待聊天機器人的回覆。'
+  };
+  var cn=/^(?:zh-Hans|zh-Hant)$/.test(kind);
+  var units=q.split(/[.!?;。！？；]|\b(?:but now|however now)\b|でも今|但現在|但现在|하지만 지금/);
+  var isExplicit=units.some(function(s){
+    if(kind==='ko'){
+      if(/(?:뜻이|뜻\s*$|의미|교육 자료|예시|가이드|작년|지난달|지난주|어제는|지금은 (?:괜찮|없)|(?:증상|통증|출혈|경련)이? 없|가정하면)/.test(s))return false;
+      return /(?:숨을?\s*(?:도저히\s*)?못\s*쉬|숨을?\s*쉴\s*수\s*없|갑자기.{0,14}가슴이.{0,7}(?:심하게|너무)\s*아프|갑자기.{0,14}가슴이.{0,7}(?:심하게|너무)\s*아파|심한\s*흉통|갑작스럽고\s*심한\s*가슴\s*통증|피가.{0,9}(?:많이|계속)\s*(?:나고|나는데|나서).{0,12}멈추지\s*않|대량\s*출혈.{0,8}멈추지\s*않|한쪽\s*얼굴.{0,14}(?:처지|쳐지|늘어지|처지고).{0,18}(?:말이\s*어눌|말을\s*못)|의식을\s*잃었|(?:지금|현재).{0,12}경련(?:을)?\s*(?:하고\s*(?:있어요|있습니다|있는 상태)|합니다|중(?:이에요|입니다)))/u.test(s);
+    }
+    if(kind==='en'){
+      if(/\b(?:what (?:is|does|causes)|meaning of|education|guide to|if someone|last (?:year|month|week)|yesterday|no longer|no (?:severe )?(?:chest pain|bleeding|seizure)|not (?:having|bleeding|unconscious)|resolved)\b/.test(s))return false;
+      return /\b(?:can(?:not|'t) breathe|unable to breathe|severe chest pain|bleeding (?:heavily|profusely).{0,28}(?:won't|will not) stop|(?:my|his|her) face is drooping.{0,45}(?:slurred speech|speech is.{0,14}slurred)|(?:is|are) unconscious.{0,20}(?:won't|will not) wake|(?:is|are|am) having a seizure (?:right )?now)\b/.test(s);
+    }
+    if(kind==='ja'){
+      if(/とは$|とは何|意味|資料|解説|もしも|昨年|先月|先週|治まりました|意識を失っていません|けいれんしていません/.test(s))return false;
+      return /(?:息|呼吸)ができ(?:ない|ず|ません|なくなり)|(?:胸が激しく痛|強い胸の痛み)|(?:ひどく|大量に)出血して?止まりません|出血がひどく止まりません|顔の片側が(?:下が|垂れ).{0,22}ろれつが回りません|意識を失って反応しません|今.{0,6}(?:けいれん|痙攣)しています/.test(s);
+    }
+    if(cn){
+      if(/什[么麼]是|什么意思|什麼意思|科普|卫教|衛教|如果有人|去年|上个月|上個月|上周|上週|已经缓解|已經緩解|没有(?:剧烈胸痛|大量出血|抽搐)|沒有(?:劇烈胸痛|大量出血|抽搐)/.test(s))return false;
+      return /无法呼吸|無法呼吸|呼吸不了|喘不[过過][气氣]|[剧劇]烈胸痛|大量出血.{0,10}(?:止不住|停不下[来來])|一[侧側][脸臉].{0,9}下垂.{0,20}(?:说话|說話).{0,8}(?:含糊|不清)|失去意[识識].{0,12}(?:叫不醒|没反应|沒反應)|[现現]在.{0,9}(?:正在)?抽搐/.test(s);
+    }
+    return false;
+  });
+  return isExplicit?[{c:'red',h:'<p data-apuda-explicit-emergency="candidate" lang="'+kind+'">'+esc(text[kind])+'</p>'}]:null;
+}
+
+/* Separate clearly stated reference questions and past/negated symptoms from
+   current reports; never infer that the person is safe. Scope: whole input only. */
+function reviewedNonCurrentIntent(raw){
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+  var q=String(raw||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").trim().replace(/[?？。.!！]+$/,'').trim().replace(/\s+/g,' ');
+  if(!q||q.length>180)return null;
+  var page=document.documentElement.lang.toLowerCase();
+  var lang=null, mode=null;
+  if(/^(?:what is|what does) (?:severe chest pain|uncontrolled bleeding)(?: mean)?$/.test(q)){lang='en';mode='learn';}
+  else if(/^(?:強い胸の痛み|出血が止まらない状態)(?:とは(?:何ですか)?|の意味|の解説)$/.test(q)){lang='ja';mode='learn';}
+  else if(/^(?:심한 흉통|멈추지 않는 출혈)(?:의)? (?:뜻이 궁금해요|뜻|용어 설명)$/.test(q)){lang='ko';mode='learn';}
+  else if(/^(?:什[么麼]是)?(?:[剧劇]烈胸痛|大量出血止不住)(?:(?:的)?(?:科普(?:[资資]料)?|[卫衛]教(?:[资資]料)?|是什[么麼]意思))?$/.test(q)&&/什[么麼]|科普|[卫衛]教/.test(q)){
+    lang=/[劇麼資衛]/.test(q)||(/^zh-(?:hant|tw|hk)/.test(page)&&!/[剧么资卫]/.test(q))?'zh-Hant':'zh-Hans';mode='learn';
+  }else if(/^(?:上个月我|上周我|我上个月|我上周)无法呼吸[, ]*(?:但)?现在(?:已经缓解|没这个症状了|已经恢复了)$/.test(q)){lang='zh-Hans';mode='past';}
+  else if(/^(?:上個月我|上週我|我上個月|我上週)無法呼吸[, ]*(?:但)?現在(?:已經緩解|沒這個症狀了|已經恢復了)$/.test(q)){lang='zh-Hant';mode='past';}
+  else if(/^(?:가족(?:이|은)|아버지(?:가|는)|어머니(?:가|는)) (?:지금|현재) (?:경련을 하고 있지 않아요|경련은 없어요|경련이 없어요|경련을 하지 않아요)$/.test(q)){lang='ko';mode='negated';}
+  if(!lang)return null;
+  var learn={
+   ko:['지금 증상을 판단하는 대신 일반 참고 자료를 보여드려요. 위급한 증상이 지금 있다면 현지 응급전화에 연락하세요.','미국 국립의학도서관 · 응급 신호 자료 (영어)'],
+   en:['This is general information, not an assessment. If severe symptoms are happening now, contact local emergency services.','MedlinePlus: Recognizing medical emergencies'],
+   ja:['一般向けの参考資料です。症状の判断はできません。緊急の症状が今ある場合は、現地の救急サービスに連絡してください。','MedlinePlus：緊急時の症状（英語）'],
+   'zh-Hans':['这是一般科普资料，不能评估症状。如果现在出现紧急症状，请联系当地急救服务。','MedlinePlus：识别紧急医疗情况（英文）'],
+   'zh-Hant':['這是一般衛教資料，不能評估症狀。如果現在出現緊急症狀，請聯絡當地緊急救護服務。','MedlinePlus：辨識醫療緊急狀況（英文）']
+  };
+  var past={
+   'zh-Hans':'您描述的是过去的情况。症状缓解也不能仅凭聊天判断原因；如果之前没有就医，请联系医疗团队讨论。如果现在再次无法呼吸，请立即联系当地急救服务。',
+   'zh-Hant':'您描述的是過去的情況。症狀緩解也不能只憑聊天判斷原因；如果之前沒有就醫，請聯絡醫療團隊討論。如果現在再次無法呼吸，請立刻聯絡當地緊急救護服務。'
+  };
+  var msg=mode==='learn'?learn[lang][0]:mode==='past'?past[lang]:'지금 경련이 없다고 하셨군요. 이 말만으로 상태를 판단할 수는 없어요. 이전에 경련이 있었다면 의료진에게 알리고, 지금 위급한 증상이 있다면 현지 응급전화로 연락하세요.';
+  return [{h:'<div data-apuda-non-current="'+mode+'" lang="'+lang+'"><p>'+esc(msg)+'</p>'+
+    (mode==='learn'?link('https://medlineplus.gov/ency/article/001927.htm',learn[lang][1],false):'')+'</div>'}];
+}
+
+/* Isolated contact guidance; requires a current report and a matching care setting. */
+function contextContactReview(raw) {
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+  var q=String(raw||'').normalize('NFKC').toLowerCase().trim().replace(/[’‘]/g,"'");
+  if(!q||q.length>250)return null;
+  var p=document.documentElement.lang.toLowerCase();
+  var lang=/[가-힣]/.test(q)?'ko':/[ぁ-ゖァ-ヺ]/.test(q)?'ja':/\p{Script=Han}/u.test(q)?
+      (/^(?:zh-hant|zh-tw|zh-hk)/.test(p)||/[療術瀉潰傷顏發紅樣現臟膿瀝]/.test(q)?'zh-Hant':'zh-Hans'):'en';
+  var zh=/^zh-/.test(lang),k=lang==='ko',e=lang==='en';
+  // Refuse timing ambiguity and negated target symptoms rather than guessing.
+  if(k?/(?:교육|자료|용어|뜻|예시|가정|작년|지난달|지난주|지금은.{0,6}(?:없|괜찮)|(?:설사|통증|기침|숨참|고름|두근거림|출혈)(?:이|은|는|도)?\s*(?:없|아니|안\s*(?:나오|나와|해|나))|나아졌|가라앉)/.test(q):
+     e?/\b(?:education(?:al)?|guide|what (?:is|does)|definition|meaning|if someone|last (?:week|month|year)|previously|resolved|used to|(?:no|without) (?:new |any )?(?:diarrhea|abdominal pain|cough|shortness of breath|palpitations|pus)|not (?:coughing|having diarrhea))\b/.test(q):
+     zh?/科普|衛教|卫教|資[料訊]|资料|什么是|什麼是|上周|上週|上个月|上個月|去年|已经缓解|已經緩解|没[有在]?(?:腹泻|腹痛|咳嗽|气短|心悸|流脓)|沒[有在]?(?:腹瀉|腹痛|咳嗽|氣短|心悸|流膿)/.test(q):
+     /資料|説明|解説|とは|意味|先月|先週|去年|治まりました|(?:下痢|腹痛|せき|咳|息切れ|動悸|膿)(?:は|が)?(?:ありません|出ていません)/.test(q))return null;
+  var id=null, type=null;
+  var immun=k?/면역\s*항암|면역\s*치료/.test(q):e?/\bimmunotherapy\b|\bimmune checkpoint (?:inhibitor|treatment)\b/.test(q):zh?/免疫治[疗療]/.test(q):/免疫療法|免疫チェックポイント阻害/.test(q);
+  var fresh=k?/지금|오늘|새로|생겼|출현/.test(q):e?/\b(?:new|newly|now|today|just started|recently developed)\b/.test(q):zh?/[现現]在|今天|新出[现現]|[刚剛]/.test(q):/今|今日|新た|出始め/.test(q);
+  if(immun&&fresh) {
+    var breath=k?/숨(?:이|이\s*)?\s*(?:차|찹)|숨참|호흡곤란/.test(q):e?/shortness of breath|new breathlessness|short of breath/.test(q):zh?/气短|氣短|呼吸困[难難]/.test(q):/息切れ|息苦しさ/.test(q);
+    if(breath&&(k?/두근거|심계항진/.test(q):e?/palpitations|heart is racing/.test(q):zh?/心悸|心跳很快/.test(q):/動悸|心臓がどきどき/.test(q)))id='CARE-132';
+    else if(breath&&(k?/기침/.test(q):e?/\bcough\b|coughing/.test(q):zh?/咳嗽/.test(q):/せき|咳/.test(q)))id='CARE-126';
+    else if(k?/설사/.test(q)&&/복통|배가 아파/.test(q):e?/diarrh(?:ea|oea)/.test(q)&&/(?:abdominal|belly|stomach) pain/.test(q):zh?/腹[泻瀉]/.test(q)&&/腹痛|肚子痛/.test(q):/下痢/.test(q)&&/腹痛|お腹が痛/.test(q))id='CARE-125';
+    if(id)type='oncology';
+  }
+  var stoma=k?/장루/.test(q):e?/\b(?:my|the) stoma\b/.test(q):zh?/造口/.test(q):/ストーマ/.test(q);
+  if(!id&&stoma){
+    if(k?/(?:배출|나오는 게).{0,12}(?:멈추|멈췄|없(?:고|어요))/.test(q)&&/복통|배가 아파/.test(q):
+      e?/(?:stopped producing output|no output|output has stopped)/.test(q)&&/abdominal pain|abdomen hurts|belly pain/.test(q):
+      zh?/停止排出|[没沒]有排出|停止排便/.test(q)&&/腹痛|肚子痛/.test(q):
+      /排出が(?:なくな|止ま)/.test(q)&&/お腹が痛|腹痛/.test(q)){id='CARE-196';type='stoma';}
+    else if(k?/(?:평소보다|급격히).{0,10}(?:많|늘|증가)/.test(q)&&/물 같|물처럼|수양/.test(q):
+      e?/much (?:higher|more) than usual|higher|increased/.test(q)&&/watery/.test(q):
+      zh?/比平[时時]多|[显顯]著增加/.test(q)&&/水[样樣]|水狀/.test(q):
+      /(?:いつも|普段)より多/.test(q)&&/水っぽい|水様/.test(q)){id='CARE-197';type='stoma';}
+  }
+  if(!id&&(k?/수술\s*상처/.test(q)&&/붉|빨갛/.test(q)&&/고름/.test(q):
+    e?/\bmy (?:surgical wound|incision)\b/.test(q)&&/\b(?:red|redness)\b/.test(q)&&/\bpus\b/.test(q):
+    zh?/手[术術][伤傷]口/.test(q)&&/[发發][红紅]/.test(q)&&/流[脓膿]|有[脓膿]/.test(q):
+    /手術の傷/.test(q)&&/赤/.test(q)&&/膿/.test(q))){id='CARE-145';type='surgery';}
+  if(!id)return null;
+  var words={
+   ko:['암 치료팀에 지금 연락하세요.','장루 담당 간호사나 수술팀에 지금 연락하세요.','수술팀에 지금 연락하세요.','이 증상만으로 원인을 판단할 수 없으며, 챗봇 답변을 기다리지 마세요. 지금 심한 호흡곤란이나 의식 저하처럼 위급한 증상이 있다면 현지 응급전화로 연락하세요.'],
+   en:['Contact your cancer care team now.','Contact your stoma nurse or surgical team now.','Contact your surgical team now.','This cannot determine the cause. Do not wait for the chatbot. If you have severe difficulty breathing or reduced consciousness now, contact local emergency services.'],
+   ja:['今すぐがん治療を担当する医療機関に連絡してください。','今すぐストーマ担当看護師または手術を担当した医療機関に連絡してください。','今すぐ手術を担当した医療機関に連絡してください。','この症状だけでは原因は判断できません。チャットの返答を待たないでください。今、強い呼吸困難や意識の低下がある場合は、現地の救急サービスに連絡してください。'],
+   'zh-Hans':['请现在联系您的癌症治疗团队。','请现在联系造口护士或手术团队。','请现在联系您的手术团队。','仅凭这些症状不能判断原因，请不要等待聊天机器人的回复。如果现在有严重呼吸困难或意识下降，请联系当地急救服务。'],
+   'zh-Hant':['請現在聯絡您的癌症治療團隊。','請現在聯絡造口護理師或手術團隊。','請現在聯絡您的手術團隊。','僅憑這些症狀無法判斷原因，請不要等待聊天機器人的回覆。如果現在有嚴重呼吸困難或意識下降，請聯絡當地緊急救護服務。']
+  }[lang];
+  var i=type==='oncology'?0:type==='stoma'?1:2;
+  return [{c:'red',h:'<div data-apuda-contact-review="'+id+'" lang="'+lang+'"><b>'+esc(words[i])+'</b><p>'+esc(words[3])+'</p></div>'}];
+}
+
+/* Contact guidance only. Do not determine infection, drain thresholds or lab results. */
+function surgeryCatheterContactReview(raw){
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+  var q=String(raw||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").trim();
+  if(!q||q.length>240)return null;
+  var p=document.documentElement.lang.toLowerCase();
+  var l=/[가-힣]/.test(q)?0:/[ぁ-ゖァ-ヺ]/.test(q)?2:/\p{Script=Han}/u.test(q)?
+    (!/[静术颜烧后颊现变开围红]/.test(q)&&(/^(?:zh-hant|zh-tw|zh-hk)/.test(p)||/[靜術顏燒後頰現變開圍紅]/.test(q))?4:3):1;
+  var patterns=[
+   [/(?:교육|자료|가이드|용어|예시|가정|지난달|지난주|작년|(?:열|기침|통증|저림)이?\s*(?:없|아니)|열은\s*(?:없|안 나)|열이\s*나지\s*않|(?:상처|피부).{0,8}(?:안 벌어|벌어지지\s*않)|달라지지\s*않|가라앉)/, /수술(?:하고|\s*후|\s*뒤)|수술\s*(?:상처|배액관)/,/중심정맥(?:관|\s*카테터)/, /붉|빨갛|발적/, /아파|통증/, /(?:벌어졌|열렸|벌어져)/, /배액관|배액/, /양/, /색/, /달라|바뀌|변했/, /(?:열이\s*나|발열(?:이\s*있|이\s*생겼)?|열이\s*났)/, /기침/, /갑상선\s*수술/, /입\s*주위|입술|입가/, /저려|저림|감각이 둔/],
+   [/\b(?:education(?:al)?|example|guide|what (?:is|does)|if someone|last (?:week|month|year)|used to|resolved|no (?:fever|cough|pain|tingling)|not (?:painful|open|opened|come apart|changed|coughing|tingling)|normal per)\b/,/after (?:my |the )?(?:\w+ ){0,2}surgery|surgical wound|surgical drain|postoperative|post-op/,/\bmy (?:central line|central venous catheter)\b/,/\bred\b|redness/,/\bpainful\b|\bpain\b|\bhurts\b/,/opened up|come apart|split open|has opened/,/surgical drain|drain fluid/,/\bamount\b|\bvolume\b/,/colou?r/,/changed|different/,/\b(?:have|developed|running) (?:a )?(?:cough and (?:a )?)?fever\b/,/\bcough\b|coughing/,/thyroid (?:removal|surgery)|thyroidectomy/,/my lips|around my mouth|around the lips/,/tingling|numbness|feels? numb/],
+   [/資料|説明|解説|とは|もしも|先月|先週|去年|治まりました|(?:発熱|せき|咳|しびれ|痛み)(?:が|は)?ありません|開いていません|量も色も変わっていません/,/手術後|手術の傷|手術のあと|術後/,/中心静脈カテーテル|中心静脈ライン/,/赤く|赤み/,/痛い|痛み/,/傷口が開い|傷が開い|傷口が離れ/,/ドレーン|排液/,/量/,/色/,/変わ|変化/,/熱が出|発熱(?:が|し|を)/,/せき|咳/,/甲状腺の手術|甲状腺手術/,/口の周り|唇/,/しびれ|感覚が鈍/],
+   [/科普|衛教|卫教|資[料訊]|资料|如果有人|什么是|什麼是|上周|上週|上个月|上個月|去年|已经缓解|已經緩解|(?:没|沒|无|無)有?(?:发热|發燒|咳嗽|疼痛|麻木)|(?:没有|沒有)[裂]开|(?:没有|沒有)裂開|量和[颜顏]色都[没沒][变變]/,/手[术術][后後]|[术術][后後]|手[术術][伤傷]口/,/中心[静靜]脉|中心靜脈[导導]管/,/[发發][红紅]|[红紅][肿腫]/,/疼痛|痛/,/裂[开開]|口子[开開]了/,/[引排]流/,/量/,/[颜顏]色|色[泽澤]/,/[变變]了|[发發]生[变變]化/,/[发發][热熱燒烧]|体温升高|體溫升高/,/咳嗽/,/甲[状狀]腺手[术術]/,/嘴周|口周|唇周|嘴唇/,/发麻|發麻|麻木/]
+  ][l===4?3:l];
+  var hit=function(i){return patterns[i].test(q);};
+  if(hit(0))return null;
+  var key=null;
+  if(hit(2)&&hit(3)&&hit(4))key='CARE-014';
+  else if(hit(1)){
+    if(hit(12)&&hit(13)&&hit(14))key='CARE-211';
+    else if(hit(5))key='CARE-146';
+    else if(hit(6)&&hit(7)&&hit(8)&&hit(9))key='CARE-154';
+    else if(hit(10)&&!/(?:복통|배가 아|배 통증|abdominal pain|belly pain|腹痛|肚子痛|의식|confus|混乱|混亂)/.test(q))key=hit(11)?'CARE-168':'CARE-163';
+  }
+  if(!key)return null;
+  var words=[
+    ['암 치료팀에 지금 연락하세요.','수술팀에 지금 연락하세요.','배액관 변화가 퇴원 안내와 다르거나 예상하지 못한 경우 수술팀에 연락하세요.','이 내용만으로 원인을 판단할 수 없어요. 심한 호흡곤란이나 의식 저하가 지금 있다면 현지 응급전화로 연락하세요.'],
+    ['Contact your cancer care team now.','Contact your surgical team now.','Contact your surgical team if the drain change is unexpected or differs from your discharge instructions.','This cannot determine the cause. If you have severe trouble breathing or reduced consciousness now, contact local emergency services.'],
+    ['今すぐがん治療を担当する医療機関に連絡してください。','今すぐ手術を担当した医療機関に連絡してください。','排液の変化が予想外であったり、退院時の説明と異なったりする場合は、手術を担当した医療機関に連絡してください。','この情報だけでは原因は判断できません。強い呼吸困難や意識の低下が今ある場合は、現地の救急サービスに連絡してください。'],
+    ['请现在联系您的癌症治疗团队。','请现在联系您的手术团队。','如果引流变化出乎预料或与出院说明不符，请联系手术团队。','仅凭这些信息无法判断原因。如果现在有严重呼吸困难或意识下降，请联系当地急救服务。'],
+    ['請現在聯絡您的癌症治療團隊。','請現在聯絡您的手術團隊。','如果引流變化出乎預期或與出院說明不符，請聯絡手術團隊。','僅憑這些資訊無法判斷原因。如果現在有嚴重呼吸困難或意識下降，請聯絡當地緊急救護服務。']
+  ][l], lang=['ko','en','ja','zh-Hans','zh-Hant'][l];
+  var drain=key==='CARE-154';
+  return [{c:drain?'':'red',h:'<div data-apuda-contact-review="'+key+'" lang="'+lang+'"><b>'+esc(words[key==='CARE-014'?0:drain?2:1])+'</b><p>'+esc(words[3])+'</p></div>'}];
+}
+
+/* Scope: clearly ongoing transfusion, or new confusion with infection or after surgery.
+   Findings do not diagnose sepsis, classify transfusion reactions or instruct treatment. */
+function wardUrgencyReview(raw) {
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+  var q=String(raw||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").trim();
+  if(!q||q.length>240)return null;
+  var p=document.documentElement.lang.toLowerCase();
+  var l=/[가-힣]/.test(q)?0:/[ぁ-ゖァ-ヺ]/.test(q)?2:/\p{Script=Han}/u.test(q)?
+    (!/[输发烧识刚现应]/.test(q)&&(/^(?:zh-hant|zh-tw|zh-hk)/.test(p)||/[輸發燒識剛現應]/.test(q))?4:3):1;
+  var patterns=[
+   [/(?:교육|자료|가이드|용어|뜻|가정|예시|지난달|지난주|작년|어제|수혈이?\s*끝|이전에는|지금은.{0,5}(?:괜찮|없)|떨리지\s*않|오한이?\s*없|혼란스럽지\s*않|혼란이\s*없|감염이\s*없)/,
+    /수혈\s*(?:중|받는 중|하고 있)/, /떨려|떨리|떨고|오한|숨참|두드러기/,
+    /감염(?:이|을|된|에|으로| 진단)/, /열이\s*(?:나|났)|발열|고열/, /(?:갑자기|새로|지금).{0,24}(?:혼란|헷갈|의식이 흐)|정신이\s*혼란스러/],
+   [/\b(?:education(?:al)?|guide|example|what (?:is|does)|definition|meaning of|if someone|last (?:week|month|year)|yesterday|used to|resolved|no longer|no (?:new )?(?:confusion|shaking|chills|infection)|not (?:shaking|confused))\b/,
+    /\bduring (?:a |my |the )?(?:blood )?transfusion\b|\b(?:am|i'm|is) (?:currently )?(?:getting|receiving) (?:a |my |the )?(?:blood )?transfusion\b/, /\bshaking\b|\bchills\b|shivering|new hives|shortness of breath/,
+    /\binfection\b|\binfected\b/, /\bfever\b|temperature is high/, /new confusion|(?:suddenly|now) (?:very )?(?:confused|disoriented)|(?:become|became) (?:very )?(?:confused|disoriented)/],
+   [/資料|解説|説明|例文|とは|もしも|先月|先週|去年|昨日|治まりました|(?:悪寒|震え|混乱)(?:が|は)?ありません|震えていません|混乱していません|感染(?:症)?(?:は|が)ありません/,
+    /輸血中|輸血を受けてい/,/震え|悪寒|じんましん|息切れ/,
+    /感染(?:症|して|があ)/,/発熱|熱が/,/(?:急に|新たに|今).{0,12}(?:混乱|もうろう)|突然.{0,12}混乱/],
+   [/科普|衛教|卫教|資料|资料|意思|如果有人|什么是|什麼是|上周|上週|上个月|上個月|去年|昨天|已经缓解|已經緩解|(?:没|沒)有(?:发抖|發抖|寒战|寒顫|意识混乱|意識混亂|感染)/,
+    /[输輸]血(?:时|時|中|期间|期間)|正在[输輸]血/, /[发發]抖|寒[战顫]|[荨蕁]麻疹|[气氣]短/,
+    /(?:有|出现|出現|确诊|確診)感染|感染后|感染後/,/[发發][热熱烧燒]|高[热熱]/,/(?:突然|新出[现現]).{0,16}(?:意[识識]混[乱亂]|神志不清)/]
+  ][l===4?3:l], r=function(i){return patterns[i].test(q);};
+  if(r(0))return null;
+  var post=[/수술\s*(?:후|뒤)|수술한\s*(?:가족|환자|아버지|어머니)/,/after (?:my |the |their )?(?:\w+ ){0,2}surgery|post-?op(?:eratively)?/,/手術後|術後/,/手[术術][后後]|[术術][后後]/][l===4?3:l].test(q);
+  var transfusing=r(1)&&r(2), infected=r(3)&&r(5), postMental=post&&r(5);
+  if(!transfusing&&!infected&&!postMental)return null;
+  var a=[
+    ['지금 수혈 중이라면 곁에 있는 의료진에게 즉시 알려주세요. 챗봇 답변을 기다리지 마세요.','갑자기 혼란스러워지거나 의식이 흐려졌다면 즉시 응급 평가가 필요합니다. 병원에 있다면 곁에 있는 의료진에게 바로 알리고, 그 밖의 장소라면 현지 응급전화로 연락하세요. 챗봇은 원인을 판단할 수 없어요.'],
+    ['If the transfusion is happening now, tell the nurse or clinician with you immediately. Do not wait for the chatbot.','Sudden confusion or a new change in alertness needs immediate medical evaluation. Alert staff right away if you are in a care facility. Elsewhere, call your local emergency number. This is not a diagnosis.'],
+    ['輸血中でしたら、その場の医師や看護師にすぐ知らせてください。チャットの返答を待たないでください。','急に混乱したり意識がぼんやりしたりした場合は、すぐに救急での評価が必要です。医療機関にいる場合は職員に直ちに知らせ、それ以外では現地の救急番号に連絡してください。ここで原因は判断できません。'],
+    ['如果现在正在输血，请立即告诉身边的护士或医生，不要等待聊天机器人的回复。','突然出现意识混乱或清醒程度下降时，需要立即接受紧急医疗评估。若在医疗机构，请立即告知医护人员；否则请拨打当地急救电话。聊天不能判断病因。'],
+    ['如果現在正在輸血，請立即告知身邊的護理師或醫師，不要等待聊天機器人的回覆。','突然出現意識混亂或清醒程度下降時，需要立即接受緊急醫療評估。若在醫療機構，請立即告知醫護人員；否則請撥打當地緊急救護電話。聊天無法判斷病因。']
+  ][l];
+  var severe=[
+    '지금 숨쉬기 매우 어렵거나 의식이 떨어지고 주변에 의료진이 없다면 현지 응급전화로 즉시 연락하세요.',
+    'If breathing is very difficult or alertness is reduced and medical staff are not with you, call your local emergency number now.',
+    '強い呼吸困難や意識の低下があり、そばに医療従事者がいない場合は、すぐに現地の救急番号に連絡してください。',
+    '如果现在严重呼吸困难或意识下降，且身边没有医护人员，请立即拨打当地急救电话。',
+    '如果現在嚴重呼吸困難或意識下降，而且身邊沒有醫護人員，請立刻撥打當地緊急救護電話。'
+  ][l], lang=['ko','en','ja','zh-Hans','zh-Hant'][l];
+  var id=transfusing?'CARE-012':infected?'CARE-013':'CARE-174';
+  return [{c:'red',h:'<div data-apuda-contact-review="'+id+'" lang="'+lang+'"><b>'+esc(a[transfusing?0:1])+'</b>'+(transfusing?'<p>'+esc(severe)+'</p>':'')+'</div>'}];
+}
+
+/* Unpublished contact guidance. Distinguish the site reported without diagnosing a source. */
+function bleedingSiteReview(raw){
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+  var q=String(raw||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").trim();
+  if(!q||q.length>220)return null;
+  var p=document.documentElement.lang.toLowerCase();
+  var l=/[가-힣]/.test(q)?0:/[ぁ-ゖァ-ヺ]/.test(q)?2:/\p{Script=Han}/u.test(q)?
+       (!/[刚发现带里红样这]/.test(q)&&(/^(?:zh-hant|zh-tw|zh-hk)/.test(p)||/[剛發現帶裡紅樣這]/.test(q))?4:3):1;
+  // Educational, negated or historical phrases do not enter the new contact path.
+  var phrase=[
+    [/교육|자료|가이드|뜻|용어|예시|가정|작년|지난달|지난주|예전에|지금은.{0,8}(?:없|괜찮)|피가\s*(?:없|안 나|나오지\s*않)|피를\s*토하지\s*않/,
+     /(?:방금|오늘|지금|갑자기).{0,8}피를\s*토했|피를\s*토하고\s*있/,/(?:기침|가래).{0,18}피가.{0,7}(?:나왔|나와|섞)/,/(?:갑자기|오늘|지금).{0,12}검고\s*끈적.{0,6}변|검고\s*끈적한\s*변이\s*나왔/,/소변에.{0,8}피가.{0,8}(?:섞|보였|나왔|나와)/,/(?:대변|변)에.{0,12}피가.{0,8}(?:보였|섞였|나왔|나와)/],
+    [/\b(?:education(?:al)?|guide|example|what (?:is|does)|meaning of|if (?:someone|you) were|last (?:week|month|year)|years ago|used to|never|no longer|no blood|did not|didn't|not (?:vomiting|coughing|bleeding))\b/,
+     /\b(?:i|my (?:mother|father|partner)) (?:just vomited|am vomiting|is vomiting|vomited) blood\b/, /\b(?:i|my (?:mother|father|partner)) (?:coughed up|am coughing up|is coughing up) blood\b/,
+     /\b(?:i|my (?:mother|father|partner)) (?:suddenly |just )?(?:passed|noticed|saw) (?:a )?black[ ,]+tarry stools?\b/, /\bi (?:noticed|saw|found|have) (?:some |red )?blood in my urine\b/, /\bi (?:noticed|saw|found|have) (?:some |red )?blood in my stool\b/],
+    [/資料|説明|解説|とは|例文|もしも|去年|先月|先週|以前|治まりました|血が出ていません|血を吐いていません|血は混じっていません/,
+     /(?:先ほど|今|たった今).{0,5}血を吐(?:きました|いています)/,/(?:せき|咳).{0,20}血が(?:出|混じ)/,/(?:急に|今|今日).{0,7}黒く.{0,9}タール状の便が出/,/尿に血が混じってい(?:ました|ます)|尿に血が混じりました/,/便に赤い血が混じってい(?:ました|ます)|便に血が混じりました/],
+    [/科普|衛教|卫教|資[料訊]|资料|意思|什么是|什麼是|假如|上周|上週|上个月|上個月|去年|已[经經]停止|[没沒]有(?:吐血|咳血|血尿|便血|排出黑便)|[没沒]有[发發][现現].{0,9}(?:有血|[带帶]血)/,
+     /(?:[刚剛][刚剛]|[现現]在|正在).{0,5}吐血/, /(?:今天|[刚剛][刚剛]|[现現]在).{0,6}咳(?:出了血|血|出血)/,/(?:突然|今天|[刚剛][刚剛]).{0,8}排出黑色柏油[样樣]大便/,/(?:[发發][现現]|看到).{0,12}尿[里裡液中]有血/, /(?:[发發][现現]|看到).{0,12}(?:大便|粪便|糞便)[带帶]血/]
+  ][l===4?3:l];
+  if(phrase[0].test(q))return null;
+  var which=phrase.findIndex(function(re,i){return i>0&&re.test(q);});
+  if(which<1)return null;
+  var ids=[null,'CARE-026','CARE-028','CARE-025','CARE-027','CARE-024'];
+  var msg=[
+   ['지금 피를 토했다면 즉시 응급 진료를 받으세요.','기침할 때 피가 나왔다면 바로 의료진에게 연락해 빠르게 진료받으세요.','검고 끈적한 변이 갑자기 나왔다면 지금 의료진에게 연락해 빠르게 진료받으세요.','소변에 피가 보였다면 소량이어도 오늘 의료진에게 연락해 진료받으세요.','대변에 피가 보였다면 오늘 담당 의료진에 연락해 진료받으세요.','원인을 판단하는 답변은 아니에요. 피가 많이 나거나 멈추지 않거나, 숨쉬기 어렵거나 가슴이 아프거나 쓰러질 것 같으면 현지 응급전화에 즉시 연락하세요.'],
+   ['If you just vomited blood, seek emergency medical care now.','If you coughed up blood, contact a healthcare professional now for urgent assessment.','If you recently passed a black, tarry stool, contact a healthcare professional now for urgent assessment.','If you saw blood in your urine, contact a healthcare professional today, even if it was only a small amount.','If you saw blood in your stool, contact your healthcare team today to be assessed.','This cannot determine the cause. If bleeding is heavy or does not stop, or you have trouble breathing, chest pain, or feel faint, call your local emergency number immediately.'],
+   ['今、血を吐いた場合は直ちに救急医療を受けてください。','せきと一緒に血が出た場合は、すぐに医療機関へ連絡して早めに診察を受けてください。','黒く粘つくタール状の便が急に出た場合は、すぐに医療機関へ連絡して早めに診察を受けてください。','尿に血が混じった場合は、少量でも今日中に医療機関へ連絡してください。','便に血が混じった場合は、今日中に医療機関へ連絡してください。','この情報だけでは原因は判断できません。大量の出血、止まらない出血、呼吸困難、胸痛、失神しそうな場合は、現地の救急番号にすぐ連絡してください。'],
+   ['如果刚刚吐血，请立即就医接受急诊评估。','如果咳出血，请现在联系医务人员，尽快接受评估。','如果突然排出黑色柏油样大便，请现在联系医务人员，尽快接受评估。','如果尿中有血，即使量少，也请今天联系医务人员。','如果大便带血，请今天联系医务人员。','不能仅凭这些描述判断原因。如果大量出血、出血不止、呼吸困难、胸痛或感觉快要晕倒，请立即拨打当地急救电话。'],
+   ['如果剛剛吐血，請立即就醫接受急診評估。','如果咳出血，請現在聯絡醫護人員，儘快接受評估。','如果突然排出黑色柏油樣大便，請現在聯絡醫護人員，儘快接受評估。','如果尿中有血，即使量少，也請今天聯絡醫護人員。','如果大便帶血，請今天聯絡醫護人員。','不能僅憑這些描述判斷原因。如果大量出血、出血不止、呼吸困難、胸痛或感覺快要暈倒，請立刻撥打當地緊急救護電話。']
+  ][l], lang=['ko','en','ja','zh-Hans','zh-Hant'][l];
+  return [{c:which<=3?'red':'',h:'<div data-apuda-contact-review="'+ids[which]+'" lang="'+lang+'"><b>'+esc(msg[which-1])+'</b><p>'+esc(msg[5])+'</p></div>'}];
+}
+
+/* Review candidate: contact guidance, not diagnosis or remote severity assessment. */
+function stripStandaloneChestDenial(raw){
+  return String(raw||'').split(/([.!?;。！？；])/).map(function(clause){
+    return /^(?:지금\s*)?(?:가슴\s*통증|흉통)(?:은|이)?\s*없(?:어요|습니다)$/.test(clause.trim())?'':clause;
+  }).join('');
+}
+function complexSignsReview(raw){
+  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+  var q=String(raw||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").trim();
+  if(!q||q.length>220)return null;
+  var p=document.documentElement.lang.toLowerCase();
+  var l=/[가-힣]/.test(q)?0:/[ぁ-ゖァ-ヺ]/.test(q)?2:/\p{Script=Han}/u.test(q)?
+    (!/[稳发刚现肿呕视后]/.test(q)&&(/^(?:zh-hant|zh-tw|zh-hk)/.test(p)||/[穩發剛現腫嘔視後隻]/.test(q))?4:3):1;
+  var rr=[
+    [/교육|자료|가이드|뜻|용어|예시|가정|지난달|지난주|작년|가라앉|지금은.{0,8}(?:없|괜찮)|(?:통증|물집|구토|붓기|시야 변화)(?:은|이|가)?\s*없|갑자기.{0,9}(?:않았|않아요)/, /갑자기|새로|급격|방금/, /한\s*쪽\s*다리|다리\s*한쪽/, /붓|부었|부종/, /아파|아프|통증/, /(?:계속|자꾸|반복).{0,8}(?:토|구토)/, /(?:물|수분|음료).{0,8}못\s*마시|마시면.{0,8}토/, /소변(?:이|량이)?\s*(?:줄|감소)|소변을\s*덜/, /(?:피부|살갗).{0,8}물집|피부에 물집/, /(?:넓게|광범위|여러 부위).{0,8}벗겨/, /(?:걷|걸을|걸음).{0,12}(?:휘청|균형.{0,6}잃)|걸을 수 없/, /시야가?.{0,8}흐려|눈.{0,12}잘 안 보/, /숨(?:이|이\s*)?\s*(?:차|찹)|숨참|가슴이.{0,6}아파|흉통/],
+    [/\b(?:education(?:al)?|example|guide|what (?:is|does)|meaning of|if someone|last (?:week|month|year)|yesterday|used to|resolved|no longer|not (?:unsteady|blistering|peeling|vomiting)|no (?:new )?(?:swelling|pain|blurred vision))\b/,
+      /\b(?:sudden(?:ly)?|just|new|newly)\b/,/\bone (?:of my legs|leg)\b|\bsingle leg\b|\bmy (?:left|right) leg\b/,/\bswollen\b|\bswelling\b/,/\bpainful\b|\bpain\b|\bhurts\b/,/keep vomiting|vomiting repeatedly|repeated vomiting|cannot stop vomiting/,/can(?:not|'t) (?:drink|keep (?:water|fluids|liquids) down)|unable to (?:drink|keep (?:water|fluids|liquids) down)/,/urinating less|less urine|reduced urine/,
+      /skin.{0,35}blister|blisters.{0,10}skin/,/peeling.{0,15}(?:over )?(?:a )?(?:large area|widespread)|(?:widespread|large area).{0,10}peeling/,/unsteady when walking|trouble walking|cannot walk|loss of balance|lost my balance/,/vision.{0,35}(?:blurry|blurred)|(?:blurred|blurry) vision|suddenly cannot see/,/short of breath|shortness of breath|chest pain/],
+    [/資料|説明|解説|例文|とは|もしも|先月|先週|去年|昨日|治まりました|(?:痛み|腫れ|水ぶくれ|嘔吐)(?:が|は)?ありません|ふらついていません|かすんでいません/,
+      /急に|急な|突然|今さっき|新たに/,/片脚|片足|片側の脚/,/腫れ|腫れ上が/,/痛い|痛み/,/嘔吐が続|繰り返し吐/,/水が飲めず|水分が取れない|水分を取れず|水も飲めない/,/尿(?:量)?も?が?(?:減|少な)/,/水ぶくれ|水疱/,/皮膚が広くむけ|広い範囲.{0,8}皮膚.{0,8}むけ/,/歩くとふらつ|歩けなく|歩くのが難|バランスを崩/,/目がかす|視界がかす|見えにくく|視力が落/,/息切れ|息苦し|胸が痛|胸の痛み/],
+    [/科普|衛教|卫教|資[料訊]|资料|什么意思|什麼意思|如果有人|什么是|什麼是|上周|上週|上个月|上個月|去年|昨天|已[经經]缓解|已經緩解|(?:没|沒)有(?:[肿腫]痛|疼痛|腿痛|水[疱泡]|[视視]力模糊|腹痛|[呕嘔]吐)/,
+      /突然|[刚剛](?:[刚剛]|出[现現])|新出[现現]/,/一[条條]腿|一[侧側]腿|[单單][侧側].{0,4}腿/,/[肿腫]/,/痛/,/一直[呕嘔]吐|反[复覆][呕嘔]吐/ ,/[喝飲饮]不下水|不能喝水|喝水后就吐|喝水後就吐/,/尿量[减減]少|尿[变變]少/,
+      /起水[疱泡]|[长長]了水[疱泡]/,/大面[积積]脱皮|大面積脫皮|大[片範].{0,5}脱皮|大片脫皮/,/走路不[稳穩]|[难難]以行走|失去平衡/,/[视視]力模糊|[视視][线線]模糊|看不清楚|突然看不清/,/胸痛|胸口痛|[气氣]短|呼吸困[难難]/]
+  ][l===4?3:l];
+  var hit=function(i){return rr[i].test(q);};
+  var localNegation=l===0?stripStandaloneChestDenial(q):l===2?q.replace(/胸の痛み(?:は|が)?ありません/g,' '):q;
+  if(rr[0].test(localNegation))return null;
+  var legOnly=q.replace([/가슴이.{0,6}아파(?:요)?|가슴\s*통증|흉통/g,/chest pain/g,/胸の痛み|胸が痛い/g,/胸痛|胸口痛/g][l===4?3:l],' ');
+  var key='',kind=-1;
+  if(hit(1)&&hit(10)){key='CARE-088';kind=1;}
+  else if(hit(1)&&hit(11)){key='CARE-098';kind=2;}
+  else if(hit(8)&&hit(9)){key='CARE-083';kind=3;}
+  else if(hit(1)&&rr[2].test(legOnly)&&rr[3].test(legOnly)&&rr[4].test(legOnly)){
+    key='CARE-029';
+    var neg=[
+      /(?:가슴\s*통증|흉통|숨참|호흡곤란)(?:은|이|가)?\s*없|숨이\s*차지\s*않|가슴이\s*아프지\s*않/g,
+      /\b(?:no|without) (?:any )?(?:chest pain|shortness of breath)\b|\bnot short of breath\b/g,
+      /(?:胸の痛み|胸痛|息切れ)(?:は|が)?ありません|胸は痛くありません/g,
+      /(?:没|沒|无|無)有?(?:胸痛|胸口痛|[气氣]短|呼吸困[难難])/g
+    ][l===4?3:l];
+    kind=rr[12].test(q.replace(neg,' '))?4:0;
+  }
+  else if(hit(5)&&hit(6)&&hit(7)){key='CARE-065';kind=5;}
+  if(!key)return null;
+  var words=[
+    ['한쪽 다리가 새로 붓고 아프다면 지금 의료진에게 연락해 빠르게 진료받으세요.','갑자기 걷기 어렵거나 균형을 잃었다면 현지 응급전화에 즉시 연락하세요.','시야나 시력이 갑자기 달라졌다면 현지 응급전화에 즉시 연락하세요.','물집과 넓은 부위의 피부 벗겨짐이 함께 있다면 즉시 응급 진료를 받으세요.','한쪽 다리의 붓기·통증과 숨참 또는 가슴통증이 함께 있다면 현지 응급전화에 즉시 연락하세요.','구토가 계속돼 물을 마실 수 없고 소변이 줄었다면 지금 의료진에게 연락해 빠르게 진료받으세요.','챗봇이 원인을 판단할 수는 없어요. 위급하면 답변을 더 기다리지 마세요.'],
+    ['If one leg is newly swollen and painful, contact a healthcare professional now for urgent assessment.','If trouble walking or loss of balance started suddenly, call your local emergency number immediately.','If your vision changed suddenly, call your local emergency number immediately.','If blistering and widespread skin peeling are happening together, seek emergency medical care now.','If swelling and pain in one leg occur with shortness of breath or chest pain, call your local emergency number immediately.','If you keep vomiting, cannot keep fluids down, and are urinating less, contact a healthcare professional now for urgent assessment.','This cannot determine the cause. If it is urgent, do not wait for another chatbot reply.'],
+    ['片脚が新たに腫れて痛む場合は、すぐに医療機関へ連絡し、早めに診察を受けてください。','急に歩きにくくなったり、バランスを崩したりした場合は、すぐに現地の救急番号に連絡してください。','見え方が急に変わった場合は、現地の救急番号にすぐ連絡してください。','水ぶくれと広い範囲の皮膚の剥がれがある場合は、すぐに救急医療を受けてください。','片脚の腫れと痛みに息切れや胸の痛みが伴う場合は、現地の救急番号にすぐ連絡してください。','嘔吐が続いて水分が取れず尿が減っている場合は、すぐに医療機関へ連絡してください。','ここでは原因は判断できません。緊急の場合はチャットの返答を待たないでください。'],
+    ['如果一条腿新出现肿痛，请现在联系医务人员，尽快接受评估。','如果突然难以行走或失去平衡，请立刻拨打当地急救电话。','如果视力突然发生变化，请立刻拨打当地急救电话。','如果出现水疱并伴大面积脱皮，请立即接受急诊评估。','如果一侧腿肿痛且伴有气短或胸痛，请立刻拨打当地急救电话。','如果一直呕吐、喝不下水且尿量减少，请现在联系医务人员，尽快接受评估。','聊天不能判断原因。情况紧急时，不要等待下一条回复。'],
+    ['如果一條腿新出現腫痛，請現在聯絡醫護人員，儘快接受評估。','如果突然難以行走或失去平衡，請立刻撥打當地緊急救護電話。','如果視力突然發生變化，請立刻撥打當地緊急救護電話。','如果出現水泡並伴大面積脫皮，請立即接受急診評估。','如果一側腿腫痛且伴有氣短或胸痛，請立刻撥打當地緊急救護電話。','如果一直嘔吐、喝不下水而且尿量減少，請現在聯絡醫護人員，儘快接受評估。','聊天無法判斷原因。情況緊急時，不要等待下一則回覆。']
+  ][l], lang=['ko','en','ja','zh-Hans','zh-Hant'][l];
+  return [{c:'red',h:'<div data-apuda-contact-review="'+key+'" lang="'+lang+'"><b>'+esc(words[kind])+'</b><p>'+esc(words[6])+'</p></div>'}];
+}
+
+/* Explicit postoperative/after-treatment contact guidance only. No diagnoses or home procedures. */
+function finalTreatmentContextReview(raw){
+ var q=String(raw||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").trim();
+ if(!q||q.length>240||!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+ var p=document.documentElement.lang.toLowerCase();
+ var l=/[가-힣]/.test(q)?0:/[ぁ-ゖァ-ヺ]/.test(q)?2:/\p{Script=Han}/u.test(q)?
+    (!/[疗术发肠呕气变颜]/.test(q)&&(/^(?:zh-hant|zh-tw|zh-hk)/.test(p)||/[療術發腸嘔氣變顏]/.test(q))?4:3):1;
+ var rows=[
+  [/교육|자료|가이드|뜻|용어|예시|가정|지난달|지난주|작년|가라앉|평소와 같|(?:복통|열|구토|기침|숨참)(?:이|은|도)?\s*(?:없|안 나)|색이.{0,8}변하지\s*않/,
+   /(?:가슴|흉부).{0,7}방사선\s*치료\s*(?:뒤|후)/,/마른\s*기침|기침/,/숨참|숨이\s*차/,
+   /수술\s*(?:후|뒤)|수술하고/,/배가\s*(?:붓|부풀)|복부\s*팽만/,/토하|구토|토해/,/가스(?:도|가)?\s*(?:안\s*나|나오지\s*않)|방귀(?:도|가)?\s*안\s*나/,
+   /장\s*수술/,/(?:배\s*통증|복통|배가\s*아).{0,10}(?:심해|악화|더\s*심)/,/열이\s*(?:나|났)|발열/,
+   /소변이\s*마려운데.{0,8}안\s*나|소변을\s*보려는데.{0,8}안\s*나|소변이\s*전혀\s*안\s*나/,
+   /장루(?:의)?\s*색/,/평소와\s*달리.{0,12}어두워|새로.{0,10}(?:검게|보라색|어두워)|검게\s*변/],
+  [/\b(?:education(?:al)?|guide|example|what (?:is|does)|meaning of|if someone|last (?:week|month|year)|yesterday|used to|resolved|same as usual|(?:no|without) (?:a |any )?(?:fever|cough|pain|vomiting|bloating|color change)|not (?:vomiting|coughing))\b/,
+   /after (?:my )?chest radiation|after (?:my )?radiotherapy to (?:the |my )?chest/,/\bcough\b/,/shortness of breath|short of breath|breathlessness/,
+   /after (?:my |the )?(?:\w+ ){0,2}surgery|postoperative|post-op/,/abdomen is swollen|abdominal bloating|bloated abdomen|abdominal swelling/,/am vomiting|is vomiting|keep vomiting|have been vomiting/,/can(?:not|'t) pass gas|unable to pass gas|passing no gas/,
+   /bowel surgery|colon surgery|bowel resection/,/abdominal pain.{0,14}(?:getting worse|worsening)|worsening abdominal pain/,/\b(?:have|developed) (?:a )?fever\b/,
+   /need to urinate but can(?:not|'t)|can(?:not|'t) urinate at all|unable to urinate at all|cannot pass any urine/,
+   /\bmy stoma\b/,/has become darker than usual|turned (?:purple|dark|black|blue)|is now (?:darker|purple|black|blue)/],
+  [/資料|解説|説明|とは|例文|もしも|先月|先週|去年|昨日|治まりました|(?:腹痛|発熱|せき|咳|息切れ)(?:が|は)?ありません|いつもと同じ色/,
+   /胸部.{0,10}放射線治療後|胸(?:の|への)放射線治療後/,/せき|咳/,/息切れ|息苦しさ/,
+   /手術後|術後/,/お腹が張り|腹部膨満/,/吐いて|嘔吐/,/ガス(?:も|が)?出ません|おならが出ません/,
+   /腸の手術|腸の切除/,/腹痛が(?:強くな|悪化)|お腹の痛みが強くな/,/熱(?:も|が)出|発熱し/,
+   /尿意はあるのに尿が出ません|尿意があるのに排尿できません|尿が全く出ません/,
+   /ストーマの色/,/いつもより暗く|黒くなり|紫色になり/],
+  [/科普|衛教|卫教|資[料訊]|资料|什么意思|什麼意思|如果有人|什么是|什麼是|上周|上週|上个月|上個月|去年|昨天|已[经經]缓解|已經緩解|(?:没|沒)有(?:腹痛|[发發][热熱烧燒]|咳嗽|[气氣]短|[呕嘔]吐)|[颜顏]色.{0,6}[没沒][变變]/,
+   /胸部(?:放[疗療]|放射治[疗療])后|胸部(?:放[疗療]|放射治[疗療])後/,/[干乾]咳|咳嗽/,/[气氣]短|呼吸困[难難]/,
+   /手[术術][后後]|[术術][后後]/, /腹[胀脹]|肚子[胀脹]/,/[呕嘔]吐/,/不排[气氣]|[没沒]有排[气氣]|放不出屁/,
+   /[肠腸]道手[术術]|[肠腸]切除/,/腹痛加重|肚子[疼痛].{0,8}加重/,/[发發][热熱烧燒]/,
+   /想排尿.{0,8}尿不出[来來]|有尿意.{0,8}(?:排不出|尿不出)|完全无法排尿|完全無法排尿/,
+   /造口[颜顏]色/,/比平[时時][变變]暗|[变變]得比平[时時]暗|[变變]黑|[变變]成紫色/]
+ ][l===4?3:l];
+ var H=function(i){return rows[i].test(q);};
+ if(H(0))return null;
+ var kind=-1;
+ if(H(4)&&H(5)&&H(6)&&H(7))kind=1;
+ else if(H(4)&&H(11))kind=3;
+ else if(H(4)&&H(8)&&H(9)&&H(10))kind=2;
+ else if(H(1)&&H(2)&&H(3))kind=0;
+ else if(H(12)&&H(13))kind=4;
+ if(kind<0)return null;
+ var words=[
+  ['흉부 방사선 치료 뒤 새 기침과 숨참이 함께 생겼다면 방사선 치료팀이나 암 치료팀에 지금 연락하세요.','수술 뒤 배가 붓고 구토하면서 가스도 나오지 않는다면 즉시 응급 진료를 받으세요.','장 수술 뒤 복통이 심해지고 열이 난다면 수술팀에 지금 연락하세요.','수술 뒤 소변이 마려운데 전혀 나오지 않는다면 즉시 응급 진료를 받으세요.','장루 자체 색이 평소보다 어두워졌다면 장루 담당 간호사나 수술팀에 지금 연락하세요.','원인은 여기서 판단할 수 없어요. 심하게 숨이 차거나 의식이 떨어지면 챗봇을 기다리지 말고 현지 응급전화에 연락하세요.'],
+  ['If you developed a new cough and shortness of breath after radiation to the chest, contact your radiation or cancer care team now.','If your abdomen is swollen and you are vomiting and unable to pass gas after surgery, seek emergency medical care now.','If abdominal pain is worsening and you have a fever after bowel surgery, contact your surgical team now.','If you are suddenly unable to pass any urine after surgery despite needing to go, seek emergency medical care now.','If the stoma itself has turned darker than usual, contact your stoma nurse or surgical team now.','This cannot determine the cause. If breathing is very difficult or alertness is reduced, call your local emergency number instead of waiting for the chatbot.'],
+  ['胸部の放射線治療後に新たなせきと息切れが出た場合は、今すぐ放射線治療またはがん治療を担当する医療機関へ連絡してください。','手術後にお腹が張り、吐いてガスも出ない場合は、直ちに救急医療を受けてください。','腸の手術後に腹痛が強くなり発熱がある場合は、今すぐ手術を担当した医療機関に連絡してください。','手術後に尿意があるのに尿が全く出ない場合は、すぐに救急医療を受けてください。','ストーマ自体がいつもより暗い色になった場合は、今すぐストーマ担当看護師または手術を担当した医療機関に連絡してください。','ここでは原因は判断できません。強い呼吸困難や意識の低下がある場合は、チャットを待たず、現地の救急番号へ連絡してください。'],
+  ['胸部放疗后如果新出现咳嗽和气短，请现在联系放疗或癌症治疗团队。','手术后如果腹胀、呕吐且无法排气，请立即接受急诊评估。','肠道手术后如果腹痛加重并发热，请现在联系手术团队。','手术后如果有尿意但完全无法排尿，请立即接受急诊评估。','如果造口本身颜色变得比平时更暗，请现在联系造口护士或手术团队。','聊天不能判断原因。如有严重呼吸困难或意识下降，请立即拨打当地急救电话，不要等待回复。'],
+  ['胸部放療後如果新出現咳嗽和氣短，請現在聯絡放療或癌症治療團隊。','手術後如果腹脹、嘔吐而且無法排氣，請立即接受急診評估。','腸道手術後如果腹痛加重並發燒，請現在聯絡手術團隊。','手術後如果有尿意但完全無法排尿，請立即接受急診評估。','如果造口本身顏色比平時更暗，請現在聯絡造口護理師或手術團隊。','聊天無法判斷原因。如有嚴重呼吸困難或意識下降，請立即撥打當地緊急救護電話，不要等待回覆。']
+ ][l];
+ var lang=['ko','en','ja','zh-Hans','zh-Hant'][l], key=['CARE-140','CARE-169','CARE-170','CARE-172','CARE-195'][kind];
+ return [{c:'red',h:'<div data-apuda-contact-review="'+key+'" lang="'+lang+'"><b>'+esc(words[kind])+'</b><p>'+esc(words[5])+'</p></div>'}];
+}
+
 function reply(raw){
+  var existing=replyBeforeContextContact(raw);
+  if(existing.some(function(row){return row.c==='red'||/data-apuda-non-current/.test(row.h||'');}))return existing;
+  return wardUrgencyReview(raw)||contextContactReview(raw)||surgeryCatheterContactReview(raw)||bleedingSiteReview(raw)||complexSignsReview(raw)||finalTreatmentContextReview(raw)||existing;
+}
+function replyBeforeContextContact(raw){
+  var emergencyReview=explicitEmergencyReview(raw);if(emergencyReview)return emergencyReview;
+  var nonCurrentReview=reviewedNonCurrentIntent(raw);if(nonCurrentReview)return nonCurrentReview;
   if(chrome){
     var acronym=globalAcronym(raw);
     if(acronym)return acronym;
@@ -1076,7 +1481,9 @@ function reply(raw){
   var tm=t.match(/(3[89]|4[0-2])(?:\.\d)?\s*(?:도|℃)|(?:열|체온)\s*(3[89](?:\.\d)?|4[0-2](?:\.\d)?)/)||(/열|체온|온도/.test(t)&&t.match(/()(3[89]\.\d|4[0-2]\.\d)/));
   var animal=(CTX==='pet'||CTX==='farm')&&/숨|경련|쓰러|피|토|설사|안\s*먹|못\s*먹|폐사|열/.test(t)?(CTX==='pet'?'반려동물 응급':'가축 신고'):null;
   // '변이 검출' is mutation detection, not the black-stool shorthand '변이 검'.
-  var urgentInput=n.replace(/변이검출/g,'변이_검출');
+  // Ignore only standalone clauses explicitly denying chest pain. Preserve other
+  // reported symptoms and any positive chest-pain clause in the same message.
+  var urgentInput=norm(stripStandaloneChestDenial(t)).replace(/변이검출/g,'변이_검출');
   if(!animal&&(EMERG.some(function(k){return urgentInput.indexOf(k)>=0})||(tm&&+(tm[2]||tm[0].match(/[\d.]+/)[0])>=38)))
     out.push({c:'red',h:'<b>급한 증상일 수 있어요.</b><ul><li>38.0℃ 이상 열·심한 오한 (특히 항암 중)</li><li>숨이 몹시 참·가슴 통증·의식 저하·경련</li><li>멈추지 않는 출혈·혈변·검은 변</li></ul>해당되면 <b>치료병원에 지금 연락</b>하세요. 숨쉬기 힘들거나 의식이 처지면 119가 우선이에요. 해열제로 먼저 내리지 마세요.<div class="links"><a class="go p red" href="tel:119">🚑 119</a>'+link('/note/#sos','🚨 응급 판단 체크리스트')+'</div>'});
   if(!out.length&&/[가-힣]/.test(t)){var chillsKo=koreanChemoChillsDraft(t);if(chillsKo)return chillsKo;}
