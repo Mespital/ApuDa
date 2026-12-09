@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-09T16:50:28Z",
+  "updated": "2026-12-09T21:07:54Z",
   "wip_limit": {
     "claude_text": 2,
     "chatgpt_art": 10,
@@ -1072,7 +1072,7 @@
       "name": "간암",
       "stage": "S3",
       "status": "waiting",
-      "note": "S3 ChatGPT 대기 중. 감수단 구성 + 근거표 소급 1~10장 v0.7. 다음: 소급 11~20장. S3 제안(선택): EP16 컷1 \"정맥류 확인이 필요\" → \"확인을 상의\"",
+      "note": "🎉 초고 완성(v0.8, 30/30 + 근거표 1~30장 227행 + 확장 감수 중대7 반영). S3 ChatGPT 대기 중. 1블록의 S3 제안(EP16 컷1 \"확인을 상의\")은 근거 확보로 철회 — 현재 문구 유지. 확인 필요 누적 16(본문 단정 0)",
       "history": [
         {
           "date": "2026-11-21",
@@ -1137,6 +1137,10 @@
         {
           "t": "2026-12-03T02:31:17Z",
           "e": "감수단 구성 + 근거표 소급 1블록 1~10장 → v0.7(문장 10곳·응급 상자 행동 지시 17줄·판권 문단). 92행(확인36·교차34·재사용2·방향7/확인 필요13). 장 감수 심각0·중대9 반영·경미12(3 반영)"
+        },
+        {
+          "t": "2026-12-09T21:07:54Z",
+          "e": "근거표 소급 2·3블록 11~30장(135행: 확인62·교차43·방향19·삭제3/확인 필요 8+4) + 장 감수 심각0·중대7 반영·경미14 + S4 확장 감수(중대7 반영·경미11 중 6 반영) → S2_원고_v0.8 · 초고 완성 판정 통과(draft_complete)"
         }
       ],
       "s2_progress": {
@@ -1172,8 +1176,8 @@
           29,
           30
         ],
-        "file": "volumes/10HCC/S2_원고_v0.7.md",
-        "version": "v0.7"
+        "file": "volumes/10HCC/S2_원고_v0.8.md",
+        "version": "v0.8"
       },
       "waiting_on": "대표: Drive 01의 「⑩ HCC 간암 — S3 만화 지시」를 ChatGPT 새 채팅에 붙여넣고 '계속' → ⛔에서 결재함 '완료 HCC' + 그림을 Claude 채팅에 올려 '검수'",
       "s3": {
@@ -1181,7 +1185,7 @@
         "drive_doc": "1QbCgronS6-YQPZYGl-bSCQvJkqlsWhMmqYzfcSXodI4"
       },
       "waiting_since": "2026-11-22T02:52:00Z",
-      "draft_complete": false,
+      "draft_complete": true,
       "retro": {
         "evidence_chapters": [
           1,
@@ -1193,11 +1197,33 @@
           7,
           8,
           9,
-          10
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
         ],
-        "next": "근거표 소급 11~20장(14장 정맥류 문장 같은 기준)",
-        "review_panel": "volumes/10HCC/S2_감수단.md"
-      }
+        "next": null,
+        "review_panel": "volumes/10HCC/S2_감수단.md",
+        "s4": "volumes/10HCC/S4_감수보고서.md"
+      },
+      "primary_note": "NCCN 환자판 Liver Cancer 2021판(공식 주소 파일) · 국가암정보센터 간암 상세 쪽 주소 미확보(FAQ·식생활·지원제도 쪽으로 1순위 충족)"
     },
     {
       "no": 11,
@@ -3283,7 +3309,7 @@
       "stage": "S3",
       "status": "ready",
       "note": "🎉 초고 완성(v0.6) — 2026-12-09 7장 1순위 확보(국가암정보센터 임신 중 유방암 인터뷰 2020·자궁경부암 특수 상황 치료 2024-08·NCCN 환자판 Invasive Breast Cancer 2025). 원고 변경 0. S3 대기 — ChatGPT 상한(10). 산과 협진 문장은 2순위 근거",
-      "waiting_on": "대표: 결재함에 메모: AYA 7장 2순위로 완료 인정 / 메모: AYA 7장 축소",
+      "waiting_on": null,
       "history": [
         {
           "date": "2026-11-21",
@@ -3346,6 +3372,10 @@
           "event": "초고 완성 판정",
           "detail": "7장 1순위 재검색 성공 → S2_근거표.md 7장 1순위 3행 추가. 04 §3-3 첫 항목 30/30 → draft_complete. stage=S3 ready",
           "e": ""
+        },
+        {
+          "t": "2026-12-09T21:07:54Z",
+          "e": "waiting_on 정리 — 7장 1순위 출처를 12/09 실행에서 확보해 대표 결정(2순위 인정/축소) 불필요"
         }
       ],
       "waiting_since": "2026-11-22T13:58:00Z",
@@ -3423,7 +3453,7 @@
         "by": "대표 지시(2026-11-23 — PED CUP MET PAL은 G1 결재 대기 없음)"
       },
       "s2_progress": {
-        "done": 18,
+        "done": 30,
         "unverified": [],
         "chapters": [
           1,
@@ -3443,10 +3473,22 @@
           15,
           16,
           17,
-          18
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
         ],
-        "file": "volumes/30PAL/S2_원고_v0.3.md",
-        "version": "v0.3"
+        "file": "volumes/30PAL/S2_원고_v0.6.md",
+        "version": "v0.6"
       }
     }
   ],
@@ -3462,15 +3504,20 @@
     "system": "1zkZn7jNNBRBGTTSCke5zsd4QVFvZyo3q"
   },
   "mode": {
-    "name": "초고 30권 완성 모드",
-    "since": "2026-11-22T14:50:08Z",
-    "note": "G1 대기 없이 S2 진행, standards/04 근거확인·감수 기준"
+    "name": "초고 30권 완성 — 대표 결정 대기",
+    "since": "2026-12-09T21:07:54Z",
+    "note": "③~㉚ 28권 draft_complete(BC·LC 별도). FACTORY §3 규칙: 대표 결정(S4 감수 계속 또는 예약 작업 중지) 전까지 결재함·검수 결과 처리와 보고만, 새 글 작업 없음",
+    "prev": {
+      "name": "초고 30권 완성 모드",
+      "since": "2026-11-22T14:50:08Z",
+      "note": "G1 대기 없이 S2 진행, standards/04 근거확인·감수 기준"
+    }
   },
   "reports": {
     "last": {
-      "t": "2026-12-04T08:19:17Z",
-      "file": "reports/daily/2026-12-04_0819.md",
-      "drive": "1vbNNQqNqEMeDuWHP1a3vRo2lOkSiDG8mT7mv_N4GHPA"
+      "t": "2026-12-09T21:08:00Z",
+      "file": "reports/daily/2026-12-09_2108.md",
+      "drive": "15XI7tHiNxz2MRLmc2PyA0X8w6Pm1855L7IFOCNt9uM0"
     }
   }
 }
