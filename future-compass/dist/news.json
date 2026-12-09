@@ -1,8 +1,72 @@
 {
-  "checked_at": "2026-12-09T03:31:22.742932+00:00",
-  "last_success_at": "2026-12-09T03:31:22.742932+00:00",
+  "checked_at": "2026-12-09T17:44:21.409779+00:00",
+  "last_success_at": "2026-12-09T17:44:21.409779+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "Partnering with scientists and clinicians to advance cancer research",
+      "url": "https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/",
+      "source": "Google",
+      "published_at": "2026-12-09T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "We’re co-designing an AI research assistant for policymakers.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+      "source": "Google",
+      "published_at": "2026-12-09T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Google DeepMind and Cancer Research UK are launching a new fellowship for data science.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/",
+      "source": "Google",
+      "published_at": "2026-12-09T17:00:00+00:00",
+      "category": "과학·환경",
+      "domain": "energy"
+    },
+    {
+      "title": "7 ways to take the stress out of wedding planning with Gemini",
+      "url": "https://blog.google/products-and-platforms/products/gemini/wedding-planning-gemini/",
+      "source": "Google",
+      "published_at": "2026-12-09T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "source": "OpenAI",
+      "published_at": "2026-12-09T16:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Bringing the Gemini agent to businesses everywhere",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "source": "Google",
+      "published_at": "2026-12-09T14:30:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Bringing a Google quantum computer to MIT’s campus",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+      "source": "Google",
+      "published_at": "2026-12-09T11:30:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "How people searched in new ways in 2026",
+      "url": "https://blog.google/products-and-platforms/products/search/search-ai-transformation-2026/",
+      "source": "Google",
+      "published_at": "2026-12-09T08:01:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Scaling a coordinated response to critical vulnerabilities",
       "url": "https://openai.com/index/vulnerability-response-with-ai",
@@ -178,82 +242,14 @@
       "published_at": "2026-12-03T08:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "The demand for frontier intelligence",
-      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-      "source": "OpenAI",
-      "published_at": "2026-12-02T20:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
-      "url": "https://openai.com/business/customer-stories/leave-a-nest",
-      "source": "OpenAI",
-      "published_at": "2026-12-02T20:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-      "source": "Google",
-      "published_at": "2026-12-02T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "See what 14 builders are making with Gemini 4 models",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/",
-      "source": "Google",
-      "published_at": "2026-12-02T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "We’re announcing new energy, infrastructure, and community investments in Columbia County, Georgia.",
-      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/",
-      "source": "Google",
-      "published_at": "2026-12-02T16:00:00+00:00",
-      "category": "과학·환경",
-      "domain": "energy"
-    },
-    {
-      "title": "Joint statement on transition to post-quantum cryptography",
-      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
-      "source": "OpenAI",
-      "published_at": "2026-12-02T08:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
-      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
-      "source": "OpenAI",
-      "published_at": "2026-12-02T01:05:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
-      "url": "https://openai.com/business/customer-stories/godaddy",
-      "source": "OpenAI",
-      "published_at": "2026-12-02T00:00:00+00:00",
-      "category": "안전·보안",
-      "domain": "security"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-09T03:31:22.742932+00:00",
+    "checked_at": "2026-12-09T17:44:21.409779+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
-      {
-        "date": "2026-12-09",
-        "title": "기말고사(1학년)"
-      },
       {
         "date": "2026-12-10",
         "title": "기말고사(1학년)"
@@ -372,7 +368,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-09T03:31:22.742932+00:00",
+    "last_success_at": "2026-12-09T17:44:21.409779+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
