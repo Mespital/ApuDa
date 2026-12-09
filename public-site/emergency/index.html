@@ -206,18 +206,6 @@
           <a class="textlink" href="https://www.e-gen.or.kr/" target="_blank" rel="noopener noreferrer">E-Gen 공식 응급실 검색 ↗</a>
         </div>
       </section>
-      <section class="card nearby" aria-labelledby="nearbyTitle">
-        <div class="nearby-heading"><span class="nearby-icon" aria-hidden="true">⌖</span><h2 id="nearbyTitle">내 주변 응급실 찾기</h2></div>
-        <p class="nearby-caption">버튼을 누르면 위치 사용 허용을 물어봐요. 허용하면 지금 위치에서 가까운 응급의료기관을 거리순으로 보여 드려요.</p>
-        <button class="btn btn-blue" id="nearbyBtn" type="button" aria-describedby="nearbyPrivacy">
-          <span>내 위치로 주변 응급실 찾기</span><span aria-hidden="true">⌖</span>
-        </button>
-        <p class="nearby-foot" id="nearbyPrivacy">위치는 버튼을 누를 때만 묻고, 약 100m 단위로 줄여 주변 기관 조회에만 사용해요. ApuDa는 위치를 저장하거나 기록하지 않아요. 허용하지 않아도 아래 「지역으로 찾기」나 <a class="textlink" href="https://www.e-gen.or.kr/" target="_blank" rel="noopener noreferrer">E-Gen ↗</a>을 이용할 수 있어요.</p>
-        <div class="result-box" id="nearbyBox" hidden>
-          <div id="nearbyStatus" class="result-state" role="status" aria-live="polite" aria-atomic="true"></div>
-          <div id="nearbyResults"></div>
-        </div>
-      </section>
       <section class="card onco" aria-labelledby="oncoTitle">
         <div class="onco-head"><div class="onco-symbol" aria-hidden="true">🌡</div><h2 id="oncoTitle">항암·면역·표적치료 중이라면</h2></div>
         <ul>
@@ -229,6 +217,18 @@
         <div class="onco-links">
           <a class="textlink" href="/note/">암환자 노트 · 체온 기록 →</a>
           <a class="textlink" href="/library/regimens/">항암 요법별 주의 증상 →</a>
+        </div>
+      </section>
+      <section class="card nearby" aria-labelledby="nearbyTitle">
+        <div class="nearby-heading"><span class="nearby-icon" aria-hidden="true">⌖</span><h2 id="nearbyTitle">내 주변 응급실 찾기</h2></div>
+        <p class="nearby-caption">버튼을 누르면 위치 사용 허용을 물어봐요. 허용하면 지금 위치에서 가까운 응급의료기관을 거리순으로 보여 드려요.</p>
+        <button class="btn btn-blue" id="nearbyBtn" type="button" aria-describedby="nearbyPrivacy">
+          <span>내 위치로 주변 응급실 찾기</span><span aria-hidden="true">⌖</span>
+        </button>
+        <p class="nearby-foot" id="nearbyPrivacy">위치는 버튼을 누를 때만 묻고, 약 100m 단위로 줄여 주변 기관 조회에만 사용해요. ApuDa는 위치를 저장하거나 기록하지 않아요. 허용하지 않아도 아래 「지역으로 찾기」나 <a class="textlink" href="https://www.e-gen.or.kr/" target="_blank" rel="noopener noreferrer">E-Gen ↗</a>을 이용할 수 있어요.</p>
+        <div class="result-box" id="nearbyBox" hidden>
+          <div id="nearbyStatus" class="result-state" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div id="nearbyResults"></div>
         </div>
       </section>
       <details class="card region-card" id="regionSearch">
