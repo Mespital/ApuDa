@@ -64,7 +64,7 @@ var CONF={
  cancercheck:{t:'1F 위험도 도우미',g:'<b>1F 암 위험도 체크</b>예요. 결과는 <b>진단이 아니라</b> 생활습관·가족력을 돌아보는 참고용이에요. 걱정되는 결과가 나오면 검진으로 확인하세요.',chips:[['📊 결과 어떻게 봐요?','위험도 결과 해석'],['🧬 가족력이 있어요','가족력'],['🥗 위험 낮추는 습관','위험 낮추는 습관'],['🩺 나라 암검진 대상','국가암검진'],['🩺 추가 검진 항목','건강검진'],['🏢 ApuDa 홈','홈']]},
  checkup:{t:'1F 건강검진 도우미',g:'<b>1F 건강검진 선택 항목</b>이에요. 먼저 <b>국가암검진 대상</b>인지 확인하고, 나이·가족력·증상에 따라 추가 검사를 의사와 상의하세요.',chips:[['🩺 국가암검진 대상','국가암검진'],['➕ 추가 검사 고르는 법','추가 검사 고르는 법'],['🚩 검진 기다리면 안 되는 증상','검진보다 진료'],['🧭 암 위험도 체크','위험도'],['🏢 ApuDa 홈','홈']]},
  support:{t:'3F 지원 도우미',g:'<b>3F 나에게 맞는 지원</b>이에요. 암 진단 후 받을 수 있는 대표 제도를 쉽게 알려드리고, 필요한 서류는 노트에 적어 두게 도와드려요.',chips:[['🧾 산정특례란?','산정특례란'],['💰 의료비 지원 종류','의료비 지원 종류'],['📝 준비할 서류','준비할 서류'],['🏥 누구에게 물어보나','지원 상담처'],['💬 다른 환자 경험','카페'],['🏢 ApuDa 홈','홈']]},
- care:{t:'Care 도우미',g:'<b>ApuDa Care</b>는 일상 건강·예방 정보예요. 암 치료 중이라면 같은 증상도 기준이 달라요 — 치료 기록과 위험 신호는 <b>암환자 노트</b>에서 확인하세요.',chips:[['💉 치료 중 예방접종','치료 중 예방접종'],['🤒 감기·열이 나요','치료 중 열'],['📘 암환자 노트','노트'],['📚 암 정보 서재','서재'],['🏢 ApuDa 홈','홈']]},
+ care:{t:'케어 길잡이',g:'일상 증상, 가까운 병원·약국, 예방접종 일정을 찾아드려요. 진단은 하지 않습니다.',chips:[['증상체크','증상 체크 시작'],['병원·약국 찾기','가까운 병원 찾기'],['예방접종','아이 예방접종 일정'],['질환 정보','질환 정보']]},
  pet:{t:'ApuDa.pet 도우미',g:'<b>ApuDa.pet</b> — 반려동물 건강 라인이에요. 급해 보이는 증상이면 먼저 동물병원에 연락하세요.',chips:[['🚨 반려동물 응급 신호','반려동물 응급'],['🐄 ApuDa.farm','팜'],['💡 ApuDa 패밀리','패밀리'],['🏢 ApuDa 홈','홈']]},
  farm:{t:'ApuDa.farm 도우미',g:'<b>ApuDa.farm</b> — 축산 동물 건강 라인이에요. 여러 마리가 동시에 아프거나 폐사가 있으면 바로 신고하세요.',chips:[['🚨 가축 이상·신고','가축 신고'],['🐾 ApuDa.pet','펫'],['💡 ApuDa 패밀리','패밀리'],['🏢 ApuDa 홈','홈']]}
 };
@@ -1710,8 +1710,8 @@ function globalAcronym(raw){
   return [{h:'<div lang="'+globalLang+'"><b>'+esc(copy[0])+'</b><p class="sm">'+esc(ui[4])+'</p><div class="links">'+koreanResourceLink(globalLang,'/library/faq/?cancer=pancreas#faq-questions',copy[1],false)+koreanResourceLink(globalLang,'/library/faq/?cancer=prostate#faq-questions',copy[2],false)+'</div></div>'}];
 }
 /* Unpublished emergency-priority candidate. Never infer a diagnosis or country. */
-function explicitEmergencyReview(raw){
-  if(!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
+function explicitEmergencyReview(raw,allowCare){
+  if(!(allowCare&&CTX==='care')&&!/^(home|about|mini|faq|biomarkers|map)$/.test(CTX))return null;
   var q=String(raw||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'");
   if(!q||q.length>400)return null;
   var pageLang=document.documentElement.lang.toLowerCase();
@@ -2054,7 +2054,82 @@ function finalTreatmentContextReview(raw){
  return [{c:'red',h:'<div data-apuda-contact-review="'+key+'" lang="'+lang+'"><b>'+esc(words[kind])+'</b><p>'+esc(words[5])+'</p></div>'}];
 }
 
+// Care is a navigation-only context. Keep its choices, replies and links
+// here so the oncology, patient notebook, pet and farm contexts are unchanged.
+function careScopedReply(raw){
+  var s=String(raw||'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'");
+  var en=/[a-z]/.test(s)&&!/[가-힣ぁ-ゖァ-ヺ\p{Script=Han}]/u.test(s);
+  var hosp='/care/#nearbyHospital', vaccine='/care/vaccine/#modes', check='/care/check/', disease='/care/disease/';
+  var kdca='https://nip.kdca.go.kr/';
+  function button(url,label,primary){return link(url,label,primary);}
+  function list(entries){return '<div class="links">'+entries.map(function(x,i){return button(x[0],x[1],i===0);}).join('')+'</div>';}
+  function result(type,body,entries,red){
+    return [{c:red?'red':'',h:'<div data-apuda-care-route="'+type+'" lang="'+(en?'en':'ko')+'">'+body+(entries?list(entries):'')+'</div>'}];
+  }
+  var units=s.replace(/없(?:지만|는데|고)/g,"없어요.").replace(/아니지만/g,"아니에요.").replace(/있지만/g,"있어요.").split(/[,.!?;。！？；\r\n]+|(?:그런데|하지만|그러나|그리고)\s*|\b(?:but|however)\b/);
+  // Keep negated, historical, and purely educational parts separate from
+  // affirmative reports in other parts of the same message.
+  function reference(unit){
+    return /(?:뜻|의미|교육\s*자료|예시|정의|조기\s*증상.{0,10}(?:무엇|뭐예요|알려)|what (?:is|are|does)|meaning of|for a lesson)/.test(unit);
+  }
+  function historical(unit){
+    return /작년|지난\s*(?:달|해|주)|예전에|어제.{0,10}(?:있었|했었)|last (?:year|month|week)|used to|no longer/.test(unit)&&
+      !/지금(?:도|은)?\s*(?:또|다시|여전히)|다시\s*시작|happening again|still happening/.test(unit);
+  }
+  function reported(unit,pattern){
+    if(reference(unit)||historical(unit))return false;
+    var matches=unit.matchAll(new RegExp(pattern.source,pattern.flags.replace(/g/g,"")+"g"));
+    return Array.from(matches).some(function(found){
+      var rest=unit.slice(found.index+found[0].length);
+      return !/^\s*(?:(?:는|었다는)\s*(?:건|것은)|(?:증상|상태|일|적)\s*)?(?:이|가|은|는|도)?\s*(?:없(?:어요|습니다|음|고|다|었)|아니(?:에요|예요|라고)|없$|지\s*않)/.test(rest);
+    });
+  }
+  var urgentKo=/(?:숨(?:을)?\s*(?:도저히\s*)?못\s*쉬|숨(?:을)?\s*쉴\s*수\s*없|숨(?:을)?\s*쉬기\s*(?:너무\s*|몹시\s*)?힘들.{0,16}(?:말(?:을)?\s*잇|말을?\s*못)|얼굴.{0,7}한쪽.{0,7}(?:처져|처졌|내려갔)|한쪽.{0,12}(?:마비|힘이\s*빠지|힘이\s*빠졌)|갑자기.{0,15}말이\s*어눌|가슴.{0,10}쥐어짜.{0,20}식은땀|식은땀.{0,18}가슴.{0,10}쥐어짜|의식이\s*(?:흐리|흐려|없)|쓰러졌|심하게\s*출혈.{0,14}멎지\s*않|경련을\s*(?:해요|합니다|하고\s*있))/;
+  var explicitUnits=units.filter(function(u){
+    return !reference(u)&&!historical(u)&&!/못\s*쉬(?:는|겠다는)\s*(?:건|것은)\s*아니|숨을?\s*못\s*쉰\s*적(?:이|은)?\s*없/.test(u);
+  });
+  var shared=explicitEmergencyReview(explicitUnits.join(". "),true);
+  if(shared&&shared[0]&&!/lang="ko"/.test(shared[0].h))return shared;
+  if(shared||units.some(function(u){return reported(u,urgentKo);})){
+    return result('emergency','<b>지금 증상이 나타나고 있다면 챗봇을 기다리지 말고 현지 응급전화로 연락하세요.</b><p>한국에서는 119입니다.</p>',[['tel:119','한국에서 119 전화']],true);
+  }
+  if(units.some(function(u){return reported(u,/(?:지금.{0,12}(?:죽고\s*싶|자해하고\s*싶)|(?:죽고\s*싶어요|자해할\s*것\s*같아요))/);})){
+    return result('crisis','<b>혼자 견디지 않아도 됩니다.</b><p>지금 당장 다칠 위험이 있다면 현지 응급전화에 연락하세요. 한국에서는 119, 자살예방 상담전화는 109입니다.</p>',[['tel:119','한국에서 119 전화'],['tel:109','109 상담전화']],true);
+  }
+  var activeTreatment=units.some(function(u){return !historical(u)&&!reference(u)&&
+    /(?:항암(?:제|치료)?|화학\s*요법|암\s*치료)\s*(?:를?\s*)?(?:중(?:이|인|에|인데)?|받고\s*있|받는\s*중)|\b(?:on|receiving|during)\s+(?:chemotherapy|chemo)\b/.test(u)&&
+    !/(?:치료\s*중이?\s*아니|받고\s*있지\s*않|\bnot (?:on|receiving)\b)/.test(u);
+  });
+  var symptoms=units.some(function(u){return reported(u,/(?:발열|열이\s*(?:나|있)|열\s*나요|(?:3[8-9]|4[0-2])(?:\.\d+)?\s*(?:도|℃)|오한|몸이\s*떨|감기|기침|목이?\s*아파|인후통|설사|구토|\b(?:fever|chills|sore throat|cough)\b)/);});
+  var shot=/(?:예방\s*접종|백신|접종|vaccin(?:e|ation)|immunization)/.test(s);
+  if(activeTreatment&&symptoms){
+    return result('treatment-contact',en?'<b>Contact your cancer treatment team now.</b><p>Do not wait for a chatbot to determine the cause.</p>':'<b>지금 담당 암 치료팀에 연락하세요.</b><p>치료 중 새로 생긴 증상은 길잡이가 원인을 판단할 수 없어요. 치료팀이 알려준 연락 지침을 따르세요.</p>',
+      [['https://www.cancer.gov/about-cancer/treatment/side-effects/infection',en?'NCI infection information':'미국 국립암연구소 감염 안내 (영어)']],true);
+  }
+  if(activeTreatment&&shot){
+    return result('treatment-vaccine',en?'<b>Check vaccine timing with your treatment team.</b>':'<b>치료 중 접종 시기와 백신 종류는 담당 치료팀에 확인하세요.</b><p>일반 접종 일정만으로 가능 여부를 판단하지 않습니다.</p>',[[kdca,en?'KDCA vaccination information (Korean)':'질병관리청 예방접종도우미']]);
+  }
+  if(shot){
+    var record=/(?:기록|내역|증명|조회|record|certificate)/.test(s);
+    var places=/(?:맞는\s*곳|접종\s*(?:기관|병원)|where.*vaccin)/.test(s);
+    return result('vaccination',en?'<b>Vaccination information</b><p>These resources are in Korean.</p>':'<b>예방접종 일정과 공식 확인 경로입니다.</b><p>개인 접종 여부·시기는 접종 기록과 의료진 안내를 확인하세요.</p>',
+      record||places?[[kdca,en?'KDCA records and providers (Korean)':'질병관리청 접종 내역·기관 확인'],[vaccine,en?'Care vaccine guide (Korean)':'케어 예방접종 일정']]:[[vaccine,en?'Care vaccine guide (Korean)':'케어 예방접종 일정'],[kdca,en?'KDCA vaccination information (Korean)':'질병관리청 예방접종도우미']]);
+  }
+  if(/병원|의원|소아(?:청소년)?과|내과|외과|약국|진료과|clinic|hospital|pharmacy/.test(s)){
+    return result('hospital',en?'<b>Find a clinic or pharmacy</b><p>You can choose to search without sharing your location.</p>':'<b>병원·약국 찾기로 연결할게요.</b><p>위치를 공유하지 않고도 지도 검색을 열 수 있어요.</p>',[[hosp,en?'Find a clinic (Korean)':'케어 병원·약국 찾기']]);
+  }
+  if(/질환|조기\s*증상|뜻|의미|what (?:is|are|does)|meaning/.test(s)){
+    return result('education',en?'<b>Browse general health information.</b>':'<b>일상 건강 정보와 증상체크를 확인할 수 있어요.</b>',[[disease,en?'Health information (Korean)':'케어 질환 정보'],[check,en?'Symptom check (Korean)':'증상체크']]);
+  }
+  if(symptoms||/아파|아프|몸살|통증|증상\s*체크|문진|어지러|symptom/.test(s)){
+    return result('symptoms',en?'<b>Use Care’s symptom check for guidance.</b>':'<b>케어 증상체크에서 해당 증상을 골라보세요.</b><p>길잡이는 진단을 대신하지 않아요.</p>',[[check,en?'Symptom check (Korean)':'케어 증상체크']]);
+  }
+  return result('menu',en?'<b>Choose a Care service.</b><p>These screens are in Korean.</p>':'<b>아프다 케어에서 필요한 기능을 골라 주세요.</b>',
+    [[check,en?'Symptom check (Korean)':'증상체크'],[hosp,en?'Find a clinic (Korean)':'병원·약국 찾기'],[vaccine,en?'Vaccination guide (Korean)':'예방접종'],[disease,en?'Health information (Korean)':'질환 정보']]);
+}
+
 function reply(raw){
+  if(CTX==='care')return careScopedReply(raw);
   var existing=replyBeforeContextContact(raw);
   if(existing.some(function(row){return row.c==='red'||/data-apuda-non-current/.test(row.h||'');}))return existing;
   return wardUrgencyReview(raw)||contextContactReview(raw)||surgeryCatheterContactReview(raw)||bleedingSiteReview(raw)||complexSignsReview(raw)||finalTreatmentContextReview(raw)||existing;
@@ -2209,7 +2284,7 @@ root.innerHTML=chrome?('<style>'+CSS+'</style><section class="pn" role="dialog" 
  '<div class="th"'+(koreanHomeReturn?'':' aria-live="polite"')+'></div>'+
  (koreanHomeReturn?'<div class="apuda-live-only global-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="apuda-live-only global-alert" role="alert" aria-atomic="true"></div><div class="global-result-actions"><span class="sm ko-drug-wait" hidden aria-hidden="true">약물·검사 자료 확인 중</span><button type="button" class="latest-result" hidden>최신 결과로 이동</button><button type="button" class="clear-search">이 대화 지우기</button></div>':'')+
  '<div class="ch">'+C.chips.map(function(c){return '<button data-say="'+esc(c[1])+'">'+esc(c[0])+'</button>'}).join('')+'</div>'+
- '<form><input placeholder="'+(CTX==='home'?'예: 폐암 FAQ, 선행요법 뜻':'예) 폐암 정보 · 펨브롤리주맙 · 치료비 지원')+'" aria-label="길잡이에게 묻기" '+(koreanHomeReturn?'enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="submit" class="global-search-submit">검색</button>':'enterkeyhint="send"><button aria-label="보내기">↑</button>')+'</form><div class="ft"><span class="ko-full-note">참고용 일반 정보예요 · 진료·진단·처방을 대신하지 않아요 · 입력은 이 기기에서 처리해요 · 노트 이동 시 확인 후 기록해요 · 응급 시 119</span>'+(koreanHomeReturn?'<span class="ko-short-note">참고용 · 진료 대체 아님 · 응급 시 119</span>':'')+'</div></section>');
+ '<form><input placeholder="'+(CTX==='home'?'예: 폐암 FAQ, 선행요법 뜻':CTX==='care'?'예: 아이 예방접종 일정, 가까운 병원 찾기':'예) 폐암 정보 · 펨브롤리주맙 · 치료비 지원')+'" aria-label="길잡이에게 묻기" '+(koreanHomeReturn?'enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="submit" class="global-search-submit">검색</button>':'enterkeyhint="send"><button aria-label="보내기">↑</button>')+'</form><div class="ft"><span class="ko-full-note">참고용 일반 정보예요 · 진료·진단·처방을 대신하지 않아요 · 입력은 이 기기에서 처리해요 · 노트 이동 시 확인 후 기록해요 · 응급 시 119</span>'+(koreanHomeReturn?'<span class="ko-short-note">참고용 · 진료 대체 아님 · 응급 시 119</span>':'')+'</div></section>');
 var pn=root.querySelector('.pn'),th=root.querySelector('.th'),inp=root.querySelector('input'),started=false;
 var koFollowTail=true;
 function syncKoVisualViewport(){
