@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-08T09:04:50.272233+09:00",
+  "generated_at": "2026-12-09T09:04:53.398595+09:00",
   "window": {
-    "start": "2026-11-08T09:00:00+09:00",
-    "end": "2026-12-08T09:00:00+09:00",
+    "start": "2026-11-09T09:00:00+09:00",
+    "end": "2026-12-09T09:00:00+09:00",
     "days": 30,
     "timezone": "Asia/Seoul"
   },
@@ -90,7 +90,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -159,7 +159,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -224,7 +224,69 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
+    },
+    {
+      "rank": null,
+      "canonical_issue": "양자컴퓨터 시대 성큼, 의료기기 설계·인허가 판도 바꿀까? - 의학신문",
+      "title": "양자컴퓨터 시대 성큼, 의료기기 설계·인허가 판도 바꿀까?",
+      "category": [
+        "허가"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-09T05:50:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=오인규 기자] 양자컴퓨터 상용화에 대비한 양자내성암호(PQC) 전환이 산업계의 핵심 현안으로 부상하고 있다. 글로벌 표준 확정과 함께 국내 정",
+        "[의학신문·일간보사=오인규 기자] 양자컴퓨터 상용화에 대비한 양자내성암호(PQC) 전환이 산업계의 핵심 현안으로 부상하고 있다.",
+        "글로벌 표준 확정과 함께 국내 정부의 전환 시한까지 앞당겨지면서, 의료기기 분야도 소프트웨어 패치를 넘어 하드웨어 재설계와 인허가 전략, 병원 조달 시장 전반의 변화가 불가피하다는 분석이다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3018425"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018425"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3018425_419220_627.jpg",
+      "score": 24,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": null,
+        "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+        "patient_relevance_score": 94,
+        "patient_relevance_labels": [
+          "허가",
+          "안전성",
+          "가이드라인",
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": 3,
@@ -291,7 +353,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -357,7 +419,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": 1,
@@ -426,7 +488,74 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "세계 최대 혈액학회 도전하는 K-바이오…어떤 기술 내놓나 - 메디파나뉴스",
+      "title": "세계 최대 혈액학회 도전하는 K-바이오…어떤 기술 내놓나",
+      "category": [
+        "허가",
+        "기술수출"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-09T06:02:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "국내 바이오기업들의 혈액암 치료제 개발 성과가 세계 최대 혈액학술대회에서 공개된다. 국내에서 허가받은 CAR-T 치료제의 장기 생존 자료가 발표되는가 하면, 기존 세포치료제와 다른 방식으로 개발한 후보물질과 해외에 기술수출한 항체약물접합체(ADC)의 임상 성과도 소개된다. 오는 12일부터 15일까지 미국",
+        "복사하기 사진=AI 생성 이미지 국내 바이오기업들의 혈액암 치료제 개발 성과가 세계 최대 혈액학술대회에서 공개된다.",
+        "국내에서 허가받은 CAR-T 치료제의 장기 생존 자료가 발표되는가 하면, 기존 세포치료제와 다른 방식으로 개발한 후보물질과 해외에 기술수출한 항체약물접합체(ADC)의 임상 성과도 소개된다."
+      ],
+      "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423690"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423690"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423690_332055_1857.jpg",
+      "score": 56,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "림프종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [
+          "ADC",
+          "CAR-T"
+        ],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": "2",
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 80,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가",
+          "임상결과"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": 4,
@@ -492,7 +621,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": 2,
@@ -558,7 +687,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": 2,
@@ -622,7 +751,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": 5,
@@ -687,7 +816,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -753,7 +882,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": 2,
@@ -819,7 +948,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -883,7 +1012,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": 4,
@@ -949,7 +1078,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -1018,7 +1147,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": 2,
@@ -1082,7 +1211,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -1146,7 +1275,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -1210,7 +1339,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": 3,
@@ -1272,7 +1401,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -1335,7 +1464,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -1400,7 +1529,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -1462,7 +1591,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -1529,7 +1658,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -1590,7 +1719,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -1652,7 +1781,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -1716,7 +1845,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -1778,7 +1907,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -1840,7 +1969,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -1901,7 +2030,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -1967,7 +2096,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -2030,7 +2159,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -2094,7 +2223,68 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
+    },
+    {
+      "rank": null,
+      "canonical_issue": "간암 면역항암제 치료 급여 장벽 하나 걷혔다...병용·순차치료는 과제 - 의학신문",
+      "title": "간암 면역항암제 치료 급여 장벽 하나 걷혔다...병용·순차치료는 과제",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-09T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 간암 환자의 전신 항암치료 접근성을 제한해 온 건강보험 급여 장벽 중 하나가 해소될 전망이다. 그동안 모호했던 ‘수술 또는 국소",
+        "[의학신문·일간보사=이재원 기자] 간암 환자의 전신 항암치료 접근성을 제한해 온 건강보험 급여 장벽 중 하나가 해소될 전망이다.",
+        "그동안 모호했던 ‘수술 또는 국소치료 불가능’에 대한 판단기준이 구체화되면서 면역항암제 등 전신 항암치료로의 적기 전환을 뒷받침할 제도적 근거가 마련됐다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3018406"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018406"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3018406_419206_02.jpg",
+      "score": 31,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "간암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 36,
+        "patient_relevance_labels": [
+          "급여·접근성"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -2156,7 +2346,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -2222,7 +2412,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": 4,
@@ -2286,7 +2476,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -2350,7 +2540,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -2412,7 +2602,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -2473,7 +2663,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -2532,7 +2722,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -2593,7 +2783,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -2656,7 +2846,68 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
+    },
+    {
+      "rank": null,
+      "canonical_issue": "[초점] 두 명이 판독하던 유방암 검진…AI가 한 명의 몫 해낼까 - 메디파나뉴스",
+      "title": "[초점] 두 명이 판독하던 유방암 검진…AI가 한 명의 몫 해낼까",
+      "category": [
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-08T10:37:24+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "의료 인공지능(AI)이 의료진보다 질환을 더 정확하게 찾아낼 수 있는지를 놓고 벌어졌던 기술 경쟁이 의료서비스의 제공 방식 자체를 바꾸는 문제로 확장되고 있다. 우수한 진단 성능을 입증하는 데서 나아가 제한된 의료인력과 재원으로 얼마나 많은 환자에게 양질의 의료서비스를 제공할 수 있느냐가 의료 AI의 새",
+        "복사하기 AI 생성 이미지 의료 인공지능(AI)이 의료진보다",
+        "질환을 더 정확하게 찾아낼 수 있는지를 놓고 벌어졌던 기술 경쟁이 의료서비스의 제공 방식 자체를 바꾸는 문제로 확장되고 있다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423625"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423625"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423625_331973_3552.jpg",
+      "score": 15,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "유방암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "환자 부담이나 지원제도와 관련된 정보입니다. 대상 조건을 공식 안내에서 확인해야 합니다.",
+        "patient_relevance_score": 26,
+        "patient_relevance_labels": [
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -2717,8 +2968,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -2777,7 +3028,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -2836,7 +3087,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -2895,7 +3146,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -2953,8 +3204,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -3013,7 +3264,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -3072,7 +3323,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -3131,7 +3382,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -3193,7 +3444,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -3254,7 +3505,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -3313,7 +3564,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -3372,7 +3623,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -3429,7 +3680,69 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
+    },
+    {
+      "rank": null,
+      "canonical_issue": "루닛, 북미 검진 판로 확대…'스코프' 동반진단 개발 - 메디파나뉴스",
+      "title": "루닛, 북미 검진 판로 확대…'스코프' 동반진단 개발",
+      "category": [
+        "인수",
+        "투자",
+        "공급",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-08T11:43:27+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "루닛이 볼파라 인수로 확보한 북미 의료기관 판매망을 활용해 유방암 판독 보조 AI '루닛 인사이트' 공급을 확대하고 있다. 암 검진이 매출 성장을 뒷받침하는 가운데, 항암제 반응 예측 연구에 쓰이는 AI 병리 분석 솔루션 '루닛 스코프'는 제약사와의 연구 협력을 임상시험과 동반진단 개발로 넓히고 있다. ",
+        "AI 생성 이미지(ChatGPT) 루닛이 볼파라 인수로 확보한 북미 의료기관 판매망을 활용해 유방암 판독 보조 AI '루닛 인사이트' 공급을 확대하고 있다.",
+        "암 검진이 매출 성장을 뒷받침하는 가운데, 항암제 반응 예측 연구에 쓰이는 AI 병리 분석 솔루션 '루닛 스코프'는 제약사와의 연구 협력을 임상시험과 동반진단 개발로 넓히고 있다."
+      ],
+      "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423632"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423632"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423632_331982_1836.png",
+      "score": 39,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "유방암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "치료와 직접 관련된 정보인지 기사 원문과 공식 자료를 함께 확인해 주세요.",
+        "patient_relevance_score": 0,
+        "patient_relevance_labels": [],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -3488,7 +3801,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -3547,8 +3860,8 @@
         "patient_relevance_labels": [],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -3604,8 +3917,8 @@
         "patient_relevance_labels": [],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -3663,7 +3976,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -3722,7 +4035,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -3781,7 +4094,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     }
   ]
 }

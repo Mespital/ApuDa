@@ -1,8 +1,58 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-08T09:04:51.460242+09:00",
+  "generated_at": "2026-12-09T09:04:54.590429+09:00",
   "window_days": 30,
   "items": [
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "행정예고",
+      "category": "허가·심사",
+      "title": "「생물학적제제 등의 품목허가ㆍ심사 규정」 일부개정고시(안) 행정예고(공고 제2026-589호. 2026.12.8)",
+      "published_at": "2026-12-08T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44341&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&Data_stts_gubun=C9999&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_209/down.do?brd_id=data0009&seq=44341&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_209/down.do?brd_id=data0009&seq=44341&data_tp=A&file_seq=2"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_209/down.do?brd_id=data0009&seq=44341&data_tp=A&file_seq=3"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_209/list.do?Data_stts_gubun=C9999"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "공급",
+      "title": "「희소긴급도입 필요 의료기기 공급 등에 관한 규정」 일부개정고시",
+      "published_at": "2026-12-08T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15212&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15212&data_tp=A&file_seq=3"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15212&data_tp=A&file_seq=4"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15212&data_tp=A&file_seq=5"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15212&data_tp=A&file_seq=6"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
     {
       "agency": "식품의약품안전처",
       "document_type": "제개정고시",
