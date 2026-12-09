@@ -2066,11 +2066,11 @@ function careScopedReply(raw){
   function result(type,body,entries,red){
     return [{c:red?'red':'',h:'<div data-apuda-care-route="'+type+'" lang="'+(en?'en':'ko')+'">'+body+(entries?list(entries):'')+'</div>'}];
   }
-  var units=s.replace(/없(?:지만|는데|고)/g,"없어요.").replace(/아니지만/g,"아니에요.").replace(/있지만/g,"있어요.").split(/[,.!?;。！？；\r\n]+|(?:그런데|하지만|그러나|그리고)\s*|\b(?:but|however)\b/);
+  var units=s.replace(/(궁금한데|괜찮았는데)(?=\s*(?:[가-힣]{1,10}(?:이|가|은|는)\s+)?(?:지금|현재|방금|갑자기))/g,"$1. ").replace(/없(?:지만|는데|고)/g,"없어요.").replace(/아니지만/g,"아니에요.").replace(/있지만/g,"있어요.").split(/(?<!\d)\.|\.(?!\d)|[,!?;。！？；\r\n]+|(?:그런데|하지만|그러나|그리고)\s*|\b(?:but|however)\b/);
   // Keep negated, historical, and purely educational parts separate from
   // affirmative reports in other parts of the same message.
   function reference(unit){
-    return /(?:뜻|의미|교육\s*자료|예시|정의|조기\s*증상.{0,10}(?:무엇|뭐예요|알려)|what (?:is|are|does)|meaning of|for a lesson)/.test(unit);
+    return /(?:뜻|의미|교육\s*자료|예시|정의|(?:하는|되는|오는)\s*경우가\s*있(?:나요|어요)|조기\s*증상.{0,10}(?:무엇|뭐예요|알려)|what (?:is|are|does)|meaning of|for a lesson)/.test(unit);
   }
   function historical(unit){
     return /작년|지난\s*(?:달|해|주)|예전에|어제.{0,10}(?:있었|했었)|last (?:year|month|week)|used to|no longer/.test(unit)&&
@@ -2081,15 +2081,30 @@ function careScopedReply(raw){
     var matches=unit.matchAll(new RegExp(pattern.source,pattern.flags.replace(/g/g,"")+"g"));
     return Array.from(matches).some(function(found){
       var rest=unit.slice(found.index+found[0].length);
-      return !/^\s*(?:(?:는|었다는)\s*(?:건|것은)|(?:증상|상태|일|적)\s*)?(?:이|가|은|는|도)?\s*(?:없(?:어요|습니다|음|고|다|었)|아니(?:에요|예요|라고)|없$|지\s*않)/.test(rest);
+      return !/^\s*(?:(?:다는|는|었다는)\s*(?:건|것은|(?:얘기|이야기|말)(?:는|은)?)|(?:는\s*)?(?:증상|상태|일|적)\s*)?(?:이|가|은|는|도)?\s*(?:없(?:어요|습니다|음|고|다|었)|아니(?:에요|예요|라고)|없$|지\s*않)/.test(rest);
     });
   }
   var urgentKo=/(?:숨(?:을)?\s*(?:도저히\s*)?못\s*쉬|숨(?:을)?\s*쉴\s*수\s*없|숨(?:을)?\s*쉬기\s*(?:너무\s*|몹시\s*)?힘들.{0,16}(?:말(?:을)?\s*잇|말을?\s*못)|얼굴.{0,7}한쪽.{0,7}(?:처져|처졌|내려갔)|한쪽.{0,12}(?:마비|힘이\s*빠지|힘이\s*빠졌)|갑자기.{0,15}말이\s*어눌|가슴.{0,10}쥐어짜.{0,20}식은땀|식은땀.{0,18}가슴.{0,10}쥐어짜|의식이\s*(?:흐리|흐려|없)|쓰러졌|심하게\s*출혈.{0,14}멎지\s*않|경련을\s*(?:해요|합니다|하고\s*있))/;
   // Care-only reports, checked by clause so past/educational wording is distinct.
-  var currentEmergencyKo=/(?:갑자기.{0,12}말(?:을)?\s*(?:전혀\s*)?못\s*(?:해|하|했)|깨워도\s*(?:전혀\s*)?반응(?:이)?\s*(?:없어요|없습니다|없어|없다)|숨(?:이|을)?\s*안\s*쉬어(?:져요|집니다|져|진다)|가슴(?:이)?\s*아프고\s*숨(?:이)?\s*차(?:요|고|다|서)|숨(?:이)?\s*차고\s*가슴(?:이)?\s*아파(?:요|서)?)/;
+  var currentEmergencyKo=/(?:갑자기.{0,12}말(?:을)?\s*(?:전혀\s*)?못\s*(?:해|하|했)|깨워도\s*(?:전혀\s*)?반응(?:이)?\s*(?:없어요|없습니다|없네요|없어|없다)|숨(?:이|을)?\s*안\s*쉬어(?:져요|집니다|져|진다)|가슴(?:이)?\s*아프고\s*숨(?:이)?\s*차(?:요|고|다|서)|숨(?:이)?\s*차고\s*가슴(?:이)?\s*아파(?:요|서)?)/;
   function newlyReportedEmergency(u){
     if(/어제|그제|지난|예전|그때|아까|이미|지금은\s*괜찮|지금은\s*없|(?:라고|라며).{0,12}(?:적은?\s*없|아니라고)|말을\s*못할\s*때|어떻게\s*하(?:나요|죠)|대처\s*방법/.test(u)&&!/(?:지금|현재|방금)(?!은\s*(?:괜찮|없)).{0,8}(?:갑자기|가슴|숨|깨워도|말을)/.test(u))return false;
-    return reported(u,currentEmergencyKo);
+    var severeChestNow=/(?:갑자기|지금|방금|현재).{0,16}(?:(?:심한\s*)?가슴\s*(?:에|이|을)?\s*(?:꽉|심하게)\s*(?:조(?:여요|이네요|입니다|인다)|쥐어짜(?:는\s*(?:듯이|것처럼)\s*아파요|는\s*(?:듯이|것처럼)\s*아픕니다))|심한\s*가슴\s*압박감(?:을|이)?\s*(?:느껴요|느껴집니다|있어요|생겼어요))/;
+    return reported(u,currentEmergencyKo)||reported(u,severeChestNow);
+  }
+  // Clearly reported, newly occurring focal signs can need emergency care
+  // even if the user reports that they resolved. This does not diagnose TIA.
+  var recentStrokeSign=/(?:갑자기|갑작스럽게).{0,20}(?:말(?:이|을)?\s*(?:전혀\s*)?(?:어눌(?:해졌|했|해졌었)|못\s*했)|한쪽\s*(?:팔|다리)(?:에|이|가)?\s*(?:힘이\s*빠졌|마비됐)|얼굴\s*한쪽(?:이)?\s*(?:처졌|내려갔))/;
+  var recentlyResolvedStroke=units.some(function(u,i){
+    if(!/(?:아까|방금|조금\s*전|몇\s*분\s*전|오늘|(?:한|두|\d+)\s*시간\s*전)/.test(u)||
+       /작년|지난\s*(?:달|해|주)|예전에|가정|그런\s*적|진료받|검사받/.test(u))return false;
+    if(!reported(u,recentStrokeSign))return false;
+    var next=units[i+1]||'';
+    return /(?:지금은\s*(?:괜찮|나아|정상)|돌아왔|다시\s*(?:말해|움직여)|좋아졌|풀렸)/.test(u+' '+next)&&
+      !reference(next)&&!/(?:괜찮아지면|돌아오면|좋아지면)/.test(u+' '+next);
+  });
+  if(recentlyResolvedStroke){
+    return result('emergency','<b>갑작스러운 말·움직임 이상이 사라졌더라도 즉시 응급 진료가 필요할 수 있어요. 챗봇 답변을 기다리지 말고 현지 응급전화로 연락하세요.</b><p>한국에서는 119입니다. 증상이 시작된 시각을 알고 있다면 알리세요.</p>',[['tel:119','한국에서 119 전화'],['https://health.kdca.go.kr/healthinfo/biz/health/ccvdInfo/ccvcdInfo/cbvcacdInfoMain.do','질병관리청 뇌졸중 응급 안내']],true);
   }
   var explicitUnits=units.filter(function(u){
     return !reference(u)&&!historical(u)&&!/못\s*쉬(?:는|겠다는)\s*(?:건|것은)\s*아니|숨을?\s*못\s*쉰\s*적(?:이|은)?\s*없/.test(u);
@@ -2104,9 +2119,9 @@ function careScopedReply(raw){
   }
   var activeTreatment=units.some(function(u){return !historical(u)&&!reference(u)&&
     /(?:항암(?:제|치료)?|화학\s*요법|암\s*치료)\s*(?:를?\s*)?(?:중(?:이|인|에|인데)?|받고\s*있|받는\s*중)|\b(?:on|receiving|during)\s+(?:chemotherapy|chemo)\b/.test(u)&&
-    !/(?:치료\s*중이?\s*아니|받고\s*있지\s*않|\bnot (?:on|receiving)\b)/.test(u);
+    !/(?:(?:항암(?:제|치료)?|화학\s*요법|암\s*치료)\s*중(?:이|은|도)?\s*아니|중인\s*(?:사람|환자|분)(?:에|이|가|은|는)?\s*(?:대한\s*)?(?:자료|정보|뜻)|받고\s*있지\s*않|\bnot (?:on|receiving)\b)/.test(u);
   });
-  var symptoms=units.some(function(u){return reported(u,/(?:발열|열이\s*(?:나|있)|열\s*나요|(?:3[8-9]|4[0-2])(?:\.\d+)?\s*(?:도|℃)|오한|몸이\s*떨|감기|기침|목이?\s*아파|인후통|설사|구토|\b(?:fever|chills|sore throat|cough)\b)/);});
+  var symptoms=units.some(function(u){return reported(u,/(?:발열|열이\s*(?:나|있)|열\s*나요|(?:3[8-9]|4[0-2])(?:\.\d+)?\s*(?:도|℃|°\s*c)|오한|몸이\s*떨|감기|기침|목이?\s*아파|인후통|설사|구토|\b(?:fever|chills|sore throat|cough)\b)/);});
   var shot=/(?:예방\s*접종|백신|접종|vaccin(?:e|ation)|immunization)/.test(s);
   if(activeTreatment&&symptoms){
     return result('treatment-contact',en?'<b>Contact your cancer treatment team now.</b><p>Do not wait for a chatbot to determine the cause.</p>':'<b>지금 담당 암 치료팀에 연락하세요.</b><p>치료 중 새로 생긴 증상은 길잡이가 원인을 판단할 수 없어요. 치료팀이 알려준 연락 지침을 따르세요.</p>',
