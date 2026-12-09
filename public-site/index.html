@@ -626,6 +626,26 @@
 <link rel="stylesheet" href="/assets/apuda-ui.css?v=20261019"><script src="/assets/apuda-ui.js?v=20261031"></script>
 <link rel="stylesheet" href="/assets/apuda-video-dialog.css?v=20261206-official-videos">
 <link rel="stylesheet" href="/assets/apuda-book-choice.css?v=20261205-fold">
+<style id="apuda-phone-footer-clearance">
+  /* Keep the footer below the artwork and above the bottom shortcuts on phones. */
+  @media (max-width:599px){
+    :root{
+      --phone-home-top:calc(64px + env(safe-area-inset-top));
+      --phone-home-bottom:calc(155px + env(safe-area-inset-bottom));
+    }
+    body:not(.open) #stage{padding:var(--phone-home-top) 0 var(--phone-home-bottom)}
+    body:not(.open) #frame{
+      width:min(100vw,calc((100svh - var(--phone-home-top) - var(--phone-home-bottom))*775/941));
+      width:min(100vw,calc((100dvh - var(--phone-home-top) - var(--phone-home-bottom))*775/941));
+      max-height:none;
+    }
+    #siteFooter{
+      width:min(410px,calc(100% - 28px));
+      bottom:calc(69px + env(safe-area-inset-bottom));
+    }
+    #siteFooter .footer-legal{word-break:keep-all}
+  }
+</style>
 <style id="apuda-fold-layout">
   /* Fill the middle-width gap between the phone and full desktop layouts. */
   @media (min-width:861px) and (max-width:1099px){
@@ -935,7 +955,7 @@
 <script src="/assets/apuda-cancer-videos.js?v=20261207-video290"></script>
 <script src="/assets/apuda-video-dialog.js?v=20261207-video290"></script>
 <script src="/assets/apuda-book-choice.js?v=20261206-focus"></script>
-<script src="/assets/apuda-building-monitors.js?v=20261204-floor1"></script>
+<script src="/assets/apuda-building-monitors.js?v=20261209-no-floor1-badge"></script>
 <script src="/assets/apuda-building-life.js?v=20261018-patient-1"></script>
 <script src="/assets/apuda-floor-transition.js?v=20261019"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

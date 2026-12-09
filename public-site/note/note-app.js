@@ -984,6 +984,7 @@ function focusSummaryTarget(target){
   var top=$('.top')?$('.top').getBoundingClientRect().bottom:60;
   window.scrollTo(0,Math.max(0,scrollY+target.getBoundingClientRect().top-top-12));
 }
+var openVisitQuestionFromGuide;
 (function(){
   var form=$('#note-visit-question-form'),open=$('#note-visit-question-open'),close=$('#note-visit-question-close');
   var field=$('#note-visit-question-text'),error=$('#note-visit-question-error'),priority=$('#note-visit-question-priority');
@@ -1019,10 +1020,17 @@ function focusSummaryTarget(target){
     form.hidden=true;open.setAttribute('aria-expanded','false');
     if(restoreFocus){var row=editing&&rowFor(editing.id);var button=row&&row.querySelector(mode==='answer'?'[data-summary-answer-edit]':'[data-summary-question-edit]');(button||open).focus()}
   }
-  function reveal(){
-    form.hidden=false;open.setAttribute('aria-expanded','true');field.focus();
-    field.scrollIntoView({block:'nearest'});
+  function reveal(fromGuide){
+    form.hidden=false;open.setAttribute('aria-expanded','true');
+    if(fromGuide && !window.matchMedia('(pointer: fine)').matches){
+      // Announce the field label without forcing the touch keyboard open.
+      label.tabIndex=-1;label.focus({preventScroll:true});
+      label.scrollIntoView({block:'start'});
+    }else{
+      field.focus();field.scrollIntoView({block:'nearest'});
+    }
   }
+  openVisitQuestionFromGuide=function(){reveal(true)};
   function changed(){
     if(mode==='answer')return field.value.trim()!==editing.answer;
     return field.value.trim()!==(editing?editing.question:'')||priority.checked!==!!(editing&&editing.priority==='high');
@@ -1396,6 +1404,10 @@ function greet(){
   try{var item=JSON.parse(sessionStorage.getItem('apuda_note_handoff_v1')||'null');sessionStorage.removeItem('apuda_note_handoff_v1');if(item&&typeof item.text==='string'&&Date.now()-item.at>=0&&Date.now()-item.at<600000){tab('today');prefill(item.text);toast('내용을 확인한 뒤 보내기를 눌러 주세요.');}}catch(ignore){}
   if(q.get('paste')==='1'){tab('today');toast('복사한 내용을 입력창에 붙여넣고 확인해 주세요.');}
   if(location.hash==='#sos')openSheet('sos');
+  if(location.hash==='#write-visit-question'&&!location.search){
+    tab('summary');
+    openVisitQuestionFromGuide();
+  }
   setTimeout(function(){if($('#v-today').classList.contains('on'))window.scrollTo(0,document.body.scrollHeight)},60);
 })();
 if('serviceWorker' in navigator){
