@@ -7,7 +7,7 @@
     "code": "7010087",
     "homepage": "https://seocho.sen.hs.kr/"
   },
-  "checked_at": "2026-12-08T17:55:41.922604+00:00",
+  "checked_at": "2026-12-09T03:31:24.312459+00:00",
   "keyed": true,
   "school_year": 2026,
   "grade": 1,
@@ -202,17 +202,17 @@
         "배추겉절이",
         "제주감귤주스"
       ],
-      "kcal": "1086.3 Kcal",
+      "kcal": "947.6 Kcal",
       "ntr": {
-        "carb": 152.1,
-        "protein": 38.9,
-        "fat": 35.1,
-        "vitA": 58.7,
-        "thiamin": 0.7,
-        "ribo": 0.5,
-        "vitC": 37.4,
-        "ca": 78.5,
-        "fe": 2.6
+        "carb": 146.6,
+        "protein": 37.7,
+        "fat": 22.5,
+        "vitA": 41.1,
+        "thiamin": 0.6,
+        "ribo": 0.4,
+        "vitC": 37.1,
+        "ca": 61.5,
+        "fe": 2.3
       }
     },
     {
@@ -226,17 +226,17 @@
         "취나물볶음",
         "깍두기"
       ],
-      "kcal": "750.1 Kcal",
+      "kcal": "781.1 Kcal",
       "ntr": {
-        "carb": 85.5,
-        "protein": 55.7,
-        "fat": 17.9,
-        "vitA": 193.0,
-        "thiamin": 0.8,
-        "ribo": 0.7,
-        "vitC": 9.7,
-        "ca": 178.3,
-        "fe": 4.6
+        "carb": 98.8,
+        "protein": 53.4,
+        "fat": 16.8,
+        "vitA": 158.9,
+        "thiamin": 0.7,
+        "ribo": 0.5,
+        "vitC": 7.4,
+        "ca": 144.2,
+        "fe": 4.0
       }
     },
     {
@@ -589,5 +589,5 @@
     "NEIS": "true",
     "DATA": "false"
   },
-  "last_success_at": "2026-12-08T17:55:41.922604+00:00"
+  "last_success_at": "2026-12-09T03:31:24.312459+00:00"
 }

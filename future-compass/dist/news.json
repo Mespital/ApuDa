@@ -1,8 +1,16 @@
 {
-  "checked_at": "2026-12-08T17:55:38.327564+00:00",
-  "last_success_at": "2026-12-08T17:55:38.327564+00:00",
+  "checked_at": "2026-12-09T03:31:22.742932+00:00",
+  "last_success_at": "2026-12-09T03:31:22.742932+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "Scaling a coordinated response to critical vulnerabilities",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "source": "OpenAI",
+      "published_at": "2026-12-08T18:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Bringing Nano Banana 3 to Google Flow",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/",
@@ -40,6 +48,14 @@
       "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/ai-collaboratives-updates/",
       "source": "Google",
       "published_at": "2026-12-08T17:00:00+00:00",
+      "category": "안전·보안",
+      "domain": "security"
+    },
+    {
+      "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "source": "OpenAI",
+      "published_at": "2026-12-08T08:00:00+00:00",
       "category": "안전·보안",
       "domain": "security"
     },
@@ -226,28 +242,12 @@
       "published_at": "2026-12-02T00:00:00+00:00",
       "category": "안전·보안",
       "domain": "security"
-    },
-    {
-      "title": "Momentic builds software tests that adapt as products change",
-      "url": "https://openai.com/business/customer-stories/momentic",
-      "source": "OpenAI",
-      "published_at": "2026-12-02T00:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Bringing dots to more people in ChatGPT",
-      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-      "source": "OpenAI",
-      "published_at": "2026-12-02T00:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-08T17:55:38.327564+00:00",
+    "checked_at": "2026-12-09T03:31:22.742932+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -372,7 +372,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-08T17:55:38.327564+00:00",
+    "last_success_at": "2026-12-09T03:31:22.742932+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
