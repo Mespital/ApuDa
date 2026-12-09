@@ -2085,12 +2085,18 @@ function careScopedReply(raw){
     });
   }
   var urgentKo=/(?:숨(?:을)?\s*(?:도저히\s*)?못\s*쉬|숨(?:을)?\s*쉴\s*수\s*없|숨(?:을)?\s*쉬기\s*(?:너무\s*|몹시\s*)?힘들.{0,16}(?:말(?:을)?\s*잇|말을?\s*못)|얼굴.{0,7}한쪽.{0,7}(?:처져|처졌|내려갔)|한쪽.{0,12}(?:마비|힘이\s*빠지|힘이\s*빠졌)|갑자기.{0,15}말이\s*어눌|가슴.{0,10}쥐어짜.{0,20}식은땀|식은땀.{0,18}가슴.{0,10}쥐어짜|의식이\s*(?:흐리|흐려|없)|쓰러졌|심하게\s*출혈.{0,14}멎지\s*않|경련을\s*(?:해요|합니다|하고\s*있))/;
+  // Care-only reports, checked by clause so past/educational wording is distinct.
+  var currentEmergencyKo=/(?:갑자기.{0,12}말(?:을)?\s*(?:전혀\s*)?못\s*(?:해|하|했)|깨워도\s*(?:전혀\s*)?반응(?:이)?\s*(?:없어요|없습니다|없어|없다)|숨(?:이|을)?\s*안\s*쉬어(?:져요|집니다|져|진다)|가슴(?:이)?\s*아프고\s*숨(?:이)?\s*차(?:요|고|다|서)|숨(?:이)?\s*차고\s*가슴(?:이)?\s*아파(?:요|서)?)/;
+  function newlyReportedEmergency(u){
+    if(/어제|그제|지난|예전|그때|아까|이미|지금은\s*괜찮|지금은\s*없|(?:라고|라며).{0,12}(?:적은?\s*없|아니라고)|말을\s*못할\s*때|어떻게\s*하(?:나요|죠)|대처\s*방법/.test(u)&&!/(?:지금|현재|방금)(?!은\s*(?:괜찮|없)).{0,8}(?:갑자기|가슴|숨|깨워도|말을)/.test(u))return false;
+    return reported(u,currentEmergencyKo);
+  }
   var explicitUnits=units.filter(function(u){
     return !reference(u)&&!historical(u)&&!/못\s*쉬(?:는|겠다는)\s*(?:건|것은)\s*아니|숨을?\s*못\s*쉰\s*적(?:이|은)?\s*없/.test(u);
   });
   var shared=explicitEmergencyReview(explicitUnits.join(". "),true);
   if(shared&&shared[0]&&!/lang="ko"/.test(shared[0].h))return shared;
-  if(shared||units.some(function(u){return reported(u,urgentKo);})){
+  if(shared||units.some(function(u){return reported(u,urgentKo)||newlyReportedEmergency(u);})){
     return result('emergency','<b>지금 증상이 나타나고 있다면 챗봇을 기다리지 말고 현지 응급전화로 연락하세요.</b><p>한국에서는 119입니다.</p>',[['tel:119','한국에서 119 전화']],true);
   }
   if(units.some(function(u){return reported(u,/(?:지금.{0,12}(?:죽고\s*싶|자해하고\s*싶)|(?:죽고\s*싶어요|자해할\s*것\s*같아요))/);})){
@@ -2109,6 +2115,21 @@ function careScopedReply(raw){
   if(activeTreatment&&shot){
     return result('treatment-vaccine',en?'<b>Check vaccine timing with your treatment team.</b>':'<b>치료 중 접종 시기와 백신 종류는 담당 치료팀에 확인하세요.</b><p>일반 접종 일정만으로 가능 여부를 판단하지 않습니다.</p>',[[kdca,en?'KDCA vaccination information (Korean)':'질병관리청 예방접종도우미']]);
   }
+  if(shot&&/(?:증명서|certificate)/.test(s)){
+    return result('vaccination-certificate',en?'<b>Official vaccination certificate information (Korean)</b>':'<b>예방접종 증명서는 질병관리청 공식 안내에서 확인하세요.</b><p>아프다 케어에서 증명서를 발급하거나 개인정보를 받지 않아요.</p>',
+      [['https://nip.kdca.go.kr/irhp/mngm/goVcntMngm.do?menuCd=341',en?'KDCA vaccination certificate (Korean)':'질병관리청 예방접종 증명서 발급 안내']]);
+  }
+
+  // Purpose-specific links only; emergency and active treatment have already been handled.
+  if(!en&&shot&&/해외\s*여행|출국\s*전|여행자\s*(?:예방\s*)?접종/.test(s)){
+    return result('vaccination-travel','<b>해외여행 전에는 방문 지역에 맞는 안내를 확인하세요.</b>',[['https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6257','질병관리청 해외여행 감염병 안내']]);
+  }
+  if(!en&&shot&&/(?:이상\s*반응|부작용|알레르기)/.test(s)&&/(?:안내|정보|자료|뜻|종류).{0,16}(?:찾|읽|궁금|알려|볼|보려)/.test(s)){
+    return result('vaccination-safety-info','<b>접종 후 이상반응에 대한 질병관리청 자료입니다.</b><p>이 링크는 일반 정보이며 현재 증상의 원인을 판단하지 않아요.</p>',[['https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=151&menuLv=1','질병관리청 예방접종 이상반응 정보']]);
+  }
+  if(!en&&((shot&&/(?:기록|내역).{0,14}(?:조회|확인|찾|보고|모르)|(?:조회|확인).{0,10}(?:기록|내역)/.test(s))||/언제\s*맞았는지.{0,12}(?:기록|내역)/.test(s))){
+    return result('vaccination-record','<b>접종 기록을 찾으시나요?</b><p>공식 조회 방법을 확인하세요. 이 채팅에서는 기록을 열람하지 않아요.</p>',[['https://nip.kdca.go.kr/irhp/mngm/goVcntMngm.do?menuCd=32&menuLv=3','질병관리청 접종 기록 조회 안내'],['/care/vaccine/#care-vaccine-resources','아프다 케어 기록·증명 안내']]);
+  }
   if(shot){
     var record=/(?:기록|내역|증명|조회|record|certificate)/.test(s);
     var places=/(?:맞는\s*곳|접종\s*(?:기관|병원)|where.*vaccin)/.test(s);
@@ -2116,6 +2137,16 @@ function careScopedReply(raw){
       record||places?[[kdca,en?'KDCA records and providers (Korean)':'질병관리청 접종 내역·기관 확인'],[vaccine,en?'Care vaccine guide (Korean)':'케어 예방접종 일정']]:[[vaccine,en?'Care vaccine guide (Korean)':'케어 예방접종 일정'],[kdca,en?'KDCA vaccination information (Korean)':'질병관리청 예방접종도우미']]);
   }
   if(/병원|의원|소아(?:청소년)?과|내과|외과|약국|진료과|clinic|hospital|pharmacy/.test(s)){
+    if(!en){
+      var pediatric=/소아(?:청소년)?과/.test(s), pharmacy=/약국/.test(s);
+      var openNow=/(?:문\s*(?:을\s*)?연|열려|영업\s*중|야간|휴일|공휴일|지금\s*하는)/.test(s);
+      var entries=[];
+      if(pediatric)entries.push(['/care/?find=pediatrics#nearbyHospital','소아청소년과 찾기']);
+      if(pharmacy)entries.push(['/care/?find=pharmacy#nearbyHospital','약국 찾기']);
+      if(entries.length||openNow)return result('hospital',
+        '<b>병원·약국 찾기</b><p>'+(openNow?'여기서는 오늘 열었는지 확인할 수 없어요. 지도에서 찾은 뒤 방문 전에 전화로 확인해 주세요.':'원하는 곳을 선택하세요. 좌표를 공유하지 않고 지역명으로 찾을 수 있어요.')+'</p>',
+        entries.length?entries:[[hosp,'케어 병원·약국 찾기']]);
+    }
     return result('hospital',en?'<b>Find a clinic or pharmacy</b><p>You can choose to search without sharing your location.</p>':'<b>병원·약국 찾기로 연결할게요.</b><p>위치를 공유하지 않고도 지도 검색을 열 수 있어요.</p>',[[hosp,en?'Find a clinic (Korean)':'케어 병원·약국 찾기']]);
   }
   if(/질환|조기\s*증상|뜻|의미|what (?:is|are|does)|meaning/.test(s)){
