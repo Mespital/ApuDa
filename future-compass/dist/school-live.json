@@ -1,8 +1,8 @@
 {
  "school": "서초고등학교",
- "updated": "2026-12-09T17:44:42.664Z",
+ "updated": "2026-12-10T07:28:01.674Z",
  "eval": {
-  "checked": "2026-12-09T17:44:43.883Z",
+  "checked": "2026-12-10T07:28:03.078Z",
   "fetched": "2026-12-07T14:55:01.973Z",
   "shl": "5c571812-c664-4495-be26-6b9fb997a233",
   "round": "(3차) 2026년 09월",
@@ -6953,7 +6953,7 @@
   "unreadable": []
  },
  "news": {
-  "checked": "2026-12-09T17:44:47.696Z",
+  "checked": "2026-12-10T07:28:06.297Z",
   "boards": [
    {
     "name": "공지사항",
@@ -6976,8 +6976,19 @@
   ]
  },
  "programs": {
-  "checked": "2026-12-09T17:44:58.040Z",
+  "checked": "2026-12-10T07:28:17.036Z",
   "items": [
+   {
+    "id": "P0691",
+    "center": "서초",
+    "status": "모집중",
+    "title": "[학부모] 자녀의 진학 포트폴리오 설계 〈2기〉 12월 과정",
+    "target": "초·중등 학부모",
+    "period": "2026-12-08 (13:00) ~ 2026-12-17 (15:00)",
+    "apply": "2026-11-25 (16:00) ~ 2026-12-10 (18:00)",
+    "applyEnd": "2026-12-10",
+    "url": "https://seochoedu.or.kr/user/prgrm/seocho/BD_selectPrgrm.do?q_prgrmId=P0691"
+   },
    {
     "id": "P0681",
     "center": "반포잠원",
@@ -7046,7 +7057,7 @@
   "office": "https://gnscedu.sen.go.kr/CMS/about/about03/index.html"
  },
  "exams": {
-  "checked": "2026-12-09T17:44:52.224Z",
+  "checked": "2026-12-10T07:28:10.779Z",
   "mid": {
    "scope": {
     "id": "27502687",

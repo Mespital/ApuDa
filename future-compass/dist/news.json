@@ -1,8 +1,40 @@
 {
-  "checked_at": "2026-12-09T17:44:21.409779+00:00",
-  "last_success_at": "2026-12-09T17:44:21.409779+00:00",
+  "checked_at": "2026-12-10T07:27:36.079744+00:00",
+  "last_success_at": "2026-12-10T07:27:36.079744+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "These organizations are applying AI to climate and nature solutions",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-planet-accelerator-demo-day-2026/",
+      "source": "Google",
+      "published_at": "2026-12-10T02:00:00+00:00",
+      "category": "과학·환경",
+      "domain": "energy"
+    },
+    {
+      "title": "Raising the bar on quality in Gemini Notebook",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/",
+      "source": "Google",
+      "published_at": "2026-12-09T23:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Try your Google AI Ultra plan in eligible coding agents",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "source": "Google",
+      "published_at": "2026-12-09T22:30:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "source": "OpenAI",
+      "published_at": "2026-12-09T18:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Partnering with scientists and clinicians to advance cancer research",
       "url": "https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/",
@@ -56,6 +88,14 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
       "source": "Google",
       "published_at": "2026-12-09T11:30:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "How much water and electricity does AI use?",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "source": "OpenAI",
+      "published_at": "2026-12-09T09:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
     },
@@ -202,52 +242,12 @@
       "published_at": "2026-12-03T17:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "3 Gemini holiday trends — and prompts to try",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
-      "source": "Google",
-      "published_at": "2026-12-03T14:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
-      "url": "https://openai.com/business/customer-stories/intuit",
-      "source": "OpenAI",
-      "published_at": "2026-12-03T14:00:00+00:00",
-      "category": "안전·보안",
-      "domain": "security"
-    },
-    {
-      "title": "Supporting the U.S. government's guidance on post-quantum cryptography",
-      "url": "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/",
-      "source": "Google",
-      "published_at": "2026-12-03T12:54:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "How we measure alignment",
-      "url": "https://openai.com/index/how-we-measure-alignment",
-      "source": "OpenAI",
-      "published_at": "2026-12-03T12:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Pillsbury is rethinking access to its collective legal knowledge",
-      "url": "https://openai.com/business/customer-stories/pillsbury",
-      "source": "OpenAI",
-      "published_at": "2026-12-03T08:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-09T17:44:21.409779+00:00",
+    "checked_at": "2026-12-10T07:27:36.079744+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -368,7 +368,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-09T17:44:21.409779+00:00",
+    "last_success_at": "2026-12-10T07:27:36.079744+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
