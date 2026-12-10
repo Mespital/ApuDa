@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import {chromium} from 'playwright';
+const origin=process.env.APUDA_TEST_ORIGIN || 'http://127.0.0.1:8765';
+const routes=['drugs','biomarkers','treatment-map'];
+const browser=await chromium.launch({headless:true});
+const results=[];
+const run=async(name,opts,test)=>{
+  const ctx=await browser.newContext(opts);
+  const p=await ctx.newPage(), errors=[];
+  p.on('pageerror',e=>errors.push(String(e)));
+  // Offline application smoke test: serve real repository assets, deny external
+  // requests. News and supply feeds are unavailable intentionally, not verified.
+  await p.route('**/*',r=>{
+    const u=new URL(r.request().url());
+    return u.origin!==origin || u.pathname.startsWith('/news/') || u.pathname==='/assets/apuda-bot.js' ? r.abort() : r.continue();
+  });
+  try {await test(p);assert.deepEqual(errors,[],'uncaught page errors');results.push({name,status:'PASS'});}
+  catch(e){results.push({name,status:'FAIL',error:String(e),pageErrors:errors});}
+  finally {await ctx.close();}
+};
+const goto=async(p,slug,query='')=>{const r=await p.goto(origin+'/library/'+slug+'/'+query,{waitUntil:'load'});assert.equal(r.status(),200);};
+try {
+  for(const width of [320,360,390,414,768,1440]) for(const slug of routes) for(const js of [false,true]){
+    await run(slug+':'+width+':js='+js,{viewport:{width,height:900},javaScriptEnabled:js},async p=>{
+      await goto(p,slug);
+      assert.equal(await p.locator('h1').count(),1);
+      assert.equal(await p.locator('#app').count(),1);
+      const initial=p.locator('#'+slug+'-initial-guide');
+      assert.equal(await initial.count(),js?0:1);
+      if(!js){assert.equal(await initial.locator('nav a').count(),5);assert.ok(await initial.isVisible());}
+      else if(slug==='treatment-map') assert.ok(await p.locator('#map .step').count()>0);
+      else assert.ok(await p.locator('#grid .card').count()>0);
+      assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://apuda.app/library/'+slug+'/');
+      const schema=JSON.parse(await p.locator('script[type="application/ld+json"]').textContent());
+      assert.equal(schema.url,'https://apuda.app/library/'+slug+'/');
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
+    });
+  }
+  await run('drug:ingredient/filter/detail/back/deep-link',{viewport:{width:390,height:900}},async p=>{
+    await goto(p,'drugs');
+    await p.locator('#q').fill('osimertinib');
+    assert.ok(await p.locator('#grid [data-id="osimertinib"]').isVisible());
+    await p.locator('#cchips [data-c="lung"]').click();
+    await p.locator('#grid [data-id="osimertinib"]').click();
+    assert.ok(await p.locator('#dview h2').isVisible());
+    assert.equal(new URL(p.url()).searchParams.get('id'),'osimertinib');
+    await p.locator('#dsupply').getByText('데이터 없음').waitFor();
+    await p.locator('#dclose').click();assert.ok(await p.locator('#q').isVisible());
+    await goto(p,'drugs','?id=nivolumab');assert.ok(await p.locator('#dview h2').isVisible());
+    await p.locator('#dsupply').getByText('데이터 없음').waitFor();
+  });
+  await run('biomarker:filter/detail/linked-drug/back',{viewport:{width:390,height:900}},async p=>{
+    await goto(p,'biomarkers');await p.locator('#cchips [data-c="lung"]').click();
+    await p.locator('#grid [data-id="EGFR"]').click();
+    assert.match(await p.locator('#dview h2').innerText(),/EGFR/);
+    assert.ok(await p.locator('#dview a[href*="/library/drugs/?id="]').count()>0);
+    await p.locator('#dclose').click();assert.ok(await p.locator('#grid').isVisible());
+  });
+  await run('map:select/alias/invalid-route',{viewport:{width:390,height:900}},async p=>{
+    await goto(p,'treatment-map','?cancer=lung');assert.equal(await p.locator('.ctab.on').getAttribute('data-c'),'lung');
+    await p.locator('.ctab[data-c="breast"]').click();assert.equal(new URL(p.url()).searchParams.get('cancer'),'breast');
+    await goto(p,'treatment-map','?cancer=pancreatic');assert.equal(await p.locator('.ctab.on').getAttribute('data-c'),'pancreas');
+    await goto(p,'treatment-map','?cancer=unknown');assert.ok(await p.locator('#map [role="status"]').isVisible());
+  });
+} finally {await browser.close();}
+const summary={scope:'real repository assets on local HTTP; external network, bot, news and supply not verified',total:results.length,passed:results.filter(x=>x.status==='PASS').length,failed:results.filter(x=>x.status==='FAIL').length,results};
+console.log(JSON.stringify(summary,null,2));
+await writeFile(process.env.APUDA_TEST_REPORT || 'onco-browser-report.json',JSON.stringify(summary,null,2));
+if(summary.failed)process.exitCode=1;
