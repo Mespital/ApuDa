@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-09T09:04:53.398595+09:00",
+  "generated_at": "2026-12-10T09:04:54.113299+09:00",
   "window": {
-    "start": "2026-11-09T09:00:00+09:00",
-    "end": "2026-12-09T09:00:00+09:00",
+    "start": "2026-11-10T09:00:00+09:00",
+    "end": "2026-12-10T09:00:00+09:00",
     "days": 30,
     "timezone": "Asia/Seoul"
   },
@@ -22,6 +22,140 @@
     "자궁경부암"
   ],
   "items": [
+    {
+      "rank": 5,
+      "canonical_issue": "췌장암 신약 '라손크' 월 5500만원 장벽...긴급도입·허가 전 급여 신청 촉구 - 의학신문",
+      "title": "췌장암 신약 '라손크' 월 5500만원 장벽...긴급도입·허가 전 급여 신청 촉구",
+      "category": [
+        "급여",
+        "허가"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-09T11:30:54+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 전이성 췌장암 환자의 생존기간을 기존 항암화학요법 대비 약 두 배 연장한 신약 라손크(성분명 다락손라십)가 등장했으나 국내 환자",
+        "[의학신문·일간보사=이재원 기자] 전이성 췌장암 환자의 생존기간을 기존 항암화학요법 대비 약 두 배 연장한 신약 라손크(성분명 다락손라십)가 등장했으나 국내 환자들은 미허가 상태와 한 달 5500만원에 달하는 약값으로 치료 접근에 어려움을 겪고 있다.",
+        "환자단체와 전문가들은 긴급도입의약품 지정을 통한 국내 공급 및 품목허가 전 건강보험 등재 추진을 비롯해 항암제 신속등재, 별도 고가 의약품 치료지원기금 조성 등 제도적 해법 마련을 촉구했다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3018485"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018485"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3018485_419286_2832.jpg",
+      "score": 68,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "췌장암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": "3",
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 124,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가",
+          "안전성",
+          "임상결과",
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
+    },
+    {
+      "rank": null,
+      "canonical_issue": "다발골수종 1차 치료 '다잘렉스'…급여가 가른 치료 선택 - 메디파나뉴스",
+      "title": "다발골수종 1차 치료 '다잘렉스'…급여가 가른 치료 선택",
+      "category": [
+        "급여",
+        "허가",
+        "투자"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-09T12:58:17+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "\"환자가 1년을 더 생존할 수 있다면 비용을 얼마나 투자해야하는지와 같은 문제를 어떻게 명확하게 정리할 수 있겠나. 그러나 경제성 측면에서 우리나라와 일본을 비교하면, 일본은 약제에 대한 허가 기준이 정해진 후에 해당 약제를 보험급여로 사용할 수 있고, 의사가 상당히 자유롭게 약제를 사용할 수 있다. 다",
+        "사진=메디파나뉴스 \"환자가 1년을 더 생존할 수 있다면 비용을 얼마나 투자해야하는지와 같은 문제를 어떻게 명확하게 정리할 수 있겠나.",
+        "그러나 경제성 측면에서 우리나라와 일본을 비교하면, 일본은 약제에 대한 허가 기준이 정해진 후에 해당 약제를 보험급여로 사용할 수 있고, 의사가 상당히 자유롭게 약제를 사용할 수 있다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423761"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423761"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423761_332144_3025.jpg",
+      "score": 67,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "다발골수종",
+          "골수종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": "3",
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 108,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가",
+          "안전성",
+          "임상결과",
+          "가이드라인"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
+    },
     {
       "rank": null,
       "canonical_issue": "한국GSK 다발골수종 치료제 브렌랩 - 의학신문",
@@ -89,8 +223,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -159,7 +293,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -224,7 +358,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -285,8 +419,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": 3,
@@ -353,7 +487,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -419,7 +553,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": 1,
@@ -488,7 +622,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": 3,
@@ -554,8 +688,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": 4,
@@ -621,7 +755,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": 2,
@@ -687,7 +821,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": 2,
@@ -751,7 +885,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": 5,
@@ -816,7 +950,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -882,7 +1016,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": 2,
@@ -948,7 +1082,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -1012,7 +1146,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": 4,
@@ -1078,7 +1212,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -1147,7 +1281,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": 2,
@@ -1211,7 +1345,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -1275,7 +1409,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -1339,7 +1473,71 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
+    },
+    {
+      "rank": null,
+      "canonical_issue": "신기술 의약품 허가 불확실성 줄인다… 평가원, 분야별 기준 마련 - 메디파나뉴스",
+      "title": "신기술 의약품 허가 불확실성 줄인다… 평가원, 분야별 기준 마련",
+      "category": [
+        "허가",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-09T11:59:29+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "식품의약품안전처 식품의약품안전평가원이 인공지능(AI) 활용 의약품 개발과 항체·약물 접합체(ADC) 비임상 평가 등을 포함한 의약품 개발 가이드라인 32건을 마련했다. 신기술 의약품의 평가 기준과 자료 제출 시 고려사항을 구체화해 개발·허가 과정의 불확실성을 낮추기 위한 취지다. 평가원은 9일 서울 강남",
+        "복사하기 홍정희 식품의약품안전평가원 의약품규격과장이 9일 서울 강남구 건설공제조합에서 열린 '의약품 신속개발 지원 가이드라인 개발 사업 성과공유 워크숍'에서 사업 성과를 발표하고 있다.",
+        "사진=이주예 기자 식품의약품안전처 식품의약품안전평가원이 인공지능(AI) 활용 의약품 개발과 항체·약물 접합체(ADC) 비임상 평가 등을 포함한 의약품 개발 가이드라인 32건을 마련했다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423759"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423759"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423759_332139_4624.jpg",
+      "score": 34,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [
+          "ADC"
+        ],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": null,
+        "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+        "patient_relevance_score": 60,
+        "patient_relevance_labels": [
+          "허가",
+          "가이드라인",
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": 3,
@@ -1401,7 +1599,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -1464,7 +1662,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -1529,7 +1727,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -1591,7 +1789,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -1658,7 +1856,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -1719,7 +1917,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -1781,7 +1979,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -1845,7 +2043,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -1907,7 +2105,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -1969,7 +2167,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -2030,7 +2228,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -2096,7 +2294,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -2159,7 +2357,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -2223,7 +2421,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -2283,8 +2481,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -2346,7 +2544,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -2411,8 +2609,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": 4,
@@ -2476,7 +2674,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -2540,7 +2738,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -2602,7 +2800,74 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
+    },
+    {
+      "rank": null,
+      "canonical_issue": "혈액암 새 격전장 'ASH 2026'…CAR-T·이중항체·유전자치료 - 메디파나뉴스",
+      "title": "혈액암 새 격전장 'ASH 2026'…CAR-T·이중항체·유전자치료",
+      "category": [
+        "3상",
+        "임상 3상",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-10T05:50:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "혈액암 치료제 개발 경쟁이 새로운 국면에 접어들고 있다. 환자의 면역세포를 활용해 암세포를 제거하는 CAR-T 치료제와 이중특이성 항체가 치료 영역을 넓혀가는 가운데, 환자의 체내에서 항암 단백질을 직접 생산하도록 하는 유전자치료제까지 등장하고 있다. 불과 수년 전만 해도 기존 치료에 실패한 환자에게 새",
+        "복사하기 AI 생성 이미지 혈액암 치료제 개발 경쟁이 새로운 국면에 접어들고 있다.",
+        "환자의 면역세포를 활용해 암세포를 제거하는 CAR-T 치료제와 이중특이성 항체가 치료 영역을 넓혀가는 가운데, 환자의 체내에서 항암 단백질을 직접 생산하도록 하는 유전자치료제까지 등장하고 있다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423688"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423688"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423688_332052_4816.jpg",
+      "score": 18,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "림프종",
+          "다발골수종",
+          "골수종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [
+          "CAR-T"
+        ],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": "3",
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "향후 치료 선택이나 표준치료 논의에 영향을 줄 수 있는 임상 결과입니다.",
+        "patient_relevance_score": 28,
+        "patient_relevance_labels": [
+          "임상결과"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -2663,7 +2928,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -2722,7 +2987,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -2783,7 +3048,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -2846,7 +3111,68 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
+    },
+    {
+      "rank": null,
+      "canonical_issue": "국가폐암검진 AI 판독보조 확대되나...개정 권고안에 ‘강한 권고’ - 의학신문",
+      "title": "국가폐암검진 AI 판독보조 확대되나...개정 권고안에 ‘강한 권고’",
+      "category": [
+        "ai"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-10T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 국가폐암검진에서 인공지능(AI) 판독보조 프로그램 활용이 확대될지 주목된다. 폐암검진 권고안 개정위원회가 검진의 효율성을 높이고",
+        "[의학신문·일간보사=이재원 기자] 국가폐암검진에서 인공지능(AI) 판독보조 프로그램 활용이 확대될지 주목된다.",
+        "폐암검진 권고안 개정위원회가 검진의 효율성을 높이고 체계적인 질 관리를 위해 AI 판독보조 프로그램을 활용할 것을 강하게 권고했다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3018531"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018531"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3018531_419333_325.jpg",
+      "score": 12,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "폐암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "치료 순서나 검사·선택 기준과 관련된 권고 변화입니다. 국내 허가·급여와는 별도로 확인해야 합니다.",
+        "patient_relevance_score": 26,
+        "patient_relevance_labels": [
+          "가이드라인"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -2907,7 +3233,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -2969,7 +3295,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -3028,7 +3354,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -3087,7 +3413,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -3146,7 +3472,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -3205,7 +3531,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -3264,7 +3590,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -3323,7 +3649,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -3381,8 +3707,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -3444,7 +3770,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -3505,7 +3831,65 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
+    },
+    {
+      "rank": null,
+      "canonical_issue": "동물약 GMP 강화…페니실린·항암제 작업소 벽으로 분리해야 - 약사공론",
+      "title": "동물약 GMP 강화…페니실린·항암제 작업소 벽으로 분리해야",
+      "category": [
+        "약국",
+        "ai"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-10T05:50:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "동물용의약품 제조시설의 교차오염 방지와 품질관리 강화를 위해 페니실린제제와 세팔로스포린제제, 성호르몬제제, 세포독성 항암제제 등의 작업소 분리 기준이 강화된다.",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=551107"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551107"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/551107_454876_2047.png",
+      "score": 5,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "치료와 직접 관련된 정보인지 기사 원문과 공식 자료를 함께 확인해 주세요.",
+        "patient_relevance_score": 8,
+        "patient_relevance_labels": [],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -3564,7 +3948,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -3623,7 +4007,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -3680,7 +4064,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "rank": null,
@@ -3742,7 +4126,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -3801,7 +4185,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -3861,7 +4245,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -3918,7 +4302,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -3976,7 +4360,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -4035,7 +4419,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -4094,7 +4478,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     }
   ]
 }
