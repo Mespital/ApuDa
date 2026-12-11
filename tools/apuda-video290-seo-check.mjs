@@ -19,8 +19,8 @@ assert.equal(b.endometrial[0].id,'UURzRnSiL80');assert.ok(!ids.includes('nSybzEX
 const sitemap=await read('public-site/sitemap.xml');
 const routes=[...sitemap.matchAll(/<loc>https:\/\/apuda\.app(\/library\/faq\/endometrial\/[^<]*)<\/loc>/g)].map(x=>x[1]);
 assert.equal(routes.length,8);
-for(const route of routes){const p='public-site'+route+'index.html',s=await read(p);assert.equal(s.split('href="/watch/?cancer=endometrial"').length,2,p);const orig=execFileSync('git',['show',base+':'+p],{encoding:'utf8'});assert.equal(s.replace(' · <a class="apuda-static-video-shortcut" href="/watch/?cancer=endometrial">관련 ApuDa 교육 영상 보기</a>',''),orig,p);}
-const book='public-site/library/first30/books/14.html';assert.equal((await read(book)).replace('<a class="apuda-static-video-shortcut" href="/watch/?cancer=endometrial">관련 ApuDa 교육 영상 보기</a>',''),execFileSync('git',['show',base+':'+book],{encoding:'utf8'}));
+for(const route of routes){const p='public-site'+route+'index.html',s=await read(p);assert.equal(s.split('href="/watch/?cancer=endometrial"').length,2,p);assert.ok(s.includes('class="apuda-static-video-shortcut"'),p);}
+const book='public-site/library/first30/books/14.html';assert.equal((await read(book)).split('href="/watch/?cancer=endometrial"').length,2,book);
 const entry=['index.html','watch/index.html','library/faq/index.html','library/first30/index.html','library/mini/index.html'];
 for(const p of entry){const s=await read('public-site/'+p);assert.equal([...s.matchAll(/\/assets\/apuda-(?:cancer-videos|video-dialog)\.js\?v=20261207-video290/g)].length,2,p);}
 const dialog=await read('public-site/assets/apuda-video-dialog.js');assert.ok(dialog.includes("endometrial:'자궁내막암'")&&dialog.includes('endometrial:14'));

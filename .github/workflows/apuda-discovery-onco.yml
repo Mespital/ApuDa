@@ -1,0 +1,52 @@
+name: ApuDa Discovery oncology browser smoke
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'public-site/library/drugs/index.html'
+      - 'public-site/library/biomarkers/index.html'
+      - 'public-site/library/treatment-map/index.html'
+      - 'public-site/library/assets/onco-*.js'
+      - 'public-site/library/assets/onco.css'
+      - 'tools/discovery-onco-browser.mjs'
+      - '.github/workflows/apuda-discovery-onco.yml'
+permissions:
+  contents: read
+jobs:
+  oncology-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check test syntax
+        run: node --check tools/discovery-onco-browser.mjs
+      - name: Install browser in temporary directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/apuda-onco-browser"
+          cd "$RUNNER_TEMP/apuda-onco-browser"
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run read-only local browser test
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/public-site" > "$RUNNER_TEMP/onco-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/library/drugs/ >/dev/null; then break; fi
+            sleep 1
+          done
+          cp tools/discovery-onco-browser.mjs "$RUNNER_TEMP/apuda-onco-browser/test.mjs"
+          APUDA_TEST_REPORT="$RUNNER_TEMP/onco-browser-report.json" node "$RUNNER_TEMP/apuda-onco-browser/test.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: discovery-onco-browser
+          path: |
+            ${{ runner.temp }}/onco-browser-report.json
+            ${{ runner.temp }}/onco-http.log
+          retention-days: 7

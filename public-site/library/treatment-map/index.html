@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#f6f9ff">
 <title>ApuDa 치료결정 지도</title>
 <link rel="canonical" href="https://apuda.app/library/treatment-map/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://apuda.app/library/treatment-map/#webpage","url":"https://apuda.app/library/treatment-map/","name":"ApuDa 치료결정 지도","description":"30개 암종별로 치료가 결정되는 순서를 환자 눈높이로 보여주는 ApuDa 치료결정 지도","inLanguage":"ko","isPartOf":{"@id":"https://apuda.app/#website"},"publisher":{"@id":"https://apuda.app/#organization"}}</script>
 <meta name="description" content="30개 암종별로 치료가 결정되는 순서를 환자 눈높이로 보여주는 ApuDa 치료결정 지도">
 <meta property="og:title" content="ApuDa 치료결정 지도">
 <meta property="og:description" content="30개 암종별로 치료가 결정되는 순서를 환자 눈높이로 보여주는 ApuDa 치료결정 지도">
@@ -77,13 +78,23 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #246b
 </head>
 <body data-page="map">
 <header class="top" id="top"></header>
-<main class="wrap"><a class="map-mobile-back" href="/#floor-2" aria-label="건물 2층 암 정보 서재로 돌아가기">‹ 2층 서재</a><div id="app"></div><div class="foot" id="foot"></div></main>
+<main class="wrap"><a class="map-mobile-back" href="/#floor-2" aria-label="건물 2층 암 정보 서재로 돌아가기">‹ 2층 서재</a><div id="app"><section class="hero" id="treatment-map-initial-guide" aria-labelledby="treatment-map-initial-title"><div>
+<span class="kicker">ApuDa TREATMENT DECISION MAP</span><h1 id="treatment-map-initial-title">왜 사람마다 치료가 다를까요?</h1>
+<p>30개 암종의 치료 결정 과정을 환자 눈높이에서 살펴보는 안내입니다. 암의 종류, 병기, 수술 가능성, 바이오마커 및 이전 치료가 어떻게 연결되는지 확인하고 진료실에서 물어볼 질문을 준비할 수 있습니다.</p>
+<p>ApuDa는 특정 치료나 약제를 선택하도록 결정하지 않습니다. 개인의 진단, 처방 및 치료 계획은 담당 의료진과 상의하세요.</p>
+<nav aria-label="관련 환자교육 자료"><ul>
+<li><a href="/library/drugs/">항암제 Drug Hub</a></li>
+<li><a href="/library/biomarkers/">바이오마커 검사 이해하기</a></li>
+<li><a href="/library/first30/">암 진단 첫 30일 안내서</a></li>
+<li><a href="/library/faq/">암종별 질문과 답변</a></li>
+<li><a href="/library/review/">자료 출처와 검토 범위</a></li>
+</ul></nav></div></section></div><div class="foot" id="foot"></div></main>
 <script src="/library/assets/onco-data.js"></script>
 <script src="/assets/apuda-emergency-30.js?v=20261108v3"></script>
 <script src="/library/assets/onco-data-30.js?v=20261108v3"></script>
 <script>/* 화면에는 성분명만 — 상품명은 검색어 매칭(match)에만 남김 */
 (window.APUDA_ONC&&APUDA_ONC.DRUGS||[]).forEach(function(d){d.brand=''});</script>
-<script src="/library/assets/onco-app.js?v=20261206-map"></script>
+<script src="/library/assets/onco-app.js?v=20261211-review-transparency"></script>
 <script src="/assets/apuda-bot.js" defer></script>
 <style>.apuda-legal{margin:0;padding:18px 18px 26px;text-align:center;font:13px/1.7 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#4f6475}.apuda-legal a{color:#24506e;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 2px}@media print{.apuda-legal{display:none}}</style><p class="apuda-legal">운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p>
 </body>

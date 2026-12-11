@@ -14,7 +14,8 @@ function setQS(obj,push){var p=qs();Object.keys(obj).forEach(function(k){obj[k]?
 function norm(s){return String(s||'').toLowerCase().replace(/\s+/g,'')}
 function typeBadge(t){var T=O.TYPES[t];return '<span class="type" style="background:'+T.color+'">'+esc(T.label)+'</span>'}
 function ctxC(){var c=qs().get('cancer');return C[c]?c:''}
-function draftBox(){return ''}
+function draftBox(){return '<p class="draft-note" role="note" data-review-status="pending"><strong>전문의 검토 대기 안내</strong><br>이 자료에는 암종별 전문의 검토를 기다리는 내용이 포함되어 있습니다. AI 자료 정리는 실제 임상 승인을 의미하지 않습니다. 치료 결정은 담당 의료진과 상의하세요. <a href="/library/review/">자료 출처·검토 범위</a></p>'}
+function hasDraftCancer(x){return Array.isArray(x.cancers)&&x.cancers.some(function(c){return C[c]&&C[c].draft===true})}
 function isNewOnly(x){return x.cancers.length&&x.cancers.every(function(c){return C[c]&&C[c].draft})}
 function byList(x,ctx,f){if(!x.by)return '';var ks=Object.keys(x.by).sort(function(a,b){return (a===ctx?-1:0)-(b===ctx?-1:0)});return '<div class="sec"><h4>암종별 쓰임</h4>'+ks.map(function(c){var e=x.by[c];return '<div class="bycan'+(c===ctx?' on':'')+'"><b>'+esc(C[c].name)+'</b><p>'+esc(e[f]||'')+'</p>'+(e.note?'<p class="bynote">'+esc(e.note)+'</p>':'')+(e.result&&f!=='result'?'<p class="bynote">결과 의미: '+esc(e.result)+'</p>':'')+'</div>'}).join('')+'</div>'}
 function cancerTags(list,link){return list.map(function(c){return link?'<a class="tag" href="/library/treatment-map/?cancer='+c+'">'+esc(C[c].name)+'</a>':'<span class="tag">'+esc(C[c].name)+'</span>'}).join('')}
@@ -116,7 +117,7 @@ function pageDrugs(){
   }
   $('#grid').onclick=function(e){var b=e.target.closest('.card');if(!b)return;setQS({id:b.dataset.id},true);route()};
   function detail(d){
-    var dv=$('#dview'), ctx=ctxC(), be=ctx&&d.by&&d.by[ctx], showDraft=(ctx&&C[ctx].draft)||isNewOnly(d);
+    var dv=$('#dview'), ctx=ctxC(), be=ctx&&d.by&&d.by[ctx], showDraft=(ctx&&C[ctx].draft)||hasDraftCancer(d);
     dv.innerHTML='<div class="detail"><div><section class="panel"><div class="d-head"><div>'+typeBadge(d.type)+'<h2>'+esc(d.ko)+'</h2><div class="en">'+esc(d.en)+''+'</div></div><button class="closebtn" id="dclose">← 목록으로</button></div>'+
      '<div class="sec"><h4>기전 <span class="ev">허가사항 요약</span></h4><p>'+esc(d.moa)+'</p><p style="color:var(--muted);font-size:12.5px;margin-top:4px">'+esc(O.TYPES[d.type].label)+' — '+esc(O.TYPES[d.type].desc)+'</p></div>'+
      '<div class="sec"><h4>관련 암종</h4><div class="tags">'+cancerTags(d.cancers,true)+'</div></div>'+
@@ -177,7 +178,7 @@ function pageMarkers(){
   }
   $('#grid').onclick=function(e){var b=e.target.closest('.card');if(!b)return;setQS({id:b.dataset.id},true);route()};
   function detail(m){
-    var ctx=ctxC(), be=ctx&&m.by&&m.by[ctx], showDraft=(ctx&&C[ctx].draft)||isNewOnly(m);
+    var ctx=ctxC(), be=ctx&&m.by&&m.by[ctx], showDraft=(ctx&&C[ctx].draft)||hasDraftCancer(m);
     var drugs=m.drugs.map(function(x){return DRUG[x]}).filter(Boolean);
     $('#dview').innerHTML='<div class="detail"><div><section class="panel"><div class="d-head"><div><span class="mk-kind '+m.kind+'">'+KIND[m.kind]+'</span><h2>'+esc(m.name)+'</h2><div class="en">'+esc(m.full)+'</div></div><button class="closebtn" id="dclose">← 목록으로</button></div>'+
       '<div class="sec"><h4>① 어떤 암에서 검사하나요?</h4><div class="tags">'+cancerTags(m.cancers,true)+'</div></div>'+
