@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'public-site/library/faq/index.html'
+      - 'public-site/library/first30/index.html'
       - 'public-site/library/drugs/index.html'
       - 'public-site/library/biomarkers/index.html'
       - 'public-site/library/treatment-map/index.html'
