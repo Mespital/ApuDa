@@ -1,0 +1,35 @@
+name: ApuDa Discovery catalog source audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/discovery-catalog-audit*.mjs'
+      - '.github/workflows/apuda-discovery-catalog-audit.yml'
+      - 'public-site/library/assets/onco-*.js'
+      - 'public-site/library/review/registry.json'
+      - 'public-site/sitemap.xml'
+permissions:
+  contents: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests
+        run: node --test tools/discovery-catalog-audit.test.mjs
+      - name: Read-only catalog evidence (findings are not approval)
+        run: node tools/discovery-catalog-audit.mjs . "$RUNNER_TEMP/discovery-catalog-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: discovery-catalog-audit
+          path: |
+            ${{ runner.temp }}/discovery-catalog-audit.json
+            ${{ runner.temp }}/discovery-catalog-audit.csv
+          retention-days: 7

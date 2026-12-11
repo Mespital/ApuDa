@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadCatalog,auditCatalog,toCsv} from './discovery-catalog-audit.mjs';
+const fixture=()=>({CANCERS:{lung:{draft:true}},TYPES:{target:{}},DRUGS:[{id:'d',ko:'약',en:'Drug',type:'target',cancers:['lung'],markers:['EGFR']}],MARKERS:[{id:'EGFR',cancers:['lung'],drugs:['d']}],MAPS:{lung:{steps:[{m:['EGFR']}]}}});
+const run=(o=fixture(),app='function draftBox(){return "notice"}')=>auditCatalog(o,app,{humanApproval:'pending'},'<loc>https://apuda.app/library/drugs/</loc>');
+test('clean references and fail-closed publication',()=>{const r=run();assert.equal(r.findings.length,0);assert.equal(r.independentPublicationAllowed,false);assert.equal(r.drugRows[0].clinicalApproval,'NOT_VERIFIED');});
+test('draft disclosure suppressed',()=>assert.ok(run(fixture(),"function draftBox(){return ''}").findings.some(x=>x.code==='DRAFT_DISCLOSURE_SUPPRESSED'&&x.level==='BLOCKER')));
+test('duplicate drug id',()=>{const o=fixture();o.DRUGS.push({...o.DRUGS[0]});assert.ok(run(o).findings.some(x=>x.code==='DUPLICATE_ID'));});
+test('same English name requires review',()=>{const o=fixture();o.DRUGS.push({...o.DRUGS[0],id:'other'});assert.ok(run(o).findings.some(x=>x.code==='SHARED_ENGLISH_NAME'));});
+test('dangling reference',()=>{const o=fixture();o.DRUGS[0].markers=['missing'];assert.ok(run(o).findings.some(x=>x.code==='UNRESOLVED_REFERENCE'));});
+test('missing map',()=>{const o=fixture();o.MAPS={};assert.ok(run(o).findings.some(x=>x.code==='MISSING_MAP'));});
+test('unknown drug type',()=>{const o=fixture();o.DRUGS[0].type='wrong';assert.ok(run(o).findings.some(x=>x.code==='UNKNOWN_TYPE'));});
+test('runtime data augmentation',()=>{const o=loadCatalog('window.APUDA_ONC={DRUGS:[]};','window.APUDA_ONC.DRUGS.push({id:"d"});');assert.equal(o.DRUGS[0].id,'d');});
+test('CSV quoting and formula defense',()=>{const o=fixture();o.DRUGS[0].ko='=1+1';o.DRUGS[0].en='a"b';const s=toCsv(run(o).drugRows);assert.ok(s.includes("\"'=1+1\""));assert.ok(s.includes('"a""b"'));});
+test('group patterns only candidate classification',()=>{const o=fixture();o.DRUGS[0].en='Drug/Other';assert.equal(run(o).counts.namePatternReview,1);});
