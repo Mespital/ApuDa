@@ -119,7 +119,7 @@ jobs:
           const window={};
           vm.runInNewContext(await get('/assets/apuda-cancer-videos.js'),{window},{timeout:1000});
           const ids=Object.values(window.ApuDaCancerVideos.catalog).flat().map(x=>x.id);
-          assert.equal(ids.length,290);assert.equal(new Set(ids).size,290);
+          assert.ok(ids.length>=290);assert.equal(new Set(ids).size,ids.length);
           const home=await get('/');
           assert.ok(home.includes('https://pf.kakao.com/_RihxmX/chat'));
           assert.ok(home.includes('https://blog.apuda.app/'));

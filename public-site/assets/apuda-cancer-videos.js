@@ -163,7 +163,6 @@
     lymphoma: [
       {"name": "림프종", "id": "UJe95LBjXgQ"},
       {"name": "림프종 아형 구분", "id": "C-U62IjZgXQ"},
-      {"name":"원발성 중추신경계 림프종(PCNSL) 통합편","id":"LgXX_4fRxLo","externalOnly":true},
       {"name": "림프종 투병 중이라면 꼭 알아야 할 3가지", "id": "nOk0qxWtaHM", "externalOnly": true},
       {"name":"림프종 아형 구분 1","id":"-c7CkacTCHI","externalOnly":true},
       {"name":"림프종DLBCL 치료의 결정 1","id":"wDpZvBLHm3Q","externalOnly":true},
@@ -188,7 +187,8 @@
       {"name":"열·야간발한·체중감소가 반복된다면?｜T세포 림프종","id":"RcHn43h-Ulo","externalOnly":true},
       {"name":"같은 림프종인데 치료가 완전히 다른 이유｜B세포 림프종","id":"IVTmLvbJsus","externalOnly":true},
       {"name":"목의 멍울이 안 아픈데 계속 커진다면?｜림프종이 보내는 신호","id":"5sadAN9d3mI","externalOnly":true},
-      {"name":"‘림프종’은 하나의 암이 아닙니다｜종류가 수십 개인 이유","id":"00TsVw4D1Mg","externalOnly":true}
+      {"name":"‘림프종’은 하나의 암이 아닙니다｜종류가 수십 개인 이유","id":"00TsVw4D1Mg","externalOnly":true},
+      {"name":"원발성 중추신경계 림프종(PCNSL) 통합편","id":"LgXX_4fRxLo","externalOnly":true}
     ],
     cervical: [
       {"name": "자궁경부암", "id": "gccIZhC4LW4"},
@@ -337,8 +337,8 @@
       {"name":"백혈구가 계속 높다면? 하나의 유전자 스위치가 만든 CML","id":"lQ-7ILNcoR4","externalOnly":true}
     ],
     hodgkin: [
-      {"name":"호지킨림프종(HL) 치료의 결정 통합편","id":"IpxtQ4UQ9ow","externalOnly":true},
-      {"name":"호지킨림프종(HL) 01편","id":"QeLf-36LHaA","short":true,"externalOnly":true}
+      {"name":"호지킨림프종(HL) 01편","id":"QeLf-36LHaA","short":true,"externalOnly":true},
+      {"name":"호지킨림프종(HL) 치료의 결정 통합편","id":"IpxtQ4UQ9ow","externalOnly":true}
     ],
     endometrial: [
       {"name":"폐경 후 피가 비쳤다면 그냥 넘기면 안 되는 이유｜자궁내막암","id":"UURzRnSiL80","externalOnly":true}
