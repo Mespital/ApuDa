@@ -49,7 +49,7 @@ a{color:var(--blue)}
 .res>button{display:flex;width:100%;gap:12px;align-items:flex-start;padding:16px;border:0;background:#fff;font:inherit;text-align:left;cursor:pointer;color:var(--navy)}
 .badge{flex:0 0 auto;padding:4px 9px;border-radius:999px;font-size:12.5px;font-weight:900;margin-top:2px}
 .b-ok{background:var(--okbg);color:var(--ok)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-no{background:var(--nobg);color:var(--no)}
-.res h4{margin:0;font-size:17px;letter-spacing:-.01em}.res .amt{margin-top:2px;font-size:15px;font-weight:800;color:var(--blue)}.res .why{margin-top:2px;font-size:14px;color:var(--muted)}
+.res .res-title{display:block;margin:0;font-weight:700;font-size:17px;letter-spacing:-.01em}.res .amt,.res .why{display:block}.res .amt{margin-top:2px;font-size:15px;font-weight:800;color:var(--blue)}.res .why{margin-top:2px;font-size:14px;color:var(--muted)}
 .res .body{display:none;padding:0 16px 16px;font-size:15px}.res.on .body{display:block}
 .res .body dl{display:grid;grid-template-columns:76px 1fr;gap:6px 10px;margin:0}.res .body dt{font-weight:900;color:var(--muted);font-size:13.5px}.res .body dd{margin:0}
 .res .body .tel{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;padding:10px 14px;border-radius:12px;background:#eef4ff;color:var(--blue);text-decoration:none;font-weight:900;min-height:44px}
@@ -66,7 +66,16 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:9px 8px
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b2746;color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;font-size:14.5px;opacity:0;transition:.2s;pointer-events:none;z-index:50}.toast.on{opacity:1}
 [hidden]{display:none!important}
 @media(max-width:560px){.tabs a.hide-m{display:none}.card{padding:16px}.sum b{font-size:21px}.bar .row{grid-template-columns:78px 1fr auto}}
-@media print{.top,.nav,.acts,.steps,#wizard,.calc,#tbl,#drg,#sw,#more,.toast{display:none!important}.res .body{display:block!important}body{background:#fff}.hero{background:none;color:var(--navy);padding:0}}
+#supportPublicPrint{display:none}
+@media print{
+ body{background:#fff}
+ body > :not(main),main > :not(#wizard):not(#supportPublicPrint),#wizard > :not(#result),#supportCopyTools,#supportEditStatus,.acts{display:none!important}
+ #wizard{display:none!important}
+ #supportPublicPrint{display:block!important}
+ body.support-print-private #wizard{display:block!important}
+ body.support-print-private #supportPublicPrint{display:none!important}
+ .res .body{display:block!important}
+}
 
 /* 2026-10-11 읽기·누르기 보강 */
 :root{--no:#5b6673}
@@ -88,10 +97,11 @@ th{font-size:14px}td small{font-size:13.5px}
 .need{margin:10px 0 0;text-align:center;font-size:14.5px;color:var(--muted)}
 a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid #9cc0ff;outline-offset:2px;border-radius:8px}
 [data-step]:focus,#result:focus{outline:none}
-#wizard,section[id],.card{scroll-margin-top:76px}
+#wizard,section[id],.card,#supportDocumentGuide,#supportFallbackGuide{scroll-margin-top:76px}
+.support-prep{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#f4f8fd}.support-prep h3{margin:0 0 8px}.support-prep details{border-top:1px solid var(--line)}.support-prep summary{min-height:44px;box-sizing:border-box;padding:12px 0;cursor:pointer;font-weight:700}.support-prep p,.support-prep li{overflow-wrap:anywhere}.support-prep ul{padding-inline-start:1.3em}.support-prep .acts{margin-top:12px}
 .support-consult-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:#eef5ff;border:1px solid #c5d7f0;color:#173e73;font-weight:800;text-decoration:none}
 .hero .support-consult-link{margin-top:12px}
-.support-consult-unknown{margin:8px 0 0}
+.support-consult-unknown{margin:8px 0 0}.support-pause-link{display:inline-flex;align-items:center;min-height:44px;scroll-margin-top:82px}#wizard a[href="#sw"]{scroll-margin-top:82px}
 #sw:focus-visible{outline:3px solid #9cc0ff;outline-offset:2px}
 @media(max-width:560px){.res>button{flex-direction:column;gap:8px}.res>button .badge{margin-top:0}.res .body dl{grid-template-columns:64px 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
@@ -109,55 +119,67 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 <a class="brand support-mobile-return" href="/#floor-3" aria-label="ApuDa 건물 3층으로 돌아가기">‹ 3층</a>
 <nav class="tabs" aria-label="바로가기"><a href="#wizard">지원 찾기</a><a href="#calc">계산기</a><a href="#orgs">단체 지원</a><a class="hide-m" href="#drg">입원비 방식</a><a class="hide-m" href="#tbl">기준표</a><a href="/#floor-3" class="hide-m" aria-label="ApuDa 건물 3층으로 돌아가기">3층으로</a></nav></header>
 <main class="wrap">
+  <section id="supportPublicPrint"><h1>ApuDa 암 치료비 지원 공통 안내</h1><p>개인 답변과 맞춤 결과는 포함하지 않았어요.</p><p>치료비와 준비 서류는 병원 의료사회복지팀에, 건강보험 관련 지원은 국민건강보험공단에 문의하세요.</p><p>치료비 지원: https://apuda.app/support/<br>상담 방법과 서류 안내: https://apuda.app/support/#sw</p></section>
 <section class="hero">
   <div class="k">ApuDa 3F · 암 치료비 지원</div>
   <h1>암 치료비,<br>상담할 수 있는 지원부터 찾아봐요</h1>
   <p>질문 9개에 답하면 확인할 지원 제도와 참고 금액, 어디에 전화하면 되는지 알려드려요. 암종이 아직 확정되지 않았거나 어디에 물어볼지부터 알고 싶다면 설문 없이 상담 안내를 볼 수 있어요.</p>
-  <a id="support-consult-direct" class="support-consult-link" href="#sw">병원 사회사업실 상담 안내 ↓</a>
+  <div class="acts" aria-label="어디서 시작할까요">
+    <a id="support-consult-direct" class="support-consult-link" href="#sw">상담할 곳부터 찾기</a>
+    <a class="support-consult-link" href="/support/v4/#calculator">암종만으로 간단히 확인</a>
+    <a class="support-consult-link" href="#wizard">질문에 답해 지원 찾기</a>
+  </div>
+  <p><a class="support-consult-link" href="/support/v4/#faq">설문 없이 치료비 FAQ 보기</a></p>
   <div class="pills"><span>약 3분</span><span>가입 없음</span><span>입력값은 저장·전송 안 됨</span></div>
 </section>
 
 <!-- ===== 지원 찾기 ===== -->
-<section id="wizard">
+<section id="wizard" tabindex="-1" aria-label="질문에 답해 지원 찾기">
+  <div class="note" id="supportOfflineGuide"><h2>설문 없이도 상담할 수 있어요</h2><p>설문이 열리지 않으면 답변을 입력하지 않아도 돼요. 병원 상담 방법과 준비 서류를 바로 확인하세요.</p><a href="#sw">병원 의료사회복지팀 상담 안내</a></div>
   <div class="steps" aria-hidden="true"><div class="on"></div><div></div><div></div></div>
   <p class="steptxt" id="stepTxt" aria-live="polite">3단계 중 1단계</p>
+  <p class="need" id="supportEditStatus" role="status"></p>
 
-  <div class="card" data-step="1" tabindex="-1">
-    <div class="q"><h3>1. 누가 치료를 받나요?</h3>
-      <div class="opts" data-k="who"><button data-v="adult">성인<small>만 18세 이상</small></button><button data-v="child">소아·청소년<small>만 18세 미만</small></button></div></div>
-    <div class="q"><h3>2. 건강보험은 어떤 자격인가요?</h3><p class="help">건강보험증이나 병원 영수증의 ‘자격’ 칸에 적혀 있어요.</p>
-      <div class="opts" data-k="ins"><button data-v="nhi">건강보험<small>직장·지역 가입자</small></button><button data-v="aid">의료급여<small>1종·2종 수급자</small></button><button data-v="near">차상위계층<small>본인부담 경감 대상</small></button><button data-v="unk">잘 모르겠어요</button></div></div>
-    <div class="q"><h3>3. 암 진단(확진)은 언제 받았나요?</h3>
-      <div class="opts" data-k="dx"><button data-v="d30">30일 이내</button><button data-v="dold">30일이 지났어요</button><button data-v="dno">아직 검사 중</button></div></div>
-    <div class="q"><h3>4. 어떤 암인가요?</h3><p class="help">단체 지원은 암 종류별로 따로 있는 경우가 있어요.</p>
-      <div class="opts" data-k="ct"><button data-v="blood">혈액암<small>백혈병·림프종·골수종 등</small></button><button data-v="breast">유방암</button><button data-v="other">그 밖의 암</button></div>
+  <div class="card" data-step="1" tabindex="-1" hidden>
+    <div class="q"><h3 id="support-question-who">1. 누가 치료를 받나요?</h3>
+      <div class="opts" role="group" aria-labelledby="support-question-who" data-k="who"><button data-v="adult">성인<small>만 18세 이상</small></button><button data-v="child">소아·청소년<small>만 18세 미만</small></button></div></div>
+    <div class="q"><h3 id="support-question-ins">2. 건강보험은 어떤 자격인가요?</h3><p class="help">건강보험증이나 병원 영수증의 ‘자격’ 칸에 적혀 있어요.</p>
+      <div class="opts" role="group" aria-labelledby="support-question-ins" data-k="ins"><button data-v="nhi">건강보험<small>직장·지역 가입자</small></button><button data-v="aid">의료급여<small>1종·2종 수급자</small></button><button data-v="near">차상위계층<small>본인부담 경감 대상</small></button><button data-v="unk">잘 모르겠어요</button></div></div>
+    <div class="q"><h3 id="support-question-dx">3. 암 진단(확진)은 언제 받았나요?</h3>
+      <div class="opts" role="group" aria-labelledby="support-question-dx" data-k="dx"><button data-v="d30">30일 이내</button><button data-v="dold">30일이 지났어요</button><button data-v="dno">아직 검사 중</button></div></div>
+    <div class="q" id="supportCancerQuestion"><h3 id="support-question-ct">4. 어떤 암인가요?</h3><p class="help">단체 지원은 암 종류별로 따로 있는 경우가 있어요.</p>
+      <div class="opts" role="group" aria-labelledby="support-question-ct" data-k="ct"><button data-v="blood">혈액암<small>백혈병·림프종·골수종 등</small></button><button data-v="breast">유방암</button><button data-v="other">그 밖의 암</button><button data-v="unknown">아직 암종을 몰라요</button></div>
       <p class="support-consult-unknown"><a id="support-consult-unknown" class="support-consult-link" href="#sw">아직 암종을 몰라요 · 상담 안내 보기 ↓</a></p>
     </div>
-    <div class="nav"><button class="btn p" data-next="2" disabled>다음</button></div>
-    <p class="need" id="need1">1~4번을 모두 고르면 다음으로 넘어가요.</p>
+    <div class="nav"><button class="btn p" data-next="2" disabled>다음</button><button class="btn s" type="button" data-edit-recalculate hidden>수정한 답변으로 다시 확인</button></div>
+    <p class="need" id="need1">1~4번을 고르면 다음으로 넘어가요. 검사 중이면 나머지는 고르지 않아도 돼요.</p>
+    <p class="need" id="supportAwaitingDiagnosis" role="status" hidden>아직 검사 중이라면 소득이나 치료비를 입력하지 않아도 상담 안내를 볼 수 있어요.</p>
   </div>
 
   <div class="card" data-step="2" tabindex="-1" hidden>
-    <div class="q"><h3>5. 함께 사는 가족은 몇 명인가요?</h3><p class="help">환자 본인을 포함한 건강보험상 가구원 수예요.</p>
-      <div class="opts" data-k="hh"><button data-v="1">1명</button><button data-v="2">2명</button><button data-v="3">3명</button><button data-v="4">4명</button><button data-v="5">5명</button><button data-v="6">6명 이상</button></div></div>
+    <div class="q"><h3 id="support-question-hh">5. 함께 사는 가족은 몇 명인가요?</h3><p class="help">환자 본인을 포함한 가구원 수를 기관에서 다르게 볼 수 있어요. 함께 사는 사람과 보험상 가구가 다르면 ‘잘 모르겠어요’를 골라 주세요.</p>
+      <div class="opts" role="group" aria-labelledby="support-question-hh" data-k="hh"><button data-v="1">1명</button><button data-v="2">2명</button><button data-v="3">3명</button><button data-v="4">4명</button><button data-v="5">5명</button><button data-v="6">6명</button><button data-v="7plus">7명 이상</button><button data-v="unk">잘 모르겠어요</button></div></div>
     <div class="q"><h3>6. 가구 전체의 한 달 소득은 대략 얼마인가요?</h3><p class="help">세금 떼기 전, 가족 모두의 월급·사업소득을 합친 금액이에요. 대략이면 충분해요.</p>
-      <div class="num"><input id="inc" inputmode="numeric" placeholder="예: 350" aria-label="월 가구 소득(만원)"><span>만원 / 월</span></div>
+      <div class="num"><input id="inc" aria-describedby="incHint" inputmode="numeric" placeholder="예: 350" aria-label="월 가구 소득(만원)"><span>만원 / 월</span></div>
       <div class="hint" id="incHint"></div>
       <a href="#" class="skip" data-skip="inc">소득을 잘 모르겠어요 → 건너뛰기</a></div>
-    <div class="q"><h3>7. 가구의 재산세 과세표준 합계가 7억 원을 넘나요?</h3>
+    <div class="q"><h3 id="support-question-asset">7. 가구의 재산세 과세표준 합계가 7억 원을 넘나요?</h3>
       <p class="help">재산세를 계산할 때 쓰는 금액이에요. 공시가격이나 시세와는 달라요. 공시가격만 알고 있거나 과세표준을 모르시면 ‘잘 모르겠어요’를 선택하세요. <a href="https://www.nhis.or.kr/renewal_popup/poster/20240513_poster_longdesc_1.html" target="_blank" rel="noopener">건강보험공단 기준 보기</a></p>
-      <div class="opts" data-k="asset"><button data-v="lo">넘지 않아요</button><button data-v="hi">넘어요</button><button data-v="unk">잘 모르겠어요</button></div></div>
-    <div class="nav"><button class="btn s" data-prev="1">이전</button><button class="btn p" data-next="3">다음</button></div>
+      <div class="opts" role="group" aria-labelledby="support-question-asset" data-k="asset"><button data-v="lo">넘지 않아요</button><button data-v="hi">넘어요</button><button data-v="unk">잘 모르겠어요</button></div></div>
+    <p><a class="support-pause-link" href="#sw">답변을 두고 상담 안내 보기</a></p>
+    <div class="nav"><button class="btn s" data-prev="1">이전</button><button class="btn p" data-next="3">다음</button><button class="btn s" type="button" data-edit-recalculate hidden>수정한 답변으로 다시 확인</button></div>
   </div>
 
   <div class="card" data-step="3" tabindex="-1" hidden>
-    <div class="q"><h3>8. 최근 1년 동안 낸 병원비는 얼마인가요?</h3><p class="help">영수증의 ‘환자부담 총액’(급여 본인부담 + 비급여)을 합친 금액이에요. 약값 포함, 대략이면 돼요.</p>
-      <div class="num"><input id="paid" inputmode="numeric" placeholder="예: 600" aria-label="1년 병원비 본인부담(만원)"><span>만원</span></div>
+    <div class="q"><h3>8. 최근 1년 동안 낸 병원비는 얼마인가요?</h3><p class="help">영수증의 ‘환자부담 총액’(급여 본인부담 + 비급여)을 합친 금액이에요. 약값 포함, 대략이면 돼요. 모르는 금액은 비워 두고, 실제로 낸 금액이 없을 때만 0을 적어 주세요.</p>
+      <details id="supportReceiptExample"><summary>가상의 영수증 예시 보기</summary><p class="help">급여 본인부담 60만원 + 비급여 40만원이라면, 병원비에는 100, 비급여에는 40을 적어요. 공단 부담금은 더하지 마세요. 영수증마다 항목 이름과 위치가 다를 수 있어요.</p></details>
+      <div class="num"><input id="paid" aria-describedby="paidHint" inputmode="numeric" placeholder="예: 600" aria-label="1년 병원비 본인부담(만원)"><span>만원</span></div>
       <div class="hint" id="paidHint"></div></div>
-    <div class="q"><h3>그중 비급여(건강보험이 안 되는 항목)는 얼마인가요?</h3><p class="help">영수증 오른쪽 ‘비급여’ 칸이에요. 모르면 비워 두세요.</p>
-      <div class="num"><input id="nonpay" inputmode="numeric" placeholder="예: 300" aria-label="비급여(만원)"><span>만원</span></div></div>
-    <div class="q"><h3>9. 최근 갑자기 생계가 어려워졌나요?</h3><p class="help">주소득자의 실직·휴직·폐업이나, 질병으로 일을 못 하게 된 경우예요.</p>
-      <div class="opts" data-k="crisis"><button data-v="y">네, 그래요</button><button data-v="n">아니요</button></div></div>
+    <div class="q"><h3>그중 비급여(건강보험이 안 되는 항목)는 얼마인가요?</h3><p class="help">영수증에서 ‘비급여’를 찾아 적어 주세요. 모르면 비워 두세요.</p>
+      <div class="num"><input id="nonpay" aria-describedby="paidHint" inputmode="numeric" placeholder="예: 300" aria-label="비급여(만원)"><span>만원</span></div></div>
+    <div class="q"><h3 id="support-question-crisis">9. 최근 갑자기 생계가 어려워졌나요?</h3><p class="help">주소득자의 실직·휴직·폐업이나, 질병으로 일을 못 하게 된 경우예요.</p>
+      <div class="opts" role="group" aria-labelledby="support-question-crisis" data-k="crisis"><button data-v="y">네, 그래요</button><button data-v="n">아니요</button><button data-v="unk">잘 모르겠어요</button></div></div>
+    <p><a class="support-pause-link" href="#sw">답변을 두고 상담 안내 보기</a></p>
     <div class="nav"><button class="btn s" data-prev="2">이전</button><button class="btn p" id="go">결과 보기</button></div>
   </div>
 
@@ -166,11 +188,40 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     <p class="mini" id="supportEligibilityNotice">입력한 정보로 찾은 상담 후보예요. 지원 대상이나 금액은 신청 기관에서 확인해 주세요.</p>
     <p style="margin:0 0 12px;color:var(--muted);font-size:14.5px" id="resLead"></p>
     <div class="sum"><div><b id="sumOk">0개</b><span>우선 상담해 보세요</span></div><div><b id="sumChk">0개</b><span>확인해 볼 만해요</span></div></div>
+    <section class="note" id="supportNextContact" aria-labelledby="supportNextHeading">
+      <h3 id="supportNextHeading">어디에 먼저 문의할까요?</h3>
+      <p id="supportNextContactText"></p>
+      <p><a href="#sw">병원 사회사업실에 연락하고 준비물 확인하기</a></p>
+      <div class="acts" aria-label="지원 문의처">
+  <a class="btn s" href="tel:1577-1000">국민건강보험공단 1577-1000</a>
+  <a class="btn s" href="tel:129">보건복지상담센터 129</a>
+</div>
+    </section>
     <div id="resList"></div>
     <div class="note"><b>금액을 그냥 더하지 마세요.</b> 재난적 의료비·암환자 의료비 지원·본인부담상한제·실손보험은 서로 빼고 계산하거나 중복이 안 될 수 있어요. 실제 금액은 영수증과 조사 후 기관이 정해요.</div>
     <h3 style="margin:20px 0 6px;font-size:18px">오늘 할 일</h3>
     <ol class="check" id="todo"></ol>
-    <div class="acts"><button class="btn p" id="copy">결과 복사하기</button><button class="btn s" onclick="print()">인쇄·PDF</button><button class="btn s" id="restart">처음부터</button></div>
+    <div class="acts" role="group" aria-label="기존 답변 수정">
+      <button type="button" class="btn s" data-support-edit="1">진단·보험 답변 수정</button>
+      <button type="button" class="btn s" data-support-edit="2">가구·소득 답변 수정</button>
+      <button type="button" class="btn s" data-support-edit="3">병원비·생계 답변 수정</button>
+    </div>
+    <div id="supportCopyTools">
+      <p class="mini" id="supportCopyNotice">공유용 복사와 기본 인쇄·PDF에는 공통 안내만 나와요. 상담용 결과 복사나 ‘내 결과를 인쇄에 포함’에는 개인 정보가 담길 수 있어요. 이미 저장하거나 복사한 내용은 남을 수 있어요.</p>
+      <div class="acts">
+        <button class="btn p" type="button" id="copy" aria-describedby="supportCopyNotice">공유용 안내 복사</button>
+        <button class="btn s" type="button" id="copyConsult" aria-describedby="supportCopyNotice">상담용 결과 복사</button>
+        <button class="btn s" type="button" id="supportPrintBtn" aria-describedby="supportCopyNotice">인쇄·PDF</button>
+        <label><input type="checkbox" id="supportPrintPrivate"> 내 결과를 인쇄에 포함</label>
+        <button class="btn s" type="button" id="restart">처음부터</button>
+      </div>
+      <p id="supportCopyStatus" role="status"></p>
+      <div id="supportCopyFallback" hidden>
+        <label for="supportCopyText">직접 복사할 내용</label>
+        <textarea id="supportCopyText" rows="5" readonly style="display:block;width:100%;box-sizing:border-box"></textarea>
+        <button type="button" class="btn s" id="supportCopyClose">복사할 내용 닫기</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -178,10 +229,10 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 <section class="card calc" id="calc">
   <h2>산정특례 계산기</h2>
   <p>병원 영수증의 <b>급여 진료비 총액</b>(공단부담금 + 본인부담금)을 넣으면, 산정특례를 받을 때와 안 받을 때 내 돈이 얼마인지 비교해요.</p>
-  <div class="num"><input id="cTot" inputmode="numeric" placeholder="예: 1000" aria-label="급여 진료비 총액(만원)"><span>만원</span></div>
+  <div class="num"><input id="cTot" aria-describedby="cMsg" inputmode="numeric" placeholder="예: 1000" aria-label="급여 진료비 총액(만원)"><span>만원</span></div>
   <div class="opts" data-k="ctype" style="margin-top:10px"><button data-v="in" aria-pressed="true">입원</button><button data-v="out">외래(상급종합병원)</button></div>
   <div class="bar" id="cBar"></div>
-  <p id="cMsg" style="margin:8px 0 0;font-size:15px"></p>
+  <p id="cMsg" role="status" aria-live="polite" style="margin:8px 0 0;font-size:15px"></p>
   <p class="mini">비급여·선택진료·상급병실 차액 등은 산정특례 5%가 적용되지 않아요. 일반 본인부담률은 대표값(입원 20%, 상급종합병원 외래 진료비 60%)이며 병원 종류·항목에 따라 달라요. 신포괄수가제 병원은 계산 방식이 달라 <a href="#drg">아래</a>를 참고하세요.</p>
 </section>
 
@@ -195,13 +246,70 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 
 <!-- ===== 병원 사회사업실 ===== -->
 <section class="card sec" id="sw" tabindex="-1" aria-labelledby="sw-title">
+  <div class="note" id="supportBeforeDiagnosis" hidden>
+    <p>진단을 기다리는 중이라면 병원 의료사회복지팀에 먼저 상담할 수 있어요. 지금은 지원 자격이나 금액을 계산하지 않아요.</p>
+    <button type="button" class="btn s" id="supportConsultBack">선택 화면으로 돌아가기</button>
+  </div>
   <h2 id="sw-title">병원 의료사회복지팀(사회사업실) 이렇게 쓰세요</h2>
-  <p>대학병원·종합병원에는 의료사회복지사가 있어요. 정부 제도, 단체·재단 지원, 지역 복지를 한 번에 찾아 주고 신청 서류도 도와줘요. <b>무료</b>이고, 외래 환자도 상담할 수 있어요.</p>
+  <div class="note" id="supportResumeGuide" hidden>
+    <p>같은 페이지에서는 앞의 답변이 그대로 남아요. 새로고침하거나 닫으면 다시 입력해야 할 수 있어요.</p>
+    <button type="button" class="btn p" id="supportResumeBtn">작성하던 곳으로 돌아가기</button>
+  </div>
+  <nav class="acts" aria-label="상담 안내 바로가기"><a class="btn p" href="#supportConsultPrep">전화 전에 확인할 질문</a><a class="btn s" href="#supportDocumentGuide">서류 발급처</a><a class="btn s" href="#supportFallbackGuide">상담이 안 될 때</a></nav>
+  <p>대학병원·종합병원에는 의료사회복지사가 있어요. 정부 제도, 단체·재단 지원, 지역 복지를 한 번에 찾아 주고 신청 서류도 도와줘요. 외래로 다니는 중이라면 상담을 받을 수 있는지와 예약 방법을 병원에 확인하세요.</p>
+  <section class="support-prep" id="supportConsultPrep" tabindex="-1" aria-labelledby="supportPrepHeading">
+    <h3 id="supportPrepHeading">전화 전에 확인할 질문</h3>
+    <p>처음엔 아래 질문부터 꺼내 보세요. 이 화면에 이름이나 진단 정보를 적을 필요는 없어요.</p>
+    <details open>
+      <summary>처음 상담하거나 검사 결과를 기다리는 중이에요</summary>
+      <ul>
+        <li>“치료비 상담은 어느 부서에서 하나요? 예약이 필요한가요?”</li>
+        <li>“검사 결과를 기다리는 중인데, 지금 미리 물어볼 수 있는 지원이 있나요?”</li>
+      </ul>
+    </details>
+    <details>
+      <summary>입원 중이거나 퇴원을 앞두고 있어요</summary>
+      <ul>
+        <li>“퇴원 전에 문의하거나 준비해야 하는 지원이 있나요?”</li>
+        <li>“어떤 서류가 필요한가요? 서류 날짜와 발급처도 알려주실 수 있나요?”</li>
+      </ul>
+    </details>
+    <details>
+      <summary>가족이 대신 문의하려고 해요</summary>
+      <ul>
+        <li>“가족이 대신 상담하거나 신청할 수 있나요?”</li>
+        <li>“환자 동의나 위임 서류가 필요하다면, 어떤 양식을 어디로 보내면 되나요?”</li>
+      </ul>
+    </details>
+    <p><b>통화가 끝나면</b> 다음에 연락할 곳, 신청 기한, 요청받은 서류 이름만 따로 적어 두면 다시 찾기 쉬워요.</p>
+  </section>
   <div class="pay">
     <div class="pc"><div class="ph"><b>① 찾아가기</b></div><p>원무과나 안내데스크에 “사회사업실(의료사회복지팀)이 어디예요?”라고 물어보세요. 담당 교수·간호사에게 연결을 부탁해도 돼요.</p></div>
-    <div class="pc"><div class="ph"><b>② 이렇게 말하기</b></div><p>“암 치료비가 부담돼서요. 받을 수 있는 지원이 있는지 상담받고 싶어요.” — 이 페이지 결과를 <b>복사하거나 인쇄</b>해서 보여주면 더 빨라요.</p></div>
-    <div class="pc"><div class="ph"><b>③ 챙겨 갈 것</b></div><p>신분증, 진단서(있으면), 최근 진료비 영수증, 건강보험료 납부 확인서, 주민등록등본, 수급자·차상위 증명서(해당 시).</p></div>
-    <div class="pc"><div class="ph"><b>④ 함께 물어볼 것</b></div><p>간병·돌봄 지원, 교통비·숙박, 장루 등 장애 등록, 휴직·복직 상담, 심리 상담 연결.</p></div>
+    <div class="pc"><div class="ph"><b>② 이렇게 말하기</b></div><p>“암 치료비가 부담돼서요. 받을 수 있는 지원이 있는지 상담받고 싶어요.” 상담원에게는 물어볼 내용만 먼저 말하고, 진단서 등은 제출 방법을 안내받은 뒤 준비하세요.</p></div>
+    <div class="pc" id="supportDocumentGuide" tabindex="-1"><div class="ph"><b>③ 어디서 서류를 받나요?</b></div>
+      <ul>
+        <li><b>병원:</b> 치료비 영수증과 진료비 세부내역서는 원무과에 발급 방법을 물어보세요. 진단서나 입·퇴원확인서는 요청받았을 때 준비하세요.</li>
+        <li><b>공단·행정기관:</b> 건강보험료·자격 또는 가구 관련 증빙은 상담기관이 요구하는 종류와 기준일을 먼저 확인하세요.</li>
+        <li><b>보험사·다른 지원기관:</b> 이미 받은 보험금과 지원금의 지급 내역을 요청받으면 준비하세요.</li>
+      </ul></div>
+    <div class="pc"><div class="ph"><b>④ 치료비 말고 필요한 도움</b></div>
+      <p><b>간병·돌봄:</b> 퇴원 후 돌봄을 어디에 의뢰하는지 물어보세요. <b>교통·숙박:</b> 먼 지역에서 통원한다면 병원 근처 숙소나 이동비 지원을 문의하세요. <b>생활·정서:</b> 휴직·복직, 장애 등록, 심리상담 연결도 물어볼 수 있어요.</p></div>
+    <div class="pc" id="supportVisitSteps">
+      <div class="ph"><b>치료 단계에 맞춰 물어볼 것</b></div>
+      <ul>
+        <li><b>검사·치료 전:</b> “예상 진료비와 비용 상담을 어느 부서에서 확인하나요?”</li>
+        <li><b>입원·퇴원 준비 중:</b> “퇴원 전에 신청하거나 상담해야 하는 지원이 있나요? 퇴원 후 돌봄은 어디에 문의하나요?”</li>
+        <li><b>통원·치료 후:</b> “교통·숙박이나 복직에 도움이 되는 지역 제도가 있나요?”</li>
+      </ul>
+    </div>
+    <div class="pc" id="supportProxyGuide"><div class="ph"><b>⑤ 가족이 대신 묻거나 신청할 때</b></div>
+      <p>먼저 환자에게 어떤 내용을 대신 물어봐도 되는지 확인하세요. 접수기관에 대리 신청이 가능한지, 위임장·가족관계 증명 등 어떤 서류가 필요한지 물어본 후 준비하세요. 연락하기 전에 신분증이나 진단서를 메신저에 올리지 마세요.</p></div>
+    <div class="pc" id="supportFallbackGuide" tabindex="-1"><div class="ph"><b>⑥ 사회사업실에 연결되지 않을 때</b></div>
+      <p>먼저 병원 원무과나 안내데스크에 연결 가능한 담당자를 물어보세요. 의료비 제도는 공단, 갑작스러운 생계 어려움은 129, 보건소 의료비 사업은 주소지 보건소에 직접 문의할 수 있어요.</p>
+      <div class="acts" aria-label="지원 문의처">
+  <a class="btn s" href="tel:1577-1000">국민건강보험공단 1577-1000</a>
+  <a class="btn s" href="tel:129">보건복지상담센터 129</a>
+</div></div>
   </div>
 </section>
 
@@ -238,7 +346,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 <section class="card sec" id="tbl">
   <h2>2025년 본인부담상한제 상한액 (과거 기준)</h2>
   <p class="mini">아래 표는 2025년 안내입니다. 현재 적용되는 상한액은 국민건강보험공단에서 확인해 주세요.</p>
-  <p>1년 동안 낸 급여 본인부담금이 아래 금액을 넘으면, 넘은 만큼 공단이 돌려줘요(비급여 제외). 소득분위는 건강보험료로 정해져요.</p>
+  <p>아래는 과거 기준표예요. 해당 진료연도와 상한제에 실제 포함되는 비용을 국민건강보험공단에서 확인하세요.</p>
   <table><thead><tr><th>소득분위</th><th class="r">상한액</th><th class="r">요양병원 120일 초과</th></tr></thead><tbody>
   <tr><td>1분위</td><td class="r">89만원</td><td class="r">141만원</td></tr>
   <tr><td>2~3분위</td><td class="r">110만원</td><td class="r">178만원</td></tr>
@@ -256,8 +364,8 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 </section>
 
 <p class="foot">
-  <b>이렇게 계산했어요.</b> 산정특례(암 급여 본인부담 5%, 등록 후 5년, 확진 30일 이내 신청 시 확진일부터 적용), 재난적 의료비(기준중위소득 100% 이하·가구 재산세 과세표준 합계 7억 원 이하, 소득구간별 의료비 부담 기준 초과 시 50~80% 지원, 연 5천만원 한도, 퇴원 후 180일 이내 신청), 암환자 의료비 지원(성인 의료급여·차상위 연 최대 300만원, 소아 연 2,000만~3,000만원, 소아는 중위소득 120% 이하), 긴급복지 의료지원(중위소득 75% 이하·위기사유, 300만원 이내 1회·최대 2회) 기준을 사용했어요. 기준은 해마다 바뀔 수 있어요(2026년 10월 확인).<br>
-  더 자세한 조건은 <a href="/support/v4/">상세 분석기(v4.1)</a>에서 볼 수 있어요. 문의: 국민건강보험공단 1577-1000 · 보건복지상담센터 129 · 국가암지식정보센터 1577-8899 · 병원 원무과·의료사회복지팀.<br><br>
+  <b>관련 제도 안내.</b> 상한제와 재난적 의료비는 자동 판정하거나 개인별 예상 지원액을 계산하지 않아요. 산정특례(암 급여 본인부담 5%, 등록 후 5년, 확진 30일 이내 신청 시 확진일부터 적용), 재난적 의료비(기준중위소득 100% 이하·가구 재산세 과세표준 합계 7억 원 이하, 소득구간별 의료비 부담 기준 초과 시 50~80% 지원, 연 5천만원 한도, 최종 진료일(입원은 퇴원일) 다음 날부터 180일 이내 신청), 암환자 의료비 지원(성인 의료급여·차상위 연 최대 300만원, 소아 연 2,000만~3,000만원, 소아는 중위소득 120% 이하), 긴급복지 의료지원(중위소득 75% 이하·위기사유, 300만원 이내 1회·최대 2회) 기준을 사용했어요. 기준은 해마다 바뀔 수 있어요(2026년 10월 확인).<br>
+  더 자세한 조건은 <a href="/support/v4/">상세 분석기(v4.1)</a>에서 볼 수 있어요. <a href="/support/v4/#directory">질문 없이 지원 제도 목록 보기</a>. 문의: 국민건강보험공단 1577-1000 · 보건복지상담센터 129 · 국가암지식정보센터 1577-8899 · 병원 원무과·의료사회복지팀.<br><br>
   [안내] 이 정보는 일반적인 건강·복지 정보를 알기 쉽게 정리한 참고 자료이며, 실제 지원 여부와 금액은 각 기관의 심사로 정해집니다. 의사의 진료·진단·처방을 대신하지 않습니다. 입력한 값은 이 화면 안에서만 계산되고 저장·전송되지 않습니다. ApuDa는 이 정보를 근거로 한 개별 판단이나 그 결과에 대해 책임을 지지 않습니다.
 </p>
 </main>
@@ -273,21 +381,51 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1800)}
 
   // 기준중위소득 표
-  $('#mi').innerHTML=[1,2,3,4,5,6].map(function(n){var v=MI[n];return '<tr><td>'+n+(n==6?'인 이상':'인')+'</td><td class="r">'+won(v/1e4)+'만원</td><td class="r">'+won(v*.75/1e4)+'만원</td><td class="r">'+won(v*1.2/1e4)+'만원</td></tr>'}).join('');
+  $('#mi').innerHTML=[1,2,3,4,5,6].map(function(n){var v=MI[n];return '<tr><td>'+n+'인'+'</td><td class="r">'+won(v/1e4)+'만원</td><td class="r">'+won(v*.75/1e4)+'만원</td><td class="r">'+won(v*1.2/1e4)+'만원</td></tr>'}).join('');
 
   // 선택 버튼
   $$('.opts').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     var k=g.dataset.k; if(k==='ctype'){calc();return} S[k]=b.dataset.v; check1(); incHint();});});
   $$('.opts button').forEach(function(b){if(!b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed','false')});
-  function check1(){var ok=S.who&&S.ins&&S.dx&&S.ct;$('[data-next="2"]').disabled=!ok;$('#need1').hidden=!!ok}
+  function check1(){
+    var waiting=S.dx==='dno',ok=waiting||(S.who&&S.ins&&S.dx&&S.ct),button=$('[data-next="2"]');
+    $('#supportCancerQuestion').hidden=waiting;$('#supportAwaitingDiagnosis').hidden=!waiting;
+    $('#need1').hidden=!!ok;button.disabled=!ok;
+    button.textContent=waiting?'확진 전 상담 안내 보기':'다음';
+    if(!waiting)$('#supportBeforeDiagnosis').hidden=true;
+  }
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function goTo(el){el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});try{el.focus({preventScroll:true})}catch(e){}}
 
+  var supportResumeFrom=null;
+  function clearSupportResume(){
+    supportResumeFrom=null;$('#supportResumeGuide').hidden=true;
+  }
+  $('#wizard').addEventListener('click',function(e){
+    var a=e.target.closest('a[href="#sw"]');
+    if(!a||!$('#supportOfflineGuide').hidden||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();supportResumeFrom=a;
+    $('#supportResumeBtn').textContent=a.closest('#result')?'확인 결과로 돌아가기':'작성하던 곳으로 돌아가기';
+    $('#supportResumeGuide').hidden=false;goTo($('#sw'));
+  });
+  $('#supportResumeBtn').onclick=function(){
+    var from=supportResumeFrom;
+    clearSupportResume();
+    goTo(from&&from.isConnected&&from.getClientRects().length?from:$('#wizard'));
+  };
+
+  function beforeDiagnosis(){
+    clearSupportResume();
+    $('#result').hidden=true;last=[];editing=false;$('#supportEditStatus').textContent='';$$('[data-edit-recalculate]').forEach(function(b){b.hidden=true});
+    $('#supportBeforeDiagnosis').hidden=false;
+    goTo($('#sw'));
+  }
+  $('#supportConsultBack').onclick=function(){show(1);goTo($('[data-k="dx"] [data-v="dno"]'));};
   // 단계 이동
-  function show(n){$$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#result').hidden=true;
+  function show(n){clearSupportResume();$$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#result').hidden=true;
     $$('.steps div').forEach(function(d,i){d.classList.toggle('on',i<n)});$('#stepTxt').textContent='3단계 중 '+n+'단계';$('#wizard').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});try{$('[data-step="'+n+'"]').focus({preventScroll:true})}catch(e){}}
-  $$('[data-next]').forEach(function(b){b.onclick=function(){if(b.dataset.next==='3'&&invalidAmount('#inc')){incHint();$('#inc').focus();return;}show(+b.dataset.next)}});
+  $$('[data-next]').forEach(function(b){b.onclick=function(){if(b.dataset.next==='2'&&S.dx==='dno'){beforeDiagnosis();return;}if(b.dataset.next==='3'&&invalidAmount('#inc')){incHint();$('#inc').focus();return;}show(+b.dataset.next)}});
   $$('[data-prev]').forEach(function(b){b.onclick=function(){show(+b.dataset.prev)}});
   $('[data-skip="inc"]').onclick=function(e){e.preventDefault();$('#inc').value='';S.incUnknown=true;incHint();toast('소득은 건너뛰었어요')};
 
@@ -296,24 +434,23 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   var amountError='0 이상의 숫자를 입력해 주세요. 예: 350 또는 1,200.5';
   $$('input[inputmode=numeric]').forEach(function(i){i.addEventListener('input',function(){if(i.id==='inc')S.incUnknown=false;incHint();paidHint();calc()})});
 
-  function bracket(){ // 소득 구간: 'basic'|'50'|'100'|'200'|'over'|null
-    if(S.ins==='aid'||S.ins==='near')return 'basic';
-    var inc=num('#inc'); if(inc==null||!S.hh)return null;
-    var r=inc*1e4/MI[+S.hh];
-    return r<=.5?'50':r<=1?'100':r<=2?'200':'over';
+  function ratio(){
+    var inc=num('#inc'),median=MI[+S.hh];return inc==null||!median?null:inc*1e4/median;
   }
-  function ratio(){var inc=num('#inc');if(inc==null||!S.hh)return null;return inc*1e4/MI[+S.hh]}
-  function incHint(){var r=ratio(),h=$('#incHint');if(invalidAmount('#inc')){h.textContent=amountError;return}if(r==null){h.textContent=S.hh?'':'가족 수를 먼저 고르면 기준중위소득과 비교해 드려요.';return}
-    h.textContent='기준중위소득의 약 '+Math.round(r*100)+'% 예요 ('+S.hh+'인 가구 100% = '+won(MI[+S.hh]/1e4)+'만원)'}
+  function incHint(){
+    var r=ratio(),h=$('#incHint');
+    if(invalidAmount('#inc')){h.textContent=amountError;return}
+    if(S.hh==='7plus'||S.hh==='unk'){h.textContent='이 화면에서는 가구의 소득 비율을 계산하지 않아요. 기관에 가구원 수와 소득 기준을 함께 확인해 주세요.';return}
+    if(r==null){h.textContent=S.hh?'':'가구원 수를 먼저 고르면 비교할 수 있어요.';return}
+    h.textContent='입력한 월 소득은 기준중위소득의 약 '+Math.round(r*100)+'%예요. 기관이 정하는 소득 구간이나 지원 결과는 아니에요.';
+  }
   function paidHint(){var p=num('#paid'),n=num('#nonpay'),h=$('#paidHint');var invalidPaid=invalidAmount('#paid'),invalidNon=invalidAmount('#nonpay');if(invalidPaid||invalidNon){h.textContent=amountError;return}if(p==null){h.textContent='';return}
     if(n!=null&&n>p){$('#nonpay').setAttribute('aria-invalid','true');h.textContent='비급여가 전체보다 클 수 없어요. 다시 확인해 주세요.';return}
-    h.textContent=n!=null?'급여 본인부담은 약 '+man(p-n)+'이에요.':''}
+    h.textContent=n!=null?'입력한 총액에서 비급여를 뺀 금액은 약 '+man(p-n)+'이에요. 공단이 인정하는 지원 대상 비용과는 달라요.':''}
 
   // ===== 결과 계산 =====
   function evaluate(){
-    var out=[],br=bracket(),r=ratio(),paid=num('#paid'),non=num('#nonpay'),inc=num('#inc');
-    var annualInc=inc!=null?inc*12:null;
-    var payBen=(paid!=null&&non!=null&&non<=paid)?paid-non:null;
+    var out=[],r=ratio();
 
     // 1) 산정특례
     var sj={id:'sj',title:'중증질환(암) 산정특례',st:'ok',amt:'급여 진료비 본인부담 5%',why:'',
@@ -325,40 +462,16 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     if(S.ins==='aid'){sj.why+=' 의료급여 수급자는 본인부담 기준이 따로 있어 병원에서 함께 확인해요.'}
     out.push(sj);
 
-    // 2) 본인부담상한제
-    var cap={id:'cap',title:'본인부담상한제',st:'warn',amt:'1년 급여 본인부담이 상한액을 넘으면 넘은 만큼 환급',why:'',
-      body:{what:'소득분위별 상한액(2025년 기준 89만~826만원)을 넘는 급여 본인부담금을 공단이 돌려줘요. 비급여·선별급여 등은 빠져요. 대상이면 공단이 우편·문자로 안내해요.',
-        where:'따로 신청하지 않아도 안내가 와요. 안내를 받으면 공단 홈페이지·앱·지사에서 계좌 신청',need:'환급 안내문, 본인 계좌',tel:[['국민건강보험공단','1577-1000']]}};
-    if(S.ins==='aid'){cap.st='no';cap.why='의료급여 수급자는 의료급여 본인부담 보상·상한제가 따로 있어요. 주민센터에 문의하세요.'}
-    else if(payBen!=null){
-      if(payBen>89){cap.st=payBen>320?'ok':'warn';cap.why='급여 본인부담 약 '+man(payBen)+' — 소득분위에 따라 '+(payBen>826?'모든 분위에서':'일부 분위에서')+' 상한액을 넘을 수 있어요.'}
-      else {cap.st='no';cap.why='급여 본인부담이 가장 낮은 상한액(89만원)보다 적어 아직은 해당이 어려워요.'}
-    } else cap.why='병원비를 입력하면 넘는지 대략 알려드려요.';
+    // These two programs require adjudicated amounts; a raw receipt total cannot screen in or out.
+    var cap={id:'cap',title:'본인부담상한제',st:'warn',amt:'진료받은 연도의 기준과 상한제에 포함되는 금액 확인',why:'최근 1년 병원비를 그대로 비교하지 않아요. 진료연도와 공단에서 인정한 비용을 확인해 주세요.',
+      body:{what:'진료연도 안에 낸 건강보험 본인부담 중 상한제에 포함되는 비용을 합산해요. 비급여 외에도 선별급여, 전액본인부담 등은 제외될 수 있어요. 이 화면의 2025년 표는 과거 참고용이에요.',
+      where:'국민건강보험공단 · <a href="https://www.nhis.or.kr/static/html/wbma/c/wbmac0209.html" target="_blank" rel="noopener noreferrer">본인부담상한제 공식 안내 (새 탭)</a>',need:'본인부담상한액 안내문이 있다면 준비해 주세요.',tel:[['국민건강보험공단','1577-1000']]}};
+    if(S.ins==='aid')cap.why='의료급여는 별도 보상·상한 제도가 있어요. 주소지 행정복지센터에 문의하세요.';
     out.push(cap);
 
-    // 3) 재난적 의료비
-    var rate={basic:.8,'50':.7,'100':.6,'200':.5}[br];
-    var thr=null; // 의료비 부담 기준(만원)
-    if(br==='basic')thr=80; else if(br==='50')thr=(+S.hh===1&&annualInc!=null)?annualInc*.1:160; else if((br==='100'||br==='200')&&annualInc!=null)thr=annualInc*.1;
-    var dis={id:'dis',title:'재난적 의료비 지원',st:'warn',amt:'',why:'',
-      body:{what:'소득에 비해 의료비가 너무 클 때 비급여 등 본인부담의 50~80%를 지원해요(연 최대 5,000만원, 입원·외래 합산 연 180일까지). 기준중위소득 100% 이하·가구 재산세 과세표준 합계 7억 원 이하가 원칙이고, 200%까지는 개별 심사로 지원할 수 있어요.',
-        where:'국민건강보험공단 지사 방문(환자 또는 대리인) · 퇴원(최종 진료) 다음 날부터 180일 이내',need:'지급신청서, 개인정보 동의서, 가족관계증명서, 진료비 영수증·세부내역서, 입·퇴원확인서, 민간보험 가입 서류',tel:[['국민건강보험공단','1577-1000'],['보건복지상담센터','129']]}};
-    if(S.asset==='hi'){dis.st='no';dis.why='가구의 재산세 과세표준 합계가 7억 원을 넘는 경우, 일반 재산 기준에 해당하지 않아요. 공시가격과 혼동했거나 정확하지 않다면 공단에 확인하세요.'}
-    else if(br==='over'){dis.st='no';dis.why='소득이 기준중위소득 200%를 넘어 대상이 어려워요.'}
-    else if(br==null){dis.why='소득을 입력하면 대략 판단해 드려요. 모르면 공단에 “재난적 의료비 대상인지” 물어보세요.'}
-    else {
-      var lbl={basic:'기초·차상위',"50":'중위소득 50% 이하',"100":'중위소득 50~100%',"200":'중위소득 100~200%(개별 심사)'}[br];
-      if(paid==null){dis.why=lbl+' 구간이에요. 병원비를 입력하면 기준을 넘는지 알려드려요. 기준: '+(thr!=null?man(thr)+' 초과':'연소득의 10% 초과');}
-      else if(thr!=null&&paid>thr){
-        var base=non!=null?non:paid; var est=Math.min(5000,base*rate);
-        dis.st=br==='200'?'warn':'ok';dis.amt='대략 '+man(est)+' (지원율 '+Math.round(rate*100)+'%)';
-        dis.why=lbl+' · 병원비 '+man(paid)+' → 기준('+man(thr)+' 초과)에 해당해요.'+(non==null?' 비급여를 입력하면 더 정확해져요.':'')+(br==='200'?' 이 구간은 개별 심사예요.':'');
-      } else {dis.st='no';dis.why=lbl+' · 병원비 '+man(paid)+' → 아직 기준('+(thr!=null?man(thr):'연소득의 10%')+' 초과)에 못 미쳐요. 병원비가 늘면 다시 확인하세요.'}
-    }
-    if(S.asset!=='hi'&&S.asset!=='lo'){
-      if(dis.st==='ok')dis.st='warn';
-      dis.why+=' 재산세 과세표준은 공단 확인이 필요해요. 공시가격만으로는 지원 여부를 판단하지 않아요.';
-    }
+    var dis={id:'dis',title:'재난적 의료비 지원',st:'warn',amt:'예상액은 표시하지 않아요 · 공단 상담',why:'낸 금액 그대로 지원율을 곱할 수 없어요. 지원 제외 비용, 실손보험금, 다른 지원금 등을 공단에서 확인해야 해요.',
+      body:{what:'입원뿐 아니라 외래도 상담할 수 있어요. 입원 중 비용을 내기 어렵다면 퇴원 전에 병원 원무과·의료사회복지팀과 공단에 의료기관 직접지급 절차가 가능한지 문의하세요.',
+      where:'국민건강보험공단 지사 · <a href="https://www.nhis.or.kr/renewal_popup/poster/20240513_poster_longdesc_1.html" target="_blank" rel="noopener noreferrer">공단 신청 안내 (새 탭)</a>',need:'진료비 영수증·세부내역서, 진료일 또는 퇴원일, 받은 실손보험금과 타 지원금 내역을 준비해 주세요.',tel:[['국민건강보험공단','1577-1000']]}};
     out.push(dis);
 
     // 4) 암환자 의료비 지원(보건소)
@@ -367,8 +480,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     if(S.who==='child'){
       ca.body.what='만 18세 미만 암환자의 본인부담 의료비를 백혈병 연 최대 3,000만원, 그 밖의 암 연 최대 2,000만원(조혈모세포이식 시 3,000만원)까지 지원해요. 건강보험 가입자는 소득(중위소득 120% 이하)·재산 조사를 받아요.';
       if(S.ins==='aid'||S.ins==='near'){ca.st='ok';ca.amt='연 최대 2,000만~3,000만원';ca.why='의료급여·차상위 소아 환자는 지원 대상이에요.'}
-      else if(r!=null){ca.st=r<=1.2?'ok':'no';ca.amt=r<=1.2?'연 최대 2,000만~3,000만원':'';ca.why=r<=1.2?'소득이 중위소득 120% 이하로 보여요(재산 기준도 함께 봐요).':'소득이 중위소득 120%를 넘어 대상이 어려워요.'}
-      else {ca.st='warn';ca.amt='연 최대 2,000만~3,000만원';ca.why='소득·재산 조사가 필요해요. 보건소에 문의하세요.'}
+      else {ca.st='warn';ca.amt='';ca.why='입력한 월 소득만으로는 지원 여부를 정하지 않아요. 보건소에서 소득과 재산을 함께 확인해 주세요.'}
     } else {
       ca.body.what='성인 의료급여 수급자와 건강보험 차상위 본인부담 경감 대상자의 암 의료비(급여·비급여)를 연 최대 300만원, 진단 연도부터 연속 최대 3년 지원해요. 건강보험 일반 가입자 신규 지원은 2021년 7월부터 중단됐어요.';
       if(S.ins==='aid'||S.ins==='near'){ca.st='ok';ca.amt='연 최대 300만원 (최대 3년)';ca.why='의료급여·차상위 자격이면 대상이에요.'}
@@ -384,7 +496,8 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     if(S.crisis==='y'){
       if(r!=null&&r>.75){em.why='소득이 기준중위소득 75%를 넘어 대상이 어려울 수 있어요. 위기 직후 소득이 줄었다면 129에 상담해 보세요.';em.st='warn'}
       else {em.st=r==null?'warn':'ok';em.amt='300만원 이내';em.why=r==null?'소득을 모르면 129에 먼저 상담하세요.':'위기 상황 + 소득 기준(75% 이하)에 맞을 수 있어요.'}
-    } else em.why='갑작스러운 생계 위기가 생기면 129에 바로 연락하세요.';
+    } else if(S.crisis==='unk'){em.st='warn';em.why='긴급복지에 해당하는지 애매하다면 129에 상황을 설명하고 상담해 보세요.'}
+    else em.why='갑작스러운 생계 위기가 생기면 129에 바로 연락하세요.';
     out.push(em);
 
     // 6) 기타 (항상)
@@ -415,28 +528,36 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     var r=ratio(), el=document.getElementById('orgList'); if(!el)return;
     var list=ORGS.slice().sort(function(a,b){return orgFit(b)-orgFit(a)});
     el.innerHTML=list.map(function(o){var fit=orgFit(o),incOk=(o.inc==null||r==null||r<=o.inc);
-      var tag=!S.who?'':(fit?(incOk?'<span class="badge b-ok">내 상황과 맞을 수 있어요</span>':'<span class="badge b-warn">소득 기준 확인</span>'):'<span class="badge b-no">대상이 달라요</span>');
-      if(S.ct==='blood'&&/혈액암협회/.test(o.n)&&fit) tag='<span class="badge b-ok">혈액암 환자 우선 확인</span>';
+      var tag=!S.who?'':(fit?(incOk?'<span class="badge b-ok">조건·접수 여부 확인</span>':'<span class="badge b-warn">소득 기준 확인</span>'):'<span class="badge b-warn">진단 당시 나이·사업 대상 확인</span>');
+      if(S.ct==='blood'&&/혈액암협회/.test(o.n)&&fit) tag='<span class="badge b-ok">혈액암 관련 · 모집 여부 확인</span>';
       return '<div class="pc'+(fit&&S.who?' hl':'')+'"><div class="ph"><b>'+o.n+'</b>'+tag+'</div><p><b>'+o.amt+'</b></p><p>'+o.what+'</p><p class="pa"><b>신청:</b> '+o.how+'</p>'+
         '<p><a class="tel" href="tel:'+o.tel+'">☎ '+o.tel+'</a> <a href="'+o.url+'" target="_blank" rel="noopener">공식 안내 보기 ↗</a></p></div>'}).join('');
   }
   var last=[];
   function render(){
-    if(invalidAmount('#paid')||invalidAmount('#nonpay')){paidHint();$('[aria-invalid=true]:is(#paid,#nonpay)').focus();return;}
-    if(num('#paid')!=null&&num('#nonpay')!=null&&num('#nonpay')>num('#paid')){paidHint();$('#nonpay').focus();return;}
-    var list=evaluate();last=list;renderOrgs();
+    clearSupportResume();
+    if(S.dx==='dno'){beforeDiagnosis();return;}
+    if(!S.who||!S.ins||!S.dx||!S.ct){show(1);return;}
+    if(invalidAmount('#inc')){show(2);incHint();$('#inc').focus();return;}
+    if(invalidAmount('#paid')||invalidAmount('#nonpay')){if(editing)show(3);paidHint();$('[aria-invalid=true]:is(#paid,#nonpay)').focus();return;}
+    if(num('#paid')!=null&&num('#nonpay')!=null&&num('#nonpay')>num('#paid')){if(editing)show(3);paidHint();$('#nonpay').focus();return;}
+    clearSupportCopy();clearSupportPrintChoice();var list=evaluate();last=list;editing=false;$('#supportEditStatus').textContent='';$$('[data-edit-recalculate]').forEach(function(b){b.hidden=true});renderOrgs();
     var ord={ok:0,warn:1,no:2};list.sort(function(a,b){return ord[a.st]-ord[b.st]});
     var ok=list.filter(function(x){return x.st==='ok'}).length,chk=list.filter(function(x){return x.st==='warn'}).length;
     $('#sumOk').textContent=ok+'개';$('#sumChk').textContent=chk+'개';
     $('#resLead').textContent='답한 내용으로 대략 판단했어요. 카드를 누르면 신청처와 준비물이 나와요.';
     var B={ok:['b-ok','상담 권장'],warn:['b-warn','확인해 보세요'],no:['b-no','해당 어려움']};
+    $('#supportNextContactText').textContent=S.crisis==='y'
+      ?'생계가 갑자기 어려워졌다면 129에 긴급복지를 문의하세요. 치료비 지원은 병원 사회사업실이나 공단에도 함께 물어보세요.'
+      :S.crisis==='unk'?'생계 위기에 해당하는지 애매하면 129에 물어보세요. 치료비와 서류는 병원 의료사회복지팀에서 상담할 수 있어요.'
+      :'어느 제도부터 물어볼지 모르겠다면 다니는 병원의 의료사회복지팀에 전화하세요. “치료비 부담이 커서 지원 상담을 받고 싶어요”라고 말하면 돼요.';
     $('#resList').innerHTML=list.map(function(x,i){var b=B[x.st];
-      return '<article class="res'+(x.st==='no'?' no':'')+(i<2&&x.st!=='no'?' on':'')+'"><button type="button" aria-expanded="'+(i<2&&x.st!=='no')+'"><span class="badge '+b[0]+'">'+b[1]+'</span><span><h4>'+x.title+'</h4>'+(x.amt?'<div class="amt">'+x.amt+'</div>':'')+'<div class="why">'+x.why+'</div></span></button>'+
-      '<div class="body"><dl><dt>무엇</dt><dd>'+x.body.what+'</dd><dt>어디서</dt><dd>'+x.body.where+'</dd><dt>준비물</dt><dd>'+x.body.need+'</dd></dl>'+
+      return '<article class="res'+(x.st==='no'?' no':'')+(i<2&&x.st!=='no'?' on':'')+'"><button type="button" aria-controls="support-result-panel-'+i+'" aria-labelledby="support-result-title-'+i+'" aria-expanded="'+(i<2&&x.st!=='no')+'"><span class="badge '+b[0]+'">'+b[1]+'</span><span><span class="res-title" id="support-result-title-'+i+'">'+x.title+'</span>'+(x.amt?'<span class="amt">'+x.amt+'</span>':'')+'<span class="why">'+x.why+'</span></span></button>'+
+      '<div class="body" id="support-result-panel-'+i+'"><dl><dt>무엇</dt><dd>'+x.body.what+'</dd><dt>어디서</dt><dd>'+x.body.where+'</dd><dt>준비물</dt><dd>'+x.body.need+'</dd></dl>'+
       x.body.tel.map(function(t){return '<a class="tel" href="tel:'+t[1]+'">☎ '+t[0]+' '+t[1]+'</a>'}).join('')+'</div></article>'}).join('');
     var todo=[];
     if(S.dx!=='dno')todo.push('병원 원무과에 “산정특례 등록됐나요?” 확인하기');else todo.push('확진되면 그날 원무과에 산정특례 신청하기');
-    if(list.some(function(x){return x.id==='dis'&&x.st!=='no'}))todo.push('진료비 영수증·세부내역서 모아 두기(재난적 의료비는 퇴원 후 180일 이내 신청)');
+    if(list.some(function(x){return x.id==='dis'&&x.st!=='no'}))todo.push('진료비 영수증·세부내역서를 모으고 공단에 기한 확인하기. 재난적 의료비는 최종 진료일(입원은 퇴원일) 다음 날부터 180일 이내 신청. 입원 중 직접지급은 퇴원 전 상담');
     if(list.some(function(x){return x.id==='ca'&&x.st!=='no'}))todo.push('주소지 보건소에 암환자 의료비 지원 등록 문의하기');
     if(list.some(function(x){return x.id==='em'&&x.st!=='no'}))todo.push('129에 전화해 긴급복지 상담 받기');
     todo.push('입원 예정이면 원무과에 “신포괄수가 병원인지, 내 항암제가 비포괄인지” 물어보기');
@@ -446,13 +567,56 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     $('#stepTxt').textContent='결과';goTo($('#result'));
   }
   $('#resList').addEventListener('click',function(e){var b=e.target.closest('.res > button');if(!b)return;var a=b.parentNode;a.classList.toggle('on');b.setAttribute('aria-expanded',a.classList.contains('on'))});
+  var editing=false;
+  $$('[data-support-edit]').forEach(function(button){button.onclick=function(){
+    editing=true;last=[];clearSupportCopy();clearSupportPrintChoice();
+    $('#resList').replaceChildren();$('#todo').replaceChildren();$('#supportNextContactText').textContent='';
+    $('#sumOk').textContent='';$('#sumChk').textContent='';$('#resLead').textContent='';
+    $('#supportEditStatus').textContent='다른 답변은 그대로 남아요. 수정한 뒤 다시 확인하세요.';
+    $$('[data-edit-recalculate]').forEach(function(b){b.hidden=false});
+    show(+button.dataset.supportEdit);
+  }});
+  $$('[data-edit-recalculate]').forEach(function(button){button.onclick=render});
+  function clearSupportPrintChoice(){
+    $('#supportPrintPrivate').checked=false;document.body.classList.remove('support-print-private');
+  }
+  $('#supportPrintPrivate').onchange=function(){document.body.classList.toggle('support-print-private',this.checked)};
+  $('#supportPrintBtn').onclick=function(){window.print()};
+  window.addEventListener('afterprint',clearSupportPrintChoice);
   $('#go').onclick=render;
-  $('#restart').onclick=function(){location.hash='';location.reload()};
+  $('#restart').onclick=function(){if(!confirm('이 화면에 입력한 답변과 결과를 지우고 처음부터 시작할까요? 이미 저장하거나 복사한 내용은 지워지지 않아요.'))return;history.replaceState(null,'',location.pathname+location.search);location.reload()};
+  var copyRequest=0,copyOpener=null;
+  function clearSupportCopy(){
+    copyRequest++;$('#supportCopyText').value="";$('#supportCopyFallback').hidden=true;$('#supportCopyStatus').textContent="";
+  }
+  function copySupportText(text,label,opener){
+    clearSupportCopy();copyOpener=opener;var seq=copyRequest,source=last;
+    function current(){return copyRequest===seq&&last===source&&!$('#result').hidden}
+    function success(){if(current())$('#supportCopyStatus').textContent=label+' 복사했어요.'}
+    function fail(){
+      if(!current())return;
+      var field=$('#supportCopyText');field.value=text;$('#supportCopyFallback').hidden=false;
+      $('#supportCopyStatus').textContent='자동 복사를 할 수 없어요. 아래 내용을 직접 복사하세요.';
+      field.focus();field.select();
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(success,fail);
+      else fail();
+    }catch(e){fail()}
+  }
+  $('#supportCopyClose').onclick=function(){clearSupportCopy();if(copyOpener)copyOpener.focus()};
   $('#copy').onclick=function(){
+    if(!last.length||$('#result').hidden)return;
+    copySupportText('[아프다 환자 지원 안내]\n치료비 지원 살펴보기: https://apuda.app/support/\n병원 의료사회복지팀에 상담하는 방법: https://apuda.app/support/#sw','공유용 안내를',this);
+  };
+  $('#copyConsult').onclick=function(){
+    if(!last.length||$('#result').hidden)return;
+    clearSupportCopy();
+    if(!confirm('상담용 결과에는 답변에서 계산한 금액 등 민감한 정보가 포함될 수 있어요. 상담에 쓸 내용을 이 기기의 클립보드에 복사할까요?'))return;
     var L={ok:'상담 권장',warn:'확인 필요',no:'해당 어려움'};
     var t='[ApuDa 암 치료비 지원 확인 결과]\n'+last.filter(function(x){return x.st!=='no'}).map(function(x){return '· '+x.title+' — '+L[x.st]+(x.amt?' / '+x.amt:'')+'\n  '+x.why+'\n  신청: '+x.body.where.replace(/<[^>]+>/g,'')}).join('\n')+
-      '\n\n※ 대략적인 판단이에요. 실제 지원은 기관 심사로 정해져요.\napuda.app/support/';
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('복사했어요. 카톡·메모에 붙여 넣으세요')},function(){prompt('아래 내용을 복사하세요',t)});
+      '\n\n※ 대략적인 판단이에요. 실제 지원은 기관 심사로 정해져요.\nhttps://apuda.app/support/';
+    copySupportText(t,'상담용 결과를',this);
   };
 
   // ===== 산정특례 계산기 =====
@@ -464,9 +628,10 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     var base=type==='in'?.2:.6,a=tot*base,b=tot*.05,mx=Math.max(a,b);
     bar.innerHTML='<div class="row"><span>일반</span><div class="track"><div class="fill" style="width:'+(a/mx*100)+'%"></div></div><span>'+man(a)+'</span></div>'+
       '<div class="row"><span>산정특례</span><div class="track"><div class="fill hi" style="width:'+Math.max(2,b/mx*100)+'%"></div></div><span>'+man(b)+'</span></div>';
-    msg.innerHTML='산정특례를 받으면 내 돈이 <span class="big">'+man(a-b)+'</span> 줄어요 ('+(type==='in'?'입원 20%':'외래 60%')+' → 5%).';
+    msg.innerHTML='대표 부담률을 적용한 예시의 차이는 <span class="big">'+man(a-b)+'</span>입니다 ('+(type==='in'?'입원 20%':'외래 60%')+' → 5%). 실제 납부액은 원무과에 확인해 주세요.';
   }
   calc();renderOrgs();
+  $('[data-step="1"]').hidden=false;$('#supportOfflineGuide').hidden=true;
 })();
 </script>
 <script src="/assets/apuda-bot.js?v=20261019" defer></script>
