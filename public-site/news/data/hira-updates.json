@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-10T09:05:23.489586+09:00",
+  "generated_at": "2026-12-11T09:05:12.554304+09:00",
   "window_days": 30,
   "status": "ok",
   "items": [
@@ -69,7 +69,7 @@
       "document_type": "공식 고시·공지",
       "category": "건강보험 기준",
       "department": "청구관리부",
-      "title": "[청구방법] 고시 제2026-249호 「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」 일부개정 새글",
+      "title": "[청구방법] 고시 제2026-249호 「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」 일부개정",
       "published_at": "2026-12-03T00:00:00+09:00",
       "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12395&brdScnBltNo=4&pgmid=HIRAA020002000100",
       "detail_link_verified": true,
@@ -84,7 +84,7 @@
       "document_type": "공식 고시·공지",
       "category": "건강보험 기준",
       "department": "의료행위등재부",
-      "title": "[행위] 고시 제2026 - 243호 「본인일부부담금 산정특례에 관한 기준」일부개정 새글",
+      "title": "[행위] 고시 제2026 - 243호 「본인일부부담금 산정특례에 관한 기준」일부개정",
       "published_at": "2026-12-03T00:00:00+09:00",
       "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12394&brdScnBltNo=4&pgmid=HIRAA020002000100",
       "detail_link_verified": true,
@@ -210,21 +210,6 @@
       "detail_link_verified": true,
       "attachments": [],
       "summary": "□ [ 관리 -1] 도수치료 급여기준 개정에 따라 변경된 「 도수치료 관리시스템 」 API 개발가이드를 안내드립니다 .",
-      "oncology_related": false,
-      "source_list_url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100",
-      "criteria_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000400"
-    },
-    {
-      "agency": "건강보험심사평가원",
-      "document_type": "공식 고시·공지",
-      "category": "건강보험 기준",
-      "department": "청구관리부",
-      "title": "[청구방법] 고시 제2026-241호 「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」 일부개정",
-      "published_at": "2026-11-27T00:00:00+09:00",
-      "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12364&brdScnBltNo=4&pgmid=HIRAA020002000100",
-      "detail_link_verified": true,
-      "attachments": [],
-      "summary": "(보건복지부 고시 제2026-241호, 2026.11.26.) 「요양급여비용 청구방법, 심사청구서·명세서서식 및 작성요령」이 다음과 같이 개정 · 발령되었음을 알려드립니다.",
       "oncology_related": false,
       "source_list_url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100",
       "criteria_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000400"
