@@ -13,3 +13,19 @@ test('unknown drug type',()=>{const o=fixture();o.DRUGS[0].type='wrong';assert.o
 test('runtime data augmentation',()=>{const o=loadCatalog('window.APUDA_ONC={DRUGS:[]};','window.APUDA_ONC.DRUGS.push({id:"d"});');assert.equal(o.DRUGS[0].id,'d');});
 test('CSV quoting and formula defense',()=>{const o=fixture();o.DRUGS[0].ko='=1+1';o.DRUGS[0].en='a"b';const s=toCsv(run(o).drugRows);assert.ok(s.includes("\"'=1+1\""));assert.ok(s.includes('"a""b"'));});
 test('group patterns only candidate classification',()=>{const o=fixture();o.DRUGS[0].en='Drug/Other';assert.equal(run(o).counts.namePatternReview,1);});
+
+test('llms navigation hubs match generated source and public sitemap',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const [llms,sitemap,builder]=await Promise.all(['llms.txt','sitemap.xml','scripts/build-seo.mjs'].map(p=>readFile(new URL('../public-site/'+p,import.meta.url),'utf8')));
+  const links=[...llms.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map(m=>m[1]);
+  const urls=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
+  assert.equal(new Set(links).size,links.length);
+  assert.ok(links.every(u=>urls.has(u)));
+  for(const path of ['/library/drugs/','/library/biomarkers/','/library/treatment-map/','/library/regimens/']){
+    assert.equal(links.filter(u=>u==='https://apuda.app'+path).length,1,path);
+    assert.ok(builder.includes('mdLink(')&&builder.includes(JSON.stringify(path)),path);
+  }
+  assert.ok(llms.includes('전문의 검토는 완료되지 않았으며'));
+  assert.ok(llms.includes('개별 약제·검사·치료의 임상 승인이나 국내 허가·급여를 증명하는 목록은 아닙니다.'));
+  assert.ok(!links.some(u=>/\/library\/drugs\/\?/.test(u)));
+});

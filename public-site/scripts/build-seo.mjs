@@ -431,6 +431,13 @@ const llms = [
   ...[...books.values()].sort((x, y) => x.number.localeCompare(y.number))
     .map((b) => mdLink(b.name + ' 진단 후 첫 30일', '/library/first30/books/' + b.number)),
   '',
+  '## 의료정보 탐색 도구',
+  "다음은 환자교육용 탐색 도구입니다. 개별 약제·검사·치료의 임상 승인이나 국내 허가·급여를 증명하는 목록은 아닙니다. 자료의 검토 범위와 담당 의료진의 안내를 확인하세요.",
+  mdLink("항암제·약물군 정보 (Drug Hub)", "/library/drugs/"),
+  mdLink("바이오마커 검사 안내", "/library/biomarkers/"),
+  mdLink("암종별 치료결정 지도", "/library/treatment-map/"),
+  mdLink("항암요법별 관리 가이드", "/library/regimens/"),
+  '',
   '## Optional',
   mdLink('맞춤 건강검진 선택 도구', '/checkup/'),
   mdLink('암환자 지원 정보', '/support/'),
