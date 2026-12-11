@@ -270,6 +270,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 <section class="card sec" id="orgs">
   <h2>단체·재단 지원</h2>
   <p>정부 제도와 별도로 암 관련 협회·재단이 치료비를 지원해요. 위 질문에 답하면 내 상황에 맞는 곳을 먼저 보여줘요. 대부분 <b>예산이 정해져 있고 마감이 있어서</b> 빨리 물어보는 게 좋아요.</p>
+  <p id="supportOrgFallback" class="mini">재단 홈페이지가 열리지 않으면 <a href="#sw">병원 의료사회복지팀 상담 방법</a>을 확인하세요. 공공 복지제도 문의는 <a href="tel:129">보건복지상담센터 129</a>로 할 수 있어요.</p>
   <div class="pay" id="orgList"><p class="note">지원 카드가 열리지 않으면 <a href="#sw">병원 상담 안내</a>나 <a href="/support/v4/#directory">지원 제도 목록</a>을 확인하세요.</p></div>
   <p class="mini">2026년 10월에 각 단체 공식 안내로 확인했어요. 금액·대상·모집 시기는 바뀔 수 있으니 신청 전에 꼭 전화로 확인하세요. 단체끼리 중복 지원이 안 되는 경우가 많아요.</p>
 </section>
@@ -606,7 +607,7 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
       var tag=!S.who?'':(fit?(incOk?'<span class="badge b-ok">조건·접수 여부 확인</span>':'<span class="badge b-warn">소득 기준 확인</span>'):'<span class="badge b-warn">진단 당시 나이·사업 대상 확인</span>');
       if(S.ct==='blood'&&/혈액암협회/.test(o.n)&&fit) tag='<span class="badge b-ok">혈액암 관련 · 모집 여부 확인</span>';
       return '<div class="pc'+(fit&&S.who?' hl':'')+'"><div class="ph"><b>'+o.n+'</b>'+tag+'</div><p><b>'+o.amt+'</b></p><p>'+o.what+'</p><p class="pa"><b>신청:</b> '+o.how+'</p>'+
-        '<p><a class="tel" href="tel:'+o.tel+'">☎ '+o.tel+'</a> <a href="'+o.url+'" target="_blank" rel="noopener noreferrer">단체 안내 (새 탭)</a></p></div>'}).join('');
+        '<p><a class="tel" href="tel:'+o.tel+'">'+(o.tel==='129'?'공공 복지 상담 129':'☎ '+o.tel)+'</a> <a href="'+o.url+'" target="_blank" rel="noopener noreferrer">단체 안내 (새 탭)</a></p></div>'}).join('');
   }
   var last=[];
   function render(){
