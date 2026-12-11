@@ -1,8 +1,24 @@
 {
-  "checked_at": "2026-12-11T01:18:36.869634+00:00",
-  "last_success_at": "2026-12-11T01:18:36.869634+00:00",
+  "checked_at": "2026-12-11T17:52:07.216862+00:00",
+  "last_success_at": "2026-12-11T17:52:07.216862+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "10 years of showing our work in health and AI",
+      "url": "https://blog.google/innovation-and-ai/technology/health/10-years-health-ai-research/",
+      "source": "Google",
+      "published_at": "2026-12-11T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "source": "OpenAI",
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Get more done in Chrome with 3 updates to skills",
       "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
@@ -226,45 +242,17 @@
       "published_at": "2026-12-08T18:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "Bringing Nano Banana 3 to Google Flow",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/",
-      "source": "Google",
-      "published_at": "2026-12-08T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Create comics with Gemini Notebook.",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/comic/",
-      "source": "Google",
-      "published_at": "2026-12-08T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-11T01:18:36.869634+00:00",
+    "checked_at": "2026-12-11T17:52:07.216862+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
-        "date": "2026-12-11",
-        "title": "기말고사(1학년)"
-      },
-      {
-        "date": "2026-12-12",
-        "title": "기말고사(1학년)"
-      },
-      {
         "date": "2026-12-12",
         "title": "토요휴업일"
-      },
-      {
-        "date": "2026-12-13",
-        "title": "기말고사(1학년)"
       },
       {
         "date": "2026-12-14",
@@ -319,20 +307,148 @@
         "title": "종업식"
       },
       {
+        "date": "2027-01-06",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-07",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-08",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-09",
+        "title": "겨울방학"
+      },
+      {
         "date": "2027-01-09",
         "title": "토요휴업일"
+      },
+      {
+        "date": "2027-01-10",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-11",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-12",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-13",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-14",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-15",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-16",
+        "title": "겨울방학"
       },
       {
         "date": "2027-01-16",
         "title": "토요휴업일"
       },
       {
+        "date": "2027-01-17",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-18",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-19",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-20",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-21",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-22",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-23",
+        "title": "겨울방학"
+      },
+      {
         "date": "2027-01-23",
         "title": "토요휴업일"
       },
       {
+        "date": "2027-01-24",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-25",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-26",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-27",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-28",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-29",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-01-30",
+        "title": "겨울방학"
+      },
+      {
         "date": "2027-01-30",
         "title": "토요휴업일"
+      },
+      {
+        "date": "2027-01-31",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-01",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-02",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-03",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-04",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-05",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-06",
+        "title": "겨울방학"
       },
       {
         "date": "2027-02-06",
@@ -340,7 +456,15 @@
       },
       {
         "date": "2027-02-07",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-07",
         "title": "설날"
+      },
+      {
+        "date": "2027-02-08",
+        "title": "겨울방학"
       },
       {
         "date": "2027-02-08",
@@ -348,23 +472,103 @@
       },
       {
         "date": "2027-02-09",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-09",
         "title": "대체공휴일"
+      },
+      {
+        "date": "2027-02-10",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-11",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-12",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-13",
+        "title": "겨울방학"
       },
       {
         "date": "2027-02-13",
         "title": "토요휴업일"
       },
       {
+        "date": "2027-02-14",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-15",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-16",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-17",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-18",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-19",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-20",
+        "title": "겨울방학"
+      },
+      {
         "date": "2027-02-20",
         "title": "토요휴업일"
       },
       {
+        "date": "2027-02-21",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-22",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-23",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-24",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-25",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-26",
+        "title": "겨울방학"
+      },
+      {
+        "date": "2027-02-27",
+        "title": "겨울방학"
+      },
+      {
         "date": "2027-02-27",
         "title": "토요휴업일"
+      },
+      {
+        "date": "2027-02-28",
+        "title": "겨울방학"
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-11T01:18:36.869634+00:00",
+    "last_success_at": "2026-12-11T17:52:07.216862+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
