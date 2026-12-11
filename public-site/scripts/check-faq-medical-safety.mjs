@@ -87,25 +87,28 @@ for (const [slug, number] of [['bladder', 93], ['laryngeal', 90], ['sarcoma', 96
 const koreanServiceSources = [
   ['nhis-cancer-copay-special', (answer) => /산정특례/.test(answer) && /5\s?%/.test(answer), 'https://www.nhis.or.kr/'],
   ['ncc-cancer-info-line', (answer) => /1577-8899/.test(answer), 'https://www.cancer.go.kr/'],
-  ['khepi-quitline', (answer) => /1544-9030/.test(answer), 'https://www.nosmokeguide.go.kr/'],
+  // nosmokeguide.go.kr pages return HTTP 410 since #444; the quitline record now
+  // points at the National Cancer Center phone-counselling guide.
+  ['khepi-quitline', (answer) => /1544-9030/.test(answer), ['https://www.nosmokeguide.go.kr/', 'https://www.ncc.re.kr/']],
 ];
 for (const [slug, faq] of faqs) {
   for (const item of faq.items) {
     for (const [id, mentions, host] of koreanServiceSources) {
       if (!mentions(item.a)) continue;
-      assert(item.review.sourceRefs.includes(id) && faq.sources[id]?.url.startsWith(host),
+      assert(item.review.sourceRefs.includes(id) && [host].flat().some((h) => faq.sources[id]?.url.startsWith(h)),
         `${slug} #${item.n}: Korean public-service fact needs source ${id}`);
     }
   }
 }
 // Single-item Korean facts checked against Korean agency pages on 2026-11-17.
+// KHEPI (한국건강증진개발원, a public agency) moved its clinic guide to khepi.or.kr in #444.
 for (const [slug, number, id] of [
   ['bladder', 89, 'khepi-smoking-clinic'], ['stomach', 14, 'mohw-cancer-drug-coverage-202610'],
   ['thyroid', 9, 'ncc-thyroid-treatment'], ['all', 97, 'ncc-pediatric-cancer-support'],
   ['aml', 98, 'mohw-sickness-benefit-pilot'], ['colorectal', 71, 'mfds-clinical-trial-search'],
 ]) {
   const item = faqs.get(slug).items.find((entry) => entry.n === number);
-  assert(item?.review.sourceRefs.includes(id) && /\.go\.kr\//.test(faqs.get(slug).sources[id]?.url ?? ''),
+  assert(item?.review.sourceRefs.includes(id) && /\.go\.kr\/|^https:\/\/[a-z0-9.-]*khepi\.or\.kr\//.test(faqs.get(slug).sources[id]?.url ?? ''),
     `${slug} #${number}: Korean agency source ${id} missing`);
 }
 assert(!faqs.get('stomach').items.find((entry) => entry.n === 14).a.includes('보도 기준'), 'Stomach #14 must cite the official announcement');
