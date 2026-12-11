@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
+import { classifyFaqDrift, summarizeFaqDrift } from './discovery-faq-drift.mjs';
 
 const root = fileURLToPath(new URL('../public-site/', import.meta.url));
 const temp = await mkdtemp(join(tmpdir(), 'apuda-geo-video-'));
@@ -85,7 +86,7 @@ try {
   const parents = routes.filter(u => u.pathname.split('/').filter(Boolean).length === 3);
   assert.equal(parents.length, 30);
   let parentQuestions = 0, topicQuestions = 0, linked = 0;
-  const snapshots = new Map(), drift = [], topicsBySlug = new Map();
+  const snapshots = new Map(), drift = [], driftRows = [], topicsBySlug = new Map();
   for (const url of routes) {
     const slug = url.pathname.split('/')[3];
     const parent = parents.some(p => p.pathname === url.pathname);
@@ -115,7 +116,10 @@ try {
       topicsBySlug.set(slug, all);
     }
     // Report all unrelated changes before any generated page replaces a committed page.
-    if (clean(generated.replace(link(slug), '')) !== clean(existing.replace(link(slug), ''))) drift.push(file);
+    if (clean(generated.replace(link(slug), '')) !== clean(existing.replace(link(slug), ''))) {
+      drift.push(file);
+      driftRows.push({file,...classifyFaqDrift(clean(generated.replace(link(slug), '')),clean(existing.replace(link(slug), '')))});
+    }
     snapshots.set(file, generated);
   }
   assert.equal(parentQuestions, 3000);
@@ -130,6 +134,9 @@ try {
     registeredCancers: Object.keys(catalog).length, videos: Object.values(catalog).flat().length,
     newNonVideoGenerationDrift: 0, legacyFullBuildStatus: drift.length ? 'REVIEW_REQUIRED' : 'PASS',
     legacyFullBuildDriftCount: drift.length, legacyFullBuildDrift: drift, repeatBuildIdentical: true }, null, 2));
+  console.log('DISCOVERY_FAQ_DRIFT '+JSON.stringify(summarizeFaqDrift(driftRows)));
+  // Detailed machine-readable records in logs; never publish answer text or overwrite pages.
+  for(const row of driftRows) console.log('DISCOVERY_FAQ_DRIFT_PAGE '+JSON.stringify({file:row.file,categories:row.categories,changedQuestionCount:row.changedQuestionCount,changes:row.changes}));
   // A dedicated full rebuild must still fail on any drift. The scoped GEO16
   // CI passes only if the verified old generator reproduces exactly the same
   // non-video HTML, and checked-in pages contain all expected links.

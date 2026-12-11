@@ -29,3 +29,23 @@ test('llms navigation hubs match generated source and public sitemap',async()=>{
   assert.ok(llms.includes('개별 약제·검사·치료의 임상 승인이나 국내 허가·급여를 증명하는 목록은 아닙니다.'));
   assert.ok(!links.some(u=>/\/library\/drugs\/\?/.test(u)));
 });
+
+test('FAQ drift classifier separates answer, source, review and shell differences',async()=>{
+  const {classifyFaqDrift,summarizeFaqDrift}=await import('./discovery-faq-drift.mjs');
+  const page=(answer,source,review,shell)=>shell+'<li><details id="q1"><summary><h3>Q</h3></summary><div class="answer">'+review+'<p>'+answer+'</p><div class="sources">'+source+'</div><small>notice</small></div></details></li>';
+  const before=page('a','s','','header');
+  assert.deepEqual(classifyFaqDrift(before,before).categories,[]);
+  const changed=classifyFaqDrift(page('b','t','<p class="rv rv-draft">review</p>','changed'),before);
+  assert.deepEqual(changed.categories,['ANSWER','PAGE_SHELL','REVIEW','SOURCES']);
+  const rows=[{file:'library/faq/lung/index.html',...changed},{file:'library/faq/lung/topic/index.html',...changed}];
+  const summary=summarizeFaqDrift(rows);
+  assert.equal(summary.uniqueChangedQuestions,1);
+  assert.equal(summary.pageCategories.ANSWER,2);
+  assert.equal(summary.questionCategories.ANSWER,1);
+  assert.equal(summary.mainPages,1);
+  assert.equal(summary.topicPages,1);
+});
+test('FAQ drift classifier does not label unknown markup safe',async()=>{
+  const {classifyFaqDrift}=await import('./discovery-faq-drift.mjs');
+  assert.ok(classifyFaqDrift('<html>b</html>','<html>a</html>').categories.includes('UNPARSED_STRUCTURE'));
+});
