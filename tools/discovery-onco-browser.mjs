@@ -63,6 +63,37 @@ try {
     await goto(p,'treatment-map','?cancer=pancreatic');assert.equal(await p.locator('.ctab.on').getAttribute('data-c'),'pancreas');
     await goto(p,'treatment-map','?cancer=unknown');assert.ok(await p.locator('#map [role="status"]').isVisible());
   });
+
+  await run('review:all 30 map routes', {viewport:{width:390,height:900}}, async p=>{
+    await goto(p,'treatment-map');
+    const cancers=await p.evaluate(()=>Object.entries(window.APUDA_ONC.CANCERS).map(([id,c])=>({id,draft:c.draft===true})));
+    assert.equal(cancers.length,30);
+    assert.equal(cancers.filter(c=>c.draft).length,18);
+    for(const c of cancers){
+      await goto(p,'treatment-map','?cancer='+encodeURIComponent(c.id));
+      assert.equal(await p.locator('#map [data-review-status="pending"]').count(),c.draft?1:0,c.id);
+      if(c.draft) assert.ok(await p.locator('#map [data-review-status="pending"]').isVisible(),c.id);
+    }
+  });
+  for(const slug of ['drugs','biomarkers']) await run('review:'+slug+':mixed and draft-only', {viewport:{width:390,height:900}}, async p=>{
+    await goto(p,slug);
+    const rows=await p.evaluate(slug=>{
+      const O=window.APUDA_ONC;
+      return (slug==='drugs'?O.DRUGS:O.MARKERS).map(d=>({id:d.id,cancers:d.cancers,flags:d.cancers.map(c=>O.CANCERS[c].draft===true)}));
+    },slug);
+    const mixed=rows.find(d=>d.flags.some(Boolean)&&d.flags.some(x=>!x));
+    const only=rows.find(d=>d.flags.length&&d.flags.every(Boolean));
+    const legacy=rows.find(d=>d.flags.length&&d.flags.every(x=>!x));
+    assert.ok(mixed&&only&&legacy,'fixtures from real source');
+    for(const d of [mixed,only,legacy]){
+      await goto(p,slug,'?id='+encodeURIComponent(d.id));
+      assert.ok(await p.locator('#dview h2').isVisible(),d.id);
+      const notice=p.locator('#dview [data-review-status="pending"]');
+      assert.equal(await notice.count(),d===legacy?0:1,d.id);
+      if(d!==legacy){assert.ok(await notice.isVisible());assert.ok(await notice.locator('a[href="/library/review/"]').isVisible());}
+      if(slug==='drugs')await p.locator('#dsupply').getByText('데이터 없음').waitFor();
+    }
+  });
 } finally {await browser.close();}
 const summary={scope:'real repository assets on local HTTP; external network, bot, news and supply not verified',total:results.length,passed:results.filter(x=>x.status==='PASS').length,failed:results.filter(x=>x.status==='FAIL').length,results};
 console.log(JSON.stringify(summary,null,2));
