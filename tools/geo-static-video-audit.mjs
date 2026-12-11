@@ -48,7 +48,12 @@ try {
   const baselineSource = source.slice(0, start) + source.slice(end).replaceAll(hook, '');
   // Reverse only the three explicitly reviewed editorial title changes for historical generator fingerprint.
   const historicalSource = baselineSource.replace("aml: { topics: '(AML)·APL 구분·골수검사'","aml: { topics: '골수검사·APL·유전자검사'").replace("pcnsl: { topics: '(PCNSL)·뇌 MRI·조직검사'","pcnsl: { topics: '뇌 MRI·조직검사·스테로이드'").replace("myeloma: { topics: 'CRAB·SLiM·MGUS·골수검사'","myeloma: { topics: 'MGUS·CRAB·골수검사'").replace("bladder: { topics: '혈뇨·방광내시경·방광보존'","bladder: { topics: '혈뇨·방광내시경·병기'").replace("brain: { topics: '교모세포종·MRI·분자진단'","brain: { topics: 'MRI·WHO 등급·분자진단'").replace("cervical: { topics: 'HPV·세포검사·치료 부작용'","cervical: { topics: 'HPV·세포검사·치료'").replace("testicular: { topics: '종양표지자 AFP·β-hCG·LDH'","testicular: { topics: 'AFP·β-hCG·LDH·병기'").replace("melanoma: { topics: '피부암과의 차이·점·조직검사'","melanoma: { topics: '피부 병변·조직검사·병리'").replace("nasopharyngeal: { topics: '증상·목 멍울·EBV·조직검사'","nasopharyngeal: { topics: 'EBV·목 멍울·조직검사'").replace("thyroid: { topics: '가족력·결절·초음파·세침흡인검사'","thyroid: { topics: '결절·초음파·세침흡인검사'");
-  const blob = createHash('sha1').update('blob ' + Buffer.byteLength(historicalSource, 'utf8') + '\0').update(historicalSource).digest('hex');
+  // Reverse only the exact reviewed V2.7 navigation block for the historical fingerprint.
+  // Keep the original hash and all HTML drift comparisons unchanged.
+  const discoveryNavigationBlock = "  '## 의료정보 탐색 도구',\n  \"다음은 환자교육용 탐색 도구입니다. 개별 약제·검사·치료의 임상 승인이나 국내 허가·급여를 증명하는 목록은 아닙니다. 자료의 검토 범위와 담당 의료진의 안내를 확인하세요.\",\n  mdLink(\"항암제·약물군 정보 (Drug Hub)\", \"/library/drugs/\"),\n  mdLink(\"바이오마커 검사 안내\", \"/library/biomarkers/\"),\n  mdLink(\"암종별 치료결정 지도\", \"/library/treatment-map/\"),\n  mdLink(\"항암요법별 관리 가이드\", \"/library/regimens/\"),\n  '',\n";
+  assert.equal(historicalSource.split(discoveryNavigationBlock).length, 2, 'Expected exactly one reviewed discovery navigation block');
+  const historicalWithoutDiscovery = historicalSource.replace(discoveryNavigationBlock, '');
+  const blob = createHash('sha1').update('blob ' + Buffer.byteLength(historicalWithoutDiscovery, 'utf8') + '\0').update(historicalWithoutDiscovery).digest('hex');
   assert.equal(blob, '87ad547fda14d580e694e24c7ccab46e3361a1fc', 'Generator changed beyond the verified GEO16 patch; review baseline explicitly');
   await writeFile(generator, baselineSource, 'utf8');
   run();
@@ -61,6 +66,17 @@ try {
   await writeFile(generator, source, 'utf8');
   run();
   const sitemap = await read(stage, 'sitemap.xml');
+  // Verify actual generated AI guide, not merely the checked-in text or template.
+  const generatedLlms = await read(stage, 'llms.txt');
+  const checkedLlms = await read(root, 'llms.txt');
+  const navSection = s => s.match(/## 의료정보 탐색 도구\n[\s\S]*?(?=## Optional\n)/)?.[0];
+  assert.equal(navSection(generatedLlms), "## 의료정보 탐색 도구\n다음은 환자교육용 탐색 도구입니다. 개별 약제·검사·치료의 임상 승인이나 국내 허가·급여를 증명하는 목록은 아닙니다. 자료의 검토 범위와 담당 의료진의 안내를 확인하세요.\n- [항암제·약물군 정보 (Drug Hub)](https://apuda.app/library/drugs/)\n- [바이오마커 검사 안내](https://apuda.app/library/biomarkers/)\n- [암종별 치료결정 지도](https://apuda.app/library/treatment-map/)\n- [항암요법별 관리 가이드](https://apuda.app/library/regimens/)\n\n", 'Generated discovery navigation mismatch');
+  assert.equal(navSection(checkedLlms), navSection(generatedLlms), 'Checked-in navigation differs from generator');
+  const generatedLinks = [...generatedLlms.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map(m=>m[1]);
+  assert.equal(new Set(generatedLinks).size, generatedLinks.length, 'Duplicate generated AI links');
+  assert.ok(generatedLinks.every(u=>locations(sitemap).includes(u)), 'Generated AI link outside sitemap');
+  assert.ok(generatedLlms.includes('전문의 검토는 완료되지 않았으며'), 'Review disclosure missing');
+  console.log('DISCOVERY_LLMS_GENERATED '+JSON.stringify({links:generatedLinks.length,hubs:4,scope:'generated navigation verified; not index status'}));
   const routes = faqRoutes(sitemap);
   const existingRoutes = faqRoutes(await read(root, 'sitemap.xml'));
   assert.deepEqual(routes.map(u => u.pathname).sort(), existingRoutes.map(u => u.pathname).sort(), 'FAQ URL set changed');
