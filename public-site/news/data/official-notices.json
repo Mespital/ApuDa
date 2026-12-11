@@ -1,8 +1,54 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-10T09:04:55.287312+09:00",
+  "generated_at": "2026-12-11T09:04:54.055803+09:00",
   "window_days": 30,
   "items": [
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "허가·심사",
+      "title": "체외진단의료기기 허가·신고·심사 등에 관한 규정 일부개정 고시",
+      "published_at": "2026-12-10T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15214&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15214&data_tp=A&file_seq=2"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15214&data_tp=A&file_seq=3"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15214&data_tp=A&file_seq=4"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "「식품·의약품 등의 연구개발사업 분류체계」 제정 고시 (식품의약품안전처 고시 제2026-82호, 2026.12.10.)",
+      "published_at": "2026-12-10T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15213&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15213&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15213&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
     {
       "agency": "식품의약품안전처",
       "document_type": "행정예고",
