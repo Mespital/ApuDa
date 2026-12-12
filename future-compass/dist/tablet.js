@@ -92,7 +92,7 @@
   'use strict';
   if(!/\/study(?:\.html)?\/?$/.test(location.pathname))return;
   var root=document.documentElement, key='fc-desk-display-v1', wake=null, requested=false, pending=false, modeButton=null;
-  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)'), reflectionDraft=null;
+  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)'), reflectionDraft=null, selectedDate='', selectedRole='';
   function get(){try{return localStorage.getItem(key)||'auto'}catch(e){return 'auto'}}
   function set(v){try{localStorage.setItem(key,v)}catch(e){}}
   function isTouch(){return matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>1;}
@@ -154,6 +154,46 @@
     if(box&&box.dataset.day!==day)sync();
   }
   function nav(t){if(window.FC_APPNAV&&FC_APPNAV.go)FC_APPNAV.go(t);}
+
+  /* V154: date pages are read-only views of the existing study planner, not duplicate records. */
+  function monday(day){return plus(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7))}
+  function validDay(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d}
+  function labelDay(d){return Number(d.slice(5,7))+'월 '+Number(d.slice(8))+'일 '+['일','월','화','수','목','금','토'][new Date(d+'T12:00:00Z').getUTCDay()]+'요일'}
+  function readModel(d){try{return window.FC_TODAY_FOCUS?FC_TODAY_FOCUS.model({date:d,parent:false}):null}catch(e){return null}}
+  function weeklySummary(day,planner,read){
+    var start=monday(day), total=0,done=0, recorded=0, rocks=((planner.weeks||{})[start]||{}).rocks||[];
+    for(var i=0;i<7;i++){var m=read(plus(start,i));if(m){recorded++;total+=m.tasks.length;done+=m.tasks.length-m.left.length}}
+    return {start:start,end:plus(start,6),total:total,done:done,recorded:recorded,goals:rocks.slice(0,3),goalsDone:rocks.filter(function(r){return r.st==='done'}).length};
+  }
+  function recommendation(model){
+    if(!model)return '공부 기록을 불러온 뒤 오늘 할 일을 정리해 보자.';
+    if(model.left.length)return '추천: '+String(model.left[0].title||'첫 번째 할 일')+'부터 시작해 봐.';
+    if(model.due.length)return '추천: 오늘 예정된 복습부터 확인해 보자.';
+    return model.tasks.length?'오늘 등록한 할 일을 모두 완료했어. 잠깐 쉬거나 하루를 정리해 봐.':'오늘 등록된 할 일이 없어. 필요한 공부 한 가지를 추가해 봐.';
+  }
+  function drawNotebook(content,day,planner,model){
+    var chosen=selectedDate||day, week=weeklySummary(chosen,planner,readModel), m=chosen===day?model:readModel(chosen);
+    var history=(planner.days||{})[chosen], el=content.querySelector('.desk-notebook');
+    var data=JSON.stringify([chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model)]);
+    if(el&&el.dataset.key===data)return;
+    if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
+    el.dataset.key=data;
+    var goals=week.goals.map(function(r){return '<li><span aria-label="'+(r.st==='done'?'완료':'미완료')+'">'+(r.st==='done'?'✓':'○')+'</span> '+esc(r.title)+'</li>'}).join('');
+    var historyHtml='';
+    if(chosen!==day){
+      var tasks=m?m.tasks.map(function(x){return '<li><span aria-label="'+(x.done?'완료':'미완료')+'">'+(x.done?'✓':'○')+'</span> '+esc(x.title)+(x.subject?' <small>'+esc(x.subject)+'</small>':'')+'</li>'}).join(''):'';
+      var fields=[['오늘 잘한 것','good'],['내일 바꿀 것','change'],['내일 첫 할 일','a1']];
+      historyHtml='<section class="desk-day-page"><div class="desk-notebook-head"><h2>'+esc(labelDay(chosen))+' '+(chosen<day?'기록':'계획')+'</h2><button type="button" data-desk-date="'+day+'">오늘로</button></div>'+
+        '<p class="desk-muted">등록된 할 일 기준 · 읽기 전용'+(chosen<day?' · 과거 시간표는 현재 반복 일정으로 재구성하지 않음':'')+'</p>'+
+        (tasks?'<ul class="desk-note-list">'+tasks+'</ul>':'<p class="desk-muted">'+(m?'이 날짜에 등록된 할 일이 없어.':'기록을 불러오지 못했어.')+'</p>')+
+        (history?'<dl class="desk-reflection-read">'+fields.filter(function(x){return history[x[1]]}).map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(history[x[1]])+'</dd>'}).join('')+'</dl>':'<p class="desk-muted">저장된 하루 마무리 기록 없음</p>')+'</section>';
+    }
+    el.innerHTML=historyHtml+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
+      '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
+      (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
+      '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>';
+  }
+
   function sync(){
     var active=enabled();root.classList.toggle('tb-desk',active);
     var bar=document.querySelector('body.app .appbar');
@@ -165,20 +205,20 @@
       modeButton.textContent=active?'기본 화면':'다이어리 모드';modeButton.setAttribute('aria-pressed',String(active));modeButton.hidden=false;
     }else if(modeButton)modeButton.hidden=true;
     var old=document.querySelector('.desk-overview');
-    if(!allowed()){requested=false;stopWake();if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();return;}
+    if(!allowed()){requested=false;stopWake();selectedDate='';if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();return;}
     var content=document.getElementById('content'),layout=content&&content.querySelector('.tf-layout');
     if(!layout)return;
     var model=null;try{if(window.FC_TODAY_FOCUS)model=FC_TODAY_FOCUS.model({parent:false})}catch(e){}
-    var day=iso(new Date()),e=exam(day);
+    var day=iso(new Date()),e=exam(day);if(!validDay(selectedDate)||selectedDate<plus(day,-90)||selectedDate>plus(day,30))selectedDate=day;
     var total=model?model.tasks.length:0, done=model?total-model.left.length:0, percent=total?Math.round(done/total*100):0;
     var planner=window.FC_PLANNER&&FC_PLANNER.get?FC_PLANNER.get():{},mission=String(planner.mission||'').slice(0,60);
-    var data=[day,e.label,e.value,e.detail,total,done,model?model.left.length:'-',model?model.due.length:'-',model?model.schedule.length:'-',mission].join('|');
+    var data=[day,e.label,e.value,e.detail,total,done,model?model.left.length:'-',model?model.due.length:'-',model?model.schedule.length:'-',mission,selectedDate].join('|');
     if(!old||old.dataset.key!==data){
       var el=old||document.createElement('section');el.className='desk-overview';el.setAttribute('aria-label','책상 거치용 오늘의 공부 요약');el.dataset.key=data;el.dataset.day=day;
-      var weekday=(new Date(day+'T12:00:00Z').getUTCDay()+6)%7,week='';
-      for(var i=0;i<7;i++){var d=plus(day,i-weekday);week+='<div class="desk-weekday'+(d===day?' is-current':'')+'"'+(d===day?' aria-current="date"':'')+'><span>'+['월','화','수','목','금','토','일'][i]+'</span><b>'+Number(d.slice(8))+'</b></div>';}
+      var start=monday(selectedDate),week='';
+      for(var i=0;i<7;i++){var d=plus(start,i),disabled=d<plus(day,-90)||d>plus(day,30);week+='<button type="button" data-desk-date="'+d+'" class="desk-weekday'+(d===day?' is-current':'')+(d===selectedDate?' is-selected':'')+'"'+(d===day?' aria-current="date"':'')+' aria-pressed="'+(d===selectedDate)+'" aria-label="'+esc(labelDay(d))+'"'+(disabled?' disabled':'')+'><span>'+['월','화','수','목','금','토','일'][i]+'</span><b>'+Number(d.slice(8))+'</b></button>';}
       el.innerHTML='<div class="desk-page-label">공부 다이어리 <span> / </span> 오늘</div><div class="desk-top"><div><div class="desk-kicker">MY STUDY JOURNAL</div><div class="desk-clock"></div><div class="desk-date"></div></div><div class="desk-exam"><small>'+esc(e.label)+'</small><strong>'+esc(e.value)+'</strong><span>'+esc(e.detail)+'</span><button type="button" data-desk-go="dates">시험 확인</button></div></div>'+
-      '<div class="desk-week-strip" aria-label="이번 주 날짜">'+week+'</div>'+
+      '<div class="desk-week-nav"><button type="button" data-desk-week="-7" aria-label="지난 주">‹</button><span>'+esc(start.slice(0,7).replace('-','.'))+' · 날짜별 기록</span><button type="button" data-desk-week="7" aria-label="다음 주">›</button><button type="button" data-desk-date="'+day+'">오늘</button></div><div class="desk-week-strip" aria-label="선택한 주의 날짜">'+week+'</div>'+
       (mission?'<p class="desk-mission">'+esc(mission)+'</p>':'')+
       '<div class="desk-progress"><div><span>오늘의 진행률</span><b>'+(model?done+' / '+total+' 완료':'기록 확인 중')+'</b></div><progress max="100" value="'+percent+'" aria-label="오늘 할 일 완료율"></progress></div>'+
       '<div class="desk-metrics"><div><span>남은 할 일</span><strong>'+esc(model?model.left.length:'–')+'<small>개</small></strong></div><div><span>오늘 복습</span><strong>'+esc(model?model.due.length:'–')+'<small>개</small></strong></div><div><span>오늘 일정</span><strong>'+esc(model?model.schedule.length:'–')+'<small>개</small></strong></div></div>'+
@@ -187,6 +227,7 @@
       var btn=el.querySelector('[data-desk-wake]');btn.hidden=!navigator.wakeLock;
       if(!navigator.wakeLock)el.querySelector('.desk-wake-status').hidden=true;
     }
+    drawNotebook(content,day,planner,model);
     var journal=content.querySelector('.desk-journal');
     if(journal&&journal.dataset.day!==day){journal.remove();journal=null;reflectionDraft=null;}
     if(!journal&&window.FC_PLANNER&&typeof FC_PLANNER.dailyReflection==='function'){
@@ -201,7 +242,9 @@
     tick();status();
   }
   document.addEventListener('click',function(ev){
-    var b=ev.target.closest&&ev.target.closest('.desk-overview button');if(!b)return;
+    var b=ev.target.closest&&ev.target.closest('.desk-overview button,.desk-notebook button');if(!b||!allowed())return;
+    if(b.dataset.deskDate||b.dataset.deskWeek){var now=iso(new Date()),d=b.dataset.deskDate||plus(selectedDate||now,Number(b.dataset.deskWeek));if(validDay(d)&&d>=plus(now,-90)&&d<=plus(now,30)){selectedDate=d;sync()}return}
+    if(b.dataset.deskAsk){window.dispatchEvent(new CustomEvent('fc-desk-ask',{detail:{question:b.dataset.deskAsk}}));return}
     if(b.dataset.deskGo){nav(b.dataset.deskGo);return}
     if(b.hasAttribute('data-desk-shiro')){var launch=document.querySelector('.shiro-launch');if(launch)launch.click();return}
     if(b.hasAttribute('data-desk-wake')){if(wake||pending){requested=false;stopWake();status()}else{requested=true;grab()}}
@@ -213,13 +256,13 @@
   document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form'))captureDraft()});
   document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal [data-pl-good],.desk-journal [data-pl-a1]'))captureDraft()});
   document.addEventListener('submit',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form[data-pl-close]'))reflectionDraft=null;},true);
-  window.addEventListener('pin-who',function(){reflectionDraft=null});
+  window.addEventListener('pin-who',function(){reflectionDraft=null;selectedDate=''});
   var scheduled=false;
   function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;sync()})}
   var content=document.getElementById('content');
   if(content&&window.MutationObserver)new MutationObserver(function(records){
     // Only follow app re-renders, not clock text changes or our own insertions.
-    if(records.some(function(r){return Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(function(n){return n.nodeType===1&&!n.classList.contains('desk-overview')&&!n.classList.contains('desk-journal')})}))queue();
+    if(records.some(function(r){return Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(function(n){return n.nodeType===1&&!n.classList.contains('desk-overview')&&!n.classList.contains('desk-journal')&&!n.classList.contains('desk-notebook')})}))queue();
   }).observe(content,{childList:true});
   ['resize','hashchange','pin-unlocked','pin-who','fc-schedule-updated'].forEach(function(n){window.addEventListener(n,queue)});
   if(window.MutationObserver)new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
