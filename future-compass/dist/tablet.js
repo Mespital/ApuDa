@@ -210,20 +210,33 @@
     return items.filter(function(n){return (!subject||n.subject===subject)&&(!q||[n.subject,n.topic,n.summary,n.date].join(' ').toLowerCase().includes(q))})
       .sort(function(a,b){return b.date.localeCompare(a.date)||b.id.localeCompare(a.id)});
   }
+  // Monthly cells use the same task inclusion rule as the Today model.
+  // One pass over tasks/notes, without building 35–42 full daily schedules.
+  function monthCellFacts(dates,tasks,pri,notes,days){
+    var counts=Object.create(null);
+    dates.forEach(function(d){counts[d]={date:d,count:0,done:0,hasNote:false,hasReflection:!!(days||{})[d]}});
+    (Array.isArray(tasks)?tasks:[]).forEach(function(x){
+      if(!x||!counts[x.date]||((pri||{})[x.id]||{}).st==='no')return;
+      counts[x.date].count++;if(x.done)counts[x.date].done++;
+    });
+    (notes||[]).forEach(function(n){if(n&&counts[n.date])counts[n.date].hasNote=true});
+    return dates.map(function(d){return counts[d]});
+  }
   function drawStudyLibrary(content,day,planner){
     var el=content.querySelector('.desk-library');
     if(!el){el=document.createElement('section');el.className='desk-library';el.setAttribute('aria-label','과목 노트와 월간 학습 계획');content.append(el)}
     var notes=window.FC_NOTES&&FC_NOTES.diaryIndex?FC_NOTES.diaryIndex():[], selected=selectedDate||day;
     var subjects=Array.from(new Set(notes.map(function(n){return n.subject}))).sort();
     var portions=[];try{if(window.FC_PLANNER&&FC_PLANNER.portions)portions=FC_PLANNER.portions()}catch(e){}
-    var key=JSON.stringify([day,selected,monthOpen,subjectFilter,noteQuery,notes,portions]);
+    var dates=monthOpen?monthDates(selected):[];
+    var cells=monthCellFacts(dates,typeof state!=='undefined'?state.tasks:[],planner.pri,notes,planner.days);
+    var key=JSON.stringify([day,selected,monthOpen,subjectFilter,noteQuery,notes,portions,cells]);
     if(el.dataset.key===key)return;
     var focused=document.activeElement, editing=focused&&el.contains(focused)&&focused.matches('[data-desk-note-query]'), caret=editing?focused.selectionStart:null;
     var expanded=Array.from(el.querySelectorAll('details.desk-note-item[open]')).map(function(n){return n.dataset.noteId});
     el.dataset.key=key;
-    var dates=monthOpen?monthDates(selected):[], datesHTML=dates.map(function(d){
-      var m=readModel(d),count=m?m.tasks.length:0,done=m?count-m.left.length:0,hasNote=notes.some(function(n){return n.date===d}),
-        hasReflection=!!(planner.days||{})[d],disabled=d<plus(day,-90)||d>plus(day,30);
+    var datesHTML=cells.map(function(cell){
+      var d=cell.date,count=cell.count,done=cell.done,hasNote=cell.hasNote,hasReflection=cell.hasReflection,disabled=d<plus(day,-90)||d>plus(day,30);
       return '<button type="button" class="desk-month-day'+(d.slice(0,7)!==selected.slice(0,7)?' outside':'')+(d===selected?' is-selected':'')+'" data-desk-date="'+d+'" aria-pressed="'+(d===selected)+'" aria-label="'+esc(labelDay(d)+(count?' 할 일 '+done+'/'+count:'')+(hasNote?' 노트 있음':'')+(hasReflection?' 하루 기록 있음':''))+'"'+(disabled?' disabled':'')+'><b>'+Number(d.slice(8))+'</b><small>'+(count?done+'/'+count:'&nbsp;')+(hasNote?' · 노트':'')+(hasReflection?' · 기록':'')+'</small></button>';
     }).join('');
     var match=filteredNotes(notes,subjectFilter,noteQuery);
@@ -288,7 +301,7 @@
       var start=monday(selectedDate),week='';
       for(var i=0;i<7;i++){var d=plus(start,i),disabled=d<plus(day,-90)||d>plus(day,30);week+='<button type="button" data-desk-date="'+d+'" class="desk-weekday'+(d===day?' is-current':'')+(d===selectedDate?' is-selected':'')+'"'+(d===day?' aria-current="date"':'')+' aria-pressed="'+(d===selectedDate)+'" aria-label="'+esc(labelDay(d))+'"'+(disabled?' disabled':'')+'><span>'+['월','화','수','목','금','토','일'][i]+'</span><b>'+Number(d.slice(8))+'</b></button>';}
       el.innerHTML='<div class="desk-page-label">공부 다이어리 <span> / </span> 오늘</div><div class="desk-top"><div><div class="desk-kicker">MY STUDY JOURNAL</div><div class="desk-clock"></div><div class="desk-date"></div></div><div class="desk-exam"><small>'+esc(e.label)+'</small><strong>'+esc(e.value)+'</strong><span>'+esc(e.detail)+'</span><button type="button" data-desk-go="dates">시험 확인</button></div></div>'+
-      '<div class="desk-week-nav"><button type="button" data-desk-week="-7" aria-label="지난 주">‹</button><span>'+esc(start.slice(0,7).replace('-','.'))+' · 날짜별 기록</span><button type="button" data-desk-week="7" aria-label="다음 주">›</button><button type="button" data-desk-date="'+day+'">오늘</button></div><div class="desk-week-strip" aria-label="선택한 주의 날짜">'+week+'</div>'+
+      '<div class="desk-week-nav"><button type="button" data-desk-week="-7" aria-label="지난 주"'+(plus(selectedDate,-7)<plus(day,-90)?' disabled':'')+'>‹</button><span>'+esc(start.slice(0,7).replace('-','.'))+' · 날짜별 기록</span><button type="button" data-desk-week="7" aria-label="다음 주"'+(plus(selectedDate,7)>plus(day,30)?' disabled':'')+'>›</button><button type="button" data-desk-date="'+day+'">오늘</button></div><div class="desk-week-strip" aria-label="선택한 주의 날짜">'+week+'</div>'+
       (mission?'<p class="desk-mission">'+esc(mission)+'</p>':'')+
       '<div class="desk-progress"><div><span>오늘의 진행률</span><b>'+(model?done+' / '+total+' 완료':'기록 확인 중')+'</b></div><progress max="100" value="'+percent+'" aria-label="오늘 할 일 완료율"></progress></div>'+
       '<div class="desk-metrics"><div><span>남은 할 일</span><strong>'+esc(model?model.left.length:'–')+'<small>개</small></strong></div><div><span>오늘 복습</span><strong>'+esc(model?model.due.length:'–')+'<small>개</small></strong></div><div><span>오늘 일정</span><strong>'+esc(model?model.schedule.length:'–')+'<small>개</small></strong></div></div>'+
