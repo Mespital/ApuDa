@@ -82,6 +82,21 @@ try {
   row('ipad-desk-responsive-css',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / tablet portrait-landscape and focus styles '+ok);
 } catch(e){row('ipad-desk-responsive-css','fail',e.name+': '+e.message);}
 try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('desk-week-strip')&&s.includes('desk-progress')&&s.includes('FC_PLANNER.dailyReflection()');
+  row('diary-controller',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / journal '+ok);
+} catch(e){row('diary-controller','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.css');const s=await r.text();
+  const ok=r.ok&&s.includes('V153 — editorial study journal')&&s.includes('.desk-journal');
+  row('diary-theme',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / journal style '+ok);
+} catch(e){row('diary-theme','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/planner.js');const s=await r.text();
+  const ok=r.ok&&s.includes('dailyReflection: closeCard');
+  row('diary-reflection-reuse',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / planner reflection '+ok);
+} catch(e){row('diary-reflection-reuse','fail',e.name+': '+e.message);}
+try {
   const {r,ms}=await get('/study.html');const s=await r.text();
   row('study-page',r.ok&&s.includes('shiro-help.js')?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / shiro loaded '+s.includes('shiro-help.js'));
 } catch(e){row('study-page','fail',e.name+': '+e.message);}
