@@ -7,6 +7,7 @@
   'use strict';
   if (typeof state === 'undefined') return;
   function isParent() { return typeof PinGate !== 'undefined' && PinGate.who() === 'parent'; }
+  function permitted(){return !isParent()&&!document.documentElement.classList.contains('pin-locked');}
   function ls(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function addD(d, n) { return new Date(Date.parse(d + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
   function diff(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 86400000); }
@@ -49,6 +50,7 @@
     return { good: f(addD(t, iv)), meh: f(addD(t, 2)), bad: '내일 다시' };
   }
   function reschedule(rid, due, rating) {
+    if(!permitted()||!FP()||!['good','meh','bad'].includes(rating)||!state.reviews.some(function(x){return x.id===rid&&!x.done}))return null;
     var p = P(), t = today(); p.again = p.again || {}; p.againDone = p.againDone || {}; p.recall = p.recall || {};
     var r = state.reviews.find(function (x) { return x.id === rid; }) || {};
     p.againDone[rid + '@' + due] = 1;
@@ -73,7 +75,10 @@
   var sheet = null;
   function close() { if (sheet) { sheet.remove(); sheet = null; } }
   function open(rid, due) {
-    var r = state.reviews.find(function (x) { return x.id === rid; }); if (!r) return;
+    if(!permitted()||!FP())return;
+    var r = state.reviews.find(function (x) { return x.id === rid; }); if (!r||r.done) return;
+    var t=today(),pending=FP().again().find(function(x){return x.r.id===rid});
+    due=pending?pending.date:t; // voluntary practice uses today, never a future scheduled date
     close();
     var pv = preview(rid, due || today());
     var qs = questions(r), ai = window.SHIRO_AI && SHIRO_AI.on && SHIRO_AI.on();
@@ -95,6 +100,7 @@
     document.body.appendChild(sheet);
   }
   function aiCheck(btn) {
+    if(!sheet||!permitted())return;
     var r = state.reviews.find(function (x) { return x.id === sheet.dataset.rid; }); if (!r) return;
     var my = sheet.querySelector('.rc-my').value.trim(), out = sheet.querySelector('.rc-ai-out');
     var q = my ? '복습 확인이야. 주제: ' + r.title + '\n질문: ' + questions(r).join(' / ') + '\n내 답: ' + my + '\n맞은 점, 빠진 점을 짧게 알려주고 정답은 2~3줄로 쉽게 설명해줘.'
@@ -116,12 +122,17 @@
     if (b.hasAttribute('data-rc-show')) { sheet.querySelector('.rc-ans').hidden = false; b.hidden = true; return; }
     if (b.hasAttribute('data-rc-ai')) { aiCheck(b); return; }
     if (d.rcRate) {
-      var next = reschedule(sheet.dataset.rid, sheet.dataset.due, d.rcRate), m = Number(next.slice(5, 7)) + '/' + Number(next.slice(8));
+      if(!sheet||!permitted()||sheet.querySelector('.rc-ans').hidden)return;
+      var next = reschedule(sheet.dataset.rid, sheet.dataset.due, d.rcRate);if(!next)return;
+      var m = Number(next.slice(5, 7)) + '/' + Number(next.slice(8));
       close();
       notice(d.rcRate === 'good' ? '좋아! 다음 확인은 ' + m + '. 기억이 더 오래가 🧠' : d.rcRate === 'meh' ? '헷갈린 거 찾은 게 진짜 공부야. ' + m + '에 다시 볼게.' : '괜찮아, 모르는 걸 안 게 시작이야. 내일 다시 짧게 볼게.');
       setTimeout(render, 200);
     }
   }, true);
+
+  window.addEventListener('pin-who',close);
+  if(window.MutationObserver)new MutationObserver(function(){if(!permitted())close()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
   /* ---------- 엄마 화면: 오늘의 승준 ---------- */
   function story() {
