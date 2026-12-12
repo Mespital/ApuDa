@@ -145,6 +145,26 @@ try {
   const {r,ms}=await get('/study.html');const s=await r.text();
   row('study-page',r.ok&&s.includes('shiro-help.js')?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / shiro loaded '+s.includes('shiro-help.js'));
 } catch(e){row('study-page','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function sectionNav(content)')&&s.includes('function prioritizeSections(content,layout,day)')&&s.includes('data-desk-jump');
+  row('diary-section-navigation',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / action-first and section navigation '+ok);
+} catch(e){row('diary-section-navigation','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.css');const s=await r.text();
+  const ok=r.ok&&s.includes('V160 — action-first journal')&&s.includes('.desk-section-nav button:focus-visible');
+  row('diary-section-style',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / responsive section controls '+ok);
+} catch(e){row('diary-section-style','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/diary-ink.js');const s=await r.text();
+  const ok=r.ok&&s.includes('data-ink-redo')&&s.includes('redoStack.push(doc.strokes.pop())')&&s.includes("window.addEventListener('pagehide'");
+  row('handwriting-editing',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / redo and page-exit persistence '+ok);
+} catch(e){row('handwriting-editing','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/shiro-study.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function learningPeriod(day,n)')&&s.includes('var ranked=insights.pending');
+  row('study-periods-and-review',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / calendar periods and unified review data '+ok);
+} catch(e){row('study-periods-and-review','fail',e.name+': '+e.message);}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
