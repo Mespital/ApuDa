@@ -72,7 +72,22 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:9px 8px
 #support-main{scroll-margin-top:74px}
 @media(max-width:360px){.num input,.bar .track{min-width:0}.nav{flex-wrap:wrap}.nav .btn{flex:1 1 110px;padding-inline:8px}.res .body dd{overflow-wrap:anywhere}}
 #supportEditBanner p{margin:0 0 8px}#supportEditBanner button{max-width:100%;white-space:normal;padding:8px 14px}#supportResultRefresh:empty{display:none}#supportCopyTools label{display:flex;align-items:center;gap:8px;min-height:44px}
+.support-call-check{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px}
+.support-call-check fieldset{border:0;padding:0;margin:0;min-width:0}
+.support-call-check label{display:flex;align-items:flex-start;gap:8px;min-height:44px;padding-block:6px;line-height:1.55}
+.support-call-check input[type=checkbox]{flex:0 0 auto;width:20px;height:20px;margin:3px 0 0}
+.support-call-check .acts{margin:8px 0}.support-call-check .btn{min-height:44px;white-space:normal}
+.support-call-check .btn:disabled{opacity:.6;cursor:not-allowed}
+.support-call-check textarea{display:block;width:100%;max-width:100%;min-height:8em;font:inherit;padding:8px}
+.support-org-actions summary{min-height:44px;display:list-item;padding-block:10px;cursor:pointer}.support-org-actions summary:focus-visible{outline:3px solid #3155a4;outline-offset:2px}
+.support-org-search{padding:12px;border:1px solid var(--line);border-radius:12px;margin-block:12px}
+.support-org-search label{display:block;font-weight:700;margin-bottom:5px}
+.support-org-search .opts{margin-top:8px}
+.support-org-search .org-entry{display:flex;flex-wrap:wrap;gap:8px}
+.support-org-search input{flex:1 1 11rem;min-width:0;border:1px solid #64748b;border-radius:8px;font:inherit;padding:8px 10px;min-height:44px}
+.support-org-search .btn,.support-org-search .opts button{min-height:44px}
 @media print{
+  .support-org-search{display:none!important}
  body{background:#fff}
  body > :not(main),main > :not(#wizard):not(#supportPublicPrint),#wizard > :not(#result),#supportCopyTools,#supportEditBanner,#supportResultRefresh,.acts{display:none!important}
  #wizard{display:none!important}
@@ -107,6 +122,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 .support-consult-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:#eef5ff;border:1px solid #c5d7f0;color:#173e73;font-weight:800;text-decoration:none}
 .hero .support-consult-link{margin-top:12px}
 .support-consult-unknown{margin:8px 0 0}.support-pause-link{display:inline-flex;align-items:center;min-height:44px;scroll-margin-top:82px}#wizard a[href="#sw"]{scroll-margin-top:82px}
+#supportBasicReset{box-sizing:border-box;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid #cad6e7;border-radius:14px;padding:18px;color:#17304e}#supportBasicReset::backdrop{background:rgba(12,29,55,.55)}#supportBasicReset h2{font-size:1.2rem;margin:0 0 8px}#supportBasicReset .btn{min-height:44px}#supportBasicResetConfirm{background:#9b231a;color:#fff;border-color:#9b231a}@media print{#supportBasicReset{display:none!important}}
 #sw:focus-visible{outline:3px solid #9cc0ff;outline-offset:2px}
 @media(max-width:560px){.res>button{flex-direction:column;gap:8px}.res>button .badge{margin-top:0}.res .body dl{grid-template-columns:64px 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
@@ -213,6 +229,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
       <h3 id="supportNextHeading">어디에 먼저 문의할까요?</h3>
       <p id="supportNextContactText"></p>
       <p><a href="#sw">병원 사회사업실에 연락하고 준비물 확인하기</a> · <a id="supportResultSources" href="#supportSources">공식 기관에서 다시 확인하기</a></p>
+      <nav class="acts" aria-label="결과를 보고 상담 준비하기"><a class="btn s" href="#supportConsultPrep" data-result-consult>전화할 때 물어볼 질문</a><a class="btn s" href="#supportDocumentGuide" data-result-consult>서류 발급처</a><a class="btn s" href="#supportProxyGuide" data-result-consult>가족이 대신 문의할 때</a></nav>
       <div class="acts" aria-label="지원 문의처">
   <a class="btn s" href="tel:1577-1000">국민건강보험공단 1577-1000</a>
   <a class="btn s" href="tel:129">보건복지상담센터 129</a>
@@ -234,7 +251,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
         <button class="btn s" type="button" id="copyConsult" aria-describedby="supportCopyNotice" aria-expanded="false" aria-controls="supportCopyFallback">상담용 결과 미리 보기</button>
         <button class="btn s" type="button" id="supportPrintBtn" aria-describedby="supportCopyNotice">인쇄·PDF</button>
         <label><input type="checkbox" id="supportPrintPrivate"> 이 앱의 인쇄·PDF 버튼으로 내 결과 포함</label>
-        <button class="btn s" type="button" id="restart">처음부터</button>
+        <button class="btn s" type="button" id="restart">답변 지우고 처음부터</button>
       </div>
       <p id="supportCopyStatus" role="status"></p>
       <section class="support-copy-panel" id="supportCopyFallback" aria-labelledby="supportCopyTitle" hidden>
@@ -271,6 +288,18 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   <h2>단체·재단 지원</h2>
   <p>정부 제도와 별도로 암 관련 협회·재단이 치료비를 지원해요. 위 질문에 답하면 내 상황에 맞는 곳을 먼저 보여줘요. 대부분 <b>예산이 정해져 있고 마감이 있어서</b> 빨리 물어보는 게 좋아요.</p>
   <p id="supportOrgFallback" class="mini">재단 홈페이지가 열리지 않으면 <a href="#sw">병원 의료사회복지팀 상담 방법</a>을 확인하세요. 공공 복지제도 문의는 <a href="tel:129">보건복지상담센터 129</a>로 할 수 있어요.</p>
+  <div class="support-org-search" id="supportOrgSearchTools" hidden>
+    <form id="supportOrgSearchForm" role="search" aria-label="단체·재단 지원 검색">
+      <label for="supportOrgSearch">단체나 지원 항목 찾기</label>
+      <div class="org-entry"><input type="search" maxlength="80" id="supportOrgSearch" placeholder="예: 교통비, 소아암, 사랑의열매" autocomplete="off" enterkeyhint="search" aria-describedby="supportOrgSearchHint"><button type="submit" class="btn p">검색</button><button type="button" class="btn s" id="supportOrgClear">검색·분류 지우기</button></div>
+    </form>
+    <div class="opts" id="supportOrgAudience" role="group" aria-label="사업 설명 분류">
+      <button type="button" data-org-audience="" aria-pressed="true">전체</button><button type="button" data-org-audience="adult" aria-pressed="false">성인 관련</button><button type="button" data-org-audience="child" aria-pressed="false">소아·청소년 관련</button>
+    </div>
+    <p class="mini" id="supportOrgSearchHint">문답을 하지 않아도 찾을 수 있어요. 분류는 목록을 좁히는 기능이며 지원 대상이나 신청 가능 여부를 판단하지 않아요. 이름·연락처는 입력하지 마세요.</p>
+    <p class="mini" id="supportOrgCount" role="status" aria-atomic="true"></p>
+  </div>
+  <p class="mini">서류는 지원처에 필요한 종류와 기준일을 확인한 뒤 준비하세요.</p>
   <div class="pay" id="orgList"><p class="note">지원 카드가 열리지 않으면 <a href="#sw">병원 상담 안내</a>나 <a href="/support/v4/#directory">지원 제도 목록</a>을 확인하세요.</p></div>
   <p class="mini">2026년 10월에 각 단체 공식 안내로 확인했어요. 금액·대상·모집 시기는 바뀔 수 있으니 신청 전에 꼭 전화로 확인하세요. 단체끼리 중복 지원이 안 되는 경우가 많아요.</p>
 </section>
@@ -283,7 +312,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   </div>
   <h2 id="sw-title">병원 의료사회복지팀(사회사업실) 이렇게 쓰세요</h2>
   <div class="note" id="supportResumeGuide" hidden>
-    <p>같은 페이지에서는 앞의 답변이 그대로 남아요. 새로고침하거나 닫으면 다시 입력해야 할 수 있어요.</p>
+    <p id="supportResumeHint">같은 페이지에서는 앞의 답변이 그대로 남아요. 새로고침하거나 닫으면 다시 입력해야 할 수 있어요.</p>
     <button type="button" class="btn p" id="supportResumeBtn">작성하던 곳으로 돌아가기</button>
   </div>
   <nav class="acts" aria-label="상담 안내 바로가기"><a class="btn p" href="#supportConsultPrep">전화 전에 확인할 질문</a><a class="btn s" href="#supportDocumentGuide">서류 발급처</a><a class="btn s" href="#supportProxyGuide">가족이 대신 문의할 때</a><a class="btn s" href="#supportFallbackGuide">상담이 안 될 때</a></nav>
@@ -311,6 +340,15 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
         <li>“가족이 대신 상담하거나 신청할 수 있나요?”</li>
         <li>“환자 동의나 위임 서류가 필요하다면, 어떤 양식을 어디로 보내면 되나요?”</li>
       </ul>
+    </details>
+    <details class="support-call-check" id="supportCallCheck" hidden>
+      <summary>전화할 때 물어볼 질문 골라두기</summary>
+      <p class="mini" id="supportCallHint">공통 질문 문장만 복사해요. 입력한 설문 답변이나 진료정보는 포함되지 않습니다.</p>
+      <fieldset id="supportCallOptions" aria-describedby="supportCallHint"><legend>필요한 질문 선택</legend></fieldset>
+      <p id="supportCallCount" role="status" aria-atomic="true">선택한 질문 0개</p>
+      <div class="acts"><button type="button" class="btn p" id="supportCallCopy" disabled>고른 질문 복사</button><button type="button" class="btn s" id="supportCallClear" disabled>선택 지우기</button></div>
+      <p id="supportCallStatus" role="status"></p>
+      <div id="supportCallManual" hidden><label for="supportCallText">자동 복사가 안 되면 아래 내용을 복사하세요.</label><textarea id="supportCallText" rows="4" readonly></textarea></div>
     </details>
     <p><b>통화가 끝나면</b> 다음에 연락할 곳, 신청 기한, 요청받은 서류 이름만 따로 적어 두면 다시 찾기 쉬워요.</p><div class="support-consult-return"><a href="#sw">상담 안내 처음으로 ↑</a><button type="button" class="btn s" data-consult-resume="prep" hidden>작성하던 곳으로 돌아가기</button></div>
   </section>
@@ -416,6 +454,11 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 </p>
 </main>
 <div class="toast" id="toast"></div>
+<dialog id="supportBasicReset" aria-labelledby="supportBasicResetTitle" aria-describedby="supportBasicResetNote">
+  <h2 id="supportBasicResetTitle">이 화면의 답변과 결과를 지울까요?</h2>
+  <p id="supportBasicResetNote">입력한 답변과 결과가 지워져요. 이미 저장한 파일이나 복사한 내용은 지워지지 않아요.</p>
+  <div class="acts"><button class="btn s" id="supportBasicResetCancel" type="button" autofocus>계속 작성</button><button class="btn s" id="supportBasicResetConfirm" type="button">지우고 다시 시작</button></div>
+</dialog>
 <script>
 (function(){
   // 2026 기준중위소득(월, 원) — 보건복지부 고시. 6인 이상은 6인 값 사용
@@ -446,28 +489,49 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function goTo(el){el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});try{el.focus({preventScroll:true})}catch(e){}}
 
-  var supportResumeFrom=null;
+  var supportResumeFrom=null, supportOrgResume=null;
   var supportConsultReturn=$$('[data-consult-resume]');
   function showConsultReturn(text){
     supportConsultReturn.forEach(function(b){b.hidden=!text;if(text)b.textContent=text});
   }
   function clearSupportResume(){
-    supportResumeFrom=null;$('#supportResumeGuide').hidden=true;showConsultReturn('');
+    supportResumeFrom=null;supportOrgResume=null;$('#supportResumeGuide').hidden=true;showConsultReturn('');
   }
   $('#wizard').addEventListener('click',function(e){
-    var a=e.target.closest('a[href="#sw"]');
+    var a=e.target.closest('a[href="#sw"],#result a[data-result-consult]');
     if(!a||!$('#supportOfflineGuide').hidden||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();if(a.closest('#result'))clearSupportCopy();supportResumeFrom=a;
+    var dest=document.getElementById(a.hash.slice(1));if(!dest)return;
+    e.preventDefault();if(a.closest('#result'))clearSupportCopy();
+    supportOrgResume=null;supportResumeFrom=a;
+    $('#supportResumeHint').textContent='같은 페이지에서는 앞의 답변이 그대로 남아요. 새로고침하거나 닫으면 다시 입력해야 할 수 있어요.';
     var label=a.closest('#result')?'확인 결과로 돌아가기':'작성하던 곳으로 돌아가기';
     $('#supportResumeBtn').textContent=label;showConsultReturn(label);
-    $('#supportResumeGuide').hidden=false;goTo($('#sw'));
+    $('#supportResumeGuide').hidden=false;goTo(dest);
   });
   function resumeSupport(){
-    var from=supportResumeFrom,isBeforeDiagnosis=!$('#supportBeforeDiagnosis').hidden;
+    var from=supportResumeFrom,org=supportOrgResume,isBeforeDiagnosis=!$('#supportBeforeDiagnosis').hidden;
     clearSupportResume();
     if(isBeforeDiagnosis){$('#supportBeforeDiagnosis').hidden=true;show(1);goTo($('[data-k="dx"] [data-v="dno"]'));return}
+    if(org){
+      var card=$$('#orgList [data-org-id]').find(function(node){return node.dataset.orgId===org.id});
+      var button=card&&Array.from(card.querySelectorAll('a[data-org-prep]')).find(function(node){return node.dataset.orgPrep===org.action});
+      if(button){button.closest('details').open=true;goTo(button);return}
+      goTo($('#supportOrgSearch'));return;
+    }
     goTo(from&&from.isConnected&&from.getClientRects().length?from:$('#wizard'));
   }
+  $('#orgList').addEventListener('click',function(e){
+    var a=e.target.closest('a[data-org-prep]');
+    if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    var dest=document.getElementById(a.hash.slice(1));if(!dest)return;
+    var card=a.closest('[data-org-id]');if(!card)return;
+    e.preventDefault();supportResumeFrom=a;
+    supportOrgResume={id:card.dataset.orgId,action:a.dataset.orgPrep};
+    $('#supportResumeHint').textContent='검색어와 분류는 그대로 남아요. 목록에 그 단체가 없으면 검색창으로 돌아가요.';
+    var label='보던 단체·재단으로 돌아가기';
+    $('#supportResumeBtn').textContent=label;showConsultReturn(label);
+    $('#supportResumeGuide').hidden=false;goTo(dest);
+  });
   $('#supportResumeBtn').onclick=resumeSupport;
   supportConsultReturn.forEach(function(b){b.onclick=resumeSupport});
   // Native fragment links remain available without scripts; with scripts the
@@ -600,14 +664,33 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     if(o.ct!=='any'&&S.ct&&o.ct!==S.ct)return false;
     return true;
   }
+  var orgAudience='',orgQuery='',orgComposing=false;
+  var orgAliases=[['암협회','사각지대'],['혈액암','백혈병','약값','약제비','케이비디씨에이'],['교통비','통원 교통비','생활비','소아암','어린이'],['치료보조비','발달치료','소아암','어린이'],['공동모금회','사랑의 열매','긴급 치료비']];
+  function orgKey(value){return String(value).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')}
   function renderOrgs(){
     var r=ratio(), el=document.getElementById('orgList'); if(!el)return;
-    var list=ORGS.slice().sort(function(a,b){return orgFit(b)-orgFit(a)});
+    var openIds=new Set(Array.from(el.querySelectorAll('[data-org-id] details[open]'),function(node){return node.closest('[data-org-id]').dataset.orgId}));
+    var raw=orgQuery.trim(),key=orgKey(raw);
+    var words=raw.split(/\s+/).map(orgKey).filter(Boolean);
+    var list=ORGS.filter(function(o,i){
+      if(orgAudience&&o.who!=='any'&&o.who!==orgAudience)return false;
+      if(!raw)return true;
+      var hay=orgKey([o.n,o.what,o.how,orgAliases[i].join(' ')].join(' '));
+      return !!key&&(hay.includes(key)||words.every(function(word){return hay.includes(word)}));
+    }).sort(function(a,b){return orgFit(b)-orgFit(a)});
+    $('#supportOrgCount').textContent=ORGS.length+'곳 중 '+list.length+'곳 표시';
+    Array.from($('#supportOrgAudience').querySelectorAll('button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.orgAudience===orgAudience))});
+    if(!list.length){
+      el.innerHTML='<p class="note">찾는 단체가 없어요. <a href="/support/v4/#directory">공공·민간 지원 제도 더 보기</a> 또는 <a href="#sw">병원 의료사회복지팀 상담 방법 보기</a></p>';
+      return;
+    }
     el.innerHTML=list.map(function(o){var fit=orgFit(o),incOk=(o.inc==null||r==null||r<=o.inc);
       var tag=!S.who?'':(fit?(incOk?'<span class="badge b-ok">조건·접수 여부 확인</span>':'<span class="badge b-warn">소득 기준 확인</span>'):'<span class="badge b-warn">진단 당시 나이·사업 대상 확인</span>');
       if(S.ct==='blood'&&/혈액암협회/.test(o.n)&&fit) tag='<span class="badge b-ok">혈액암 관련 · 모집 여부 확인</span>';
-      return '<div class="pc'+(fit&&S.who?' hl':'')+'"><div class="ph"><b>'+o.n+'</b>'+tag+'</div><p><b>'+o.amt+'</b></p><p>'+o.what+'</p><p class="pa"><b>신청:</b> '+o.how+'</p>'+
-        '<p><a class="tel" href="tel:'+o.tel+'">'+(o.tel==='129'?'공공 복지 상담 129':'☎ '+o.tel)+'</a> <a href="'+o.url+'" target="_blank" rel="noopener noreferrer">단체 안내 (새 탭)</a></p></div>'}).join('');
+      var orgId=String(ORGS.indexOf(o));
+      return '<div class="pc'+(fit&&S.who?' hl':'')+'" data-org-id="'+orgId+'"><div class="ph"><b>'+o.n+'</b>'+tag+'</div><p><b>'+o.amt+'</b></p><p>'+o.what+'</p><p class="pa"><b>신청:</b> '+o.how+'</p>'+
+        '<p><a class="tel" href="tel:'+o.tel+'">'+(o.tel==='129'?'공공 복지 상담 129':'☎ '+o.tel)+'</a> <a href="'+o.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+o.n+' 안내 (새 탭)">단체 안내 (새 탭)</a></p>'+
+        '<details class="support-org-actions"'+(openIds.has(orgId)?' open':'')+'><summary>문의·서류 준비</summary><p><a href="#supportConsultPrep" data-org-prep="call" aria-label="'+o.n+' 전화 전에 확인할 질문">전화 전 질문 보기</a> · <a href="#supportDocumentGuide" data-org-prep="docs" aria-label="'+o.n+' 서류 발급처 보기">서류 발급처 보기</a></p></details></div>'}).join('');
   }
   var last=[];
   function render(){
@@ -707,7 +790,22 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
   window.addEventListener('pagehide',clearSupportPrintChoice);
 
   $('#go').onclick=render;
-  $('#restart').onclick=function(){if(!confirm('이 화면에 입력한 답변과 결과를 지우고 처음부터 시작할까요? 이미 저장하거나 복사한 내용은 지워지지 않아요.'))return;history.replaceState(null,'',location.pathname+location.search);location.reload()};
+  var resetBox=$('#supportBasicReset'),resetOpener=$('#restart'),resetBusy=false;
+  function startNewSupport(){
+    if(resetBusy)return;
+    resetBusy=true;
+    try{history.replaceState(history.state,'',location.pathname+location.search+'#wizard');}catch(e){}
+    location.reload();
+  }
+  resetOpener.onclick=function(){
+    if(typeof resetBox.showModal==='function'){
+      try{resetBox.showModal();$('#supportBasicResetCancel').focus({preventScroll:true});return;}catch(e){}
+    }
+    if(window.confirm('이 화면에 입력한 답변과 결과를 지우고 처음부터 시작할까요? 이미 저장하거나 복사한 내용은 지워지지 않아요.'))startNewSupport();
+  };
+  $('#supportBasicResetCancel').onclick=function(){resetBox.close()};
+  $('#supportBasicResetConfirm').onclick=startNewSupport;
+  resetBox.addEventListener('close',function(){if(!resetBusy&&!resetBox.open)resetOpener.focus({preventScroll:true})});
   var copyRequest=0,copyOpener=null;
   var privateCopyHelp='이 내용은 아직 복사되지 않았어요. 상담용 문장에는 민감한 정보가 들어 있을 수 있어요. 복사하면 이 기기의 클립보드에 남으니 전달 전에 내용을 확인하세요.';
   function clearSupportCopy(){
@@ -795,8 +893,73 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
       '<div class="row"><span>산정특례</span><div class="track"><div class="fill hi" style="width:'+Math.max(2,b/mx*100)+'%"></div></div><span>'+man(b)+'</span></div>';
     msg.innerHTML='대표 부담률을 적용한 예시의 차이는 <span class="big">'+man(a-b)+'</span>입니다 ('+(type==='in'?'입원 20%':'외래 60%')+' → 5%). 실제 납부액은 원무과에 확인해 주세요.';
   }
+  // Only predefined public prompts are copied; never read the questionnaire or the search fields.
+  var callCheck=$('#supportCallCheck'),callOptions=$('#supportCallOptions');
+  var callPrompts=$$('#supportConsultPrep > details:not(#supportCallCheck) li').map(function(li){return li.textContent.trim().replace(/^[“"]|[”"]$/g,'')});
+  callPrompts.forEach(function(text,i){
+    var label=document.createElement('label'),box=document.createElement('input');
+    box.type='checkbox';box.autocomplete='off';box.value=String(i);
+    label.append(box,document.createTextNode(text));callOptions.append(label);
+  });
+  var callCopy=$('#supportCallCopy'),callClear=$('#supportCallClear'),callStatus=$('#supportCallStatus'),callManual=$('#supportCallManual'),callText=$('#supportCallText'),callRevision=0;
+  function selectedCallQuestions(){return Array.from(callOptions.querySelectorAll('input:checked')).map(function(el){return callPrompts[Number(el.value)]}).filter(Boolean)}
+  function showCallCount(){
+    var n=selectedCallQuestions().length;
+    $('#supportCallCount').textContent='선택한 질문 '+n+'개';
+    callCopy.disabled=callClear.disabled=!n;
+  }
+  function resetCallFeedback(){
+    callRevision++;callStatus.textContent='';callManual.hidden=true;callText.value='';showCallCount();
+  }
+  callOptions.addEventListener('change',resetCallFeedback);
+  callClear.onclick=function(){
+    if(callClear.disabled)return;
+    callOptions.querySelectorAll('input:checked').forEach(function(x){x.checked=false});
+    resetCallFeedback();callOptions.querySelector('input')?.focus();
+  };
+  callCopy.onclick=async function(){
+    var selected=selectedCallQuestions();if(!selected.length)return;
+    var token=++callRevision,text='[상담 때 확인할 질문]\n'+selected.map(function(x,i){return (i+1)+'. '+x}).join('\n');
+    callStatus.textContent='';callManual.hidden=true;callText.value='';
+    try{
+      if(typeof navigator.clipboard?.writeText!=='function')throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(text);
+      if(token===callRevision)callStatus.textContent='질문 '+selected.length+'개를 복사했어요.';
+    }catch(e){
+      if(token!==callRevision)return;
+      callText.value=text;callManual.hidden=false;callText.focus();callText.select();
+    }
+  };
+  callCheck.addEventListener('toggle',function(){if(!callCheck.open)resetCallFeedback()});
+  window.addEventListener('pagehide',function(){callOptions.querySelectorAll('input:checked').forEach(function(x){x.checked=false});resetCallFeedback()});
+  showCallCount();callCheck.hidden=!callPrompts.length;
+  if(['#supportConsultPrep','#supportDocumentGuide','#supportProxyGuide','#supportFallbackGuide'].includes(location.hash)){
+    requestAnimationFrame(function(){
+      var target=document.getElementById(location.hash.slice(1));
+      if(target&&document.activeElement===document.body)target.focus({preventScroll:true});
+    });
+  }
+
+  var orgInput=$('#supportOrgSearch');
+  function orgCommit(){if(!orgComposing&&orgInput.value!==orgQuery){orgQuery=orgInput.value;renderOrgs()}}
+  orgInput.addEventListener('compositionstart',function(){orgComposing=true});
+  orgInput.addEventListener('compositionend',function(){orgComposing=false;orgCommit()});
+  orgInput.addEventListener('input',function(e){if(!e.isComposing)orgCommit()});
+  orgInput.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.isComposing||orgComposing||e.keyCode===229))e.preventDefault()});
+  $('#supportOrgSearchForm').addEventListener('submit',function(e){e.preventDefault();orgCommit()});
+  $('#supportOrgAudience').addEventListener('click',function(e){var b=e.target.closest('[data-org-audience]');if(!b)return;orgAudience=b.dataset.orgAudience;renderOrgs()});
+  $('#supportOrgClear').onclick=function(){orgAudience='';orgInput.value='';orgQuery='';renderOrgs();orgInput.focus()};
   calc();$('#supportCalcControls').hidden=false;$('#supportCalcFallback').hidden=true;renderOrgs();
+  $('#supportOrgSearchTools').hidden=false;
   $('[data-step="1"]').hidden=false;$('#supportOfflineGuide').hidden=true;
+  if(location.hash==='#wizard'){
+    requestAnimationFrame(function(){
+      if(document.activeElement===document.body||document.activeElement===$('#wizard')){
+        var first=$('[data-k="who"] [data-v="adult"]');
+        if(first)first.focus({preventScroll:true});
+      }
+    });
+  }
 })();
 </script>
 <script src="/assets/apuda-bot.js?v=20261019" defer></script>
