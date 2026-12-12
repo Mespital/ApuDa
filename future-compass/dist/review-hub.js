@@ -20,7 +20,7 @@
     var due = window.FC_PLANNER && FC_PLANNER.again ? FC_PLANNER.again() : [], t = today();
     var soon = state.reviews.filter(function (r) { return !r.done; }).map(function (r) { return { r: r, d: nextOf(r.id) }; })
       .filter(function (x) { return x.d && !due.some(function (a) { return a.r.id === x.r.id; }); }).sort(function (a, b) { return a.d.localeCompare(b.d); }).slice(0, 4);
-    var h = '<section class="card rh-card" id="rh-today"><h2>🧠 오늘 기억 확인' + (due.length ? ' <small>' + due.length + '개</small>' : '') + '</h2>';
+    var h = '<section class="card rh-card" id="rh-today"><h2>🧠 오늘까지 기억 확인' + (due.length ? ' <small>' + due.length + '개</small>' : '') + '</h2>';
     h += due.length ? '<ul class="rh-list">' + due.map(function (a) {
       var l = lastOf(a.r.id);
       return '<li><div><b>' + esc(a.r.title) + '</b><small>' + esc([a.r.subject, l ? '지난번 ' + RL[l.r] : '처음 확인'].filter(Boolean).join(' · ')) + '</small></div><button type="button" class="primary" data-rc-open="' + esc(a.r.id) + '" data-d="' + a.date + '">확인하기</button></li>';
@@ -44,7 +44,7 @@
       var n = nextOf(id), l = lastOf(id), r = state.reviews.find(function (x) { return x.id === id; });
       el.className = 'rh-row';
       var dueNow = window.FC_PLANNER && FC_PLANNER.again && FC_PLANNER.again().some(function (a) { return a.r.id === id; });
-      el.innerHTML = '<span>' + (dueNow ? '🧠 오늘 확인할 차례' : n ? '🧠 다음 확인 ' + md(n) : r && r.done ? '복습 끝' : '🧠 예정 없음') + (l ? ' · 지난번 ' + RL[l.r] : '') + '</span><button type="button" data-rc-open="' + esc(id) + '" data-d="' + today() + '">지금 확인</button>';
+      el.innerHTML = '<span>' + (dueNow ? '🧠 오늘까지 확인할 차례' : n ? '🧠 다음 확인 ' + md(n) : r && r.done ? '복습 끝' : '🧠 예정 없음') + (l ? ' · 지난번 ' + RL[l.r] : '') + '</span>' + (r&&!r.done?'<button type="button" data-rc-open="' + esc(id) + '" data-d="' + today() + '">지금 확인</button>':'');
     });
     // 오늘 복습(할 일 만들기) 버튼 → 바로 기억 확인
     root.querySelectorAll('button[data-task]').forEach(function (b) {
