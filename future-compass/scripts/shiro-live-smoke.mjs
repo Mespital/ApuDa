@@ -185,6 +185,16 @@ try {
   const ok=r.ok&&s.includes('V161 — diary periods')&&s.includes('V161 handwriting convenience');
   row('diary-v161-styles',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / responsive chart and ink styles '+ok);
 } catch(e){row('diary-v161-styles','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function noteFolders(')&&s.includes('data-desk-favorite')&&s.includes('data-desk-more-notes')&&s.includes('function examDashboard(');
+  row('diary-v163-features',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / notebook folders, favorites and exam dashboard '+ok);
+} catch(e){row('diary-v163-features','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.css');const s=await r.text();
+  const ok=r.ok&&s.includes('V163 — subject notebook covers')&&s.includes('.desk-folder-grid')&&s.includes('.desk-exam-summary');
+  row('diary-v163-styles',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / subject covers and exam styles '+ok);
+} catch(e){row('diary-v163-styles','fail',e.name+': '+e.message);}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
