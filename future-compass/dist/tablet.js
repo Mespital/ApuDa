@@ -241,6 +241,14 @@
     (notes||[]).forEach(function(n){if(n&&counts[n.date])counts[n.date].hasNote=true});
     return dates.map(function(d){return counts[d]});
   }
+  // V163: distinguish a registered exam from an available workload calculation.
+  function examDashboard(day,dates,portions){
+    var byId=new Map((portions||[]).map(function(p){return [p.id,p]}));
+    return (Array.isArray(dates)?dates:[]).filter(function(x){return x&&!x.done&&x.kind==='시험'&&validDay(x.date)&&x.date>=day})
+      .map(function(x){var p=byId.get(x.id),dday=Math.round((Date.parse(x.date)-Date.parse(day))/86400000);
+        return {id:x.id,title:String(x.title||'시험'),subject:String(x.subject||''),date:x.date,dday:dday,portion:p||null};})
+      .sort(function(a,b){return a.date.localeCompare(b.date)||a.title.localeCompare(b.title)});
+  }
   function drawStudyLibrary(content,day,planner){
     var el=content.querySelector('.desk-library');
     if(!el){el=document.createElement('section');el.className='desk-library';el.setAttribute('aria-label','과목 노트와 월간 학습 계획');content.append(el)}
@@ -248,9 +256,10 @@
     var favorites=readFavorites(),folders=noteFolders(notes,favorites),subjects=folders.subjects.map(function(x){return x[0]});
     if(subjectFilter&&!subjects.includes(subjectFilter))subjectFilter='';
     var portions=[];try{if(window.FC_PLANNER&&FC_PLANNER.portions)portions=FC_PLANNER.portions()}catch(e){}
+    var examRows=examDashboard(day,typeof state!=='undefined'?state.dates:[],portions),schoolExam=exam(day);
     var dates=monthOpen?monthDates(selected):[];
     var cells=monthCellFacts(dates,typeof state!=='undefined'?state.tasks:[],planner.pri,notes,planner.days);
-    var key=JSON.stringify([day,selected,monthOpen,subjectFilter,noteQuery,notes,portions,cells,favorites,favoritesOnly,noteLimit]);
+    var key=JSON.stringify([day,selected,monthOpen,subjectFilter,noteQuery,notes,portions,cells,favorites,favoritesOnly,noteLimit,examRows,schoolExam]);
     if(el.dataset.key===key)return;
     var focused=document.activeElement, editing=focused&&el.contains(focused)&&focused.matches('[data-desk-note-query]'), caret=editing?focused.selectionStart:null;
     var expanded=Array.from(el.querySelectorAll('details.desk-note-item[open]')).map(function(n){return n.dataset.noteId});
@@ -263,7 +272,10 @@
     var cards=match.slice(0,noteLimit).map(function(n){
       return '<details class="desk-note-item" data-note-id="'+esc(n.id)+'"'+(expanded.includes(n.id)?' open':'')+'><summary><span><small>'+esc(n.subject)+' · '+esc(n.date)+'</small><b>'+esc(n.topic||n.summary.split('\n')[0].slice(0,55)||'수업 노트')+'</b></span></summary><p>'+esc(n.summary||'글로 저장된 요약이 없어. 사진 또는 원본 노트를 확인해 줘.')+'</p><button type="button" class="desk-note-star" data-desk-favorite="'+esc(n.id)+'" aria-pressed="'+favorites.includes(n.id)+'">'+(favorites.includes(n.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기 추가')+'</button>'+(n.photo?'<button type="button" data-tn-view="'+esc(n.id)+'">사진 보기</button>':'')+'</details>';
     }).join('');
-    var exams=portions.map(function(x){return '<li><b>'+esc(x.subject||x.title)+'</b> · D-'+esc(x.dday)+'<br>'+esc(x.from)+'~'+esc(x.to)+' '+esc(x.unit||'p.')+' ('+esc(x.per)+' '+esc(x.unit||'p.')+')'+(x.done?' · 완료':'')+'</li>'}).join('');
+    var exams=examRows.slice(0,10).map(function(x){
+      var p=x.portion,label=x.dday===0?'D-day':'D-'+x.dday;
+      return '<li><div class="desk-exam-row"><b>'+esc(x.subject||x.title)+'</b><strong>'+label+'</strong></div><small>'+esc(x.date)+' · '+(x.dday===0?'오늘 시험':p?p.done?'오늘 분량 완료':'오늘 '+esc(p.from)+'~'+esc(p.to)+' '+esc(p.unit||'p.')+' ('+esc(p.per)+' '+esc(p.unit||'p.')+')':'계산 가능한 범위 없음 · 등록 내용 확인')+'</small></li>';
+    }).join('');
     el.innerHTML='<div class="desk-section-label">STUDY LIBRARY <span>과목별 노트와 계획</span></div>'+
       '<section class="desk-library-block" data-desk-section="calendar"><div class="desk-notebook-head"><h2>월간 캘린더</h2><button type="button" data-desk-month-toggle aria-expanded="'+monthOpen+'">'+(monthOpen?'접기':'달력 열기')+'</button></div>'+
       (monthOpen?'<div class="desk-month-nav"><button type="button" data-desk-month="-1" aria-label="이전 달">‹</button><b>'+esc(selected.slice(0,7).replace('-','년 '))+'월</b><button type="button" data-desk-month="1" aria-label="다음 달">›</button><button type="button" data-desk-date="'+day+'">오늘</button></div><div class="desk-month-grid">'+['월','화','수','목','금','토','일'].map(function(x){return '<span class="desk-muted">'+x+'</span>'}).join('')+datesHTML+'</div><p class="desk-muted">완료/등록 할 일 · 노트 · 하루 기록 표시. 날짜를 누르면 위의 날짜별 다이어리에서 확인.</p>':'<p class="desk-muted">날짜별 학습 기록과 남은 계획을 한 달 단위로 확인해.</p>')+'</section>'+
@@ -271,7 +283,11 @@
       (cards||'<p class="desk-muted">조건에 맞는 노트가 없어. 검색 조건을 바꾸거나 노트를 추가해 봐.</p>')+(match.length>noteLimit?'<button type="button" data-desk-more-notes>노트 12개 더 보기</button>':'')+
       '<div class="desk-ask-list"><button type="button" data-tn-open="talk">글·1분 말하기 기록</button><button type="button" data-tn-open="photo">사진 노트 추가</button><button type="button" data-diary-ink>손글씨 노트 열기</button></div><p class="desk-muted">손글씨는 기기 전용 · PNG로 내보낼 수 있어.</p></section>'+
       '<section class="desk-library-block" data-desk-section="exam"><div class="desk-notebook-head"><h2>시험 역산 학습</h2><button type="button" data-desk-go="dates">시험·범위 등록</button></div>'+
-      (exams?'<p class="desk-muted">등록된 시험 범위와 진도 기준 오늘 분량</p><ul class="desk-note-list">'+exams+'</ul>':'<p class="desk-muted">현재 계산 가능한 시험 분량이 없어. 시험 날짜와 시작·끝 쪽을 등록하면 남은 날에 맞춰 분량을 계산해.</p>')+
+      '<div class="desk-exam-summary"><span>학교 학사일정</span><b>'+esc(schoolExam.label)+' · '+esc(schoolExam.value)+'</b><small>'+esc(schoolExam.detail)+'</small></div>'+
+      '<p class="desk-muted">개인 등록 시험 '+examRows.length+'개 · 오늘 분량 미완료 '+examRows.filter(function(x){return x.portion&&!x.portion.done}).length+'개</p>'+
+      (exams?'<ul class="desk-note-list">'+exams+'</ul>':'<p class="desk-muted">개인 등록 시험이 없어. 시험 날짜와 범위를 등록하면 남은 날에 맞춰 분량을 계산해.</p>')+
+      (examRows.length>10?'<p class="desk-muted">가까운 10개 표시 · 시험·과제에서 전체 확인</p>':'')+
+      '<div class="desk-ask-list"><button type="button" data-desk-go="focus">집중 시작</button><button type="button" data-desk-ask="복습 추천">복습 추천</button></div>'+
       '<button type="button" class="desk-examplan-link" data-desk-go="examplan">기말 학습 계획 열기</button><p class="desk-muted">시험 범위가 미확정이면 학교 공지를 먼저 확인해. 이미 지난 시험은 오늘 분량으로 표시하지 않아.</p></section>';
     if(editing){var input=el.querySelector('[data-desk-note-query]');if(input){input.focus({preventScroll:true});try{input.setSelectionRange(caret,caret)}catch(e){}}}
   }
