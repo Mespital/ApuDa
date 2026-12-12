@@ -248,7 +248,7 @@ window.SHIRO_STUDY = (function () {
       if(!r||r.done||!r.id)return;
       var dates=(p.again||{})[r.id];
       if(!Array.isArray(dates))return;
-      var due=dates.filter(function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=day&&!(p.againDone||{})[r.id+'@'+d]}).sort()[0];
+      var due=dates.filter(function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=day&&!(p.againDone||{})[r.id+'@'+d]&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d}).sort()[0];
       if(due){var row={id:r.id,title:String(r.title||'복습').slice(0,100),subject:String(r.subject||'기타').slice(0,40),date:due},old=byId.get(r.id);if(!old||row.date<old.date)byId.set(r.id,row);}
     });
     pending=Array.from(byId.values());pending.sort(function(a,b){return a.date.localeCompare(b.date)||a.title.localeCompare(b.title)});
