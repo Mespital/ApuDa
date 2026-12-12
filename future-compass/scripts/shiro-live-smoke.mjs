@@ -127,6 +127,21 @@ try {
   row('study-library-note-index',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / guarded existing note index '+ok);
 } catch(e){row('study-library-note-index','fail',e.name+': '+e.message);}
 try {
+  const {r,ms}=await get('/diary-ink.js');const s=await r.text();
+  const ok=r.ok&&s.includes('fc_diary_ink_v1')&&s.includes("'pointerdown'")&&s.includes("toDataURL('image/png')");
+  row('diary-handwriting',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / handwriting assets '+ok);
+} catch(e){row('diary-handwriting','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/shiro-study.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function summarizeLearning(')&&s.includes('function learningInsights(');
+  row('learning-insights',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / local learning metrics '+ok);
+} catch(e){row('learning-insights','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/study.html');const s=await r.text();
+  const ok=r.ok&&s.includes('src="diary-ink.js"');
+  row('handwriting-entry',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / handwriting script loaded '+ok);
+} catch(e){row('handwriting-entry','fail',e.name+': '+e.message);}
+try {
   const {r,ms}=await get('/study.html');const s=await r.text();
   row('study-page',r.ok&&s.includes('shiro-help.js')?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / shiro loaded '+s.includes('shiro-help.js'));
 } catch(e){row('study-page','fail',e.name+': '+e.message);}
