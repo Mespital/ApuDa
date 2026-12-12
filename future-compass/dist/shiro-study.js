@@ -273,11 +273,55 @@ window.SHIRO_STUDY = (function () {
     return {text:'최근 7일 등록된 집중 시간 ('+v.start.slice(5)+'~'+v.end.slice(5)+')\n\n'+Math.floor(v.minutes/60)+'시간 '+v.minutes%60+'분 · 기록된 날 '+v.activeDays+'일\n'+(v.subjects.length?v.subjects.slice(0,6).map(function(x){return '• '+x.subject+' '+x.min+'분'}).join('\n'):'등록된 집중 시간 없음')+'\n\n집중 타이머와 직접 입력 기록 기준이야. 기록하지 않은 공부 시간은 포함하지 않아.',links:['s_stats']};
   }
 
+  // V158: study coaching uses registered records only; no external AI or invented weaknesses.
+  function rankReviewRecords(records,day) {
+    var byId=new Map();
+    (records||[]).forEach(function(x){
+      if(!x||!x.r||x.r.done||!x.r.id||typeof x.date!=='string'||x.date>day)return;
+      var prev=byId.get(x.r.id);if(!prev||x.date<prev.date)byId.set(x.r.id,x);
+    });
+    return Array.from(byId.values()).sort(function(a,b){return a.date.localeCompare(b.date)||String(a.r.title||'').localeCompare(String(b.r.title||''),'ko')});
+  }
+  function coachAnswer(q){
+    var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
+    var review=/^(?:오늘|지금|내|나의|밀린|남은)?(?:복습(?:추천|할것|할거|목록|우선순위|뭐부터|뭐해|계획|은|은뭐야)?|오답(?:추천|복습|다시보기|은)?)(?:좀|해줘|알려줘|해볼까|뭐야|있어|할까|는)?$/.test(n);
+    var plan=/^(?:오늘|지금)?(?:맞춤공부계획|학습추천|공부추천|공부우선순위|학습우선순위|공부뭐부터|뭐부터공부|오늘뭐부터해야해|뭐부터해야해)(?:좀|해줘|알려줘|할까)?$/.test(n);
+    if(!review&&!plan)return null;
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return {text:'개인 학습 추천은 승준이 화면에서 확인할 수 있어.',links:[]};
+    if(!has())return {text:'공부방 기록을 아직 불러오지 못했어. 오늘 또는 복습 탭에서 확인해 줘.',links:['s_today','s_review']};
+    var t=today(),p=FC_PLANNER.get(),all=[];
+    // Full backlog, not just the previous three days. Deduplicate review IDs.
+    (state.reviews||[]).forEach(function(r){((p.again||{})[r.id]||[]).forEach(function(d){if(!(p.againDone||{})[r.id+'@'+d])all.push({r:r,date:d})})});
+    var ranked=rankReviewRecords(all,t),late=ranked.filter(function(x){return x.date<t}).length;
+    var tasks=FC_PLANNER.todays().filter(function(x){return x&&x.t&&!x.t.done}).sort(function(a,b){
+      var aDue=a.q&&a.q.due&&a.q.due<=t?0:1,bDue=b.q&&b.q.due&&b.q.due<=t?0:1;
+      return aDue-bDue||({A:0,B:1,C:2}[a.q&&a.q.p]??1)-({A:0,B:1,C:2}[b.q&&b.q.p]??1);
+    });
+    var portions=FC_PLANNER.portions().filter(function(x){return x&&!x.done&&x.dday>0}).sort(function(a,b){return a.dday-b.dday});
+    var lines=[];
+    if(review){
+      if(!ranked.length)return {text:'오늘까지 예정된 미완료 복습이 없어.\n새 노트를 만들거나 전에 어려웠던 개념을 스스로 설명해 봐.\n\n출처: 등록된 복습 날짜·완료 기록',links:['s_review']};
+      lines.push('복습 추천 · '+ranked.length+'개 (밀린 복습 '+late+'개)');
+      ranked.slice(0,5).forEach(function(x){lines.push('• '+String(x.r.subject||'과목 미지정')+' · '+String(x.r.title||'복습')+' — '+(x.date<t?x.date.slice(5)+' 예정이었던 복습':'오늘 예정'))});
+      lines.push('먼저 가장 오래 밀린 항목 1~2개를 노트 없이 떠올리고, 정리와 대조해 봐. 완료 여부는 복습 탭에서 직접 기록해 줘.');
+    }else{
+      lines.push('오늘의 맞춤 공부 순서');
+      var urgent=tasks.find(function(x){return x.q&&x.q.due&&x.q.due<=t})||tasks.find(function(x){return x.q&&x.q.p==='A'});
+      if(urgent)lines.push('1. 우선 할 일: '+urgent.t.title+' ('+FC_PLANNER.est(urgent.t.id)+'분 예상)');
+      if(portions.length){var x=portions[0];lines.push('• 가까운 시험: '+(x.subject||x.title)+' D-'+x.dday+' · 오늘 '+x.from+'~'+x.to+' '+x.unit);}
+      if(ranked.length)lines.push('• 복습: '+ranked[0].r.title+'부터 ('+ranked.length+'개 예정, '+late+'개 밀림)');
+      if(!urgent&&tasks.length)lines.push('• 남은 할 일: '+tasks[0].t.title+' ('+FC_PLANNER.est(tasks[0].t.id)+'분 예상)');
+      if(lines.length===1)lines.push('등록된 미완료 할 일·시험 분량·예정 복습이 없어. 필요한 공부 한 가지를 등록해 봐.');
+      else lines.push('한 번에 전부 하려 하지 말고 첫 항목부터 시작해 봐.');
+    }
+    return {text:lines.join('\n\n')+'\n\n출처: 공부방 플래너·복습 기록. 추천 순서는 학습 제안이며 성적이나 실력을 판정한 결과가 아니야.',links:review?['s_review']:['s_today','s_review','s_dates','s_focus']};
+  }
   function dynamic(text) {
     text=followup(text);
     // 다른 주제로 바뀌면 오래된 대화 맥락을 다음 질문에 오용하지 않는다.
     lastTopic='';lastTopicAt=0;
     var n0=String(text||'').replace(/\s/g,'');
+    var coach=coachAnswer(text);if(coach)return coach;
     var insight=learningAnswer(n0);if(insight)return insight;
     if (/급식|점심|중식|밥뭐/.test(n0) && !/뜻|의미|개념/.test(n0)) {
       var lunch=window.SHIRO_AI&&typeof window.SHIRO_AI.kb==='function' ? window.SHIRO_AI.kb(text):null;
