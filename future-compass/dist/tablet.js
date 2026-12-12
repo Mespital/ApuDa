@@ -174,7 +174,8 @@
   function drawNotebook(content,day,planner,model){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,readModel), m=chosen===day?model:readModel(chosen);
     var history=(planner.days||{})[chosen], el=content.querySelector('.desk-notebook');
-    var data=JSON.stringify([chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model)]);
+    var insights=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights)insights=SHIRO_STUDY.learningInsights()}catch(e){}
+    var data=JSON.stringify([chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights]);
     if(el&&el.dataset.key===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     el.dataset.key=data;
@@ -188,10 +189,13 @@
         (tasks?'<ul class="desk-note-list">'+tasks+'</ul>':'<p class="desk-muted">'+(m?'이 날짜에 등록된 할 일이 없어.':'기록을 불러오지 못했어.')+'</p>')+
         (history?'<dl class="desk-reflection-read">'+fields.filter(function(x){return history[x[1]]}).map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(history[x[1]])+'</dd>'}).join('')+'</dl>':'<p class="desk-muted">저장된 하루 마무리 기록 없음</p>')+'</section>';
     }
+    var learning=insights?'<section class="desk-learning"><div class="desk-notebook-head"><h2>최근 7일 학습 기록</h2><button type="button" data-desk-go="stats">전체 기록</button></div><div class="desk-learning-metrics"><div><small>등록된 집중 시간</small><b>'+Math.floor(insights.minutes/60)+'시간 '+insights.minutes%60+'분</b></div><div><small>공부 시간 기록일</small><b>'+insights.activeDays+' / 7일</b></div><div><small>미완료 복습</small><b>'+insights.pending.length+'개</b></div></div>'+
+      (insights.subjects.length?'<ul class="desk-note-list">'+insights.subjects.slice(0,6).map(function(x){return '<li>'+esc(x.subject)+' <small>'+x.min+'분</small><progress max="'+Math.max(1,insights.minutes)+'" value="'+x.min+'" aria-label="'+esc(x.subject)+' 집중 시간 비중"></progress></li>'}).join('')+'</ul>':'<p class="desk-muted">등록된 집중 시간 없음</p>')+
+      '<p class="desk-muted">타이머·직접 입력 기록만 집계. 실제 전체 공부 시간이나 성적을 추정하지 않아.</p><div class="desk-ask-list"><button type="button" data-desk-ask="복습 추천">복습 추천 받기</button><button type="button" data-desk-ask="최근 7일 공부시간">흰둥이 학습 분석</button></div></section>':'';
     el.innerHTML=historyHtml+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
-      '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>';
+      '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+learning;
   }
 
 
