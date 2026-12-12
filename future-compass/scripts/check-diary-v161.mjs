@@ -29,3 +29,16 @@ assert.equal(fn.acceptPointer('pen',true),true);assert.equal(fn.acceptPointer('t
 assert.match(ink,/pin-locked/);assert.doesNotMatch(ink,/\bfetch\s*\(/);
 assert.match(tablet,/notes,portions,cells/);assert.match(tablet,/currentInsights\?currentInsights.pending.length/);
 console.log('PASS: diary V161 calendar invalidation, period aggregation, backlog deduplication, saved ink pages, pen-only filter and local privacy');
+
+const folders=new Function(part(tablet,'  function toggleFavorite(','  function filteredNotes(')+';return {toggleFavorite,noteFolders};')();
+const folderRows=folders.noteFolders([{id:'a',subject:'math'},{id:'b',subject:'math'},{id:'c',subject:'history'}],['a','deleted']);
+assert.equal(folderRows.all,3);assert.equal(folderRows.marked,1);
+assert.equal(folderRows.subjects.find(x=>x[0]==='math')[1],2);
+assert.deepEqual(folders.toggleFavorite(['a'],'a'),[]);
+assert.deepEqual(folders.toggleFavorite(['a'],'b'),['a','b']);
+assert.equal(folders.toggleFavorite(Array.from({length:500},(_,i)=>String(i)),'new').length,500);
+const examRows=new Function('validDay',part(tablet,'  function examDashboard(','  function drawStudyLibrary(')+';return examDashboard;')(d=>/^\d{4}-\d{2}-\d{2}$/.test(d));
+const exams=examRows('2026-12-12',[{id:'a',kind:'시험',date:'2026-12-12'},{id:'b',kind:'시험',date:'2026-12-14'},{id:'c',kind:'시험',date:'2026-12-15'},{id:'d',kind:'시험',date:'2026-12-10'},{id:'e',kind:'시험',date:'2026-12-15',done:true},{id:'f',kind:'과제',date:'2026-12-12'}],[{id:'b',from:10,to:20}]);
+assert.equal(exams.length,3);assert.equal(exams[0].dday,0);assert.equal(exams[1].portion.from,10);assert.equal(exams[2].portion,null);
+assert.match(tablet,/data-desk-more-notes/);assert.match(tablet,/notes\.some\(function\(n\)\{return n\.id===id\}\)/);
+console.log('PASS: V163 notebook folders, local favorites, pagination and current exam dashboard');
