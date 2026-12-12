@@ -241,8 +241,8 @@ window.SHIRO_STUDY = (function () {
   }
 
   /* V158/V159: local study insights, only recorded reviews and focus sessions. */
-  function summarizeLearning(p,reviews,day){
-    var start=addD(day,-6), pending=[], byId=new Map(), subjectMinutes=Object.create(null), minutes=0, active={};
+  function summarizeLearning(p,reviews,day,from){
+    var start=from||addD(day,-6), pending=[], byId=new Map(), subjectMinutes=Object.create(null), minutes=0, active={};
     (Array.isArray(reviews)?reviews:[]).forEach(function(r){
       if(!r||r.done||!r.id)return;
       var dates=(p.again||{})[r.id];
@@ -259,18 +259,25 @@ window.SHIRO_STUDY = (function () {
     });
     return {start:start,end:day,minutes:Math.round(minutes),activeDays:Object.keys(active).length,pending:pending,subjects:Object.keys(subjectMinutes).map(function(s){return {subject:s,min:Math.round(subjectMinutes[s])}}).sort(function(a,b){return b.min-a.min})};
   }
-  function learningInsights(){
+  function learningPeriod(day,n){
+    if(/^이번주/.test(n))return {start:addD(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7)),end:day,label:'이번 주'};
+    if(/^이번달|^이번월/.test(n))return {start:day.slice(0,7)+'-01',end:day,label:'이번 달'};
+    if(/^지난달|^저번달/.test(n)){var last=addD(day.slice(0,7)+'-01',-1);return {start:last.slice(0,7)+'-01',end:last,label:'지난달'};}
+    return {start:addD(day,-6),end:day,label:'최근 7일'};
+  }
+  function learningInsights(period){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&window.PinGate.who&&window.PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
-    return summarizeLearning(FC_PLANNER.get()||{},state.reviews,today());
+    return summarizeLearning(FC_PLANNER.get()||{},state.reviews,period?period.end:today(),period?period.start:undefined);
   }
   function learningAnswer(n){
     var review=/^(?:오늘|지금|밀린|남은)?복습(?:추천|할거|할것|목록|뭐해|뭐부터|은|는|알려줘)?[?!~.]*$/.test(n);
-    var stats=/^(?:최근7일|최근일주일|이번주)?(?:공부기록|공부시간|학습시간|학습분석|학습현황)(?:알려줘|은|는)?[?!~.]*$/.test(n);
+    var stats=/^(?:최근7일|최근일주일|이번주|이번달|이번월|지난달|저번달)?(?:공부기록|공부시간|학습시간|학습분석|학습현황)(?:알려줘|은|는)?[?!~.]*$/.test(n);
     if(!review&&!stats)return null;
-    var v=learningInsights();
+    var period=stats&&has()?learningPeriod(today(),n):null;
+    var v=learningInsights(period);
     if(!v)return {text:'학습 기록을 확인할 수 없어. 학생 화면에서 공부방 기록을 먼저 확인해 줘.',links:['s_review']};
     if(review)return {text:v.pending.length?'복습 예정 '+v.pending.length+'개 (오늘까지 미완료)\n\n'+v.pending.slice(0,4).map(function(r){return '• '+r.subject+' · '+r.title+' ('+r.date.slice(5)+')'}).join('\n')+'\n\n가장 오래 밀린 항목부터 노트를 덮고 기억을 확인해 봐.\n출처: 등록된 복습일':'오늘까지 등록된 미완료 복습이 없어. 필요한 개념은 복습 탭에 등록해 봐.',links:['s_review']};
-    return {text:'최근 7일 등록된 집중 시간 ('+v.start.slice(5)+'~'+v.end.slice(5)+')\n\n'+Math.floor(v.minutes/60)+'시간 '+v.minutes%60+'분 · 기록된 날 '+v.activeDays+'일\n'+(v.subjects.length?v.subjects.slice(0,6).map(function(x){return '• '+x.subject+' '+x.min+'분'}).join('\n'):'등록된 집중 시간 없음')+'\n\n집중 타이머와 직접 입력 기록 기준이야. 기록하지 않은 공부 시간은 포함하지 않아.',links:['s_stats']};
+    return {text:(period?period.label:'최근 7일')+' 등록된 집중 시간 ('+v.start.slice(5)+'~'+v.end.slice(5)+')\n\n'+Math.floor(v.minutes/60)+'시간 '+v.minutes%60+'분 · 기록된 날 '+v.activeDays+'일\n'+(v.subjects.length?v.subjects.slice(0,6).map(function(x){return '• '+x.subject+' '+x.min+'분'}).join('\n'):'등록된 집중 시간 없음')+'\n\n집중 타이머와 직접 입력 기록 기준이야. 기록하지 않은 공부 시간은 포함하지 않아.',links:['s_stats']};
   }
 
   // V158: study coaching uses registered records only; no external AI or invented weaknesses.
