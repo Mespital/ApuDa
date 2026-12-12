@@ -384,3 +384,24 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 .diary-ink-dialog .ink-page-picker select{width:100%;text-overflow:ellipsis}
 .diary-ink-dialog .ink-tools .ink-pen-mode{display:flex;align-items:center;gap:8px;flex:1 1 190px;min-height:44px;padding:4px 0;line-height:1.4}
 .diary-ink-dialog .ink-pen-mode input{width:24px;height:24px;min-height:24px;padding:0;flex:none;accent-color:#39745d}
+
+
+/* V163 — subject notebook covers and exam preparation summary. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+ html.tb.tb-desk body.app .desk-folder-grid button{display:grid;align-content:center;justify-items:start;gap:7px;min-height:82px!important;min-width:0;text-align:left;padding:12px;background:var(--desk-side);border:1px solid var(--desk-line);border-left:4px solid var(--desk-line);border-radius:7px;color:var(--desk-ink);font-family:inherit;white-space:normal;overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-folder-grid button[aria-pressed="true"]{border-color:var(--desk-green);background:var(--desk-mark)}
+ html.tb.tb-desk body.app .desk-folder-grid b{font-size:16px}
+ html.tb.tb-desk body.app .desk-folder-grid small{font-size:13px;color:var(--desk-muted)}
+ html.tb.tb-desk body.app .desk-note-star{margin:4px 8px 6px 0}
+ html.tb.tb-desk body.app .desk-note-star[aria-pressed="true"]{border-color:var(--desk-green);color:var(--desk-green)}
+ html.tb.tb-desk body.app [data-desk-more-notes]{width:100%;min-height:48px!important;margin:10px 0;padding:8px;border:1px solid var(--desk-line);background:transparent;border-radius:6px;color:var(--desk-ink);font-size:15px;font-weight:650}
+ html.tb.tb-desk body.app .desk-exam-summary{display:grid;gap:6px;padding:16px;margin:14px 0;border-left:3px solid var(--desk-green);background:var(--desk-side);overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-exam-summary span,html.tb.tb-desk body.app .desk-exam-summary small{font-size:14px;color:var(--desk-muted)}
+ html.tb.tb-desk body.app .desk-exam-summary b{font-size:21px;color:var(--desk-ink)}
+ html.tb.tb-desk body.app .desk-exam-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ html.tb.tb-desk body.app .desk-exam-row strong{font-size:19px;color:var(--desk-green);font-variant-numeric:tabular-nums}
+}
+@media(min-width:768px) and (max-width:959px){
+ html.tb.tb-desk body.app .desk-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
