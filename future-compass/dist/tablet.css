@@ -163,3 +163,12 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
   html.tb.tb-desk body.app #content .tt-scroll{overflow-x:auto}
   html.tb.tb-desk body.app #content .tt{min-width:0;width:100%}
 }
+
+@media(min-width:960px) and (min-height:700px){
+  html.tb.tb-desk .fm .fm-dial{width:min(54vw,38dvh,460px)}
+  html.tb.tb-desk .fm .fm-clock{font-size:clamp(72px,8vw,104px)}
+  html.tb.tb-desk .fm .fm-sub,html.tb.tb-desk .fm .fm-label{font-size:19px}
+  html.tb.tb-desk .fm .fm-oadj button{min-height:52px;font-size:17px}
+  html.tb.tb-desk .fm-card .fm-dialwrap{width:min(44vw,390px)}
+  html.tb.tb-desk .fm-card .fm-read-big{font-size:64px}
+}
