@@ -328,3 +328,14 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 .diary-ink-dialog .ink-paper{max-width:760px;margin:auto;border:1px solid #dedbd3;background:#fffefa}
 .diary-ink-dialog canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 @media(max-width:600px){.diary-ink-dialog{padding:12px}.diary-ink-dialog .ink-head{font-size:18px}}
+
+/* V159 starter: recorded learning time and review summary. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-learning{margin-top:16px;padding:16px;border:1px solid var(--desk-line);border-radius:8px}
+ html.tb.tb-desk body.app .desk-learning-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+ html.tb.tb-desk body.app .desk-learning-metrics>div{display:grid;gap:6px;border-right:1px solid var(--desk-line);padding:6px 8px;min-width:0}
+ html.tb.tb-desk body.app .desk-learning-metrics>div:last-child{border:0}
+ html.tb.tb-desk body.app .desk-learning-metrics small{font-size:13px;color:var(--desk-muted)}
+ html.tb.tb-desk body.app .desk-learning-metrics b{font-size:clamp(17px,2vw,25px);color:var(--desk-ink);overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-learning progress{display:block;width:100%;height:6px;margin-top:6px;accent-color:var(--desk-green)}
+}
