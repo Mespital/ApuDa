@@ -186,7 +186,7 @@ window.addEventListener('fc-desk-ask',e=>{
   if(document.documentElement.classList.contains('pin-locked')||
      (window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return;
   const q=e.detail&&e.detail.question;
-  if(!['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일'].includes(q))return;
+  if(!['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일'].includes(q)&&!['복습 추천','최근 7일 공부시간'].includes(q))return;
   if(panel.hidden)open();
   ask(q);
 });
