@@ -165,6 +165,26 @@ try {
   const ok=r.ok&&s.includes('function learningPeriod(day,n)')&&s.includes('var ranked=insights.pending');
   row('study-periods-and-review',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / calendar periods and unified review data '+ok);
 } catch(e){row('study-periods-and-review','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function monthCellFacts(')&&s.includes('notes,portions,cells')&&s.includes('data-desk-period')&&s.includes('desk-trend');
+  row('diary-calendar-period-ui',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / calendar refresh and period chart '+ok);
+} catch(e){row('diary-calendar-period-ui','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/shiro-study.js');const s=await r.text();
+  const ok=r.ok&&s.includes('daily:Object.keys(daily)')&&s.includes('learningPeriod: learningPeriod');
+  row('daily-focus-aggregation',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / daily recorded time '+ok);
+} catch(e){row('daily-focus-aggregation','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/diary-ink.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function savedPages(all)')&&s.includes('function acceptPointer(type,penOnly)')&&s.includes('data-ink-pen-only');
+  row('ink-page-picker-and-pen',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / handwriting picker and input filter '+ok);
+} catch(e){row('ink-page-picker-and-pen','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.css');const s=await r.text();
+  const ok=r.ok&&s.includes('V161 — diary periods')&&s.includes('V161 handwriting convenience');
+  row('diary-v161-styles',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / responsive chart and ink styles '+ok);
+} catch(e){row('diary-v161-styles','fail',e.name+': '+e.message);}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
