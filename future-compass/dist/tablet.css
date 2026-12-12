@@ -281,3 +281,38 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app :is(.desk-notebook,.desk-week-nav,.desk-week-strip) button:focus-visible{outline:3px solid var(--desk-green);outline-offset:2px}
 }
 @media(min-width:768px) and (max-width:959px){html.tb.tb-desk body.app .desk-notebook-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+/* V156 — monthly calendar, searchable notebook, registered exam workload. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-library{margin:24px 0 0;padding:24px 0;border-top:1px solid var(--desk-line);min-width:0}
+ html.tb.tb-desk body.app .desk-library-block{margin:0 0 18px;border:1px solid var(--desk-line);border-radius:8px;padding:16px;min-width:0}
+ html.tb.tb-desk body.app .desk-library-block h2{font:700 21px/1.4 system-ui;color:var(--desk-ink);margin:0;letter-spacing:-.035em}
+ html.tb.tb-desk body.app .desk-library-block p{line-height:1.6}
+ html.tb.tb-desk body.app .desk-month-nav{display:flex;align-items:center;gap:8px;margin:12px 0}
+ html.tb.tb-desk body.app .desk-month-nav b{flex:1;text-align:center;font-size:18px;color:var(--desk-ink)}
+ html.tb.tb-desk body.app .desk-month-nav button,html.tb.tb-desk body.app .desk-examplan-link,html.tb.tb-desk body.app .desk-note-item button{border:1px solid var(--desk-line);border-radius:6px;background:transparent;color:var(--desk-ink);min-height:44px!important;padding:6px 12px;font-size:15px;font-weight:600}
+ html.tb.tb-desk body.app .desk-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+ html.tb.tb-desk body.app .desk-month-grid>span{text-align:center;padding:7px 0}
+ html.tb.tb-desk body.app button.desk-month-day{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-width:0;min-height:64px!important;gap:4px;padding:8px 5px;border:1px solid var(--desk-line);border-radius:6px;background:transparent;color:var(--desk-ink);font-family:inherit;text-align:left;white-space:normal;overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-month-day b{font-size:17px}
+ html.tb.tb-desk body.app .desk-month-day small{font-size:11px;line-height:1.35;color:var(--desk-green)}
+ html.tb.tb-desk body.app .desk-month-day.outside{opacity:.55}
+ html.tb.tb-desk body.app .desk-month-day.is-selected{background:var(--desk-mark);border-color:var(--desk-green)}
+ html.tb.tb-desk body.app .desk-month-day:disabled{opacity:.3;cursor:default}
+ html.tb.tb-desk body.app .desk-note-filters{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2fr);gap:12px;margin:14px 0}
+ html.tb.tb-desk body.app .desk-note-filters label{display:grid;gap:6px;font-size:14px;color:var(--desk-muted);min-width:0}
+ html.tb.tb-desk body.app .desk-note-filters :is(input,select){width:100%;min-width:0;min-height:48px!important;padding:8px 10px;border:1px solid var(--desk-line);border-radius:6px;background:var(--desk-paper);color:var(--desk-ink);font-size:16px}
+ html.tb.tb-desk body.app .desk-note-item{border-bottom:1px solid var(--desk-line);padding:8px 0}
+ html.tb.tb-desk body.app .desk-note-item summary{cursor:pointer;min-height:44px;padding:5px 0;color:var(--desk-ink);overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-note-item summary span{display:inline-grid;gap:4px;vertical-align:middle;max-width:90%}
+ html.tb.tb-desk body.app .desk-note-item summary small{font-size:13px;color:var(--desk-muted)}
+ html.tb.tb-desk body.app .desk-note-item summary b{font-size:17px;font-weight:600}
+ html.tb.tb-desk body.app .desk-note-item p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;color:var(--desk-ink)}
+ html.tb.tb-desk body.app .desk-library button:focus-visible{outline:3px solid var(--desk-green);outline-offset:2px}
+}
+@media(min-width:768px) and (max-width:959px){
+ html.tb.tb-desk body.app .desk-month-grid{gap:2px}
+ html.tb.tb-desk body.app button.desk-month-day{padding:5px 3px;min-height:58px!important}
+ html.tb.tb-desk body.app .desk-note-filters{grid-template-columns:1fr}
+}
