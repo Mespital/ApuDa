@@ -316,3 +316,15 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app button.desk-month-day{padding:5px 3px;min-height:58px!important}
  html.tb.tb-desk body.app .desk-note-filters{grid-template-columns:1fr}
 }
+
+/* V157 ink workspace: modal on iPad, touch-friendly canvas and safe-area controls. */
+.diary-ink-dialog{box-sizing:border-box;width:min(940px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:20px;background:var(--u-surface,#fffefa);color:var(--ink,#302f2c);border:1px solid var(--u-line,#ddd);border-radius:12px;overscroll-behavior:contain}
+.diary-ink-dialog::backdrop{background:rgba(20,20,20,.45)}
+.diary-ink-dialog .ink-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:22px}
+.diary-ink-dialog .ink-info{font-size:14px;line-height:1.6;margin:8px 0}
+.diary-ink-dialog .ink-fields,.diary-ink-dialog .ink-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.diary-ink-dialog label{display:grid;gap:4px;font-size:14px;min-width:0;flex:1 1 120px}
+.diary-ink-dialog :is(input,select,button){min-height:44px;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--u-line,#ddd);border-radius:6px;background:var(--u-surface,#fff);color:var(--ink,#302f2c);padding:7px 10px;font:inherit}
+.diary-ink-dialog .ink-paper{max-width:760px;margin:auto;border:1px solid #dedbd3;background:#fffefa}
+.diary-ink-dialog canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+@media(max-width:600px){.diary-ink-dialog{padding:12px}.diary-ink-dialog .ink-head{font-size:18px}}
