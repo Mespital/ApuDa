@@ -361,3 +361,20 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 @media(prefers-reduced-motion:reduce){
  html.tb.tb-desk body.app .desk-section-nav *,html.tb.tb-desk body.app .desk-library *{scroll-behavior:auto!important}
 }
+
+
+/* V161 — diary periods and compact recorded-focus chart. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:14px 0 8px}
+ html.tb.tb-desk body.app .desk-periods button{min-height:44px!important;min-width:0;padding:6px 4px;border:1px solid var(--desk-line);border-radius:6px;background:transparent;color:var(--desk-muted);font:600 14px/1.4 system-ui;white-space:normal}
+ html.tb.tb-desk body.app .desk-periods button[aria-pressed="true"]{background:var(--desk-mark);color:var(--desk-ink);border-color:var(--desk-green)}
+ html.tb.tb-desk body.app .desk-periods button:focus-visible{outline:2px solid var(--desk-green);outline-offset:2px}
+ html.tb.tb-desk body.app .desk-trend{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(18px,1fr);gap:4px;overflow-x:auto;padding:8px 0 12px;margin:12px 0 0;border-bottom:1px solid var(--desk-line);overscroll-behavior-x:contain}
+ html.tb.tb-desk body.app .desk-trend-day{min-width:0;display:grid;gap:5px;justify-items:center}
+ html.tb.tb-desk body.app .desk-trend-bar{height:82px;width:min(100%,26px);display:flex;align-items:flex-end;justify-content:center;background:var(--desk-side);border-radius:3px}
+ html.tb.tb-desk body.app .desk-trend-bar i{display:block;width:100%;background:var(--desk-green);border-radius:3px 3px 0 0}
+ html.tb.tb-desk body.app .desk-trend-day small{font-size:11px;font-variant-numeric:tabular-nums;color:var(--desk-muted)}
+}
+@media(min-width:768px) and (max-width:959px){
+ html.tb.tb-desk body.app .desk-periods{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
