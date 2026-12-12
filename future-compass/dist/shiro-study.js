@@ -242,7 +242,8 @@ window.SHIRO_STUDY = (function () {
 
   /* V158/V159: local study insights, only recorded reviews and focus sessions. */
   function summarizeLearning(p,reviews,day,from){
-    var start=from||addD(day,-6), pending=[], byId=new Map(), subjectMinutes=Object.create(null), minutes=0, active={};
+    var start=from||addD(day,-6), pending=[], byId=new Map(), subjectMinutes=Object.create(null), minutes=0, active=Object.create(null), daily=Object.create(null);
+    for(var di=0;di<32;di++){var dt=addD(start,di);if(dt>day)break;daily[dt]=0;}
     (Array.isArray(reviews)?reviews:[]).forEach(function(r){
       if(!r||r.done||!r.id)return;
       var dates=(p.again||{})[r.id];
@@ -253,11 +254,11 @@ window.SHIRO_STUDY = (function () {
     pending=Array.from(byId.values());pending.sort(function(a,b){return a.date.localeCompare(b.date)||a.title.localeCompare(b.title)});
     (Array.isArray(p.focus)?p.focus:[]).forEach(function(f){
       var min=Number(f&&f.min);
-      if(!f||typeof f.date!=='string'||f.date<start||f.date>day||!Number.isFinite(min)||min<=0||min>600)return;
-      var subject=String(f.subject||'기타').slice(0,40);minutes+=min;active[f.date]=true;
+      if(!f||typeof f.date!=='string'||!Object.prototype.hasOwnProperty.call(daily,f.date)||!Number.isFinite(min)||min<=0||min>600)return;
+      var subject=String(f.subject||'기타').slice(0,40);minutes+=min;active[f.date]=true;daily[f.date]+=min;
       subjectMinutes[subject]=(Object.prototype.hasOwnProperty.call(subjectMinutes,subject)?subjectMinutes[subject]:0)+min;
     });
-    return {start:start,end:day,minutes:Math.round(minutes),activeDays:Object.keys(active).length,pending:pending,subjects:Object.keys(subjectMinutes).map(function(s){return {subject:s,min:Math.round(subjectMinutes[s])}}).sort(function(a,b){return b.min-a.min})};
+    return {start:start,end:day,minutes:Math.round(minutes),activeDays:Object.keys(active).length,daily:Object.keys(daily).map(function(d){return {date:d,min:Math.round(daily[d])}}),pending:pending,subjects:Object.keys(subjectMinutes).map(function(s){return {subject:s,min:Math.round(subjectMinutes[s])}}).sort(function(a,b){return b.min-a.min})};
   }
   function learningPeriod(day,n){
     if(/^이번주/.test(n))return {start:addD(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7)),end:day,label:'이번 주'};
@@ -434,5 +435,5 @@ window.SHIRO_STUDY = (function () {
     '백업': function () { go('settings', '#set-family'); },
     '처음 사용법': null, '하루 쓰는 법': null, 'A/B/C 우선순위': null
   };
-  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
+  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, learningPeriod: learningPeriod, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
 })();
