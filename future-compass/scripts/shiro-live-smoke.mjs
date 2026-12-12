@@ -97,6 +97,21 @@ try {
   row('diary-reflection-reuse',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / planner reflection '+ok);
 } catch(e){row('diary-reflection-reuse','fail',e.name+': '+e.message);}
 try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function weeklySummary(')&&s.includes('function drawNotebook(')&&s.includes('data-desk-date')&&s.includes('fc-desk-ask');
+  row('smart-diary-pages',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / date pages and weekly assistant '+ok);
+} catch(e){row('smart-diary-pages','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.css');const s=await r.text();
+  const ok=r.ok&&s.includes('V154 — interactive notebook pages')&&s.includes('.desk-weekday.is-selected')&&s.includes('.desk-notebook-grid');
+  row('smart-diary-responsive',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / journal responsive layout '+ok);
+} catch(e){row('smart-diary-responsive','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/shiro-help.js');const s=await r.text();
+  const ok=r.ok&&s.includes("window.addEventListener('fc-desk-ask'")&&s.includes("['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일'].includes(q)");
+  row('smart-diary-ai-bridge',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / allowlisted diary questions '+ok);
+} catch(e){row('smart-diary-ai-bridge','fail',e.name+': '+e.message);}
+try {
   const {r,ms}=await get('/study.html');const s=await r.text();
   row('study-page',r.ok&&s.includes('shiro-help.js')?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / shiro loaded '+s.includes('shiro-help.js'));
 } catch(e){row('study-page','fail',e.name+': '+e.message);}
