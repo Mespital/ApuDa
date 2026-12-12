@@ -339,3 +339,25 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app .desk-learning-metrics b{font-size:clamp(17px,2vw,25px);color:var(--desk-ink);overflow-wrap:anywhere}
  html.tb.tb-desk body.app .desk-learning progress{display:block;width:100%;height:6px;margin-top:6px;accent-color:var(--desk-green)}
 }
+
+
+/* V160 — action-first journal and in-page navigation for long diary pages. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-section-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:8px 0 12px;border-bottom:1px solid var(--desk-line);background:var(--desk-paper)}
+ html.tb.tb-desk body.app .desk-section-nav button{min-height:44px!important;padding:7px 13px;border:1px solid var(--desk-line);border-radius:7px;background:var(--desk-side);color:var(--desk-ink);font:600 15px/1.4 system-ui}
+ html.tb.tb-desk body.app .desk-section-nav button:focus-visible{outline:2px solid var(--desk-green);outline-offset:2px}
+ html.tb.tb-desk body.app #content :is(.tf-layout,.desk-notebook,.desk-library-block,.desk-journal,.desk-day-page){scroll-margin-top:110px}
+ html.tb.tb-desk body.app #content :is(.tf-layout,.desk-notebook,.desk-library-block,.desk-journal)[tabindex="-1"]:focus{outline:none}
+ html.tb.tb-desk body.app #content :is(.tf-layout,.desk-notebook,.desk-library-block,.desk-journal)[tabindex="-1"]:focus-visible{outline:2px solid var(--desk-green);outline-offset:4px}
+ html.tb.tb-desk body.app #content.today-focused .tf-layout+.desk-notebook{margin-top:24px}
+ html.tb.tb-desk body.app #content.today-focused .desk-notebook+.tf-layout{margin-top:16px}
+ html.tb.tb-desk body.app .desk-overview{margin-bottom:8px;padding-bottom:12px}
+ html.tb.tb-desk body.app .desk-week-nav button:disabled{opacity:.35;cursor:default}
+}
+@media(min-width:768px) and (max-width:959px){
+ html.tb.tb-desk body.app .desk-section-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ html.tb.tb-desk body.app .desk-section-nav button{padding:7px 5px;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+ html.tb.tb-desk body.app .desk-section-nav *,html.tb.tb-desk body.app .desk-library *{scroll-behavior:auto!important}
+}
