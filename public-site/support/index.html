@@ -85,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:9px 8px
 .support-org-search .opts{margin-top:8px}
 .support-org-search .org-entry{display:flex;flex-wrap:wrap;gap:8px}
 .support-org-search input{flex:1 1 11rem;min-width:0;border:1px solid #64748b;border-radius:8px;font:inherit;padding:8px 10px;min-height:44px}
-.support-org-search .btn,.support-org-search .opts button{min-height:44px}
+.support-org-search .btn,.support-org-search .opts button,#supportOrgWiden,#supportOrgRetry{min-height:44px}
 @media print{
   .support-org-search{display:none!important}
  body{background:#fff}
@@ -155,10 +155,10 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   <p>질문 9개에 답하면 확인할 지원 제도와 참고 금액, 어디에 전화하면 되는지 알려드려요. 암종이 아직 확정되지 않았거나 어디에 물어볼지부터 알고 싶다면 설문 없이 상담 안내를 볼 수 있어요.</p>
   <div class="acts" aria-label="어디서 시작할까요">
     <a id="support-consult-direct" class="support-consult-link" href="#sw">상담할 곳부터 찾기</a>
-    <a class="support-consult-link" href="/support/v4/#calculator">암종만으로 간단히 확인</a>
+    <a class="support-consult-link" href="/support/v4/#calculator" target="_blank" rel="noopener noreferrer">암종만으로 간단히 확인 (새 탭)</a>
     <a class="support-consult-link" href="#wizard">질문에 답해 지원 찾기</a>
   </div>
-  <p><a class="support-consult-link" href="/support/v4/#faq">설문 없이 치료비 FAQ 보기</a> <a class="support-consult-link" href="#supportSources">공식 안내 바로가기</a></p>
+  <p><a class="support-consult-link" href="/support/v4/#faq" target="_blank" rel="noopener noreferrer">설문 없이 치료비 FAQ 보기 (새 탭)</a> <a class="support-consult-link" href="#supportSources">공식 안내 바로가기</a></p>
   <div class="pills"><span>약 3분</span><span>가입 없음</span><span>입력값은 저장·전송 안 됨</span></div>
 </section>
 
@@ -208,10 +208,11 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   <div class="card" data-step="3" tabindex="-1" hidden>
     <div class="q"><h3>8. 최근 1년 동안 낸 병원비는 얼마인가요?</h3><p class="help">영수증의 ‘환자부담 총액’(급여 본인부담 + 비급여)을 합친 금액이에요. 약값 포함, 대략이면 돼요. 모르는 금액은 비워 두고, 실제로 낸 금액이 없을 때만 0을 적어 주세요.</p>
       <details id="supportReceiptExample"><summary>가상의 영수증 예시 보기</summary><p class="help">급여 본인부담 60만원 + 비급여 40만원이라면, 병원비에는 100, 비급여에는 40을 적어요. 공단 부담금은 더하지 마세요. 영수증마다 항목 이름과 위치가 다를 수 있어요.</p></details>
-      <div class="num"><input id="paid" aria-describedby="paidHint" inputmode="numeric" placeholder="예: 600" aria-label="1년 병원비 본인부담(만원)"><span>만원</span></div>
+      <div class="num"><input id="paid" aria-describedby="paidHint supportPaidEstimate" inputmode="numeric" placeholder="예: 600" aria-label="1년 병원비 본인부담(만원)"><span>만원</span></div>
       <div class="hint" id="paidHint"></div></div>
     <div class="q"><h3>그중 비급여(건강보험이 안 되는 항목)는 얼마인가요?</h3><p class="help">영수증에서 ‘비급여’를 찾아 적어 주세요. 모르면 비워 두세요.</p>
-      <div class="num"><input id="nonpay" aria-describedby="paidHint" inputmode="numeric" placeholder="예: 300" aria-label="비급여(만원)"><span>만원</span></div></div>
+      <div class="num"><input id="nonpay" aria-describedby="supportNonpayHint supportPaidEstimate" inputmode="numeric" placeholder="예: 300" aria-label="비급여(만원)"><span>만원</span></div>
+      <div class="hint" id="supportNonpayHint"></div><div class="hint" id="supportPaidEstimate"></div></div>
     <div class="q"><h3 id="support-question-crisis">9. 최근 갑자기 생계가 어려워졌나요?</h3><p class="help">주소득자의 실직·휴직·폐업이나, 질병으로 일을 못 하게 된 경우예요.</p>
       <div class="opts" role="group" aria-labelledby="support-question-crisis" data-k="crisis"><button data-v="y">네, 그래요</button><button data-v="n">아니요</button><button data-v="unk">잘 모르겠어요</button></div></div>
     <p><a class="support-pause-link" href="#sw">답변을 두고 상담 안내 보기</a></p>
@@ -230,6 +231,8 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
       <p id="supportNextContactText"></p>
       <p><a href="#sw">병원 사회사업실에 연락하고 준비물 확인하기</a> · <a id="supportResultSources" href="#supportSources">공식 기관에서 다시 확인하기</a></p>
       <nav class="acts" aria-label="결과를 보고 상담 준비하기"><a class="btn s" href="#supportConsultPrep" data-result-consult>전화할 때 물어볼 질문</a><a class="btn s" href="#supportDocumentGuide" data-result-consult>서류 발급처</a><a class="btn s" href="#supportProxyGuide" data-result-consult>가족이 대신 문의할 때</a></nav>
+      <p class="mini" id="supportResultReadingHint">다른 안내는 새 탭에 열려요. 입력한 답변과 결과는 이 탭에만 남아요.</p>
+      <div class="acts" aria-label="입력한 결과를 두고 관련 안내 보기"><a class="btn s" href="/support/v4/#faq" aria-describedby="supportResultReadingHint" target="_blank" rel="noopener noreferrer">치료비·서류 FAQ 보기 (새 탭)</a><a class="btn s" href="/support/v4/#directory" aria-describedby="supportResultReadingHint" target="_blank" rel="noopener noreferrer">지원 제도 목록 보기 (새 탭)</a></div>
       <div class="acts" aria-label="지원 문의처">
   <a class="btn s" href="tel:1577-1000">국민건강보험공단 1577-1000</a>
   <a class="btn s" href="tel:129">보건복지상담센터 129</a>
@@ -245,10 +248,10 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
       <button type="button" class="btn s" data-support-edit="3">병원비·생계 답변 수정</button>
     </div>
     <div id="supportCopyTools">
-      <p class="mini" id="supportCopyNotice">공유용 복사와 브라우저 메뉴의 인쇄에는 공통 안내만 나와요. 개인 결과를 인쇄하려면 아래에서 선택한 뒤 이 화면의 인쇄·PDF 버튼을 누르세요. 상담용 복사는 내용을 먼저 보여드려요. 상담용 복사와 개인 결과 인쇄에는 민감한 정보가 담길 수 있어요.</p>
+      <p class="mini" id="supportCopyNotice">공유용 복사와 브라우저 메뉴의 인쇄에는 공통 안내만 나와요. 개인 결과를 인쇄하려면 아래에서 선택한 뒤 이 화면의 인쇄·PDF 버튼을 누르세요. 상담용 문장은 기본적으로 공통 질문만 담아요. 내 지원 결과를 넣을 때는 미리보기에서 따로 선택하세요.</p>
       <div class="acts">
         <button class="btn p" type="button" id="copy" aria-describedby="supportCopyNotice">공유용 안내 복사</button>
-        <button class="btn s" type="button" id="copyConsult" aria-describedby="supportCopyNotice" aria-expanded="false" aria-controls="supportCopyFallback">상담용 결과 미리 보기</button>
+        <button class="btn s" type="button" id="copyConsult" aria-describedby="supportCopyNotice" aria-expanded="false" aria-controls="supportCopyFallback">상담용 문장 미리 보기</button>
         <button class="btn s" type="button" id="supportPrintBtn" aria-describedby="supportCopyNotice">인쇄·PDF</button>
         <label><input type="checkbox" id="supportPrintPrivate"> 이 앱의 인쇄·PDF 버튼으로 내 결과 포함</label>
         <button class="btn s" type="button" id="restart">답변 지우고 처음부터</button>
@@ -257,8 +260,10 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
       <section class="support-copy-panel" id="supportCopyFallback" aria-labelledby="supportCopyTitle" hidden>
         <h3 id="supportCopyTitle" tabindex="-1">복사할 내용</h3>
         <p id="supportCopyHelp"></p>
+        <p id="supportCopyChoice" hidden><label><input type="checkbox" id="supportCopyInclude" aria-describedby="supportCopyScope"> 이번 상담용 문장에 내 지원 결과 포함</label></p>
+        <p class="mini" id="supportCopyScope" hidden></p>
         <label for="supportCopyText">복사할 문장</label>
-        <textarea id="supportCopyText" rows="5" aria-describedby="supportCopyHelp" readonly spellcheck="false"></textarea>
+        <textarea id="supportCopyText" rows="5" aria-describedby="supportCopyHelp supportCopyScope" readonly spellcheck="false"></textarea>
         <div class="acts">
           <button type="button" class="btn p" id="supportCopyConfirm" hidden>이 내용 클립보드에 복사</button>
           <button type="button" class="btn s" id="supportCopySelect" hidden>문장 전체 선택</button>
@@ -300,7 +305,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     <p class="mini" id="supportOrgCount" role="status" aria-atomic="true"></p>
   </div>
   <p class="mini">서류는 지원처에 필요한 종류와 기준일을 확인한 뒤 준비하세요.</p>
-  <div class="pay" id="orgList"><p class="note">지원 카드가 열리지 않으면 <a href="#sw">병원 상담 안내</a>나 <a href="/support/v4/#directory">지원 제도 목록</a>을 확인하세요.</p></div>
+  <div class="pay" id="orgList"><p class="note">지원 카드가 열리지 않으면 <a href="#sw">병원 상담 안내</a>나 <a href="/support/v4/#directory" target="_blank" rel="noopener noreferrer">지원 제도 목록 (새 탭)</a>을 확인하세요.</p></div>
   <p class="mini">2026년 10월에 각 단체 공식 안내로 확인했어요. 금액·대상·모집 시기는 바뀔 수 있으니 신청 전에 꼭 전화로 확인하세요. 단체끼리 중복 지원이 안 되는 경우가 많아요.</p>
 </section>
 
@@ -449,7 +454,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 
 <p class="foot">
   <b>관련 제도 안내.</b> 상한제와 재난적 의료비는 자동 판정하거나 개인별 예상 지원액을 계산하지 않아요. 산정특례(암 급여 본인부담 5%, 등록 후 5년, 확진 30일 이내 신청 시 확진일부터 적용), 재난적 의료비(기준중위소득 100% 이하·가구 재산세 과세표준 합계 7억 원 이하, 소득구간별 의료비 부담 기준 초과 시 50~80% 지원, 연 5천만원 한도, 최종 진료일(입원은 퇴원일) 다음 날부터 180일 이내 신청), 암환자 의료비 지원(성인 의료급여·차상위 연 최대 300만원, 소아 연 2,000만~3,000만원, 소아는 중위소득 120% 이하), 긴급복지 의료지원(중위소득 75% 이하·위기사유, 300만원 이내 1회·최대 2회) 기준을 사용했어요. 기준은 해마다 바뀔 수 있어요(2026년 10월 확인).<br>
-  더 자세한 조건은 <a href="/support/v4/">상세 분석기(v4.1)</a>에서 볼 수 있어요. <a href="/support/v4/#directory">질문 없이 지원 제도 목록 보기</a>. 문의: 국민건강보험공단 1577-1000 · 보건복지상담센터 129 · 국가암지식정보센터 1577-8899 · 병원 원무과·의료사회복지팀.<br><br>
+  더 자세한 조건은 <a href="/support/v4/" target="_blank" rel="noopener noreferrer">상세 지원 안내 (새 탭)</a>에서 볼 수 있어요. <a href="/support/v4/#directory" target="_blank" rel="noopener noreferrer">질문 없이 지원 제도 목록 보기 (새 탭)</a>. 문의: 국민건강보험공단 1577-1000 · 보건복지상담센터 129 · 국가암지식정보센터 1577-8899 · 병원 원무과·의료사회복지팀.<br><br>
   [안내] 이 정보는 일반적인 건강·복지 정보를 알기 쉽게 정리한 참고 자료이며, 실제 지원 여부와 금액은 각 기관의 심사로 정해집니다. 의사의 진료·진단·처방을 대신하지 않습니다. 입력한 값은 이 화면 안에서만 계산되고 저장·전송되지 않습니다. ApuDa는 이 정보를 근거로 한 개별 판단이나 그 결과에 대해 책임을 지지 않습니다.
 </p>
 </main>
@@ -584,9 +589,19 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     var el=$(id);el.scrollIntoView({behavior:'auto',block:'center'});
     el.focus({preventScroll:true});
   }
-  function paidHint(){var p=num('#paid'),n=num('#nonpay'),h=$('#paidHint');var invalidPaid=invalidAmount('#paid'),invalidNon=invalidAmount('#nonpay');if(invalidPaid||invalidNon){h.textContent=amountError;return}if(p==null){h.textContent='';return}
-    if(n!=null&&n>p){$('#nonpay').setAttribute('aria-invalid','true');h.textContent='비급여가 전체보다 클 수 없어요. 다시 확인해 주세요.';return}
-    h.textContent=n!=null?'입력한 총액에서 비급여를 뺀 금액은 약 '+man(p-n)+'이에요. 공단이 인정하는 지원 대상 비용과는 달라요.':''}
+  function setPaidFeedback(id,message){
+    var h=$(id);
+    if(h.textContent!==message)h.textContent=message;
+  }
+  function paidHint(){
+    var p=num('#paid'),n=num('#nonpay');
+    var invalidPaid=invalidAmount('#paid'),invalidNon=invalidAmount('#nonpay');
+    var nonExceeds=!invalidPaid&&!invalidNon&&p!=null&&n!=null&&n>p;
+    if(nonExceeds)$('#nonpay').setAttribute('aria-invalid','true');
+    setPaidFeedback('#paidHint',invalidPaid?'전체 병원비를 만원 단위의 0 이상 숫자로 적어 주세요. 예: 600':'');
+    setPaidFeedback('#supportNonpayHint',invalidNon?'비급여를 만원 단위의 0 이상 숫자로 적어 주세요. 예: 300':nonExceeds?'비급여가 전체 병원비보다 클 수 없어요. 영수증의 두 금액을 다시 확인해 주세요.':'');
+    setPaidFeedback('#supportPaidEstimate',!invalidPaid&&!invalidNon&&!nonExceeds&&p!=null&&n!=null?'입력한 총액에서 비급여를 뺀 금액은 약 '+man(p-n)+'이에요. 공단이 인정하는 지원 대상 비용과는 달라요.':'');
+  }
 
   // ===== 결과 계산 =====
   function evaluate(){
@@ -672,16 +687,19 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     var openIds=new Set(Array.from(el.querySelectorAll('[data-org-id] details[open]'),function(node){return node.closest('[data-org-id]').dataset.orgId}));
     var raw=orgQuery.trim(),key=orgKey(raw);
     var words=raw.split(/\s+/).map(orgKey).filter(Boolean);
-    var list=ORGS.filter(function(o,i){
-      if(orgAudience&&o.who!=='any'&&o.who!==orgAudience)return false;
+    var matches=ORGS.filter(function(o,i){
       if(!raw)return true;
       var hay=orgKey([o.n,o.what,o.how,orgAliases[i].join(' ')].join(' '));
       return !!key&&(hay.includes(key)||words.every(function(word){return hay.includes(word)}));
-    }).sort(function(a,b){return orgFit(b)-orgFit(a)});
+    });
+    var list=matches.filter(function(o){return !orgAudience||o.who==='any'||o.who===orgAudience}).sort(function(a,b){return orgFit(b)-orgFit(a)});
     $('#supportOrgCount').textContent=ORGS.length+'곳 중 '+list.length+'곳 표시';
     Array.from($('#supportOrgAudience').querySelectorAll('button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.orgAudience===orgAudience))});
     if(!list.length){
-      el.innerHTML='<p class="note">찾는 단체가 없어요. <a href="/support/v4/#directory">공공·민간 지원 제도 더 보기</a> 또는 <a href="#sw">병원 의료사회복지팀 상담 방법 보기</a></p>';
+      var widen=orgAudience&&matches.length;
+      el.innerHTML='<div class="note"><p>'+ (widen?'이 분류에는 검색 결과가 없어요. 다른 분류의 안내도 확인해 보세요.':'이 검색어로 찾은 단체가 없어요. 다른 검색어나 상담 안내를 이용해 보세요.') +'</p><div class="acts">'+
+        (widen?'<button type="button" class="btn s" id="supportOrgWiden">같은 검색어로 전체 분류 보기 ('+matches.length+'곳)</button>':'<button type="button" class="btn s" id="supportOrgRetry">검색어 다시 입력하기</button>')+
+        '<a href="/support/v4/#directory" target="_blank" rel="noopener noreferrer">공공·민간 지원 제도 더 보기 (새 탭)</a> <a href="#sw">병원 의료사회복지팀 상담 방법 보기</a></div></div>';
       return;
     }
     el.innerHTML=list.map(function(o){var fit=orgFit(o),incOk=(o.inc==null||r==null||r<=o.inc);
@@ -698,8 +716,9 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     if(S.dx==='dno'){beforeDiagnosis();return;}
     if(!S.who||!S.ins||!S.dx||!S.ct){show(1);return;}
     if(invalidAmount('#inc')){show(2);incHint();focusAmount('#inc');return;}
-    if(invalidAmount('#paid')||invalidAmount('#nonpay')){if(editing)show(3);paidHint();focusAmount($('#paid').getAttribute('aria-invalid')==='true'?'#paid':'#nonpay');return;}
-    if(num('#paid')!=null&&num('#nonpay')!=null&&num('#nonpay')>num('#paid')){if(editing)show(3);paidHint();focusAmount('#nonpay');return;}
+    paidHint();
+    var failedAmount=$('#paid').getAttribute('aria-invalid')==='true'?'#paid':$('#nonpay').getAttribute('aria-invalid')==='true'?'#nonpay':null;
+    if(failedAmount){if(editing&&$('[data-step="3"]').hidden)show(3);focusAmount(failedAmount);return;}
     var wasEditing=editing;
     clearSupportCopy();clearSupportPrintChoice();var list=evaluate();last=list;setSupportEditing(false);
     $('#supportResultRefresh').textContent=wasEditing?'수정한 답변으로 다시 확인했어요.':'';
@@ -773,19 +792,26 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     show(+button.dataset.supportEdit);
   }});
   $$('[data-edit-recalculate]').forEach(function(button){button.onclick=render});
+  var supportPrintIntent=null;
   function clearSupportPrintChoice(){
-    $('#supportPrintPrivate').checked=false;document.body.classList.remove('support-print-private');
+    supportPrintIntent=null;
+    $('#supportPrintPrivate').checked=false;
+    document.body.classList.remove('support-print-private');
   }
   $('#supportPrintBtn').onclick=function(){
     clearSupportCopy();
     var include=$('#supportPrintPrivate').checked&&last.length&&!$('#result').hidden;
     clearSupportPrintChoice();
-    document.body.classList.toggle('support-print-private',Boolean(include));
+    supportPrintIntent=include?last:null;
     try{window.print()}catch(e){
-      clearSupportPrintChoice();
       $('#supportCopyStatus').textContent='인쇄를 열지 못했어요. 다시 시도해 주세요.';
-    }
+    }finally{clearSupportPrintChoice();}
   };
+  window.addEventListener('beforeprint',function(){
+    var intent=supportPrintIntent;
+    clearSupportPrintChoice();
+    if(intent&&intent===last&&last.length&&!$('#result').hidden)document.body.classList.add('support-print-private');
+  });
   window.addEventListener('afterprint',clearSupportPrintChoice);
   window.addEventListener('pagehide',clearSupportPrintChoice);
 
@@ -807,26 +833,34 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
   $('#supportBasicResetConfirm').onclick=startNewSupport;
   resetBox.addEventListener('close',function(){if(!resetBusy&&!resetBox.open)resetOpener.focus({preventScroll:true})});
   var copyRequest=0,copyOpener=null;
-  var privateCopyHelp='이 내용은 아직 복사되지 않았어요. 상담용 문장에는 민감한 정보가 들어 있을 수 있어요. 복사하면 이 기기의 클립보드에 남으니 전달 전에 내용을 확인하세요.';
+  var privateCopyHelp='이 내용은 아직 복사되지 않았어요. 복사하면 이 기기의 클립보드에 남으니 전달 전에 내용을 확인하세요.';
+  var commonConsultText='[아프다 치료비 지원 상담 질문]\n· 제가 문의해 볼 지원 제도가 있나요?\n· 어떤 서류를 어디에서 준비하면 되나요?\n· 신청 기한과 먼저 연락할 기관은 어디인가요?\n\n상담 방법: https://apuda.app/support/#sw';
   function clearSupportCopy(){
     copyRequest++;copyOpener=null;
     $('#supportCopyText').value='';$('#supportCopyHelp').textContent='';$('#supportCopyFallback').hidden=true;
     $('#supportCopyConfirm').hidden=true;$('#supportCopyConfirm').disabled=false;$('#supportCopySelect').hidden=true;
+    $('#supportCopyChoice').hidden=true;$('#supportCopyScope').hidden=true;$('#supportCopyScope').textContent='';
+    $('#supportCopyInclude').checked=false;$('#supportCopyInclude').disabled=false;
     $('#copyConsult').setAttribute('aria-expanded','false');$('#supportCopyStatus').textContent='';
   }
   function showCopyPanel(text,isPrivate,failed){
-    $('#supportCopyTitle').textContent=isPrivate?'상담용 결과 미리 보기':'공유용 안내 직접 복사';
+    $('#supportCopyTitle').textContent=isPrivate?'상담용 문장 미리 보기':'공유용 안내 직접 복사';
     $('#supportCopyFallback').hidden=false;$('#supportCopyText').value=text;
     $('#supportCopyHelp').textContent=failed?
       '자동 복사를 할 수 없어요. ‘문장 전체 선택’을 누른 뒤 기기의 복사 메뉴를 사용하세요.'+
       (isPrivate?' 복사한 내용은 기기에 남을 수 있어요.':''):privateCopyHelp;
+    $('#supportCopyChoice').hidden=!isPrivate;$('#supportCopyScope').hidden=!isPrivate;
+    $('#supportCopyScope').textContent=!isPrivate?'':$('#supportCopyInclude').checked
+      ?'지원 결과에 보험 자격, 가구 상황 또는 참고 금액이 드러날 수 있어요. 전달 전에 확인하세요.'
+      :'공통 질문만 포함합니다. 입력한 답변이나 지원 결과는 넣지 않았어요.';
     $('#supportCopyConfirm').hidden=!isPrivate||failed;
     $('#supportCopySelect').hidden=!failed;
     $('#copyConsult').setAttribute('aria-expanded',String(isPrivate));
   }
   function writeSupportClipboard(text,isPrivate,origin){
     var seq=++copyRequest,source=last,confirmButton=$('#supportCopyConfirm');
-    if(isPrivate)confirmButton.disabled=true;
+    var includedResult=isPrivate&&$('#supportCopyInclude').checked;
+    if(isPrivate){confirmButton.disabled=true;$('#supportCopyInclude').disabled=true;}
     $('#supportCopyStatus').textContent='';
     function current(){return copyRequest===seq&&last===source&&!$('#result').hidden;}
     function success(){
@@ -834,13 +868,13 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
       var restore=isPrivate&&(document.activeElement===confirmButton||document.activeElement===document.body);
       var opener=copyOpener;
       clearSupportCopy();
-      $('#supportCopyStatus').textContent=isPrivate?'상담용 결과를 이 기기에 복사했어요. 보내기 전에 내용을 확인하세요.':'개인 정보가 없는 공유용 안내를 복사했어요.';
+      $('#supportCopyStatus').textContent=isPrivate?(includedResult?'내 결과를 담은 상담 문장을 복사했어요. 보내기 전에 내용을 확인하세요.':'개인 결과가 없는 상담 질문을 복사했어요.'):'개인 정보가 없는 공유용 안내를 복사했어요.';
       if(restore&&opener)opener.focus({preventScroll:true});
     }
     function fail(){
       if(!current())return;
       var active=document.activeElement,restore=active===origin||(isPrivate&&active===document.body);
-      confirmButton.disabled=false;showCopyPanel(text,isPrivate,true);
+      confirmButton.disabled=false;$('#supportCopyInclude').disabled=false;showCopyPanel(text,isPrivate,true);
       $('#supportCopyStatus').textContent='자동 복사를 할 수 없어요.';
       if(restore)goTo($('#supportCopyTitle'));
     }
@@ -863,7 +897,7 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
   };
   $('#supportCopyConfirm').onclick=function(){
     var field=$('#supportCopyText');
-    if(!last.length||$('#result').hidden||$('#supportCopyFallback').hidden||this.hidden||!field.value)return;
+    if(!last.length||$('#result').hidden||$('#supportCopyFallback').hidden||this.hidden||this.disabled||!field.value)return;
     writeSupportClipboard(field.value,true,this);
   };
   $('#copy').onclick=function(){
@@ -875,10 +909,16 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     if(!last.length||$('#result').hidden)return;
     if(this.getAttribute('aria-expanded')==='true'){closeSupportCopy();return;}
     clearSupportCopy();copyOpener=this;
+    showCopyPanel(commonConsultText,true,false);goTo($('#supportCopyTitle'));
+  };
+  $('#supportCopyInclude').onchange=function(){
+    if($('#supportCopyFallback').hidden||$('#copyConsult').getAttribute('aria-expanded')!=='true'||!last.length)return;
+    $('#supportCopyStatus').textContent='';
+    if(!this.checked){showCopyPanel(commonConsultText,true,false);return;}
     var L={ok:'상담 권장',warn:'확인 필요',no:'해당 어려움'};
     var t='[ApuDa 암 치료비 지원 확인 결과]\n'+last.filter(function(x){return x.st!=='no'}).map(function(x){return '· '+x.title+' — '+L[x.st]+(x.amt?' / '+x.amt:'')+'\n  '+x.why+'\n  신청: '+x.body.where.replace(/<[^>]+>/g,'')}).join('\n')+
       '\n\n※ 대략적인 판단이에요. 실제 지원은 기관 심사로 정해져요.\nhttps://apuda.app/support/';
-    showCopyPanel(t,true,false);goTo($('#supportCopyTitle'));
+    showCopyPanel(t,true,false);
   };
   window.addEventListener('pagehide',clearSupportCopy);
 
@@ -948,6 +988,15 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
   orgInput.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.isComposing||orgComposing||e.keyCode===229))e.preventDefault()});
   $('#supportOrgSearchForm').addEventListener('submit',function(e){e.preventDefault();orgCommit()});
   $('#supportOrgAudience').addEventListener('click',function(e){var b=e.target.closest('[data-org-audience]');if(!b)return;orgAudience=b.dataset.orgAudience;renderOrgs()});
+  $('#orgList').addEventListener('click',function(e){
+    if(e.target.id==='supportOrgWiden'){
+      orgAudience='';renderOrgs();
+      var first=this.querySelector('[data-org-id] summary');
+      goTo(first||orgInput);
+    }else if(e.target.id==='supportOrgRetry'){
+      goTo(orgInput);orgInput.select();
+    }
+  });
   $('#supportOrgClear').onclick=function(){orgAudience='';orgInput.value='';orgQuery='';renderOrgs();orgInput.focus()};
   calc();$('#supportCalcControls').hidden=false;$('#supportCalcFallback').hidden=true;renderOrgs();
   $('#supportOrgSearchTools').hidden=false;
