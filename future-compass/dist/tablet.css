@@ -72,3 +72,83 @@ html.fc-dark .tb-side a.on{background:var(--u-soft)!important;color:var(--accent
 html.fc-dark .tb-brand b{color:var(--u-on-solid)!important}html.fc-dark .tb-brand small,html.fc-dark.tb body.app .lt-head small{color:var(--warn-ink)!important}
 html.fc-dark .tb-h{color:var(--ink-3)!important}
 html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
+
+
+/* V152 — 12.9-inch iPad desk mode. 1024×1366 portrait, 1366×1024 landscape CSS points.
+   Scoped to study.html and device-selected mode; ordinary phone/desktop layout remains intact. */
+@media(min-width:768px){
+  html.tb body.app .desk-mode-toggle{min-height:44px;min-width:92px;padding:8px 12px;border:1px solid var(--u-line);border-radius:12px;background:var(--u-surface);color:var(--accent-ink);font-size:14px;font-weight:700;flex:none}
+  html.tb body.app .desk-mode-toggle[aria-pressed=true]{background:var(--u-soft)}
+  html.tb.tb-desk{--tb-side:208px;--tb-rail:88px}
+  html.tb.tb-desk body.app{--fs-xs:15px;--fs-s:16px;--fs-m:18px;--fs-l:22px;--fs-xl:26px;--fs-2xl:32px;--fs-3xl:36px;--tap:52px;background-image:none!important}
+  html.tb.tb-desk body.app main{width:100%;max-width:1280px!important;padding:16px clamp(16px,2.3vw,36px) 100px!important;min-width:0}
+  html.tb.tb-desk body.app .appbar{max-width:1280px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 24px 10px;gap:12px;background:var(--u-soft)!important}
+  html.tb.tb-desk body.app .ab-title b{font-size:20px}
+  html.tb.tb-desk body.app .ab-title small{font-size:14px}
+  html.tb.tb-desk body.app .ab-icon{width:48px;height:48px}
+  html.tb.tb-desk .tb-side{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  html.tb.tb-desk .tb-side a{min-height:52px;font-size:16px}
+  html.tb.tb-desk.tb-rail .tb-side a{min-height:62px;gap:5px}
+  html.tb.tb-desk.tb-rail .tb-side a span{font-size:13px;max-width:72px}
+  html.tb.tb-desk .tb-side a i{font-size:24px}
+  html.tb.tb-desk body.app #content .lt-head h1{font-family:inherit!important;font-size:clamp(26px,3vw,36px)!important}
+  html.tb.tb-desk body.app #content .lt-head small{font:500 16px/1.4 system-ui!important}
+  html.tb.tb-desk body.app #content .lt-head h1::after{display:none}
+  html.tb.tb-desk body.app .desk-overview{margin:0 0 18px;padding:clamp(16px,2.2vw,26px);border:1px solid var(--u-line);border-radius:22px;background:var(--u-surface);box-shadow:var(--sh-1);min-width:0}
+  html.tb.tb-desk body.app .desk-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:16px}
+  html.tb.tb-desk body.app .desk-kicker{font-size:16px;font-weight:650;color:var(--ink-2);letter-spacing:-.02em}
+  html.tb.tb-desk body.app .desk-clock{font-size:clamp(52px,7vw,86px);font-weight:750;letter-spacing:-.055em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+  html.tb.tb-desk body.app .desk-date{font-size:clamp(18px,2vw,24px);font-weight:650;color:var(--ink-2)}
+  html.tb.tb-desk body.app .desk-exam{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px;border-radius:16px;background:var(--u-soft);min-width:0}
+  html.tb.tb-desk body.app .desk-exam small{font-size:16px;color:var(--ink-2);overflow-wrap:anywhere}
+  html.tb.tb-desk body.app .desk-exam strong{font-size:clamp(25px,4vw,48px);line-height:1.1;color:var(--accent-ink);overflow-wrap:anywhere}
+  html.tb.tb-desk body.app .desk-exam span{font-size:16px;color:var(--ink-2)}
+  html.tb.tb-desk body.app .desk-exam button{background:transparent;color:var(--accent-ink);padding:5px 0;border:0;font-weight:700}
+  html.tb.tb-desk body.app .desk-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+  html.tb.tb-desk body.app .desk-metrics>div{display:grid;gap:5px;padding:13px;border:1px solid var(--u-line);border-radius:14px;min-width:0}
+  html.tb.tb-desk body.app .desk-metrics span{font-size:16px;color:var(--ink-2);font-weight:600}
+  html.tb.tb-desk body.app .desk-metrics strong{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.035em;color:var(--ink)}
+  html.tb.tb-desk body.app .desk-metrics strong small{font-size:15px;font-weight:600;margin-left:4px;color:var(--ink-2)}
+  html.tb.tb-desk body.app .desk-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  html.tb.tb-desk body.app .desk-actions button{width:100%;min-height:54px!important;padding:11px 8px;border:1px solid var(--u-line);border-radius:12px;background:var(--u-soft);color:var(--accent-ink);font:700 17px/1.35 system-ui;white-space:normal;overflow-wrap:anywhere}
+  html.tb.tb-desk body.app .desk-actions button[data-desk-go=focus]{background:var(--accent);color:var(--u-on-solid);border-color:var(--accent)}
+  html.tb.tb-desk body.app .desk-actions button[hidden],html.tb.tb-desk body.app .desk-wake-status[hidden],html.tb body.app .desk-mode-toggle[hidden]{display:none!important}
+  html.tb.tb-desk body.app .desk-wake-status{font-size:13px;color:var(--ink-2);margin-top:8px}
+  html.tb.tb-desk body.app #content.today-focused .tf-layout{gap:16px!important}
+  html.tb.tb-desk body.app #content.today-focused .tf-layout .tf-card{padding:20px!important;border-radius:18px!important}
+  html.tb.tb-desk body.app #content.today-focused .tf-tasks>li{min-height:68px}
+  html.tb.tb-desk body.app #content.today-focused .tf-task input{width:26px!important;height:26px!important;min-height:26px!important}
+  html.tb.tb-desk body.app #content.today-focused .tf-agenda time{flex-basis:62px;font-size:15px}
+  html.tb.tb-desk body.app #content.today-focused .tf-agenda>li{padding:14px 0}
+  html.tb.tb-desk body.app #content.today-focused .tf-play{width:52px}
+  html.tb.tb-desk body.app #content.today-focused .tf-layout .tf-card h2{font-size:22px!important;line-height:1.4}
+  html.tb.tb-desk body.app #content.today-focused .tf-task b,
+  html.tb.tb-desk body.app #content.today-focused .tf-agenda b{font-size:18px;line-height:1.6}
+  html.tb.tb-desk body.app #content.today-focused .tf-layout button{font-size:16px!important}
+  html.tb.tb-desk body.app #content.today-focused .tf-footer{padding-bottom:28px}
+  html.tb.tb-desk .shiro-launch{right:calc(22px + env(safe-area-inset-right,0px))!important;bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;min-height:60px;font-size:17px}
+  html.tb.tb-desk .shiro-panel{width:min(540px,calc(100vw - 40px));height:min(800px,calc(var(--shiro-view-height,100dvh) - 110px));max-height:calc(var(--shiro-view-height,100dvh) - 110px);right:20px;bottom:90px;font-size:17px}
+  html.tb.tb-desk .shiro-panel .shiro-bubble{font-size:17px;line-height:1.6}
+  html.tb.tb-desk .shiro-panel .shiro-compose input{font-size:17px;min-height:50px}
+  html.tb.tb-desk .shiro-panel .shiro-compose button{min-height:50px}
+  html.tb.tb-desk body.app :is(.desk-overview,.desk-mode-toggle) button:focus-visible,html.tb.tb-desk body.app .desk-mode-toggle:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+}
+@media(min-width:768px) and (max-width:959px){
+  html.tb.tb-desk body.app #content.today-focused .tf-layout{grid-template-columns:minmax(0,1fr)!important}
+  html.tb.tb-desk body.app #content.today-focused .tf-work,html.tb.tb-desk body.app #content.today-focused .tf-plan,html.tb.tb-desk body.app #content.today-focused .tf-record{grid-column:1;grid-row:auto}
+  html.tb.tb-desk body.app .desk-metrics span{font-size:14px}
+}
+@media(min-width:960px){
+  html.tb.tb-desk body.app #content.today-focused .tf-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:start}
+  html.tb.tb-desk body.app #content.today-focused .tf-work{grid-column:1;grid-row:1/3}
+  html.tb.tb-desk body.app #content.today-focused .tf-plan,html.tb.tb-desk body.app #content.today-focused .tf-record{grid-column:2}
+}
+@media(min-width:1200px) and (orientation:landscape){
+  html.tb.tb-desk body.app .desk-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.tb.tb-desk body.app .desk-overview{padding:22px 26px}
+  html.tb.tb-desk body.app .desk-clock{font-size:76px}
+}
+@media(min-width:768px) and (max-height:540px){
+  html.tb.tb-desk body.app .desk-clock{font-size:52px}
+  html.tb.tb-desk .shiro-panel{top:calc(var(--shiro-view-top,0px) + 8px);bottom:auto;height:calc(var(--shiro-view-height,100dvh) - 16px);max-height:none}
+}
