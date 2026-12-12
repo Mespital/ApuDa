@@ -28,8 +28,8 @@
  function drawStroke(s){var p=s.points;if(!p.length)return;ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();if(p.length===1){ctx.arc(p[0][0],p[0][1],s.width/2,0,Math.PI*2);ctx.fill();return}ctx.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.stroke()}
  function paint(){if(!ctx||!doc)return;ctx.fillStyle='#fffefa';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#e5e2db';ctx.lineWidth=1;for(var y=40;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}doc.strokes.forEach(drawStroke);if(current)drawStroke(current)}
  function point(e){var r=canvas.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(W,(e.clientX-r.left)*W/r.width))*10)/10,Math.round(Math.max(0,Math.min(H,(e.clientY-r.top)*H/r.height))*10)/10]}
- function finish(){if(!current)return;doc.strokes.push(current);current=null;pointer=null;dirty=true;paint();persist()}
- function end(force){if(!dlg)return;if(current&&permitted())finish();if(!force&&!persist()&&!confirm('저장되지 않은 필기가 있어. 저장하지 않고 닫을까?'))return;dlg.remove();dlg=null;canvas=null;ctx=null;doc=null;current=null;pointer=null;dirty=false;if(!force&&previousFocus&&previousFocus.isConnected)previousFocus.focus();previousFocus=null}
+ function finish(){if(!current)return;if(!permitted()){current=null;pointer=null;return}doc.strokes.push(current);current=null;pointer=null;dirty=true;paint();persist()}
+ function end(force){if(!dlg)return;if(!force&&current&&permitted())finish();if(!force&&!persist()&&!confirm('저장되지 않은 필기가 있어. 저장하지 않고 닫을까?'))return;dlg.remove();dlg=null;canvas=null;ctx=null;doc=null;current=null;pointer=null;dirty=false;if(!force&&previousFocus&&previousFocus.isConnected)previousFocus.focus();previousFocus=null}
  function load(d,s){if(!validDate(d)||!s)return;if(!persist())return;doc=getPage(d,s);dlg.querySelector('[data-ink-title]').value=doc.title;paint();say(storageOK?'필기할 수 있어. 획을 그릴 때마다 이 기기에 자동 저장돼.':'저장소를 읽지 못했어. PNG 내보내기를 사용해 줘.')}
  function open(){
    if(!permitted()||dlg)return;
@@ -45,9 +45,10 @@
    if(!ctx){end(true);return}
    dlg.querySelector('[data-ink-title]').value=doc.title;paint();say(storageOK?'획마다 이 기기에 자동 저장돼.':'저장소 확인 실패. PNG 내보내기를 사용해 줘.');
    d.onchange=s.onchange=function(){if(current)finish();load(d.value,s.value);d.value=doc.date;s.value=doc.subject};
-   dlg.querySelector('[data-ink-title]').onchange=function(){doc.title=clean(this.value,80);dirty=true;persist()};
+   dlg.querySelector('[data-ink-title]').oninput=function(){doc.title=clean(this.value,80);dirty=true};
+   dlg.querySelector('[data-ink-title]').onchange=function(){persist()};
    canvas.addEventListener('pointerdown',function(e){if(!permitted()||current||e.button!==0)return;if(doc.strokes.length>=MAX_STROKES){say('한 페이지 최대 250획. 다음 페이지를 사용하거나 PNG로 내보내 줘.');return}e.preventDefault();pointer=e.pointerId;try{canvas.setPointerCapture(pointer)}catch(err){}current={color:dlg.querySelector('[data-ink-color]').value,width:Number(dlg.querySelector('[data-ink-width]').value),points:[point(e)]};paint()});
-   canvas.addEventListener('pointermove',function(e){if(!current||e.pointerId!==pointer)return;e.preventDefault();if(current.points.length<MAX_POINTS){current.points.push(point(e));paint()}});
+   canvas.addEventListener('pointermove',function(e){if(!current||e.pointerId!==pointer)return;e.preventDefault();if(current.points.length<MAX_POINTS){var last=current.points[current.points.length-1],next=point(e);if(last[0]!==next[0]||last[1]!==next[1]){current.points.push(next);drawStroke({color:current.color,width:current.width,points:[last,next]})}}else say('한 획의 길이 한도에 도달했어. 펜을 떼고 다시 그려 줘.')});
    ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){canvas.addEventListener(n,function(e){if(current&&e.pointerId===pointer)finish()})});
    dlg.querySelector('[data-ink-undo]').onclick=function(){if(current)finish();if(doc.strokes.length){doc.strokes.pop();dirty=true;paint();persist()}};
    dlg.querySelector('[data-ink-clear]').onclick=function(){if(current)finish();if(!confirm('이 날짜·과목의 필기를 모두 지울까?'))return;var all=read();if(!storageOK){say('저장소 오류. 삭제하지 않았어.');return}delete all[key(doc.date,doc.subject)];try{localStorage.setItem(KEY,JSON.stringify(all));doc.strokes=[];doc.title='';dlg.querySelector('[data-ink-title]').value='';dirty=false;paint();say('페이지를 비웠어.')}catch(e){say('삭제 실패. 기존 필기는 유지됐어.')}};
