@@ -152,3 +152,14 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
   html.tb.tb-desk body.app .desk-clock{font-size:52px}
   html.tb.tb-desk .shiro-panel{top:calc(var(--shiro-view-top,0px) + 8px);bottom:auto;height:calc(var(--shiro-view-height,100dvh) - 16px);max-height:none}
 }
+
+@media(min-width:768px){
+  html.tb.tb-desk .shiro-panel.shiro-typing{top:calc(var(--shiro-view-top,0px) + 8px);bottom:auto;height:min(800px,calc(var(--shiro-view-height,100dvh) - 16px));max-height:none}
+  html.tb.tb-desk .shiro-panel .shiro-head{order:0}
+  html.tb.tb-desk .shiro-panel .shiro-compose{order:1;flex-shrink:0;border-top:0;border-bottom:1px solid var(--u-line)}
+  html.tb.tb-desk .shiro-panel .shiro-quick{order:2}
+  html.tb.tb-desk .shiro-panel .shiro-scroll{order:3;min-height:0;flex:1 1 0;overflow-y:auto}
+  html.tb.tb-desk .shiro-panel.shiro-typing .shiro-quick,html.tb.tb-desk .shiro-panel.shiro-typing .shiro-head small{display:none!important}
+  html.tb.tb-desk body.app #content .tt-scroll{overflow-x:auto}
+  html.tb.tb-desk body.app #content .tt{min-width:0;width:100%}
+}
