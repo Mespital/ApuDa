@@ -85,3 +85,121 @@
   else document.addEventListener('DOMContentLoaded', function () { if (onStudy && typeof render === 'function') { var p2 = render; render = function () { p2(); layout(); }; } });
   window.FC_TABLET = { redraw: draw };
 })();
+
+
+/* ApuDa study desk mode: device-only preferences, portrait/landscape iPad, no changes to stored study records. */
+(function(){
+  'use strict';
+  if(!/\/study(?:\.html)?\/?$/.test(location.pathname))return;
+  var root=document.documentElement, key='fc-desk-display-v1', wake=null, requested=false, pending=false, modeButton=null;
+  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)');
+  function get(){try{return localStorage.getItem(key)||'auto'}catch(e){return 'auto'}}
+  function set(v){try{localStorage.setItem(key,v)}catch(e){}}
+  function isTouch(){return matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>1;}
+  function enabled(){return tablet.matches&&(get()==='desk'||(get()==='auto'&&large.matches&&isTouch()));}
+  function child(){return !(window.PinGate&&PinGate.who&&PinGate.who()==='parent');}
+  function allowed(){return enabled()&&child()&&!root.classList.contains('pin-locked')&&(location.hash.slice(1)||'today')==='today';}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+  function iso(d){return new Date(d.getTime()+9*3600000).toISOString().slice(0,10)}
+  function plus(d,n){return new Date(Date.parse(d+'T12:00:00Z')+n*86400000).toISOString().slice(0,10)}
+  function exam(day){
+    var cal=window.FC_CAL, rows=[];
+    if(cal&&typeof cal.schoolEvents==='function'){
+      for(var i=-14;i<=90;i++){
+        var date=plus(day,i);
+        (cal.schoolEvents(date)||[]).forEach(function(title){
+          if(/중간고사|기말고사|정기고사|지필평가/.test(title)&&(!/[23]학년/.test(title)||/1학년|1[·,~]2학년|전학년/.test(title)))rows.push({date:date,title:title});
+        });
+      }
+    }
+    // Group consecutive dates with identical school event titles; never promote an expired group.
+    rows.sort(function(a,b){return a.date.localeCompare(b.date)});
+    var groups=[];
+    rows.forEach(function(r){
+      var prev=groups[groups.length-1];
+      if(prev&&prev.title===r.title&&(r.date===prev.end||r.date===plus(prev.end,1)))prev.end=r.date;
+      else groups.push({start:r.date,end:r.date,title:r.title});
+    });
+    var next=groups.find(function(g){return g.end>=day});
+    if(!next)return {label:'시험 일정',value:'확인 필요',detail:'학교 최신 일정 확인'};
+    var diff=Math.round((Date.parse(next.start)-Date.parse(day))/86400000);
+    return {label:next.title,value:diff>0?'D-'+diff:diff===0?'D-day':'시험 기간',detail:next.start.slice(5).replace('-','/')+(next.end!==next.start?' ~ '+next.end.slice(5).replace('-','/'):'')};
+  }
+  function stopWake(){
+    if(wake){var old=wake;wake=null;try{old.release().catch(function(){})}catch(e){}}
+  }
+  function status(){
+    var b=document.querySelector('[data-desk-wake]');if(!b)return;
+    b.setAttribute('aria-pressed',String(!!wake));
+    b.textContent=wake?'화면 유지 중 · 끄기':pending?'화면 유지 요청 중':requested?'화면 유지 재요청':'화면 켜두기';
+    var msg=document.querySelector('.desk-wake-status');
+    if(msg)msg.textContent=wake?'화면 자동 잠금 방지 중':requested&&!pending?'유지 실패 또는 해제됨. 다시 눌러 확인하세요.':'필요할 때만 켜세요. 배터리가 소모될 수 있어요.';
+  }
+  function grab(){
+    if(!requested||!allowed()||document.visibilityState!=='visible'||wake||pending||!navigator.wakeLock)return;
+    pending=true;status();
+    navigator.wakeLock.request('screen').then(function(lock){
+      pending=false;
+      if(!requested||!allowed()||document.visibilityState!=='visible'){lock.release().catch(function(){});status();return;}
+      wake=lock;lock.addEventListener('release',function(){if(wake===lock)wake=null;status()});status();
+    }).catch(function(){pending=false;status()});
+  }
+  function tick(){
+    var el=document.querySelector('.desk-clock');if(!el)return;
+    var now=new Date(), kst=new Date(now.getTime()+9*3600000);
+    el.textContent=String(kst.getUTCHours()).padStart(2,'0')+':'+String(kst.getUTCMinutes()).padStart(2,'0');
+    var day=iso(now), date=document.querySelector('.desk-date');
+    if(date)date.textContent=(kst.getUTCMonth()+1)+'월 '+kst.getUTCDate()+'일 '+['일','월','화','수','목','금','토'][kst.getUTCDay()]+'요일';
+    var box=document.querySelector('.desk-overview');
+    if(box&&box.dataset.day!==day)sync();
+  }
+  function nav(t){if(window.FC_APPNAV&&FC_APPNAV.go)FC_APPNAV.go(t);}
+  function sync(){
+    var active=enabled();root.classList.toggle('tb-desk',active);
+    var bar=document.querySelector('body.app .appbar');
+    if(bar&&tablet.matches){
+      if(!modeButton||!modeButton.isConnected){
+        modeButton=document.createElement('button');modeButton.type='button';modeButton.className='desk-mode-toggle';bar.append(modeButton);
+        modeButton.onclick=function(){set(enabled()?'standard':'desk');sync()};
+      }
+      modeButton.textContent=active?'기본 화면':'거치 모드';modeButton.setAttribute('aria-pressed',String(active));modeButton.hidden=false;
+    }else if(modeButton)modeButton.hidden=true;
+    var old=document.querySelector('.desk-overview');
+    if(!allowed()){requested=false;stopWake();if(old)old.remove();return;}
+    var content=document.getElementById('content'),layout=content&&content.querySelector('.tf-layout');
+    if(!layout)return;
+    var model=null;try{if(window.FC_TODAY_FOCUS)model=FC_TODAY_FOCUS.model({parent:false})}catch(e){}
+    var day=iso(new Date()),e=exam(day);
+    var data=[day,e.label,e.value,e.detail,model?model.left.length:'-',model?model.due.length:'-',model?model.schedule.length:'-'].join('|');
+    if(!old||old.dataset.key!==data){
+      var el=old||document.createElement('section');el.className='desk-overview';el.setAttribute('aria-label','책상 거치용 오늘의 공부 요약');el.dataset.key=data;el.dataset.day=day;
+      el.innerHTML='<div class="desk-top"><div><div class="desk-kicker">오늘의 공부 · 거치 모드</div><div class="desk-clock"></div><div class="desk-date"></div></div><div class="desk-exam"><small>'+esc(e.label)+'</small><strong>'+esc(e.value)+'</strong><span>'+esc(e.detail)+'</span><button type="button" data-desk-go="dates">시험 확인</button></div></div>'+
+      '<div class="desk-metrics"><div><span>남은 할 일</span><strong>'+esc(model?model.left.length:'–')+'<small>개</small></strong></div><div><span>오늘 복습</span><strong>'+esc(model?model.due.length:'–')+'<small>개</small></strong></div><div><span>오늘 일정</span><strong>'+esc(model?model.schedule.length:'–')+'<small>개</small></strong></div></div>'+
+      '<div class="desk-actions"><button type="button" data-desk-go="focus">집중 시작</button><button type="button" data-desk-go="table">학교 시간표</button><button type="button" data-desk-shiro>흰둥이에게 질문</button><button type="button" data-desk-wake>화면 켜두기</button></div><div class="desk-wake-status" role="status"></div>';
+      if(!old)content.insertBefore(el,layout);
+      var btn=el.querySelector('[data-desk-wake]');btn.hidden=!navigator.wakeLock;
+      if(!navigator.wakeLock)el.querySelector('.desk-wake-status').hidden=true;
+    }
+    tick();status();
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('.desk-overview button');if(!b)return;
+    if(b.dataset.deskGo){nav(b.dataset.deskGo);return}
+    if(b.hasAttribute('data-desk-shiro')){var launch=document.querySelector('.shiro-launch');if(launch)launch.click();return}
+    if(b.hasAttribute('data-desk-wake')){if(wake||pending){requested=false;stopWake();status()}else{requested=true;grab()}}
+  });
+  var scheduled=false;
+  function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;sync()})}
+  var content=document.getElementById('content');
+  if(content&&window.MutationObserver)new MutationObserver(function(records){
+    // Only follow app re-renders, not clock text changes or our own insertions.
+    if(records.some(function(r){return Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(function(n){return n.nodeType===1&&!n.classList.contains('desk-overview')})}))queue();
+  }).observe(content,{childList:true});
+  ['resize','hashchange','pin-unlocked','pin-who','fc-schedule-updated'].forEach(function(n){window.addEventListener(n,queue)});
+  if(window.MutationObserver)new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stopWake();else {queue();grab()}});
+  window.addEventListener('pagehide',function(){requested=false;stopWake()});
+  if(window.FC_CAL&&FC_CAL.ready)FC_CAL.ready.then(queue).catch(function(){});
+  setInterval(function(){tick();if(allowed())queue()},15000);
+  queue();
+})();
