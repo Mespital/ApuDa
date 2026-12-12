@@ -68,3 +68,5 @@ await import('./check-csat.mjs');
 await import('./check-csat-papers.mjs');
 
 await import('./check-csat-analysis.mjs');
+
+await import('./check-diary-v161.mjs');
