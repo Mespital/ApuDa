@@ -242,15 +242,15 @@ window.SHIRO_STUDY = (function () {
 
   /* V158/V159: local study insights, only recorded reviews and focus sessions. */
   function summarizeLearning(p,reviews,day){
-    var start=addD(day,-6), pending=[], subjectMinutes=Object.create(null), minutes=0, active={};
+    var start=addD(day,-6), pending=[], byId=new Map(), subjectMinutes=Object.create(null), minutes=0, active={};
     (Array.isArray(reviews)?reviews:[]).forEach(function(r){
       if(!r||r.done||!r.id)return;
       var dates=(p.again||{})[r.id];
       if(!Array.isArray(dates))return;
       var due=dates.filter(function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=day&&!(p.againDone||{})[r.id+'@'+d]}).sort()[0];
-      if(due)pending.push({id:r.id,title:String(r.title||'복습').slice(0,100),subject:String(r.subject||'기타').slice(0,40),date:due});
+      if(due){var row={id:r.id,title:String(r.title||'복습').slice(0,100),subject:String(r.subject||'기타').slice(0,40),date:due},old=byId.get(r.id);if(!old||row.date<old.date)byId.set(r.id,row);}
     });
-    pending.sort(function(a,b){return a.date.localeCompare(b.date)||a.title.localeCompare(b.title)});
+    pending=Array.from(byId.values());pending.sort(function(a,b){return a.date.localeCompare(b.date)||a.title.localeCompare(b.title)});
     (Array.isArray(p.focus)?p.focus:[]).forEach(function(f){
       var min=Number(f&&f.min);
       if(!f||typeof f.date!=='string'||f.date<start||f.date>day||!Number.isFinite(min)||min<=0||min>600)return;
@@ -274,14 +274,6 @@ window.SHIRO_STUDY = (function () {
   }
 
   // V158: study coaching uses registered records only; no external AI or invented weaknesses.
-  function rankReviewRecords(records,day) {
-    var byId=new Map();
-    (records||[]).forEach(function(x){
-      if(!x||!x.r||x.r.done||!x.r.id||typeof x.date!=='string'||x.date>day)return;
-      var prev=byId.get(x.r.id);if(!prev||x.date<prev.date)byId.set(x.r.id,x);
-    });
-    return Array.from(byId.values()).sort(function(a,b){return a.date.localeCompare(b.date)||String(a.r.title||'').localeCompare(String(b.r.title||''),'ko')});
-  }
   function coachAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
     var review=/^(?:오늘|지금|내|나의|밀린|남은)?(?:복습(?:추천|할것|할거|목록|우선순위|뭐부터|뭐해|계획|은|은뭐야)?|오답(?:추천|복습|다시보기|은)?)(?:좀|해줘|알려줘|해볼까|뭐야|있어|할까|는)?$/.test(n);
@@ -289,10 +281,9 @@ window.SHIRO_STUDY = (function () {
     if(!review&&!plan)return null;
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return {text:'개인 학습 추천은 승준이 화면에서 확인할 수 있어.',links:[]};
     if(!has())return {text:'공부방 기록을 아직 불러오지 못했어. 오늘 또는 복습 탭에서 확인해 줘.',links:['s_today','s_review']};
-    var t=today(),p=FC_PLANNER.get(),all=[];
-    // Full backlog, not just the previous three days. Deduplicate review IDs.
-    (state.reviews||[]).forEach(function(r){((p.again||{})[r.id]||[]).forEach(function(d){if(!(p.againDone||{})[r.id+'@'+d])all.push({r:r,date:d})})});
-    var ranked=rankReviewRecords(all,t),late=ranked.filter(function(x){return x.date<t}).length;
+    var t=today(),insights=learningInsights();
+    if(!insights)return {text:'학습 기록을 확인할 수 없어. 공부방 기록을 먼저 확인해 줘.',links:['s_review','s_today']};
+    var ranked=insights.pending,late=ranked.filter(function(x){return x.date<t}).length;
     var tasks=FC_PLANNER.todays().filter(function(x){return x&&x.t&&!x.t.done}).sort(function(a,b){
       var aDue=a.q&&a.q.due&&a.q.due<=t?0:1,bDue=b.q&&b.q.due&&b.q.due<=t?0:1;
       return aDue-bDue||({A:0,B:1,C:2}[a.q&&a.q.p]??1)-({A:0,B:1,C:2}[b.q&&b.q.p]??1);
@@ -302,14 +293,14 @@ window.SHIRO_STUDY = (function () {
     if(review){
       if(!ranked.length)return {text:'오늘까지 예정된 미완료 복습이 없어.\n새 노트를 만들거나 전에 어려웠던 개념을 스스로 설명해 봐.\n\n출처: 등록된 복습 날짜·완료 기록',links:['s_review']};
       lines.push('복습 추천 · '+ranked.length+'개 (밀린 복습 '+late+'개)');
-      ranked.slice(0,5).forEach(function(x){lines.push('• '+String(x.r.subject||'과목 미지정')+' · '+String(x.r.title||'복습')+' — '+(x.date<t?x.date.slice(5)+' 예정이었던 복습':'오늘 예정'))});
+      ranked.slice(0,5).forEach(function(x){lines.push('• '+String(x.subject||'과목 미지정')+' · '+String(x.title||'복습')+' — '+(x.date<t?x.date.slice(5)+' 예정이었던 복습':'오늘 예정'))});
       lines.push('먼저 가장 오래 밀린 항목 1~2개를 노트 없이 떠올리고, 정리와 대조해 봐. 완료 여부는 복습 탭에서 직접 기록해 줘.');
     }else{
       lines.push('오늘의 맞춤 공부 순서');
       var urgent=tasks.find(function(x){return x.q&&x.q.due&&x.q.due<=t})||tasks.find(function(x){return x.q&&x.q.p==='A'});
       if(urgent)lines.push('1. 우선 할 일: '+urgent.t.title+' ('+FC_PLANNER.est(urgent.t.id)+'분 예상)');
       if(portions.length){var x=portions[0];lines.push('• 가까운 시험: '+(x.subject||x.title)+' D-'+x.dday+' · 오늘 '+x.from+'~'+x.to+' '+x.unit);}
-      if(ranked.length)lines.push('• 복습: '+ranked[0].r.title+'부터 ('+ranked.length+'개 예정, '+late+'개 밀림)');
+      if(ranked.length)lines.push('• 복습: '+ranked[0].title+'부터 ('+ranked.length+'개 예정, '+late+'개 밀림)');
       if(!urgent&&tasks.length)lines.push('• 남은 할 일: '+tasks[0].t.title+' ('+FC_PLANNER.est(tasks[0].t.id)+'분 예상)');
       if(lines.length===1)lines.push('등록된 미완료 할 일·시험 분량·예정 복습이 없어. 필요한 공부 한 가지를 등록해 봐.');
       else lines.push('한 번에 전부 하려 하지 말고 첫 항목부터 시작해 봐.');
