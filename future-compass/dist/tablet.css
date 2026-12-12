@@ -247,3 +247,37 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
   html.tb.tb-desk body.app .desk-week-strip{margin:12px 0 8px}
   html.tb.tb-desk body.app .desk-weekday{padding:6px 2px}
 }
+
+
+/* V154 — interactive notebook pages, weekly goals, and contextual study assistant. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-week-nav{display:flex;align-items:center;gap:8px;margin:14px 0 0;color:var(--desk-muted);font-size:14px}
+ html.tb.tb-desk body.app .desk-week-nav span{flex:1;font-weight:600}
+ html.tb.tb-desk body.app .desk-week-nav button,html.tb.tb-desk body.app .desk-notebook-head button{min-height:44px!important;padding:6px 12px;border:1px solid var(--desk-line);border-radius:6px;background:transparent;color:var(--desk-ink);font:600 14px/1.4 system-ui}
+ html.tb.tb-desk body.app .desk-week-nav button:first-child,html.tb.tb-desk body.app .desk-week-nav button:nth-of-type(2){font-size:24px;min-width:44px;padding:0 8px}
+ html.tb.tb-desk body.app .desk-week-strip{margin:8px 0 16px}
+ html.tb.tb-desk body.app button.desk-weekday{width:100%;min-width:0;min-height:60px!important;background:transparent;box-shadow:none;cursor:pointer;font-family:inherit}
+ html.tb.tb-desk body.app button.desk-weekday.is-selected{background:var(--desk-mark);border-color:var(--desk-green)}
+ html.tb.tb-desk body.app button.desk-weekday:disabled{opacity:.4;cursor:default}
+ html.tb.tb-desk body.app .desk-notebook{margin:0 0 24px;min-width:0}
+ html.tb.tb-desk body.app .desk-notebook-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ html.tb.tb-desk body.app .desk-notebook :is(.desk-day-page,.desk-week-goals,.desk-assistant){border:1px solid var(--desk-line);border-radius:8px;padding:16px;min-width:0;overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-day-page{margin-bottom:16px}
+ html.tb.tb-desk body.app .desk-notebook-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ html.tb.tb-desk body.app .desk-notebook h2{font:700 20px/1.4 system-ui;margin:0;color:var(--desk-ink);letter-spacing:-.035em}
+ html.tb.tb-desk body.app .desk-notebook-head small,html.tb.tb-desk body.app .desk-muted{font-size:14px;line-height:1.6;color:var(--desk-muted)}
+ html.tb.tb-desk body.app .desk-notebook p{margin:12px 0}
+ html.tb.tb-desk body.app .desk-note-list{list-style:none;margin:10px 0;padding:0;display:grid;gap:0}
+ html.tb.tb-desk body.app .desk-note-list li{padding:9px 0;border-bottom:1px solid var(--desk-line);line-height:1.55;font-size:16px;color:var(--desk-ink)}
+ html.tb.tb-desk body.app .desk-note-list li:last-child{border:0}
+ html.tb.tb-desk body.app .desk-note-list li span{color:var(--desk-green);font-weight:700;margin-right:6px}
+ html.tb.tb-desk body.app .desk-note-list li small{font-size:13px;color:var(--desk-muted)}
+ html.tb.tb-desk body.app .desk-reflection-read{border-top:1px solid var(--desk-line);padding-top:12px;margin:12px 0 0}
+ html.tb.tb-desk body.app .desk-reflection-read dt{font-size:14px;font-weight:650;color:var(--desk-muted);margin:8px 0 3px}
+ html.tb.tb-desk body.app .desk-reflection-read dd{font-size:16px;color:var(--desk-ink);margin:0 0 12px;white-space:pre-wrap}
+ html.tb.tb-desk body.app .desk-assistant>p{background:var(--desk-side);padding:12px;border-left:3px solid var(--desk-green);font-size:16px;line-height:1.65;color:var(--desk-ink)}
+ html.tb.tb-desk body.app .desk-ask-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+ html.tb.tb-desk body.app .desk-ask-list button{min-height:48px!important;border:1px solid var(--desk-line);border-radius:6px;padding:7px;background:transparent;color:var(--desk-ink);font:600 15px/1.4 system-ui;white-space:normal}
+ html.tb.tb-desk body.app :is(.desk-notebook,.desk-week-nav,.desk-week-strip) button:focus-visible{outline:3px solid var(--desk-green);outline-offset:2px}
+}
+@media(min-width:768px) and (max-width:959px){html.tb.tb-desk body.app .desk-notebook-grid{grid-template-columns:minmax(0,1fr)}}
