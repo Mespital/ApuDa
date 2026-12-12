@@ -711,6 +711,14 @@
       if (typeof render === 'function') render(); return true;
     },
     get: function (id) { return notes().find(function (n) { return n.id === id; }); }, photo: getPhoto,
+    // Read-only notebook index. Never expose audio, cloud URLs or attachment bytes.
+    diaryIndex: function () {
+      if (isParent() || document.documentElement.classList.contains('pin-locked')) return [];
+      return notes().map(function(n){
+        return {id:String(n.id),date:String(n.date),subject:String(n.subject||'기타').slice(0,40),topic:String(n.topic||'').slice(0,80),
+          summary:String(n.sum||n.text||n.photoText||'').slice(0,2000),photo:!!n.photo,kind:n.kind==='talk'?'talk':'photo'};
+      });
+    },
     applyCloud: function (id, original, result, jobId, force) {
       if (document.documentElement.classList.contains('pin-locked') || isParent() && window.FC_PLANNER && !FC_PLANNER.get().share.review) return 'failed';
       var a = notes(), pos = a.findIndex(function (n) { return n.id === id; }); if (pos < 0) return 'missing';
