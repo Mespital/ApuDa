@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  var KEY='fc_diary_ink_v1',W=1000,H=1300,MAX_PAGES=60,MAX_STROKES=250,MAX_POINTS=1200,MAX_BYTES=2000000;
- var dlg=null,canvas=null,ctx=null,doc=null,current=null,pointer=null,dirty=false,previousFocus=null,storageOK=true;
+ var dlg=null,canvas=null,ctx=null,doc=null,current=null,pointer=null,dirty=false,previousFocus=null,storageOK=true,redoStack=[],saveTimer=null;
  function permitted(){return !document.documentElement.classList.contains('pin-locked')&&!(window.PinGate&&window.PinGate.who&&window.PinGate.who()==='parent')}
  function day(){return new Date(Date.now()+9*3600000).toISOString().slice(0,10)}
  function validDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d}
@@ -16,6 +16,7 @@
  function getPage(d,s){var all=read(),r=all[key(d,s)];return {date:d,subject:s,title:clean(r&&r.title,80),strokes:r&&Array.isArray(r.strokes)?r.strokes.slice(0,MAX_STROKES).filter(validStroke):[]}}
  function say(t){if(dlg)dlg.querySelector('[data-ink-status]').textContent=t}
  function persist(){
+   clearTimeout(saveTimer);saveTimer=null;
    if(!permitted()||!doc)return false;
    if(!dirty)return true;
    var all=read();if(!storageOK){say('기존 저장소를 읽을 수 없어. PNG로 먼저 내보내 줘.');return false}
@@ -26,16 +27,17 @@
    catch(e){say('저장 공간 부족 또는 저장 실패. PNG로 내보내고 저장 상태를 확인해 줘.');return false}
  }
  function drawStroke(s){var p=s.points;if(!p.length)return;ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();if(p.length===1){ctx.arc(p[0][0],p[0][1],s.width/2,0,Math.PI*2);ctx.fill();return}ctx.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.stroke()}
- function paint(){if(!ctx||!doc)return;ctx.fillStyle='#fffefa';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#e5e2db';ctx.lineWidth=1;for(var y=40;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}doc.strokes.forEach(drawStroke);if(current)drawStroke(current)}
+ function updateUndo(){if(!dlg||!doc)return;dlg.querySelector('[data-ink-undo]').disabled=!doc.strokes.length;dlg.querySelector('[data-ink-redo]').disabled=!redoStack.length;}
+ function paint(){if(!ctx||!doc)return;ctx.fillStyle='#fffefa';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#e5e2db';ctx.lineWidth=1;for(var y=40;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}doc.strokes.forEach(drawStroke);if(current)drawStroke(current);updateUndo()}
  function point(e){var r=canvas.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(W,(e.clientX-r.left)*W/r.width))*10)/10,Math.round(Math.max(0,Math.min(H,(e.clientY-r.top)*H/r.height))*10)/10]}
- function finish(){if(!current)return;if(!permitted()){current=null;pointer=null;return}doc.strokes.push(current);current=null;pointer=null;dirty=true;paint();persist()}
- function end(force){if(!dlg)return;if(!force&&current&&permitted())finish();if(!force&&!persist()&&!confirm('저장되지 않은 필기가 있어. 저장하지 않고 닫을까?'))return;dlg.remove();dlg=null;canvas=null;ctx=null;doc=null;current=null;pointer=null;dirty=false;if(!force&&previousFocus&&previousFocus.isConnected)previousFocus.focus();previousFocus=null}
- function load(d,s){if(!validDate(d)||!s)return;if(!persist())return;doc=getPage(d,s);dlg.querySelector('[data-ink-title]').value=doc.title;paint();say(storageOK?'필기할 수 있어. 획을 그릴 때마다 이 기기에 자동 저장돼.':'저장소를 읽지 못했어. PNG 내보내기를 사용해 줘.')}
+ function finish(){if(!current)return;if(!permitted()){current=null;pointer=null;return}doc.strokes.push(current);redoStack=[];current=null;pointer=null;dirty=true;paint();persist()}
+ function end(force){if(!dlg)return;if(!force&&current&&permitted())finish();if(!force&&!persist()&&!confirm('저장되지 않은 필기가 있어. 저장하지 않고 닫을까?'))return;clearTimeout(saveTimer);saveTimer=null;redoStack=[];dlg.remove();dlg=null;canvas=null;ctx=null;doc=null;current=null;pointer=null;dirty=false;if(!force&&previousFocus&&previousFocus.isConnected)previousFocus.focus();previousFocus=null}
+ function load(d,s){if(!validDate(d)||!s)return;if(!persist())return;doc=getPage(d,s);redoStack=[];dlg.querySelector('[data-ink-title]').value=doc.title;paint();say(storageOK?'필기할 수 있어. 획을 그릴 때마다 이 기기에 자동 저장돼.':'저장소를 읽지 못했어. PNG 내보내기를 사용해 줘.')}
  function open(){
    if(!permitted()||dlg)return;
    previousFocus=document.activeElement;
    dlg=document.createElement('dialog');dlg.className='diary-ink-dialog';dlg.setAttribute('aria-label','손글씨 공부 노트');
-   dlg.innerHTML='<div class="ink-head"><b>손글씨 공부 노트</b><button type="button" data-ink-close>닫기</button></div><p class="ink-info">Apple Pencil 또는 손가락으로 직접 쓰기. 화면 필기는 이 기기에만 저장되며 기존 사진·음성 노트와 별도로 관리돼.</p><div class="ink-fields"><label>날짜<input type="date" data-ink-date></label><label>과목<select data-ink-subject></select></label><label>제목<input data-ink-title maxlength="80" placeholder="단원·주제"></label></div><div class="ink-tools"><label>펜 색<select data-ink-color><option value="#292929">검정</option><option value="#315eaa">파랑</option><option value="#ad4545">빨강</option><option value="#39745d">초록</option></select></label><label>굵기<select data-ink-width><option value="2">얇게</option><option value="4" selected>보통</option><option value="7">굵게</option></select></label><button type="button" data-ink-undo>한 획 취소</button><button type="button" data-ink-clear>페이지 비우기</button><button type="button" data-ink-export>PNG 내보내기</button></div><p class="ink-info" role="status" data-ink-status></p><div class="ink-paper"><canvas width="1000" height="1300" aria-label="손글씨 필기 영역"></canvas></div>';
+   dlg.innerHTML='<div class="ink-head"><b>손글씨 공부 노트</b><button type="button" data-ink-close>닫기</button></div><p class="ink-info">Apple Pencil 또는 손가락으로 직접 쓰기. 화면 필기는 이 기기에만 저장되며 기존 사진·음성 노트와 별도로 관리돼.</p><div class="ink-fields"><label>날짜<input type="date" data-ink-date></label><label>과목<select data-ink-subject></select></label><label>제목<input data-ink-title maxlength="80" placeholder="단원·주제"></label></div><div class="ink-tools"><label>펜 색<select data-ink-color><option value="#292929">검정</option><option value="#315eaa">파랑</option><option value="#ad4545">빨강</option><option value="#39745d">초록</option></select></label><label>굵기<select data-ink-width><option value="2">얇게</option><option value="4" selected>보통</option><option value="7">굵게</option></select></label><button type="button" data-ink-undo>한 획 취소</button><button type="button" data-ink-redo>다시 실행</button><button type="button" data-ink-clear>페이지 비우기</button><button type="button" data-ink-export>PNG 내보내기</button></div><p class="ink-info" role="status" data-ink-status></p><div class="ink-paper"><canvas width="1000" height="1300" aria-label="손글씨 필기 영역"></canvas></div>';
    document.body.append(dlg);var d=dlg.querySelector('[data-ink-date]'),s=dlg.querySelector('[data-ink-subject]');
    var subjects=['국어','수학','영어','한국사','통합과학','통합사회','기타'];
    try{var extra=window.FC_PLANNER&&FC_PLANNER.subjects?FC_PLANNER.subjects():[];if(Array.isArray(extra))extra.forEach(function(x){if(typeof x==='string'&&x.trim()&&!subjects.includes(x.trim()))subjects.push(x.trim().slice(0,40))})}catch(e){}
@@ -45,13 +47,14 @@
    if(!ctx){end(true);return}
    dlg.querySelector('[data-ink-title]').value=doc.title;paint();say(storageOK?'획마다 이 기기에 자동 저장돼.':'저장소 확인 실패. PNG 내보내기를 사용해 줘.');
    d.onchange=s.onchange=function(){if(current)finish();load(d.value,s.value);d.value=doc.date;s.value=doc.subject};
-   dlg.querySelector('[data-ink-title]').oninput=function(){doc.title=clean(this.value,80);dirty=true};
+   dlg.querySelector('[data-ink-title]').oninput=function(){doc.title=clean(this.value,80);dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(persist,600)};
    dlg.querySelector('[data-ink-title]').onchange=function(){persist()};
    canvas.addEventListener('pointerdown',function(e){if(!permitted()||current||e.button!==0)return;if(doc.strokes.length>=MAX_STROKES){say('한 페이지 최대 250획. 다음 페이지를 사용하거나 PNG로 내보내 줘.');return}e.preventDefault();pointer=e.pointerId;try{canvas.setPointerCapture(pointer)}catch(err){}current={color:dlg.querySelector('[data-ink-color]').value,width:Number(dlg.querySelector('[data-ink-width]').value),points:[point(e)]};paint()});
    canvas.addEventListener('pointermove',function(e){if(!current||e.pointerId!==pointer)return;e.preventDefault();if(current.points.length<MAX_POINTS){var last=current.points[current.points.length-1],next=point(e);if(last[0]!==next[0]||last[1]!==next[1]){current.points.push(next);drawStroke({color:current.color,width:current.width,points:[last,next]})}}else say('한 획의 길이 한도에 도달했어. 펜을 떼고 다시 그려 줘.')});
    ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){canvas.addEventListener(n,function(e){if(current&&e.pointerId===pointer)finish()})});
-   dlg.querySelector('[data-ink-undo]').onclick=function(){if(current)finish();if(doc.strokes.length){doc.strokes.pop();dirty=true;paint();persist()}};
-   dlg.querySelector('[data-ink-clear]').onclick=function(){if(current)finish();if(!confirm('이 날짜·과목의 필기를 모두 지울까?'))return;var all=read();if(!storageOK){say('저장소 오류. 삭제하지 않았어.');return}delete all[key(doc.date,doc.subject)];try{localStorage.setItem(KEY,JSON.stringify(all));doc.strokes=[];doc.title='';dlg.querySelector('[data-ink-title]').value='';dirty=false;paint();say('페이지를 비웠어.')}catch(e){say('삭제 실패. 기존 필기는 유지됐어.')}};
+   dlg.querySelector('[data-ink-undo]').onclick=function(){if(current)finish();if(doc.strokes.length){redoStack.push(doc.strokes.pop());dirty=true;paint();persist()}};
+   dlg.querySelector('[data-ink-redo]').onclick=function(){if(current)finish();if(redoStack.length&&doc.strokes.length<MAX_STROKES){doc.strokes.push(redoStack.pop());dirty=true;paint();persist()}};
+   dlg.querySelector('[data-ink-clear]').onclick=function(){if(current)finish();if(!confirm('이 날짜·과목의 필기를 모두 지울까?'))return;var all=read();if(!storageOK){say('저장소 오류. 삭제하지 않았어.');return}delete all[key(doc.date,doc.subject)];try{localStorage.setItem(KEY,JSON.stringify(all));doc.strokes=[];redoStack=[];doc.title='';dlg.querySelector('[data-ink-title]').value='';dirty=false;paint();say('페이지를 비웠어.')}catch(e){say('삭제 실패. 기존 필기는 유지됐어.')}};
    dlg.querySelector('[data-ink-export]').onclick=function(){if(!permitted())return;if(current)finish();var a=document.createElement('a');a.download=doc.date+'-'+doc.subject.replace(/[^\p{L}\p{N}_-]/gu,'_')+'.png';a.href=canvas.toDataURL('image/png');a.click();say('PNG 내보내기 요청 완료. 기기의 파일 저장 여부를 확인해 줘.')};
    dlg.querySelector('[data-ink-close]').onclick=function(){end(false)};dlg.addEventListener('cancel',function(e){e.preventDefault();end(false)});
    if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
@@ -60,4 +63,5 @@
  window.addEventListener('pin-who',function(){end(true)});
  if(window.MutationObserver)new MutationObserver(function(){if(!permitted())end(true)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  document.addEventListener('visibilitychange',function(){if(document.hidden&&dlg&&permitted()){if(current)finish();persist()}});
+ window.addEventListener('pagehide',function(){if(dlg&&permitted()){if(current)finish();persist()}});
 })();
