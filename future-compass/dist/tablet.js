@@ -92,7 +92,7 @@
   'use strict';
   if(!/\/study(?:\.html)?\/?$/.test(location.pathname))return;
   var root=document.documentElement, key='fc-desk-display-v1', wake=null, requested=false, pending=false, modeButton=null;
-  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)'), reflectionDraft=null, selectedDate='', selectedRole='';
+  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)'), reflectionDraft=null, selectedDate='';
   function get(){try{return localStorage.getItem(key)||'auto'}catch(e){return 'auto'}}
   function set(v){try{localStorage.setItem(key,v)}catch(e){}}
   function isTouch(){return matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>1;}
@@ -151,7 +151,7 @@
     var day=iso(now), date=document.querySelector('.desk-date');
     if(date)date.textContent=(kst.getUTCMonth()+1)+'월 '+kst.getUTCDate()+'일 '+['일','월','화','수','목','금','토'][kst.getUTCDay()]+'요일';
     var box=document.querySelector('.desk-overview');
-    if(box&&box.dataset.day!==day)sync();
+    if(box&&box.dataset.day!==day){if(selectedDate===box.dataset.day)selectedDate=day;sync();}
   }
   function nav(t){if(window.FC_APPNAV&&FC_APPNAV.go)FC_APPNAV.go(t);}
 
@@ -162,7 +162,7 @@
   function readModel(d){try{return window.FC_TODAY_FOCUS?FC_TODAY_FOCUS.model({date:d,parent:false}):null}catch(e){return null}}
   function weeklySummary(day,planner,read){
     var start=monday(day), total=0,done=0, recorded=0, rocks=((planner.weeks||{})[start]||{}).rocks||[];
-    for(var i=0;i<7;i++){var m=read(plus(start,i));if(m){recorded++;total+=m.tasks.length;done+=m.tasks.length-m.left.length}}
+    for(var i=0;i<7;i++){var m=read(plus(start,i));if(m&&Array.isArray(m.tasks)&&Array.isArray(m.left)){recorded++;total+=m.tasks.length;done+=m.tasks.length-m.left.length}}
     return {start:start,end:plus(start,6),total:total,done:done,recorded:recorded,goals:rocks.slice(0,3),goalsDone:rocks.filter(function(r){return r.st==='done'}).length};
   }
   function recommendation(model){
@@ -189,7 +189,7 @@
         (history?'<dl class="desk-reflection-read">'+fields.filter(function(x){return history[x[1]]}).map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(history[x[1]])+'</dd>'}).join('')+'</dl>':'<p class="desk-muted">저장된 하루 마무리 기록 없음</p>')+'</section>';
     }
     el.innerHTML=historyHtml+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
-      '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
+      '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>';
   }
@@ -205,7 +205,7 @@
       modeButton.textContent=active?'기본 화면':'다이어리 모드';modeButton.setAttribute('aria-pressed',String(active));modeButton.hidden=false;
     }else if(modeButton)modeButton.hidden=true;
     var old=document.querySelector('.desk-overview');
-    if(!allowed()){requested=false;stopWake();selectedDate='';if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();return;}
+    if(!allowed()){requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();return;}
     var content=document.getElementById('content'),layout=content&&content.querySelector('.tf-layout');
     if(!layout)return;
     var model=null;try{if(window.FC_TODAY_FOCUS)model=FC_TODAY_FOCUS.model({parent:false})}catch(e){}
@@ -243,7 +243,7 @@
   }
   document.addEventListener('click',function(ev){
     var b=ev.target.closest&&ev.target.closest('.desk-overview button,.desk-notebook button');if(!b||!allowed())return;
-    if(b.dataset.deskDate||b.dataset.deskWeek){var now=iso(new Date()),d=b.dataset.deskDate||plus(selectedDate||now,Number(b.dataset.deskWeek));if(validDay(d)&&d>=plus(now,-90)&&d<=plus(now,30)){selectedDate=d;sync()}return}
+    if(b.dataset.deskDate||b.dataset.deskWeek){var now=iso(new Date()),d=b.dataset.deskDate||plus(selectedDate||now,Number(b.dataset.deskWeek));if(validDay(d)&&d>=plus(now,-90)&&d<=plus(now,30)){selectedDate=d;sync();var selected=document.querySelector('.desk-weekday.is-selected');if(selected)selected.focus({preventScroll:true})}return}
     if(b.dataset.deskAsk){window.dispatchEvent(new CustomEvent('fc-desk-ask',{detail:{question:b.dataset.deskAsk}}));return}
     if(b.dataset.deskGo){nav(b.dataset.deskGo);return}
     if(b.hasAttribute('data-desk-shiro')){var launch=document.querySelector('.shiro-launch');if(launch)launch.click();return}
