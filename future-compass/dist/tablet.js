@@ -92,7 +92,7 @@
   'use strict';
   if(!/\/study(?:\.html)?\/?$/.test(location.pathname))return;
   var root=document.documentElement, key='fc-desk-display-v1', wake=null, requested=false, pending=false, modeButton=null;
-  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)');
+  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)'), reflectionDraft=null;
   function get(){try{return localStorage.getItem(key)||'auto'}catch(e){return 'auto'}}
   function set(v){try{localStorage.setItem(key,v)}catch(e){}}
   function isTouch(){return matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>1;}
@@ -188,10 +188,15 @@
       if(!navigator.wakeLock)el.querySelector('.desk-wake-status').hidden=true;
     }
     var journal=content.querySelector('.desk-journal');
+    if(journal&&journal.dataset.day!==day){journal.remove();journal=null;reflectionDraft=null;}
     if(!journal&&window.FC_PLANNER&&typeof FC_PLANNER.dailyReflection==='function'){
-      journal=document.createElement('div');journal.className='desk-journal';
+      journal=document.createElement('div');journal.className='desk-journal';journal.dataset.day=day;
       journal.innerHTML='<div class="desk-section-label">DAILY REFLECTION <span>하루를 돌아보기</span></div>'+FC_PLANNER.dailyReflection();
-      if(journal.querySelector('.pl-close'))content.append(journal);
+      if(journal.querySelector('.pl-close')){
+        var form=journal.querySelector('form[data-pl-close]');
+        if(form&&reflectionDraft&&reflectionDraft.day===day)['good','change','a1'].forEach(function(k){if(form.elements[k])form.elements[k].value=reflectionDraft[k]||''});
+        content.append(journal);
+      }
     }
     tick();status();
   }
@@ -201,6 +206,14 @@
     if(b.hasAttribute('data-desk-shiro')){var launch=document.querySelector('.shiro-launch');if(launch)launch.click();return}
     if(b.hasAttribute('data-desk-wake')){if(wake||pending){requested=false;stopWake();status()}else{requested=true;grab()}}
   });
+  function captureDraft(){
+    var form=document.querySelector('.desk-journal form[data-pl-close]');
+    if(form&&allowed())reflectionDraft={day:iso(new Date()),good:form.elements.good.value,change:form.elements.change.value,a1:form.elements.a1.value};
+  }
+  document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form'))captureDraft()});
+  document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal [data-pl-good],.desk-journal [data-pl-a1]'))captureDraft()});
+  document.addEventListener('submit',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form[data-pl-close]'))reflectionDraft=null;},true);
+  window.addEventListener('pin-who',function(){reflectionDraft=null});
   var scheduled=false;
   function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;sync()})}
   var content=document.getElementById('content');
