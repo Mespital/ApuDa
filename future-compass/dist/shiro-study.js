@@ -239,11 +239,46 @@ window.SHIRO_STUDY = (function () {
     }
     return null;
   }
+
+  /* V158/V159: local study insights, only recorded reviews and focus sessions. */
+  function summarizeLearning(p,reviews,day){
+    var start=addD(day,-6), pending=[], subjectMinutes=Object.create(null), minutes=0, active={};
+    (Array.isArray(reviews)?reviews:[]).forEach(function(r){
+      if(!r||r.done||!r.id)return;
+      var dates=(p.again||{})[r.id];
+      if(!Array.isArray(dates))return;
+      var due=dates.filter(function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=day&&!(p.againDone||{})[r.id+'@'+d]}).sort()[0];
+      if(due)pending.push({id:r.id,title:String(r.title||'복습').slice(0,100),subject:String(r.subject||'기타').slice(0,40),date:due});
+    });
+    pending.sort(function(a,b){return a.date.localeCompare(b.date)||a.title.localeCompare(b.title)});
+    (Array.isArray(p.focus)?p.focus:[]).forEach(function(f){
+      var min=Number(f&&f.min);
+      if(!f||typeof f.date!=='string'||f.date<start||f.date>day||!Number.isFinite(min)||min<=0||min>600)return;
+      var subject=String(f.subject||'기타').slice(0,40);minutes+=min;active[f.date]=true;
+      subjectMinutes[subject]=(Object.prototype.hasOwnProperty.call(subjectMinutes,subject)?subjectMinutes[subject]:0)+min;
+    });
+    return {start:start,end:day,minutes:Math.round(minutes),activeDays:Object.keys(active).length,pending:pending,subjects:Object.keys(subjectMinutes).map(function(s){return {subject:s,min:Math.round(subjectMinutes[s])}}).sort(function(a,b){return b.min-a.min})};
+  }
+  function learningInsights(){
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&window.PinGate.who&&window.PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
+    return summarizeLearning(FC_PLANNER.get()||{},state.reviews,today());
+  }
+  function learningAnswer(n){
+    var review=/^(?:오늘|지금|밀린|남은)?복습(?:추천|할거|할것|목록|뭐해|뭐부터|은|는|알려줘)?[?!~.]*$/.test(n);
+    var stats=/^(?:최근7일|최근일주일|이번주)?(?:공부기록|공부시간|학습시간|학습분석|학습현황)(?:알려줘|은|는)?[?!~.]*$/.test(n);
+    if(!review&&!stats)return null;
+    var v=learningInsights();
+    if(!v)return {text:'학습 기록을 확인할 수 없어. 학생 화면에서 공부방 기록을 먼저 확인해 줘.',links:['s_review']};
+    if(review)return {text:v.pending.length?'복습 예정 '+v.pending.length+'개 (오늘까지 미완료)\n\n'+v.pending.slice(0,4).map(function(r){return '• '+r.subject+' · '+r.title+' ('+r.date.slice(5)+')'}).join('\n')+'\n\n가장 오래 밀린 항목부터 노트를 덮고 기억을 확인해 봐.\n출처: 등록된 복습일':'오늘까지 등록된 미완료 복습이 없어. 필요한 개념은 복습 탭에 등록해 봐.',links:['s_review']};
+    return {text:'최근 7일 등록된 집중 시간 ('+v.start.slice(5)+'~'+v.end.slice(5)+')\n\n'+Math.floor(v.minutes/60)+'시간 '+v.minutes%60+'분 · 기록된 날 '+v.activeDays+'일\n'+(v.subjects.length?v.subjects.slice(0,6).map(function(x){return '• '+x.subject+' '+x.min+'분'}).join('\n'):'등록된 집중 시간 없음')+'\n\n집중 타이머와 직접 입력 기록 기준이야. 기록하지 않은 공부 시간은 포함하지 않아.',links:['s_stats']};
+  }
+
   function dynamic(text) {
     text=followup(text);
     // 다른 주제로 바뀌면 오래된 대화 맥락을 다음 질문에 오용하지 않는다.
     lastTopic='';lastTopicAt=0;
     var n0=String(text||'').replace(/\s/g,'');
+    var insight=learningAnswer(n0);if(insight)return insight;
     if (/급식|점심|중식|밥뭐/.test(n0) && !/뜻|의미|개념/.test(n0)) {
       var lunch=window.SHIRO_AI&&typeof window.SHIRO_AI.kb==='function' ? window.SHIRO_AI.kb(text):null;
       return {text:lunch||'급식 자료를 불러오는 중이거나 해당 날짜 급식표가 아직 수집되지 않았어.\n잠시 뒤 다시 확인하거나 학교 급식표에서 확인해 줘.',links:['s_today']};
@@ -357,5 +392,5 @@ window.SHIRO_STUDY = (function () {
     '백업': function () { go('settings', '#set-family'); },
     '처음 사용법': null, '하루 쓰는 법': null, 'A/B/C 우선순위': null
   };
-  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
+  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
 })();
