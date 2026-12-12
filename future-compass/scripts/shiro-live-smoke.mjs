@@ -72,6 +72,16 @@ try {
   row('typed-question-not-navigation',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / text question stays a reply '+ok);
 } catch(e){row('typed-question-not-navigation','fail',e.name+': '+e.message);}
 try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('ApuDa study desk mode')&&s.includes('fc-desk-display-v1')&&s.includes('navigator.wakeLock.request')&&s.includes('desk-overview');
+  row('ipad-desk-controller',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / desk mode controller '+ok);
+} catch(e){row('ipad-desk-controller','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.css');const s=await r.text();
+  const ok=r.ok&&s.includes('V152 — 12.9-inch iPad desk mode')&&s.includes('html.tb.tb-desk .fm .fm-clock')&&s.includes('html.tb.tb-desk .shiro-panel.shiro-typing');
+  row('ipad-desk-responsive-css',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / tablet portrait-landscape and focus styles '+ok);
+} catch(e){row('ipad-desk-responsive-css','fail',e.name+': '+e.message);}
+try {
   const {r,ms}=await get('/study.html');const s=await r.text();
   row('study-page',r.ok&&s.includes('shiro-help.js')?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / shiro loaded '+s.includes('shiro-help.js'));
 } catch(e){row('study-page','fail',e.name+': '+e.message);}
