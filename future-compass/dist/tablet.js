@@ -92,7 +92,7 @@
   'use strict';
   if(!/\/study(?:\.html)?\/?$/.test(location.pathname))return;
   var root=document.documentElement, key='fc-desk-display-v1', wake=null, requested=false, pending=false, modeButton=null;
-  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)'), reflectionDraft=null, selectedDate='', monthOpen=false, subjectFilter='', noteQuery='';
+  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)'), reflectionDraft=null, selectedDate='', monthOpen=false, subjectFilter='', noteQuery='', searchTimer=null;
   function get(){try{return localStorage.getItem(key)||'auto'}catch(e){return 'auto'}}
   function set(v){try{localStorage.setItem(key,v)}catch(e){}}
   function isTouch(){return matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>1;}
@@ -215,6 +215,7 @@
     var key=JSON.stringify([day,selected,monthOpen,subjectFilter,noteQuery,notes,portions]);
     if(el.dataset.key===key)return;
     var focused=document.activeElement, editing=focused&&el.contains(focused)&&focused.matches('[data-desk-note-query]'), caret=editing?focused.selectionStart:null;
+    var expanded=Array.from(el.querySelectorAll('details.desk-note-item[open]')).map(function(n){return n.dataset.noteId});
     el.dataset.key=key;
     var dates=monthOpen?monthDates(selected):[], datesHTML=dates.map(function(d){
       var m=readModel(d),count=m?m.tasks.length:0,done=m?count-m.left.length:0,hasNote=notes.some(function(n){return n.date===d}),
@@ -223,7 +224,7 @@
     }).join('');
     var match=filteredNotes(notes,subjectFilter,noteQuery);
     var cards=match.slice(0,12).map(function(n){
-      return '<details class="desk-note-item"><summary><span><small>'+esc(n.subject)+' · '+esc(n.date)+'</small><b>'+esc(n.topic||n.summary.split('\n')[0].slice(0,55)||'수업 노트')+'</b></span></summary><p>'+esc(n.summary||'글로 저장된 요약이 없어. 사진 또는 원본 노트를 확인해 줘.')+'</p>'+(n.photo?'<button type="button" data-tn-view="'+esc(n.id)+'">사진 보기</button>':'')+'</details>';
+      return '<details class="desk-note-item" data-note-id="'+esc(n.id)+'"'+(expanded.includes(n.id)?' open':'')+'><summary><span><small>'+esc(n.subject)+' · '+esc(n.date)+'</small><b>'+esc(n.topic||n.summary.split('\n')[0].slice(0,55)||'수업 노트')+'</b></span></summary><p>'+esc(n.summary||'글로 저장된 요약이 없어. 사진 또는 원본 노트를 확인해 줘.')+'</p>'+(n.photo?'<button type="button" data-tn-view="'+esc(n.id)+'">사진 보기</button>':'')+'</details>';
     }).join('');
     var exams=portions.map(function(x){return '<li><b>'+esc(x.subject||x.title)+'</b> · D-'+esc(x.dday)+'<br>'+esc(x.from)+'~'+esc(x.to)+' '+esc(x.unit||'p.')+' ('+esc(x.per)+' '+esc(x.unit||'p.')+')'+(x.done?' · 완료':'')+'</li>'}).join('');
     el.innerHTML='<div class="desk-section-label">STUDY LIBRARY <span>과목별 노트와 계획</span></div>'+
@@ -249,7 +250,7 @@
       modeButton.textContent=active?'기본 화면':'다이어리 모드';modeButton.setAttribute('aria-pressed',String(active));modeButton.hidden=false;
     }else if(modeButton)modeButton.hidden=true;
     var old=document.querySelector('.desk-overview');
-    if(!allowed()){requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();var library=document.querySelector('.desk-library');if(library)library.remove();monthOpen=false;subjectFilter='';noteQuery='';return;}
+    if(!allowed()){requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();var library=document.querySelector('.desk-library');if(library)library.remove();monthOpen=false;subjectFilter='';noteQuery='';clearTimeout(searchTimer);return;}
     var content=document.getElementById('content'),layout=content&&content.querySelector('.tf-layout');
     if(!layout)return;
     var model=null;try{if(window.FC_TODAY_FOCUS)model=FC_TODAY_FOCUS.model({parent:false})}catch(e){}
@@ -290,14 +291,14 @@
     var b=ev.target.closest&&ev.target.closest('.desk-overview button,.desk-notebook button,.desk-library button');if(!b||!allowed())return;
     if(b.hasAttribute('data-desk-month-toggle')){monthOpen=!monthOpen;sync();return}
     if(b.dataset.deskMonth){var now=iso(new Date()),d=new Date((selectedDate||now).slice(0,7)+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+Number(b.dataset.deskMonth));var next=d.toISOString().slice(0,10);if(next<plus(now,-90))next=plus(now,-90);if(next>plus(now,30))next=plus(now,30);selectedDate=next;sync();return}
-    if(b.dataset.deskDate||b.dataset.deskWeek){var now=iso(new Date()),d=b.dataset.deskDate||plus(selectedDate||now,Number(b.dataset.deskWeek));if(validDay(d)&&d>=plus(now,-90)&&d<=plus(now,30)){selectedDate=d;sync();var selected=document.querySelector('.desk-weekday.is-selected');if(selected)selected.focus({preventScroll:true})}return}
+    if(b.dataset.deskDate||b.dataset.deskWeek){var now=iso(new Date()),d=b.dataset.deskDate||plus(selectedDate||now,Number(b.dataset.deskWeek));if(validDay(d)&&d>=plus(now,-90)&&d<=plus(now,30)){selectedDate=d;sync();var selected=document.querySelector('.desk-weekday.is-selected');if(b.classList.contains('desk-month-day')){var page=document.querySelector('.desk-day-page')||document.querySelector('.desk-overview');if(page)page.scrollIntoView({block:'start'});}if(selected)selected.focus({preventScroll:true})}return}
     if(b.dataset.deskAsk){window.dispatchEvent(new CustomEvent('fc-desk-ask',{detail:{question:b.dataset.deskAsk}}));return}
     if(b.dataset.deskGo){nav(b.dataset.deskGo);return}
     if(b.hasAttribute('data-desk-shiro')){var launch=document.querySelector('.shiro-launch');if(launch)launch.click();return}
     if(b.hasAttribute('data-desk-wake')){if(wake||pending){requested=false;stopWake();status()}else{requested=true;grab()}}
   });
   document.addEventListener('change',function(ev){if(allowed()&&ev.target.matches('[data-desk-subject]')){subjectFilter=ev.target.value;sync()}});
-  document.addEventListener('input',function(ev){if(allowed()&&ev.target.matches('[data-desk-note-query]')){noteQuery=ev.target.value;sync()}});
+  document.addEventListener('input',function(ev){if(allowed()&&ev.target.matches('[data-desk-note-query]')){noteQuery=ev.target.value;clearTimeout(searchTimer);searchTimer=setTimeout(function(){if(allowed())sync()},250)}});
   function captureDraft(){
     var form=document.querySelector('.desk-journal form[data-pl-close]');
     if(form&&allowed())reflectionDraft={day:iso(new Date()),good:form.elements.good.value,change:form.elements.change.value,a1:form.elements.a1.value};
