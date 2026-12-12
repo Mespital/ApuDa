@@ -162,23 +162,36 @@
         modeButton=document.createElement('button');modeButton.type='button';modeButton.className='desk-mode-toggle';bar.append(modeButton);
         modeButton.onclick=function(){set(enabled()?'standard':'desk');sync()};
       }
-      modeButton.textContent=active?'기본 화면':'거치 모드';modeButton.setAttribute('aria-pressed',String(active));modeButton.hidden=false;
+      modeButton.textContent=active?'기본 화면':'다이어리 모드';modeButton.setAttribute('aria-pressed',String(active));modeButton.hidden=false;
     }else if(modeButton)modeButton.hidden=true;
     var old=document.querySelector('.desk-overview');
-    if(!allowed()){requested=false;stopWake();if(old)old.remove();return;}
+    if(!allowed()){requested=false;stopWake();if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();return;}
     var content=document.getElementById('content'),layout=content&&content.querySelector('.tf-layout');
     if(!layout)return;
     var model=null;try{if(window.FC_TODAY_FOCUS)model=FC_TODAY_FOCUS.model({parent:false})}catch(e){}
     var day=iso(new Date()),e=exam(day);
-    var data=[day,e.label,e.value,e.detail,model?model.left.length:'-',model?model.due.length:'-',model?model.schedule.length:'-'].join('|');
+    var total=model?model.tasks.length:0, done=model?total-model.left.length:0, percent=total?Math.round(done/total*100):0;
+    var planner=window.FC_PLANNER&&FC_PLANNER.get?FC_PLANNER.get():{},mission=String(planner.mission||'').slice(0,60);
+    var data=[day,e.label,e.value,e.detail,total,done,model?model.left.length:'-',model?model.due.length:'-',model?model.schedule.length:'-',mission].join('|');
     if(!old||old.dataset.key!==data){
       var el=old||document.createElement('section');el.className='desk-overview';el.setAttribute('aria-label','책상 거치용 오늘의 공부 요약');el.dataset.key=data;el.dataset.day=day;
-      el.innerHTML='<div class="desk-top"><div><div class="desk-kicker">오늘의 공부 · 거치 모드</div><div class="desk-clock"></div><div class="desk-date"></div></div><div class="desk-exam"><small>'+esc(e.label)+'</small><strong>'+esc(e.value)+'</strong><span>'+esc(e.detail)+'</span><button type="button" data-desk-go="dates">시험 확인</button></div></div>'+
+      var weekday=(new Date(day+'T12:00:00Z').getUTCDay()+6)%7,week='';
+      for(var i=0;i<7;i++){var d=plus(day,i-weekday);week+='<div class="desk-weekday'+(d===day?' is-current':'')+'"'+(d===day?' aria-current="date"':'')+'><span>'+['월','화','수','목','금','토','일'][i]+'</span><b>'+Number(d.slice(8))+'</b></div>';}
+      el.innerHTML='<div class="desk-page-label">공부 다이어리 <span> / </span> 오늘</div><div class="desk-top"><div><div class="desk-kicker">MY STUDY JOURNAL</div><div class="desk-clock"></div><div class="desk-date"></div></div><div class="desk-exam"><small>'+esc(e.label)+'</small><strong>'+esc(e.value)+'</strong><span>'+esc(e.detail)+'</span><button type="button" data-desk-go="dates">시험 확인</button></div></div>'+
+      '<div class="desk-week-strip" aria-label="이번 주 날짜">'+week+'</div>'+
+      (mission?'<p class="desk-mission">'+esc(mission)+'</p>':'')+
+      '<div class="desk-progress"><div><span>오늘의 진행률</span><b>'+(model?done+' / '+total+' 완료':'기록 확인 중')+'</b></div><progress max="100" value="'+percent+'" aria-label="오늘 할 일 완료율"></progress></div>'+
       '<div class="desk-metrics"><div><span>남은 할 일</span><strong>'+esc(model?model.left.length:'–')+'<small>개</small></strong></div><div><span>오늘 복습</span><strong>'+esc(model?model.due.length:'–')+'<small>개</small></strong></div><div><span>오늘 일정</span><strong>'+esc(model?model.schedule.length:'–')+'<small>개</small></strong></div></div>'+
       '<div class="desk-actions"><button type="button" data-desk-go="focus">집중 시작</button><button type="button" data-desk-go="table">학교 시간표</button><button type="button" data-desk-shiro>흰둥이에게 질문</button><button type="button" data-desk-wake>화면 켜두기</button></div><div class="desk-wake-status" role="status"></div>';
       if(!old)content.insertBefore(el,layout);
       var btn=el.querySelector('[data-desk-wake]');btn.hidden=!navigator.wakeLock;
       if(!navigator.wakeLock)el.querySelector('.desk-wake-status').hidden=true;
+    }
+    var journal=content.querySelector('.desk-journal');
+    if(!journal&&window.FC_PLANNER&&typeof FC_PLANNER.dailyReflection==='function'){
+      journal=document.createElement('div');journal.className='desk-journal';
+      journal.innerHTML='<div class="desk-section-label">DAILY REFLECTION <span>하루를 돌아보기</span></div>'+FC_PLANNER.dailyReflection();
+      if(journal.querySelector('.pl-close'))content.append(journal);
     }
     tick();status();
   }
@@ -193,7 +206,7 @@
   var content=document.getElementById('content');
   if(content&&window.MutationObserver)new MutationObserver(function(records){
     // Only follow app re-renders, not clock text changes or our own insertions.
-    if(records.some(function(r){return Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(function(n){return n.nodeType===1&&!n.classList.contains('desk-overview')})}))queue();
+    if(records.some(function(r){return Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(function(n){return n.nodeType===1&&!n.classList.contains('desk-overview')&&!n.classList.contains('desk-journal')})}))queue();
   }).observe(content,{childList:true});
   ['resize','hashchange','pin-unlocked','pin-who','fc-schedule-updated'].forEach(function(n){window.addEventListener(n,queue)});
   if(window.MutationObserver)new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
