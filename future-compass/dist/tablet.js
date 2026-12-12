@@ -92,7 +92,7 @@
   'use strict';
   if(!/\/study(?:\.html)?\/?$/.test(location.pathname))return;
   var root=document.documentElement, key='fc-desk-display-v1', wake=null, requested=false, pending=false, modeButton=null;
-  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)'), reflectionDraft=null, selectedDate='', monthOpen=false, subjectFilter='', noteQuery='', searchTimer=null;
+  var large=matchMedia('(min-width: 960px)'), tablet=matchMedia('(min-width: 768px)'), reflectionDraft=null, selectedDate='', monthOpen=false, subjectFilter='', noteQuery='', searchTimer=null, studyPeriod='최근7일';
   function get(){try{return localStorage.getItem(key)||'auto'}catch(e){return 'auto'}}
   function set(v){try{localStorage.setItem(key,v)}catch(e){}}
   function isTouch(){return matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>1;}
@@ -174,8 +174,14 @@
   function drawNotebook(content,day,planner,model){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,readModel), m=chosen===day?model:readModel(chosen);
     var history=(planner.days||{})[chosen], el=content.querySelector('.desk-notebook');
-    var insights=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights)insights=SHIRO_STUDY.learningInsights()}catch(e){}
-    var data=JSON.stringify([chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights]);
+    var insights=null,currentInsights=null,period=null;try{
+      if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights){
+        currentInsights=SHIRO_STUDY.learningInsights();
+        if(SHIRO_STUDY.learningPeriod)period=SHIRO_STUDY.learningPeriod(day,studyPeriod);
+        insights=studyPeriod==='최근7일'?currentInsights:period?SHIRO_STUDY.learningInsights(period):currentInsights;
+      }
+    }catch(e){}
+    var data=JSON.stringify([chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&el.dataset.key===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     el.dataset.key=data;
@@ -189,9 +195,13 @@
         (tasks?'<ul class="desk-note-list">'+tasks+'</ul>':'<p class="desk-muted">'+(m?'이 날짜에 등록된 할 일이 없어.':'기록을 불러오지 못했어.')+'</p>')+
         (history?'<dl class="desk-reflection-read">'+fields.filter(function(x){return history[x[1]]}).map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(history[x[1]])+'</dd>'}).join('')+'</dl>':'<p class="desk-muted">저장된 하루 마무리 기록 없음</p>')+'</section>';
     }
-    var learning=insights?'<section class="desk-learning"><div class="desk-notebook-head"><h2>최근 7일 학습 기록</h2><button type="button" data-desk-go="stats">전체 기록</button></div><div class="desk-learning-metrics"><div><small>등록된 집중 시간</small><b>'+Math.floor(insights.minutes/60)+'시간 '+insights.minutes%60+'분</b></div><div><small>공부 시간 기록일</small><b>'+insights.activeDays+' / 7일</b></div><div><small>미완료 복습</small><b>'+insights.pending.length+'개</b></div></div>'+
-      (insights.subjects.length?'<ul class="desk-note-list">'+insights.subjects.slice(0,6).map(function(x){return '<li>'+esc(x.subject)+' <small>'+x.min+'분</small><progress max="'+Math.max(1,insights.minutes)+'" value="'+x.min+'" aria-label="'+esc(x.subject)+' 집중 시간 비중"></progress></li>'}).join('')+'</ul>':'<p class="desk-muted">등록된 집중 시간 없음</p>')+
-      '<p class="desk-muted">타이머·직접 입력 기록만 집계. 실제 전체 공부 시간이나 성적을 추정하지 않아.</p><div class="desk-ask-list"><button type="button" data-desk-ask="복습 추천">복습 추천 받기</button><button type="button" data-desk-ask="최근 7일 공부시간">흰둥이 학습 분석</button></div></section>':'';
+    var periodOptions=[['최근7일','최근 7일'],['이번주','이번 주'],['이번달','이번 달'],['지난달','지난달']];
+    var periodName=period?period.label:'최근 7일',range=insights?Math.round((Date.parse(insights.end)-Date.parse(insights.start))/86400000)+1:7;
+    var daily=insights&&Array.isArray(insights.daily)?insights.daily:[],peak=Math.max(1,...daily.map(function(x){return x.min}));
+    var graph=daily.length?'<div class="desk-trend" role="group" aria-label="날짜별 등록 집중 시간">'+daily.map(function(x){return '<div class="desk-trend-day" title="'+esc(x.date+' '+x.min+'분')+'" aria-label="'+esc(x.date+' '+x.min+'분')+'"><span class="desk-trend-bar"><i style="height:'+Math.round(x.min/peak*100)+'%"></i></span><small>'+Number(x.date.slice(8))+'</small></div>'}).join('')+'</div>':'';
+    var learning=insights?'<section class="desk-learning"><div class="desk-notebook-head"><h2>'+esc(periodName)+' 학습 기록</h2><button type="button" data-desk-go="stats">전체 기록</button></div><div class="desk-periods" aria-label="학습 기록 기간">'+periodOptions.map(function(x){return '<button type="button" data-desk-period="'+x[0]+'" aria-pressed="'+(studyPeriod===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><p class="desk-muted">'+esc(insights.start)+' ~ '+esc(insights.end)+'</p><div class="desk-learning-metrics"><div><small>등록된 집중 시간</small><b>'+Math.floor(insights.minutes/60)+'시간 '+insights.minutes%60+'분</b></div><div><small>공부 시간 기록일</small><b>'+insights.activeDays+' / '+range+'일</b></div><div><small>현재 미완료 복습</small><b>'+(currentInsights?currentInsights.pending.length:0)+'개</b></div></div>'+
+      graph+(insights.subjects.length?'<ul class="desk-note-list">'+insights.subjects.slice(0,6).map(function(x){return '<li>'+esc(x.subject)+' <small>'+x.min+'분</small><progress max="'+Math.max(1,insights.minutes)+'" value="'+x.min+'" aria-label="'+esc(x.subject)+' 집중 시간 비중"></progress></li>'}).join('')+'</ul>':'<p class="desk-muted">등록된 집중 시간 없음</p>')+
+      '<p class="desk-muted">타이머·직접 입력 기록만 집계. 실제 전체 공부 시간이나 성적을 추정하지 않아.</p><div class="desk-ask-list"><button type="button" data-desk-ask="복습 추천">복습 추천 받기</button><button type="button" data-desk-ask="최근 7일 공부시간">흰둥이 7일 분석</button></div></section>':'';
     el.innerHTML=historyHtml+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
@@ -288,7 +298,7 @@
       modeButton.textContent=active?'기본 화면':'다이어리 모드';modeButton.setAttribute('aria-pressed',String(active));modeButton.hidden=false;
     }else if(modeButton)modeButton.hidden=true;
     var old=document.querySelector('.desk-overview');
-    if(!allowed()){requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();var library=document.querySelector('.desk-library');if(library)library.remove();var sections=document.querySelector('.desk-section-nav');if(sections)sections.remove();monthOpen=false;subjectFilter='';noteQuery='';clearTimeout(searchTimer);return;}
+    if(!allowed()){requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();var library=document.querySelector('.desk-library');if(library)library.remove();var sections=document.querySelector('.desk-section-nav');if(sections)sections.remove();monthOpen=false;subjectFilter='';noteQuery='';studyPeriod='최근7일';clearTimeout(searchTimer);return;}
     var content=document.getElementById('content'),layout=content&&content.querySelector('.tf-layout');
     if(!layout)return;
     var model=null;try{if(window.FC_TODAY_FOCUS)model=FC_TODAY_FOCUS.model({parent:false})}catch(e){}
@@ -329,6 +339,7 @@
   document.addEventListener('click',function(ev){
     var b=ev.target.closest&&ev.target.closest('.desk-overview button,.desk-notebook button,.desk-library button,.desk-section-nav button');if(!b||!allowed())return;
     if(b.dataset.deskJump){jumpSection(b.dataset.deskJump);return}
+    if(b.dataset.deskPeriod&&['최근7일','이번주','이번달','지난달'].includes(b.dataset.deskPeriod)){studyPeriod=b.dataset.deskPeriod;sync();var btn=document.querySelector('[data-desk-period][aria-pressed="true"]');if(btn)btn.focus({preventScroll:true});return}
     if(b.hasAttribute('data-desk-month-toggle')){monthOpen=!monthOpen;sync();return}
     if(b.dataset.deskMonth){var now=iso(new Date()),d=new Date((selectedDate||now).slice(0,7)+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+Number(b.dataset.deskMonth));var next=d.toISOString().slice(0,10);if(next<plus(now,-90))next=plus(now,-90);if(next>plus(now,30))next=plus(now,30);selectedDate=next;sync();return}
     if(b.dataset.deskDate||b.dataset.deskWeek){var now=iso(new Date()),d=b.dataset.deskDate||plus(selectedDate||now,Number(b.dataset.deskWeek));if(validDay(d)&&d>=plus(now,-90)&&d<=plus(now,30)){selectedDate=d;sync();var selected=document.querySelector('.desk-weekday.is-selected');if(b.classList.contains('desk-month-day')){var page=document.querySelector('.desk-day-page')||document.querySelector('.desk-overview');if(page)page.scrollIntoView({block:'start'});}if(selected)selected.focus({preventScroll:true})}return}
