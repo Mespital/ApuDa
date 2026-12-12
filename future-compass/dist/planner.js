@@ -138,13 +138,20 @@
     });
     return out;
   }
-  function dueAgain() {
-    var t = today(), out = [];
-    state.reviews.forEach(function (r) {
-      (P.again[r.id] || []).forEach(function (d) { if (d <= t && d >= addD(t, -3) && !P.againDone[r.id + '@' + d]) out.push({ r: r, date: d }); });
+  // V164: one outstanding review per item, oldest scheduled date first.
+  function reviewQueue(reviews,p,t){
+    var ids=new Map();
+    (Array.isArray(reviews)?reviews:[]).forEach(function(r){
+      if(!r||r.done||!r.id)return;
+      var dates=(p.again||{})[r.id];
+      if(!Array.isArray(dates))return;
+      var due=dates.filter(function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=t&&!(p.againDone||{})[r.id+'@'+d]&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d}).sort()[0];
+      var old=ids.get(r.id);
+      if(due&&(!old||due<old.date))ids.set(r.id,{r:r,date:due});
     });
-    return out;
+    return Array.from(ids.values()).sort(function(a,b){return a.date.localeCompare(b.date)||String(a.r.title||'').localeCompare(String(b.r.title||''))});
   }
+  function dueAgain() { return reviewQueue(state.reviews,P,today()); }
   /* 지금부터 쓸 수 있는 시간(추정): 학교 끝 + 이동 40분 → 22:30, 학원은 앞뒤 30분 이동 포함, 저녁 60분 */
   function freeTime() {
     var row = todayRow(), per = (typeof FC_SCHOOL !== 'undefined' && FC_SCHOOL.config.periods) || [], start = 9 * 60;
@@ -712,7 +719,7 @@
     '.hero-core{list-style:none;margin:0;padding:0;display:grid;gap:6px}.hero-core li{background:color-mix(in srgb,var(--u-surface) 78.82%,transparent);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:600;line-height:1.4}' +
     '.hero-soft{margin:10px 2px 0;font-size:15px;color:var(--ink-3)}.hero-go{width:100%;margin-top:12px;min-height:48px!important;font-size:17px;border-radius:12px!important}';
   document.head.appendChild(css);
-  window.FC_PLANNER = { get: function () { return P; }, studied: studiedDays, KEY: KEY, todays: todays, exams: upcomingExams, portions: examPortions, again: dueAgain, free: freeTime, planned: planned, examName: examName, examDays: function () { return P.examDays; }, nextExamDay: nextExamDay, est: function (id) { return est(P.pri[id]); }, subjOf: subjOf, todayRow: todayRow, addFocus: addFocus, save: put, subjects: subjList, ask: askQuality, dailyReflection: closeCard };
+  window.FC_PLANNER = { get: function () { return P; }, studied: studiedDays, KEY: KEY, todays: todays, exams: upcomingExams, portions: examPortions, again: dueAgain, reviewQueue: reviewQueue, free: freeTime, planned: planned, examName: examName, examDays: function () { return P.examDays; }, nextExamDay: nextExamDay, est: function (id) { return est(P.pri[id]); }, subjOf: subjOf, todayRow: todayRow, addFocus: addFocus, save: put, subjects: subjList, ask: askQuality, dailyReflection: closeCard };
   // 처음 열었을 때 이미 끝난 타이머도 플래너가 준비된 뒤 한 번만 기록한다.
   var pendingFocus = window.fcPendingFocusDone || [];
   delete window.fcPendingFocusDone;
