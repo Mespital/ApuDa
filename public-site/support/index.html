@@ -133,6 +133,16 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 .support-consult-return .btn{min-height:44px;flex:0 1 auto;padding:6px 12px;text-align:start}
 .support-card-heading{margin:0;font:inherit;font-size:16.5px;font-weight:800}
 #supportProxyGuide,#supportVisitSteps{scroll-margin-top:76px}
+
+@media screen and (max-width:520px){
+  #wizard .num input,#calc .num input{min-inline-size:0}
+  #wizard .num span,#calc .num span{flex:0 0 auto}
+  #supportCopyText,#supportCallText,#supportOrgSearch{font-size:max(1rem,16px)}
+  #supportConsultBack,#supportResumeBtn,.support-consult-return .btn,#supportCopyConfirm,#supportCopyClose,#supportCopySelect{overflow-wrap:anywhere;line-height:1.45}
+}
+@media screen {
+  #support-main :is(a,button,input,textarea,summary):focus-visible{outline:3px solid #23569b;outline-offset:2px}
+}
 </style>
 <link rel="stylesheet" href="/assets/apuda-ui.css?v=20261019"><script src="/assets/apuda-ui.js?v=20261031"></script>
 <meta name="apuda-release" content="audit-20261019.1">
@@ -353,7 +363,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
       <p id="supportCallCount" role="status" aria-atomic="true">선택한 질문 0개</p>
       <div class="acts"><button type="button" class="btn p" id="supportCallCopy" disabled>고른 질문 복사</button><button type="button" class="btn s" id="supportCallClear" disabled>선택 지우기</button></div>
       <p id="supportCallStatus" role="status"></p>
-      <div id="supportCallManual" hidden><label for="supportCallText">자동 복사가 안 되면 아래 내용을 복사하세요.</label><textarea id="supportCallText" rows="4" readonly></textarea></div>
+      <div id="supportCallManual" hidden><label for="supportCallText">자동 복사가 안 되면 아래 내용을 복사하세요.</label><textarea id="supportCallText" rows="4" readonly></textarea><button id="supportCallSelect" type="button" class="btn s">질문 전체 선택</button></div>
     </details>
     <p><b>통화가 끝나면</b> 다음에 연락할 곳, 신청 기한, 요청받은 서류 이름만 따로 적어 두면 다시 찾기 쉬워요.</p><div class="support-consult-return"><a href="#sw">상담 안내 처음으로 ↑</a><button type="button" class="btn s" data-consult-resume="prep" hidden>작성하던 곳으로 돌아가기</button></div>
   </section>
@@ -494,19 +504,19 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function goTo(el){el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});try{el.focus({preventScroll:true})}catch(e){}}
 
-  var supportResumeFrom=null, supportOrgResume=null;
+  var supportResumeFrom=null, supportOrgResume=null, supportResumeFallback=null;
   var supportConsultReturn=$$('[data-consult-resume]');
   function showConsultReturn(text){
     supportConsultReturn.forEach(function(b){b.hidden=!text;if(text)b.textContent=text});
   }
   function clearSupportResume(){
-    supportResumeFrom=null;supportOrgResume=null;$('#supportResumeGuide').hidden=true;showConsultReturn('');
+    supportResumeFrom=null;supportOrgResume=null;supportResumeFallback=null;$('#supportResumeGuide').hidden=true;showConsultReturn('');
   }
   $('#wizard').addEventListener('click',function(e){
     var a=e.target.closest('a[href="#sw"],#result a[data-result-consult]');
     if(!a||!$('#supportOfflineGuide').hidden||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     var dest=document.getElementById(a.hash.slice(1));if(!dest)return;
-    e.preventDefault();if(a.closest('#result'))clearSupportCopy();
+    e.preventDefault();clearSupportResume();$('#supportBeforeDiagnosis').hidden=true;if(a.closest('#result'))clearSupportCopy();
     supportOrgResume=null;supportResumeFrom=a;
     $('#supportResumeHint').textContent='같은 페이지에서는 앞의 답변이 그대로 남아요. 새로고침하거나 닫으면 다시 입력해야 할 수 있어요.';
     var label=a.closest('#result')?'확인 결과로 돌아가기':'작성하던 곳으로 돌아가기';
@@ -514,7 +524,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     $('#supportResumeGuide').hidden=false;goTo(dest);
   });
   function resumeSupport(){
-    var from=supportResumeFrom,org=supportOrgResume,isBeforeDiagnosis=!$('#supportBeforeDiagnosis').hidden;
+    var from=supportResumeFrom,org=supportOrgResume,fallback=supportResumeFallback,isBeforeDiagnosis=!from&&!$('#supportBeforeDiagnosis').hidden;
     clearSupportResume();
     if(isBeforeDiagnosis){$('#supportBeforeDiagnosis').hidden=true;show(1);goTo($('[data-k="dx"] [data-v="dno"]'));return}
     if(org){
@@ -523,19 +533,32 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
       if(button){button.closest('details').open=true;goTo(button);return}
       goTo($('#supportOrgSearch'));return;
     }
-    goTo(from&&from.isConnected&&from.getClientRects().length?from:$('#wizard'));
+    goTo(from&&from.isConnected&&from.getClientRects().length?from:(fallback||$('#wizard')));
   }
   $('#orgList').addEventListener('click',function(e){
     var a=e.target.closest('a[data-org-prep]');
     if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     var dest=document.getElementById(a.hash.slice(1));if(!dest)return;
     var card=a.closest('[data-org-id]');if(!card)return;
-    e.preventDefault();supportResumeFrom=a;
+    e.preventDefault();clearSupportResume();$('#supportBeforeDiagnosis').hidden=true;supportResumeFrom=a;
     supportOrgResume={id:card.dataset.orgId,action:a.dataset.orgPrep};
     $('#supportResumeHint').textContent='검색어와 분류는 그대로 남아요. 목록에 그 단체가 없으면 검색창으로 돌아가요.';
     var label='보던 단체·재단으로 돌아가기';
     $('#supportResumeBtn').textContent=label;showConsultReturn(label);
     $('#supportResumeGuide').hidden=false;goTo(dest);
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('#support-consult-direct,#orgs a[href="#sw"]');
+    if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!$('#supportOfflineGuide').hidden)return;
+    e.preventDefault();clearSupportResume();$('#supportBeforeDiagnosis').hidden=true;supportResumeFrom=a;
+    var isOrg=Boolean(a.closest('#orgs'));
+    supportResumeFallback=isOrg?$('#supportOrgSearch'):$('#support-consult-direct');
+    var text=isOrg?'재단 검색으로 돌아가기':'처음 안내로 돌아가기';
+    $('#supportResumeHint').textContent=isOrg
+      ?'검색어와 분류는 그대로 남아요. 돌아가면 보던 검색 안내를 다시 확인할 수 있어요.'
+      :'이 화면에서 입력하던 답변은 그대로 남아요. 처음 안내로 돌아가 계속 살펴볼 수 있어요.';
+    $('#supportResumeBtn').textContent=text;showConsultReturn(text);
+    $('#supportResumeGuide').hidden=false;goTo($('#sw'));
   });
   $('#supportResumeBtn').onclick=resumeSupport;
   supportConsultReturn.forEach(function(b){b.onclick=resumeSupport});
@@ -957,6 +980,12 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     callOptions.querySelectorAll('input:checked').forEach(function(x){x.checked=false});
     resetCallFeedback();callOptions.querySelector('input')?.focus();
   };
+  function selectCallText(){
+    if(callManual.hidden||!callText.value)return;
+    callText.focus();callText.select();
+    callStatus.textContent='질문을 선택했어요. 기기의 복사 메뉴에서 복사해 주세요.';
+  }
+  $('#supportCallSelect').onclick=selectCallText;
   callCopy.onclick=async function(){
     var selected=selectedCallQuestions();if(!selected.length)return;
     var token=++callRevision,text='[상담 때 확인할 질문]\n'+selected.map(function(x,i){return (i+1)+'. '+x}).join('\n');
@@ -967,7 +996,7 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
       if(token===callRevision)callStatus.textContent='질문 '+selected.length+'개를 복사했어요.';
     }catch(e){
       if(token!==callRevision)return;
-      callText.value=text;callManual.hidden=false;callText.focus();callText.select();
+      callText.value=text;callManual.hidden=false;selectCallText();
     }
   };
   callCheck.addEventListener('toggle',function(){if(!callCheck.open)resetCallFeedback()});
