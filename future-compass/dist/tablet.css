@@ -187,7 +187,7 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
   html.tb.tb-desk body.app .tb-brand small{font:400 13px/1.5 system-ui;color:var(--desk-muted)}
   html.tb.tb-desk body.app .appbar{background:var(--desk-paper)!important;border-bottom:1px solid var(--desk-line)!important}
   html.tb.tb-desk body.app main{max-width:1160px!important;padding:24px clamp(20px,3vw,48px) 100px!important}
-  html.tb.tb-desk body.app #content.today-focused>.lt-head{display:none}
+  html.tb.tb-desk body.app #content.today-focused:has(>.desk-overview)>.lt-head{display:none}
   html.tb.tb-desk body.app .desk-overview{background:transparent;border:0;box-shadow:none;padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid var(--desk-line);border-radius:0}
   html.tb.tb-desk body.app .desk-page-label{font-size:13px;font-weight:600;color:var(--desk-muted);margin-bottom:16px;letter-spacing:.015em}
   html.tb.tb-desk body.app .desk-page-label span{padding:0 5px;opacity:.6}
