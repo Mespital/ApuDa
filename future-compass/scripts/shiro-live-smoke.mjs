@@ -195,6 +195,21 @@ try {
   const ok=r.ok&&s.includes('V163 — subject notebook covers')&&s.includes('.desk-folder-grid')&&s.includes('.desk-exam-summary');
   row('diary-v163-styles',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / subject covers and exam styles '+ok);
 } catch(e){row('diary-v163-styles','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function reviewDeskData(')&&s.includes('desk-review-queue')&&s.includes('data-rc-open');
+  row('diary-v164-review-queue',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / integrated recall queue '+ok);
+} catch(e){row('diary-v164-review-queue','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/planner.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function reviewQueue(')&&s.includes('reviewQueue: reviewQueue');
+  row('diary-v164-planner-queue',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / overdue queue '+ok);
+} catch(e){row('diary-v164-planner-queue','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/review-recall.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function permitted()')&&s.includes('due=pending?pending.date:t')&&s.includes("sheet.querySelector('.rc-ans').hidden");
+  row('diary-v164-recall-guards',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / recall permissions and dates '+ok);
+} catch(e){row('diary-v164-recall-guards','fail',e.name+': '+e.message);}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
