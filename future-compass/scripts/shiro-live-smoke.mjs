@@ -112,6 +112,21 @@ try {
   row('smart-diary-ai-bridge',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / allowlisted diary questions '+ok);
 } catch(e){row('smart-diary-ai-bridge','fail',e.name+': '+e.message);}
 try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function monthDates(day)')&&s.includes('function filteredNotes(items,subject,q)')&&s.includes('FC_PLANNER.portions()');
+  row('study-library-controller',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / calendar notes and exam workload '+ok);
+} catch(e){row('study-library-controller','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.css');const s=await r.text();
+  const ok=r.ok&&s.includes('V156 — monthly calendar')&&s.includes('.desk-month-grid')&&s.includes('.desk-note-filters');
+  row('study-library-style',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / tablet library styles '+ok);
+} catch(e){row('study-library-style','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/talk-note.js');const s=await r.text();
+  const ok=r.ok&&s.includes('diaryIndex: function ()')&&s.includes("if (isParent() || document.documentElement.classList.contains('pin-locked')) return [];");
+  row('study-library-note-index',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / guarded existing note index '+ok);
+} catch(e){row('study-library-note-index','fail',e.name+': '+e.message);}
+try {
   const {r,ms}=await get('/study.html');const s=await r.text();
   row('study-page',r.ok&&s.includes('shiro-help.js')?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / shiro loaded '+s.includes('shiro-help.js'));
 } catch(e){row('study-page','fail',e.name+': '+e.message);}
