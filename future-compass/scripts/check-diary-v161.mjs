@@ -42,3 +42,25 @@ const exams=examRows('2026-12-12',[{id:'a',kind:'시험',date:'2026-12-12'},{id:
 assert.equal(exams.length,3);assert.equal(exams[0].dday,0);assert.equal(exams[1].portion.from,10);assert.equal(exams[2].portion,null);
 assert.match(tablet,/data-desk-more-notes/);assert.match(tablet,/notes\.some\(function\(n\)\{return n\.id===id\}\)/);
 console.log('PASS: V163 notebook folders, local favorites, pagination and current exam dashboard');
+
+const plannerSrc=src('planner.js'),recallSrc=src('review-recall.js');
+const queue=new Function(part(plannerSrc,'  function reviewQueue(','  function dueAgain(')+';return reviewQueue;')();
+const backlog=[{id:'a',title:'math',subject:'수학'},{id:'a',title:'math',subject:'수학'},{id:'b',title:'done occurrence'},{id:'c',done:true},{id:'d',title:'bad date'},{id:'e',title:'today'}];
+const pp={again:{a:['2026-11-01','2026-12-12'],b:['2026-12-12'],c:['2026-12-12'],d:['2026-11-31'],e:['2026-12-12','2026-12-13']},againDone:{'b@2026-12-12':1}};
+const dq=queue(backlog,pp,'2026-12-12');
+assert.deepEqual(dq.map(x=>[x.r.id,x.date]),[['a','2026-11-01'],['e','2026-12-12']]);
+assert.deepEqual(calc.summarizeLearning(pp,backlog,'2026-12-12').pending.map(x=>[x.id,x.date]),dq.map(x=>[x.r.id,x.date]));
+const project=new Function(part(tablet,'  function reviewDeskData(','  function drawNotebook(')+';return reviewDeskData;')();
+const projected=project(dq,{a:[{r:'meh'}]},'2026-12-12');
+assert.equal(projected[0].last,'헷갈림');assert.equal(projected[0].overdue,true);assert.equal(projected[1].last,'첫 확인');assert.equal(projected[1].overdue,false);
+let allowed=true,saves=0;const rstate={reviews:[{id:'a',date:'2026-12-01'}]};
+const recallData={again:{a:['2026-12-02','2026-12-04','2026-12-08','2026-12-20']},againDone:{},recall:{}};
+const nextReview=new Function('permitted','FP','P','state','today','addD','diff',part(recallSrc,'  function reschedule(','  /* ---------- 시트')+';return reschedule;')(()=>allowed,()=>({save:()=>{saves++}}),()=>recallData,rstate,()=> '2026-12-12',plus,(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000));
+assert.equal(nextReview('a','2026-12-02','bad'),'2026-12-13');assert.equal(saves,1);
+assert.equal(recallData.againDone['a@2026-12-08'],1);assert.ok(recallData.again.a.includes('2026-12-15'));
+assert.equal(recallData.recall.a[0].r,'bad');allowed=false;
+assert.equal(nextReview('a','2026-12-13','good'),null);assert.equal(saves,1);allowed=true;
+assert.equal(nextReview('a','2026-12-13','invalid'),null);assert.equal(saves,1);
+assert.match(recallSrc,/sheet\.querySelector\('\.rc-ans'\)\.hidden/);
+assert.match(tablet,/data-rc-open/);
+console.log('PASS: V164 overdue queue parity, recall projections, adaptive dates and access guards');
