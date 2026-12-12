@@ -378,3 +378,9 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 @media(min-width:768px) and (max-width:959px){
  html.tb.tb-desk body.app .desk-periods{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* V161 handwriting convenience controls. */
+.diary-ink-dialog .ink-page-picker{margin:12px 0}
+.diary-ink-dialog .ink-page-picker select{width:100%;text-overflow:ellipsis}
+.diary-ink-dialog .ink-tools .ink-pen-mode{display:flex;align-items:center;gap:8px;flex:1 1 190px;min-height:44px;padding:4px 0;line-height:1.4}
+.diary-ink-dialog .ink-pen-mode input{width:24px;height:24px;min-height:24px;padding:0;flex:none;accent-color:#39745d}
