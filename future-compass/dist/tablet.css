@@ -751,3 +751,7 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app .desk-workspace-links{grid-template-columns:repeat(3,minmax(0,1fr))}
  html.tb.tb-desk body.app .desk-notebook :is(.desk-resource-space,.desk-unit-evidence,.desk-repeat-recall,.desk-staged-bank,.desk-transfer-bank,.desk-practice-launch,.desk-practice-history){padding:12px}
 }
+
+/* V218: compact calendar evidence, readable on portrait/split view. */
+html.tb.tb-desk body.app .desk-month-day .desk-cell-focus{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap;line-height:1.2}
+html.tb.tb-desk body.app .desk-day-page [data-diary-ink]{min-height:44px;max-width:100%;white-space:normal;margin:0 0 8px}

@@ -184,12 +184,24 @@
   }
   function sameTerm(a,b){return String(a||'').normalize('NFKC').replace(/\s/g,'').toLowerCase()===String(b||'').normalize('NFKC').replace(/\s/g,'').toLowerCase()}
   /* ---------- 다음 날짜 정하기 ---------- */
+  // V217: use recent distinct-day self-assessments, not predicted memory scores.
+  function adaptiveDays(history,t,last,due,rating){
+    var valid=function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d};
+    var byDay=new Map();
+    (Array.isArray(history)?history:[]).forEach(function(x){if(x&&valid(x.d)&&x.d<=t&&x.d>=addD(t,-29)&&['good','meh','bad'].includes(x.r))byDay.set(x.d,x.r)});
+    var recent=Array.from(byDay.keys()).sort().slice(-3).map(function(d){return byDay.get(d)});
+    if(rating==='bad')return [1,3];
+    if(rating==='meh')return recent.filter(function(x){return x!=='good'}).length>=2?[1,3]:[2];
+    if(recent.length&&recent[recent.length-1]!=='good')return [3];
+    var interval=valid(last)&&valid(due)?Math.max(1,diff(last,due)):1;
+    return [Math.min(60,Math.max(7,interval*2))];
+  }
   function preview(rid, due) {   // 고르기 전에 다음 날짜 미리 보기 (reschedule과 같은 계산)
     var p = P(), t = today(), r = state.reviews.find(function (x) { return x.id === rid; }) || {};
     var past = ((p.again || {})[rid] || []).slice().sort().filter(function (d) { return d <= t && d < due; });
-    var last = past.pop() || r.date || addD(due, -1), iv = Math.min(60, Math.max(7, Math.max(1, diff(last, due)) * 2));
-    var f = function (d) { return Number(d.slice(5, 7)) + '/' + Number(d.slice(8)) + '에 다시'; };
-    return { good: f(addD(t, iv)), meh: f(addD(t, 2)), bad: '내일 다시' };
+    var last=past.pop()||r.date||addD(due,-1),hist=(p.recall||{})[rid];
+    var f=function(rating){return adaptiveDays(hist,t,last,due,rating).map(function(n){var d=addD(t,n);return Number(d.slice(5,7))+'/'+Number(d.slice(8))}).join(' · ')+'에 다시'};
+    return {good:f('good'),meh:f('meh'),bad:f('bad')};
   }
   // V177: optional student-selected cause, not an automated diagnosis.
   function reasonDetails(code){
@@ -216,19 +228,15 @@
     var p = P(), t = today(); p.again = p.again || {}; p.againDone = p.againDone || {}; p.recall = p.recall || {};
     var r = state.reviews.find(function (x) { return x.id === rid; }) || {};
     p.againDone[rid + '@' + due] = 1;
-    var hist = p.recall[rid] || (p.recall[rid] = []); var entry={d:t,r:rating};if(rating!=='good'&&['concept','confusion','calculation','interpretation','time','other'].includes(cause))entry.cause=cause;hist.push(entry); if (hist.length > 12) hist.splice(0, hist.length - 12);
+    var hist = Array.isArray(p.recall[rid])?p.recall[rid]:(p.recall[rid]=[]),prior=hist.slice(); var entry={d:t,r:rating};if(rating!=='good'&&['concept','confusion','calculation','interpretation','time','other'].includes(cause))entry.cause=cause;hist.push(entry); if (hist.length > 12) hist.splice(0, hist.length - 12);
     var arr = (p.again[rid] || []).slice().sort(), past = arr.filter(function (d) { return d <= t; }), fut = arr.filter(function (d) { return d > t; });
     past.forEach(function (d) { p.againDone[rid + '@' + d] = 1; });   // 밀린 같은 복습도 함께 끝
     var prevDone = past.filter(function (d) { return d < due; }).pop(), last = prevDone || r.date || addD(due, -1), next;
-    if (rating === 'good') {
-      var iv = Math.min(60, Math.max(7, Math.max(1, diff(last, due)) * 2)); next = [addD(t, iv)];
-      fut = fut.filter(function (d) { return d > next[0]; });          // 너무 가까운 다음 날짜는 뺀다
-    } else if (rating === 'meh') {
-      next = [addD(t, 2)]; fut = fut.filter(function (d) { return d > next[0]; });
-    } else {
-      next = [addD(t, 1), addD(t, 3)]; fut = fut.filter(function (d) { return d > next[1]; });
-    }
-    p.again[rid] = past.concat(next, fut).filter(function (d, i, a) { return a.indexOf(d) === i; }).sort().slice(-12);
+    next=adaptiveDays(prior,t,last,due,rating).map(function(n){return addD(t,n)});
+    fut=fut.filter(function(d){return d>next[next.length-1]});
+    // Keep the nearest future dates before filling unused slots with historical dates.
+    var future=Array.from(new Set(next.concat(fut))).sort().slice(0,12),old=Array.from(new Set(past)).sort();
+    p.again[rid]=(future.length<12?old.slice(-(12-future.length)):[]).concat(future).sort();
     if (FP().save) FP().save();
     return next[0];
   }
@@ -257,7 +265,7 @@
       reasonMarkup(rid) + '<p class="rc-ask">어땠어?</p><div class="rc-rate">' +
       '<button type="button" data-rc-rate="good">😀<b>잘 앎</b><small>' + pv.good + '</small></button>' +
       '<button type="button" data-rc-rate="meh">🤔<b>헷갈림</b><small>' + pv.meh + '</small></button>' +
-      '<button type="button" data-rc-rate="bad">😵<b>모름</b><small>내일 다시</small></button></div></div></div>';
+      '<button type="button" data-rc-rate="bad">😵<b>모름</b><small>' + pv.bad + '</small></button></div><p class="rc-how">최근 자기평가를 참고한 복습 간격이야. 기억력이나 시험 점수를 예측하지 않아.</p></div></div>';
     sheet.dataset.rid = rid; sheet.dataset.due = due; sheet._quizCards=cards;
     document.body.appendChild(sheet);
   }

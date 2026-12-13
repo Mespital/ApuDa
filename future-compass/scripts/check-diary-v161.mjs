@@ -55,7 +55,7 @@ const projected=project(dq,{a:[{r:'meh'}]},'2026-12-12');
 assert.equal(projected[0].last,'헷갈림');assert.equal(projected[0].overdue,true);assert.equal(projected[1].last,'첫 확인');assert.equal(projected[1].overdue,false);
 let allowed=true,saves=0;const rstate={reviews:[{id:'a',date:'2026-12-01'}]};
 const recallData={again:{a:['2026-12-02','2026-12-04','2026-12-08','2026-12-20']},againDone:{},recall:{}};
-const nextReview=new Function('permitted','FP','P','state','today','addD','diff',part(recallSrc,'  function reschedule(','  /* ---------- 시트')+';return reschedule;')(()=>allowed,()=>({save:()=>{saves++}}),()=>recallData,rstate,()=> '2026-12-12',plus,(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000));
+const nextReview=new Function('permitted','FP','P','state','today','addD','diff',part(recallSrc,'  function adaptiveDays(','  function preview(')+part(recallSrc,'  function reschedule(','  /* ---------- 시트')+';return reschedule;')(()=>allowed,()=>({save:()=>{saves++}}),()=>recallData,rstate,()=> '2026-12-12',plus,(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000));
 assert.equal(nextReview('a','2026-12-02','bad'),'2026-12-13');assert.equal(saves,1);
 assert.equal(recallData.againDone['a@2026-12-08'],1);assert.ok(recallData.again.a.includes('2026-12-15'));
 assert.equal(recallData.recall.a[0].r,'bad');allowed=false;
@@ -310,7 +310,7 @@ const detail=new Function(part(recallSrc,'  function reasonDetails(','  function
 for(const k of ['concept','confusion','calculation','interpretation','time','other']){assert.equal(detail(k).code,k);assert.ok(detail(k).advice.length>10)}
 assert.equal(detail('unknown'),null);assert.equal(detail('__proto__'),null);
 const p={again:{a:['2026-12-12']},againDone:{},recall:{}},s={reviews:[{id:'a',date:'2026-12-12'}]};
-const rate=new Function('permitted','FP','P','state','today','addD','diff',part(recallSrc,'  function reschedule(','  /* ---------- 시트')+';return reschedule;')(()=>true,()=>({save:()=>{}}),()=>p,s,()=> '2026-12-13',plus,(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000));
+const rate=new Function('permitted','FP','P','state','today','addD','diff',part(recallSrc,'  function adaptiveDays(','  function preview(')+part(recallSrc,'  function reschedule(','  /* ---------- 시트')+';return reschedule;')(()=>true,()=>({save:()=>{}}),()=>p,s,()=> '2026-12-13',plus,(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000));
 assert.equal(rate('a','2026-12-12','meh','calculation'),'2026-12-15');
 assert.equal(p.recall.a[0].cause,'calculation');
 const projected=conceptsBuilder('2026-12-13',s.reviews,p);
@@ -693,4 +693,17 @@ const many=Array.from({length:31},(_,i)=>({subject:'수학',sum:'❓ 질문\n응
 assert.equal(bank('수학',many,[]).conflicts,1);assert.equal(bank('수학',many,[]).stages.application.some(x=>x.question==='문제 0'),false);
 assert.match(tablet,/저장된 답이 서로 다른 질문/);assert.match(gd,/목표 점수 가능 범위/);
 console.log('PASS: V215 explicit target bounds; V216 conflicting question exclusion and chronological transfer evidence');
+}
+
+
+{
+const srcR=src('review-recall.js'),diff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000),day='2026-12-13',fn=new Function('addD','diff',part(srcR,'  function adaptiveDays(','  function preview(')+';return adaptiveDays;')(plus,diff);
+const h=[{d:'2026-12-12',r:'bad'},{d:'2026-12-10',r:'meh'},{d:'2026-12-14',r:'good'},{d:'bad-date',r:'good'}],raw=JSON.stringify(h);
+assert.deepEqual(fn(h,day,'2026-12-10',day,'good'),[3]);assert.deepEqual(fn(h,day,'2026-12-10',day,'meh'),[1,3]);assert.deepEqual(fn([],day,'2026-12-10',day,'meh'),[2]);assert.deepEqual(fn([],day,'2026-10-01',day,'good'),[60]);assert.deepEqual(fn(h,day,'2026-12-10',day,'bad'),[1,3]);assert.equal(JSON.stringify(h),raw);
+const planner={again:{a:Array.from({length:14},(_,i)=>plus(day,i+1))},againDone:{},recall:{a:h.slice(0,2)}},rs={reviews:[{id:'a',date:'2026-12-01'}]};
+const run=new Function('permitted','FP','P','state','today','addD','diff',part(srcR,'  function adaptiveDays(','  function preview(')+part(srcR,'  function reschedule(','  /* ---------- 시트')+';return reschedule;')(()=>true,()=>({save(){}}),()=>planner,rs,()=>day,plus,diff);
+assert.equal(run('a',day,'good'),'2026-12-16');assert.equal(planner.again.a[0],'2026-12-16');assert.equal(planner.again.a.length,12);
+const month=new Function(part(tablet,'  function monthCellFacts(','  function drawStudyLibrary(')+';return monthCellFacts;')(),dates=[day,plus(day,1)],focus=[{date:day,min:20},{date:day,min:15},{date:day,min:-2},{date:day,min:'40'},{date:dates[1],min:50}],before=JSON.stringify(focus),cells=month(dates,[],{},[],{},focus,day);
+assert.equal(cells[0].focusMinutes,35);assert.equal(cells[0].focusRecords,2);assert.equal(cells[1].focusMinutes,0);assert.equal(JSON.stringify(focus),before);assert.match(tablet,/이 날짜 손글씨 열기/);assert.match(tablet,/desk-cell-focus/);
+console.log('PASS: V217 adaptive review and nearest future retention; V218 calendar focus evidence and dated handwriting shortcut');
 }

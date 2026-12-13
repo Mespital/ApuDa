@@ -716,7 +716,7 @@
     if(chosen!==day){
       var tasks=m?m.tasks.map(function(x){return '<li><span aria-label="'+(x.done?'완료':'미완료')+'">'+(x.done?'✓':'○')+'</span> '+esc(x.title)+(x.subject?' <small>'+esc(x.subject)+'</small>':'')+'</li>'}).join(''):'';
       var fields=[['오늘 잘한 것','good'],['내일 바꿀 것','change'],['내일 첫 할 일','a1']];
-      historyHtml='<section class="desk-day-page"><div class="desk-notebook-head"><h2>'+esc(labelDay(chosen))+' '+(chosen<day?'기록':'계획')+'</h2><button type="button" data-desk-date="'+day+'">오늘로</button></div>'+
+      historyHtml='<section class="desk-day-page"><div class="desk-notebook-head"><h2>'+esc(labelDay(chosen))+' '+(chosen<day?'기록':'계획')+'</h2><button type="button" data-desk-date="'+day+'">오늘로</button></div><p class="desk-muted">선택 날짜의 손글씨를 직접 열 수 있어.</p><button type="button" data-diary-ink data-ink-initial-date="'+esc(chosen)+'">이 날짜 손글씨 열기</button>'+
         '<p class="desk-muted">등록된 할 일 기준 · 읽기 전용'+(chosen<day?' · 과거 시간표는 현재 반복 일정으로 재구성하지 않음':'')+'</p>'+
         (tasks?'<ul class="desk-note-list">'+tasks+'</ul>':'<p class="desk-muted">'+(m?'이 날짜에 등록된 할 일이 없어.':'기록을 불러오지 못했어.')+'</p>')+
         (history?'<dl class="desk-reflection-read">'+fields.filter(function(x){return history[x[1]]}).map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(history[x[1]])+'</dd>'}).join('')+'</dl>':'<p class="desk-muted">저장된 하루 마무리 기록 없음</p>')+'</section>';
@@ -825,14 +825,15 @@
   }
   // Monthly cells use the same task inclusion rule as the Today model.
   // One pass over tasks/notes, without building 35–42 full daily schedules.
-  function monthCellFacts(dates,tasks,pri,notes,days){
+  function monthCellFacts(dates,tasks,pri,notes,days,focus,todayDate){
     var counts=Object.create(null);
-    dates.forEach(function(d){counts[d]={date:d,count:0,done:0,hasNote:false,hasReflection:!!(days||{})[d]}});
+    dates.forEach(function(d){counts[d]={date:d,count:0,done:0,hasNote:false,hasReflection:!!(days||{})[d],focusMinutes:0,focusRecords:0}});
     (Array.isArray(tasks)?tasks:[]).forEach(function(x){
       if(!x||!counts[x.date]||((pri||{})[x.id]||{}).st==='no')return;
       counts[x.date].count++;if(x.done)counts[x.date].done++;
     });
     (notes||[]).forEach(function(n){if(n&&counts[n.date])counts[n.date].hasNote=true});
+    (Array.isArray(focus)?focus:[]).forEach(function(f){if(f&&counts[f.date]&&f.date<=todayDate&&typeof f.min==='number'&&Number.isFinite(f.min)&&f.min>0&&f.min<=1440){counts[f.date].focusMinutes+=f.min;counts[f.date].focusRecords++}});
     return dates.map(function(d){return counts[d]});
   }
   // V163: distinguish a registered exam from an available workload calculation.
@@ -851,7 +852,7 @@
     if(subjectFilter&&!subjects.includes(subjectFilter))subjectFilter='';
     var portions=shared.portions,examRows=shared.exams,schoolExam=exam(day);
     var dates=monthOpen?monthDates(selected):[];
-    var cells=monthCellFacts(dates,typeof state!=='undefined'?state.tasks:[],planner.pri,notes,planner.days);
+    var cells=monthCellFacts(dates,typeof state!=='undefined'?state.tasks:[],planner.pri,notes,planner.days,planner.focus,day);
     var key=JSON.stringify([day,selected,monthOpen,subjectFilter,noteQuery,notes,portions,cells,favorites,favoritesOnly,noteLimit,examRows,schoolExam]);
     if(libraryKeys.get(el)===key)return;
     var focused=document.activeElement, editing=focused&&el.contains(focused)&&focused.matches('[data-desk-note-query]'), caret=editing?focused.selectionStart:null;
@@ -859,7 +860,7 @@
     libraryKeys.set(el,key);
     var datesHTML=cells.map(function(cell){
       var d=cell.date,count=cell.count,done=cell.done,hasNote=cell.hasNote,hasReflection=cell.hasReflection,disabled=d<plus(day,-90)||d>plus(day,30);
-      return '<button type="button" class="desk-month-day'+(d.slice(0,7)!==selected.slice(0,7)?' outside':'')+(d===selected?' is-selected':'')+'" data-desk-date="'+d+'" aria-pressed="'+(d===selected)+'" aria-label="'+esc(labelDay(d)+(count?' 할 일 '+done+'/'+count:'')+(hasNote?' 노트 있음':'')+(hasReflection?' 하루 기록 있음':''))+'"'+(disabled?' disabled':'')+'><b>'+Number(d.slice(8))+'</b><small>'+(count?done+'/'+count:'&nbsp;')+(hasNote?' · 노트':'')+(hasReflection?' · 기록':'')+'</small></button>';
+      return '<button type="button" class="desk-month-day'+(d.slice(0,7)!==selected.slice(0,7)?' outside':'')+(d===selected?' is-selected':'')+'" data-desk-date="'+d+'" aria-pressed="'+(d===selected)+'" aria-label="'+esc(labelDay(d)+(count?' 할 일 '+done+'/'+count:'')+(hasNote?' 노트 있음':'')+(hasReflection?' 하루 기록 있음':'')+(cell.focusRecords?' 집중 기록 '+Math.round(cell.focusMinutes)+'분':''))+'"'+(disabled?' disabled':'')+'><b>'+Number(d.slice(8))+'</b><small>'+(count?done+'/'+count:'&nbsp;')+(hasNote?' · 노트':'')+(hasReflection?' · 기록':'')+'</small>'+(cell.focusRecords?'<small class="desk-cell-focus">'+Math.round(cell.focusMinutes)+'분</small>':'')+'</button>';
     }).join('');
     var match=filteredNotes(notes,subjectFilter,noteQuery).filter(function(n){return !favoritesOnly||favorites.includes(n.id)});
     var cards=match.slice(0,noteLimit).map(function(n){
@@ -871,7 +872,7 @@
     }).join('');
     el.innerHTML='<div class="desk-section-label">STUDY LIBRARY <span>과목별 노트와 계획</span></div>'+
       '<section class="desk-library-block" data-desk-section="calendar"><div class="desk-notebook-head"><h2>월간 캘린더</h2><button type="button" data-desk-month-toggle aria-expanded="'+monthOpen+'">'+(monthOpen?'접기':'달력 열기')+'</button></div>'+
-      (monthOpen?'<div class="desk-month-nav"><button type="button" data-desk-month="-1" aria-label="이전 달">‹</button><b>'+esc(selected.slice(0,7).replace('-','년 '))+'월</b><button type="button" data-desk-month="1" aria-label="다음 달">›</button><button type="button" data-desk-date="'+day+'">오늘</button></div><div class="desk-month-grid">'+['월','화','수','목','금','토','일'].map(function(x){return '<span class="desk-muted">'+x+'</span>'}).join('')+datesHTML+'</div><p class="desk-muted">완료/등록 할 일 · 노트 · 하루 기록 표시. 날짜를 누르면 위의 날짜별 다이어리에서 확인.</p>':'<p class="desk-muted">날짜별 학습 기록과 남은 계획을 한 달 단위로 확인해.</p>')+'</section>'+
+      (monthOpen?'<div class="desk-month-nav"><button type="button" data-desk-month="-1" aria-label="이전 달">‹</button><b>'+esc(selected.slice(0,7).replace('-','년 '))+'월</b><button type="button" data-desk-month="1" aria-label="다음 달">›</button><button type="button" data-desk-date="'+day+'">오늘</button></div><div class="desk-month-grid">'+['월','화','수','목','금','토','일'].map(function(x){return '<span class="desk-muted">'+x+'</span>'}).join('')+datesHTML+'</div><p class="desk-muted">완료/등록 할 일 · 노트 · 하루 기록 · 등록 집중 시간 표시. 날짜를 누르면 위의 날짜별 다이어리에서 확인.</p>':'<p class="desk-muted">날짜별 학습 기록과 남은 계획을 한 달 단위로 확인해.</p>')+'</section>'+
       '<section class="desk-library-block" data-desk-section="notes"><div class="desk-notebook-head"><h2>과목별 학습 노트</h2><button type="button" data-desk-go="review">전체 복습 노트</button></div><div class="desk-folder-grid"><button type="button" data-desk-folder="" aria-pressed="'+(!subjectFilter&&!favoritesOnly)+'"><b>전체 노트</b><small>'+folders.all+'개</small></button><button type="button" data-desk-favorites-only aria-pressed="'+favoritesOnly+'"><b>★ 즐겨찾기</b><small>'+folders.marked+'개</small></button>'+folders.subjects.map(function(x){return '<button type="button" data-desk-folder="'+esc(x[0])+'" aria-pressed="'+(subjectFilter===x[0]&&!favoritesOnly)+'"><b>'+esc(x[0])+'</b><small>'+x[1]+'개</small></button>'}).join('')+'</div><div class="desk-note-filters"><label>과목 <select data-desk-subject><option value="">모든 과목</option>'+subjects.map(function(x){return '<option value="'+esc(x)+'"'+(subjectFilter===x?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></label><label>검색 <input type="search" data-desk-note-query maxlength="80" value="'+esc(noteQuery)+'" placeholder="단원·내용·날짜"></label></div><p class="desk-muted">검색 결과 '+match.length+'개'+(match.length>noteLimit?' · '+noteLimit+'개 표시':'')+'</p>'+
       (cards||'<p class="desk-muted">조건에 맞는 노트가 없어. 검색 조건을 바꾸거나 노트를 추가해 봐.</p>')+(match.length>noteLimit?'<button type="button" data-desk-more-notes>노트 12개 더 보기</button>':'')+
       '<div class="desk-ask-list"><button type="button" data-tn-open="talk">글·1분 말하기 기록</button><button type="button" data-tn-open="photo">사진 노트 추가</button><button type="button" data-diary-ink>손글씨 노트 열기</button><button type="button" data-diary-backup-open>다이어리 백업</button></div><p class="desk-muted">손글씨·즐겨찾기는 기기 전용 · JSON 백업 및 필기 PNG 저장을 이용해 줘.</p></section>'+
