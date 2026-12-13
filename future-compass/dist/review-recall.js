@@ -56,15 +56,17 @@
   }
   // V183: source-bound question bank; application and practice require explicitly recorded Q/A.
   function stagedBank(subject,notes,reviews){
-    var stages={concept:[],basic:[],application:[],practice:[]},seen=new Set();
+    var stages={concept:[],basic:[],application:[],practice:[]},seen=new Set(),answers=new Map(),conflicts=new Set();
     var name=function(x){return String(x||'').trim()||'과목 미지정'};
     var uncertain=function(x){return /확인 필요|불확실|추정|오류 가능|미확인|확인할 것/.test(x)};
     function add(stage,q,a,source){
       q=String(q||'').trim();a=String(a||'').trim();
       if(!q||!a||q.length>300||a.length>400||uncertain(q+' '+a)||q===a)return;
-      var key=stage+'|'+q.normalize('NFKC')+'|'+a.normalize('NFKC');
-      if(seen.has(key)||stages[stage].length>=30)return;seen.add(key);
-      stages[stage].push({question:q,answer:a,source:source});
+      var qkey=stage+'|'+q.normalize('NFKC').replace(/\s+/g,' ').trim(),ak=a.normalize('NFKC').replace(/\s+/g,' ').trim();
+      if(answers.has(qkey)&&answers.get(qkey)!==ak)conflicts.add(qkey);
+      else answers.set(qkey,ak);
+      var key=JSON.stringify([qkey,ak]);if(seen.has(key))return;seen.add(key);
+      if(stages[stage].length<30)stages[stage].push({question:q,answer:a,source:source});
     }
     function collect(text,source){
       if(typeof text!=='string'||!text.trim())return;
@@ -83,7 +85,8 @@
     }
     (Array.isArray(notes)?notes:[]).forEach(function(n){if(n&&name(n.subject)===subject)collect(n.sum,'저장 노트'+(typeof n.date==='string'?' · '+n.date:''))});
     (Array.isArray(reviews)?reviews:[]).forEach(function(r){if(r&&name(r.subject)===subject)collect(r.note,'복습 메모'+(typeof r.date==='string'?' · '+r.date:''))});
-    return {subject:subject,stages:stages};
+    Object.keys(stages).forEach(function(stage){stages[stage]=stages[stage].filter(function(q){return !conflicts.has(stage+'|'+q.question.normalize('NFKC').replace(/\s+/g,' ').trim())})});
+    return {subject:subject,stages:stages,conflicts:conflicts.size};
   }
   function questionBank(subject){
     if(!permitted()||typeof subject!=='string'||!subject.trim()||subject.length>80)return null;
@@ -109,7 +112,7 @@
     }
     (Array.isArray(reviews)?reviews:[]).forEach(function(r){
       if(!r||!r.id||r.done||name(r.subject)!==subject||seen.has(r.id))return;seen.add(r.id);
-      var raw=hist[r.id],h=(Array.isArray(raw)?raw:[]).slice(-12).filter(function(x){return x&&valid(x.d)&&x.d<=day&&['good','meh','bad'].includes(x.r)}).sort(function(a,b){return a.d.localeCompare(b.d)}),last=h[h.length-1];
+      var raw=hist[r.id],h=(Array.isArray(raw)?raw:[]).filter(function(x){return x&&valid(x.d)&&x.d<=day&&x.d>=addD(day,-29)&&['good','meh','bad'].includes(x.r)}).sort(function(a,b){return a.d.localeCompare(b.d)}).slice(-12),last=h[h.length-1];
       if(!last||last.r==='good'||last.d<addD(day,-29))return;
       var linked=(Array.isArray(notes)?notes:[]).filter(function(n){return n&&n.review===r.id&&name(n.subject)===subject});
       var evidence=[r.title,r.note].concat(linked.map(function(n){return n.sum})).filter(function(x){return typeof x==='string'}).join('\n');

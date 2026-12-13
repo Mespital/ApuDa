@@ -677,3 +677,20 @@ assert.equal(v.courses.length,3);assert.equal(fn(day,'경제수학',weekly,null,
 assert.match(tablet,/data-desk-course-subject/);assert.match(tablet,/내신·수능 학습 구분/);assert.match(tablet,/FC_PATH\.load/);
 console.log('PASS: V213 explicit selected-course workspace; V214 explicit school and CSAT study tracks');
 }
+
+
+{
+const gd=src('grades.js'),f=new Function(part(gd,'  function num(','  function subs(')+part(gd,'  function calc(','  function evidenceMarkup(')+';return {calc,gradeEvidence,targetBounds};')();
+const s={subject:'한국사',ratio:{perf:60,exam:40,mid:20,fin:20},tasks:[{pts:'100',pct:60}]},g={p:{한국사:{0:100}},t:{한국사:80},m:{한국사:39},f:{},a:.9},raw=JSON.stringify(g);
+const run=g=>{const c=f.calc(s,g);return f.targetBounds(s,f.gradeEvidence(s,g,c),c)};
+const v=run(g);assert.equal(v.lower,67.8);assert.equal(v.upper,87.8);assert.equal(v.remaining,20);assert.equal(v.required,61);assert.equal(v.status,'possible');
+assert.equal(run({...g,t:{한국사:90}}).status,'beyond-remaining');assert.equal(run({...g,t:{한국사:60}}).status,'within-recorded');assert.equal(run({...g,t:{}}),null);assert.equal(run({...g,f:{한국사:70}}).status,'complete');assert.equal(JSON.stringify(g),raw);
+const c=f.calc(s,g);assert.equal(f.targetBounds({...s,ratio:{...s.ratio,perf:50}},f.gradeEvidence(s,g,c),c),null);
+const bankSrc=src('review-recall.js'),bank=new Function(part(bankSrc,'  function section(','  function questions(')+part(bankSrc,'  function quizDefinitions(','  function questionBank(')+';return stagedBank;')();
+const notes=[{subject:'수학',sum:'❓ 질문\n응용 Q: 동일 질문\nA: 첫 답\n실전 Q: 보존 문제\nA: 보존 답'},{subject:'수학',sum:'❓ 질문\n응용 Q: 동일  질문\nA: 다른 답'},{subject:'영어',sum:'❓ 질문\n실전 Q: 보존 문제\nA: 다른 답'}],before=JSON.stringify(notes),b=bank('수학',notes,[]);
+assert.equal(b.conflicts,1);assert.equal(b.stages.application.length,0);assert.equal(b.stages.practice.length,1);assert.equal(b.stages.practice[0].answer,'보존 답');assert.equal(JSON.stringify(notes),before);
+const many=Array.from({length:31},(_,i)=>({subject:'수학',sum:'❓ 질문\n응용 Q: 문제 '+i+'\nA: 답 '+i}));many.push({subject:'수학',sum:'❓ 질문\n응용 Q: 문제 0\nA: 다른 답'});
+assert.equal(bank('수학',many,[]).conflicts,1);assert.equal(bank('수학',many,[]).stages.application.some(x=>x.question==='문제 0'),false);
+assert.match(tablet,/저장된 답이 서로 다른 질문/);assert.match(gd,/목표 점수 가능 범위/);
+console.log('PASS: V215 explicit target bounds; V216 conflicting question exclusion and chronological transfer evidence');
+}

@@ -402,6 +402,7 @@
     return '<section class="desk-staged-bank" data-bank-subject="'+esc(bank.subject)+'" data-bank-stage="'+esc(stage)+'" aria-label="과목별 단계형 문제은행"><div class="desk-notebook-head"><h3>단계형 문제은행</h3><small>저장 자료 기반 · '+esc(bank.subject)+'</small></div>'+
       '<div class="desk-bank-stages" role="group" aria-label="학습 단계">'+Object.keys(names).map(function(k){return '<button type="button" data-desk-bank-stage="'+k+'" aria-pressed="'+(k===stage)+'">'+esc(names[k])+' ('+bank.stages[k].length+')</button>'}).join('')+'</div>'+
       '<p class="desk-muted">개념·기본은 노트 용어 정리를 사용해. 응용·실전은 직접 등록한 질문·답만 표시하며 실제 기출문제나 검증된 정답이라는 뜻은 아니야.</p>'+
+      (bank.conflicts?'<p class="desk-plan-warning">저장된 답이 서로 다른 질문 '+bank.conflicts+'개(단계별 집계)를 제외했어. 원본 노트에서 답을 확인해 줘.</p>':'')+
       (cards.length?'<div class="desk-bank-cards">'+cards.map(function(x,i){return '<details><summary><b>문제 '+(i+1)+'</b> '+esc(x.question)+'</summary><p><b>저장된 답:</b> '+esc(x.answer)+'</p><small>'+esc(x.source)+' · 교과서와 비교해 스스로 확인</small></details>'}).join('')+'</div>':'<p class="desk-muted">이 단계에 등록된 문제가 없어. 노트에 용어: 뜻을 기록하거나, 질문 항목에 응용 Q: 질문 / A: 답 또는 실전 Q: 질문 / A: 답을 각각 한 줄씩 등록해 줘.</p>')+
       '<p class="desk-muted">단계별 최대 30개 · 답을 확인해도 학습 완료나 성적은 자동으로 기록되지 않아.</p></section>';
   }

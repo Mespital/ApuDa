@@ -73,6 +73,18 @@
       (v.rows.length?'<div class="gd-review-scroll" role="region" aria-label="과목별 입력 성적 비교" tabindex="0"><table><thead><tr><th scope="col">과목</th><th scope="col">중간</th><th scope="col">기말</th><th scope="col">변화</th><th scope="col">환산점수</th><th scope="col">목표차</th></tr></thead><tbody>'+v.rows.map(function(r){return '<tr><th scope="row">'+e(r.subject)+'</th><td>'+fmt(r.mid)+'</td><td>'+fmt(r.fin)+'</td><td>'+signed(r.change)+'</td><td>'+ (r.actual===null?'미완료 ('+r.weight+'%)':fmt(r.actual))+'</td><td>'+signed(r.gap)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p>확인할 과목이 없어.</p>')+
       '<p class="muted small">같은 학기 입력 자료 기준. 미입력 점수는 0점으로 간주하지 않아. 중간·기말 난이도와 석차가 달라 원점수 변화는 실력 변화가 아니야.</p></section>';
   }
+  // V215: bounds for the explicit target, not a prediction or a grade ranking.
+  function targetBounds(s,v,c){
+    var r=s.ratio||{},w=[r.perf||0,c.midW,c.finW];
+    if(!w.every(function(x){return typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=100})||Math.abs(w.reduce(function(a,b){return a+b},0)-100)>0.000001||v.weight<0||v.weight>100||v.actual<0||v.actual>v.weight||v.target===null)return null;
+    var remaining=r1(100-v.weight),lower=v.actual,upper=r1(Math.min(100,lower+remaining)),need=r1(v.target-lower);
+    return {target:v.target,lower:lower,upper:upper,remaining:remaining,need:Math.max(0,need),status:v.complete?'complete':need<=0?'within-recorded':need>remaining?'beyond-remaining':'possible',required:remaining>0&&need>0&&need<=remaining?Math.min(100,Math.ceil(need/remaining*1000)/10):null};
+  }
+  function targetBoundsMarkup(v){
+    if(!v)return '';
+    var label=v.status==='complete'?'전체 평가 입력 완료':v.status==='within-recorded'?'입력 점수만으로 목표 충족':v.status==='beyond-remaining'?'현재 입력 기준 남은 평가 만점으로도 목표에 미달':'남은 평가에서 목표 도달 가능';
+    return '<div class="gd-res"><b>목표 점수 가능 범위</b><p>'+v.lower+'~'+v.upper+'점 · 목표 '+v.target+'점</p><small>'+label+(v.required===null?'':' · 미입력 평가의 가중 평균 약 '+v.required+'% 필요')+'</small><p class="gd-split">반영 비율 기준 0~100% 가정 범위이며 실제 성적 예측이 아니야. 입력 누락과 평가계획을 확인해 줘.</p></div>';
+  }
   function evidenceMarkup(v){
     var signed=function(x){return (x>0?'+':'')+x};
     return '<p class="gd-split">실제 입력 반영 점수 <b>'+v.actual+'점</b> / 확인된 반영 비율 '+v.weight+'%'+(v.complete?' · 전체 입력 완료':' · 미입력 분량은 실제 점수에 포함하지 않음')+'</p>'+
@@ -90,14 +102,14 @@
   function subjCard(s, g, ro) {
     var c = calc(s, g), id = e(s.subject), r = s.ratio, dis = ro ? ' disabled' : '';
     var head = '<summary><span class="gd-sn">' + id + '</span><span class="gd-rt">' + (r.exam ? '수행 ' + r.perf + ' · ' + (c.midW ? '중간 ' + c.midW + ' · ' : '') + '기말 ' + c.finW : '수행 100') + '</span>' +
-      '<span class="gd-need">' + (c.kind === 'perf' || c.kind === 'done' ? r1(c.total) + '점' : c.need <= 0 ? '목표 달성' : c.need > 100 ? '목표 조정' : (c.kind === 'fin' ? '기말 ' : '평균 ') + Math.ceil(c.need * 10) / 10 + '점') + '</span></summary>';
+      '<span class="gd-need">' + (c.kind === 'perf' || c.kind === 'done' ? r1(c.total) + '점' : c.need <= 0 ? '가정상 충족' : c.need > 100 ? '목표 조정' : (c.kind === 'fin' ? '기말 ' : '평균 ') + Math.ceil(c.need * 10) / 10 + '점') + '</span></summary>';
     var body = '<div class="gd-body"><label class="gd-in"><span>목표 학기 점수</span><input type="number" inputmode="decimal" min="0" max="100" step="1" data-gd="t" data-s="' + id + '" value="' + (num(g.t[s.subject]) != null ? g.t[s.subject] : '') + '" placeholder="90"' + dis + '></label>';
     if ((s.tasks || []).length) body += '<p class="gd-h">수행평가 <small>받은 점수만 넣어 · ' + c.done + '/' + c.n + '개 입력</small></p>' + s.tasks.map(function (t, i) { var mx = maxPts(t), v = (g.p[s.subject] || {})[i]; return '<label class="gd-in gd-t"><span>' + e(t.title.length > 34 ? t.title.slice(0, 34) + '…' : t.title) + ' <small>' + (t.pct != null ? t.pct + '%' : '') + '</small></span><span class="gd-of"><input type="number" inputmode="decimal" min="0" max="' + mx + '" step="0.5" data-gd="p" data-s="' + id + '" data-i="' + i + '" value="' + (v != null && v !== '' ? e(v) : '') + '" placeholder="-"' + dis + '>/' + mx + '</span></label>'; }).join('');
     if (r.exam) {
       if (c.midW) body += '<label class="gd-in"><span>중간고사 원점수</span><span class="gd-of"><input type="number" inputmode="decimal" min="0" max="100" step="0.5" data-gd="m" data-s="' + id + '" value="' + (c.mid != null ? c.mid : '') + '" placeholder="아직"' + dis + '>/100</span></label>';
       body += '<label class="gd-in"><span>기말고사 원점수 <small>시험 끝나면</small></span><span class="gd-of"><input type="number" inputmode="decimal" min="0" max="100" step="0.5" data-gd="f" data-s="' + id + '" value="' + (c.fin != null ? c.fin : '') + '" placeholder="아직"' + dis + '>/100</span></label>';
     }
-    body += needLine(c) + evidenceMarkup(gradeEvidence(s,g,c)) + '<p class="gd-scale">📏 ' + e(scale(s).line) + '</p><p class="gd-split">수행 반영 ' + r1(c.perfC) + ' / ' + (r.perf || 0) + (c.done < c.n ? ' <small>(안 한 수행 ' + Math.round(g.a * 100) + '% 가정 포함)</small>' : '') + (c.mid != null && c.midW ? ' · 중간 반영 ' + r1(c.mid * c.midW / 100) + ' / ' + c.midW : '') + '</p></div>';
+    body += needLine(c) + evidenceMarkup(gradeEvidence(s,g,c)) + targetBoundsMarkup(targetBounds(s,gradeEvidence(s,g,c),c)) + '<p class="gd-scale">📏 ' + e(scale(s).line) + '</p><p class="gd-split">수행 반영 ' + r1(c.perfC) + ' / ' + (r.perf || 0) + (c.done < c.n ? ' <small>(안 한 수행 ' + Math.round(g.a * 100) + '% 가정 포함)</small>' : '') + (c.mid != null && c.midW ? ' · 중간 반영 ' + r1(c.mid * c.midW / 100) + ' / ' + c.midW : '') + '</p></div>';
     return '<details class="gd-s"' + (open[s.subject] ? ' open' : '') + ' data-gd-open="' + id + '">' + head + body + '</details>';
   }
   function shared() { var P = window.FC_PLANNER ? FC_PLANNER.get() : {}; return !!(P.share && P.share.grades); }
