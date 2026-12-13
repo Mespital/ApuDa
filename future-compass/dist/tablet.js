@@ -99,6 +99,38 @@
   function enabled(){return tablet.matches&&(get()==='desk'||(get()==='auto'&&large.matches&&isTouch()));}
   function child(){return !(window.PinGate&&PinGate.who&&PinGate.who()==='parent');}
   function allowed(){return enabled()&&child()&&!root.classList.contains('pin-locked')&&(location.hash.slice(1)||'today')==='today';}
+  // V166: display preferences only, independent of family study records.
+  var viewKey='fc-desk-view-v1', immersive=false, viewButton=null, viewPanel=null;
+  function normalizeView(v){return {size:v&&v.size==='large'?'large':'normal',density:v&&v.density==='compact'?'compact':'comfortable'};}
+  function loadView(){try{return normalizeView(JSON.parse(localStorage.getItem(viewKey)||'{}'))}catch(e){return normalizeView(null)}}
+  var view=loadView();
+  function applyView(active){
+    var permitted=active&&child()&&!root.classList.contains('pin-locked');
+    if(!permitted)immersive=false;
+    var desired={'tb-immersive':permitted&&immersive,'tb-large-text':permitted&&view.size==='large','tb-compact':permitted&&view.density==='compact'};
+    Object.keys(desired).forEach(function(k){if(root.classList.contains(k)!==!!desired[k])root.classList.toggle(k,!!desired[k])});
+    if(!permitted&&viewPanel){viewPanel.remove();viewPanel=null;}
+  }
+  function updateViewControls(bar,active){
+    var permitted=active&&child()&&!root.classList.contains('pin-locked');
+    if(!bar||!permitted){if(viewButton){viewButton.remove();viewButton=null}if(viewPanel){viewPanel.remove();viewPanel=null}return}
+    if(!viewButton||!viewButton.isConnected){
+      viewButton=document.createElement('button');viewButton.type='button';viewButton.className='desk-view-toggle';viewButton.setAttribute('aria-expanded','false');viewButton.textContent='화면 설정';bar.append(viewButton);
+      viewButton.onclick=function(){if(viewPanel){closeView(true);return}openView()};
+    }
+    viewButton.textContent=immersive?'화면 설정 · 몰입 중':'화면 설정';
+  }
+  function closeView(focus){if(viewPanel){viewPanel.remove();viewPanel=null}if(viewButton){viewButton.setAttribute('aria-expanded','false');if(focus)viewButton.focus({preventScroll:true})}}
+  function openView(){
+    if(!enabled()||!child()||root.classList.contains('pin-locked')||!viewButton)return;
+    viewPanel=document.createElement('section');viewPanel.className='desk-view-panel';viewPanel.setAttribute('aria-label','다이어리 화면 설정');
+    viewPanel.innerHTML='<div class="desk-notebook-head"><h2>화면 설정</h2><button type="button" data-desk-view-close>닫기</button></div><button type="button" data-desk-immersive aria-pressed="'+immersive+'">'+(immersive?'메뉴 다시 표시':'몰입 화면 · 메뉴 숨기기')+'</button><label>글자 크기<select data-desk-view-size><option value="normal">기본</option><option value="large">크게</option></select></label><label>화면 여백<select data-desk-view-density><option value="comfortable">여유 있게</option><option value="compact">촘촘하게</option></select></label><p class="desk-muted">글자·여백은 이 기기에만 저장돼. 몰입 화면은 화면 설정에서 해제하거나 Esc 키로 나갈 수 있어. 브라우저 자체 전체 화면 기능은 아니야.</p>';
+    document.body.append(viewPanel);viewPanel.querySelector('[data-desk-view-size]').value=view.size;viewPanel.querySelector('[data-desk-view-density]').value=view.density;
+    viewButton.setAttribute('aria-expanded','true');viewPanel.querySelector('button').focus({preventScroll:true});
+    viewPanel.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!child()||root.classList.contains('pin-locked'))return;if(b.hasAttribute('data-desk-view-close'))closeView(true);if(b.hasAttribute('data-desk-immersive')){immersive=!immersive;applyView(enabled());updateViewControls(document.querySelector('body.app .appbar'),enabled());closeView(true)}});
+    viewPanel.addEventListener('change',function(e){if(!child()||root.classList.contains('pin-locked'))return;view=normalizeView({size:viewPanel.querySelector('[data-desk-view-size]').value,density:viewPanel.querySelector('[data-desk-view-density]').value});try{localStorage.setItem(viewKey,JSON.stringify(view))}catch(err){var msg=viewPanel.querySelector('.desk-muted');if(msg)msg.textContent='기기 저장에 실패했어. 이번 화면에만 적용돼.'}applyView(enabled())});
+  }
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPrevented||document.querySelector('dialog[open],.rc-sheet'))return;if(viewPanel){closeView(true);return}if(immersive){immersive=false;applyView(enabled());updateViewControls(document.querySelector('body.app .appbar'),enabled())}});
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
   function iso(d){return new Date(d.getTime()+9*3600000).toISOString().slice(0,10)}
   function plus(d,n){return new Date(Date.parse(d+'T12:00:00Z')+n*86400000).toISOString().slice(0,10)}
@@ -380,7 +412,7 @@
   }
 
   function sync(){
-    var active=enabled();root.classList.toggle('tb-desk',active);
+    var active=enabled();if(root.classList.contains('tb-desk')!==active)root.classList.toggle('tb-desk',active);applyView(active);
     var bar=document.querySelector('body.app .appbar');
     if(bar&&tablet.matches){
       if(!modeButton||!modeButton.isConnected){
@@ -389,6 +421,7 @@
       }
       modeButton.textContent=active?'기본 화면':'다이어리 모드';modeButton.setAttribute('aria-pressed',String(active));modeButton.hidden=false;
     }else if(modeButton)modeButton.hidden=true;
+    updateViewControls(bar,active);
     var old=document.querySelector('.desk-overview');
     if(!allowed()){requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();var library=document.querySelector('.desk-library');if(library)library.remove();var sections=document.querySelector('.desk-section-nav');if(sections)sections.remove();monthOpen=false;subjectFilter='';noteQuery='';studyPeriod='최근7일';favoritesOnly=false;noteLimit=12;clearTimeout(searchTimer);return;}
     var content=document.getElementById('content'),layout=content&&content.querySelector('.tf-layout');
@@ -458,7 +491,7 @@
   document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form'))captureDraft()});
   document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal [data-pl-good],.desk-journal [data-pl-a1]'))captureDraft()});
   document.addEventListener('submit',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form[data-pl-close]'))reflectionDraft=null;},true);
-  window.addEventListener('pin-who',function(){reflectionDraft=null;selectedDate=''});
+  window.addEventListener('pin-who',function(){reflectionDraft=null;selectedDate='';immersive=false;closeView(false);applyView(enabled())});
   var scheduled=false;
   function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;sync()})}
   var content=document.getElementById('content');
