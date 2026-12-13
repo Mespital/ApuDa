@@ -435,7 +435,7 @@ console.log('PASS: V187 priority ordering, 30-day local practice aggregate, no p
 }
 
 {
-const books=src('textbook.js'),f=new Function(part(books,'  function subjectBooks(','  var shelfStatus=')+';return subjectBooks;')();
+const books=src('textbook.js'),f=new Function(part(books,'  function safeBookmarks(','  var shelfStatus=')+';return subjectBooks;')();
 const rows=[{id:'a',title:'수학 책',subject:'수학',pages:40,page:12,last:20,marks:[{}],file:'private'},{id:'b',subject:'수학',pages:20,page:100,last:30},{id:'a',subject:'수학',pages:10},{id:'c',subject:'공통수학2',pages:30},{id:'d',subject:'수학',pages:0}],before=JSON.stringify(rows),v=f(rows,'수학');
 assert.equal(v.length,2);assert.equal(v[0].id,'b');assert.equal(v[0].page,20);assert.equal(v[1].page,12);assert.equal(v[1].marks,1);assert.doesNotMatch(JSON.stringify(v),/private/);assert.equal(f(rows,'공통수학2').length,1);assert.equal(f(rows,'영어').length,0);assert.equal(JSON.stringify(rows),before);
 assert.match(books,/if \(!b\|\|!permittedBooks\(\)\|\|R/);assert.match(books,/R!==reader/);assert.match(ink,/validDate\(initialDate\)\?initialDate:day\(\)/);assert.match(tablet,/data-desk-resource-practice/);assert.match(tablet,/fc-books-index/);
@@ -717,4 +717,16 @@ assert.equal(answer('겨울방학 학습계획').localOnly,true);assert.equal(an
 assert.match(help,/userBubble\.dataset\.localCoach='true'/);assert.match(help,/recentTalk\.length=0/);assert.match(help,/if\(!diaryQuestion\(q\)\)return/);
 for(const key of ['sprint','concept','coach','subjectGrowthResult','weekly','insight'])assert.ok(study.includes('if('+key+')return Object.assign({},'+key+',{localOnly:true})'));
 console.log('PASS: V219 fixed diary shortcuts, local-only fallback, role cleanup and private analysis isolation');
+}
+
+
+{
+const f=new Function(part(tablet,'  function subjectWorkspaceModel(','  function subjectWorkspaceMarkup(')+';return {subjectWorkspaceModel,coursePreparation};')();
+const day='2026-12-13',plan={s1:['생명과학','사회문화'],s2:['사회문화','경제수학']},w={rows:[{key:'a',type:'task',subject:'생명과학',title:'개념'}]},notes=[{id:'n',subject:'사회문화',date:day,topic:'사회 구조'}],before=JSON.stringify([plan,w,notes]);
+const v=f.subjectWorkspaceModel(day,'사회문화',w,null,notes,[],[],null,plan),c=f.coursePreparation(v.courses);
+assert.equal(c.total,3);assert.equal(c.withRecords,2);assert.equal(c.semesters[0].rows.length,2);assert.equal(c.semesters[1].rows.length,2);assert.equal(v.courses.find(x=>x.subject==='사회문화').notes,1);assert.equal(v.courses.find(x=>x.subject==='경제수학').plans,0);assert.equal(JSON.stringify([plan,w,notes]),before);assert.equal(f.coursePreparation(null).total,0);
+const b=src('textbook.js'),m=new Function(part(b,'  function safeBookmarks(','  var shelfStatus=')+part(b,'  function bookSubjectChoices(','  function subjects(')+';return {safeBookmarks,subjectBooks,bookSubjectChoices};')();
+const rows=[{id:'b',subject:'생명과학',pages:20,page:6,marks:[{p:3,label:' 세포 '},{p:3,label:'세포'},{p:21,label:'범위 밖'},{p:0,label:'오류'},{p:8,label:'유전'}],file:'private'}],raw=JSON.stringify(rows);
+assert.deepEqual(m.subjectBooks(rows,'생명과학')[0].bookmarks,[{page:3,label:'세포'},{page:8,label:'유전'}]);assert.equal(m.subjectBooks(rows,'수학').length,0);assert.deepEqual(m.bookSubjectChoices(['수학','생명과학'],plan,rows),['수학','생명과학','사회문화','경제수학']);assert.equal(JSON.stringify(rows),raw);assert.match(tablet,/data-desk-book-page/);assert.match(b,/function openBook\(id,initialPage\)/);assert.match(tablet,/coursePreparationMarkup\(v.courses\)/);
+console.log('PASS: V221 course preparation evidence and V222 selected textbook subjects and safe bookmark shortcuts');
 }

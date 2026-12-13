@@ -40,9 +40,13 @@
 
   // V188: metadata only; exact subject names.
   function permittedBooks(){return !isParent()&&!document.documentElement.classList.contains('pin-locked')}
+  function safeBookmarks(marks,pages){
+    var seen=new Set();
+    return (Array.isArray(marks)?marks:[]).filter(function(m){if(!m||!Number.isInteger(m.p)||m.p<1||m.p>pages||typeof m.label!=='string'||!m.label.trim())return false;var k=JSON.stringify([m.p,m.label.trim()]);if(seen.has(k))return false;seen.add(k);return true}).map(function(m){return {page:m.p,label:m.label.trim().slice(0,50)}}).slice(-10);
+  }
   function subjectBooks(rows,subject){
     var seen=new Set();
-    return (Array.isArray(rows)?rows:[]).filter(function(b){if(!b||typeof b.id!=='string'||!b.id||seen.has(b.id)||b.subject!==subject||!Number.isInteger(b.pages)||b.pages<1)return false;seen.add(b.id);return true}).map(function(b){return {id:b.id,title:String(b.title||'교과서').slice(0,80),subject:b.subject,pages:b.pages,page:Math.max(1,Math.min(b.pages,Number.isInteger(b.page)?b.page:1)),last:Number.isFinite(b.last)?b.last:0,marks:Array.isArray(b.marks)?b.marks.length:0}}).sort(function(a,b){return b.last-a.last||a.id.localeCompare(b.id)});
+    return (Array.isArray(rows)?rows:[]).filter(function(b){if(!b||typeof b.id!=='string'||!b.id||seen.has(b.id)||b.subject!==subject||!Number.isInteger(b.pages)||b.pages<1)return false;seen.add(b.id);return true}).map(function(b){return {id:b.id,title:String(b.title||'교과서').slice(0,80),subject:b.subject,pages:b.pages,page:Math.max(1,Math.min(b.pages,Number.isInteger(b.page)?b.page:1)),last:Number.isFinite(b.last)?b.last:0,marks:Array.isArray(b.marks)?b.marks.length:0,bookmarks:safeBookmarks(b.marks,b.pages)}}).sort(function(a,b){return b.last-a.last||a.id.localeCompare(b.id)});
   }
   var shelfStatus='idle';
   function indexBooks(subject){
@@ -50,11 +54,21 @@
     if(shelfStatus==='idle'){shelfStatus='loading';refresh()}
     return {status:shelfStatus,rows:shelfStatus==='ready'?subjectBooks(books,subject):[]};
   }
+  // V222: exact saved subject names, including future course selections and existing books.
+  function bookSubjectChoices(current,plan,existing){
+    var seen=new Set(),out=[];
+    function add(x){if(typeof x!=='string')return;var n=x.trim();if(n&&n.length<=80&&!seen.has(n)){seen.add(n);out.push(n)}}
+    (Array.isArray(current)?current:[]).forEach(add);
+    [1,2].forEach(function(s){var a=plan&&plan['s'+s];if(Array.isArray(a))a.slice(0,100).forEach(add)});
+    (Array.isArray(existing)?existing:[]).forEach(function(b){if(b)add(b.subject)});
+    return out;
+  }
   function subjects() {
     var L = window.FC_GRADES && FC_GRADES.subjects ? FC_GRADES.subjects() : null, out = [];
     (L || []).forEach(function (s) { out.push(s.subject); });
     ['공통국어2', '공통수학2', '공통영어2', '한국사', '통합사회2', '통합과학2'].forEach(function (s) { if (out.indexOf(s) < 0) out.push(s); });
-    return out;
+    var plan=null;try{if(window.FC_PATH&&FC_PATH.load)plan=(FC_PATH.load()||{}).plan}catch(e){}
+    return bookSubjectChoices(out,plan,books);
   }
   function weekUnits(subject) {
     var D = window.FC_SCHOOL_LIVE ? FC_SCHOOL_LIVE.data() : null; if (!D || !D.eval) return [];
@@ -138,11 +152,11 @@
     if(dir===1&&page+step-1>=total)return page;
     var target=readerTarget(page+dir*step,total);return target===null?page:target;
   }
-  function openBook(id) {
+  function openBook(id,initialPage) {
     if(!permittedBooks()||R||typeof id!=='string'||document.querySelector('dialog[open]'))return;
     get('books', id).then(function (b) {
       if (!b||!permittedBooks()||R||document.querySelector('dialog[open]')) return;
-      R = { b: b, page: Math.min(b.page || 1, b.pages), spread: wideSpread(), spreadChoice:'auto', viewport:'', tool: 'hand', ci: 0, ink: {}, undo: [], pencil: false, zoom: 1 };
+      R = { b: b, page: Number.isInteger(initialPage)&&initialPage>=1&&initialPage<=b.pages?initialPage:Math.max(1,Math.min(Number.isInteger(b.page)?b.page:1,b.pages)), spread: wideSpread(), spreadChoice:'auto', viewport:'', tool: 'hand', ci: 0, ink: {}, undo: [], pencil: false, zoom: 1 };
       b.last = Date.now(); put('books', b.id, b);
       var box = document.createElement('div'); box.className = 'tbk-reader'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', b.title + ' 읽기');
       document.body.appendChild(box); document.documentElement.classList.add('tbk-open'); R.box = box;
