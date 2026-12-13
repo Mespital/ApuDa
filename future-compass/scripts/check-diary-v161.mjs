@@ -482,3 +482,10 @@ assert.ok(rejects(()=>backup2.applyV2(failure,before,result,val),'storage'));ass
 assert.match(tablet,/FC_PRACTICE_BACKUP/);assert.doesNotMatch(src('family-sync.js'),/fc-practice-attempt-v1/);
 console.log('PASS: V191 legacy and v2 backup validation, practice conflict preservation, stale preview and rollback');
 }
+
+{
+const book=src('textbook.js'),f=new Function(part(book,'  function readerSpread(','  function openBook(')+';return {readerSpread,readerFit};')();
+assert.equal(f.readerSpread(1366,1024,'auto'),true);assert.equal(f.readerSpread(1024,1366,'auto'),false);assert.equal(f.readerSpread(820,1180,'double'),false);assert.equal(f.readerSpread(1366,1024,'single'),false);assert.equal(f.readerSpread(1024,1366,'double'),true);assert.equal(f.readerFit(820,1000,false).W,796);assert.equal(f.readerFit(10,10,true).W,1);
+const samples=new Function(part(ink,' function appendSamples(',' function pointerSamples(')+';return appendSamples;')(),points=[[0,0]];assert.deepEqual(samples(points,[[0,0],[1,1],[1,1],[2,2],[3,3]],3),[[1,1],[2,2]]);assert.equal(points.length,3);assert.deepEqual(samples(points,[[4,4]],3),[]);assert.match(ink,/ink-pen-only-canvas/);assert.match(src('tablet.css'),/touch-action:pan-x pan-y pinch-zoom/);
+console.log('PASS: V192 responsive reader constraints, explicit spread choice and bounded pencil samples');
+}

@@ -130,6 +130,8 @@ jobs:
             });
             await check('Handwriting title persists and page reopens',async()=>{await click(p,'[data-diary-ink]');await visible(p,'.diary-ink-dialog');await p.locator('[data-ink-title]').fill('QA 필기');await p.waitForFunction(()=>Object.values(JSON.parse(localStorage.getItem('fc_diary_ink_v1')||'{}')).some(x=>x.title==='QA 필기'));await click(p,'[data-ink-close]');await click(p,'[data-diary-ink]');assert.equal(await p.locator('[data-ink-title]').inputValue(),'QA 필기');await click(p,'[data-ink-close]')});
             await check('Canvas mouse stroke, undo and redo persist',async()=>{
+            await check('Pen-only handwriting permits touch scrolling without changing saved ink',async()=>{await click(p,'[data-diary-ink]');await visible(p,'.diary-ink-dialog');const field=p.locator('[data-ink-pen-only]'),canvas=p.locator('.diary-ink-dialog canvas');await field.check();assert.equal(await canvas.evaluate(c=>c.classList.contains('ink-pen-only-canvas')),true);assert.match(await canvas.evaluate(c=>getComputedStyle(c).touchAction),/pan-y/);await field.uncheck();assert.equal(await canvas.evaluate(c=>getComputedStyle(c).touchAction),'none');await click(p,'[data-ink-close]')});
+
               await click(p,'[data-diary-ink]');await visible(p,'.diary-ink-dialog canvas');
               const canvas=p.locator('.diary-ink-dialog canvas');await canvas.scrollIntoViewIfNeeded();
               const box=await canvas.boundingBox();assert.ok(box);
