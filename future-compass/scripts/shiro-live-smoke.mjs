@@ -270,6 +270,27 @@ try {
 // Exact deployed bytes, not just presence of a marker in an older or mixed release.
 const releaseAssets=['sw.js','study.html','tablet.js','tablet.css','today-focus.js','planner.js','review-recall.js','diary-ink.js','diary-backup.js','shiro-study.js','shiro-help.js'];
 const hash=x=>createHash('sha256').update(x).digest('hex');
+// Public Netlify response has one observed header URL rewrite. Allow only this
+// exact byte substitution and separately verify both navigation routes.
+const sourceTodayAnchor='<a class="ab-icon" href="today.html" aria-label="오늘 한눈에">';
+const servedTodayAnchor="<a aria-label='오늘 한눈에' class='ab-icon' href='/today'>";
+function knownStudyRewrite(local,live){
+  const source=local.toString('utf8');
+  if(source.split(sourceTodayAnchor).length!==2)return false;
+  return Buffer.from(source.replace(sourceTodayAnchor,servedTodayAnchor),'utf8').equals(live);
+}
+async function verifyTodayRoutes(){
+  try{
+    const pages=[];
+    for(const route of ['/today.html','/today']){
+      const {r}=await get(route);
+      const bytes=Buffer.from(await r.arrayBuffer());
+      const html=bytes.toString('utf8'),url=new URL(r.url);
+      pages.push({ok:r.ok&&url.origin===base&&['/today','/today.html'].includes(url.pathname)&&html.includes('src="today-view.js"')&&html.includes('src="pin-gate.js"')&&html.includes('TodayView.render('),hash:hash(bytes),status:r.status,path:url.pathname});
+    }
+    return {ok:pages.every(p=>p.ok)&&pages[0].hash===pages[1].hash,detail:pages.map(p=>p.status+' '+p.path+' '+p.hash.slice(0,12)).join(' / ')};
+  }catch(e){return {ok:false,detail:e.name}}
+}
 async function verifyAsset(asset){
   let last={asset,ok:false,status:'not-run',local:'-',live:'-'};
   for(let attempt=1;attempt<=3;attempt++){
@@ -278,15 +299,21 @@ async function verifyAsset(asset){
       const {r}=await get('/'+asset+'?verify_attempt='+attempt+'-'+Date.now());
       const live=Buffer.from(await r.arrayBuffer());
       const sourceHash=hash(local),liveHash=hash(live);
-      last={asset,ok:r.ok&&sourceHash===liveHash,status:r.status,local:sourceHash.slice(0,12),live:liveHash.slice(0,12),attempt};
-      if(last.ok)return last;
+      last={asset,ok:r.ok&&sourceHash===liveHash,knownRewrite:r.ok&&asset==='study.html'&&knownStudyRewrite(local,live),status:r.status,local:sourceHash.slice(0,12),live:liveHash.slice(0,12),attempt};
+      if(last.ok||last.knownRewrite)return last;
     }catch(e){last={asset,ok:false,status:e.name,local:'-',live:'-',attempt}}
   }
   return last;
 }
 const releaseResults=[];
 for(let i=0;i<releaseAssets.length;i+=3)releaseResults.push(...await Promise.all(releaseAssets.slice(i,i+3).map(verifyAsset)));
-for(const x of releaseResults)row('release-exact-'+x.asset,x.ok?'pass':'fail','HTTP '+x.status+' / source='+x.local+' / live='+x.live+' / attempt='+x.attempt);
+const todayRoutes=await verifyTodayRoutes();
+row('today-route-equivalence',todayRoutes.ok?'pass':'fail',todayRoutes.detail);
+for(const x of releaseResults){
+  const accepted=x.asset==='study.html'&&x.knownRewrite&&todayRoutes.ok;
+  row('release-exact-'+x.asset,x.ok?'pass':accepted?'info':'fail','HTTP '+x.status+' / source='+x.local+' / live='+x.live+' / attempt='+x.attempt+(accepted?' / raw bytes differ by verified single header URL rewrite':''));
+  if(x.asset==='study.html')row('release-study-html-equivalence',x.ok||accepted?'pass':'fail',x.ok?'Exact original bytes':accepted?'Only known anchor substitution, both today routes identical':'Unexpected content difference or broken today route');
+}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
