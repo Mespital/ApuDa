@@ -31,6 +31,19 @@
   function put(store, k, v) { return tx(store, 'readwrite', function (s) { return s.put(v, k); }); }
   function del(store, k) { return tx(store, 'readwrite', function (s) { return s.delete(k); }); }
   function all() { return tx('books', 'readonly', function (s) { return s.getAll(); }); }
+  // V255: delete all records for this book within a single IndexedDB transaction.
+  function bookRecordKeys(id,pages){
+    if(typeof id!=='string'||!id||id.includes('#')||!Number.isSafeInteger(pages)||pages<0||pages>20000)throw Error('invalid book');
+    var keys=[['books',id],['files',id]];for(var i=0;i<pages;i++){keys.push(['files',id+'#'+i],['ink',id+'#'+(i+1)])}return keys;
+  }
+  function removeBookRecords(id,pages){
+    var keys=bookRecordKeys(id,pages);
+    return open().then(function(d){return new Promise(function(ok,no){
+      var t=d.transaction(['books','files','ink'],'readwrite');
+      t.oncomplete=function(){ok()};t.onerror=t.onabort=function(){no(t.error||Error('book removal aborted'))};
+      try{keys.forEach(function(x){t.objectStore(x[0]).delete(x[1])})}catch(e){try{t.abort()}catch(err){}no(e)}
+    })});
+  }
   // New file records use structured-clone-safe bytes; legacy Blob records stay readable.
   async function fileRecord(blob){if(!blob||typeof blob.arrayBuffer!=='function')throw Error('invalid file');return {version:1,type:blob.type||'application/octet-stream',bytes:await blob.arrayBuffer()}}
   function fileBlob(value){if(value instanceof Blob)return value;if(value&&value.version===1&&value.bytes instanceof ArrayBuffer&&value.bytes.byteLength>0)return new Blob([value.bytes],{type:typeof value.type==='string'?value.type:'application/octet-stream'});throw Error('invalid file record')}
@@ -105,18 +118,21 @@
       '<label class="tbk-file">파일<input name="file" type="file" accept="application/pdf,image/*" multiple required><small>PDF 1개 또는 사진 여러 장</small></label>' +
       '<p class="tbk-btns"><button type="submit" class="primary">책장에 넣기</button><button type="button" data-tbk-cancel>취소</button></p><p class="tbk-prog" aria-live="polite"></p></form>';
   }
+  var importingBook=false;
   function addBook(f) {
-    if(!permittedBooks())return;
+    if(!permittedBooks()||importingBook)return;
     var files = Array.prototype.slice.call(f.elements.file.files || []); if (!files.length) return;
     var pdf = files.find(function (x) { return /pdf$/i.test(x.type) || /\.pdf$/i.test(x.name); }), imgs = files.filter(function (x) { return /^image\//.test(x.type); }).sort(function (a, b) { return a.name.localeCompare(b.name, 'ko', { numeric: true }); });
     var subject = f.elements.subject.value || '기타', title = (f.elements.title.value.trim() || (subject + ' 교과서')).slice(0, 40), id = uidb(), prog = f.querySelector('.tbk-prog');
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
-    prog.textContent = '넣는 중…';
+    if(!pdf&&!imgs.length){prog.textContent='PDF 또는 이미지 파일을 선택해 줘.';return}
+    if(imgs.length>20000){prog.textContent='사진 수가 너무 많아. 나누어 등록해 줘.';return}
+    importingBook=true;prog.textContent = '넣는 중…';
     var job;
-    if (pdf) job = putFile(id,pdf).then(function () { return pdfPages(pdf); }).then(function (n) { return { kind: 'pdf', pages: n }; });
+    if (pdf) job = pdfPages(pdf).then(function(n){if(!Number.isSafeInteger(n)||n<1||n>20000)throw Error('invalid pages');return putFile(id,pdf).then(function(){return {kind:'pdf',pages:n}})});
     else job = imgs.reduce(function (p, im, i) { return p.then(function () { return shrink(im).then(function (b) { prog.textContent = '사진 ' + (i + 1) + '/' + imgs.length; return putFile(id+'#'+i,b); }); }); }, Promise.resolve()).then(function () { return { kind: 'img', pages: imgs.length }; });
-    job.then(function (r) { var b = { id: id, subject: subject, title: title, kind: r.kind, pages: r.pages, created: Date.now(), last: Date.now(), page: 1, marks: [] }; return put('books', id, b).then(function () { adding = false; notice('책장에 넣었어. 눌러서 펼쳐 봐.'); return refresh(); }); })
-      .catch(function (x) { prog.textContent = '넣지 못했어: ' + (x && x.name === 'QuotaExceededError' ? '기기 저장 공간이 부족해.' : '파일을 확인해줘.'); });
+    job.then(function (r) { if(!permittedBooks())throw Error('role changed');var b = { id: id, subject: subject, title: title, kind: r.kind, pages: r.pages, created: Date.now(), last: Date.now(), page: 1, marks: [] }; return put('books', id, b).then(function () { adding = false; notice('책장에 넣었어. 눌러서 펼쳐 봐.'); return refresh(); }); })
+      .catch(function (x) { return removeBookRecords(id,pdf?0:imgs.length).then(function(){prog.textContent = '넣지 못했어: ' + (x && x.name === 'QuotaExceededError' ? '기기 저장 공간이 부족해.' : '파일을 확인해줘.')},function(){prog.textContent='등록 실패 · 불완전한 파일 정리도 실패했어. 저장 공간을 확인해 줘.'}); }).finally(function(){importingBook=false});
   }
   /* 사진은 긴 변 2000px로 줄여 저장(용량) */
   function shrink(file) {
@@ -312,7 +328,7 @@
     if (d.tbkCancel != null) { adding = false; render(); return; }
     if (d.tbkOpen) { openBook(d.tbkOpen); return; }
     if(d.tbkRetry!=null){inkWrites.flushAll().then(function(results){if(permittedBooks())notice(results.every(Boolean)?'대기 필기 저장 확인 완료':'아직 저장하지 못한 필기가 있어. 새로고침하지 말고 저장 공간을 확인해 줘.')});return;}
-    if (d.tbkDel) { if(!permittedBooks()||R||deletingBooks.has(d.tbkDel))return;var bk = books.find(function (x) { return x.id === d.tbkDel; }); if (!bk || !confirm('"' + bk.title + '"을 책장에서 뺄까? 쓴 내용도 함께 지워져.')) return; deletingBooks.add(bk.id);inkWrites.discardBook(bk.id).then(function(){var ks=[del('books',bk.id),del('files',bk.id)];for(var i=0;i<bk.pages;i++){ks.push(del('files',bk.id+'#'+i));ks.push(del('ink',bk.id+'#'+(i+1)))}return Promise.all(ks)}).catch(function(){if(permittedBooks())notice('책 삭제를 완료하지 못했어. 책장을 확인해 줘.')}).finally(function(){deletingBooks.delete(bk.id);refresh()});return; }
+    if (d.tbkDel) { if(!permittedBooks()||R||deletingBooks.has(d.tbkDel))return;var bk = books.find(function (x) { return x.id === d.tbkDel; }); if (!bk || !confirm('"' + bk.title + '"을 책장에서 뺄까? 쓴 내용도 함께 지워져.')) return; deletingBooks.add(bk.id);inkWrites.discardBook(bk.id).then(function(){return removeBookRecords(bk.id,bk.pages)}).catch(function(){if(permittedBooks())notice('책 삭제를 완료하지 못했어. 책장을 확인해 줘.')}).finally(function(){deletingBooks.delete(bk.id);refresh()});return; }
     if (!R) return;
     if (d.tbkStudyNote != null && R.box.contains(b)) {
       var ref=noteReference(R);

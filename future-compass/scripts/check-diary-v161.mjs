@@ -913,3 +913,12 @@ const concurrent={...disk,setItem(k,v){m.set(k,v);if(k==='b'&&v==='new-b')m.set(
 assert.ok(rejects(()=>fn(concurrent,[['a','new','old'],['b','new-b','old-b']]),'rollback'));assert.equal(m.get('a'),'other-tab');assert.equal(m.get('b'),'old-b');
 console.log('PASS: V254 partial write rollback and final restore integrity verification');
 }
+
+
+{
+const book=src('textbook.js'),keys=new Function(part(book,'  function bookRecordKeys(','  function removeBookRecords(')+';return bookRecordKeys;')();
+assert.deepEqual(keys('qa',2),[['books','qa'],['files','qa'],['files','qa#0'],['ink','qa#1'],['files','qa#1'],['ink','qa#2']]);assert.equal(keys('qa',0).length,2);assert.ok(rejects(()=>keys('qa#bad',1)));assert.ok(rejects(()=>keys('qa',-1)));assert.ok(rejects(()=>keys('qa',20001)));assert.match(book,/transaction\(\['books','files','ink'\],'readwrite'\)/);assert.match(book,/pdfPages\(pdf\)\.then/);assert.match(book,/removeBookRecords\(id,pdf\?0:imgs.length\)/);
+const f=new Function('addD',part(study,'  function examSprint(','  function examSprintInsights(')+';return examSprint;')(plus),day='2026-12-14',dates=[{id:'a',kind:'시험',date:'2026-12-13',title:'수학',done:true},{id:'b',kind:'시험',date:'2026-12-07',title:'영어'},{id:'c',kind:'시험',date:'2026-12-06'},{id:'d',kind:'시험',date:day},{id:'e',kind:'과제',date:'2026-12-13'}],raw=JSON.stringify(dates),v=f(day,dates,{},[],[],[]);
+assert.deepEqual(v.recent.map(x=>[x.id,x.done]),[['a',true],['b',false]]);assert.equal(v.rows.length,1);assert.equal(v.rows[0].id,'exam:d');assert.equal(JSON.stringify(dates),raw);assert.match(tablet,/날짜 경과 · 완료 미확인/);assert.match(study,/아직 남은 시험은 계속 우선해/);
+console.log('PASS: V255 book-scoped cleanup and V256 past registered exam transition');
+}

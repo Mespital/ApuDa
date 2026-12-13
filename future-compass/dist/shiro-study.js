@@ -532,7 +532,14 @@ window.SHIRO_STUDY = (function () {
       list.forEach(function(x){var subject=typeof x==='string'?subj(x):'';if(!subject||registered.has(d+'|'+subject))return;add('table:'+d+'|'+subject,d,subject,subject,'등록 시험 시간표',null,null)});
     });
     rows.sort(function(a,b){return a.date.localeCompare(b.date)||a.title.localeCompare(b.title,'ko')||a.id.localeCompare(b.id)});
-    return {day:day,rows:rows};
+    // V256: only registered past exams, distinguish marked completion from a passed date.
+    var recent=[],pastSeen=new Set();
+    (Array.isArray(dates)?dates:[]).forEach(function(x){
+      if(!x||x.kind!=='시험'||!x.id||pastSeen.has(x.id)||typeof x.date!=='string'||x.date<addD(day,-7)||x.date>=day||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Number.isFinite(Date.parse(x.date+'T12:00:00Z'))||new Date(x.date+'T12:00:00Z').toISOString().slice(0,10)!==x.date)return;
+      pastSeen.add(x.id);recent.push({id:String(x.id),date:x.date,subject:subj(x.subject),title:String(x.title||x.subject||'시험'),done:x.done===true});
+    });
+    recent.sort(function(a,b){return b.date.localeCompare(a.date)||a.id.localeCompare(b.id)});
+    return {day:day,rows:rows,recent:recent};
   }
   function examSprintInsights(){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
@@ -547,6 +554,7 @@ window.SHIRO_STUDY = (function () {
     var lines=['오늘부터 7일 이내 등록 시험 집중 복습'];
     v.rows.slice(0,5).forEach(function(x){lines.push(x.date+' · '+x.title+' · '+x.stage+'\n'+x.advice+'\n'+(x.quick?'여유가 있을 때 '+x.quick.minutes+'분 압축 복습: '+x.quick.steps.map(function(s){return s.minutes+'분 '+s.text}).join(' → ')+'\n':'')+(x.portion?'오늘 등록 분량 '+x.portion.from+'~'+x.portion.to+' '+x.portion.unit+(x.portion.done?' (완료 기록)':''):x.range?'등록 범위 남은 분량 '+x.range.remaining+' '+x.range.unit:'범위 미등록 또는 계산할 분량 없음')+'\n'+(x.reviews.length?'같은 과목 추천 복습: '+x.reviews.slice(0,3).map(function(r){return r.title}).join(', '):'같은 과목의 보완·예정 복습 기록 없음'))});
     if(!v.rows.length)lines.push('7일 이내 직접 등록된 미완료 시험 또는 시험 과목이 없어. 학교 시험 일정과 실제 시험 범위를 확인해서 등록해 줘.');
+    if(v.recent&&v.recent.length){lines.push('최근 7일 지난 등록 시험');v.recent.slice(0,5).forEach(function(x){lines.push(x.date+' · '+x.title+' · '+(x.done?'완료 기록':'날짜 경과 · 완료 미확인'))});lines.push('시험이 끝난 과목은 실제 시험지와 오답을 확인하고 기록해 줘. 아직 남은 시험은 계속 우선해.');}
     lines.push('등록 자료에 기반한 추천이야. 과목명이 정확히 같은 복습만 연결하며 실제 시험 범위 포함 여부는 직접 확인해 줘.');
     return {text:lines.join('\n\n'),links:['s_dates','s_review','s_today']};
   }

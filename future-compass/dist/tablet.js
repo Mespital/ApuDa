@@ -836,6 +836,7 @@
           (x.reviews.length>3?'<p class="desk-muted">같은 과목 '+x.reviews.length+'개 중 우선 3개 표시</p>':'')+'</section>';
       }).join('')+'</div>':'<p class="desk-muted">7일 이내 등록된 미완료 시험·시험 과목이 없어. 학교 일정과 실제 시험 범위를 확인해 줘.</p>')+
       (sprint.rows.length>7?'<p class="desk-muted">가까운 시험 7개 표시 · 전체 시험 '+sprint.rows.length+'개</p>':'')+
+      (Array.isArray(sprint.recent)&&sprint.recent.length?'<div class="desk-exam-preparation"><h3>시험 후 기록 확인 · 최근 7일</h3><ul class="desk-note-list">'+sprint.recent.slice(0,5).map(function(x){return '<li><div><b>'+esc(x.title)+'</b><small>'+esc(x.date)+' · '+(x.done?'완료 기록':'날짜 경과 · 완료 미확인')+'</small></div></li>'}).join('')+'</ul><p class="desk-muted">실제 시험지와 오답을 확인해 줘. 남은 시험이 있으면 계속 우선해.</p></div>':'')+
       '<div class="desk-ask-list"><button type="button" data-desk-go="dates">시험 일정·범위</button><button type="button" data-desk-ask="시험 직전 복습">흰둥이에게 확인</button></div><p class="desk-muted">과목명이 정확히 같은 복습만 연결해. 실제 시험 범위 포함 여부는 직접 확인해 줘. 학교 공지만으로 과목·범위를 추정하지 않아.</p></section>';
     }
     el.innerHTML=historyHtml+coachMarkup(coach)+subjectWorkspaceMarkup(subjectHome,day,bank,transfer,practiceHistory,historyStore,resources,unitData,repeatData)+personalCoachMarkup(personalCoach)+weeklyStrategyMarkup(weeklyStrategy)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
