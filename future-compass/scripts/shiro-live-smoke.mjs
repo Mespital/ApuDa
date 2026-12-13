@@ -230,6 +230,16 @@ try {
   const ok=r.ok&&s.includes('V166 — optional immersive diary')&&s.includes('tb-large-text')&&s.includes('tb-compact')&&s.includes('today-focused.tb-grid{columns:auto!important');
   row('diary-v166-view-style',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / responsive display styles '+ok);
 } catch(e){row('diary-v166-view-style','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/diary-backup.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function validateInk(')&&s.includes('function merge(before,imported)')&&s.includes("throw Error('changed')")&&s.includes("throw Error('rollback')");
+  row('diary-v167-backup-safety',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / validated non-destructive merge '+ok);
+} catch(e){row('diary-v167-backup-safety','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/study.html');const h=await r.text();const t=await get('/tablet.js');const s=await t.r.text();
+  const ok=r.ok&&t.r.ok&&h.includes('src="diary-backup.js"')&&s.includes('data-diary-backup-open');
+  row('diary-v167-backup-entry',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / backup entry '+ok);
+} catch(e){row('diary-v167-backup-entry','fail',e.name+': '+e.message);}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
