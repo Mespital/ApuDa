@@ -552,3 +552,13 @@ const nav=new Function(part(tablet,'  var deskSections=','  function clearWorksp
 assert.equal(v.items.length,8);assert.equal(v.active,'repeat-recall');assert.equal(nav.workspaceFor('long-growth'),'record');assert.equal(nav.workspaceFor('resources'),'library');assert.equal(nav.workspaceFor('personal-coach'),'plan');assert.equal(new Set(v.groups.flatMap(x=>x.items.map(y=>y[0]))).size,25);assert.match(tablet,/restoreBankDisclosures\(el,oldDisclosures\)/);assert.match(src('tablet.css'),/repeat\(4,minmax\(0,1fr\)\)/);
 console.log('PASS: V199 25-section navigation, same-card disclosure restoration, subject isolation and responsive journal');
 }
+
+{
+assert.match(tablet,/bankDisclosureState\(el\)\|\|bankMemory/);
+assert.match(tablet,/ev.preventDefault\(\);details.open=!details.open;bankMemory=bankDisclosureState\(host\)/);
+assert.match(tablet,/if\(!allowed\(\)\)\{bankMemory=null/);
+assert.match(tablet,/bankMemory=null;subjectWorkspace=ev.target.value/);
+assert.match(tablet,/pin-who',function\(\)\{bankMemory=null/);
+assert.match(tablet,/pagehide',function\(\)\{bankMemory=null/);
+console.log('PASS: V200 full-render disclosure retention and private memory cleanup');
+}

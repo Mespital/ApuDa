@@ -375,6 +375,7 @@
     var old=new Map(),next=new Map();before.cards.forEach(function(x){var a=old.get(x.key)||[];a.push(x);old.set(x.key,a)});after.cards.forEach(function(x){next.set(x.key,(next.get(x.key)||0)+1)});
     var indices=[];after.cards.forEach(function(x,i){var a=old.get(x.key);if(a&&a.length===1&&a[0].open&&next.get(x.key)===1)indices.push(i)});return indices;
   }
+  var bankMemory=null; // session memory only; never persisted or shared
   function bankDisclosureState(host){
     var bank=host&&host.querySelector('.desk-staged-bank');if(!bank)return null;
     return {subject:bank.dataset.bankSubject,stage:bank.dataset.bankStage,cards:Array.from(bank.querySelectorAll('.desk-bank-cards details')).map(function(d){return {key:d.innerHTML,open:d.open}})};
@@ -692,7 +693,7 @@
     var data=JSON.stringify([repeatData,unitData,longGrowth,resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&notebookKeys.get(el)===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
-    var oldDisclosures=bankDisclosureState(el);
+    var oldDisclosures=bankDisclosureState(el)||bankMemory;
     notebookKeys.set(el,data);
     var goals=week.goals.map(function(r){return '<li><span aria-label="'+(r.st==='done'?'완료':'미완료')+'">'+(r.st==='done'?'✓':'○')+'</span> '+esc(r.title)+'</li>'}).join('');
     var historyHtml='';
@@ -780,6 +781,7 @@
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+subjectGrowthMarkup(subjectGrowth)+longitudinalMarkup(longGrowth)+report;
     restoreBankDisclosures(el,oldDisclosures);
+    bankMemory=bankDisclosureState(el);
   }
 
 
@@ -928,7 +930,7 @@
     }else if(modeButton)modeButton.hidden=true;
     updateViewControls(bar,active);
     var old=document.querySelector('.desk-overview');
-    if(!allowed()){requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();var library=document.querySelector('.desk-library');if(library)library.remove();var sections=document.querySelector('.desk-section-nav');if(sections)sections.remove();closePractice(false);clearWorkspace();subjectWorkspace='';monthOpen=false;questionStage='concept';longDays=30;subjectFilter='';noteQuery='';studyPeriod='최근7일';favoritesOnly=false;noteLimit=12;clearTimeout(searchTimer);return;}
+    if(!allowed()){bankMemory=null;requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();var library=document.querySelector('.desk-library');if(library)library.remove();var sections=document.querySelector('.desk-section-nav');if(sections)sections.remove();closePractice(false);clearWorkspace();subjectWorkspace='';monthOpen=false;questionStage='concept';longDays=30;subjectFilter='';noteQuery='';studyPeriod='최근7일';favoritesOnly=false;noteLimit=12;clearTimeout(searchTimer);return;}
     var content=document.getElementById('content'),layout=content&&content.querySelector('.tf-layout');
     if(!layout)return;
     var model=null;try{if(window.FC_TODAY_FOCUS)model=FC_TODAY_FOCUS.model({parent:false})}catch(e){}
@@ -970,6 +972,9 @@
     tick();status();
   }
   document.addEventListener('click',function(ev){
+    // Capture the user's disclosure choice synchronously, before any full app redraw.
+    var summary=ev.target.closest&&ev.target.closest('.desk-bank-cards details > summary');
+    if(summary&&allowed()){var details=summary.parentElement,host=summary.closest('.desk-notebook');if(host&&details){ev.preventDefault();details.open=!details.open;bankMemory=bankDisclosureState(host)}return}
     var b=ev.target.closest&&ev.target.closest('.desk-overview button,.desk-notebook button,.desk-library button,.desk-section-nav button');if(!b||!allowed())return;
     if(b.dataset.deskWorkspace&&workspaceGroups.some(function(g){return g[0]===b.dataset.deskWorkspace})){
       workspace=b.dataset.deskWorkspace;workspaceTarget='';var content=document.getElementById('content');sectionNav(content);
@@ -984,7 +989,7 @@
       if(entry&&confirm('이 기기의 선택한 연습 기록만 삭제할까?')){try{localStorage.removeItem(practicePrefix+entry.id);sync()}catch(e){b.textContent='삭제 실패 · 다시 시도'}}return;
     }
     if(b.dataset.deskBankStage&&['concept','basic','application','practice'].includes(b.dataset.deskBankStage)){
-      questionStage=b.dataset.deskBankStage;sync();var selected=document.querySelector('[data-desk-bank-stage][aria-pressed="true"]');if(selected)selected.focus({preventScroll:true});return;
+      if(questionStage!==b.dataset.deskBankStage)bankMemory=null;questionStage=b.dataset.deskBankStage;sync();var selected=document.querySelector('[data-desk-bank-stage][aria-pressed="true"]');if(selected)selected.focus({preventScroll:true});return;
     }
     if(b.hasAttribute('data-desk-subject-notes')){
       var name=b.dataset.deskSubjectNotes,notes=window.FC_NOTES&&FC_NOTES.diaryIndex?FC_NOTES.diaryIndex():[];
@@ -1011,7 +1016,7 @@
     if(b.hasAttribute('data-desk-shiro')){var launch=document.querySelector('.shiro-launch'),panel=document.querySelector('.shiro-panel');if(launch&&(!panel||panel.hidden))launch.click();else if(panel){var input=panel.querySelector('input');if(input)input.focus({preventScroll:true})}return}
     if(b.hasAttribute('data-desk-wake')){if(wake||pending){requested=false;stopWake();status()}else{requested=true;grab()}}
   });
-  document.addEventListener('change',function(ev){if(!allowed())return;if(ev.target.matches('[data-desk-subject-home-select]')){subjectWorkspace=ev.target.value;questionStage='concept';sync();var field=document.querySelector('[data-desk-subject-home-select]');if(field)field.focus({preventScroll:true});return}if(ev.target.matches('[data-desk-subject]')){subjectFilter=ev.target.value;noteLimit=12;sync()}});
+  document.addEventListener('change',function(ev){if(!allowed())return;if(ev.target.matches('[data-desk-subject-home-select]')){bankMemory=null;subjectWorkspace=ev.target.value;questionStage='concept';sync();var field=document.querySelector('[data-desk-subject-home-select]');if(field)field.focus({preventScroll:true});return}if(ev.target.matches('[data-desk-subject]')){subjectFilter=ev.target.value;noteLimit=12;sync()}});
   document.addEventListener('input',function(ev){if(allowed()&&ev.target.matches('[data-desk-note-query]')){noteQuery=ev.target.value;noteLimit=12;clearTimeout(searchTimer);searchTimer=setTimeout(function(){if(allowed())sync()},250)}});
   function captureDraft(){
     var form=document.querySelector('.desk-journal form[data-pl-close]');
@@ -1020,7 +1025,7 @@
   document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form'))captureDraft()});
   document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal [data-pl-good],.desk-journal [data-pl-a1]'))captureDraft()});
   document.addEventListener('submit',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form[data-pl-close]'))reflectionDraft=null;},true);
-  window.addEventListener('pin-who',function(){closePractice(false);reflectionDraft=null;selectedDate='';subjectWorkspace='';questionStage='concept';immersive=false;clearWorkspace();closeView(false);applyView(enabled())});
+  window.addEventListener('pin-who',function(){bankMemory=null;closePractice(false);reflectionDraft=null;selectedDate='';subjectWorkspace='';questionStage='concept';immersive=false;clearWorkspace();closeView(false);applyView(enabled())});
   var scheduled=false;
   function queue(){if(scheduled||document.hidden)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;if(!document.hidden)sync()})}
   var content=document.getElementById('content');
@@ -1031,7 +1036,7 @@
   ['resize','hashchange','pin-unlocked','pin-who','fc-schedule-updated','fc-diary-backup-restored','fc-books-index','fc-ink-index'].forEach(function(n){window.addEventListener(n,queue)});
   if(window.MutationObserver)new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',function(){if(document.hidden)stopWake();else {queue();grab()}});
-  window.addEventListener('pagehide',function(){requested=false;stopWake()});
+  window.addEventListener('pagehide',function(){bankMemory=null;requested=false;stopWake()});
   if(window.FC_CAL){if(typeof FC_CAL.onUpdate==='function')FC_CAL.onUpdate(function(){invalidateExam();queue()});else if(FC_CAL.ready)FC_CAL.ready.then(function(){invalidateExam();queue()}).catch(function(){})}
   window.addEventListener('fc-schedule-updated',invalidateExam);
   window.addEventListener('online',function(){invalidateExam();queue()});
