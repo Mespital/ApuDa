@@ -323,3 +323,16 @@ assert.equal(p.recall.a[0].cause,'calculation');
 assert.match(tablet,/causeSummary\(concepts\)/);assert.match(tablet,/causeAdvice\(x\)/);
 console.log('PASS: V177 optional causes, taxonomy, advice, legacy records, invalid causes and resolved items');
 }
+
+{
+const fn=new Function('addD',part(study,'  function subjectGrowth(','  function subjectGrowthInsights(')+';return subjectGrowth;')(plus);
+const tasks=[{id:'a',date:'2026-12-13',subject:'수학',done:true},{id:'b',date:'2026-12-10',subject:'수학',done:false},{id:'b',date:'2026-12-10',subject:'수학',done:false},{id:'c',date:'2026-12-05',subject:'수학',done:true},{id:'d',date:'2026-12-13',subject:'영어',done:false}];
+const reviews=[{id:'r',subject:'수학'},{id:'r',subject:'수학'},{id:'e',subject:'영어'}];
+const p={pri:{d:{st:'no'}},focus:[{date:'2026-12-13',subject:'수학',min:25},{date:'2026-12-06',subject:'수학',min:10},{date:'2026-12-07',subject:'영어',min:15},{date:'2026-12-14',subject:'수학',min:99},{date:'2026-12-13',subject:'수학',min:-1}],recall:{r:[{d:'2026-12-08',r:'bad'},{d:'2026-12-13',r:'good'}],e:[{d:'2026-12-13',r:'meh',cause:'confusion'}]}};
+const concepts={items:[{id:'e',subject:'영어',cause:'confusion'}]},before=JSON.stringify([tasks,reviews,p,concepts]);
+const v=fn('2026-12-13',tasks,reviews,p,concepts),m=v.rows.find(x=>x.subject==='수학'),e=v.rows.find(x=>x.subject==='영어');
+assert.equal(v.start,'2026-12-07');assert.equal(v.previousEnd,'2026-12-06');assert.equal(m.current.minutes,25);assert.equal(m.minuteDelta,15);assert.equal(m.current.tasks,2);assert.equal(m.current.completion,50);assert.equal(m.previous.completion,100);assert.equal(m.current.ratings.bad,1);assert.equal(m.current.improved,1);assert.equal(e.current.tasks,0);assert.equal(e.current.completion,null);assert.equal(e.minuteDelta,null);assert.equal(e.needs30,1);assert.equal(e.causes.confusion,1);assert.equal(JSON.stringify([tasks,reviews,p,concepts]),before);
+assert.equal(fn('2026-12-13',[],[],{},null).rows.length,0);
+assert.match(tablet,/subjectGrowthMarkup\(subjectGrowth\)/);assert.match(study,/subjectGrowthInsights: subjectGrowthInsights/);
+console.log('PASS: V178 equal windows, recorded minutes, missing evidence, task deduplication, rating recovery and read-only subject analysis');
+}
