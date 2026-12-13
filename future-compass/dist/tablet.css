@@ -591,3 +591,21 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 .desk-week-allocation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .desk-week-allocation div{border:1px solid var(--desk-line);border-radius:8px;padding:10px;overflow-wrap:anywhere}
 @media(max-width:1000px){.desk-week-allocation{grid-template-columns:minmax(0,1fr)}}
+
+/* V181: grouped iPad workspaces; narrow layouts retain the existing basic mode. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-section-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0 12px;scroll-margin-top:100px}
+ html.tb.tb-desk body.app .desk-workspace-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ html.tb.tb-desk body.app .desk-workspace-links{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+ html.tb.tb-desk body.app .desk-workspace-groups button{min-width:0;white-space:normal;padding:7px 5px}
+ html.tb.tb-desk body.app .desk-workspace-groups button[aria-pressed=true],html.tb.tb-desk body.app .desk-workspace-links button[aria-current=location]{background:var(--desk-mark);color:var(--desk-ink);border-color:var(--desk-green);font-weight:750}
+ html.tb.tb-desk body.app #content [data-desk-section]{scroll-margin-top:110px}
+ html.tb.tb-desk body.app .desk-workspace-return{position:fixed;z-index:40;right:calc(96px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:8px 12px;border:1px solid var(--desk-line);border-radius:9px;background:var(--desk-paper);color:var(--desk-ink);font:650 14px/1.4 system-ui;box-shadow:0 2px 12px #0002}
+ html.tb.tb-desk body.app .desk-workspace-return[hidden],html.pin-locked .desk-workspace-return,body:has(dialog[open],.rc-wrap,.fm:not([hidden]),.pf-dlg) .desk-workspace-return{display:none!important}
+ html.tb.tb-desk body.app .desk-workspace-return:focus-visible{outline:2px solid var(--desk-green);outline-offset:2px}
+}
+@media(min-width:768px) and (max-width:959px){
+ html.tb.tb-desk body.app .desk-workspace-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ html.tb.tb-desk body.app .desk-workspace-links button{min-width:0;white-space:normal;padding-inline:4px}
+}
+@media(max-width:767px){.desk-workspace-return{display:none!important}}

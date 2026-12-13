@@ -359,3 +359,15 @@ assert.ok(lists.core.every(k=>lists.assets.includes(k)));
 assert.match(tablet,/snapshot\?snapshot\.current:SHIRO_STUDY\.learningInsights\(\)/);assert.match(study,/dashboardInsights: dashboardInsights/);
 console.log('PASS: V180 shared dashboard evidence parity, non-mutating state, real future navigation and offline core completeness');
 }
+
+{
+const nav=new Function(part(tablet,'  var deskSections=','  function clearWorkspace(')+';return {deskSections,workspaceModel,workspaceFor};')();
+const available=nav.deskSections,all=nav.workspaceModel(available,'plan','coach');
+assert.equal(all.groups.length,4);assert.equal(all.items.length,5);assert.equal(all.active,'coach');
+const keys=all.groups.flatMap(g=>g.items.map(x=>x[0]));assert.equal(keys.length,15);assert.equal(new Set(keys).size,15);
+assert.equal(nav.workspaceFor('quiz'),'practice');assert.equal(nav.workspaceFor('notes'),'library');assert.equal(nav.workspaceFor('growth'),'record');assert.equal(nav.workspaceFor('invalid'),'');
+assert.equal(nav.workspaceModel(available,'invalid','invalid').selected,'plan');assert.equal(nav.workspaceModel(available.filter(x=>x[0]==='notes'),'plan','coach').selected,'library');assert.equal(nav.workspaceModel([],null,null).selected,'');
+assert.equal(nav.workspaceModel(available,'practice','coach').active,'');assert.equal(nav.workspaceModel(available,'library','notes').active,'notes');
+assert.match(tablet,/clearWorkspace\(\);monthOpen=false/);assert.match(tablet,/data-desk-ink-shortcut/);
+console.log('PASS: V181 grouped workspace completeness, available-target filtering, active state and role cleanup');
+}
