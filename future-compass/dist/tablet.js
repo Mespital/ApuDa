@@ -431,7 +431,10 @@
   }
 
   function sync(){
-    var active=enabled();if(root.classList.contains('tb-desk')!==active)root.classList.toggle('tb-desk',active);applyView(active);
+    var active=enabled();if(root.classList.contains('tb-desk')!==active)root.classList.toggle('tb-desk',active);
+    // Do not trap the user on another tab with its navigation hidden.
+    if(!allowed()&&immersive){immersive=false;closeView(false)}
+    applyView(active);
     var bar=document.querySelector('body.app .appbar');
     if(bar&&tablet.matches){
       if(!modeButton||!modeButton.isConnected){
