@@ -23,7 +23,9 @@ const faqs=[
 {keys:['설명과근거','감수','규칙','출처','운영','추천이유'],text:'📖 자세한 추천 방식·참고 자료·검토 기준은 설명과 근거에서 볼 수 있어. 질문이나 개선 제안은 의견 보내기로 알려줘!',links:['research']},
 {keys:['응원','힘들','실패','못하','모르겠','불안'],text:'💌 아직 모르는 건 앞으로 발견할 게 있다는 뜻이야. 오늘은 10분만 해봐도 좋아. 네 속도로 하나씩 경험해보자, 승준아!',links:['quiz','plan']}
 ];
-function answer(text){if(S&&S.dynamic){try{const dy=S.dynamic(text);if(dy)return Object.assign({dyn:true},dy)}catch{}}const n=text.toLowerCase().replace(/\s/g,''),list=S?S.faqs:faqs;let best=null,score=0;list.forEach((f,ix)=>{let sc=0;f.keys.forEach(k=>{if(n.includes(k.toLowerCase().replace(/\s/g,'')))sc+=k.length});if(ix===0&&sc)sc=Math.min(sc,1.5);if(sc>score){score=sc;best=f}});if(best)return Object.assign({},best,{weak:score<3});return (S?{weak:true,text:'🐶 그건 아직 준비한 안내에 없어. 아래 버튼을 누르거나 "시간표", "할 일", "기록"처럼 짧게 물어봐. 개선사항 보내기로 남겨줘도 돼!',links:['s_today','s_set']}:0)||{text:'🐶 그 질문은 내가 준비한 사용법 안내에서 찾지 못했어. 아래 메뉴를 골라보거나, 질문·개선사항 보내기로 운영자에게 남겨줘. 원하는 기능은 “직업 비교”, “뉴스”, “저장”처럼 말해줘!',links:['quiz','explore','news']}}
+// V219: only fixed, non-private question strings may use diary shortcuts.
+function diaryQuestion(q){return ['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일','복습 추천','최근 7일 공부시간','취약 개념','시험 직전 복습','오답 원인','과목별 성장 분석','주간 학습 전략','개인 맞춤 학습 코치','시험 연습 결과 분석','과목별 학습시간 배분','겨울방학 학습계획'].includes(q)}
+function answer(text){if(S&&S.dynamic){try{const dy=S.dynamic(text);if(dy)return Object.assign({dyn:true},dy)}catch{}if(diaryQuestion(text))return {dyn:true,localOnly:true,text:'공부방 기록을 확인하지 못했어. 잠금 해제 후 해당 메뉴에서 확인해 줘.',links:[]}}const n=text.toLowerCase().replace(/\s/g,''),list=S?S.faqs:faqs;let best=null,score=0;list.forEach((f,ix)=>{let sc=0;f.keys.forEach(k=>{if(n.includes(k.toLowerCase().replace(/\s/g,'')))sc+=k.length});if(ix===0&&sc)sc=Math.min(sc,1.5);if(sc>score){score=sc;best=f}});if(best)return Object.assign({},best,{weak:score<3});return (S?{weak:true,text:'🐶 그건 아직 준비한 안내에 없어. 아래 버튼을 누르거나 "시간표", "할 일", "기록"처럼 짧게 물어봐. 개선사항 보내기로 남겨줘도 돼!',links:['s_today','s_set']}:0)||{text:'🐶 그 질문은 내가 준비한 사용법 안내에서 찾지 못했어. 아래 메뉴를 골라보거나, 질문·개선사항 보내기로 운영자에게 남겨줘. 원하는 기능은 “직업 비교”, “뉴스”, “저장”처럼 말해줘!',links:['quiz','explore','news']}}
 function route(){const match=location.hash.match(/^#shiro-(future|life|career|plan|news|research|install)$/);if(match){if(match[1]==='install'){document.querySelector('[data-install]')?.click();return}const b=document.querySelector('[data-page="'+match[1]+'"]');if(b)b.click()}}
 window.addEventListener('hashchange',route);route();
 const css=document.createElement('link');css.rel='stylesheet';css.href='shiro-help.css';document.head.append(css);
@@ -121,12 +123,12 @@ function chatGPTLinks(b,text){addStudyActions(b,text)}
 function ask(text,fromQuick=false){
   beginChat();
   feedback.hidden=true;compose.hidden=false;
-  add(text,true);
+  const userBubble=add(text,true);
   if(/개선사항|건의|오류|버그|이메일|운영자|문의/.test(text)&&!/엄마|아빠|부탁/.test(text)){showFeedback();return}
   const result=answer(text),AI=window.SHIRO_AI;
   const act=fromQuick&&S&&S.actions&&S.actions[text];
   if(act){add(result.text.split('\n')[0]);setTimeout(()=>{close(false);try{act()}catch(e){}},500);return}
-  if(result.dyn){const bubble=add(result.text,false,result.links||[]);if(result.localOnly){bubble.dataset.localCoach='true';return}if(AI&&AI.study&&AI.study(text))addStudyActions(bubble,text);return}
+  if(result.dyn){const bubble=add(result.text,false,result.links||[]);if(result.localOnly){bubble.dataset.localCoach='true';userBubble.dataset.localCoach='true';return}if(AI&&AI.study&&AI.study(text))addStudyActions(bubble,text);return}
   if(/^(안녕|안녕하세요|하이|ㅎㅇ)[!?.~\s]*$/.test(text)){add('안녕! 궁금한 것을 짧게 물어봐. 어려운 문제는 ChatGPT로 이어서 풀 수 있어.');return}
   if(/^(고마워|감사해|감사합니다)[!?.~\s]*$/.test(text)){add('천만에! 더 궁금한 것도 물어봐.');return}
   const kb=AI&&AI.kb&&AI.kb(text);
@@ -186,12 +188,12 @@ window.addEventListener('fc-desk-ask',e=>{
   if(document.documentElement.classList.contains('pin-locked')||
      (window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return;
   const q=e.detail&&e.detail.question;
-  if(!['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일'].includes(q)&&!['복습 추천','최근 7일 공부시간','취약 개념','시험 직전 복습','오답 원인','과목별 성장 분석','주간 학습 전략','개인 맞춤 학습 코치','시험 연습 결과 분석'].includes(q))return;
+  if(!diaryQuestion(q))return;
   if(panel.hidden)open();
   ask(q);
 });
 // Remove local private coach output on role transition or PIN lock.
-function clearLocalCoach(){messages.querySelectorAll('[data-local-coach]').forEach(b=>b.remove());}
+function clearLocalCoach(){messages.querySelectorAll('[data-local-coach]').forEach(b=>b.remove());recentTalk.length=0;}
 window.addEventListener('pin-who',clearLocalCoach);
 if(window.MutationObserver)new MutationObserver(()=>{if(document.documentElement.classList.contains('pin-locked'))clearLocalCoach()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 launch.onclick=()=>panel.hidden?open():close();panel.querySelector('.shiro-head button').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});compose.onsubmit=e=>{e.preventDefault();const input=compose.querySelector('input'),text=input.value.trim();if(text){input.value='';if(shiroTouchLayout()){input.blur();probeViewport()}ask(text)}};

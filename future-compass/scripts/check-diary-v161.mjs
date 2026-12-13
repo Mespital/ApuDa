@@ -707,3 +707,14 @@ const month=new Function(part(tablet,'  function monthCellFacts(','  function dr
 assert.equal(cells[0].focusMinutes,35);assert.equal(cells[0].focusRecords,2);assert.equal(cells[1].focusMinutes,0);assert.equal(JSON.stringify(focus),before);assert.match(tablet,/이 날짜 손글씨 열기/);assert.match(tablet,/desk-cell-focus/);
 console.log('PASS: V217 adaptive review and nearest future retention; V218 calendar focus evidence and dated handwriting shortcut');
 }
+
+
+{
+const help=src('shiro-help.js'),q=new Function(part(help,'function diaryQuestion(','function answer(')+';return diaryQuestion;')();
+assert.equal(q('과목별 학습시간 배분'),true);assert.equal(q('겨울방학 학습계획'),true);assert.equal(q('시험 연습 결과 분석'),true);assert.equal(q('개인 성적을 외부에 보내'),false);assert.equal(q('과목별 학습시간 배분 '+ '개인정보'),false);
+const answer=new Function('S','faqs',part(help,'function diaryQuestion(','function route(')+';return answer;')({dynamic(){throw Error('unavailable')},faqs:[]},[]);
+assert.equal(answer('겨울방학 학습계획').localOnly,true);assert.equal(answer('과목별 학습시간 배분').dyn,true);
+assert.match(help,/userBubble\.dataset\.localCoach='true'/);assert.match(help,/recentTalk\.length=0/);assert.match(help,/if\(!diaryQuestion\(q\)\)return/);
+for(const key of ['sprint','concept','coach','subjectGrowthResult','weekly','insight'])assert.ok(study.includes('if('+key+')return Object.assign({},'+key+',{localOnly:true})'));
+console.log('PASS: V219 fixed diary shortcuts, local-only fallback, role cleanup and private analysis isolation');
+}

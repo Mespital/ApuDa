@@ -644,12 +644,12 @@ window.SHIRO_STUDY = (function () {
     var winter=winterAnswer(text);if(winter)return winter;
     var allocation=allocationAnswer(text);if(allocation)return allocation;
     var personal=personalCoachAnswer(text);if(personal)return personal;
-    var sprint=examSprintAnswer(text);if(sprint)return sprint;
-    var concept=conceptAnswer(text);if(concept)return concept;
-    var coach=coachAnswer(text);if(coach)return coach;
-    var subjectGrowthResult=subjectGrowthAnswer(text);if(subjectGrowthResult)return subjectGrowthResult;
-    var weekly=weeklyStrategyAnswer(text);if(weekly)return weekly;
-    var insight=learningAnswer(n0);if(insight)return insight;
+    var sprint=examSprintAnswer(text);if(sprint)return Object.assign({},sprint,{localOnly:true});
+    var concept=conceptAnswer(text);if(concept)return Object.assign({},concept,{localOnly:true});
+    var coach=coachAnswer(text);if(coach)return Object.assign({},coach,{localOnly:true});
+    var subjectGrowthResult=subjectGrowthAnswer(text);if(subjectGrowthResult)return Object.assign({},subjectGrowthResult,{localOnly:true});
+    var weekly=weeklyStrategyAnswer(text);if(weekly)return Object.assign({},weekly,{localOnly:true});
+    var insight=learningAnswer(n0);if(insight)return Object.assign({},insight,{localOnly:true});
     if (/급식|점심|중식|밥뭐/.test(n0) && !/뜻|의미|개념/.test(n0)) {
       var lunch=window.SHIRO_AI&&typeof window.SHIRO_AI.kb==='function' ? window.SHIRO_AI.kb(text):null;
       return {text:lunch||'급식 자료를 불러오는 중이거나 해당 날짜 급식표가 아직 수집되지 않았어.\n잠시 뒤 다시 확인하거나 학교 급식표에서 확인해 줘.',links:['s_today']};
