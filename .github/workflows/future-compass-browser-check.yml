@@ -74,12 +74,36 @@ jobs:
             f=await fixture(web,{width:1024,height:1366},true);const p=f.page;
             await check('WebKit 1024x1366 diary opens and sample data renders',async()=>{await visible(p,'.desk-overview');await visible(p,'.desk-growth');assert.match(await p.locator('#content').innerText(),/QA 수학 연습/);await narrow(p)});
             await check('Today and overdue review queue agree',async()=>{await visible(p,'.desk-review-queue [data-rc-open="qa-review"]');assert.equal(await p.locator('.desk-review-queue [data-rc-open="qa-review"]').count(),1)});
-            await check('Month opens and date selection changes notebook',async()=>{await click(p,'[data-desk-month-toggle]');await visible(p,'.desk-month-grid');await click(p,'.desk-month-grid [data-desk-date="'+prev+'"]');await visible(p,'.desk-day-page');await click(p,'.desk-week-strip [data-desk-date="'+day+'"]')});
+            await check('Month opens and date selection changes notebook',async()=>{await click(p,'[data-desk-month-toggle]');await visible(p,'.desk-month-grid');await click(p,'.desk-month-grid [data-desk-date="'+prev+'"]');await visible(p,'.desk-day-page');await click(p,'.desk-day-page [data-desk-date="'+day+'"]')});
             await check('Period selector updates report range',async()=>{await click(p,'[data-desk-period="이번달"]');assert.equal(await p.locator('[data-desk-period="이번달"]').getAttribute('aria-pressed'),'true')});
             await check('Immersive mode enters and exits through controls',async()=>{await click(p,'.desk-view-toggle');await click(p,'[data-desk-immersive]');assert.ok(await p.locator('html').evaluate(e=>e.classList.contains('tb-immersive')));await narrow(p);await click(p,'.desk-view-toggle');await click(p,'[data-desk-immersive]');assert.equal(await p.locator('html').evaluate(e=>e.classList.contains('tb-immersive')),false)});
             await check('Recall reveals answer and saves rating locally',async()=>{await click(p,'.desk-review-queue [data-rc-open="qa-review"]');await visible(p,'.rc-sheet');await click(p,'[data-rc-show]');await click(p,'[data-rc-rate="meh"]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('fc_planner_v1')).recall?.['qa-review']?.some(x=>x.r==='meh'));await p.locator('.rc-sheet').waitFor({state:'hidden'})});
             await check('Handwriting title persists and page reopens',async()=>{await click(p,'[data-diary-ink]');await visible(p,'.diary-ink-dialog');await p.locator('[data-ink-title]').fill('QA 필기');await p.waitForFunction(()=>Object.values(JSON.parse(localStorage.getItem('fc_diary_ink_v1')||'{}')).some(x=>x.title==='QA 필기'));await click(p,'[data-ink-close]');await click(p,'[data-diary-ink]');assert.equal(await p.locator('[data-ink-title]').inputValue(),'QA 필기');await click(p,'[data-ink-close]')});
-            await check('Backup rejects invalid file and preserves ink',async()=>{const before=await p.evaluate(()=>localStorage.getItem('fc_diary_ink_v1'));await click(p,'[data-diary-backup-open]');await visible(p,'.diary-local-backup');await p.locator('[data-diary-backup-file]').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});await p.waitForFunction(()=>document.querySelector('[data-diary-backup-status]')?.textContent.includes('확인'));assert.ok(await p.locator('[data-diary-backup-confirm]').isDisabled());assert.equal(await p.evaluate(()=>localStorage.getItem('fc_diary_ink_v1')),before);await click(p,'[data-diary-backup-close]')});
+            await check('Canvas mouse stroke, undo and redo persist',async()=>{
+              await click(p,'[data-diary-ink]');await visible(p,'.diary-ink-dialog canvas');
+              const canvas=p.locator('.diary-ink-dialog canvas');await canvas.scrollIntoViewIfNeeded();
+              const box=await canvas.boundingBox();assert.ok(box);
+              const x=box.x+Math.min(35,box.width/4),y=Math.max(10,box.y+20);
+              assert.ok(y<Math.min(box.y+box.height,await p.evaluate(()=>innerHeight)));
+              await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+30,y+15,{steps:5});await p.mouse.up();
+              await p.waitForFunction(()=>Object.values(JSON.parse(localStorage.getItem('fc_diary_ink_v1')||'{}')).some(x=>x.strokes.length>0));
+              await click(p,'[data-ink-undo]');await p.waitForFunction(()=>Object.values(JSON.parse(localStorage.getItem('fc_diary_ink_v1')||'{}')).every(x=>x.strokes.length===0));
+              await click(p,'[data-ink-redo]');await p.waitForFunction(()=>Object.values(JSON.parse(localStorage.getItem('fc_diary_ink_v1')||'{}')).some(x=>x.strokes.length>0));
+              await click(p,'[data-ink-close]');
+            });
+            await check('Backup rejects invalid file and preserves ink',async()=>{const before=await p.evaluate(()=>localStorage.getItem('fc_diary_ink_v1'));await click(p,'[data-diary-backup-open]');await visible(p,'.diary-local-backup');await p.locator('[data-diary-backup-file]').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});await p.waitForFunction(()=>document.querySelector('[data-diary-backup-status]')?.textContent.includes('파일 형식'));assert.ok(await p.locator('[data-diary-backup-confirm]').isDisabled());assert.equal(await p.evaluate(()=>localStorage.getItem('fc_diary_ink_v1')),before);await click(p,'[data-diary-backup-close]')});
+            await check('Backup preview merges only a new synthetic page',async()=>{
+              await click(p,'[data-diary-backup-open]');
+              const before=await p.evaluate(()=>JSON.parse(localStorage.getItem('fc_diary_ink_v1')||'{}'));
+              const pageKey=prev+'|영어',imported={app:'future-compass-diary-local',version:1,createdAt:new Date().toISOString(),ink:{[pageKey]:{date:prev,subject:'영어',title:'QA 복원',strokes:[{color:'#292929',width:4,points:[[10,10],[20,20]]}]}},favorites:['qa-note']};
+              await p.locator('[data-diary-backup-file]').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(imported))});
+              await p.waitForFunction(()=>!document.querySelector('[data-diary-backup-confirm]')?.disabled);
+              await click(p,'[data-diary-backup-confirm]');
+              await p.waitForFunction(k=>JSON.parse(localStorage.getItem('fc_diary_ink_v1')||'{}')[k]?.title==='QA 복원',pageKey);
+              const after=await p.evaluate(()=>JSON.parse(localStorage.getItem('fc_diary_ink_v1')));
+              for(const k of Object.keys(before))assert.deepEqual(after[k],before[k]);
+              await click(p,'[data-diary-backup-close]');
+            });
             await check('Landscape 1366x1024 and split width 820 remain usable',async()=>{for(const viewport of [{width:1366,height:1024},{width:820,height:1180}]){await p.setViewportSize(viewport);await visible(p,'.desk-overview');await narrow(p)}});
             await check('Parent switch removes private diary sections',async()=>{await p.evaluate(()=>PinGate.switchWho());await click(p,'[data-role="parent"]');await p.waitForFunction(()=>PinGate.who()==='parent'&&!document.documentElement.classList.contains('pin-locked'));await p.locator('.desk-overview').waitFor({state:'detached'});assert.equal(await p.locator('.desk-library').count(),0)});
             console.log('WebKit uncaught errors count '+f.errors.length);
