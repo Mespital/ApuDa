@@ -1,0 +1,81 @@
+name: ApuDa weekly SEO health
+
+# Read-only weekly check. No deployment, no secrets, no patient data.
+# Opens (or updates) one GitHub issue when a check fails. Never edits the site.
+on:
+  schedule:
+    - cron: '0 18 * * 0'   # Monday 03:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Static SEO and FAQ safety
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node public-site/scripts/check-seo.mjs
+      - run: node public-site/scripts/check-faq-medical-safety.mjs
+
+  live-audit:
+    name: Live site audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/geo-live-audit.mjs
+
+  source-links:
+    name: FAQ source links
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/source-link-check.mjs
+
+  report:
+    name: Open issue on failure
+    needs: [static-checks, live-audit, source-links]
+    if: ${{ always() && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create or update the weekly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STATIC: ${{ needs.static-checks.result }}
+          LIVE: ${{ needs.live-audit.result }}
+          LINKS: ${{ needs.source-links.result }}
+        run: |
+          title="Weekly SEO health: failing checks"
+          body="Static SEO/FAQ safety: $STATIC
+          Live site audit: $LIVE
+          FAQ source links: $LINKS
+
+          Details: $RUN_URL"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
