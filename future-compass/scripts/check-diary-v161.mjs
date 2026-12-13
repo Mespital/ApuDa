@@ -162,7 +162,7 @@ assert.equal(weekRead('2026-12-13').tasks.length,2);assert.equal(weekRead('2026-
 assert.match(tablet,/if\(document.hidden\)return;tick\(\)/);
 assert.match(tablet,/FC_CAL\.onUpdate\(function\(\)\{invalidateExam\(\);queue\(\)\}/);
 const worker=src('sw.js');
-class MockResponse{constructor(body,{status=200}={}){this.body=body;this.status=status;this.ok=status>=200&&status<300;this.redirected=false}clone(){return new MockResponse(this.body,{status:this.status})}}
+class MockResponse{constructor(body,{status=200,type='text/html',redirected=false}={}){this.body=body;this.status=status;this.ok=status>=200&&status<300;this.redirected=redirected;this.type=type;this.headers={get:k=>k==='content-type'?type:null}}clone(){return new MockResponse(this.body,{status:this.status,type:this.type,redirected:this.redirected})}}
 const offline=new Function('Response',part(worker,'async function warmAssets(','self.addEventListener(\'install\'')+';return {warmAssets,offlineMatch,serveAsset};')(MockResponse);
 const cached=new Map([['study.html',new MockResponse('study')],['index.html',new MockResponse('home')]]);
 const cache={match:async k=>cached.get(typeof k==='string'?k:k.url),put:async(k,v)=>cached.set(typeof k==='string'?k:k.url,v)};
@@ -638,4 +638,20 @@ let called=0;const run=(locked,parent)=>answer({documentElement:{classList:{cont
 assert.equal(run(false,false)('과목별 학습시간 배분').localOnly,true);assert.equal(called,1);assert.equal(run(true,false)('학습시간 배분').localOnly,true);assert.equal(run(false,true)('공부시간 배분').localOnly,true);assert.equal(called,1);assert.equal(run(false,false)('수학 문제'),null);
 assert.match(tablet,/data-desk-ask="과목별 학습시간 배분"/);
 console.log('PASS: V207 contextual local textbook-to-ink transition; V208 local-only allocation answers and role isolation');
+}
+
+
+{
+const f=new Function('Response',part(worker,'async function warmAssets(','self.addEventListener(\'install\'')+';return {warmAssets,offlineMatch,serveAsset,cacheableAsset};')(MockResponse);
+const html=new MockResponse('error page'),js=new MockResponse('valid js',{type:'application/javascript'}),css=new MockResponse('style',{type:'text/css'}),json=new MockResponse('{}',{type:'application/json'});
+assert.equal(f.cacheableAsset(html,'tablet.js',false),false);assert.equal(f.cacheableAsset(js,'tablet.js',false),true);assert.equal(f.cacheableAsset(css,'tablet.css',false),true);assert.equal(f.cacheableAsset(json,'school.json',false),true);
+assert.equal(f.cacheableAsset(new MockResponse('partial',{status:206,type:'application/javascript'}),'tablet.js',false),false);assert.equal(f.cacheableAsset(new MockResponse('redirect',{redirected:true,type:'application/javascript'}),'tablet.js',false),false);
+const m=new Map([['tablet.js',js]]);let writes=0;const c={match:async k=>m.get(typeof k==='string'?k:k.url),put:async(k,v)=>{writes++;m.set(typeof k==='string'?k:k.url,v)}},r={url:'tablet.js',mode:'cors'};
+assert.equal((await f.serveAsset(c,r,'tablet.js',async()=>html)).body,'valid js');assert.equal(writes,0);
+m.set('tablet.js',html);assert.equal((await f.serveAsset(c,r,'tablet.js',async()=>html)).status,503);assert.equal(writes,0);
+assert.equal((await f.serveAsset(c,r,'tablet.js',async()=>js)).body,'valid js');assert.equal(writes,1);
+assert.equal((await f.serveAsset(c,r,'tablet.js',async()=>new MockResponse('missing',{status:404}))).status,404);
+let rejected=false;try{await f.warmAssets(c,['tablet.js'],async()=>html,['tablet.js'])}catch(e){rejected=true}assert.equal(rejected,true);
+assert.deepEqual(await f.warmAssets(c,['tablet.js','tablet.css'],async a=>a.endsWith('.js')?js:html,['tablet.js']),['tablet.css']);
+console.log('PASS: V209 cache MIME integrity, partial and redirected rejection, valid offline fallback and required asset gate');
 }
