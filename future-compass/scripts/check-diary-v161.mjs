@@ -97,3 +97,30 @@ childRole=true;prefs.set({size:'large',density:'compact'},true,null);prefs.apply
 assert.match(tablet,/e\.key!=='Escape'/);assert.match(tablet,/viewButton\.setAttribute\('aria-expanded',String\(!!viewPanel\)\)/);
 const tabletCss=src('tablet.css');assert.match(tabletCss,/tb-immersive body\.app \.tb-side\{display:none!important\}/);assert.match(tabletCss,/today-focused\.tb-grid\{columns:auto!important/);
 console.log('PASS: V166 immersive view, device preferences, role/lock reset, accessible controls and diary layout');
+
+const backupSrc=src('diary-backup.js');
+const backup=new Function('INK','FAV','APP','MAX_FILE','MAX_INK',part(backupSrc,'function obj(','function message(')+';return {validateInk,validateFavorites,inspect,merge,apply};')('ink','fav','future-compass-diary-local',4194304,2000000);
+const pg={date:'2026-12-13',subject:'수학',title:'함수',strokes:[{color:'#292929',width:4,points:[[0,0],[1000,1300]]}]};
+const pk=pg.date+'|'+pg.subject, ek=pg.date+'|영어';
+const previous={ink:{[pk]:pg},favorites:['a'],rawInk:JSON.stringify({[pk]:pg}),rawFavorites:'["a"]'};
+const imported={ink:{[pk]:{...pg,title:'다른 제목'},[ek]:{...pg,subject:'영어'}},favorites:['a','b']};
+const merged=backup.merge(previous,imported);
+assert.equal(merged.added,1);assert.equal(merged.conflicts,1);assert.equal(merged.ink[pk].title,'함수');assert.equal(merged.newFavorites,1);
+assert.equal(backup.merge(previous,previous).identical,1);
+assert.deepEqual(backup.validateFavorites(['a','a']),['a']);
+function rejects(fn,code){try{fn()}catch(e){return !code||e.message===code}return false}
+assert.ok(rejects(()=>backup.validateInk({[pk]:{...pg,strokes:[{color:'#292929',width:4,points:[[1001,0]]}]}})));
+assert.ok(rejects(()=>backup.validateInk({[pk]:{...pg,date:'2026-02-30'}})));
+assert.ok(rejects(()=>backup.validateInk({wrong:pg})));
+assert.ok(rejects(()=>backup.validateFavorites(Array.from({length:501},(_,i)=>String(i)))));
+assert.ok(rejects(()=>backup.inspect(JSON.stringify({app:'other',version:1,ink:{},favorites:[]}))));
+assert.deepEqual(backup.inspect(JSON.stringify({app:'future-compass-diary-local',version:1,createdAt:'2026-12-13T00:00:00Z',ink:{},favorites:['x']})).favorites,['x']);
+const disk=new Map([['ink',previous.rawInk],['fav',previous.rawFavorites]]);
+const device={getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,v),removeItem:k=>disk.delete(k)};
+backup.apply(device,previous,merged);assert.equal(JSON.parse(disk.get('ink'))[pk].title,'함수');assert.equal(JSON.parse(disk.get('ink'))[ek].subject,'영어');assert.deepEqual(JSON.parse(disk.get('fav')),['a','b']);
+assert.ok(rejects(()=>backup.apply(device,previous,merged),'changed'));
+disk.set('ink',previous.rawInk);disk.set('fav',previous.rawFavorites);
+const failure={...device,setItem:(k,v)=>{if(k==='fav')throw Error('quota');disk.set(k,v)}};
+assert.ok(rejects(()=>backup.apply(failure,previous,merged),'storage'));assert.equal(disk.get('ink'),previous.rawInk);assert.equal(disk.get('fav'),previous.rawFavorites);
+assert.match(backupSrc,/pin-locked/);assert.doesNotMatch(backupSrc,/\bfetch\s*\(/);assert.match(tablet,/data-diary-backup-open/);
+console.log('PASS: V167 local diary backup validation, non-destructive merge, conflict handling, stale preview and rollback');
