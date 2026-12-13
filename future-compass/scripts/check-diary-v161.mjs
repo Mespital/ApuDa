@@ -519,3 +519,13 @@ v=plan({daily:{free:90,rows:[]}},null);assert.equal(v.limit,25);assert.equal(v.b
 v=plan({daily:{free:90,rows:[{key:'exam:e',rank:1,min:30,type:'exam',title:'범위'}]},sprint:{rows:[{id:'exam:e',dday:1,title:'시험'}]}},null);assert.equal(v.blocks.length,1);assert.equal(v.blocks[0].minutes,15);assert.equal(JSON.stringify([snap,practice]),before);assert.match(tablet,/coachSessionMarkup\(v.session\)/);
 console.log('PASS: V195 bounded optional session, deadline priority, zero and unknown budget, no duplicate exam and no writes');
 }
+
+{
+const nav=new Function(part(src('textbook.js'),'  function readerTarget(','  function openBook(')+';return {readerTarget,readerStep};')();
+assert.equal(nav.readerTarget(2,3),2);assert.equal(nav.readerTarget(0,3),1);assert.equal(nav.readerTarget(9,3),3);assert.equal(nav.readerTarget(NaN,3),null);assert.equal(nav.readerTarget(1.5,3),null);assert.equal(nav.readerTarget(1,0),null);
+assert.equal(nav.readerStep(2,3,true,1),2);assert.equal(nav.readerStep(2,3,true,-1),1);assert.equal(nav.readerStep(1,3,true,1),3);assert.equal(nav.readerStep(3,3,false,1),3);assert.equal(nav.readerStep(2,3,false,1),3);
+const expired=new Function(part(tablet,'  function practiceExpired(','  function finishPractice(')+';return practiceExpired;')();
+assert.equal(expired(1000,999,false),false);assert.equal(expired(1000,1000,false),true);assert.equal(expired(1000,1200,false),true);assert.equal(expired(1000,10,true),true);
+assert.match(tablet,/expired=practiceExpired\(session.end,now,expired\)/);assert.match(tablet,/addEventListener\('beforeinput'/);assert.match(src('textbook.js'),/readerStep\(R.page,R.b.pages,R.spread,1\)/);
+console.log('PASS: V196 explicit page navigation and delayed practice deadline validation');
+}

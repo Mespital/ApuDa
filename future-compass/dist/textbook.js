@@ -130,6 +130,14 @@
   function readerSpread(w,h,choice){return w>=1000&&(choice==='double'||(choice==='auto'&&w>h))}
   function wideSpread(){return readerSpread(window.innerWidth,window.innerHeight,'auto')}
   function readerFit(w,h,spread){return {W:Math.max(1,spread?(w-24-16)/2:w-24),H:Math.max(1,h-24)}}
+  // V196: explicit page jumps preserve the requested page.
+  function readerTarget(n,total){return Number.isInteger(n)&&Number.isInteger(total)&&total>0?Math.max(1,Math.min(total,n)):null}
+  function readerStep(page,total,spread,dir){
+    if(dir!==1&&dir!==-1)return page;
+    var step=spread?2:1;
+    if(dir===1&&page+step-1>=total)return page;
+    var target=readerTarget(page+dir*step,total);return target===null?page:target;
+  }
   function openBook(id) {
     if(!permittedBooks()||R||typeof id!=='string'||document.querySelector('dialog[open]'))return;
     get('books', id).then(function (b) {
@@ -235,7 +243,7 @@
   }
   /* 형광펜은 가로로 곧게(글줄 따라) */
   function smoothHl(pts) { if (pts.length < 2) return pts; var a = pts[0], b = pts[pts.length - 1]; if (Math.abs(b[1] - a[1]) < 0.02) { var y = (a[1] + b[1]) / 2; return pts.map(function (q) { return [q[0], y, q[2]]; }); } return pts; }
-  function go(n) { if (!R) return; var step = R.spread ? 2 : 1, p = Math.max(1, Math.min(R.b.pages, n)); if (R.spread && p % 2 === 0 && p > 1) p -= 1; if (p === R.page) return; R.page = p; draw(); }
+  function go(n) { if(!R||!permittedBooks())return;var p=readerTarget(n,R.b.pages);if(p===null||p===R.page)return;R.page=p;draw(); }
   function closeR() { if(!R)return;var reader=R;clearTimeout(reader.rt);inkWrites.flushBook(reader.b.id);R=null;if(reader.doc)reader.doc.destroy();reader.box.remove();document.documentElement.classList.remove('tbk-open');refresh(); }
   function markList() {
     var side = R.box.querySelector('.tbk-side'), m = R.b.marks || [];
@@ -268,8 +276,8 @@
     if (d.tbkDel) { if(!permittedBooks()||R)return;var bk = books.find(function (x) { return x.id === d.tbkDel; }); if (!bk || !confirm('"' + bk.title + '"을 책장에서 뺄까? 쓴 내용도 함께 지워져.')) return; inkWrites.discardBook(bk.id);var ks = [del('books', bk.id), del('files', bk.id)]; for (var i = 0; i < bk.pages; i++) { ks.push(del('files', bk.id + '#' + i)); ks.push(del('ink', bk.id + '#' + (i + 1))); } Promise.all(ks).then(refresh); return; }
     if (!R) return;
     if (d.tbkClose != null) { closeR(); return; }
-    if (d.tbkPrev != null) { go(R.page - (R.spread ? 2 : 1)); return; }
-    if (d.tbkNext != null) { go(R.page + (R.spread ? 2 : 1)); return; }
+    if (d.tbkPrev != null) { go(readerStep(R.page,R.b.pages,R.spread,-1)); return; }
+    if (d.tbkNext != null) { go(readerStep(R.page,R.b.pages,R.spread,1)); return; }
     if (d.tbkSpread != null) { R.spreadChoice=R.spread?'single':'double';R.spread=readerSpread(innerWidth,innerHeight,R.spreadChoice);draw();return; }
     if (d.tbkZoom) { R.zoom = Math.max(0.6, Math.min(2.5, R.zoom + (+d.tbkZoom) * 0.2)); draw(); return; }
     if (d.tbkTool) { R.tool = d.tbkTool; R.ci = 0; draw(); return; }
@@ -283,11 +291,11 @@
   });
   document.addEventListener('change', function (ev) { if (R && ev.target.matches && ev.target.matches('[data-tbk-goto]')) go(+ev.target.value || 1); });
   document.addEventListener('submit', function (ev) { if (ev.target.matches && ev.target.matches('[data-tbk-form]')) { ev.preventDefault(); addBook(ev.target); } });
-  document.addEventListener('keydown', function (ev) { if (!R || /INPUT|TEXTAREA|SELECT/.test((ev.target.tagName || ''))) return; if (ev.key === 'ArrowRight') go(R.page + (R.spread ? 2 : 1)); else if (ev.key === 'ArrowLeft') go(R.page - (R.spread ? 2 : 1)); else if (ev.key === 'Escape') closeR(); });
+  document.addEventListener('keydown', function (ev) { if (!R || /INPUT|TEXTAREA|SELECT/.test((ev.target.tagName || ''))) return; if (ev.key === 'ArrowRight') go(readerStep(R.page,R.b.pages,R.spread,1)); else if (ev.key === 'ArrowLeft') go(readerStep(R.page,R.b.pages,R.spread,-1)); else if (ev.key === 'Escape') closeR(); });
   /* 손가락으로 옆으로 밀어 넘기기 (넘기기 도구일 때) */
   var sx = null;
   document.addEventListener('touchstart', function (ev) { if (!R || R.tool !== 'hand' && !R.pencil) return; if (!ev.target.closest('.tbk-stage') || ev.touches.length > 1) { sx = null; return; } sx = [ev.touches[0].clientX, ev.touches[0].clientY]; }, { passive: true });
-  document.addEventListener('touchend', function (ev) { if (!R || !sx) return; var t = ev.changedTouches[0], dx = t.clientX - sx[0], dy = t.clientY - sx[1]; sx = null; if (Math.abs(dx) > 70 && Math.abs(dy) < 60 && R.zoom <= 1) go(R.page + (dx < 0 ? 1 : -1) * (R.spread ? 2 : 1)); }, { passive: true });
+  document.addEventListener('touchend', function (ev) { if (!R || !sx) return; var t = ev.changedTouches[0], dx = t.clientX - sx[0], dy = t.clientY - sx[1]; sx = null; if (Math.abs(dx) > 70 && Math.abs(dy) < 60 && R.zoom <= 1) go(readerStep(R.page,R.b.pages,R.spread,dx<0?1:-1)); }, { passive: true });
   window.addEventListener('resize',function(){if(R){var reader=R;clearTimeout(reader.rt);reader.rt=setTimeout(function(){if(R!==reader||!permittedBooks())return;var size=innerWidth+'x'+innerHeight;if(size===reader.viewport)return;reader.viewport=size;reader.spread=readerSpread(innerWidth,innerHeight,reader.spreadChoice);draw()},180)} });
   window.FC_BOOKS = { refresh: refresh, open: openBook, subjectIndex:indexBooks };
   function guardReader(){if(!permittedBooks()&&R)closeR()}

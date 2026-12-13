@@ -472,11 +472,12 @@
     if(clock)clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
     if(seconds===0)finishPractice(true);
   }
+  function practiceExpired(end,now,signal){return !!signal||(Number.isFinite(end)&&Number.isFinite(now)&&now>=end)}
   function finishPractice(expired){
     if(!practiceDialog||!practiceSession||!allowed())return;
     clearInterval(practiceTick);practiceTick=null;
     var inputs=Array.from(practiceDialog.querySelectorAll('[data-practice-answer]')).map(function(x){return x.value}),v=FC_RECALL.practiceResult(practiceSession.items,inputs);
-    var session=practiceSession,now=Date.now();
+    var session=practiceSession,now=Date.now();expired=practiceExpired(session.end,now,expired);
     practicePending=validatePracticeEntry({version:1,id:session.id,subject:session.subject,scope:session.scope,scopeTitle:session.scopeTitle,range:session.range,at:now,minutes:session.minutes,elapsed:Math.min(session.minutes*60,Math.max(0,Math.round((now-session.start)/1000))),expired:!!expired,rows:v.rows.map(function(q,i){return Object.assign({},q,{auto:!!session.items[i].auto})})});
     practiceSession=null;
     var labels={correct:'노트 용어 일치',incorrect:'표기 불일치 · 직접 확인',manual:'직접 채점 필요',blank:'미응답'};
@@ -491,6 +492,7 @@
     var pool=FC_RECALL.practicePool(subject,scope);
     practiceReturn=button;practiceDialog=document.createElement('dialog');practiceDialog.className='desk-practice-dialog';practiceDialog.setAttribute('aria-label','시험 연습');
     practiceDialog.addEventListener('cancel',function(e){e.preventDefault();closePractice(true)});
+    practiceDialog.addEventListener('beforeinput',function(e){if(practiceSession&&e.target.matches('[data-practice-answer]')&&practiceExpired(practiceSession.end,Date.now(),false)){e.preventDefault();finishPractice(true)}});
     practiceDialog.addEventListener('click',function(e){if(!allowed()){closePractice(false);return}var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-practice-close'))closePractice(true);if(b.hasAttribute('data-practice-submit'))finishPractice(false);if(b.hasAttribute('data-practice-save')&&practicePending){var status=savePracticeEntry(localStorage,practicePending),msg=practiceDialog.querySelector('[data-practice-save-status]');msg.textContent=status==='saved'?'이 기기에 저장했어.':status==='full'?'최대 60회에 도달했어. 기존 기록을 확인한 뒤 다시 저장해 줘.':'저장 실패. 기존 기록은 변경하지 않았어.';if(status==='saved'){b.disabled=true;sync()}}});
     document.body.append(practiceDialog);
     if(!pool||!pool.items.length){
