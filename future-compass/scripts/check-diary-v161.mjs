@@ -441,3 +441,14 @@ assert.equal(v.length,2);assert.equal(v[0].id,'b');assert.equal(v[0].page,20);as
 assert.match(books,/if \(!b\|\|!permittedBooks\(\)\|\|R/);assert.match(books,/R!==reader/);assert.match(ink,/validDate\(initialDate\)\?initialDate:day\(\)/);assert.match(tablet,/data-desk-resource-practice/);assert.match(tablet,/fc-books-index/);
 console.log('PASS: V188 textbook metadata, resume pages, source exclusion and existing reader/ink links');
 }
+
+{
+const longitudinal=new Function('plus','validDay',part(tablet,'  function longitudinalGrowth(','  function longitudinalMarkup(')+';return longitudinalGrowth;')(plus,d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d);
+const day='2026-12-13',p={focus:[{date:day,min:30,subject:'수학'},{date:'2026-12-06',min:20,subject:'수학'},{date:'2026-11-20',min:15,subject:'영어'},{date:'2026-12-14',min:90},{date:'2026-12-12',min:999}],pri:{z:{st:'no'}},recall:{r:[{d:'2026-12-10',r:'bad'},{d:day,r:'good'}]}},tasks=[{id:'a',date:day,subject:'수학',done:true},{id:'a',date:day,subject:'수학',done:true},{id:'z',date:day,subject:'수학'}],reviews=[{id:'r',subject:'수학'},{id:'r',subject:'수학'}],attempts=[{at:Date.parse(day+'T00:00:00+09:00'),subject:'수학'},{at:Date.parse('2026-12-14T00:00:00+09:00'),subject:'수학'}],before=JSON.stringify([p,tasks,reviews,attempts]);
+let v=longitudinal(day,7,p,tasks,reviews,attempts,true);assert.equal(v.start,'2026-12-07');assert.equal(v.previousStart,'2026-11-30');assert.equal(v.current.minutes,30);assert.equal(v.minuteDelta,10);assert.equal(v.current.activeDays,1);assert.equal(v.current.completion,100);assert.equal(v.current.tasks,1);assert.equal(v.current.ratings,2);assert.equal(v.current.recovered,1);assert.equal(v.current.attempts,1);assert.equal(v.weeks.length,7);assert.equal(v.weeks.reduce((n,w)=>n+w.minutes,0),30);
+v=longitudinal(day,30,p,tasks,reviews,attempts,true);assert.equal(v.current.minutes,65);assert.equal(v.minuteDelta,null);assert.equal(v.weeks.length,5);assert.equal(v.rows.length,2);
+v=longitudinal(day,90,p,tasks,reviews,attempts,true);assert.equal(v.canCompare,false);assert.equal(v.minuteDelta,null);assert.equal(v.weeks.length,13);
+v=longitudinal(day,7,{focus:Array.from({length:400},()=>({date:day,min:1}))},[],[],[],false);assert.equal(v.canCompare,false);assert.equal(v.canTrend,false);assert.equal(v.current.attempts,null);
+v=longitudinal(day,7,{},[],[],[],true);assert.equal(v.current.focusRecords,0);assert.equal(v.current.completion,null);assert.equal(v.minuteDelta,null);assert.equal(JSON.stringify([p,tasks,reviews,attempts]),before);assert.equal(longitudinal(day,8,p,[],[],[],true),null);
+console.log('PASS: V189 exact rolling windows, 90-day retention guard, capped history, unique tasks, KST attempts and non-mutation');
+}
