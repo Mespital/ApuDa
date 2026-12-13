@@ -270,6 +270,43 @@ window.SHIRO_STUDY = (function () {
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&window.PinGate.who&&window.PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
     return summarizeLearning(FC_PLANNER.get()||{},state.reviews,period?period.end:today(),period?period.start:undefined);
   }
+  // V178: compare equal seven-day windows; only recorded evidence, no inferred scores.
+  function subjectGrowth(day,tasks,reviews,p,concepts){
+    p=p||{};
+    var start=addD(day,-6),previousStart=addD(day,-13),previousEnd=addD(day,-7),map=new Map(),seenTasks=new Set(),seenReviews=new Set();
+    function period(d){if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d+'T12:00:00Z'))||new Date(d+'T12:00:00Z').toISOString().slice(0,10)!==d)return '';return d>=start&&d<=day?'current':d>=previousStart&&d<=previousEnd?'previous':''}
+    function bucket(){return {minutes:0,focusRecords:0,tasks:0,done:0,ratings:{good:0,meh:0,bad:0},improved:0}}
+    function group(subject){var name=String(subject||'').trim().slice(0,40)||'과목 미지정';if(!map.has(name))map.set(name,{subject:name,current:bucket(),previous:bucket(),needs30:0,causes:{concept:0,confusion:0,calculation:0,interpretation:0,time:0,other:0,unknown:0}});return map.get(name)}
+    (Array.isArray(p.focus)?p.focus:[]).forEach(function(f){var k=f&&period(f.date),m=Number(f&&f.min);if(!k||!Number.isFinite(m)||m<=0||m>600)return;var b=group(f.subject)[k];b.minutes+=m;b.focusRecords++});
+    (Array.isArray(tasks)?tasks:[]).forEach(function(x){if(!x||!x.id||seenTasks.has(x.id)||((p.pri||{})[x.id]||{}).st==='no')return;var k=period(x.date);if(!k)return;seenTasks.add(x.id);var b=group(x.subject)[k];b.tasks++;if(x.done)b.done++});
+    (Array.isArray(reviews)?reviews:[]).forEach(function(x){
+      if(!x||!x.id||seenReviews.has(x.id))return;seenReviews.add(x.id);
+      var raw=(p.recall||{})[x.id],history=(Array.isArray(raw)?raw:[]).slice(-12).filter(function(h){return h&&period(h.d)&&['good','meh','bad'].includes(h.r)}).sort(function(a,b){return a.d.localeCompare(b.d)});
+      if(!history.length)return;
+      var g=group(x.subject);
+      ['current','previous'].forEach(function(k){var h=history.filter(function(y){return period(y.d)===k}),b=g[k];h.forEach(function(y){b.ratings[y.r]++});if(h.length>1&&h[h.length-1].r==='good'&&h.slice(0,-1).some(function(y){return y.r!=='good'}))b.improved++});
+    });
+    var counted=new Set();
+    (concepts&&Array.isArray(concepts.items)?concepts.items:[]).forEach(function(x){if(!x||!x.id||counted.has(x.id))return;counted.add(x.id);var g=group(x.subject);g.needs30++;var k=Object.prototype.hasOwnProperty.call(g.causes,x.cause)?x.cause:'unknown';g.causes[k]++});
+    var rows=Array.from(map.values());
+    rows.forEach(function(g){g.current.minutes=Math.round(g.current.minutes);g.previous.minutes=Math.round(g.previous.minutes);g.minuteDelta=g.current.focusRecords&&g.previous.focusRecords?g.current.minutes-g.previous.minutes:null;g.current.completion=g.current.tasks?Math.round(g.current.done/g.current.tasks*100):null;g.previous.completion=g.previous.tasks?Math.round(g.previous.done/g.previous.tasks*100):null});
+    rows.sort(function(a,b){return b.needs30-a.needs30||b.current.minutes-a.current.minutes||a.subject.localeCompare(b.subject,'ko')});
+    return {start:start,end:day,previousStart:previousStart,previousEnd:previousEnd,rows:rows};
+  }
+  function subjectGrowthInsights(){
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
+    return subjectGrowth(today(),state.tasks,state.reviews,FC_PLANNER.get()||{},conceptInsights());
+  }
+  function subjectGrowthAnswer(q){
+    var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
+    if(!/^(?:내|나의)?(?:과목별성장|과목별학습분석|과목별성장분석)(?:알려줘|확인)?$/.test(n))return null;
+    var v=subjectGrowthInsights();if(!v)return {text:'과목별 학습 기록은 학생 화면에서 확인할 수 있어.',links:[]};
+    var lines=['최근 7일 과목별 기록 ('+v.start+' ~ '+v.end+')'];
+    v.rows.slice(0,8).forEach(function(x){var c=x.current;lines.push(x.subject+' · 집중 '+(c.focusRecords?c.minutes+'분':'기록 없음')+' · 계획 '+(c.tasks?c.done+'/'+c.tasks:'미등록')+' · 현재 보완 '+x.needs30+'개'+(x.minuteDelta===null?' · 비교 기록 부족':' · 직전 7일 대비 '+(x.minuteDelta>0?'+':'')+x.minuteDelta+'분'))});
+    if(!v.rows.length)lines.push('등록된 과목별 기록이 아직 없어.');
+    lines.push('계획은 현재 저장 상태, 보완은 최근 30일 자기평가 기준이야. 기록량은 실제 전체 공부시간이나 성적이 아니야.');
+    return {text:lines.join('\n\n'),links:['s_stats','s_today']};
+  }
   function learningAnswer(n){
     var review=/^(?:오늘|지금|밀린|남은)?복습(?:추천|할거|할것|목록|뭐해|뭐부터|은|는|알려줘)?[?!~.]*$/.test(n);
     var stats=/^(?:최근7일|최근일주일|이번주|이번달|이번월|지난달|저번달)?(?:공부기록|공부시간|학습시간|학습분석|학습현황)(?:알려줘|은|는)?[?!~.]*$/.test(n);
@@ -443,6 +480,7 @@ window.SHIRO_STUDY = (function () {
     var sprint=examSprintAnswer(text);if(sprint)return sprint;
     var concept=conceptAnswer(text);if(concept)return concept;
     var coach=coachAnswer(text);if(coach)return coach;
+    var subjectGrowthResult=subjectGrowthAnswer(text);if(subjectGrowthResult)return subjectGrowthResult;
     var insight=learningAnswer(n0);if(insight)return insight;
     if (/급식|점심|중식|밥뭐/.test(n0) && !/뜻|의미|개념/.test(n0)) {
       var lunch=window.SHIRO_AI&&typeof window.SHIRO_AI.kb==='function' ? window.SHIRO_AI.kb(text):null;
@@ -557,5 +595,5 @@ window.SHIRO_STUDY = (function () {
     '백업': function () { go('settings', '#set-family'); },
     '처음 사용법': null, '하루 쓰는 법': null, 'A/B/C 우선순위': null
   };
-  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examSprintInsights: examSprintInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
+  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, subjectGrowthInsights: subjectGrowthInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examSprintInsights: examSprintInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
 })();

@@ -569,3 +569,14 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 .desk-cause-summary li{display:flex;justify-content:space-between;gap:8px}
 .desk-cause-summary button{min-height:44px}
 .desk-cause-advice{display:block;overflow-wrap:anywhere;white-space:normal}
+
+/* V178: readable subject cards in tablet and split layouts */
+.desk-subject-growth{margin:16px 0;padding:16px;border:1px solid var(--desk-line);border-radius:12px;min-width:0}
+.desk-subject-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.desk-subject-cards article{border:1px solid var(--desk-line);border-radius:10px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.desk-subject-cards h3{margin:0 0 8px}
+.desk-subject-cards dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 10px;margin:0}
+.desk-subject-cards dt{font-size:.9em;opacity:.8}
+.desk-subject-cards dd{margin:0;text-align:right;font-weight:600}
+.desk-subject-growth button{min-height:44px}
+@media(max-width:1000px){.desk-subject-cards{grid-template-columns:minmax(0,1fr)}}
