@@ -36,6 +36,9 @@
    picker.value=rows.some(function(p){return key(p.date,p.subject)===currentKey})?currentKey:'';
  }
  function acceptPointer(type,penOnly){return !penOnly||type==='pen'}
+ // Batch hardware samples without changing the saved point format.
+ function appendSamples(points,samples,limit){var added=[];for(var i=0;i<samples.length&&points.length<limit;i++){var next=samples[i],last=points[points.length-1];if(!last||last[0]!==next[0]||last[1]!==next[1]){points.push(next);added.push(next)}}return added}
+ function pointerSamples(e){var samples=[];try{samples=e.getCoalescedEvents?e.getCoalescedEvents():[]}catch(err){}return samples.length?samples:[e]}
  function say(t){if(dlg)dlg.querySelector('[data-ink-status]').textContent=t}
  function persist(){
    clearTimeout(saveTimer);saveTimer=null;
@@ -72,6 +75,7 @@
    d.value=validDate(initialDate)?initialDate:day();canvas=dlg.querySelector('canvas');ctx=canvas.getContext('2d');doc=getPage(d.value,s.value);
    if(!ctx){end(true);return}
    dlg.querySelector('[data-ink-title]').value=doc.title;paint();refreshPicker();say(storageOK?'획마다 이 기기에 자동 저장돼.':'저장소 확인 실패. PNG 내보내기를 사용해 줘.');
+   var penMode=dlg.querySelector('[data-ink-pen-only]');function syncPenMode(){canvas.classList.toggle('ink-pen-only-canvas',penMode.checked)}penMode.onchange=syncPenMode;syncPenMode();
    d.onchange=s.onchange=function(){if(current)finish();load(d.value,s.value);d.value=doc.date;s.value=doc.subject;refreshPicker()};
    dlg.querySelector('[data-ink-pages]').onchange=function(){
      if(!permitted()||!this.value)return;
@@ -82,7 +86,7 @@
    dlg.querySelector('[data-ink-title]').oninput=function(){doc.title=clean(this.value,80);dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(persist,600)};
    dlg.querySelector('[data-ink-title]').onchange=function(){persist()};
    canvas.addEventListener('pointerdown',function(e){if(!permitted()||current||e.button!==0||!acceptPointer(e.pointerType,dlg.querySelector('[data-ink-pen-only]').checked))return;if(doc.strokes.length>=MAX_STROKES){say('한 페이지 최대 250획. 다음 페이지를 사용하거나 PNG로 내보내 줘.');return}e.preventDefault();pointer=e.pointerId;try{canvas.setPointerCapture(pointer)}catch(err){}current={color:dlg.querySelector('[data-ink-color]').value,width:Number(dlg.querySelector('[data-ink-width]').value),points:[point(e)]};paint()});
-   canvas.addEventListener('pointermove',function(e){if(!current||e.pointerId!==pointer)return;e.preventDefault();if(current.points.length<MAX_POINTS){var last=current.points[current.points.length-1],next=point(e);if(last[0]!==next[0]||last[1]!==next[1]){current.points.push(next);drawStroke({color:current.color,width:current.width,points:[last,next]})}}else say('한 획의 길이 한도에 도달했어. 펜을 떼고 다시 그려 줘.')});
+   canvas.addEventListener('pointermove',function(e){if(!current||e.pointerId!==pointer)return;e.preventDefault();if(current.points.length<MAX_POINTS){var last=current.points[current.points.length-1],added=appendSamples(current.points,pointerSamples(e).map(point),MAX_POINTS);if(added.length)drawStroke({color:current.color,width:current.width,points:[last].concat(added)})}else say('한 획의 길이 한도에 도달했어. 펜을 떼고 다시 그려 줘.')});
    ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){canvas.addEventListener(n,function(e){if(current&&e.pointerId===pointer)finish()})});
    dlg.querySelector('[data-ink-undo]').onclick=function(){if(current)finish();if(doc.strokes.length){redoStack.push(doc.strokes.pop());dirty=true;paint();persist()}};
    dlg.querySelector('[data-ink-redo]').onclick=function(){if(current)finish();if(redoStack.length&&doc.strokes.length<MAX_STROKES){doc.strokes.push(redoStack.pop());dirty=true;paint();persist()}};
