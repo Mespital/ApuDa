@@ -126,7 +126,7 @@ function ask(text,fromQuick=false){
   const result=answer(text),AI=window.SHIRO_AI;
   const act=fromQuick&&S&&S.actions&&S.actions[text];
   if(act){add(result.text.split('\n')[0]);setTimeout(()=>{close(false);try{act()}catch(e){}},500);return}
-  if(result.dyn){const bubble=add(result.text,false,result.links||[]);if(AI&&AI.study&&AI.study(text))addStudyActions(bubble,text);return}
+  if(result.dyn){const bubble=add(result.text,false,result.links||[]);if(result.localOnly){bubble.dataset.localCoach='true';return}if(AI&&AI.study&&AI.study(text))addStudyActions(bubble,text);return}
   if(/^(안녕|안녕하세요|하이|ㅎㅇ)[!?.~\s]*$/.test(text)){add('안녕! 궁금한 것을 짧게 물어봐. 어려운 문제는 ChatGPT로 이어서 풀 수 있어.');return}
   if(/^(고마워|감사해|감사합니다)[!?.~\s]*$/.test(text)){add('천만에! 더 궁금한 것도 물어봐.');return}
   const kb=AI&&AI.kb&&AI.kb(text);
@@ -186,10 +186,14 @@ window.addEventListener('fc-desk-ask',e=>{
   if(document.documentElement.classList.contains('pin-locked')||
      (window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return;
   const q=e.detail&&e.detail.question;
-  if(!['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일'].includes(q)&&!['복습 추천','최근 7일 공부시간','취약 개념','시험 직전 복습'].includes(q))return;
+  if(!['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일'].includes(q)&&!['복습 추천','최근 7일 공부시간','취약 개념','시험 직전 복습','오답 원인','과목별 성장 분석','주간 학습 전략','개인 맞춤 학습 코치','시험 연습 결과 분석'].includes(q))return;
   if(panel.hidden)open();
   ask(q);
 });
+// Remove local private coach output on role transition or PIN lock.
+function clearLocalCoach(){messages.querySelectorAll('[data-local-coach]').forEach(b=>b.remove());}
+window.addEventListener('pin-who',clearLocalCoach);
+if(window.MutationObserver)new MutationObserver(()=>{if(document.documentElement.classList.contains('pin-locked'))clearLocalCoach()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 launch.onclick=()=>panel.hidden?open():close();panel.querySelector('.shiro-head button').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});compose.onsubmit=e=>{e.preventDefault();const input=compose.querySelector('input'),text=input.value.trim();if(text){input.value='';if(shiroTouchLayout()){input.blur();probeViewport()}ask(text)}};
 function showFeedback(){feedback.hidden=false;compose.hidden=true;if(!feedback.children.length){feedback.innerHTML=`<h3>💌 질문·개선사항 보내기</h3><form id="shiro-feedback-form"><label for="shiro-kind">어떤 이야기야?</label><select id="shiro-kind" name="category"><option>사용 질문</option><option>개선 제안</option><option>오류 신고</option><option>기타 의견</option></select><label for="shiro-message">전하고 싶은 이야기</label><textarea id="shiro-message" name="message" minlength="5" maxlength="2000" required placeholder="어떤 화면에서 무엇이 궁금했는지 알려줘. (5~2,000자)"></textarea><label for="shiro-email">답장 받을 이메일 (선택)</label><input class="shiro-email" id="shiro-email" name="email" type="email" maxlength="254" placeholder="답장이 필요할 때만 입력"><div class="shiro-honey" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div><label class="shiro-consent"><input type="checkbox" required><span>입력한 내용과 선택 이메일을 FormSubmit 전송 서비스로 보내 ${mail}에 전달하는 데 동의해요. 서비스는 제출 내용을 30일 보관합니다. 학교명·실명·성적·연락처는 적지 않아도 돼요.</span></label><p class="shiro-small">흰둥이 대화와 검사 답변은 함께 보내지 않아요. 비밀번호·인증번호는 입력하지 마세요.</p><button class="shiro-send" type="submit">💌 의견 보내기</button><div class="shiro-status" role="status" hidden></div><p class="shiro-small">메일 앱으로 직접 보내기: <a href="mailto:${mail}">${mail}</a></p></form>`;feedback.querySelector('form').onsubmit=sendFeedback}scroll.scrollTop=scroll.scrollHeight;if(window.matchMedia('(min-width:601px)').matches)feedback.querySelector('textarea').focus()}
 let sending=false;
