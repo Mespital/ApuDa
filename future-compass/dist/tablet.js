@@ -541,7 +541,31 @@
       (v.conflicts.length?'<details><summary>단원 표기 충돌 '+v.conflicts.length+'개 · 원본 확인</summary><ul class="desk-note-list">'+list(v.conflicts)+'</ul></details>':'')+
       '<p class="desk-muted">실제 학교 시험 출제 범위, 단원 전체 이해도 또는 예상 점수는 판단하지 않아. 최근 12회 이력 중 30일 평가만 집계해.</p><button type="button" data-desk-go="review">전체 복습·단원 표기 확인</button></section>';
   }
-  function subjectWorkspaceMarkup(v,day,bank,transfer,history,historyStore,resources,unitData){
+  // V198: repeated difficulty means distinct dates, not duplicate clicks on one day.
+  function repeatedRecall(day,subject,reviews,planner,unitData){
+    if(!validDay(day)||!subject)return null;
+    var p=planner||{},start=plus(day,-29),seen=new Set(),unitById=new Map(),rows=[];
+    (unitData&&Array.isArray(unitData.units)?unitData.units:[]).forEach(function(g){(g.items||[]).forEach(function(x){unitById.set(x.id,g.unit)})});
+    (Array.isArray(reviews)?reviews:[]).forEach(function(r){
+      if(!r||typeof r.id!=='string'||!r.id||r.done||(String(r.subject||'').trim()||'과목 미지정')!==subject||seen.has(r.id))return;seen.add(r.id);
+      var raw=(p.recall||{})[r.id],h=(Array.isArray(raw)?raw:[]).slice(-12).filter(function(x){return x&&validDay(x.d)&&x.d>=start&&x.d<=day&&['good','meh','bad'].includes(x.r)}).sort(function(a,b){return a.d.localeCompare(b.d)}),last=h[h.length-1];
+      if(!last||last.r==='good')return;
+      var days=new Set(h.filter(function(x){return x.r!=='good'}).map(function(x){return x.d})),byDay=new Map();h.forEach(function(x){byDay.set(x.d,x.r)});
+      var rawDue=(p.again||{})[r.id],due=(Array.isArray(rawDue)?rawDue:[]).filter(function(d){return validDay(d)&&d<=day&&!(p.againDone||{})[r.id+'@'+d]}).sort()[0]||null;
+      var causes=['concept','confusion','calculation','interpretation','time','other'],cause=causes.includes(last.cause)?last.cause:'unknown';
+      rows.push({id:r.id,title:String(r.title||'복습').slice(0,120),unit:unitById.get(r.id)||null,rating:last.r,date:last.d,checks:h.length,difficultyDays:days.size,repeated:days.size>=2,due:due,cause:cause,recent:Array.from(byDay.entries()).slice(-5).map(function(x){return {date:x[0],rating:x[1]}})});
+    });
+    rows.sort(function(a,b){return Number(!!b.due)-Number(!!a.due)||(a.due&&b.due?a.due.localeCompare(b.due):0)||Number(b.repeated)-Number(a.repeated)||Number(b.rating==='bad')-Number(a.rating==='bad')||b.difficultyDays-a.difficultyDays||a.date.localeCompare(b.date)||a.id.localeCompare(b.id)});
+    return {subject:subject,start:start,end:day,total:rows.length,repeated:rows.filter(function(x){return x.repeated}).length,due:rows.filter(function(x){return !!x.due}).length,rows:rows.slice(0,8)};
+  }
+  function repeatedRecallMarkup(v,day){
+    if(!v)return '';
+    var rating={bad:'모름',meh:'헷갈림',good:'잘 앎'},causes={concept:'개념 부족',confusion:'개념 혼동',calculation:'계산 실수',interpretation:'문제 해석 오류',time:'시간 부족',other:'기타',unknown:'원인 미선택'};
+    return '<section class="desk-repeat-recall"><div class="desk-notebook-head"><h3>반복 오답 우선 복습</h3><small>최근 30일 · 최대 12회 이력</small></div><p>보완 '+v.total+'개 · 서로 다른 날 반복 어려움 '+v.repeated+'개 · 오늘 또는 밀린 복습 '+v.due+'개</p><p class="desk-muted">같은 날 여러 번 평가해도 반복 어려움 날짜는 한 번만 계산해. 예정 복습을 먼저, 다음으로 반복 어려움과 최근 모름을 우선해.</p>'+
+      (v.rows.length?'<ol class="desk-repeat-list">'+v.rows.map(function(x){return '<li><div><b>'+esc(x.title)+'</b><small>'+esc(x.unit||'단원 미분류')+' · '+esc(rating[x.rating])+' · '+esc(causes[x.cause])+'</small><small>어려웠던 날 '+x.difficultyDays+'일 / 평가 '+x.checks+'회 · '+esc(x.due?(x.due<day?'밀림 '+x.due:'오늘 예정'):'자율 복습')+'</small><div class="desk-repeat-history" aria-label="최근 날짜별 마지막 평가">'+x.recent.map(function(h){return '<span class="desk-repeat-'+h.rating+'">'+esc(h.date.slice(5))+' '+esc(rating[h.rating])+'</span>'}).join('')+'</div></div><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(x.due||day)+'" data-rc-quiz>다시 풀기</button></li>'}).join('')+'</ol>':'<p class="desk-muted">최근 보완할 자기평가 기록이 없어.</p>')+
+      (v.total>8?'<p class="desk-muted">우선 8개 표시 · 전체 '+v.total+'개</p>':'')+'<p class="desk-muted">저장된 자기평가를 보여 줘. 실제 시험 오답 여부나 실력을 단정하지 않고, 추천을 열기만 해서는 평가나 일정을 변경하지 않아.</p><button type="button" data-desk-go="review">전체 오답·복습 열기</button></section>';
+  }
+  function subjectWorkspaceMarkup(v,day,bank,transfer,history,historyStore,resources,unitData,repeatData){
     if(!v||!v.row)return '<section class="desk-subject-home" data-desk-section="subject-home"><h2>과목별 공부방</h2><p class="desk-muted">등록된 과목 기록이 아직 없어. 할 일, 노트, 복습 또는 시험을 등록해 봐.</p></section>';
     var g=v.row,c=g.growth&&g.growth.current;
     function list(items,render){return items.length?'<ul class="desk-note-list">'+items.slice(0,5).map(function(x){return '<li>'+render(x)+'</li>'}).join('')+'</ul>'+(items.length>5?'<p class="desk-muted">전체 '+items.length+'개 중 5개 표시</p>':''):'<p class="desk-muted">해당 기록 없음</p>'}
@@ -551,7 +575,7 @@
       '<article><h3>오답·맞춤 문제</h3>'+list(g.reviews,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>맞춤 문제</button>'})+'<button type="button" data-desk-go="review">전체 복습</button></article>'+
       '<article><h3>학습 노트</h3>'+list(g.notes,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date)+'</small>'})+(g.notes.length?'<button type="button" data-desk-subject-notes="'+esc(g.subject)+'">이 과목 노트 보기</button>':'')+'<button type="button" data-diary-ink data-ink-initial-subject="'+esc(g.subject)+'">이 과목 손글씨</button></article>'+
       '<article><h3>시험·성장 기록</h3>'+list(g.exams,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date+' · '+(x.dday===0?'D-day':'D-'+x.dday)+' · '+x.source)+'</small><small>'+esc(x.portion?'오늘 범위 '+x.portion.from+'~'+x.portion.to+' '+(x.portion.unit||'p.'):'등록 범위 확인 필요')+'</small>'})+
-      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+resourceMarkup(g.subject,resources)+unitEvidenceMarkup(unitData,day)+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+practiceHistoryMarkup(history,historyStore)+'</section>';
+      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+resourceMarkup(g.subject,resources)+unitEvidenceMarkup(unitData,day)+repeatedRecallMarkup(repeatData,day)+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+practiceHistoryMarkup(history,historyStore)+'</section>';
   }
   function coachSessionMarkup(v){
     if(!v)return '';
@@ -650,7 +674,8 @@
     var resources=null;try{if(subjectHome&&subjectHome.selected)resources={books:window.FC_BOOKS&&FC_BOOKS.subjectIndex?FC_BOOKS.subjectIndex(subjectHome.selected):null,ink:window.FC_DIARY_INK&&FC_DIARY_INK.subjectIndex?FC_DIARY_INK.subjectIndex(subjectHome.selected):null}}catch(e){}
     var longGrowth=longitudinalGrowth(day,longDays,planner,state.tasks,state.reviews,historyStore.entries,historyStore.available);
     var unitData=subjectHome&&subjectHome.selected?unitEvidence(day,subjectHome.selected,shared.notes,state.reviews,planner):null;
-    var data=JSON.stringify([unitData,longGrowth,resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
+    var repeatData=subjectHome&&subjectHome.selected?repeatedRecall(day,subjectHome.selected,state.reviews,planner,unitData):null;
+    var data=JSON.stringify([repeatData,unitData,longGrowth,resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&notebookKeys.get(el)===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     notebookKeys.set(el,data);
@@ -735,7 +760,7 @@
       (sprint.rows.length>7?'<p class="desk-muted">가까운 시험 7개 표시 · 전체 시험 '+sprint.rows.length+'개</p>':'')+
       '<div class="desk-ask-list"><button type="button" data-desk-go="dates">시험 일정·범위</button><button type="button" data-desk-ask="시험 직전 복습">흰둥이에게 확인</button></div><p class="desk-muted">과목명이 정확히 같은 복습만 연결해. 실제 시험 범위 포함 여부는 직접 확인해 줘. 학교 공지만으로 과목·범위를 추정하지 않아.</p></section>';
     }
-    el.innerHTML=historyHtml+coachMarkup(coach)+subjectWorkspaceMarkup(subjectHome,day,bank,transfer,practiceHistory,historyStore,resources,unitData)+personalCoachMarkup(personalCoach)+weeklyStrategyMarkup(weeklyStrategy)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
+    el.innerHTML=historyHtml+coachMarkup(coach)+subjectWorkspaceMarkup(subjectHome,day,bank,transfer,practiceHistory,historyStore,resources,unitData,repeatData)+personalCoachMarkup(personalCoach)+weeklyStrategyMarkup(weeklyStrategy)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+subjectGrowthMarkup(subjectGrowth)+longitudinalMarkup(longGrowth)+report;
