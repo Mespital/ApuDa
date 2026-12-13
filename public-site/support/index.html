@@ -74,6 +74,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:9px 8px
 #supportEditBanner p{margin:0 0 8px}#supportEditBanner button{max-width:100%;white-space:normal;padding:8px 14px}#supportResultRefresh:empty{display:none}#supportCopyTools label{display:flex;align-items:center;gap:8px;min-height:44px}
 .support-call-check{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px}
 .support-call-check fieldset{border:0;padding:0;margin:0;min-width:0}
+.support-call-check fieldset+fieldset{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}.support-call-check legend{font-weight:700}
 .support-call-check label{display:flex;align-items:flex-start;gap:8px;min-height:44px;padding-block:6px;line-height:1.55}
 .support-call-check input[type=checkbox]{flex:0 0 auto;width:20px;height:20px;margin:3px 0 0}
 .support-call-check .acts{margin:8px 0}.support-call-check .btn{min-height:44px;white-space:normal}
@@ -168,7 +169,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     <a class="support-consult-link" href="/support/v4/#calculator" target="_blank" rel="noopener noreferrer">암종만으로 간단히 확인 (새 탭)</a>
     <a class="support-consult-link" href="#wizard">질문에 답해 지원 찾기</a>
   </div>
-  <p><a class="support-consult-link" href="/support/v4/#faq" target="_blank" rel="noopener noreferrer">설문 없이 치료비 FAQ 보기 (새 탭)</a> <a class="support-consult-link" href="#supportSources">공식 안내 바로가기</a></p>
+  <p><a class="support-consult-link" href="/support/v4/#faq" target="_blank" rel="noopener noreferrer">설문 없이 치료비 FAQ 보기 (새 탭)</a> <a class="support-consult-link" href="#supportSources">공식 안내 바로가기</a> <a class="support-consult-link" href="#supportApplicationGuide">보건소 신청 기한 확인</a></p>
   <div class="pills"><span>약 3분</span><span>가입 없음</span><span>입력값은 저장·전송 안 됨</span></div>
 </section>
 
@@ -356,10 +357,12 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
         <li>“환자 동의나 위임 서류가 필요하다면, 어떤 양식을 어디로 보내면 되나요?”</li>
       </ul>
     </details>
-    <details class="support-call-check" id="supportCallCheck" hidden>
+    <details id="supportApplicationGuide" style="scroll-margin-top:76px"><summary>보건소 등록과 진료비 신청, 어떻게 다른가요?</summary><div class="support-application-steps" id="supportApplicationSteps"><p><b>보건소 등록과 진료비 신청은 달라요</b></p><ol><li><b>등록:</b> 환자의 주민등록지 관할 보건소에서 대상 여부를 확인하고 등록하세요. 등록 신청은 연중 받으며 매년 등록합니다.</li><li><b>진료비 신청:</b> 등록 후 진료비 영수증 등 요청받은 서류를 제출하세요. 국가암정보센터 안내는 진료비가 발생한 날부터 3개월 이내 신청을 원칙으로 해요. 그 기간이 지났더라도 포기하지 말고 보건소에 접수 가능 여부를 확인하세요.</li></ol><p><a href="https://www.cancer.go.kr/lay1/S1T559C563/contents.do" target="_blank" rel="noopener noreferrer">성인 신청 절차 (새 탭)</a> · <a href="https://www.cancer.go.kr/lay1/S1T559C561/contents.do" target="_blank" rel="noopener noreferrer">소아 신청 절차 (새 탭)</a></p><p id="supportApplicationCallLink" hidden><a class="support-consult-link" href="#supportCallCheck">보건소에 물어볼 질문 골라서 복사하기</a></p></div></details>
+    <details class="support-call-check" id="supportCallCheck" style="scroll-margin-top:76px" hidden>
       <summary>전화할 때 물어볼 질문 골라두기</summary>
       <p class="mini" id="supportCallHint">공통 질문 문장만 복사해요. 입력한 설문 답변이나 진료정보는 포함되지 않습니다.</p>
-      <fieldset id="supportCallOptions" aria-describedby="supportCallHint"><legend>필요한 질문 선택</legend></fieldset>
+      <fieldset id="supportCallOptions" aria-describedby="supportCallHint"><legend>병원·공통 상담 질문</legend></fieldset>
+      <fieldset id="supportCallPublicHealth" aria-describedby="supportCallHint"><legend>보건소에 물어볼 질문</legend></fieldset>
       <p id="supportCallCount" role="status" aria-atomic="true">선택한 질문 0개</p>
       <div class="acts"><button type="button" class="btn p" id="supportCallCopy" disabled>고른 질문 복사</button><button type="button" class="btn s" id="supportCallClear" disabled>선택 지우기</button></div>
       <p id="supportCallStatus" role="status"></p>
@@ -443,7 +446,7 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   <p class="mini">2025년 적용 기준(보건복지부·건강보험공단 2025.8.28 보도자료). 2026년 상한액 표는 위 공단 링크에서 확인할 수 있어요. 내 진료연도나 소득구간이 헷갈리면 공단 1577-1000에 문의하세요.</p>
 
   <h2 style="margin-top:22px">2026년 기준중위소득(월)</h2>
-  <p>재난적 의료비·긴급복지·소아암 지원의 소득 기준이 되는 금액이에요.</p>
+  <p>재난적 의료비·긴급복지·소아암 지원에서 참고하는 소득 기준표예요. 일반 건강보험에 가입한 소아암 환자의 지원은 가구 소득과 재산을 함께 확인해요. 이 표만으로 지원 여부를 판단할 수 없어요.</p>
   <p id="supportMedianFallback">표가 열리지 않으면 <a href="https://www.mohw.go.kr/menu.es?mid=a10708010900" target="_blank" rel="noopener noreferrer">보건복지부 기준중위소득 안내 (새 탭)</a>를 참고하세요.</p>
   <table id="supportMedianTable" hidden><thead><tr><th>가구원</th><th class="r">100%</th><th class="r">75%</th><th class="r">120%</th></tr></thead><tbody id="mi"></tbody></table>
 </section>
@@ -457,13 +460,15 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
     <li><a href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?mode=view&amp;articleNo=10946900" target="_blank" rel="noopener noreferrer">본인부담상한제 · 국민건강보험공단 (새 탭)</a></li>
     <li><a href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?mode=view&amp;articleNo=10946938" target="_blank" rel="noopener noreferrer">재난적의료비 · 국민건강보험공단 (새 탭)</a></li>
     <li><a href="https://cancer.go.kr/lay1/S1T559C560/contents.do" target="_blank" rel="noopener noreferrer">암환자 의료비 지원 · 국가암정보센터 (새 탭)</a></li>
+    <li><a href="https://www.cancer.go.kr/lay1/S1T559C561/contents.do" target="_blank" rel="noopener noreferrer">소아암 의료비 지원 공식 안내 (새 탭)</a></li>
+    <li><a href="https://www.cancer.go.kr/lay1/S1T559C563/contents.do" target="_blank" rel="noopener noreferrer">성인 의료급여·차상위 공식 안내 (새 탭)</a></li>
     <li><a href="https://www.129.go.kr/counsel/counsel01.do" target="_blank" rel="noopener noreferrer">129 상담 방법 · 보건복지상담센터 (새 탭)</a></li>
   </ul>
   <p class="mini">링크가 열리지 않으면 <a href="tel:1577-1000">공단 1577-1000</a> 또는 <a href="tel:129">보건복지상담센터 129</a>로 문의할 수 있어요.</p>
 </section>
 
 <p class="foot">
-  <b>관련 제도 안내.</b> 상한제와 재난적 의료비는 자동 판정하거나 개인별 예상 지원액을 계산하지 않아요. 산정특례(암 급여 본인부담 5%, 등록 후 5년, 확진 30일 이내 신청 시 확진일부터 적용), 재난적 의료비(기준중위소득 100% 이하·가구 재산세 과세표준 합계 7억 원 이하, 소득구간별 의료비 부담 기준 초과 시 50~80% 지원, 연 5천만원 한도, 최종 진료일(입원은 퇴원일) 다음 날부터 180일 이내 신청), 암환자 의료비 지원(성인 의료급여·차상위 연 최대 300만원, 소아 연 2,000만~3,000만원, 소아는 중위소득 120% 이하), 긴급복지 의료지원(중위소득 75% 이하·위기사유, 300만원 이내 1회·최대 2회) 기준을 사용했어요. 기준은 해마다 바뀔 수 있어요(2026년 10월 확인).<br>
+  <b>관련 제도 안내.</b> 상한제와 재난적 의료비는 자동 판정하거나 개인별 예상 지원액을 계산하지 않아요. 산정특례(암 급여 본인부담 5%, 등록 후 5년, 확진 30일 이내 신청 시 확진일부터 적용), 재난적 의료비(기준중위소득 100% 이하·가구 재산세 과세표준 합계 7억 원 이하, 소득구간별 의료비 부담 기준 초과 시 50~80% 지원, 연 5천만원 한도, 최종 진료일(입원은 퇴원일) 다음 날부터 180일 이내 신청), 암환자 의료비 지원(성인 의료급여·차상위 연 최대 300만원, 소아 연 2,000만~3,000만원, 일반 건강보험 가입 소아는 가구 소득·재산을 함께 확인하며, 의료급여·차상위 본인부담경감 소아는 이 소득·재산 조사를 적용하지 않음), 긴급복지 의료지원(중위소득 75% 이하·위기사유, 300만원 이내 1회·최대 2회) 기준을 사용했어요. 기준은 해마다 바뀔 수 있어요(2026년 10월 확인).<br>
   더 자세한 조건은 <a href="/support/v4/" target="_blank" rel="noopener noreferrer">상세 지원 안내 (새 탭)</a>에서 볼 수 있어요. <a href="/support/v4/#directory" target="_blank" rel="noopener noreferrer">질문 없이 지원 제도 목록 보기 (새 탭)</a>. 문의: 국민건강보험공단 1577-1000 · 보건복지상담센터 129 · 국가암지식정보센터 1577-8899 · 병원 원무과·의료사회복지팀.<br><br>
   [안내] 이 정보는 일반적인 건강·복지 정보를 알기 쉽게 정리한 참고 자료이며, 실제 지원 여부와 금액은 각 기관의 심사로 정해집니다. 의사의 진료·진단·처방을 대신하지 않습니다. 입력한 값은 이 화면 안에서만 계산되고 저장·전송되지 않습니다. ApuDa는 이 정보를 근거로 한 개별 판단이나 그 결과에 대해 책임을 지지 않습니다.
 </p>
@@ -657,12 +662,16 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
       body:{what:'',where:'주소지 보건소(국가암지식정보센터·보건소 안내)',need:'등록 신청서, 개인정보 동의서, 진단서(최초), 진료비 영수증 또는 납입확인서, 통장 사본',tel:[['국가암지식정보센터','1577-8899'],['보건복지상담센터','129']]}};
     if(S.who==='child'){
       ca.body.what='만 18세 미만 암환자의 본인부담 의료비를 백혈병 연 최대 3,000만원, 그 밖의 암 연 최대 2,000만원(조혈모세포이식 시 3,000만원)까지 지원해요. 건강보험 가입자는 소득(중위소득 120% 이하)·재산 조사를 받아요.';
-      if(S.ins==='aid'||S.ins==='near'){ca.st='ok';ca.amt='연 최대 2,000만~3,000만원';ca.why='의료급여·차상위 소아 환자는 지원 대상이에요.'}
+      if(S.ins==='aid'||S.ins==='near'){ca.st='ok';ca.amt='연 최대 2,000만~3,000만원';ca.why='입력한 의료급여·차상위 자격에 해당하는지와 신청 절차를 보건소에 확인하세요.'}
       else {ca.st='warn';ca.amt='';ca.why='입력한 월 소득만으로는 지원 여부를 정하지 않아요. 보건소에서 소득과 재산을 함께 확인해 주세요.'}
     } else {
-      ca.body.what='성인 의료급여 수급자와 건강보험 차상위 본인부담 경감 대상자의 암 의료비(급여·비급여)를 연 최대 300만원, 진단 연도부터 연속 최대 3년 지원해요. 건강보험 일반 가입자 신규 지원은 2021년 7월부터 중단됐어요.';
-      if(S.ins==='aid'||S.ins==='near'){ca.st='ok';ca.amt='연 최대 300만원 (최대 3년)';ca.why='의료급여·차상위 자격이면 대상이에요.'}
-      else if(S.ins==='unk'){ca.st='warn';ca.amt='연 최대 300만원';ca.why='의료급여·차상위 자격인지 주민센터에서 확인해 보세요.'}
+      ca.body.what='성인 의료급여 수급자와 건강보험 차상위 본인부담 경감 대상자의 암 의료비(급여·비급여)를 연 최대 300만원, 의료비 지원이 시작된 해부터 연속 최대 3년 지원해요. 건강보험 일반 가입자 신규 지원은 2021년 7월부터 중단됐어요.';
+      if(S.ins==='aid'||S.ins==='near'){ca.st='ok';ca.amt='연 최대 300만원 (최대 3년)';ca.why='입력한 의료급여·차상위 자격을 기준으로 먼저 문의할 제도예요. 최종 대상은 보건소에서 확인해요.'}
+      else if(S.ins==='unk'){
+        ca.st='warn';ca.amt='';ca.why='자격을 모르면 개인 한도는 표시하지 않아요. 의료급여·차상위 본인부담경감 대상인지 주민센터에서 확인해 보세요.';
+        ca.body.where='① 주민센터: 내 의료급여·차상위 본인부담경감 자격 확인<br>② 환자 주소지 관할 보건소: 암환자 의료비 지원 등록·서류·기한 문의<br><a href="https://www.cancer.go.kr/lay1/S1T559C563/contents.do" target="_blank" rel="noopener noreferrer">성인 암환자 의료비 공식 안내 (새 탭)</a>';
+        ca.body.tel=[['어디에 문의할지 모르면 보건복지상담센터','129']];
+      }
       else ca.why='건강보험 일반 가입 성인은 신규 지원이 중단됐어요.';
     }
     out.push(ca);
@@ -749,15 +758,15 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     var ord={ok:0,warn:1,no:2};list.sort(function(a,b){return ord[a.st]-ord[b.st]});
     var ok=list.filter(function(x){return x.st==='ok'}).length,chk=list.filter(function(x){return x.st==='warn'}).length;
     $('#sumOk').textContent=ok+'개';$('#sumChk').textContent=chk+'개';
-    $('#resLead').textContent='답한 내용으로 대략 판단했어요. 카드를 누르면 신청처와 준비물이 나와요.';
-    var B={ok:['b-ok','상담 권장'],warn:['b-warn','확인해 보세요'],no:['b-no','해당 어려움']};
+    $('#resLead').textContent='입력한 답변을 바탕으로 문의할 제도를 모았어요. 카드를 누르면 신청처와 준비물이 나와요.';
+    var B={ok:['b-ok','상담 권장'],warn:['b-warn','확인해 보세요'],no:['b-no','추가 조건 확인']};
     $('#supportNextContactText').textContent=S.crisis==='y'
       ?'생계가 갑자기 어려워졌다면 129에 긴급복지를 문의하세요. 치료비 지원은 병원 사회사업실이나 공단에도 함께 물어보세요.'
       :S.crisis==='unk'?'생계 위기에 해당하는지 애매하면 129에 물어보세요. 치료비와 서류는 병원 의료사회복지팀에서 상담할 수 있어요.'
       :'어느 제도부터 물어볼지 모르겠다면 다니는 병원의 의료사회복지팀에 전화하세요. “치료비 부담이 커서 지원 상담을 받고 싶어요”라고 말하면 돼요.';
     $('#resList').innerHTML=list.map(function(x,i){var b=B[x.st];
       return '<article class="res'+(x.st==='no'?' no':'')+(i<2&&x.st!=='no'?' on':'')+'"><button type="button" aria-controls="support-result-panel-'+i+'" aria-labelledby="support-result-title-'+i+'" aria-expanded="'+(i<2&&x.st!=='no')+'"><span class="badge '+b[0]+'">'+b[1]+'</span><span><span class="res-title" id="support-result-title-'+i+'">'+x.title+'</span>'+(x.amt?'<span class="amt">'+x.amt+'</span>':'')+'<span class="why">'+x.why+'</span></span></button>'+
-      '<div class="body" id="support-result-panel-'+i+'"><dl><dt>무엇</dt><dd>'+x.body.what+'</dd><dt>어디서</dt><dd>'+x.body.where+'</dd><dt>준비물</dt><dd>'+x.body.need+'</dd></dl>'+
+      '<div class="body" id="support-result-panel-'+i+'"><dl><dt>무엇</dt><dd>'+x.body.what+'</dd><dt>어디서</dt><dd>'+x.body.where+'</dd><dt>준비물</dt><dd>'+x.body.need+'</dd></dl>'+(x.id==='ca'&&x.st!=='no'?'<div class="support-application-steps"><p><b>보건소 등록과 진료비 신청은 달라요</b></p><ol><li><b>등록:</b> 환자의 주민등록지 관할 보건소에서 대상 여부를 확인하고 등록하세요. 등록 신청은 연중 받으며 매년 등록합니다.</li><li><b>진료비 신청:</b> 등록 후 진료비 영수증 등 요청받은 서류를 제출하세요. 국가암정보센터 안내는 진료비가 발생한 날부터 3개월 이내 신청을 원칙으로 해요. 그 기간이 지났더라도 포기하지 말고 보건소에 접수 가능 여부를 확인하세요.</li></ol><p><a href="https://www.cancer.go.kr/lay1/S1T559C563/contents.do" target="_blank" rel="noopener noreferrer">성인 신청 절차 (새 탭)</a> · <a href="https://www.cancer.go.kr/lay1/S1T559C561/contents.do" target="_blank" rel="noopener noreferrer">소아 신청 절차 (새 탭)</a></p></div>':'')+
       x.body.tel.map(function(t){return '<a class="tel" href="tel:'+t[1]+'">☎ '+t[0]+' '+t[1]+'</a>'}).join('')+'</div></article>'}).join('');
     var todo=[];
     if(S.dx!=='dno')todo.push('병원 원무과에 “산정특례 등록됐나요?” 확인하기');else todo.push('확진되면 그날 원무과에 산정특례 신청하기');
@@ -939,8 +948,8 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     $('#supportCopyStatus').textContent='';
     if(!this.checked){showCopyPanel(commonConsultText,true,false);return;}
     var L={ok:'상담 권장',warn:'확인 필요',no:'해당 어려움'};
-    var t='[ApuDa 암 치료비 지원 확인 결과]\n'+last.filter(function(x){return x.st!=='no'}).map(function(x){return '· '+x.title+' — '+L[x.st]+(x.amt?' / '+x.amt:'')+'\n  '+x.why+'\n  신청: '+x.body.where.replace(/<[^>]+>/g,'')}).join('\n')+
-      '\n\n※ 대략적인 판단이에요. 실제 지원은 기관 심사로 정해져요.\nhttps://apuda.app/support/';
+    var t='[ApuDa 암 치료비 지원 상담 참고자료]\n'+last.filter(function(x){return x.st!=='no'}).map(function(x){return '· '+x.title+' — '+L[x.st]+(x.amt?' / '+x.amt:'')+'\n  '+x.why+'\n  신청: '+x.body.where.replace(/<[^>]+>/g,'')}).join('\n')+
+      '\n\n※ 이 자료는 상담용이며 신청 자격이나 지급액을 확정하지 않아요.\nhttps://apuda.app/support/';
     showCopyPanel(t,true,false);
   };
   window.addEventListener('pagehide',clearSupportCopy);
@@ -958,14 +967,16 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
   }
   // Only predefined public prompts are copied; never read the questionnaire or the search fields.
   var callCheck=$('#supportCallCheck'),callOptions=$('#supportCallOptions');
-  var callPrompts=$$('#supportConsultPrep > details:not(#supportCallCheck) li').map(function(li){return li.textContent.trim().replace(/^[“"]|[”"]$/g,'')});
+  var callPrompts=$$('#supportConsultPrep > details:not(#supportCallCheck):not(#supportApplicationGuide) li').map(function(li){return li.textContent.trim().replace(/^[“"]|[”"]$/g,'')});
+  var generalCallCount=callPrompts.length,publicHealthOptions=$('#supportCallPublicHealth');
+  callPrompts=callPrompts.concat(['올해 대상자 등록이 되어 있는지, 다시 등록하려면 어떤 서류가 필요한지 알려주실 수 있나요?','제가 가진 진료비 영수증은 언제까지 신청할 수 있나요? 시간이 지났다면 지금도 접수할 수 있나요?','가족이 대신 방문할 때 필요한 서류와 제출 방법을 알려주실 수 있나요?']);
   callPrompts.forEach(function(text,i){
     var label=document.createElement('label'),box=document.createElement('input');
     box.type='checkbox';box.autocomplete='off';box.value=String(i);
-    label.append(box,document.createTextNode(text));callOptions.append(label);
+    label.append(box,document.createTextNode(text));(i<generalCallCount?callOptions:publicHealthOptions).append(label);
   });
   var callCopy=$('#supportCallCopy'),callClear=$('#supportCallClear'),callStatus=$('#supportCallStatus'),callManual=$('#supportCallManual'),callText=$('#supportCallText'),callRevision=0;
-  function selectedCallQuestions(){return Array.from(callOptions.querySelectorAll('input:checked')).map(function(el){return callPrompts[Number(el.value)]}).filter(Boolean)}
+  function selectedCallQuestions(){return Array.from(callCheck.querySelectorAll('fieldset input:checked')).map(function(el){return callPrompts[Number(el.value)]}).filter(Boolean)}
   function showCallCount(){
     var n=selectedCallQuestions().length;
     $('#supportCallCount').textContent='선택한 질문 '+n+'개';
@@ -974,10 +985,10 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
   function resetCallFeedback(){
     callRevision++;callStatus.textContent='';callManual.hidden=true;callText.value='';showCallCount();
   }
-  callOptions.addEventListener('change',resetCallFeedback);
+  callCheck.addEventListener('change',resetCallFeedback);
   callClear.onclick=function(){
     if(callClear.disabled)return;
-    callOptions.querySelectorAll('input:checked').forEach(function(x){x.checked=false});
+    callCheck.querySelectorAll('fieldset input:checked').forEach(function(x){x.checked=false});
     resetCallFeedback();callOptions.querySelector('input')?.focus();
   };
   function selectCallText(){
@@ -1000,8 +1011,13 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
     }
   };
   callCheck.addEventListener('toggle',function(){if(!callCheck.open)resetCallFeedback()});
-  window.addEventListener('pagehide',function(){callOptions.querySelectorAll('input:checked').forEach(function(x){x.checked=false});resetCallFeedback()});
+  window.addEventListener('pagehide',function(){callCheck.querySelectorAll('fieldset input:checked').forEach(function(x){x.checked=false});resetCallFeedback()});
   showCallCount();callCheck.hidden=!callPrompts.length;
+  var publicHealthCallLink=$('#supportApplicationCallLink');
+  publicHealthCallLink.hidden=false;
+  publicHealthCallLink.querySelector('a').addEventListener('click',function(e){e.preventDefault();if(location.hash!=='#supportCallCheck')history.pushState(null,'','#supportCallCheck');callCheck.open=true;callCheck.scrollIntoView({block:'start'});callCheck.querySelector('summary').focus({preventScroll:true})});
+  function openSupportCallCheck(){if(location.hash==='#supportCallCheck')callCheck.open=true;}
+  window.addEventListener('hashchange',openSupportCallCheck);openSupportCallCheck();
   if(['#supportConsultPrep','#supportDocumentGuide','#supportProxyGuide','#supportFallbackGuide'].includes(location.hash)){
     requestAnimationFrame(function(){
       var target=document.getElementById(location.hash.slice(1));
@@ -1030,6 +1046,8 @@ $$('[data-step]').forEach(function(c){c.hidden=(+c.dataset.step!==n)});$('#resul
   calc();$('#supportCalcControls').hidden=false;$('#supportCalcFallback').hidden=true;renderOrgs();
   $('#supportOrgSearchTools').hidden=false;
   $('[data-step="1"]').hidden=false;$('#supportOfflineGuide').hidden=true;
+  function openSupportApplicationGuide(){if(location.hash==='#supportApplicationGuide'){const guide=$('#supportApplicationGuide');if(guide)guide.open=true;}}
+  window.addEventListener('hashchange',openSupportApplicationGuide);openSupportApplicationGuide();
   if(location.hash==='#wizard'){
     requestAnimationFrame(function(){
       if(document.activeElement===document.body||document.activeElement===$('#wizard')){
