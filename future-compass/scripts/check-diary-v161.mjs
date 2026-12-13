@@ -336,3 +336,12 @@ assert.equal(fn('2026-12-13',[],[],{},null).rows.length,0);
 assert.match(tablet,/subjectGrowthMarkup\(subjectGrowth\)/);assert.match(study,/subjectGrowthInsights: subjectGrowthInsights/);
 console.log('PASS: V178 equal windows, recorded minutes, missing evidence, task deduplication, rating recovery and read-only subject analysis');
 }
+
+{
+const fn=new Function('addD',part(study,'  function weeklyStrategy(','  function weeklyStrategyInsights(')+';return weeklyStrategy;')(plus);
+const day='2026-12-13',tasks=[{id:'a',date:'2026-12-13',title:'과제',subject:'수학'},{id:'b',date:'2026-12-19',title:'미래 과제',subject:'영어'},{id:'c',date:'2026-12-20',title:'범위 밖'},{id:'d',date:day,done:true},{id:'e',date:day}],dates=[{id:'x',date:day,title:'제출',kind:'과제'}],reviews=[{id:'r',subject:'수학'},{id:'r',subject:'수학'},{id:'z',subject:'국어'}],p={pri:{a:{p:'A',est:20},e:{st:'no'}},again:{r:['2026-12-12','2026-12-19'],z:['2026-12-20']},againDone:{}},c={items:[{id:'r',subject:'수학'}]},e={rows:[{id:'test',date:'2026-12-14',subject:'영어',stage:'D-1'},{id:'out',date:'2026-12-20'}]},l={start:'2026-12-07',end:day,minutes:50},args=[day,tasks,dates,reviews,p,c,e,l],before=JSON.stringify(args),v=fn(...args);
+assert.equal(v.end,'2026-12-19');assert.equal(v.rows.length,5);assert.equal(v.rows[0].type,'deadline');assert.equal(v.rows[1].type,'exam');assert.equal(v.manual,1);assert.equal(v.estimated,80);assert.equal(v.reference,50);assert.equal(v.allocated,50);assert.equal(v.remaining,0);assert.equal(v.rows.filter(x=>x.key==='review:r').length,1);assert.equal(v.groups.reduce((a,b)=>a+b.proposed,0),50);assert.equal(v.first.length,3);assert.equal(JSON.stringify(args),before);
+const missing=fn(day,tasks,dates,reviews,p,c,e,null);assert.equal(missing.reference,null);assert.equal(missing.allocated,null);assert.ok(missing.rows.every(x=>x.proposed===null));assert.equal(fn(day,[],[],[],{},null,null,null).rows.length,0);
+assert.match(tablet,/weeklyStrategyMarkup\(weeklyStrategy\)/);assert.match(study,/weeklyStrategyInsights: weeklyStrategyInsights/);
+console.log('PASS: V179 rolling strategy horizon, priority, reference cap, unknown budgets, deduplication and read-only proposals');
+}
