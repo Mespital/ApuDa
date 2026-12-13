@@ -356,12 +356,14 @@
   }
   // V182: read-only subject workspace, exact registered names; no automatic schedule changes.
   var subjectWorkspace='',questionStage='concept';
-  function subjectWorkspaceModel(day,selected,weekly,growth,notes,reviews,exams,sprint){
+  function subjectWorkspaceModel(day,selected,weekly,growth,notes,reviews,exams,sprint,coursePlan){
     var groups=new Map();
-    function group(s){var name=String(s||'').trim()||'과목 미지정';if(!groups.has(name))groups.set(name,{subject:name,plans:[],notes:[],reviews:[],exams:[],growth:null});return groups.get(name)}
+    function group(s){var name=String(s||'').trim()||'과목 미지정';if(!groups.has(name))groups.set(name,{subject:name,plans:[],notes:[],reviews:[],exams:[],growth:null,semesters:[]});return groups.get(name)}
     function array(x){return Array.isArray(x)?x:[]}
     array(weekly&&weekly.rows).forEach(function(x){if(x&&x.key&&x.type!=='review'&&x.type!=='exam')group(x.subject).plans.push(x)});
     array(growth&&growth.rows).forEach(function(x){if(x&&x.subject)group(x.subject).growth=x});
+    // V213: use only explicitly saved course selections, never infer enrollment.
+    [1,2].forEach(function(sem){var list=coursePlan&&coursePlan['s'+sem];array(list).slice(0,100).forEach(function(x){if(typeof x!=='string'||!x.trim()||x.trim().length>80)return;var g=group(x.trim());if(!g.semesters.includes(sem))g.semesters.push(sem)})});
     var noteIds=new Set(),reviewIds=new Set(),examIds=new Set(),examPairs=new Set(),pending=new Map();
     array(weekly&&weekly.rows).forEach(function(x){if(x&&x.type==='review'&&typeof x.key==='string')pending.set(x.key.slice(7),x)});
     array(notes).forEach(function(x){if(!x||!x.id||noteIds.has(x.id))return;noteIds.add(x.id);group(x.subject).notes.push({id:String(x.id),title:String(x.topic||String(x.summary||'').split('\n')[0]||'수업 노트').slice(0,80),date:String(x.date||'')})});
@@ -370,8 +372,13 @@
     array(sprint&&sprint.rows).forEach(function(x){if(!x||!x.id||x.date<day)return;var name=String(x.subject||'').trim()||'과목 미지정';if(examPairs.has(name+'|'+x.date))return;examPairs.add(name+'|'+x.date);group(name).exams.push({id:x.id,title:String(x.title||'시험'),date:x.date,dday:x.dday,portion:x.portion||null,source:x.source||'등록 시험 시간표'})});
     var rows=Array.from(groups.values()).sort(function(a,b){return a.subject.localeCompare(b.subject,'ko')});
     rows.forEach(function(g){g.notes.sort(function(a,b){return b.date.localeCompare(a.date)||a.id.localeCompare(b.id)});g.reviews.sort(function(a,b){return Number(b.priority)-Number(a.priority)||a.date.localeCompare(b.date)||a.id.localeCompare(b.id)});g.exams.sort(function(a,b){return a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id))})});
-    var row=rows.find(function(x){return x.subject===selected})||rows[0]||null;
-    return {subjects:rows.map(function(x){return x.subject}),selected:row?row.subject:'',row:row};
+    // V214: explicit title markers only; untagged work stays unclassified.
+    rows.forEach(function(g){
+      g.tracks={school:0,suneung:0,both:0,unclassified:0};
+      g.plans.forEach(function(x){var m=/^\s*\[(내신|수능|공통)\]/.exec(String(x.title||''));var key=!m?'unclassified':m[1]==='내신'?'school':m[1]==='수능'?'suneung':'both';g.tracks[key]++});
+    });
+    var row=rows.find(function(x){return x.subject===selected})||rows.find(function(x){return x.plans.length||x.notes.length||x.reviews.length||x.exams.length||x.growth})||rows[0]||null;
+    return {subjects:rows.map(function(x){return x.subject}),selected:row?row.subject:'',row:row,courses:rows.filter(function(x){return x.semesters.length}).map(function(x){return {subject:x.subject,semesters:x.semesters}})};
   }
   // V199: preserve disclosures only for the same subject, stage and unique unchanged card.
   function retainedBankDisclosures(before,after){
@@ -586,11 +593,13 @@
       (v.total>8?'<p class="desk-muted">우선 8개 표시 · 전체 '+v.total+'개</p>':'')+'<p class="desk-muted">저장된 자기평가를 보여 줘. 실제 시험 오답 여부나 실력을 단정하지 않고, 추천을 열기만 해서는 평가나 일정을 변경하지 않아.</p><button type="button" data-desk-go="review">전체 오답·복습 열기</button></section>';
   }
   function subjectWorkspaceMarkup(v,day,bank,transfer,history,historyStore,resources,unitData,repeatData){
-    if(!v||!v.row)return '<section class="desk-subject-home" data-desk-section="subject-home"><h2>과목별 공부방</h2><p class="desk-muted">등록된 과목 기록이 아직 없어. 할 일, 노트, 복습 또는 시험을 등록해 봐.</p></section>';
+    if(!v||!v.row)return '<section class="desk-subject-home" data-desk-section="subject-home"><h2>과목별 공부방</h2><p class="desk-muted">등록된 과목 기록이 아직 없어. 할 일, 노트, 복습 또는 시험을 등록해 봐.</p><button type="button" data-desk-go="courses">고2 선택과목 확인·등록</button></section>';
     var g=v.row,c=g.growth&&g.growth.current;
+    var coursePanel='<details class="desk-course-plan"><summary><b>고2 선택과목 준비 공간</b></summary><p class="desk-muted">저장한 선택 계획 기준 · 실제 수강 확정 여부는 학교에서 확인해 줘.</p>'+([1,2].map(function(sem){var picks=(v.courses||[]).filter(function(x){return x.semesters.includes(sem)});return '<h4>2학년 '+sem+'학기</h4><p>'+ (picks.length?picks.map(function(x){return '<button type="button" data-desk-course-subject="'+esc(x.subject)+'">'+esc(x.subject)+'</button>'}).join(' '):'선택 계획 미등록')+'</p>'}).join(''))+'<button type="button" data-desk-go="courses">선택과목 확인·등록</button></details>';
+    var t=g.tracks||{school:0,suneung:0,both:0,unclassified:0},trackPanel='<div class="desk-study-tracks"><h3>내신·수능 학습 구분</h3><p>내신 '+t.school+'개 · 수능 '+t.suneung+'개 · 공통 '+t.both+'개 · 미분류 '+t.unclassified+'개</p><p class="desk-muted">학습 계획 제목 앞에 [내신], [수능], [공통]을 붙이면 구분돼. 향후 7일과 밀린 계획만 집계하며 시험 성적이나 수능 과목을 추정하지 않아.</p><button type="button" data-desk-go="week">학습 계획 확인</button></div>';
     function list(items,render){return items.length?'<ul class="desk-note-list">'+items.slice(0,5).map(function(x){return '<li>'+render(x)+'</li>'}).join('')+'</ul>'+(items.length>5?'<p class="desk-muted">전체 '+items.length+'개 중 5개 표시</p>':''):'<p class="desk-muted">해당 기록 없음</p>'}
     return '<section class="desk-subject-home" data-desk-section="subject-home"><div class="desk-notebook-head"><h2>과목별 공부방</h2><label>과목 선택 <select data-desk-subject-home-select>'+v.subjects.map(function(x){return '<option value="'+esc(x)+'"'+(x===v.selected?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></label></div>'+
-      '<p class="desk-muted">등록된 과목명 기준 · 계획은 향후 7일과 밀린 항목 · 시험은 예정 기록 · 노트와 미완료 복습은 전체 저장 목록 기준</p><div class="desk-learning-metrics"><div><small>최근 7일 집중</small><b>'+(c&&c.focusRecords?c.minutes+'분':'기록 없음')+'</b></div><div><small>미완료 복습</small><b>'+g.reviews.length+'개</b></div><div><small>학습 노트</small><b>'+g.notes.length+'개</b></div></div>'+
+      coursePanel+trackPanel+'<p class="desk-muted">등록된 과목명 기준 · 계획은 향후 7일과 밀린 항목 · 시험은 예정 기록 · 노트와 미완료 복습은 전체 저장 목록 기준</p><div class="desk-learning-metrics"><div><small>최근 7일 집중</small><b>'+(c&&c.focusRecords?c.minutes+'분':'기록 없음')+'</b></div><div><small>미완료 복습</small><b>'+g.reviews.length+'개</b></div><div><small>학습 노트</small><b>'+g.notes.length+'개</b></div></div>'+
       '<div class="desk-subject-home-grid"><article><h3>학습 계획</h3>'+list(g.plans,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date+' · '+x.reason)+'</small>'+strategyButton(x,day)})+'<button type="button" data-desk-go="week">전체 계획</button></article>'+
       '<article><h3>오답·맞춤 문제</h3>'+list(g.reviews,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>맞춤 문제</button>'})+'<button type="button" data-desk-go="review">전체 복습</button></article>'+
       '<article><h3>학습 노트</h3>'+list(g.notes,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date)+'</small>'})+(g.notes.length?'<button type="button" data-desk-subject-notes="'+esc(g.subject)+'">이 과목 노트 보기</button>':'')+'<button type="button" data-diary-ink data-ink-initial-subject="'+esc(g.subject)+'">이 과목 손글씨</button></article>'+
@@ -684,7 +693,8 @@
     try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.subjectGrowthInsights)subjectGrowth=SHIRO_STUDY.subjectGrowthInsights()}catch(e){}
     var weeklyStrategy=snapshot?snapshot.weekly:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.weeklyStrategyInsights)weeklyStrategy=SHIRO_STUDY.weeklyStrategyInsights()}catch(e){}
     var subjectHome=null;try{
-      subjectHome=subjectWorkspaceModel(day,subjectWorkspace,weeklyStrategy,subjectGrowth,shared.notes,typeof state!=='undefined'?state.reviews:[],shared.exams,sprint);
+      var coursePlan=null;try{if(window.FC_PATH&&FC_PATH.load)coursePlan=(FC_PATH.load()||{}).plan}catch(e){}
+      subjectHome=subjectWorkspaceModel(day,subjectWorkspace,weeklyStrategy,subjectGrowth,shared.notes,typeof state!=='undefined'?state.reviews:[],shared.exams,sprint,coursePlan);
       subjectWorkspace=subjectHome.selected;
     }catch(e){}
     var bank=null;try{if(subjectHome&&subjectHome.selected&&window.FC_RECALL&&FC_RECALL.questionBank)bank=FC_RECALL.questionBank(subjectHome.selected)}catch(e){}
@@ -998,6 +1008,10 @@
     }
     if(b.dataset.deskBankStage&&['concept','basic','application','practice'].includes(b.dataset.deskBankStage)){
       if(questionStage!==b.dataset.deskBankStage)bankMemory=null;questionStage=b.dataset.deskBankStage;sync();var selected=document.querySelector('[data-desk-bank-stage][aria-pressed="true"]');if(selected)selected.focus({preventScroll:true});return;
+    }
+    if(b.hasAttribute('data-desk-course-subject')){
+      var field=document.querySelector('[data-desk-subject-home-select]'),name=b.dataset.deskCourseSubject;
+      if(field&&Array.from(field.options).some(function(o){return o.value===name})){field.value=name;field.dispatchEvent(new Event('change',{bubbles:true}));jumpSection('subject-home')}return;
     }
     if(b.hasAttribute('data-desk-subject-notes')){
       var name=b.dataset.deskSubjectNotes,notes=window.FC_NOTES&&FC_NOTES.diaryIndex?FC_NOTES.diaryIndex():[];

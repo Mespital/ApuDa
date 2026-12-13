@@ -338,7 +338,7 @@ console.log('PASS: V178 equal windows, recorded minutes, missing evidence, task 
 }
 
 {
-const fn=new Function('addD',part(study,'  function weeklyStrategy(','  function weeklyStrategyInsights(')+';return weeklyStrategy;')(plus);
+const fn=new Function('addD',part(study,'  function winterTemplate(','  function weeklyStrategyInsights(')+';return weeklyStrategy;')(plus);
 const day='2026-12-13',tasks=[{id:'a',date:'2026-12-13',title:'과제',subject:'수학'},{id:'b',date:'2026-12-19',title:'미래 과제',subject:'영어'},{id:'c',date:'2026-12-20',title:'범위 밖'},{id:'d',date:day,done:true},{id:'e',date:day}],dates=[{id:'x',date:day,title:'제출',kind:'과제'}],reviews=[{id:'r',subject:'수학'},{id:'r',subject:'수학'},{id:'z',subject:'국어'}],p={pri:{a:{p:'A',est:20},e:{st:'no'}},again:{r:['2026-12-12','2026-12-19'],z:['2026-12-20']},againDone:{}},c={items:[{id:'r',subject:'수학'}]},e={rows:[{id:'test',date:'2026-12-14',subject:'영어',stage:'D-1'},{id:'out',date:'2026-12-20'}]},l={start:'2026-12-07',end:day,minutes:50},args=[day,tasks,dates,reviews,p,c,e,l],before=JSON.stringify(args),v=fn(...args);
 assert.equal(v.end,'2026-12-19');assert.equal(v.rows.length,5);assert.equal(v.rows[0].type,'deadline');assert.equal(v.rows[1].type,'exam');assert.equal(v.manual,1);assert.equal(v.estimated,80);assert.equal(v.reference,50);assert.equal(v.allocated,50);assert.equal(v.remaining,0);assert.equal(v.rows.filter(x=>x.key==='review:r').length,1);assert.equal(v.groups.reduce((a,b)=>a+b.proposed,0),50);assert.equal(v.first.length,3);assert.equal(JSON.stringify(args),before);
 const missing=fn(day,tasks,dates,reviews,p,c,e,null);assert.equal(missing.reference,null);assert.equal(missing.allocated,null);assert.ok(missing.rows.every(x=>x.proposed===null));assert.equal(fn(day,[],[],[],{},null,null,null).rows.length,0);
@@ -665,4 +665,15 @@ const winter=new Function(part(study,'  function winterTemplate(','  function we
 const c={items:[{id:'a',subject:'한국사',rating:'bad'},{id:'b',subject:'수학',rating:'meh'},{id:'a',subject:'영어',rating:'bad'},{id:'c',subject:'과목 미지정',rating:'bad'},{id:'d',subject:'국어',rating:'good'}]},before=JSON.stringify(c),w=winter(c);
 assert.deepEqual(w.subjects.map(x=>x.subject),['한국사','수학']);assert.equal(w.days.length,7);assert.equal(w.minutes,125);assert.equal(w.days.filter(x=>x.minutes===0).length,2);assert.equal(w.days[0].subject,'한국사');assert.equal(winter(null).days[0].subject,null);assert.equal(JSON.stringify(c),before);assert.match(tablet,/winterMarkup\(v.winter,v.start\)/);assert.match(study,/var winter=winterAnswer\(text\)/);
 console.log('PASS: V211 post-exam recorded score overview; V212 undated optional winter study template');
+}
+
+
+{
+const fn=new Function(part(tablet,'  function subjectWorkspaceModel(','  function subjectWorkspaceMarkup(')+';return subjectWorkspaceModel;')();
+const day='2026-12-13',plan={s1:['생명과학','사회문화','생명과학',null],s2:['경제수학','사회문화']},weekly={rows:[{key:'a',type:'task',subject:'사회문화',title:'[내신] 개념'},{key:'b',type:'task',subject:'사회문화',title:'[수능] 문제'},{key:'c',type:'task',subject:'사회문화',title:'[공통] 오답'},{key:'d',type:'task',subject:'사회문화',title:'내신 준비'},{key:'e',type:'review',subject:'사회문화',title:'[수능] 복습'}]},raw=JSON.stringify([plan,weekly]);
+const v=fn(day,'사회문화',weekly,null,[],[],[],null,plan);
+assert.deepEqual(v.row.semesters,[1,2]);assert.equal(v.subjects.length,3);assert.deepEqual(v.row.tracks,{school:1,suneung:1,both:1,unclassified:1});assert.equal(v.row.plans.length,4);
+assert.equal(v.courses.length,3);assert.equal(fn(day,'경제수학',weekly,null,[],[],[],null,plan).row.plans.length,0);assert.equal(fn(day,'',weekly,null,[],[],[],null,plan).selected,'사회문화');assert.equal(fn(day,'',null,null,[],[],[],null,null).row,null);assert.equal(JSON.stringify([plan,weekly]),raw);
+assert.match(tablet,/data-desk-course-subject/);assert.match(tablet,/내신·수능 학습 구분/);assert.match(tablet,/FC_PATH\.load/);
+console.log('PASS: V213 explicit selected-course workspace; V214 explicit school and CSAT study tracks');
 }
