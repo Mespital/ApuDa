@@ -354,6 +354,56 @@ window.SHIRO_STUDY = (function () {
     lines.push('항목별 최대 최근 12회 저장 기록만 사용해. 공부시간·성적 추정이 아니라 자기평가야. 평가 없는 과목은 취약하다고 판단하지 않아.');
     return {text:lines.join('\n\n'),links:['s_review','s_today']};
   }
+  // V174: actual registered exams within seven days, exact subject matching only.
+  function examSprint(day,dates,planner,portions,concepts,pending){
+    var rows=[],seen=new Set(),registered=new Set(),portionMap=new Map(),p=planner||{};
+    var valid=function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d&&d>=day&&d<=addD(day,7)};
+    var subj=function(x){return String(x||'').trim()};
+    (portions||[]).forEach(function(x){if(x&&x.id)portionMap.set(x.id,x)});
+    function add(id,date,subject,title,source,meta,portion){
+      var key=date+'|'+subject;
+      if(seen.has(id))return;seen.add(id);
+      var dday=Math.round((Date.parse(date)-Date.parse(day))/86400000),stage=dday===0?'시험 당일':dday===1?'D-1 마무리':dday<=3?'D-3 오답 보완':'D-7 범위 점검';
+      var hasRange=meta&&Number.isFinite(meta.p1)&&Number.isFinite(meta.p2)&&meta.p1>0&&meta.p2>=meta.p1;
+      var range=hasRange?{from:meta.p1,to:meta.p2,unit:String(meta.unit||'p.'),remaining:Math.max(0,meta.p2-Math.max(meta.p1-1,Number.isFinite(meta.prog)?meta.prog:meta.p1-1))}:null;
+      var match=new Map();
+      if(subject){
+        (concepts||[]).forEach(function(x){if(x&&x.id&&subj(x.subject)===subject&&!match.has(x.id))match.set(x.id,{id:String(x.id),title:String(x.title||'복습'),reason:x.rating==='bad'?'모름':'헷갈림'})});
+        (pending||[]).forEach(function(x){if(x&&x.id&&subj(x.subject)===subject&&!match.has(x.id))match.set(x.id,{id:String(x.id),title:String(x.title||'복습'),reason:'예정 복습'})});
+      }
+      var todayPortion=dday>0&&portion&&portion.dday===dday&&Number.isFinite(portion.from)&&Number.isFinite(portion.to)&&portion.to>=portion.from?{from:portion.from,to:portion.to,unit:String(portion.unit||'p.'),done:!!portion.done}:null;
+      var advice=dday===0?'시험 시간과 준비물 확인 · 시험 전 핵심 개념만 짧게 확인':dday===1?'기존 오답과 핵심 요약 우선 · 충분한 수면':dday<=3?'어려운 개념부터 다시 풀고 등록 범위 빈틈 확인':'등록 범위와 남은 분량 확인 · 매일 나눠 복습';
+      rows.push({id:id,date:date,subject:subject,title:title,source:source,dday:dday,stage:stage,range:range,portion:todayPortion,reviews:Array.from(match.values()),advice:advice});
+    }
+    (dates||[]).forEach(function(x){
+      if(!x||x.kind!=='시험'||!x.id||!valid(x.date))return;
+      var subject=subj(x.subject);if(subject)registered.add(x.date+'|'+subject);
+      if(x.done)return;
+      add('exam:'+x.id,x.date,subject,String(x.title||subject||'시험'),'등록 시험',(p.dmeta||{})[x.id],portionMap.get(x.id));
+    });
+    Object.keys(p.examDays||{}).filter(valid).forEach(function(d){
+      var list=p.examDays[d];if(!Array.isArray(list))return;
+      list.forEach(function(x){var subject=typeof x==='string'?subj(x):'';if(!subject||registered.has(d+'|'+subject))return;add('table:'+d+'|'+subject,d,subject,subject,'등록 시험 시간표',null,null)});
+    });
+    rows.sort(function(a,b){return a.date.localeCompare(b.date)||a.title.localeCompare(b.title,'ko')||a.id.localeCompare(b.id)});
+    return {day:day,rows:rows};
+  }
+  function examSprintInsights(){
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
+    var c=conceptInsights(),l=learningInsights();if(!c||!l)return null;
+    return examSprint(today(),state.dates,FC_PLANNER.get()||{},FC_PLANNER.portions(),c.items,l.pending);
+  }
+  function examSprintAnswer(q){
+    var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
+    if(!/^(?:시험직전복습|시험집중복습|시험마무리|시험대비계획)(?:추천|알려줘|해줘)?$/.test(n))return null;
+    var v=examSprintInsights();
+    if(!v)return {text:'시험 집중 복습은 승준이 화면에서 확인할 수 있어.',links:[]};
+    var lines=['오늘부터 7일 이내 등록 시험 집중 복습'];
+    v.rows.slice(0,5).forEach(function(x){lines.push(x.date+' · '+x.title+' · '+x.stage+'\n'+x.advice+'\n'+(x.portion?'오늘 등록 분량 '+x.portion.from+'~'+x.portion.to+' '+x.portion.unit+(x.portion.done?' (완료 기록)':''):x.range?'등록 범위 남은 분량 '+x.range.remaining+' '+x.range.unit:'범위 미등록 또는 계산할 분량 없음')+'\n'+(x.reviews.length?'같은 과목 추천 복습: '+x.reviews.slice(0,3).map(function(r){return r.title}).join(', '):'같은 과목의 보완·예정 복습 기록 없음'))});
+    if(!v.rows.length)lines.push('7일 이내 직접 등록된 미완료 시험 또는 시험 과목이 없어. 학교 시험 일정과 실제 시험 범위를 확인해서 등록해 줘.');
+    lines.push('등록 자료에 기반한 추천이야. 과목명이 정확히 같은 복습만 연결하며 실제 시험 범위 포함 여부는 직접 확인해 줘.');
+    return {text:lines.join('\n\n'),links:['s_dates','s_review','s_today']};
+  }
   function coachAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
     var review=/^(?:오늘|지금|내|나의|밀린|남은)?(?:복습(?:추천|할것|할거|목록|우선순위|뭐부터|뭐해|계획|은|은뭐야)?|오답(?:추천|복습|다시보기|은)?)(?:좀|해줘|알려줘|해볼까|뭐야|있어|할까|는)?$/.test(n);
@@ -388,6 +438,7 @@ window.SHIRO_STUDY = (function () {
     // 다른 주제로 바뀌면 오래된 대화 맥락을 다음 질문에 오용하지 않는다.
     lastTopic='';lastTopicAt=0;
     var n0=String(text||'').replace(/\s/g,'');
+    var sprint=examSprintAnswer(text);if(sprint)return sprint;
     var concept=conceptAnswer(text);if(concept)return concept;
     var coach=coachAnswer(text);if(coach)return coach;
     var insight=learningAnswer(n0);if(insight)return insight;
@@ -504,5 +555,5 @@ window.SHIRO_STUDY = (function () {
     '백업': function () { go('settings', '#set-family'); },
     '처음 사용법': null, '하루 쓰는 법': null, 'A/B/C 우선순위': null
   };
-  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
+  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examSprintInsights: examSprintInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
 })();
