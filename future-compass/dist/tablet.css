@@ -558,3 +558,14 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 @media(min-width:768px) and (max-width:950px){
  html.tb.tb-desk body.app .desk-coach-steps{grid-template-columns:minmax(0,1fr)}
 }
+
+/* V177: optional error-cause choice and evidence-based review advice */
+.rc-cause{min-width:0;border:1px solid var(--u-line);border-radius:12px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.rc-cause label{display:grid;gap:6px}
+.rc-cause select{width:100%;min-width:0;min-height:44px;font:inherit;padding:8px}
+.rc-cause [data-rc-cause-advice]{margin:8px 0}
+.desk-cause-summary{margin:12px 0;padding:12px;border:1px solid var(--desk-line);border-radius:8px;min-width:0}
+.desk-cause-summary ul{padding:0;list-style:none;display:grid;gap:6px}
+.desk-cause-summary li{display:flex;justify-content:space-between;gap:8px}
+.desk-cause-summary button{min-height:44px}
+.desk-cause-advice{display:block;overflow-wrap:anywhere;white-space:normal}

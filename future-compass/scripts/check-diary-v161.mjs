@@ -304,3 +304,22 @@ assert.match(tablet,/coachActionMarkup\(c.next\)/);
 assert.match(plannerSource,/String\(task.subject\|\|''\)/);
 console.log('PASS: V176 direct actions, timer attribution, paused/running protection, completed and excluded tasks, explicit subject');
 }
+
+{
+const detail=new Function(part(recallSrc,'  function reasonDetails(','  function reasonMarkup(')+';return reasonDetails;')();
+for(const k of ['concept','confusion','calculation','interpretation','time','other']){assert.equal(detail(k).code,k);assert.ok(detail(k).advice.length>10)}
+assert.equal(detail('unknown'),null);assert.equal(detail('__proto__'),null);
+const p={again:{a:['2026-12-12']},againDone:{},recall:{}},s={reviews:[{id:'a',date:'2026-12-12'}]};
+const rate=new Function('permitted','FP','P','state','today','addD','diff',part(recallSrc,'  function reschedule(','  /* ---------- 시트')+';return reschedule;')(()=>true,()=>({save:()=>{}}),()=>p,s,()=> '2026-12-13',plus,(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000));
+assert.equal(rate('a','2026-12-12','meh','calculation'),'2026-12-15');
+assert.equal(p.recall.a[0].cause,'calculation');
+const projected=conceptsBuilder('2026-12-13',s.reviews,p);
+assert.equal(projected.causes.calculation,1);assert.equal(projected.items[0].cause,'calculation');
+rate('a','2026-12-13','bad','__proto__');assert.equal(p.recall.a.at(-1).cause,undefined);
+assert.equal(conceptsBuilder('2026-12-13',s.reviews,p).causes.unknown,1);
+rate('a','2026-12-13','good','concept');assert.equal(p.recall.a.at(-1).cause,undefined);
+assert.equal(conceptsBuilder('2026-12-13',s.reviews,p).items.length,0);
+assert.equal(p.recall.a[0].cause,'calculation');
+assert.match(tablet,/causeSummary\(concepts\)/);assert.match(tablet,/causeAdvice\(x\)/);
+console.log('PASS: V177 optional causes, taxonomy, advice, legacy records, invalid causes and resolved items');
+}

@@ -72,12 +72,32 @@
     var f = function (d) { return Number(d.slice(5, 7)) + '/' + Number(d.slice(8)) + '에 다시'; };
     return { good: f(addD(t, iv)), meh: f(addD(t, 2)), bad: '내일 다시' };
   }
-  function reschedule(rid, due, rating) {
+  // V177: optional student-selected cause, not an automated diagnosis.
+  function reasonDetails(code){
+    var rows={
+      concept:['개념 부족','교과서·노트의 핵심 정의를 확인하고 내 말로 설명해 봐.'],
+      confusion:['개념 혼동','비슷한 두 개념의 공통점·차이점과 예시를 비교해 봐.'],
+      calculation:['계산 실수','풀이를 한 줄씩 적고 부호·단위·계산을 확인해 봐.'],
+      interpretation:['문제 해석 오류','발문과 조건에 밑줄을 긋고 구할 것을 한 문장으로 써 봐.'],
+      time:['시간 부족','시간 제한 없이 정확히 푼 뒤 익숙해지면 시간을 재 봐.'],
+      other:['기타','막힌 단계를 직접 확인하고 한 가지를 다시 풀어 봐.']
+    };
+    return Object.prototype.hasOwnProperty.call(rows,code)?{code:code,label:rows[code][0],advice:rows[code][1]}:null;
+  }
+  function reasonMarkup(rid){
+    var hist=(P().recall||{})[rid],last=Array.isArray(hist)?hist[hist.length-1]:null,prior=last&&last.r!=='good'?reasonDetails(last.cause):null;
+    return '<fieldset class="rc-cause"><legend>어려웠던 이유 (선택)</legend>'+
+      (prior?'<p>지난번 직접 선택한 이유: <b>'+esc(prior.label)+'</b> · '+esc(prior.advice)+'</p>':'')+
+      '<label>이번에 어려웠다면 이유를 골라줘<select data-rc-cause><option value="">선택 안 함 / 아직 모르겠어</option>'+
+      ['concept','confusion','calculation','interpretation','time','other'].map(function(code){var x=reasonDetails(code);return '<option value="'+code+'">'+esc(x.label)+'</option>'}).join('')+'</select></label>'+
+      '<p data-rc-cause-advice role="status"></p><small>헷갈림·모름으로 저장할 때만 이유를 함께 기록해. 직접 선택이며 시험 점수가 아니야.</small></fieldset>';
+  }
+  function reschedule(rid, due, rating, cause) {
     if(!permitted()||!FP()||!['good','meh','bad'].includes(rating)||!state.reviews.some(function(x){return x.id===rid&&!x.done}))return null;
     var p = P(), t = today(); p.again = p.again || {}; p.againDone = p.againDone || {}; p.recall = p.recall || {};
     var r = state.reviews.find(function (x) { return x.id === rid; }) || {};
     p.againDone[rid + '@' + due] = 1;
-    var hist = p.recall[rid] || (p.recall[rid] = []); hist.push({ d: t, r: rating }); if (hist.length > 12) hist.splice(0, hist.length - 12);
+    var hist = p.recall[rid] || (p.recall[rid] = []); var entry={d:t,r:rating};if(rating!=='good'&&['concept','confusion','calculation','interpretation','time','other'].includes(cause))entry.cause=cause;hist.push(entry); if (hist.length > 12) hist.splice(0, hist.length - 12);
     var arr = (p.again[rid] || []).slice().sort(), past = arr.filter(function (d) { return d <= t; }), fut = arr.filter(function (d) { return d > t; });
     past.forEach(function (d) { p.againDone[rid + '@' + d] = 1; });   // 밀린 같은 복습도 함께 끝
     var prevDone = past.filter(function (d) { return d < due; }).pop(), last = prevDone || r.date || addD(due, -1), next;
@@ -115,7 +135,7 @@
       '<div class="rc-ans" hidden><pre>' + esc(answerText(r)) + '</pre>' +
       (window.FC_LESSON ? FC_LESSON.markup(FC_LESSON.forReview(rid), false) : '') +
       (ai ? '<button type="button" class="rc-ai" data-rc-ai>🧠 흰둥이에게 내 답 봐달라기</button><div class="rc-ai-out" hidden></div>' : '') +
-      '<p class="rc-ask">어땠어?</p><div class="rc-rate">' +
+      reasonMarkup(rid) + '<p class="rc-ask">어땠어?</p><div class="rc-rate">' +
       '<button type="button" data-rc-rate="good">😀<b>잘 앎</b><small>' + pv.good + '</small></button>' +
       '<button type="button" data-rc-rate="meh">🤔<b>헷갈림</b><small>' + pv.meh + '</small></button>' +
       '<button type="button" data-rc-rate="bad">😵<b>모름</b><small>내일 다시</small></button></div></div></div>';
@@ -153,8 +173,9 @@
     if (b.hasAttribute('data-rc-show')) { sheet.querySelector('.rc-ans').hidden = false; b.hidden = true; return; }
     if (b.hasAttribute('data-rc-ai')) { aiCheck(b); return; }
     if (d.rcRate) {
-      if(!sheet||!permitted()||sheet.querySelector('.rc-ans').hidden)return;
-      var next = reschedule(sheet.dataset.rid, sheet.dataset.due, d.rcRate);if(!next)return;
+      if(!sheet||!permitted()||!sheet.contains(b)||sheet.querySelector('.rc-ans').hidden)return;
+      var cause=sheet.querySelector('[data-rc-cause]');
+      var next = reschedule(sheet.dataset.rid, sheet.dataset.due, d.rcRate,cause?cause.value:'');if(!next)return;
       var m = Number(next.slice(5, 7)) + '/' + Number(next.slice(8));
       close();
       notice(d.rcRate === 'good' ? '좋아! 다음 확인은 ' + m + '. 기억이 더 오래가 🧠' : d.rcRate === 'meh' ? '헷갈린 거 찾은 게 진짜 공부야. ' + m + '에 다시 볼게.' : '괜찮아, 모르는 걸 안 게 시작이야. 내일 다시 짧게 볼게.');
@@ -162,6 +183,11 @@
     }
   }, true);
 
+  document.addEventListener('change',function(e){
+    if(!sheet||!permitted()||!sheet.contains(e.target)||!e.target.matches('[data-rc-cause]'))return;
+    var detail=reasonDetails(e.target.value),out=sheet.querySelector('[data-rc-cause-advice]');
+    if(out)out.textContent=detail?detail.advice:'';
+  });
   window.addEventListener('pin-who',close);
   if(window.MutationObserver)new MutationObserver(function(){if(!permitted())close()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
@@ -225,6 +251,6 @@
     '.rc-ask{margin:6px 0;font-weight:700}.rc-rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rc-rate button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px!important;font-size:24px;border-radius:12px!important}.rc-rate b{font-size:15px}.rc-rate small{font-size:12.5px;color:var(--ink-3);font-weight:500}' +
     '.pv-story{border:2px solid var(--u-line);background:linear-gradient(var(--u-soft),var(--u-surface))}.pv-story-l{margin:0 0 8px;padding-left:18px;display:grid;gap:4px;font-size:15px}';
   document.head.appendChild(css);
-  window.FC_RECALL = { open: open, reschedule: reschedule, story: story, questions: questions, answer: answerText, preview: preview };
+  window.FC_RECALL = { open: open, reschedule: reschedule, story: story, questions: questions, answer: answerText, preview: preview, reasonDetails: reasonDetails };
   render();
 })();

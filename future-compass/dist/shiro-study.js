@@ -320,7 +320,7 @@ window.SHIRO_STUDY = (function () {
   }
   // V172: self-assessment evidence, not inferred weakness or a test score.
   function conceptEvidence(day,reviews,p){
-    var from=addD(day,-29),subjects=new Map(),items=[],seen=new Set(),total=0,unrated=0,improved=0;
+    var from=addD(day,-29),subjects=new Map(),items=[],seen=new Set(),total=0,unrated=0,improved=0,causes={concept:0,confusion:0,calculation:0,interpretation:0,time:0,other:0,unknown:0};
     var valid=function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d};
     (Array.isArray(reviews)?reviews:[]).forEach(function(r){
       if(!r||!r.id||r.done||seen.has(r.id))return;seen.add(r.id);
@@ -333,10 +333,12 @@ window.SHIRO_STUDY = (function () {
       var last=history[history.length-1],priorDifficulty=history.slice(0,-1).some(function(h){return h.r==='meh'||h.r==='bad'});
       if(last.r==='good'){if(priorDifficulty){improved++;group.improved++}return}
       group.needs++;
-      items.push({id:String(r.id),subject:subject,title:String(r.title||'복습'),rating:last.r,date:last.d,checks:history.length,difficult:history.filter(function(h){return h.r!=='good'}).length});
+      var cause=['concept','confusion','calculation','interpretation','time','other'].includes(last.cause)?last.cause:'unknown';
+      causes[cause]++;
+      items.push({id:String(r.id),subject:subject,title:String(r.title||'복습'),rating:last.r,date:last.d,cause:cause,checks:history.length,difficult:history.filter(function(h){return h.r!=='good'}).length});
     });
     items.sort(function(a,b){return (a.rating==='bad'?0:1)-(b.rating==='bad'?0:1)||b.difficult-a.difficult||a.date.localeCompare(b.date)||a.id.localeCompare(b.id)});
-    return {from:from,end:day,checks:total,unrated:unrated,improved:improved,items:items,subjects:Array.from(subjects.values()).sort(function(a,b){return b.needs-a.needs||a.subject.localeCompare(b.subject,'ko')})};
+    return {from:from,end:day,checks:total,unrated:unrated,improved:improved,items:items,causes:causes,subjects:Array.from(subjects.values()).sort(function(a,b){return b.needs-a.needs||a.subject.localeCompare(b.subject,'ko')})};
   }
   function conceptInsights(){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
@@ -344,11 +346,11 @@ window.SHIRO_STUDY = (function () {
   }
   function conceptAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
-    if(!/^(?:내|나의|최근|과목별)?(?:취약개념|취약과목|어려운개념|헷갈리는개념|보완할개념)(?:분석|추천|목록|알려줘|뭐야|확인)?$/.test(n))return null;
+    if(!/^(?:내|나의|최근|과목별)?(?:취약개념|취약과목|어려운개념|헷갈리는개념|보완할개념|오답원인)(?:분석|추천|목록|알려줘|뭐야|확인)?$/.test(n))return null;
     var v=conceptInsights();
     if(!v)return {text:'개인 복습 분석은 승준이 화면에서 확인할 수 있어.',links:[]};
     var lines=['최근 30일 복습 자기평가 기준 · 보완할 개념 '+v.items.length+'개'];
-    v.items.slice(0,5).forEach(function(x){lines.push('• '+x.subject+' · '+x.title+' — '+(x.rating==='bad'?'모름':'헷갈림')+' ('+x.date.slice(5)+' 마지막 확인)')});
+    v.items.slice(0,5).forEach(function(x){var cause=window.FC_RECALL&&FC_RECALL.reasonDetails?FC_RECALL.reasonDetails(x.cause):null;lines.push('• '+x.subject+' · '+x.title+' — '+(x.rating==='bad'?'모름':'헷갈림')+' ('+x.date.slice(5)+' 마지막 확인) · '+(cause?'직접 선택: '+cause.label+' / '+cause.advice:'원인 미선택'))});
     if(!v.items.length)lines.push(v.checks?'최근 평가에서 보완할 개념으로 표시된 항목이 없어.':'최근 자기평가가 아직 없어. 기억 확인을 먼저 해 봐.');
     lines.push('최근 평가 미기록 '+v.unrated+'개 · 어려웠다가 최근 잘 앎으로 평가한 항목 '+v.improved+'개');
     lines.push('항목별 최대 최근 12회 저장 기록만 사용해. 공부시간·성적 추정이 아니라 자기평가야. 평가 없는 과목은 취약하다고 판단하지 않아.');
