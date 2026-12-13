@@ -1,0 +1,95 @@
+name: Future Compass isolated browser journeys
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/future-compass-browser-check.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test engine
+        run: |
+          mkdir -p "$RUNNER_TEMP/fc-browser"
+          npm install --prefix "$RUNNER_TEMP/fc-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/fc-browser/node_modules/.bin/playwright" install --with-deps webkit chromium
+      - name: Test local synthetic study journeys
+        run: |
+          cat > "$RUNNER_TEMP/fc-browser/journeys.mjs" <<'NODE'
+          import {webkit,chromium} from 'playwright';
+          import {createServer} from 'node:http';
+          import fs from 'node:fs/promises';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          const dist=path.resolve('future-compass/dist');
+          const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
+          const server=createServer(async(req,res)=>{
+            try{
+              if(req.method!=='GET'){res.writeHead(405).end();return}
+              const u=new URL(req.url,'http://localhost'),p=path.resolve(dist,'.'+(u.pathname==='/'?'/study.html':u.pathname));
+              if(!p.startsWith(dist+path.sep)){res.writeHead(403).end();return}
+              const b=await fs.readFile(p);res.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream'}).end(b);
+            }catch(e){res.writeHead(404).end()}
+          });
+          await new Promise(r=>server.listen(0,'127.0.0.1',r));
+          const origin='http://127.0.0.1:'+server.address().port;
+          const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+          const plus=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+          const prev=plus(day,-1),tomorrow=plus(day,1);
+          const results=[];
+          const check=async(label,fn)=>{try{await fn();results.push({label,ok:true});console.log('PASS '+label)}catch(e){results.push({label,ok:false});console.log('FAIL '+label+' / '+String(e.message).slice(0,350))}};
+          async function fixture(browser,viewport,touch){
+            const context=await browser.newContext({viewport,hasTouch:touch,deviceScaleFactor:1,serviceWorkers:'block',acceptDownloads:true,locale:'ko-KR',timezoneId:'Asia/Seoul'});
+            // Test data only; no production navigation, network calls, credentials or family sessions.
+            await context.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&r.request().method()==='GET'?r.continue():r.abort()});
+            await context.addInitScript(({origin,day,prev,tomorrow})=>{
+              if(location.origin!==origin||sessionStorage.getItem('qa-seeded'))return;
+              sessionStorage.setItem('qa-seeded','1');
+              localStorage.setItem('fc-pin-v1',JSON.stringify({salt:'synthetic-local-fixture',hash:'not-a-real-pin'}));
+              sessionStorage.setItem('fc-unlocked-v1','1');
+              localStorage.setItem('fc-who-v1','child');
+              localStorage.setItem('fc-usage-optout','1');
+              localStorage.setItem('fc-desk-display-v1','desk');
+              localStorage.setItem('compass-study-v1',JSON.stringify({table:Array.from({length:5},()=>Array(7).fill('')),bags:Array(5).fill(''),tasks:[{id:'qa-task',title:'QA 수학 연습',subject:'수학',date:day,done:false}],dates:[],reviews:[{id:'qa-review',title:'QA 함수 복습',subject:'수학',date:prev,done:false,note:'테스트 정답'}],timer:{duration:1500,remaining:1500,end:0},sessions:{}}));
+              localStorage.setItem('fc_planner_v1',JSON.stringify({pri:{'qa-task':{p:'A'}},again:{'qa-review':[prev,day,tomorrow]},againDone:{},focus:[{date:day,min:25,subject:'수학'}],wiz:{done:1},share:{flow:false,review:false,exams:false}}));
+            },{origin,day,prev,tomorrow});
+            const page=await context.newPage();page.setDefaultTimeout(10000);
+            const errors=[];page.on('pageerror',e=>errors.push(e.message.slice(0,200)));
+            await page.goto(origin+'/study.html#today',{waitUntil:'domcontentloaded'});
+            return {context,page,errors};
+          }
+          const visible=async(p,s)=>{await p.locator(s).first().waitFor({state:'visible'})};
+          const click=async(p,s)=>p.locator(s).first().click();
+          const narrow=async(p)=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'document horizontally overflows');
+          const web=await webkit.launch();
+          let f;
+          try{
+            f=await fixture(web,{width:1024,height:1366},true);const p=f.page;
+            await check('WebKit 1024x1366 diary opens and sample data renders',async()=>{await visible(p,'.desk-overview');await visible(p,'.desk-growth');assert.match(await p.locator('#content').innerText(),/QA 수학 연습/);await narrow(p)});
+            await check('Today and overdue review queue agree',async()=>{await visible(p,'.desk-review-queue [data-rc-open="qa-review"]');assert.equal(await p.locator('.desk-review-queue [data-rc-open="qa-review"]').count(),1)});
+            await check('Month opens and date selection changes notebook',async()=>{await click(p,'[data-desk-month-toggle]');await visible(p,'.desk-month-grid');await click(p,'.desk-month-grid [data-desk-date="'+prev+'"]');await visible(p,'.desk-day-page');await click(p,'.desk-week-strip [data-desk-date="'+day+'"]')});
+            await check('Period selector updates report range',async()=>{await click(p,'[data-desk-period="이번달"]');assert.equal(await p.locator('[data-desk-period="이번달"]').getAttribute('aria-pressed'),'true')});
+            await check('Immersive mode enters and exits through controls',async()=>{await click(p,'.desk-view-toggle');await click(p,'[data-desk-immersive]');assert.ok(await p.locator('html').evaluate(e=>e.classList.contains('tb-immersive')));await narrow(p);await click(p,'.desk-view-toggle');await click(p,'[data-desk-immersive]');assert.equal(await p.locator('html').evaluate(e=>e.classList.contains('tb-immersive')),false)});
+            await check('Recall reveals answer and saves rating locally',async()=>{await click(p,'.desk-review-queue [data-rc-open="qa-review"]');await visible(p,'.rc-sheet');await click(p,'[data-rc-show]');await click(p,'[data-rc-rate="meh"]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('fc_planner_v1')).recall?.['qa-review']?.some(x=>x.r==='meh'));await p.locator('.rc-sheet').waitFor({state:'hidden'})});
+            await check('Handwriting title persists and page reopens',async()=>{await click(p,'[data-diary-ink]');await visible(p,'.diary-ink-dialog');await p.locator('[data-ink-title]').fill('QA 필기');await p.waitForFunction(()=>Object.values(JSON.parse(localStorage.getItem('fc_diary_ink_v1')||'{}')).some(x=>x.title==='QA 필기'));await click(p,'[data-ink-close]');await click(p,'[data-diary-ink]');assert.equal(await p.locator('[data-ink-title]').inputValue(),'QA 필기');await click(p,'[data-ink-close]')});
+            await check('Backup rejects invalid file and preserves ink',async()=>{const before=await p.evaluate(()=>localStorage.getItem('fc_diary_ink_v1'));await click(p,'[data-diary-backup-open]');await visible(p,'.diary-local-backup');await p.locator('[data-diary-backup-file]').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});await p.waitForFunction(()=>document.querySelector('[data-diary-backup-status]')?.textContent.includes('확인'));assert.ok(await p.locator('[data-diary-backup-confirm]').isDisabled());assert.equal(await p.evaluate(()=>localStorage.getItem('fc_diary_ink_v1')),before);await click(p,'[data-diary-backup-close]')});
+            await check('Landscape 1366x1024 and split width 820 remain usable',async()=>{for(const viewport of [{width:1366,height:1024},{width:820,height:1180}]){await p.setViewportSize(viewport);await visible(p,'.desk-overview');await narrow(p)}});
+            await check('Parent switch removes private diary sections',async()=>{await p.evaluate(()=>PinGate.switchWho());await click(p,'[data-role="parent"]');await p.waitForFunction(()=>PinGate.who()==='parent'&&!document.documentElement.classList.contains('pin-locked'));await p.locator('.desk-overview').waitFor({state:'detached'});assert.equal(await p.locator('.desk-library').count(),0)});
+            console.log('WebKit uncaught errors count '+f.errors.length);
+            await check('WebKit no uncaught JavaScript errors',async()=>assert.deepEqual(f.errors,[]));
+          }finally{await f?.context.close();await web.close()}
+          const chrome=await chromium.launch();
+          let phone;
+          try{phone=await fixture(chrome,{width:390,height:844},true);await check('Chromium phone basic mode stays usable',async()=>{await visible(phone.page,'.tf-layout');assert.equal(await phone.page.locator('.desk-overview').count(),0);await narrow(phone.page)});}
+          finally{await phone?.context.close();await chrome.close();server.close()}
+          console.log('BROWSER_RESULT '+JSON.stringify({pass:results.filter(x=>x.ok).length,fail:results.filter(x=>!x.ok).map(x=>x.label),total:results.length,scope:'isolated synthetic localhost WebKit and Chromium; not physical iPad or authenticated production'}));
+          if(results.some(x=>!x.ok))process.exitCode=1;
+          NODE
+          node "$RUNNER_TEMP/fc-browser/journeys.mjs"
