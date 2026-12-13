@@ -934,3 +934,14 @@ const x=school.info(new Date(iso));assert.equal(x.schoolYear,year);assert.equal(
 assert.match(tablet,/block:'center',behavior:'auto'\}\);var b=n.querySelector/);assert.match(src('tablet.css'),/scroll-margin-top:160px/);
 console.log('PASS: V257 selected-course winter preview and V258 KST school-year boundaries and navigation return');
 }
+
+
+{
+let reads=0,portions=0,notes=0;const plan={s1:['생명과학'],s2:['경제수학']},day='2026-12-14',p={x:1},w={FC_PATH:{load(){reads++;return {plan}}},FC_NOTES:{diaryIndex(){notes++;return []}},FC_PLANNER:{portions(){portions++;return [p]}}};
+const get=new Function('window','FC_PATH','FC_NOTES','FC_PLANNER','practiceEntries','localStorage','examDashboard','state',part(tablet,'  function sharedStudyData(','  var notebookKeys=')+';return sharedStudyData;')(w,w.FC_PATH,w.FC_NOTES,w.FC_PLANNER,()=>({entries:[],available:true}),{},()=>[],{dates:[]});
+const a=get(day);assert.equal(reads,1);assert.equal(notes,1);assert.equal(portions,1);assert.equal(a.coursePlan,plan);assert.equal(a.portions[0],p);
+const guard={documentElement:{classList:{contains:()=>false}}},st={tasks:[],dates:[],reviews:[]},planner={get:()=>({}),free:()=>10,portions:()=>[]};
+let fallback=0;const dash=new Function('document','window','has','FC_PLANNER','today','state','dashboardSnapshot','savedWinterCourses',part(study,'  function dashboardInsights(','  function learningAnswer(')+';return dashboardInsights;')(guard,{},()=>true,planner,()=>day,st,(...args)=>args[7],()=>{fallback++;return plan});
+assert.equal(dash([],a.coursePlan),plan);assert.equal(fallback,0);assert.equal(dash([],null),null);assert.equal(fallback,0);assert.equal(dash([]),plan);assert.equal(fallback,1);assert.match(tablet,/dashboardInsights\(shared\.portions,shared\.coursePlan\)/);assert.match(tablet,/shared\.exams,sprint,shared\.coursePlan\)/);
+console.log('PASS: V259 one shared course-plan read per tablet refresh, independent fallback and missing-data handling');
+}

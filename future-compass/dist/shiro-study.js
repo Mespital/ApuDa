@@ -391,12 +391,12 @@ window.SHIRO_STUDY = (function () {
     var weekly=weeklyStrategy(day,tasks,dates,reviews,p,concepts,sprint,current,coursePlan);
     return {day:day,current:current,concepts:concepts,daily:daily,sprint:sprint,subject:subject,weekly:weekly};
   }
-  function dashboardInsights(sharedPortions){
+  function dashboardInsights(sharedPortions,sharedCoursePlan){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
     var p=FC_PLANNER.get()||{},free=null,portions=[];
     try{if(FC_PLANNER.free)free=FC_PLANNER.free()}catch(e){}
     if(Array.isArray(sharedPortions))portions=sharedPortions;else if(FC_PLANNER.portions)portions=FC_PLANNER.portions();
-    return dashboardSnapshot(today(),state.tasks,state.dates,state.reviews,p,portions,free,savedWinterCourses());
+    return dashboardSnapshot(today(),state.tasks,state.dates,state.reviews,p,portions,free,sharedCoursePlan===undefined?savedWinterCourses():sharedCoursePlan);
   }
   function learningAnswer(n){
     var review=/^(?:오늘|지금|밀린|남은)?복습(?:추천|할거|할것|목록|뭐해|뭐부터|은|는|알려줘)?[?!~.]*$/.test(n);

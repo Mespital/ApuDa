@@ -709,17 +709,18 @@
     return function(r){if(!r||!r.start||!r.end)return read(r);var key=r.start+'|'+r.end;if(!ranges.has(key))ranges.set(key,read(r));return ranges.get(key)}
   }
   function sharedStudyData(day){
-    var notes=[],portions=[],history={entries:[],bad:0,count:0,available:false};
+    var notes=[],portions=[],coursePlan=null,history={entries:[],bad:0,count:0,available:false};
     try{if(window.FC_NOTES&&FC_NOTES.diaryIndex)notes=FC_NOTES.diaryIndex()}catch(e){}
     try{if(window.FC_PLANNER&&FC_PLANNER.portions)portions=FC_PLANNER.portions()}catch(e){}
     try{history=practiceEntries(localStorage)}catch(e){}
-    return {notes:notes,portions:portions,exams:examDashboard(day,typeof state!=='undefined'?state.dates:[],portions),history:history}
+    try{if(window.FC_PATH&&FC_PATH.load)coursePlan=(FC_PATH.load()||{}).plan||null}catch(e){}
+    return {notes:notes,portions:portions,coursePlan:coursePlan,exams:examDashboard(day,typeof state!=='undefined'?state.dates:[],portions),history:history}
   }
   var notebookKeys=new WeakMap(),libraryKeys=new WeakMap();
   function drawNotebook(content,day,planner,model,shared){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,typeof state!=='undefined'&&Array.isArray(state.tasks)?weeklyTaskReader(state.tasks,planner):readModel), m=chosen===day?model:readModel(chosen);
     var history=(planner.days||{})[chosen], el=content.querySelector('.desk-notebook');
-    var snapshot=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.dashboardInsights)snapshot=SHIRO_STUDY.dashboardInsights(shared.portions);if(snapshot&&snapshot.day!==day)snapshot=null}catch(e){snapshot=null}
+    var snapshot=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.dashboardInsights)snapshot=SHIRO_STUDY.dashboardInsights(shared.portions,shared.coursePlan);if(snapshot&&snapshot.day!==day)snapshot=null}catch(e){snapshot=null}
     var insights=null,currentInsights=null,period=null,readPeriod=null;try{
       if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights){
         currentInsights=snapshot?snapshot.current:SHIRO_STUDY.learningInsights();
@@ -737,8 +738,7 @@
     try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.subjectGrowthInsights)subjectGrowth=SHIRO_STUDY.subjectGrowthInsights()}catch(e){}
     var weeklyStrategy=snapshot?snapshot.weekly:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.weeklyStrategyInsights)weeklyStrategy=SHIRO_STUDY.weeklyStrategyInsights()}catch(e){}
     var subjectHome=null;try{
-      var coursePlan=null;try{if(window.FC_PATH&&FC_PATH.load)coursePlan=(FC_PATH.load()||{}).plan}catch(e){}
-      subjectHome=subjectWorkspaceModel(day,subjectWorkspace,weeklyStrategy,subjectGrowth,shared.notes,typeof state!=='undefined'?state.reviews:[],shared.exams,sprint,coursePlan);
+      subjectHome=subjectWorkspaceModel(day,subjectWorkspace,weeklyStrategy,subjectGrowth,shared.notes,typeof state!=='undefined'?state.reviews:[],shared.exams,sprint,shared.coursePlan);
       subjectWorkspace=subjectHome.selected;
     }catch(e){}
     var bank=null;try{if(subjectHome&&subjectHome.selected&&window.FC_RECALL&&FC_RECALL.questionBank)bank=FC_RECALL.questionBank(subjectHome.selected)}catch(e){}
