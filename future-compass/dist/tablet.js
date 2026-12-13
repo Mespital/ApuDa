@@ -341,7 +341,7 @@
   }
   function winterMarkup(v,start){
     if(!v||!Array.isArray(v.days)||!/^\d{4}-(?:12|01|02)-\d{2}$/.test(start))return '';
-    return '<details class="desk-winter-plan"><summary><b>겨울방학 7일 복습 예시</b></summary><p class="desk-muted">방학 일정 확인 후 시작 · 5일 '+v.minutes+'분 · 휴식 2일 · 자동 등록 안 함</p><ol class="desk-plan-list">'+v.days.map(function(d){return '<li><div><b>'+d.day+'일차 · '+esc(d.subject||(d.minutes?'과목 직접 선택':'휴식'))+'</b><small>'+esc(d.action)+'</small></div><span>'+d.minutes+'분</span></li>'}).join('')+'</ol><p class="desk-muted">최근 자기평가를 참고한 선택형 계획이며 실제 가용 시간이나 방학 날짜는 추정하지 않아.</p><button type="button" data-desk-ask="겨울방학 학습계획">흰둥이에게 설명 요청</button></details>';
+    return '<details class="desk-winter-plan"><summary><b>겨울방학 7일 복습 예시</b></summary><p class="desk-muted">방학 일정 확인 후 시작 · 5일 '+v.minutes+'분 · 휴식 2일 · 자동 등록 안 함</p><ol class="desk-plan-list">'+v.days.map(function(d){return '<li><div><b>'+d.day+'일차 · '+esc(d.subject||(d.minutes?'과목 직접 선택':'휴식'))+'</b><small>'+esc(d.action)+'</small></div><span>'+d.minutes+'분</span></li>'}).join('')+'</ol><p class="desk-muted">최근 자기평가와 저장한 선택과목을 참고한 계획이야. 실제 개설·수강 확정, 가용 시간과 방학 날짜는 별도 확인해 줘.</p><button type="button" data-desk-ask="겨울방학 학습계획">흰둥이에게 설명 요청</button></details>';
   }
   function weeklyStrategyMarkup(v){
     if(!v||!Array.isArray(v.rows))return '';
@@ -949,7 +949,7 @@
   function ensureWorkspaceReturn(){
     if(!workspaceReturn||!workspaceReturn.isConnected){
       workspaceReturn=document.createElement('button');workspaceReturn.type='button';workspaceReturn.className='desk-workspace-return';workspaceReturn.textContent='학습 메뉴 ↑';workspaceReturn.setAttribute('aria-label','학습 메뉴로 돌아가기');
-      workspaceReturn.onclick=function(){if(!allowed())return;var n=document.querySelector('.desk-section-nav');if(n){n.scrollIntoView({block:'start',behavior:'auto'});var b=n.querySelector('[data-desk-workspace][aria-pressed="true"]');if(b)b.focus({preventScroll:true})}};
+      workspaceReturn.onclick=function(){if(!allowed())return;var n=document.querySelector('.desk-section-nav');if(n){n.scrollIntoView({block:'center',behavior:'auto'});var b=n.querySelector('[data-desk-workspace][aria-pressed="true"]');if(b)b.focus({preventScroll:true})}};
       document.body.append(workspaceReturn);
     }
   }

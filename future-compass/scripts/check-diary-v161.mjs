@@ -922,3 +922,15 @@ const f=new Function('addD',part(study,'  function examSprint(','  function exam
 assert.deepEqual(v.recent.map(x=>[x.id,x.done]),[['a',true],['b',false]]);assert.equal(v.rows.length,1);assert.equal(v.rows[0].id,'exam:d');assert.equal(JSON.stringify(dates),raw);assert.match(tablet,/날짜 경과 · 완료 미확인/);assert.match(study,/아직 남은 시험은 계속 우선해/);
 console.log('PASS: V255 book-scoped cleanup and V256 past registered exam transition');
 }
+
+
+{
+const winter=new Function(part(study,'  function winterTemplate(','  function weeklyStrategy(')+';return winterTemplate;')();
+const c={items:[{id:'a',subject:'수학',rating:'bad'},{id:'b',subject:'영어',rating:'meh'}]},p={s1:['수학',' 생명과학 ','생명과학','사회문화',null],s2:['경제수학']},raw=JSON.stringify([c,p]),v=winter(c,p);
+assert.deepEqual(v.selected,['수학','생명과학','사회문화']);assert.deepEqual(v.preview,['생명과학']);assert.equal(v.days[4].subject,'생명과학');assert.equal(v.days[4].kind,'preview');assert.equal(v.days[0].subject,'수학');assert.equal(v.minutes,125);assert.equal(v.days.filter(x=>!x.minutes).length,2);assert.equal(JSON.stringify([c,p]),raw);assert.equal(winter(c,{s2:['경제수학']}).days.some(x=>x.kind==='preview'),false);assert.equal(winter(null,null).days[0].subject,null);
+const school=new Function('window',src('school-config.js')+';return window.FC_SCHOOL;')({});
+for(const [iso,year,g,sem] of [['2027-02-28T14:59:59Z',2026,1,2],['2027-02-28T15:00:00Z',2027,2,1],['2027-07-31T15:00:00Z',2027,2,2],['2028-02-29T14:59:59Z',2027,2,2],['2028-02-29T15:00:00Z',2028,3,1]]){
+const x=school.info(new Date(iso));assert.equal(x.schoolYear,year);assert.equal(x.grade,g);assert.equal(x.semester,sem)}
+assert.match(tablet,/block:'center',behavior:'auto'\}\);var b=n.querySelector/);assert.match(src('tablet.css'),/scroll-margin-top:160px/);
+console.log('PASS: V257 selected-course winter preview and V258 KST school-year boundaries and navigation return');
+}

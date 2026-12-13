@@ -783,3 +783,6 @@ html.tb.tb-desk body.app .desk-day-page [data-diary-ink]{min-height:44px;max-wid
  html.tb.tb-desk body.app .desk-workspace-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
  html.tb.tb-desk body.app .desk-workspace-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* V258: avoid sticky top chrome covering the diary's navigation after returning. */
+@media(min-width:768px){html.tb.tb-desk body.app .desk-section-nav{scroll-margin-top:160px}html.tb.tb-desk body.app .desk-workspace-groups button{scroll-margin-block:160px 88px}}

@@ -310,7 +310,7 @@ window.SHIRO_STUDY = (function () {
   }
   // V179: rolling seven-day proposals, never write schedules or infer available time.
   // V212: optional undated winter template from recorded self-assessment only.
-  function winterTemplate(concepts){
+  function winterTemplate(concepts,coursePlan){
     var groups=new Map(),seen=new Set();
     (concepts&&Array.isArray(concepts.items)?concepts.items:[]).forEach(function(x){
       if(!x||typeof x.id!=='string'||!x.id||seen.has(x.id)||typeof x.subject!=='string'||!x.subject.trim()||x.subject==='과목 미지정'||!['bad','meh'].includes(x.rating))return;
@@ -318,14 +318,19 @@ window.SHIRO_STUDY = (function () {
       g.needs++;if(x.rating==='bad')g.bad++;groups.set(name,g);
     });
     var subjects=Array.from(groups.values()).sort(function(a,b){return b.bad-a.bad||b.needs-a.needs||a.subject.localeCompare(b.subject,'ko')}).slice(0,3);
+    var selected=[],courseSeen=new Set();
+    (coursePlan&&Array.isArray(coursePlan.s1)?coursePlan.s1:[]).forEach(function(x){if(typeof x!=='string')return;var name=x.trim();if(!name||name.length>80||courseSeen.has(name))return;courseSeen.add(name);selected.push(name)});
+    var preview=selected.filter(function(s){return !subjects.some(function(x){return x.subject===s})}).slice(0,2);
     var days=Array.from({length:7},function(_,i){
       if(i===3||i===6)return {day:i+1,minutes:0,subject:null,action:'휴식 또는 밀린 일정 확인'};
+      if(i===4&&preview.length)return {day:i+1,minutes:25,subject:preview[0],action:'선택과목 준비 · 공식 교과서 또는 실제 수업 안내 확인 10분 · 기초 개념 15분',kind:'preview'};
       var j=i>3?i-1:i,s=subjects.length?subjects[j%subjects.length].subject:null;
       return {day:i+1,minutes:25,subject:s,action:i===5?'핵심 개념을 가리고 다시 설명하고 다음 주 복습 정리':s?'개념 5분 · 기존 문제 15분 · 오답 정리 5분':'직접 선택한 과목: 개념 5분 · 문제 15분 · 정리 5분'};
     });
-    return {subjects:subjects,days:days,minutes:days.reduce(function(n,d){return n+d.minutes},0)};
+    return {subjects:subjects,days:days,minutes:days.reduce(function(n,d){return n+d.minutes},0),selected:selected,preview:preview.slice(0,1)};
   }
-  function weeklyStrategy(day,tasks,dates,reviews,p,concepts,sprint,recent){
+  function savedWinterCourses(){try{return window.FC_PATH&&FC_PATH.load?(FC_PATH.load()||{}).plan||null:null}catch(e){return null}}
+  function weeklyStrategy(day,tasks,dates,reviews,p,concepts,sprint,recent,coursePlan){
     p=p||{};
     var end=addD(day,6),rows=[],seen=new Set(),groups=new Map(),weak=new Map();
     function valid(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d}
@@ -347,21 +352,22 @@ window.SHIRO_STUDY = (function () {
       if(x.min===null){x.proposed=null;manual++}else{estimated+=x.min;x.proposed=remaining===null?null:Math.min(x.min,Math.max(0,remaining));if(x.proposed!==null){remaining-=x.proposed;allocated+=x.proposed}}
       var g=groups.get(x.subject)||{subject:x.subject,count:0,minutes:0,proposed:reference===null?null:0,manual:0};g.count++;if(x.min===null)g.manual++;else g.minutes+=x.min;if(g.proposed!==null&&x.proposed!==null)g.proposed+=x.proposed;groups.set(x.subject,g);
     });
-    return {start:day,end:end,reference:reference,estimated:estimated,allocated:reference===null?null:allocated,manual:manual,remaining:remaining,rows:rows,groups:Array.from(groups.values()),first:rows.slice(0,3),winter:winterTemplate(concepts)};
+    return {start:day,end:end,reference:reference,estimated:estimated,allocated:reference===null?null:allocated,manual:manual,remaining:remaining,rows:rows,groups:Array.from(groups.values()),first:rows.slice(0,3),winter:winterTemplate(concepts,coursePlan)};
   }
   function weeklyStrategyInsights(){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
     var c=conceptInsights(),e=examSprintInsights(),l=learningInsights();if(!c||!e||!l)return null;
-    return weeklyStrategy(today(),state.tasks,state.dates,state.reviews,FC_PLANNER.get()||{},c,e,l);
+    return weeklyStrategy(today(),state.tasks,state.dates,state.reviews,FC_PLANNER.get()||{},c,e,l,savedWinterCourses());
   }
   function winterAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
     if(!/^(?:겨울방학|방학)(?:맞춤)?(?:학습계획|공부계획|복습계획)(?:추천|알려줘|해줘|확인)?$/.test(n))return null;
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return {text:'개인 방학 계획은 잠금 해제된 학생 화면에서 확인할 수 있어.',links:[],localOnly:true};
-    var c=conceptInsights(),v=winterTemplate(c),lines=['겨울방학 7일 복습 예시 · 방학 일정 확인 후 시작','5일 × 25분 = '+v.minutes+'분, 휴식 2일. 실제 가용 시간은 미확인이야.'];
+    var c=conceptInsights(),v=winterTemplate(c,savedWinterCourses()),lines=['겨울방학 7일 복습 예시 · 방학 일정 확인 후 시작','5일 × 25분 = '+v.minutes+'분, 휴식 2일. 실제 가용 시간은 미확인이야.'];
     if(!v.subjects.length)lines.push('보완할 과목 기록이 없어 직접 과목을 선택해 줘.');
     v.days.forEach(function(d){lines.push(d.day+'일차 · '+(d.subject?d.subject+' · ':'')+(d.minutes?d.minutes+'분 · ':'')+d.action)});
-    lines.push('최근 복습 자기평가 기준이며 고2 선택과목이나 실제 방학 날짜를 추정하지 않아. 계획은 자동 등록하지 않아.');
+    if(v.selected.length)lines.push('저장된 고2 1학기 선택과목 '+v.selected.join(', ')+' · 실제 개설 및 수강 확정 여부는 확인 필요.');
+    lines.push('최근 복습 자기평가와 저장된 선택과목 기준이며 실제 방학 날짜는 추정하지 않아. 계획은 자동 등록하지 않아.');
     return {text:lines.join('\n'),links:['s_today','s_week','s_review'],localOnly:true};
   }
   function weeklyStrategyAnswer(q){
@@ -376,13 +382,13 @@ window.SHIRO_STUDY = (function () {
     return {text:lines.join('\n\n'),links:['s_today','s_week','s_review']};
   }
   // V180: compute shared evidence once per dashboard refresh, not a persistent data cache.
-  function dashboardSnapshot(day,tasks,dates,reviews,p,portions,free){
+  function dashboardSnapshot(day,tasks,dates,reviews,p,portions,free,coursePlan){
     p=p||{};tasks=tasks||[];dates=dates||[];reviews=reviews||[];portions=portions||[];
     var current=summarizeLearning(p,reviews,day),concepts=conceptEvidence(day,reviews,p);
     var daily=buildDailyPlan(day,tasks,p.pri,dates,portions,current.pending,free,concepts.items);
     var sprint=examSprint(day,dates,p,portions,concepts.items,current.pending);
     var subject=subjectGrowth(day,tasks,reviews,p,concepts);
-    var weekly=weeklyStrategy(day,tasks,dates,reviews,p,concepts,sprint,current);
+    var weekly=weeklyStrategy(day,tasks,dates,reviews,p,concepts,sprint,current,coursePlan);
     return {day:day,current:current,concepts:concepts,daily:daily,sprint:sprint,subject:subject,weekly:weekly};
   }
   function dashboardInsights(sharedPortions){
@@ -390,7 +396,7 @@ window.SHIRO_STUDY = (function () {
     var p=FC_PLANNER.get()||{},free=null,portions=[];
     try{if(FC_PLANNER.free)free=FC_PLANNER.free()}catch(e){}
     if(Array.isArray(sharedPortions))portions=sharedPortions;else if(FC_PLANNER.portions)portions=FC_PLANNER.portions();
-    return dashboardSnapshot(today(),state.tasks,state.dates,state.reviews,p,portions,free);
+    return dashboardSnapshot(today(),state.tasks,state.dates,state.reviews,p,portions,free,savedWinterCourses());
   }
   function learningAnswer(n){
     var review=/^(?:오늘|지금|밀린|남은)?복습(?:추천|할거|할것|목록|뭐해|뭐부터|은|는|알려줘)?[?!~.]*$/.test(n);
