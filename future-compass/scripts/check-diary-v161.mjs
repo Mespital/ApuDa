@@ -892,3 +892,13 @@ assert.match(css,/\.desk-workspace-groups\{grid-template-columns:repeat\(2,minma
 assert.match(css,/button:focus-visible\{outline:2px solid var\(--desk-green\)/);
 console.log('PASS: V247 scoped tablet touch controls and responsive exam progress styling');
 }
+
+
+{
+const h=src('shiro-help.js');
+assert.match(h,/feedback\.replaceChildren\(\);feedback\.hidden=true/);
+assert.match(h,/function showFeedback\(\)\{if\(document\.documentElement\.classList\.contains\('pin-locked'\)\)return/);
+assert.match(h,/if\(form\.isConnected===false\)return;if\(!response\.ok\)/);
+assert.match(h,/catch\{if\(form\.isConnected===false\)return;status\.textContent/);
+console.log('PASS: V252 feedback draft isolation and detached response guard');
+}
