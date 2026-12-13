@@ -848,3 +848,13 @@ const b=g(day,7,{focus:[{date:'2026-02-30',min:100},{date:'2026-12-06',min:20},{
 assert.equal(b.current.minutes,70);assert.equal(b.previous.minutes,20);assert.equal(b.minuteDelta,50);assert.equal(b.weeks[0].minutes,30);assert.equal(b.weeks[6].minutes,40);assert.equal(g('2026-02-30',7,{},[],[],[],true),null);assert.match(tablet,/dateIndex\.get\(f.date\)\.week/);
 console.log('PASS: V239 bounded date-index aggregation and V240 invalid-date, range boundary and retention regression');
 }
+
+
+{
+const f=new Function(part(tablet,'  var deskSections=','  function clearWorkspace(')+';return {deskSections,workspaceModel};')();
+const all=f.deskSections,ids=['plan','practice','record','library'];
+for(const id of ids){const m=f.workspaceModel(all,id,'');assert.equal(m.selected,id);assert.equal(m.groups.length,4);assert.ok(m.items.length>0)}
+assert.equal(new Set(ids.flatMap(id=>f.workspaceModel(all,id,'').items.map(x=>x[0]))).size,25);
+assert.match(tablet,/groups\.dataset\.key!==groupKey/);assert.match(tablet,/if\(b\.getAttribute\('aria-pressed'\)!==pressed\)/);assert.match(tablet,/workspace=id;workspaceTarget='';sectionNav\(content\)/);
+console.log('PASS: V241 stable workspace navigation state and V242 all 25 destinations');
+}

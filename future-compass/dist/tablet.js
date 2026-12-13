@@ -950,11 +950,16 @@
     var rows=deskSections.filter(function(x){return deskTarget(x[0],content)}),v=workspaceModel(rows,workspace,workspaceTarget);
     workspace=v.selected||'plan';var key=JSON.stringify([v,!!deskTarget('notes',content)]);
     if(!bar){bar=document.createElement('nav');bar.className='desk-section-nav';bar.setAttribute('aria-label','다이어리 빠른 이동');overview.after(bar);}
+    // V241: retain workspace buttons when only selection or submenu content changes.
+    var groups=bar.querySelector('.desk-workspace-groups'),links=bar.querySelector('.desk-workspace-links');
+    if(!groups||!links){bar.innerHTML='<div class="desk-workspace-groups" role="group" aria-label="학습 공간"></div><div class="desk-workspace-links" role="group" aria-label="선택한 학습 공간 메뉴"></div>';groups=bar.querySelector('.desk-workspace-groups');links=bar.querySelector('.desk-workspace-links')}
+    var groupKey=JSON.stringify(v.groups.map(function(g){return [g.id,g.label]}));
+    if(groups.dataset.key!==groupKey){groups.dataset.key=groupKey;groups.innerHTML=v.groups.map(function(g){return '<button type="button" data-desk-workspace="'+g.id+'" aria-pressed="false">'+esc(g.label)+'</button>'}).join('')}
+    Array.from(groups.querySelectorAll('[data-desk-workspace]')).forEach(function(b){var pressed=String(b.dataset.deskWorkspace===v.selected);if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed)});
     if(bar.dataset.key!==key){
       bar.dataset.key=key;
-      bar.innerHTML='<div class="desk-workspace-groups" role="group" aria-label="학습 공간">'+v.groups.map(function(g){return '<button type="button" data-desk-workspace="'+g.id+'" aria-pressed="'+(g.id===v.selected)+'">'+esc(g.label)+'</button>'}).join('')+'</div>'+
-        '<div class="desk-workspace-links" role="group" aria-label="선택한 학습 공간 메뉴">'+v.items.map(function(x){return '<button type="button" data-desk-jump="'+x[0]+'"'+(v.active===x[0]?' aria-current="location"':'')+'>'+esc(x[1])+'</button>'}).join('')+
-        (v.selected==='library'&&deskTarget('notes',content)?'<button type="button" data-desk-ink-shortcut>손글씨 바로 열기</button>':'')+'</div>';
+      links.innerHTML=v.items.map(function(x){return '<button type="button" data-desk-jump="'+x[0]+'"'+(v.active===x[0]?' aria-current="location"':'')+'>'+esc(x[1])+'</button>'}).join('')+
+        (v.selected==='library'&&deskTarget('notes',content)?'<button type="button" data-desk-ink-shortcut>손글씨 바로 열기</button>':'');
     }
     ensureWorkspaceReturn();
   }
@@ -1028,14 +1033,18 @@
     tick();status();
   }
   document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('.desk-section-nav [data-desk-workspace]');if(!b||!allowed())return;
+    var id=b.dataset.deskWorkspace;if(!workspaceGroups.some(function(g){return g[0]===id}))return;
+    var content=document.getElementById('content');if(!content||!content.contains(b))return;
+    workspace=id;workspaceTarget='';sectionNav(content);
+    var active=content.querySelector('[data-desk-workspace][aria-pressed="true"]');if(active)active.focus({preventScroll:true});
+  },true);
+  document.addEventListener('click',function(ev){
     // Capture the user's disclosure choice synchronously, before any full app redraw.
     var summary=ev.target.closest&&ev.target.closest('.desk-bank-cards details > summary');
     if(summary&&allowed()){var details=summary.parentElement,host=summary.closest('.desk-notebook');if(host&&details){ev.preventDefault();details.open=!details.open;bankMemory=bankDisclosureState(host)}return}
     var b=ev.target.closest&&ev.target.closest('.desk-overview button,.desk-notebook button,.desk-library button,.desk-section-nav button');if(!b||!allowed())return;
-    if(b.dataset.deskWorkspace&&workspaceGroups.some(function(g){return g[0]===b.dataset.deskWorkspace})){
-      workspace=b.dataset.deskWorkspace;workspaceTarget='';var content=document.getElementById('content');sectionNav(content);
-      var active=content.querySelector('[data-desk-workspace][aria-pressed="true"]');if(active)active.focus({preventScroll:true});return;
-    }
+    if(b.dataset.deskWorkspace)return; // handled in capture phase before other app handlers
     if(b.hasAttribute('data-desk-ink-shortcut')){var ink=document.querySelector('.desk-library [data-diary-ink]');if(ink)ink.click();return}
     if(b.hasAttribute('data-desk-book-open')){var index=window.FC_BOOKS&&FC_BOOKS.subjectIndex&&FC_BOOKS.subjectIndex(subjectWorkspace),row=index&&index.rows.find(function(x){return x.id===b.dataset.deskBookOpen});if(row){var pg=b.hasAttribute('data-desk-book-page')?Number(b.dataset.deskBookPage):null;if(pg===null||(row.bookmarks||[]).some(function(m){return m.page===pg}))FC_BOOKS.open(row.id,pg)}return}
     if(b.hasAttribute('data-desk-resource-practice')||b.hasAttribute('data-desk-resource-exam')){jumpSection(b.hasAttribute('data-desk-resource-practice')?'staged-bank':'practice-launch');return}
