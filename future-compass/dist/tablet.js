@@ -515,7 +515,33 @@
       (ink&&ink.available?(pages.length?pages.slice(0,5).map(function(x){return '<button type="button" data-diary-ink data-ink-initial-subject="'+esc(x.subject)+'" data-ink-initial-date="'+esc(x.date)+'"><b>'+esc(x.title||'손글씨 노트')+'</b><small>'+esc(x.date)+' · 이어 쓰기</small></button>'}).join(''):'<p class="desk-muted">저장한 손글씨가 없어.</p>'):'<p class="desk-muted">필기 저장소 확인 불가</p>')+
       '<button type="button" data-diary-ink data-ink-initial-subject="'+esc(subject)+'">오늘 필기 열기</button></article></div><div class="desk-ask-list"><button type="button" data-desk-resource-practice>문제은행으로 이동</button><button type="button" data-desk-resource-exam>시험 연습으로 이동</button></div><p class="desk-muted">교과서에서 문제나 시험 범위를 자동 추출하지 않아. 실제 인쇄 쪽수와 파일 쪽수는 다를 수 있어.</p></section>';
   }
-  function subjectWorkspaceMarkup(v,day,bank,transfer,history,historyStore,resources){
+  // V197: exact, explicit unit labels only. No guessed curriculum or exam-range coverage.
+  function unitEvidence(day,subject,notes,reviews,planner){
+    if(!validDay(day)||!subject)return null;
+    var start=plus(day,-29),name=function(x){return String(x||'').trim()||'과목 미지정'},units=new Map(),links=new Map(),seen=new Set(),unclassified=[],conflicts=[],total=0;
+    function tags(text){var out=[];if(typeof text!=='string')return out;text.split(/\r?\n/).forEach(function(line){var m=/^\s*(?:[-*]\s*|#{1,6}\s*)?단원\s*[:：]\s*(.{1,80})\s*$/.exec(line);if(!m)return;var v=m[1].normalize('NFKC').trim().replace(/\s+/g,' ');if(v&&!/미확인|확인 필요|미지정|불확실/.test(v)&&!out.includes(v))out.push(v)});return out}
+    (Array.isArray(notes)?notes:[]).forEach(function(n){if(!n||name(n.subject)!==subject||typeof n.review!=='string'||!n.review||!validDay(n.date)||n.date>day)return;var a=links.get(n.review)||[];a.push.apply(a,tags(n.topic).concat(tags(n.summary)));links.set(n.review,a)});
+    (Array.isArray(reviews)?reviews:[]).forEach(function(r){
+      if(!r||typeof r.id!=='string'||!r.id||r.done||name(r.subject)!==subject||seen.has(r.id))return;seen.add(r.id);total++;
+      var raw=((planner||{}).recall||{})[r.id],h=(Array.isArray(raw)?raw:[]).slice(-12).filter(function(x){return x&&validDay(x.d)&&x.d>=start&&x.d<=day&&['good','meh','bad'].includes(x.r)}).sort(function(a,b){return a.d.localeCompare(b.d)}),last=h[h.length-1],status=last?last.r:'unrated',prior=h.slice(0,-1).some(function(x){return x.r!=='good'}),row={id:r.id,title:String(r.title||'복습').slice(0,120),status:status,date:last?last.d:null,checks:h.length,difficult:h.filter(function(x){return x.r!=='good'}).length,improved:status==='good'&&prior};
+      var labels=Array.from(new Set(tags(r.note).concat(tags(r.title),links.get(r.id)||[])));
+      if(labels.length!==1){(labels.length?conflicts:unclassified).push(row);return}
+      var g=units.get(labels[0])||{unit:labels[0],total:0,bad:0,meh:0,good:0,unrated:0,improved:0,difficult:0,items:[]};g.total++;g[status]++;g.difficult+=row.difficult;if(row.improved)g.improved++;g.items.push(row);units.set(g.unit,g);
+    });
+    var rows=Array.from(units.values());rows.forEach(function(g){g.needs=g.bad+g.meh;g.items.sort(function(a,b){var rank={bad:0,meh:1,unrated:2,good:3};return rank[a.status]-rank[b.status]||b.difficult-a.difficult||a.id.localeCompare(b.id)})});
+    rows.sort(function(a,b){return b.bad-a.bad||b.needs-a.needs||b.difficult-a.difficult||a.unit.localeCompare(b.unit,'ko')});
+    return {subject:subject,start:start,end:day,total:total,classified:total-unclassified.length-conflicts.length,units:rows,unclassified:unclassified,conflicts:conflicts};
+  }
+  function unitEvidenceMarkup(v,day){
+    if(!v)return '';
+    function list(items){return items.slice(0,3).map(function(x){return '<li><b>'+esc(x.title)+'</b><small>'+esc({bad:'모름',meh:'헷갈림',good:'잘 앎',unrated:'최근 평가 없음'}[x.status])+' · '+x.checks+'회 평가</small><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'">기억 확인</button></li>'}).join('')}
+    return '<section class="desk-unit-evidence"><div class="desk-notebook-head"><h3>시험 대비 단원별 복습 분석</h3><small>최근 30일 자기평가</small></div><p class="desk-muted">미완료 복습 '+v.total+'개 중 단원 확인 '+v.classified+'개 · 미분류 '+v.unclassified.length+'개 · 단원 표기 충돌 '+v.conflicts.length+'개. 저장 메모 또는 연결 노트에 명시된 단원만 분류해.</p>'+
+      (v.units.length?v.units.slice(0,10).map(function(g){return '<details'+(g.needs?' open':'')+'><summary><b>'+esc(g.unit)+'</b><small>보완 '+g.needs+'개 · 평가 없음 '+g.unrated+'개</small></summary><p>모름 '+g.bad+' · 헷갈림 '+g.meh+' · 잘 앎 '+g.good+' · 평가 없음 '+g.unrated+' · 같은 기간 내 보완 후 잘 앎 '+g.improved+'</p><ul class="desk-note-list">'+list(g.items)+'</ul>'+(g.items.length>3?'<p>3개 표시 · 전체 복습 '+g.total+'개</p>':'')+'</details>'}).join(''):'<p class="desk-muted">확인된 단원이 없어. 복습 메모나 연결된 노트의 한 줄에 예: 단원: 함수와 그래프 를 적어 봐.</p>')+
+      (v.unclassified.length?'<details><summary>단원 미분류 '+v.unclassified.length+'개</summary><ul class="desk-note-list">'+list(v.unclassified)+'</ul></details>':'')+
+      (v.conflicts.length?'<details><summary>단원 표기 충돌 '+v.conflicts.length+'개 · 원본 확인</summary><ul class="desk-note-list">'+list(v.conflicts)+'</ul></details>':'')+
+      '<p class="desk-muted">실제 학교 시험 출제 범위, 단원 전체 이해도 또는 예상 점수는 판단하지 않아. 최근 12회 이력 중 30일 평가만 집계해.</p><button type="button" data-desk-go="review">전체 복습·단원 표기 확인</button></section>';
+  }
+  function subjectWorkspaceMarkup(v,day,bank,transfer,history,historyStore,resources,unitData){
     if(!v||!v.row)return '<section class="desk-subject-home" data-desk-section="subject-home"><h2>과목별 공부방</h2><p class="desk-muted">등록된 과목 기록이 아직 없어. 할 일, 노트, 복습 또는 시험을 등록해 봐.</p></section>';
     var g=v.row,c=g.growth&&g.growth.current;
     function list(items,render){return items.length?'<ul class="desk-note-list">'+items.slice(0,5).map(function(x){return '<li>'+render(x)+'</li>'}).join('')+'</ul>'+(items.length>5?'<p class="desk-muted">전체 '+items.length+'개 중 5개 표시</p>':''):'<p class="desk-muted">해당 기록 없음</p>'}
@@ -525,7 +551,7 @@
       '<article><h3>오답·맞춤 문제</h3>'+list(g.reviews,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>맞춤 문제</button>'})+'<button type="button" data-desk-go="review">전체 복습</button></article>'+
       '<article><h3>학습 노트</h3>'+list(g.notes,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date)+'</small>'})+(g.notes.length?'<button type="button" data-desk-subject-notes="'+esc(g.subject)+'">이 과목 노트 보기</button>':'')+'<button type="button" data-diary-ink data-ink-initial-subject="'+esc(g.subject)+'">이 과목 손글씨</button></article>'+
       '<article><h3>시험·성장 기록</h3>'+list(g.exams,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date+' · '+(x.dday===0?'D-day':'D-'+x.dday)+' · '+x.source)+'</small><small>'+esc(x.portion?'오늘 범위 '+x.portion.from+'~'+x.portion.to+' '+(x.portion.unit||'p.'):'등록 범위 확인 필요')+'</small>'})+
-      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+resourceMarkup(g.subject,resources)+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+practiceHistoryMarkup(history,historyStore)+'</section>';
+      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+resourceMarkup(g.subject,resources)+unitEvidenceMarkup(unitData,day)+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+practiceHistoryMarkup(history,historyStore)+'</section>';
   }
   function coachSessionMarkup(v){
     if(!v)return '';
@@ -623,7 +649,8 @@
     var personalCoach=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.personalCoachInsights)personalCoach=SHIRO_STUDY.personalCoachInsights(snapshot,{available:historyStore.available,subjects:historyStore.available?practiceCoachSummary(historyStore.entries,day):[],bad:historyStore.bad})}catch(e){}
     var resources=null;try{if(subjectHome&&subjectHome.selected)resources={books:window.FC_BOOKS&&FC_BOOKS.subjectIndex?FC_BOOKS.subjectIndex(subjectHome.selected):null,ink:window.FC_DIARY_INK&&FC_DIARY_INK.subjectIndex?FC_DIARY_INK.subjectIndex(subjectHome.selected):null}}catch(e){}
     var longGrowth=longitudinalGrowth(day,longDays,planner,state.tasks,state.reviews,historyStore.entries,historyStore.available);
-    var data=JSON.stringify([longGrowth,resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
+    var unitData=subjectHome&&subjectHome.selected?unitEvidence(day,subjectHome.selected,shared.notes,state.reviews,planner):null;
+    var data=JSON.stringify([unitData,longGrowth,resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&notebookKeys.get(el)===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     notebookKeys.set(el,data);
@@ -708,7 +735,7 @@
       (sprint.rows.length>7?'<p class="desk-muted">가까운 시험 7개 표시 · 전체 시험 '+sprint.rows.length+'개</p>':'')+
       '<div class="desk-ask-list"><button type="button" data-desk-go="dates">시험 일정·범위</button><button type="button" data-desk-ask="시험 직전 복습">흰둥이에게 확인</button></div><p class="desk-muted">과목명이 정확히 같은 복습만 연결해. 실제 시험 범위 포함 여부는 직접 확인해 줘. 학교 공지만으로 과목·범위를 추정하지 않아.</p></section>';
     }
-    el.innerHTML=historyHtml+coachMarkup(coach)+subjectWorkspaceMarkup(subjectHome,day,bank,transfer,practiceHistory,historyStore,resources)+personalCoachMarkup(personalCoach)+weeklyStrategyMarkup(weeklyStrategy)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
+    el.innerHTML=historyHtml+coachMarkup(coach)+subjectWorkspaceMarkup(subjectHome,day,bank,transfer,practiceHistory,historyStore,resources,unitData)+personalCoachMarkup(personalCoach)+weeklyStrategyMarkup(weeklyStrategy)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+subjectGrowthMarkup(subjectGrowth)+longitudinalMarkup(longGrowth)+report;

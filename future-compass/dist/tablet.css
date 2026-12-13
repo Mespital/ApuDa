@@ -712,3 +712,12 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app .desk-coach-session button{min-height:44px}
  html.tb.tb-desk body.app .desk-coach-checks{border:1px solid var(--desk-line);border-radius:8px;padding:8px;overflow-wrap:anywhere}
 }
+
+/* V197 — explicit unit-based recall evidence */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-unit-evidence{margin:16px 0;padding:14px 0;border-top:1px solid var(--desk-line);min-width:0;overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-unit-evidence details{border:1px solid var(--desk-line);border-radius:8px;padding:10px;margin:8px 0}
+ html.tb.tb-desk body.app .desk-unit-evidence summary{min-height:44px;cursor:pointer}
+ html.tb.tb-desk body.app .desk-unit-evidence summary small{display:block}
+ html.tb.tb-desk body.app .desk-unit-evidence button{min-height:44px;white-space:normal;max-width:100%}
+}

@@ -716,7 +716,7 @@
       if (isParent() || document.documentElement.classList.contains('pin-locked')) return [];
       return notes().map(function(n){
         return {id:String(n.id),date:String(n.date),subject:String(n.subject||'기타').slice(0,40),topic:String(n.topic||'').slice(0,80),
-          summary:String(n.sum||n.text||n.photoText||'').slice(0,2000),photo:!!n.photo,kind:n.kind==='talk'?'talk':'photo'};
+          summary:String(n.sum||n.text||n.photoText||'').slice(0,2000),review:typeof n.review==='string'?n.review:'',photo:!!n.photo,kind:n.kind==='talk'?'talk':'photo'};
       });
     },
     applyCloud: function (id, original, result, jobId, force) {
