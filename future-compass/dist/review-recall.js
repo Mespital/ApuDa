@@ -125,6 +125,51 @@
     if(!permitted()||typeof subject!=='string'||!subject.trim()||subject.length>80)return null;
     return transferProblems(subject,state.reviews,ls('fc_notes_v1',[]),P(),today());
   }
+  // V185: exact exam/page evidence; no inferred syllabus coverage.
+  function examPracticePool(subject,exam,notes,reviews){
+    var range=exam&&exam.range,strict=!!exam,validRange=!!(range&&Number.isInteger(range.from)&&Number.isInteger(range.to)&&range.from>0&&range.to>=range.from&&range.to<=2000&&(range.unit||'p.')==='p.');
+    var items=[],seen=new Set(),conflicts=new Set(),byQuestion=new Map();
+    function collect(n,text,source){
+      if(!n||String(n.subject||'').trim()!==subject||typeof text!=='string')return;
+      // Explicit metadata, e.g. 시험 ID: exam:abc / 출처 쪽수: 32~34.
+      var id=/^시험 ID\s*[:：]\s*([^\r\n]+)$/m.exec(text),p=/^출처 쪽수\s*[:：]\s*(\d{1,4})(?:\s*[~–-]\s*(\d{1,4}))?\s*$/m.exec(text),from=p?Number(p[1]):0,to=p?Number(p[2]||p[1]):0;
+      var matched=validRange&&id&&id[1].trim()===String(exam.id)&&from>=range.from&&to<=range.to&&from<=to;
+      if(strict&&!matched)return;
+      var bank=stagedBank(subject,[{subject:subject,sum:text,date:n.date}],[]);
+      ['basic','application','practice'].forEach(function(stage){
+        bank.stages[stage].forEach(function(q){
+          var key=q.question.normalize('NFKC').replace(/\s+/g,' ').trim(),a=q.answer.normalize('NFKC').trim();
+          if(conflicts.has(key))return;
+          if(byQuestion.has(key)&&byQuestion.get(key)!==a){conflicts.add(key);return}
+          byQuestion.set(key,a);if(seen.has(key))return;seen.add(key);
+          items.push({question:q.question,answer:q.answer,stage:stage,source:source+(matched?' · p.'+from+(to!==from?'~'+to:''):''),page:matched?{from:from,to:to}:null,auto:stage==='basic'});
+        });
+      });
+    }
+    (Array.isArray(notes)?notes:[]).forEach(function(n){collect(n,n&&n.sum,'저장 노트')});
+    (Array.isArray(reviews)?reviews:[]).forEach(function(n){collect(n,n&&n.note,'복습 메모')});
+    items=items.filter(function(q){return !conflicts.has(q.question.normalize('NFKC').replace(/\s+/g,' ').trim())}).slice(0,90);
+    return {subject:subject,exam:exam?{id:String(exam.id),title:String(exam.title||'시험'),date:exam.date,range:validRange?{from:range.from,to:range.to}:null}:null,items:items,conflicts:conflicts.size};
+  }
+  function practicePool(subject,examId){
+    if(!permitted()||typeof subject!=='string'||subject.length>80)return null;
+    var exam=null;
+    if(examId){
+      var p=P(),x=state.dates.find(function(d){return d&&!d.done&&d.kind==='시험'&&'exam:'+d.id===examId&&String(d.subject||'').trim()===subject&&d.date>=today()});
+      if(!x)return null;
+      var m=(p.dmeta||{})[x.id]||{};
+      exam={id:examId,title:x.title,date:x.date,range:{from:m.p1,to:m.p2,unit:m.unit||'p.'}};
+    }
+    return examPracticePool(subject,exam,ls('fc_notes_v1',[]),state.reviews);
+  }
+  function practiceResult(items,answers){
+    var result={total:items.length,correct:0,incorrect:0,manual:0,blank:0,rows:[]};
+    items.forEach(function(q,i){
+      var answer=String(answers[i]||'').trim(),status=!answer?'blank':q.auto?(sameTerm(answer,q.answer)?'correct':'incorrect'):'manual';
+      result[status]++;result.rows.push({question:q.question,answer:answer,expected:q.answer,source:q.source,status:status});
+    });
+    return result;
+  }
   function quizCards(r){
     return quizDefinitions(r,noteOf(r));
   }
@@ -322,6 +367,6 @@
     '.rc-ask{margin:6px 0;font-weight:700}.rc-rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rc-rate button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px!important;font-size:24px;border-radius:12px!important}.rc-rate b{font-size:15px}.rc-rate small{font-size:12.5px;color:var(--ink-3);font-weight:500}' +
     '.pv-story{border:2px solid var(--u-line);background:linear-gradient(var(--u-soft),var(--u-surface))}.pv-story-l{margin:0 0 8px;padding-left:18px;display:grid;gap:4px;font-size:15px}';
   document.head.appendChild(css);
-  window.FC_RECALL = { open: open, reschedule: reschedule, story: story, questions: questions, answer: answerText, preview: preview, reasonDetails: reasonDetails, questionBank: questionBank, transferBank: transferBank };
+  window.FC_RECALL = { open: open, reschedule: reschedule, story: story, questions: questions, answer: answerText, preview: preview, reasonDetails: reasonDetails, questionBank: questionBank, transferBank: transferBank, practicePool: practicePool, practiceResult: practiceResult };
   render();
 })();

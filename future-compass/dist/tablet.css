@@ -643,3 +643,15 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app .desk-transfer-item summary{min-height:44px;cursor:pointer;line-height:1.5}
  html.tb.tb-desk body.app .desk-transfer-item button{min-height:44px;margin-top:8px;max-width:100%}
 }
+
+/* V185: session-local practice exam. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-practice-launch{margin-top:16px;border-top:1px solid var(--desk-line);padding-top:14px;min-width:0}
+ html.tb.tb-desk body.app .desk-practice-launch label{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px}
+ html.tb.tb-desk body.app .desk-practice-launch button{min-height:44px;margin:4px}
+}
+.desk-practice-dialog{box-sizing:border-box;width:min(760px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:18px;border:1px solid var(--desk-line,var(--u-line));border-radius:12px;background:var(--desk-paper,var(--u-surface));color:var(--desk-ink,var(--ink));}
+.desk-practice-dialog::backdrop{background:#0006}
+.desk-practice-dialog article{border:1px solid var(--desk-line,var(--u-line));padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.desk-practice-dialog textarea{box-sizing:border-box;width:100%;min-height:60px;font:inherit;resize:vertical}
+.desk-practice-dialog button{min-height:44px;padding:8px 12px}

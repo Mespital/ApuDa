@@ -401,3 +401,12 @@ assert.equal(transfer('수학',[{id:'l',subject:'수학',title:'함수'}],[{revi
 assert.match(tablet,/transferMarkup\(transfer,day\)/);assert.match(transferSrc,/transferBank: transferBank/);
 console.log('PASS: V184 error evidence, formula-calculated variants, exact subject and linked note isolation, recovery exclusion and non-mutation');
 }
+
+{
+const srcExam=src('review-recall.js'),f=new Function(part(srcExam,'  function section(','  function questions(')+part(srcExam,'  function quizDefinitions(','  function questionBank(')+part(srcExam,'  function examPracticePool(','  function practicePool(')+part(srcExam,'  function practiceResult(','  function quizCards(')+part(srcExam,'  function sameTerm(','  /* ---------- 다음 날짜 정하기')+';return {examPracticePool,practiceResult};')();
+const subject='수학',exam={id:'exam:e',title:'기말',date:'2026-12-15',range:{from:10,to:20,unit:'p.'}},a='🔑 용어\n- 함수: 입력에 하나의 출력 대응\n❓ 질문\n- 응용 Q: 관계 설명\n- A: 저장된 설명',notes=[{subject,sum:'시험 ID: exam:e\n출처 쪽수: 12~13\n'+a},{subject,sum:'시험 ID: exam:e\n출처 쪽수: 21\n🔑 용어\n- 방정식: 등식의 해를 구하는 식'},{subject:'영어',sum:a},{subject,sum:'시험 ID: exam:other\n출처 쪽수: 12\n🔑 용어\n- 도형: 점과 선으로 이루어진 형태'}],before=JSON.stringify(notes);
+const pool=f.examPracticePool(subject,exam,notes,[]);assert.equal(pool.items.length,2);assert.equal(pool.items[0].page.from,12);assert.equal(pool.items[0].auto,true);assert.equal(pool.items[1].auto,false);assert.equal(f.examPracticePool(subject,null,notes,[]).items.length,4);assert.equal(f.examPracticePool(subject,{...exam,range:null},notes,[]).items.length,0);assert.equal(JSON.stringify(notes),before);
+let v=f.practiceResult(pool.items,['함수','다른 표현']);assert.equal(v.correct,1);assert.equal(v.manual,1);assert.equal(v.incorrect,0);v=f.practiceResult(pool.items,['오답','']);assert.equal(v.incorrect,1);assert.equal(v.blank,1);assert.equal(v.total,2);
+assert.match(tablet,/closePractice\(false\);clearWorkspace/);assert.match(tablet,/practiceSession.end-Date.now\(\)/);assert.match(srcExam,/practicePool: practicePool/);
+console.log('PASS: V185 exact range matching, no scope inference, manual response distinction, empty data and non-mutation');
+}
