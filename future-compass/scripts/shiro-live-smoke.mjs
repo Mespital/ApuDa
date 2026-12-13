@@ -283,6 +283,12 @@ try {
   const ok=a.r.ok&&b.r.ok&&s.includes('function quizDefinitions(')&&s.includes('data-rc-quiz-hint')&&s.includes('function sameTerm(')&&t.includes('desk-quiz');
   row('diary-v173-note-quiz',ok?'pass':'fail','note-bound retrieval questions and hints '+ok);
 } catch(e){row('diary-v173-note-quiz','fail',e.name+': '+e.message);}
+try {
+  const a=await get('/shiro-study.js'),b=await get('/tablet.js'),c=await get('/shiro-help.js');
+  const s=await a.r.text(),t=await b.r.text(),h=await c.r.text();
+  const ok=a.r.ok&&b.r.ok&&c.r.ok&&s.includes('function examSprint(')&&s.includes('examSprintInsights: examSprintInsights')&&t.includes('desk-exam-sprint')&&h.includes("'시험 직전 복습'");
+  row('diary-v174-exam-sprint',ok?'pass':'fail','registered exam sprint and exact subject recall '+ok);
+} catch(e){row('diary-v174-exam-sprint','fail',e.name+': '+e.message);}
 // Exact deployed bytes, not just presence of a marker in an older or mixed release.
 const releaseAssets=['sw.js','study.html','tablet.js','tablet.css','today-focus.js','planner.js','review-recall.js','diary-ink.js','diary-backup.js','shiro-study.js','shiro-help.js'];
 const hash=x=>createHash('sha256').update(x).digest('hex');
