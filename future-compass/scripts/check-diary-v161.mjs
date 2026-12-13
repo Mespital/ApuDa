@@ -178,3 +178,10 @@ assert.deepEqual(await offline.warmAssets(cache,['a','b','bad','c','d'],warmFetc
 assert.equal(peak,2);
 let requiredFailed=false;try{await offline.warmAssets(cache,['bad'],warmFetch,['bad'])}catch(e){requiredFailed=true}assert.equal(requiredFailed,true);
 console.log('PASS: V169 calendar memoization, weekly task indexing, hidden tab guard and offline worker fallback');
+
+assert.match(tablet,/var host=allowed\(\)\?document\.querySelector\('\.desk-view-actions'\):null/);
+assert.match(tablet,/if\(viewButton\.parentElement!==bar\)bar\.append\(viewButton\)/);
+assert.match(tablet,/class="desk-page-toolbar"/);
+assert.match(tablet,/if\(!allowed\(\)&&immersive\)\{immersive=false;closeView\(false\)\}/);
+assert.match(tabletCss,/\.desk-view-actions \.desk-view-toggle\{display:inline-flex/);
+console.log('PASS: V170.2 visible display settings host and route exit safeguards');
