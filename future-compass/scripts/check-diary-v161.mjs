@@ -837,3 +837,14 @@ const x=new Function('S','faqs',part(h,'function diaryQuestion(','function route
 assert.equal(x('내 시간표').localOnly,true);assert.match(h,/act&&!result.localOnly/);assert.match(tablet,/기록 있는 날 평균/);
 console.log('PASS: V237 active-day averages and chronological recall evidence; V238 personal study query fail-closed handling');
 }
+
+
+{
+const valid=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
+let checks=0;const g=new Function('plus','validDay',part(tablet,'  function longitudinalGrowth(','  function longitudinalMarkup(')+';return longitudinalGrowth;')(plus,d=>{checks++;return valid(d)});
+const day='2026-12-13',focus=Array.from({length:400},(_,i)=>({date:plus(day,-(i%90)),min:5,subject:i%2?'수학':'영어'})),p={focus,recall:{a:[{d:'2026-12-12',r:'bad'},{d:day,r:'good'},{d:'2026-02-30',r:'bad'}]}},reviews=[{id:'a',subject:'수학'}],raw=JSON.stringify([p,reviews]);
+const a=g(day,90,p,[],reviews,[],false);assert.equal(a.current.minutes,2000);assert.equal(a.current.activeDays,90);assert.equal(a.current.ratings,2);assert.equal(a.current.recovered,1);assert.equal(a.weeks.reduce((n,w)=>n+w.minutes,0),2000);assert.equal(a.weeks.length,13);assert.equal(checks,1);assert.equal(a.canTrend,true);assert.equal(JSON.stringify([p,reviews]),raw);
+const b=g(day,7,{focus:[{date:'2026-02-30',min:100},{date:'2026-12-06',min:20},{date:'2026-12-07',min:30},{date:day,min:40},{date:'2026-12-14',min:90}]},[],[],[],true);
+assert.equal(b.current.minutes,70);assert.equal(b.previous.minutes,20);assert.equal(b.minuteDelta,50);assert.equal(b.weeks[0].minutes,30);assert.equal(b.weeks[6].minutes,40);assert.equal(g('2026-02-30',7,{},[],[],[],true),null);assert.match(tablet,/dateIndex\.get\(f.date\)\.week/);
+console.log('PASS: V239 bounded date-index aggregation and V240 invalid-date, range boundary and retention regression');
+}

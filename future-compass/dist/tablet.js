@@ -660,14 +660,16 @@
   function longitudinalGrowth(day,days,p,tasks,reviews,attempts,practiceAvailable){
     if(![7,30,90].includes(days)||!validDay(day))return null;
     p=p||{};var start=plus(day,1-days),previousEnd=plus(start,-1),previousStart=plus(start,-days),subjects=new Map(),weeks=[],step=days===7?1:7;
-    function period(d){return typeof d==='string'&&validDay(d)?d>=start&&d<=day?'current':d>=previousStart&&d<=previousEnd?'previous':'':''}
+    // V239: bounded calendar index, shared across tasks, focus, recall and attempts.
+    var dateIndex=new Map();for(var date=previousStart;date<=day;date=plus(date,1))dateIndex.set(date,{period:date<start?'previous':'current',week:null});
+    function period(d){var x=dateIndex.get(d);return x?x.period:''}
     function bucket(){return {minutes:0,focusRecords:0,active:new Set(),tasks:0,done:0,ratings:0,recovered:0,attempts:0}}
     function group(s){var name=String(s||'').trim()||'과목 미지정';if(!subjects.has(name))subjects.set(name,{subject:name,current:bucket(),previous:bucket()});return subjects.get(name)}
-    for(var d=start;d<=day;d=plus(d,step)){var end=plus(d,step-1);weeks.push({start:d,end:end>day?day:end,minutes:0,records:0})}
-    var focus=Array.isArray(p.focus)?p.focus:[],oldest=focus.filter(function(f){return f&&typeof f.date==='string'&&validDay(f.date)&&f.date<=day}).map(function(f){return f.date}).sort()[0],cap=focus.length>=400;
+    for(var d=start;d<=day;d=plus(d,step)){var end=plus(d,step-1),w={start:d,end:end>day?day:end,minutes:0,records:0};weeks.push(w);for(var q=d;q<=w.end;q=plus(q,1))dateIndex.get(q).week=w}
+    var focus=Array.isArray(p.focus)?p.focus:[],oldest=null,cap=focus.length>=400;focus.forEach(function(f){if(f&&typeof f.date==='string'&&f.date<=day&&(!oldest||f.date<oldest)&&(dateIndex.has(f.date)||validDay(f.date)))oldest=f.date});
     // 90-day prior comparison exceeds existing 112-day retention; cap can truncate shorter periods too.
     var canCompare=days!==90&&!(cap&&(!oldest||oldest>previousStart)),canTrend=!(cap&&(!oldest||oldest>start));
-    focus.forEach(function(f){var k=f&&period(f.date),m=Number(f&&f.min);if(!k||!Number.isFinite(m)||m<=0||m>600)return;var b=group(f.subject)[k];b.minutes+=m;b.focusRecords++;b.active.add(f.date);if(k==='current'){var w=weeks.find(function(x){return f.date>=x.start&&f.date<=x.end});if(w){w.minutes+=m;w.records++}}});
+    focus.forEach(function(f){var k=f&&period(f.date),m=Number(f&&f.min);if(!k||!Number.isFinite(m)||m<=0||m>600)return;var b=group(f.subject)[k];b.minutes+=m;b.focusRecords++;b.active.add(f.date);if(k==='current'){var w=dateIndex.get(f.date).week;if(w){w.minutes+=m;w.records++}}});
     var seen=new Set();
     (Array.isArray(tasks)?tasks:[]).forEach(function(x){var k=x&&period(x.date);if(!k||!x.id||seen.has(x.id)||((p.pri||{})[x.id]||{}).st==='no')return;seen.add(x.id);var b=group(x.subject)[k];b.tasks++;if(x.done)b.done++});
     seen.clear();
