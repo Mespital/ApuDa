@@ -113,11 +113,15 @@
   }
   function updateViewControls(bar,active){
     var permitted=active&&child()&&!root.classList.contains('pin-locked');
+    // The focused Today renderer can hide the legacy appbar. Keep the controls in the visible diary.
+    var host=allowed()?document.querySelector('.desk-view-actions'):null;
+    if(host)bar=host;
     if(!bar||!permitted){if(viewButton){viewButton.remove();viewButton=null}if(viewPanel){viewPanel.remove();viewPanel=null}return}
     if(!viewButton||!viewButton.isConnected){
       viewButton=document.createElement('button');viewButton.type='button';viewButton.className='desk-view-toggle';viewButton.setAttribute('aria-expanded','false');viewButton.textContent='화면 설정';bar.append(viewButton);
       viewButton.onclick=function(){if(viewPanel){closeView(true);return}openView()};
     }
+    if(viewButton.parentElement!==bar)bar.append(viewButton);
     viewButton.textContent=immersive?'화면 설정 · 몰입 중':'화면 설정';
     viewButton.setAttribute('aria-expanded',String(!!viewPanel));
   }
@@ -450,7 +454,7 @@
       var el=old||document.createElement('section');el.className='desk-overview';el.setAttribute('aria-label','책상 거치용 오늘의 공부 요약');el.dataset.key=data;el.dataset.day=day;
       var start=monday(selectedDate),week='';
       for(var i=0;i<7;i++){var d=plus(start,i),disabled=d<plus(day,-90)||d>plus(day,30);week+='<button type="button" data-desk-date="'+d+'" class="desk-weekday'+(d===day?' is-current':'')+(d===selectedDate?' is-selected':'')+'"'+(d===day?' aria-current="date"':'')+' aria-pressed="'+(d===selectedDate)+'" aria-label="'+esc(labelDay(d))+'"'+(disabled?' disabled':'')+'><span>'+['월','화','수','목','금','토','일'][i]+'</span><b>'+Number(d.slice(8))+'</b></button>';}
-      el.innerHTML='<div class="desk-page-label">공부 다이어리 <span> / </span> 오늘</div><div class="desk-top"><div><div class="desk-kicker">MY STUDY JOURNAL</div><div class="desk-clock"></div><div class="desk-date"></div></div><div class="desk-exam"><small>'+esc(e.label)+'</small><strong>'+esc(e.value)+'</strong><span>'+esc(e.detail)+'</span><button type="button" data-desk-go="dates">시험 확인</button></div></div>'+
+      el.innerHTML='<div class="desk-page-toolbar"><div class="desk-page-label">공부 다이어리 <span> / </span> 오늘</div><div class="desk-view-actions"></div></div><div class="desk-top"><div><div class="desk-kicker">MY STUDY JOURNAL</div><div class="desk-clock"></div><div class="desk-date"></div></div><div class="desk-exam"><small>'+esc(e.label)+'</small><strong>'+esc(e.value)+'</strong><span>'+esc(e.detail)+'</span><button type="button" data-desk-go="dates">시험 확인</button></div></div>'+
       '<div class="desk-week-nav"><button type="button" data-desk-week="-7" aria-label="지난 주"'+(plus(selectedDate,-7)<plus(day,-90)?' disabled':'')+'>‹</button><span>'+esc(start.slice(0,7).replace('-','.'))+' · 날짜별 기록</span><button type="button" data-desk-week="7" aria-label="다음 주"'+(plus(selectedDate,7)>plus(day,30)?' disabled':'')+'>›</button><button type="button" data-desk-date="'+day+'">오늘</button></div><div class="desk-week-strip" aria-label="선택한 주의 날짜">'+week+'</div>'+
       (mission?'<p class="desk-mission">'+esc(mission)+'</p>':'')+
       '<div class="desk-progress"><div><span>오늘의 진행률</span><b>'+(model?done+' / '+total+' 완료':'기록 확인 중')+'</b></div><progress max="100" value="'+percent+'" aria-label="오늘 할 일 완료율"></progress></div>'+
@@ -460,6 +464,8 @@
       var btn=el.querySelector('[data-desk-wake]');btn.hidden=!navigator.wakeLock;
       if(!navigator.wakeLock)el.querySelector('.desk-wake-status').hidden=true;
     }
+    // Reattach after overview redraw; keep the one settings button available in immersive mode.
+    updateViewControls(bar,active);
     drawNotebook(content,day,planner,model);
     var journal=content.querySelector('.desk-journal');
     if(journal&&journal.dataset.day!==day){journal.remove();journal=null;reflectionDraft=null;}
