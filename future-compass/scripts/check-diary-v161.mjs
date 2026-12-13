@@ -426,7 +426,7 @@ console.log('PASS: V186 local attempt validation, idempotency, capacity, exact c
 
 {
 const source=src('shiro-study.js'),model=new Function(part(source,'  function personalCoachModel(','  function personalCoachInsights(')+';return personalCoachModel;')();
-const summary=new Function(part(tablet,'  function practiceAnalysis(','  window.FC_PRACTICE_COACH=')+';return practiceCoachSummary;')();
+const summary=new Function(part(tablet,'  function practiceAnalysis(',"  if(typeof window!=='undefined')window.FC_PRACTICE_COACH=")+';return practiceCoachSummary;')();
 const day='2026-12-13',at=Date.parse(day+'T12:00:00+09:00'),q={question:'private question',expected:'private expected',answer:'private answer',auto:true,status:'incorrect'},x={subject:'수학',id:'a',at,scope:'',range:null,rows:[q],counts:{correct:0,incorrect:1,manual:0,blank:0}},older={...x,id:'b',at:at-40*86400000},future={...x,id:'c',at:at+86400000};
 const p=summary([x,older,future],day);assert.equal(p.length,1);assert.equal(p[0].count,1);assert.equal(p[0].rate,0);assert.equal(p[0].incorrect,1);assert.doesNotMatch(JSON.stringify(p),/private/);assert.equal(summary([older,future],day).length,0);
 const snap={day,current:{minutes:25,activeDays:1,pending:[{}]},daily:{free:40,rows:[{key:'task:a',rank:0,title:'마감',reason:'오늘 마감'},{key:'review:r',rank:3,title:'복습',reason:'오늘 복습',min:10}]},sprint:{rows:[{id:'exam:e',dday:2,title:'시험'}]},concepts:{items:[{id:'r',subject:'수학',title:'함수',rating:'bad'}]}},before=JSON.stringify([snap,p]),v=model(snap,{available:true,subjects:p});
