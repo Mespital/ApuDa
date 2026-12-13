@@ -305,6 +305,15 @@
       '<ol class="desk-coach-steps">'+c.steps.map(function(x){return '<li><div><b>'+esc(x.label)+'</b><small>'+esc(x.detail)+'</small></div><button type="button" '+(x.go?'data-desk-go="'+esc(x.go)+'"':'data-desk-jump="'+esc(x.target)+'"')+'>'+esc(x.button)+'</button></li>'}).join('')+'</ol>'+
       '<p class="desk-muted">추천 항목을 눌러 바로 시작할 수 있어. 시험 범위와 제출 일정은 먼저 확인해 줘. 복습 평가와 계획 변경은 기존 메뉴에 저장되며 추천도 다시 계산돼. 자기평가·기록은 시험 성적이나 실제 총 공부시간의 추정치가 아니야.</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">흰둥이에게 질문</button></div></section>';
   }
+  function causeSummary(concepts){
+    if(!concepts||!concepts.causes||!window.FC_RECALL||!FC_RECALL.reasonDetails)return '';
+    var rows=Object.keys(concepts.causes).filter(function(k){return concepts.causes[k]>0}).map(function(k){var detail=FC_RECALL.reasonDetails(k);return '<li><span>'+esc(detail?detail.label:'원인 미선택')+'</span><b>'+Number(concepts.causes[k])+'개</b></li>'});
+    return '<div class="desk-cause-summary"><h3>오답 원인별 보완</h3><p class="desk-muted">최근 30일 · 현재 보완 대상의 마지막 자기평가 · 항목당 1개</p>'+(rows.length?'<ul>'+rows.join('')+'</ul>':'<p class="desk-muted">현재 보완 대상이 없어.</p>')+'<button type="button" data-desk-ask="오답 원인">흰둥이 원인별 전략</button></div>';
+  }
+  function causeAdvice(x){
+    var detail=window.FC_RECALL&&FC_RECALL.reasonDetails?FC_RECALL.reasonDetails(x.cause):null;
+    return '<small class="desk-cause-advice">'+esc(detail?'직접 선택: '+detail.label+' · '+detail.advice:'원인 미선택 · 기억 확인에서 직접 선택해 봐.')+'</small>';
+  }
   function drawNotebook(content,day,planner,model){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,typeof state!=='undefined'&&Array.isArray(state.tasks)?weeklyTaskReader(state.tasks,planner):readModel), m=chosen===day?model:readModel(chosen);
     var history=(planner.days||{})[chosen], el=content.querySelector('.desk-notebook');
@@ -380,7 +389,8 @@
     if(concepts&&Array.isArray(concepts.items)&&Array.isArray(concepts.subjects)){
       conceptPanel='<section class="desk-concepts" data-desk-section="concepts"><div class="desk-notebook-head"><h2>보완할 개념</h2><small>최근 30일 · 복습 자기평가</small></div><div class="desk-learning-metrics"><div><small>다시 확인할 개념</small><b>'+concepts.items.length+'개</b></div><div><small>어려웠다가 잘 앎</small><b>'+concepts.improved+'개</b></div><div><small>최근 평가 미기록</small><b>'+concepts.unrated+'개</b></div></div>'+
       (concepts.subjects.length?'<table class="desk-growth-table"><thead><tr><th>과목</th><th>보완</th><th>평가함</th><th>미기록</th></tr></thead><tbody>'+concepts.subjects.slice(0,12).map(function(x){return '<tr><th scope="row">'+esc(x.subject)+'</th><td>'+x.needs+'</td><td>'+x.rated+'</td><td>'+x.unrated+'</td></tr>'}).join('')+'</tbody></table>':'<p class="desk-muted">등록된 미완료 복습 항목이 없어.</p>')+
-      (concepts.items.length?'<ul class="desk-note-list">'+concepts.items.slice(0,5).map(function(x){return '<li><div class="desk-review-row"><div><b>'+esc(x.subject)+' · '+esc(x.title)+'</b><small>'+esc(x.rating==='bad'?'모름':'헷갈림')+' · '+esc(x.date)+' · 최근 '+x.difficult+'/'+x.checks+'회 어려움</small></div><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'">기억 확인</button><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>맞춤 문제</button></div></li>'}).join('')+'</ul>':'<p class="desk-muted">'+(concepts.checks?'최근 평가에서 다시 확인할 개념으로 표시된 항목이 없어.':'최근 평가 기록이 없어. 기억 확인부터 시작해 봐.')+'</p>')+
+      causeSummary(concepts)+
+      (concepts.items.length?'<ul class="desk-note-list">'+concepts.items.slice(0,5).map(function(x){return '<li><div class="desk-review-row"><div><b>'+esc(x.subject)+' · '+esc(x.title)+'</b><small>'+esc(x.rating==='bad'?'모름':'헷갈림')+' · '+esc(x.date)+' · 최근 '+x.difficult+'/'+x.checks+'회 어려움</small>'+causeAdvice(x)+'</div><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'">기억 확인</button><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>맞춤 문제</button></div></li>'}).join('')+'</ul>':'<p class="desk-muted">'+(concepts.checks?'최근 평가에서 다시 확인할 개념으로 표시된 항목이 없어.':'최근 평가 기록이 없어. 기억 확인부터 시작해 봐.')+'</p>')+
       (concepts.items.length>5?'<p class="desk-muted">우선 5개 표시 · 전체 복습에서 다른 항목 확인</p>':'')+
       '<div class="desk-ask-list"><button type="button" data-desk-ask="취약 개념">흰둥이에게 개념 확인</button><button type="button" data-desk-go="review">전체 복습</button></div><p class="desk-muted">'+esc(concepts.from)+' ~ '+esc(concepts.end)+' · 미완료 복습 항목별 최근 최대 12회 저장 이력. 자기평가이며 성적이나 과목 실력을 판정하지 않아. 평가가 없으면 취약으로 분류하지 않아.</p></section>';
     }
