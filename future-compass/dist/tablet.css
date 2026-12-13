@@ -506,3 +506,13 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk.tb-large-text body.app .desk-plan-list b{font-size:20px}
  html.tb.tb-desk.tb-large-text body.app .desk-plan-list small{font-size:17px}
 }
+
+
+/* V172 — concept self-assessment evidence; no inferred grades. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-concepts{min-width:0;border:1px solid var(--desk-line);border-radius:8px;padding:18px;margin:18px 0;scroll-margin-top:110px}
+ html.tb.tb-desk body.app .desk-concepts .desk-growth-table{width:100%;table-layout:fixed;border-collapse:collapse}
+ html.tb.tb-desk body.app .desk-concepts .desk-growth-table :is(th,td){padding:8px 5px;border-bottom:1px solid var(--desk-line);overflow-wrap:anywhere;text-align:right}
+ html.tb.tb-desk body.app .desk-concepts .desk-growth-table th:first-child{text-align:left;width:40%}
+ html.tb.tb-desk body.app .desk-concepts .desk-review-row button{min-height:44px}
+}
