@@ -275,8 +275,9 @@
       }
     }catch(e){}
     var growth=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights)growth=growthReport(day,planner,typeof state!=='undefined'?state.tasks:[],function(r){return SHIRO_STUDY.learningInsights(r)})}catch(e){}
+    var daily=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.dailyPlan)daily=SHIRO_STUDY.dailyPlan()}catch(e){}
     var reviewRows=null;try{if(window.FC_PLANNER&&FC_PLANNER.again)reviewRows=reviewDeskData(FC_PLANNER.again(),planner.recall,day)}catch(e){}
-    var data=JSON.stringify([growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
+    var data=JSON.stringify([daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&el.dataset.key===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     el.dataset.key=data;
@@ -319,7 +320,19 @@
         '<p>복습 자기평가 '+rt+'회 · 잘 앎 '+c.ratings.good+' · 헷갈림 '+c.ratings.meh+' · 모름 '+c.ratings.bad+'</p>'+
         '<p class="desk-muted">지난달 같은 기간 자기평가 '+pt+'회 (잘 앎 '+pc.ratings.good+' · 헷갈림 '+pc.ratings.meh+' · 모름 '+pc.ratings.bad+'). 복습 기록은 항목별 최근 12회만 보존되며, 할 일·목표는 현재 저장 상태야. 기록량 변화는 성적이나 실력의 변화가 아니야.</p></section>';
     }
-    el.innerHTML=historyHtml+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
+    var dailyPanel='';
+    if(daily){
+      dailyPanel='<section class="desk-daily-plan" data-desk-section="daily-plan"><div class="desk-notebook-head"><h2>오늘의 맞춤 공부 순서</h2><small>등록된 학습 기록 기준</small></div>'+
+        '<div class="desk-learning-metrics"><div><small>추천 대상</small><b>'+daily.rows.length+'개</b></div><div><small>예상 공부 분량</small><b>'+daily.minutes+'분</b></div><div><small>남은 가용 시간 추정</small><b>'+(daily.free===null?'미확인':daily.free+'분')+'</b></div></div>'+
+        (daily.unknown?'<p class="desk-muted">소요 시간 미등록 제출 일정 '+daily.unknown+'개는 분량 합계에서 제외했어.</p>':'')+
+        (daily.over?'<p class="desk-plan-warning">예상 공부 분량이 남은 가용 시간보다 많아. 마감부터 확인하고 긴 공부는 나눠서 진행해.</p>':'')+
+        (daily.first.length?'<ol class="desk-plan-list">'+daily.first.map(function(x){
+          return '<li><div><b>'+esc(x.title)+'</b><small>'+esc(x.reason)+' · '+(x.min===null?'시간 미등록':x.min+'분 '+(x.estimated?'기본 예상':'등록 예상'))+'</small></div><button type="button" data-desk-'+(x.type==='review'?'jump="review"':x.type==='exam'?'jump="exam"':x.type==='deadline'?'go="dates"':'jump="tasks"')+'>확인</button></li>';
+        }).join('')+'</ol>':'<p class="desk-muted">등록된 미완료 학습 계획이 없어. 필요한 공부 한 가지를 추가해 봐.</p>')+
+        (daily.rows.length>3?'<p class="desk-muted">우선 3개 표시 · 나머지 '+(daily.rows.length-3)+'개는 기존 할 일·시험·복습 메뉴에서 확인.</p>':'')+
+        '<div class="desk-ask-list"><button type="button" data-desk-go="focus">집중 시작</button><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">흰둥이에게 확인</button></div><p class="desk-muted">가용 시간은 학교·학원·이동·생활 일정에 따른 추정치야. 공부시간은 계획용이며, 등록된 일정이나 학습 기록을 자동 변경하지 않아.</p></section>';
+    }
+    el.innerHTML=historyHtml+dailyPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+report;
@@ -410,7 +423,7 @@
   }
 
   // V160: section navigation without changing the selected date or stored records.
-  var deskSections=[['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['growth','성장 보고서','.desk-growth'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal']];
+  var deskSections=[['daily-plan','공부 순서','.desk-daily-plan'],['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['growth','성장 보고서','.desk-growth'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal']];
   function deskTarget(key,content){var row=deskSections.find(function(x){return x[0]===key});return row&&content?content.querySelector(row[2]):null;}
   function sectionNav(content){
     var bar=content.querySelector('.desk-section-nav'), overview=content.querySelector('.desk-overview');
