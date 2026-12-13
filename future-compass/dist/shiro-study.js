@@ -378,7 +378,7 @@ window.SHIRO_STUDY = (function () {
   function dashboardSnapshot(day,tasks,dates,reviews,p,portions,free){
     p=p||{};tasks=tasks||[];dates=dates||[];reviews=reviews||[];portions=portions||[];
     var current=summarizeLearning(p,reviews,day),concepts=conceptEvidence(day,reviews,p);
-    var daily=buildDailyPlan(day,tasks,p.pri,dates,portions,current.pending,free);
+    var daily=buildDailyPlan(day,tasks,p.pri,dates,portions,current.pending,free,concepts.items);
     var sprint=examSprint(day,dates,p,portions,concepts.items,current.pending);
     var subject=subjectGrowth(day,tasks,reviews,p,concepts);
     var weekly=weeklyStrategy(day,tasks,dates,reviews,p,concepts,sprint,current);
@@ -404,7 +404,7 @@ window.SHIRO_STUDY = (function () {
 
   // V158: study coaching uses registered records only; no external AI or invented weaknesses.
   // V171: one read-only plan shared by the diary and the local coach.
-  function buildDailyPlan(day,tasks,pri,dates,portions,pending,free){
+  function buildDailyPlan(day,tasks,pri,dates,portions,pending,free,concepts){
     var rows=[],seen=new Set(),valid=function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d};
     function add(row){if(seen.has(row.key))return;seen.add(row.key);rows.push(row)}
     (tasks||[]).forEach(function(t){
@@ -423,11 +423,15 @@ window.SHIRO_STUDY = (function () {
       if(!x||!x.id||x.done||!Number.isFinite(x.dday)||x.dday<1)return;
       add({key:'exam:'+x.id,type:'exam',title:String(x.subject||x.title||'시험')+' '+x.from+'~'+x.to+' '+String(x.unit||'p.'),subject:String(x.subject||''),date:addD(day,x.dday),rank:x.dday<=2?1:3,min:30,reason:'D-'+x.dday+' · 등록 범위 기준',estimated:true});
     });
+    // V235: explicit recall evidence is a tie-breaker only, never overrides deadline/date.
+    var evidence=new Map();
+    (Array.isArray(concepts)?concepts:[]).forEach(function(x){if(x&&x.id&&['bad','meh'].includes(x.rating)&&!evidence.has(x.id))evidence.set(x.id,x)});
     (pending||[]).forEach(function(x){
       if(!x||!x.id||!valid(x.date)||x.date>day)return;
-      add({key:'review:'+x.id,type:'review',title:String(x.title||'복습'),subject:String(x.subject||''),date:x.date,rank:x.date<day?3:4,min:10,reason:x.date<day?'밀린 기억 확인':'오늘 기억 확인',estimated:true});
+      var e=evidence.get(x.id),rating=e&&String(e.subject||'').trim()===String(x.subject||'').trim()?e.rating:null;
+      add({key:'review:'+x.id,type:'review',title:String(x.title||'복습'),subject:String(x.subject||''),date:x.date,rank:x.date<day?3:4,min:10,reason:(x.date<day?'밀린 기억 확인':'오늘 기억 확인')+(rating?' · 최근 '+(rating==='bad'?'모름':'헷갈림'):''),estimated:true,recallPriority:rating==='bad'?0:rating==='meh'?1:2});
     });
-    rows.sort(function(a,b){return a.rank-b.rank||a.date.localeCompare(b.date)||a.key.localeCompare(b.key)});
+    rows.sort(function(a,b){return a.rank-b.rank||a.date.localeCompare(b.date)||(a.recallPriority??2)-(b.recallPriority??2)||a.key.localeCompare(b.key)});
     var budget=typeof free==='number'&&Number.isFinite(free)&&free>=0?Math.round(free):null;
     var minutes=rows.reduce(function(n,x){return n+(x.min||0)},0),unknown=rows.filter(function(x){return x.min===null}).length;
     // V204: allocate known work by existing priority, not automatic scheduling.
@@ -447,7 +451,7 @@ window.SHIRO_STUDY = (function () {
     var p=FC_PLANNER.get()||{},insights=learningInsights(),free=null;
     if(!insights)return null;
     try{if(FC_PLANNER.free)free=FC_PLANNER.free()}catch(e){}
-    return buildDailyPlan(today(),state.tasks,p.pri,state.dates,FC_PLANNER.portions(),insights.pending,free);
+    var concepts=conceptEvidence(today(),state.reviews,p);return buildDailyPlan(today(),state.tasks,p.pri,state.dates,FC_PLANNER.portions(),insights.pending,free,concepts.items);
   }
   // V172: self-assessment evidence, not inferred weakness or a test score.
   function conceptEvidence(day,reviews,p){
@@ -497,8 +501,14 @@ window.SHIRO_STUDY = (function () {
       var key=date+'|'+subject;
       if(seen.has(id))return;seen.add(id);
       var dday=Math.round((Date.parse(date)-Date.parse(day))/86400000),stage=dday===0?'시험 당일':dday===1?'D-1 마무리':dday<=3?'D-3 오답 보완':'D-7 범위 점검';
-      var hasRange=meta&&Number.isFinite(meta.p1)&&Number.isFinite(meta.p2)&&meta.p1>0&&meta.p2>=meta.p1;
+      var hasRange=meta&&Number.isInteger(meta.p1)&&Number.isInteger(meta.p2)&&meta.p1>0&&meta.p2>=meta.p1;
       var range=hasRange?{from:meta.p1,to:meta.p2,unit:String(meta.unit||'p.'),remaining:Math.max(0,meta.p2-Math.max(meta.p1-1,Number.isFinite(meta.prog)?meta.prog:meta.p1-1))}:null;
+      var preparation=null;
+      if(range){
+        var total=range.to-range.from+1,recorded=Number.isInteger(meta.prog)&&meta.prog>=range.from-1&&meta.prog<=range.to;
+        var covered=recorded?Math.max(0,meta.prog-range.from+1):null;
+        preparation={total:total,covered:covered,percent:covered===null?null:Math.round(covered/total*100)};
+      }
       var match=new Map();
       if(subject){
         (concepts||[]).forEach(function(x){if(x&&x.id&&subj(x.subject)===subject&&!match.has(x.id))match.set(x.id,{id:String(x.id),title:String(x.title||'복습'),reason:x.rating==='bad'?'모름':'헷갈림'})});
@@ -508,7 +518,7 @@ window.SHIRO_STUDY = (function () {
       var advice=dday===0?'시험 시간과 준비물 확인 · 시험 전 핵심 개념만 짧게 확인':dday===1?'기존 오답과 핵심 요약 우선 · 충분한 수면':dday<=3?'어려운 개념부터 다시 풀고 등록 범위 빈틈 확인':'등록 범위와 남은 분량 확인 · 매일 나눠 복습';
       // V203: optional short review; no invented exam time or questions.
       var quick=dday===0?{minutes:5,steps:[{minutes:2,text:'시험 시각과 준비물 확인'},{minutes:3,text:'이미 아는 핵심만 짧게 회상'}]}:dday===1?{minutes:10,steps:[{minutes:2,text:'실제 시험 범위 확인'},{minutes:5,text:match.size?'등록된 같은 과목 복습 중 핵심 1개 다시 풀기':'교과서 핵심 정의를 가리고 회상'},{minutes:3,text:'헷갈린 내용만 확인하고 마무리'}]}:dday<=3?{minutes:15,steps:[{minutes:3,text:'등록 범위와 남은 분량 확인'},{minutes:8,text:match.size?'같은 과목의 등록 오답 우선 복습':'교과서 범위에서 핵심 개념 복습'},{minutes:4,text:'스스로 설명하고 다시 볼 부분 표시'}]}:null;
-      rows.push({id:id,date:date,subject:subject,title:title,source:source,dday:dday,stage:stage,range:range,portion:todayPortion,reviews:Array.from(match.values()),advice:advice,quick:quick});
+      rows.push({id:id,date:date,subject:subject,title:title,source:source,dday:dday,stage:stage,range:range,preparation:preparation,portion:todayPortion,reviews:Array.from(match.values()),advice:advice,quick:quick});
     }
     (dates||[]).forEach(function(x){
       if(!x||x.kind!=='시험'||!x.id||!valid(x.date))return;

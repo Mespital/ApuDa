@@ -813,3 +813,14 @@ assert.equal((await f({match:async k=>{if(typeof k!=='string')throw Error('looku
 assert.match(b,/data-tbk-retry/);assert.match(b,/discardBook\(bk.id\)\.then/);
 console.log('PASS: V233 retryable serial ink writes and deletion ordering; V234 valid alternate offline cache lookup');
 }
+
+
+{
+const daily=new Function('addD',part(study,'  function buildDailyPlan(','  function dailyPlan(')+';return buildDailyPlan;')(plus),day='2026-12-13';
+const pending=[{id:'a',subject:'수학',date:day},{id:'z',subject:'수학',date:day},{id:'m',subject:'수학',date:day},{id:'old',subject:'수학',date:'2026-12-12'}],concepts=[{id:'z',subject:'수학',rating:'bad'},{id:'m',subject:'수학',rating:'meh'},{id:'a',subject:'영어',rating:'bad'}],raw=JSON.stringify([pending,concepts]);
+const d=daily(day,[],{},[{id:'d',date:day,title:'제출'}],[],pending,20,concepts);
+assert.deepEqual(d.rows.map(x=>x.key),['date:d','review:old','review:z','review:m','review:a']);assert.equal(d.rows[2].recallPriority,0);assert.equal(d.rows[3].recallPriority,1);assert.equal(d.rows[4].recallPriority,2);assert.match(d.rows[2].reason,/모름/);assert.equal(d.allocation.assigned,20);assert.equal(JSON.stringify([pending,concepts]),raw);
+const exam=new Function('addD',part(study,'  function examSprint(','  function examSprintInsights(')+';return examSprint;')(plus),dates=[{id:'a',kind:'시험',subject:'수학',date:'2026-12-14'}],run=meta=>exam(day,dates,{dmeta:{a:meta}},[],[],[]).rows[0];
+assert.deepEqual(run({p1:10,p2:20,prog:15}).preparation,{total:11,covered:6,percent:55});assert.equal(run({p1:10,p2:20}).preparation.covered,null);assert.equal(run({p1:10,p2:20,prog:21}).preparation.percent,null);assert.equal(run({p1:10,p2:20,prog:9}).preparation.percent,0);assert.equal(run({p1:10,p2:20,prog:20}).preparation.percent,100);assert.equal(run({p1:10.5,p2:20}).preparation,null);assert.match(tablet,/등록 시험 범위 진도/);
+console.log('PASS: V235 evidence-based tie break preserving deadlines and V236 explicit registered exam range progress');
+}
