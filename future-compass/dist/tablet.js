@@ -277,8 +277,9 @@
     var growth=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights)growth=growthReport(day,planner,typeof state!=='undefined'?state.tasks:[],function(r){return SHIRO_STUDY.learningInsights(r)})}catch(e){}
     var daily=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.dailyPlan)daily=SHIRO_STUDY.dailyPlan()}catch(e){}
     var concepts=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.conceptInsights)concepts=SHIRO_STUDY.conceptInsights()}catch(e){}
+    var sprint=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.examSprintInsights)sprint=SHIRO_STUDY.examSprintInsights()}catch(e){}
     var reviewRows=null;try{if(window.FC_PLANNER&&FC_PLANNER.again)reviewRows=reviewDeskData(FC_PLANNER.again(),planner.recall,day)}catch(e){}
-    var data=JSON.stringify([concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
+    var data=JSON.stringify([sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&el.dataset.key===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     el.dataset.key=data;
@@ -349,7 +350,20 @@
       (candidates.length?'<ul class="desk-note-list">'+candidates.slice(0,3).map(function(x){return '<li><div class="desk-review-row"><div><b>'+esc(x.subject||'과목 미지정')+' · '+esc(x.title||'복습')+'</b><small>'+esc(x.rating?'최근 자기평가에서 보완 필요':'예정 복습')+'</small></div><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>문제 풀기</button></div></li>'}).join('')+'</ul>':'<p class="desk-muted">추천할 복습 항목이 없어. 전체 복습에서 먼저 개념을 등록해 줘.</p>')+
       '<p class="desk-muted">각 항목에서 명확한 용어 정의가 있을 때 최대 3문제를 출제해. 자료가 부족하면 기존 회상 질문을 보여줘. 기록된 노트와 비교하는 연습이며 정답의 학술적 검증이나 시험 점수 예측은 아니야.</p></section>';
     }
-    el.innerHTML=historyHtml+dailyPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
+    var sprintPanel='';
+    if(sprint&&Array.isArray(sprint.rows)){
+      sprintPanel='<section class="desk-exam-sprint" data-desk-section="exam-sprint"><div class="desk-notebook-head"><h2>시험 직전 집중 복습</h2><small>오늘 ~ 7일 이내</small></div>'+
+      (sprint.rows.length?'<div class="desk-sprint-list">'+sprint.rows.slice(0,7).map(function(x){
+        return '<section class="desk-sprint-item"><div class="desk-notebook-head"><h3>'+esc(x.title)+'</h3><b>'+esc(x.dday===0?'D-day':'D-'+x.dday)+'</b></div><small>'+esc(x.date)+' · '+esc(x.source)+' · '+esc(x.stage)+'</small><p>'+esc(x.advice)+'</p>'+
+          (x.range?'<p>등록 범위 '+esc(x.range.from)+'~'+esc(x.range.to)+' '+esc(x.range.unit)+' · 남은 '+esc(x.range.remaining)+' '+esc(x.range.unit)+'</p>':'<p class="desk-muted">등록 범위 미확인 · 실제 시험 범위 확인 필요</p>')+
+          (x.portion?'<p>오늘 분량 '+esc(x.portion.from)+'~'+esc(x.portion.to)+' '+esc(x.portion.unit)+(x.portion.done?' · 완료 기록':'')+'</p>':'')+
+          (x.reviews.length?'<ul class="desk-note-list">'+x.reviews.slice(0,3).map(function(r){return '<li><div class="desk-review-row"><div><b>'+esc(r.title)+'</b><small>'+esc(r.reason)+'</small></div><button type="button" data-rc-open="'+esc(r.id)+'" data-d="'+esc(day)+'" data-rc-quiz>다시 풀기</button></div></li>'}).join('')+'</ul>':'<p class="desk-muted">같은 과목의 보완·예정 복습 기록 없음.</p>')+
+          (x.reviews.length>3?'<p class="desk-muted">같은 과목 '+x.reviews.length+'개 중 우선 3개 표시</p>':'')+'</section>';
+      }).join('')+'</div>':'<p class="desk-muted">7일 이내 등록된 미완료 시험·시험 과목이 없어. 학교 일정과 실제 시험 범위를 확인해 줘.</p>')+
+      (sprint.rows.length>7?'<p class="desk-muted">가까운 시험 7개 표시 · 전체 시험 '+sprint.rows.length+'개</p>':'')+
+      '<div class="desk-ask-list"><button type="button" data-desk-go="dates">시험 일정·범위</button><button type="button" data-desk-ask="시험 직전 복습">흰둥이에게 확인</button></div><p class="desk-muted">과목명이 정확히 같은 복습만 연결해. 실제 시험 범위 포함 여부는 직접 확인해 줘. 학교 공지만으로 과목·범위를 추정하지 않아.</p></section>';
+    }
+    el.innerHTML=historyHtml+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+report;
@@ -440,7 +454,7 @@
   }
 
   // V160: section navigation without changing the selected date or stored records.
-  var deskSections=[['daily-plan','공부 순서','.desk-daily-plan'],['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['concepts','보완 개념','.desk-concepts'],['quiz','맞춤 문제','.desk-quiz'],['growth','성장 보고서','.desk-growth'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal']];
+  var deskSections=[['daily-plan','공부 순서','.desk-daily-plan'],['exam-sprint','시험 집중','.desk-exam-sprint'],['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['concepts','보완 개념','.desk-concepts'],['quiz','맞춤 문제','.desk-quiz'],['growth','성장 보고서','.desk-growth'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal']];
   function deskTarget(key,content){var row=deskSections.find(function(x){return x[0]===key});return row&&content?content.querySelector(row[2]):null;}
   function sectionNav(content){
     var bar=content.querySelector('.desk-section-nav'), overview=content.querySelector('.desk-overview');
