@@ -387,6 +387,55 @@
         '<button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>원래 복습 열기</button></article>'}).join(''):'<p class="desk-muted">최근 보완할 자기평가 기록이 없어. 기존 복습에서 헷갈림·모름을 선택하면 추천에 반영돼.</p>')+
       (v.total>10?'<p class="desk-muted">최근 기록 10개 표시 · 전체는 복습 메뉴에서 확인</p>':'')+'<p class="desk-muted">답 확인은 기록을 변경하지 않으며 시험 점수로 계산하지 않아.</p></section>';
   }
+  // V185: session-local examination; no timer or grade mutations.
+  var practiceDialog=null,practiceSession=null,practiceTick=null,practiceReturn=null;
+  function closePractice(restore){
+    clearInterval(practiceTick);practiceTick=null;practiceSession=null;
+    if(practiceDialog)practiceDialog.remove();practiceDialog=null;
+    if(restore&&allowed()&&practiceReturn&&practiceReturn.isConnected)practiceReturn.focus({preventScroll:true});
+    practiceReturn=null;
+  }
+  function practiceSetup(subject,exams){
+    var out='<section class="desk-practice-launch"><div class="desk-notebook-head"><h3>시험 범위별 연습</h3></div><p class="desk-muted">등록 시험의 ID와 출처 쪽수가 일치하는 문제만 범위 연습에 포함해. 과목 전체 연습은 시험 범위 검증과 구분해.</p>';
+    out+='<label>연습 범위 <select data-desk-practice-scope><option value="">과목 전체 · 범위 미검증</option>'+exams.filter(function(x){return x&&x.id&&String(x.id).indexOf('table:')!==0}).map(function(x){return '<option value="'+esc(String(x.id).indexOf('exam:')===0?x.id:'exam:'+x.id)+'">'+esc(x.title+' · '+x.date)+'</option>'}).join('')+'</select></label>';
+    return out+'<label>문제 수 <select data-desk-practice-count><option>5</option><option selected>10</option><option>20</option></select></label> <label>제한시간 <select data-desk-practice-minutes><option>5</option><option selected>10</option><option>20</option></select></label><button type="button" data-desk-practice-start="'+esc(subject)+'">연습 시작</button></section>';
+  }
+  function updatePracticeClock(){
+    if(!practiceDialog||!practiceSession)return;
+    if(!allowed()){closePractice(false);return}
+    var seconds=Math.max(0,Math.ceil((practiceSession.end-Date.now())/1000)),clock=practiceDialog.querySelector('[data-practice-clock]');
+    if(clock)clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+    if(seconds===0)finishPractice(true);
+  }
+  function finishPractice(expired){
+    if(!practiceDialog||!practiceSession||!allowed())return;
+    clearInterval(practiceTick);practiceTick=null;
+    var inputs=Array.from(practiceDialog.querySelectorAll('[data-practice-answer]')).map(function(x){return x.value}),v=FC_RECALL.practiceResult(practiceSession.items,inputs);
+    practiceSession=null;
+    var labels={correct:'노트 용어 일치',incorrect:'표기 불일치 · 직접 확인',manual:'직접 채점 필요',blank:'미응답'};
+    practiceDialog.innerHTML='<div class="desk-notebook-head"><h2>연습 결과</h2><button type="button" data-practice-close>닫기</button></div><p>'+(expired?'제한시간 종료 · ':'제출 완료 · ')+'총 '+v.total+'문항</p><p>일치 '+v.correct+' · 불일치 '+v.incorrect+' · 직접 채점 '+v.manual+' · 미응답 '+v.blank+'</p><p class="desk-muted">노트 용어 표기 비교이며 실제 시험 점수가 아니야. 이 결과는 자동 저장되지 않아.</p>'+v.rows.map(function(x,i){return '<article><h3>'+ (i+1)+'. '+esc(labels[x.status])+'</h3><p>'+esc(x.question)+'</p><p>내 답: '+esc(x.answer||'미응답')+'</p><p>저장된 답: '+esc(x.expected)+'</p><small>'+esc(x.source)+'</small></article>'}).join('');
+    practiceDialog.querySelector('[data-practice-close]').focus({preventScroll:true});
+  }
+  function openPractice(button){
+    if(!allowed()||practiceDialog||document.querySelector('dialog[open]')||!window.FC_RECALL||!FC_RECALL.practicePool)return;
+    var host=button.closest('.desk-practice-launch'),subject=button.dataset.deskPracticeStart;if(!host||subject!==subjectWorkspace)return;
+    var scope=host.querySelector('[data-desk-practice-scope]').value,count=Number(host.querySelector('[data-desk-practice-count]').value),minutes=Number(host.querySelector('[data-desk-practice-minutes]').value);
+    if(![5,10,20].includes(count)||![5,10,20].includes(minutes))return;
+    var pool=FC_RECALL.practicePool(subject,scope);
+    practiceReturn=button;practiceDialog=document.createElement('dialog');practiceDialog.className='desk-practice-dialog';practiceDialog.setAttribute('aria-label','시험 연습');
+    practiceDialog.addEventListener('cancel',function(e){e.preventDefault();closePractice(true)});
+    practiceDialog.addEventListener('click',function(e){if(!allowed()){closePractice(false);return}var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-practice-close'))closePractice(true);if(b.hasAttribute('data-practice-submit'))finishPractice(false)});
+    document.body.append(practiceDialog);
+    if(!pool||!pool.items.length){
+      practiceDialog.innerHTML='<div class="desk-notebook-head"><h2>문제 자료 부족</h2><button type="button" data-practice-close>닫기</button></div><p>선택 범위에 확인된 문제가 없어. 과목 전체 연습으로 바꾸거나 노트에 시험 ID와 출처 쪽수를 명시해 줘.</p>'+(scope?'<p>시험 ID: '+esc(scope)+'</p>':'')+(pool&&pool.exam&&pool.exam.range?'<p>등록 범위 p.'+pool.exam.range.from+'~'+pool.exam.range.to+'</p>':'');
+    }else{
+      var items=pool.items.slice(0,count);
+      practiceSession={items:items,end:Date.now()+minutes*60000};
+      practiceDialog.innerHTML='<div class="desk-notebook-head"><h2>'+esc(subject)+' · '+(scope?'시험 범위 연습':'과목 전체 연습')+'</h2><button type="button" data-practice-close>종료</button></div><p>요청 '+count+'문항 / 실제 '+items.length+'문항 · '+minutes+'분 · 남은 시간 <b data-practice-clock role="timer"></b></p><p class="desk-muted">다른 집중 타이머와 별개이며 화면을 닫으면 답안은 저장되지 않아.</p>'+items.map(function(q,i){return '<article><h3>문제 '+(i+1)+'</h3><p>'+esc(q.question)+'</p><label>내 답<textarea data-practice-answer maxlength="400" rows="2"></textarea></label></article>'}).join('')+'<button type="button" data-practice-submit>답안 제출</button>';
+    }
+    if(typeof practiceDialog.showModal==='function')practiceDialog.showModal();else practiceDialog.setAttribute('open','');
+    if(practiceSession){updatePracticeClock();practiceTick=setInterval(updatePracticeClock,250)}
+  }
   function subjectWorkspaceMarkup(v,day,bank,transfer){
     if(!v||!v.row)return '<section class="desk-subject-home" data-desk-section="subject-home"><h2>과목별 공부방</h2><p class="desk-muted">등록된 과목 기록이 아직 없어. 할 일, 노트, 복습 또는 시험을 등록해 봐.</p></section>';
     var g=v.row,c=g.growth&&g.growth.current;
@@ -397,7 +446,7 @@
       '<article><h3>오답·맞춤 문제</h3>'+list(g.reviews,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>맞춤 문제</button>'})+'<button type="button" data-desk-go="review">전체 복습</button></article>'+
       '<article><h3>학습 노트</h3>'+list(g.notes,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date)+'</small>'})+(g.notes.length?'<button type="button" data-desk-subject-notes="'+esc(g.subject)+'">이 과목 노트 보기</button>':'')+'<button type="button" data-diary-ink data-ink-initial-subject="'+esc(g.subject)+'">이 과목 손글씨</button></article>'+
       '<article><h3>시험·성장 기록</h3>'+list(g.exams,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date+' · '+(x.dday===0?'D-day':'D-'+x.dday)+' · '+x.source)+'</small><small>'+esc(x.portion?'오늘 범위 '+x.portion.from+'~'+x.portion.to+' '+(x.portion.unit||'p.'):'등록 범위 확인 필요')+'</small>'})+
-      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+'</section>';
+      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+'</section>';
   }
   function drawNotebook(content,day,planner,model){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,typeof state!=='undefined'&&Array.isArray(state.tasks)?weeklyTaskReader(state.tasks,planner):readModel), m=chosen===day?model:readModel(chosen);
@@ -663,7 +712,7 @@
     }else if(modeButton)modeButton.hidden=true;
     updateViewControls(bar,active);
     var old=document.querySelector('.desk-overview');
-    if(!allowed()){requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();var library=document.querySelector('.desk-library');if(library)library.remove();var sections=document.querySelector('.desk-section-nav');if(sections)sections.remove();clearWorkspace();subjectWorkspace='';monthOpen=false;questionStage='concept';subjectFilter='';noteQuery='';studyPeriod='최근7일';favoritesOnly=false;noteLimit=12;clearTimeout(searchTimer);return;}
+    if(!allowed()){requested=false;stopWake();selectedDate='';if(!child()||root.classList.contains('pin-locked'))reflectionDraft=null;if(old)old.remove();var journal=document.querySelector('.desk-journal');if(journal)journal.remove();var notebook=document.querySelector('.desk-notebook');if(notebook)notebook.remove();var library=document.querySelector('.desk-library');if(library)library.remove();var sections=document.querySelector('.desk-section-nav');if(sections)sections.remove();closePractice(false);clearWorkspace();subjectWorkspace='';monthOpen=false;questionStage='concept';subjectFilter='';noteQuery='';studyPeriod='최근7일';favoritesOnly=false;noteLimit=12;clearTimeout(searchTimer);return;}
     var content=document.getElementById('content'),layout=content&&content.querySelector('.tf-layout');
     if(!layout)return;
     var model=null;try{if(window.FC_TODAY_FOCUS)model=FC_TODAY_FOCUS.model({parent:false})}catch(e){}
@@ -710,6 +759,7 @@
       var active=content.querySelector('[data-desk-workspace][aria-pressed="true"]');if(active)active.focus({preventScroll:true});return;
     }
     if(b.hasAttribute('data-desk-ink-shortcut')){var ink=document.querySelector('.desk-library [data-diary-ink]');if(ink)ink.click();return}
+    if(b.hasAttribute('data-desk-practice-start')){openPractice(b);return}
     if(b.dataset.deskBankStage&&['concept','basic','application','practice'].includes(b.dataset.deskBankStage)){
       questionStage=b.dataset.deskBankStage;sync();var selected=document.querySelector('[data-desk-bank-stage][aria-pressed="true"]');if(selected)selected.focus({preventScroll:true});return;
     }
@@ -746,7 +796,7 @@
   document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form'))captureDraft()});
   document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal [data-pl-good],.desk-journal [data-pl-a1]'))captureDraft()});
   document.addEventListener('submit',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form[data-pl-close]'))reflectionDraft=null;},true);
-  window.addEventListener('pin-who',function(){reflectionDraft=null;selectedDate='';subjectWorkspace='';questionStage='concept';immersive=false;clearWorkspace();closeView(false);applyView(enabled())});
+  window.addEventListener('pin-who',function(){closePractice(false);reflectionDraft=null;selectedDate='';subjectWorkspace='';questionStage='concept';immersive=false;clearWorkspace();closeView(false);applyView(enabled())});
   var scheduled=false;
   function queue(){if(scheduled||document.hidden)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;if(!document.hidden)sync()})}
   var content=document.getElementById('content');
