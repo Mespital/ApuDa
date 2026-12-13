@@ -1,0 +1,43 @@
+name: Future Compass public HTML diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/future-compass-html-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare public study HTML without credentials
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const local=fs.readFileSync('future-compass/dist/study.html');
+          const hash=x=>createHash('sha256').update(x).digest('hex');
+          const normal=s=>s.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').trimEnd();
+          const a=local.toString('utf8');
+          const tags=s=>Array.from(s.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)=["']([^"']+)["']/gi),m=>m[1].split(/[?#]/)[0]).filter(x=>/^[a-zA-Z0-9_.\/:-]+$/.test(x));
+          for(const route of ['/study.html','/study.html?html_diagnostic='+Date.now()]){
+            try{
+              const r=await fetch('https://future.apuda.app'+route,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(15000)});
+              const live=Buffer.from(await r.arrayBuffer()),b=live.toString('utf8');
+              let first=0,tail=0;
+              while(first<Math.min(a.length,b.length)&&a[first]===b[first])first++;
+              while(tail<Math.min(a.length,b.length)-first&&a[a.length-1-tail]===b[b.length-1-tail])tail++;
+              const removed=a.slice(first,a.length-tail),added=b.slice(first,b.length-tail);
+              const A=tags(a),B=tags(b);
+              const classify=s=>s.length===0?'empty':/^\s+$/.test(s)?'whitespace':/^[\s\S]*cdn-cgi\/(?:challenge-platform|scripts)\//i.test(s)?'edge-script':/^\s*<!--[\s\S]*-->\s*$/.test(s)?'comment':/^\s*<script\b/i.test(s)?'script':/^\s*<link\b/i.test(s)?'link':'other';
+              const safeContext=s=>({chars:s.length,hash:hash(s).slice(0,16),kind:classify(s)});
+              const result={route:route.split('?')[0],query:route.includes('?'),status:r.status,finalPath:new URL(r.url).pathname,contentType:r.headers.get('content-type'),server:r.headers.get('server'),cacheStatus:r.headers.get('cf-cache-status'),localBytes:local.length,liveBytes:live.length,localHash:hash(local),liveHash:hash(live),equal:local.equals(live),normalizedEqual:normal(a)===normal(b),firstDiff:first,commonSuffix:tail,removed:safeContext(removed),added:safeContext(added),sourceScriptLinkCount:A.length,liveScriptLinkCount:B.length,missing:A.filter(x=>!B.includes(x)),extra:B.filter(x=>!A.includes(x)),inlineScriptCount:[(a.match(/<script\b[^>]*>/gi)||[]).length,(b.match(/<script\b[^>]*>/gi)||[]).length]};
+              console.log('HTML_DIAGNOSTIC '+JSON.stringify(result));
+            }catch(e){console.log('HTML_DIAGNOSTIC '+JSON.stringify({error:e.name,message:e.message}))}
+          }
+          NODE
