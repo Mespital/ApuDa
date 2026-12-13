@@ -19,8 +19,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check diary regression
-        run: node future-compass/scripts/check-diary-v161.mjs
+      - name: Check full site and diary regression
+        run: node future-compass/scripts/check.mjs
+      - name: Check local study, knowledge and family contracts
+        run: |
+          node future-compass/scripts/check-know-me.cjs
+          node future-compass/scripts/check-shiro.cjs
+          node future-compass/scripts/check-study-plus.cjs
+          node future-compass/scripts/check-study-device.cjs
+          node future-compass/scripts/check-family-sync.mjs
+          node future-compass/scripts/check-revoke.mjs
+          node future-compass/scripts/check-release-knowledge.mjs
       - name: Install pinned browser test engine
         run: |
           mkdir -p "$RUNNER_TEMP/fc-browser"
