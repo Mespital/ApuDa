@@ -542,3 +542,19 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app .desk-sprint-item p{line-height:1.55;margin:8px 0}
  html.tb.tb-desk body.app .desk-sprint-item .desk-review-row button{min-height:44px}
 }
+
+/* V175 integrated coach */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-coach{min-width:0;border:1px solid var(--desk-line);border-radius:10px;padding:18px;margin:18px 0;scroll-margin-top:110px;overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-coach-next{background:var(--u-soft);border-radius:8px;padding:14px;margin:10px 0 14px}
+ html.tb.tb-desk body.app .desk-coach-next h3{font-size:19px;margin:5px 0}
+ html.tb.tb-desk body.app .desk-coach-next p{margin:5px 0 10px}
+ html.tb.tb-desk body.app .desk-coach-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;list-style:none}
+ html.tb.tb-desk body.app .desk-coach-steps li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-width:0;border:1px solid var(--desk-line);border-radius:8px;padding:10px}
+ html.tb.tb-desk body.app .desk-coach-steps li>div{flex:1 1 130px;min-width:0}
+ html.tb.tb-desk body.app .desk-coach-steps small{display:block;margin-top:4px}
+ html.tb.tb-desk body.app .desk-coach button{min-height:44px;max-width:100%;white-space:normal}
+}
+@media(min-width:768px) and (max-width:950px){
+ html.tb.tb-desk body.app .desk-coach-steps{grid-template-columns:minmax(0,1fr)}
+}

@@ -264,6 +264,35 @@
         overdue:x.date<day,last:last&&Object.prototype.hasOwnProperty.call(labels,last.r)?labels[last.r]:'첫 확인'};
     });
   }
+
+  // V175: derive coaching from existing records only; no new storage or network.
+  function coachModel(day,model,daily,current,concepts,reviewRows,sprint,planner,growth){
+    if(!model||!daily||!current||!concepts||!Array.isArray(reviewRows)||!sprint||!growth)return null;
+    var rows=Array.isArray(daily.rows)?daily.rows:[],exams=Array.isArray(sprint.rows)?sprint.rows:[],weak=Array.isArray(concepts.items)?concepts.items:[];
+    var urgent=rows.find(function(x){return x.rank===0}),exam=exams.find(function(x){return x.dday>=0&&x.dday<=3}),first=rows[0];
+    var action=function(x){return x.type==='review'?'review':x.type==='exam'?'exam-sprint':x.type==='deadline'?'daily-plan':'tasks'};
+    var next=urgent?{target:action(urgent),title:urgent.title,reason:urgent.reason}:exam?{target:'exam-sprint',title:exam.title,reason:exam.stage+' · 등록 일정 기준'}:first?{target:action(first),title:first.title,reason:first.reason}:weak.length?{target:'concepts',title:weak[0].title,reason:'최근 복습 자기평가에서 보완 필요'}:{target:'growth',title:'학습 기록 확인',reason:'등록된 미완료 우선 계획 없음'};
+    var todayFocus=(current.daily||[]).find(function(x){return x.date===day}),mins=todayFocus?todayFocus.min:0;
+    var ratings={good:0,meh:0,bad:0};
+    Object.values((planner||{}).recall||{}).forEach(function(h){if(Array.isArray(h))h.forEach(function(x){if(x&&x.d===day&&Object.prototype.hasOwnProperty.call(ratings,x.r))ratings[x.r]++})});
+    var quizIds=new Set();weak.concat(reviewRows).forEach(function(x){if(x&&x.id)quizIds.add(x.id)});
+    var tasks=Array.isArray(model.tasks)?model.tasks:[],left=Array.isArray(model.left)?model.left:[];
+    return {day:day,next:next,steps:[
+      {label:'1. 학습 계획',detail:rows.length+'개 추천 · 오늘 할 일 '+(tasks.length-left.length)+' / '+tasks.length+' 완료',target:'daily-plan',button:'공부 순서'},
+      {label:'2. 집중 공부',detail:mins+'분 기록 · 타이머·직접 입력 기준',go:'focus',button:'집중 시작'},
+      {label:'3. 맞춤 문제',detail:quizIds.size+'개 복습 후보 · 노트 확인 필요',target:'quiz',button:'문제 풀기'},
+      {label:'4. 오답·개념 분석',detail:'오늘 자기평가 '+(ratings.good+ratings.meh+ratings.bad)+'회 · 보완 '+weak.length+'개',target:'concepts',button:'보완 개념'},
+      {label:'5. 반복 복습',detail:'오늘까지 '+reviewRows.length+'개 · 밀림 '+reviewRows.filter(function(x){return x.overdue}).length+'개',target:'review',button:'기억 확인'},
+      {label:'6. 성장 보고서',detail:'이번 달 집중 '+growth.now+'분 · 기록 기준',target:'growth',button:'성장 확인'}
+    ]};
+  }
+  function coachMarkup(c){
+    if(!c)return '<section class="desk-coach" data-desk-section="coach"><h2>흰둥이 통합 학습 코치</h2><p class="desk-muted">학습 기록을 확인하는 중이야. 기존 메뉴를 이용해 줘.</p></section>';
+    return '<section class="desk-coach" data-desk-section="coach"><div class="desk-notebook-head"><h2>흰둥이 통합 학습 코치</h2><small>오늘 · 실제 기록 기반</small></div>'+
+      '<div class="desk-coach-next"><small>지금 추천하는 한 가지</small><h3>'+esc(c.next.title)+'</h3><p>'+esc(c.next.reason)+'</p><button type="button" data-desk-jump="'+esc(c.next.target)+'">지금 확인</button></div>'+
+      '<ol class="desk-coach-steps">'+c.steps.map(function(x){return '<li><div><b>'+esc(x.label)+'</b><small>'+esc(x.detail)+'</small></div><button type="button" '+(x.go?'data-desk-go="'+esc(x.go)+'"':'data-desk-jump="'+esc(x.target)+'"')+'>'+esc(x.button)+'</button></li>'}).join('')+'</ol>'+
+      '<p class="desk-muted">복습 평가와 계획 변경은 기존 메뉴에 저장되며 추천도 다시 계산돼. 자기평가·기록은 시험 성적이나 실제 총 공부시간의 추정치가 아니야.</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">흰둥이에게 질문</button></div></section>';
+  }
   function drawNotebook(content,day,planner,model){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,typeof state!=='undefined'&&Array.isArray(state.tasks)?weeklyTaskReader(state.tasks,planner):readModel), m=chosen===day?model:readModel(chosen);
     var history=(planner.days||{})[chosen], el=content.querySelector('.desk-notebook');
@@ -279,7 +308,8 @@
     var concepts=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.conceptInsights)concepts=SHIRO_STUDY.conceptInsights()}catch(e){}
     var sprint=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.examSprintInsights)sprint=SHIRO_STUDY.examSprintInsights()}catch(e){}
     var reviewRows=null;try{if(window.FC_PLANNER&&FC_PLANNER.again)reviewRows=reviewDeskData(FC_PLANNER.again(),planner.recall,day)}catch(e){}
-    var data=JSON.stringify([sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
+    var coach=coachModel(day,model,daily,currentInsights,concepts,reviewRows,sprint,planner,growth);
+    var data=JSON.stringify([coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&el.dataset.key===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     el.dataset.key=data;
@@ -363,7 +393,7 @@
       (sprint.rows.length>7?'<p class="desk-muted">가까운 시험 7개 표시 · 전체 시험 '+sprint.rows.length+'개</p>':'')+
       '<div class="desk-ask-list"><button type="button" data-desk-go="dates">시험 일정·범위</button><button type="button" data-desk-ask="시험 직전 복습">흰둥이에게 확인</button></div><p class="desk-muted">과목명이 정확히 같은 복습만 연결해. 실제 시험 범위 포함 여부는 직접 확인해 줘. 학교 공지만으로 과목·범위를 추정하지 않아.</p></section>';
     }
-    el.innerHTML=historyHtml+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
+    el.innerHTML=historyHtml+coachMarkup(coach)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+report;
@@ -454,7 +484,7 @@
   }
 
   // V160: section navigation without changing the selected date or stored records.
-  var deskSections=[['daily-plan','공부 순서','.desk-daily-plan'],['exam-sprint','시험 집중','.desk-exam-sprint'],['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['concepts','보완 개념','.desk-concepts'],['quiz','맞춤 문제','.desk-quiz'],['growth','성장 보고서','.desk-growth'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal']];
+  var deskSections=[['coach','학습 코치','.desk-coach'],['daily-plan','공부 순서','.desk-daily-plan'],['exam-sprint','시험 집중','.desk-exam-sprint'],['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['concepts','보완 개념','.desk-concepts'],['quiz','맞춤 문제','.desk-quiz'],['growth','성장 보고서','.desk-growth'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal']];
   function deskTarget(key,content){var row=deskSections.find(function(x){return x[0]===key});return row&&content?content.querySelector(row[2]):null;}
   function sectionNav(content){
     var bar=content.querySelector('.desk-section-nav'), overview=content.querySelector('.desk-overview');
