@@ -544,6 +544,34 @@
   /* ---------- 동작 ---------- */
   var cur = '';
   try { cur = sessionStorage.getItem('fc-focus-task') || ''; } catch (e) {}
+  // V176: never reassign an unfinished timer to a different task.
+  function focusTaskMode(timer,current,id,task,excluded){
+    if(!timer||!task||task.done||excluded)return 'unavailable';
+    if(timer.end)return current===id?'running':'busy';
+    var partial=timer.remaining>0&&timer.remaining<timer.duration;
+    if(partial&&current!==id)return 'busy';
+    if(timer.brk===undefined?timer.duration===300:!!timer.brk)return 'break';
+    return partial?'resume':'start';
+  }
+  function focusAccess(){return !isParent()&&!document.documentElement.classList.contains('pin-locked')}
+  function openTaskFocus(){tab='focus';if(location.hash!=='#focus')location.hash='focus';else render()}
+  function startTask(id){
+    if(!focusAccess())return;
+    var task=state.tasks.find(function(t){return t.id===id}),timer=state.timer;
+    var mode=focusTaskMode(timer,cur,id,task,(P.pri[id]||{}).st==='no');
+    if(mode==='unavailable'){notice('완료되었거나 없는 할 일이야. 오늘 계획을 다시 확인해 줘.');return}
+    if(mode==='busy'){openTaskFocus();notice('진행 중인 타이머가 있어. 기록을 마치거나 초기화한 뒤 다른 공부를 시작해 줘.');return}
+    if(mode==='break'){openTaskFocus();notice('휴식 타이머야. 집중 시간으로 바꾼 뒤 시작해 줘.');return}
+    if(mode==='running'){openTaskFocus();return}
+    cur=id;try{sessionStorage.setItem('fc-focus-task',cur)}catch(er){}
+    openTaskFocus();
+    setTimeout(function(){
+      if(!focusAccess()||tab!=='focus'||cur!==id||state.timer!==timer||timer.end)return;
+      var active=state.tasks.find(function(t){return t.id===id});
+      var next=focusTaskMode(timer,cur,id,active,(P.pri[id]||{}).st==='no');
+      if(next==='start'||next==='resume'){var b=document.querySelector('[data-timer]');if(b)b.click()}
+    },60);
+  }
   function rerender() { put(); render(); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b) return;
@@ -578,13 +606,8 @@
       else od.forEach(function (t) { pr(t.id).st = 'no'; });
       rerender(); return;
     }
-    if (d.plPlay) {
-      cur = d.plPlay; try { sessionStorage.setItem('fc-focus-task', cur); } catch (er) {}
-      tab = 'focus'; if (location.hash !== '#focus') location.hash = 'focus'; else render();
-      setTimeout(function () { if (!state.timer.end) { var s = document.querySelector('[data-timer]'); if (s) s.click(); } }, 60);
-      return;
-    }
-    if (b.hasAttribute('data-pl-unfocus')) { cur = ''; try { sessionStorage.removeItem('fc-focus-task'); } catch (er) {} tab = 'today'; location.hash = 'today'; return; }
+    if (d.plPlay) { startTask(d.plPlay); return; }
+    if (b.hasAttribute('data-pl-unfocus')) { if(!focusAccess())return;if(state.timer.end||(state.timer.remaining>0&&state.timer.remaining<state.timer.duration)){notice('진행 중인 타이머를 마치거나 초기화한 뒤 바꿔줘.');return;}cur = ''; try { sessionStorage.removeItem('fc-focus-task'); } catch (er) {} tab = 'today'; location.hash = 'today'; return; }
     if (d.plGood !== undefined || d.plA1 !== undefined) {
       var f = b.closest('form'), name = d.plGood !== undefined ? 'good' : 'a1', val = d.plGood !== undefined ? d.plGood : d.plA1;
       f.elements[name].value = val; b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); return;
@@ -660,7 +683,7 @@
   window.addEventListener('fc-focus-done', function (e) {
     if (isParent()) return;
     var min = (e.detail && e.detail.min) || 25, task = cur && state.tasks.find(function (x) { return x.id === cur; });
-    var fe = { date: today(), at: Date.now(), min: min, subject: task ? subjOf(task.title) : '', task: task ? task.id : '' }; if (e.detail && e.detail.partial) fe.partial = 1; P.focus.push(fe);
+    var fe = { date: today(), at: Date.now(), min: min, subject: task ? (String(task.subject||'').trim().slice(0,40)||subjOf(task.title)) : '', task: task ? task.id : '' }; if (e.detail && e.detail.partial) fe.partial = 1; P.focus.push(fe);
     if (task) pr(task.id).min = (pr(task.id).min || 0) + min;
     setTimeout(askQuality, 400);
     put();
