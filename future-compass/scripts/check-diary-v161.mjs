@@ -379,3 +379,10 @@ const v=subjectModel(...args);assert.equal(v.selected,'수학');assert.equal(v.s
 args[1]='영어';const e=subjectModel(...args);assert.equal(e.row.plans[0].title,'문법');assert.equal(e.row.notes[0].id,'e');assert.equal(e.row.reviews.length,0);assert.equal(e.row.exams.length,1);assert.equal(e.row.growth,null);assert.equal(subjectModel(day,'',null,null,[],[],[],null).row,null);assert.match(tablet,/data-desk-subject-home-select/);assert.match(ink,/inkInitialSubject/);
 console.log('PASS: V182 exact subject grouping, record deduplication, exam parity, empty data and no mutation');
 }
+
+{
+const srcBank=src('review-recall.js'),bank=new Function(part(srcBank,'  function section(','  function questions(')+part(srcBank,'  function quizDefinitions(','  function questionBank(')+';return stagedBank;')();
+const notes=[{subject:'수학',date:'2026-12-13',sum:'🔑 용어\n- 함수: 각 입력에 하나의 출력 대응\n- 미검증: 추정 설명\n❓ 질문\n- 응용 Q: 입력 하나에 출력이 두 개면 함수인가?\n- A: 함수가 아니다.\n- 실전 Q: 질문만 있음\n- 응용 Q: 미확인 문제\n- A: 답변\n- 실전 Q: 함수의 입력과 출력 관계를 쓰시오.\n- A: 각 입력에 출력 하나가 대응한다.'},{subject:'영어',sum:'🔑 용어\n- 명사: 사람이나 사물의 이름'}],reviews=[{subject:'수학',note:notes[0].sum}],before=JSON.stringify([notes,reviews]);
+const v=bank('수학',notes,reviews);assert.equal(v.stages.concept.length,1);assert.equal(v.stages.basic.length,1);assert.equal(v.stages.application.length,1);assert.equal(v.stages.practice.length,1);assert.equal(v.stages.basic[0].answer,'함수');assert.equal(v.stages.concept[0].answer,'각 입력에 하나의 출력 대응');assert.equal(v.stages.application[0].answer,'함수가 아니다.');assert.equal(v.stages.practice[0].source,'저장 노트 · 2026-12-13');assert.equal(JSON.stringify([notes,reviews]),before);assert.equal(bank('영어',notes,reviews).stages.basic[0].answer,'명사');assert.equal(bank('한국사',notes,reviews).stages.basic.length,0);assert.equal(bank('수학',[{subject:'수학',sum:'❓ 질문\n- 응용 Q: 질문\n- 다른 문장\n- A: 답'}],[]).stages.application.length,0);assert.match(tablet,/data-desk-bank-stage/);assert.match(srcBank,/questionBank: questionBank/);
+console.log('PASS: V183 source-bound staged bank, exact subject isolation, explicit Q/A, uncertainty rejection, deduplication and read-only behavior');
+}

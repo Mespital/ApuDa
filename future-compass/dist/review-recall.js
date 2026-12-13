@@ -54,6 +54,41 @@
     });
     return out.slice(0,3);
   }
+  // V183: source-bound question bank; application and practice require explicitly recorded Q/A.
+  function stagedBank(subject,notes,reviews){
+    var stages={concept:[],basic:[],application:[],practice:[]},seen=new Set();
+    var name=function(x){return String(x||'').trim()||'과목 미지정'};
+    var uncertain=function(x){return /확인 필요|불확실|추정|오류 가능|미확인|확인할 것/.test(x)};
+    function add(stage,q,a,source){
+      q=String(q||'').trim();a=String(a||'').trim();
+      if(!q||!a||q.length>300||a.length>400||uncertain(q+' '+a)||q===a)return;
+      var key=stage+'|'+q.normalize('NFKC')+'|'+a.normalize('NFKC');
+      if(seen.has(key)||stages[stage].length>=30)return;seen.add(key);
+      stages[stage].push({question:q,answer:a,source:source});
+    }
+    function collect(text,source){
+      if(typeof text!=='string'||!text.trim())return;
+      quizDefinitions({note:text},null).forEach(function(x){
+        add('concept',x.term+'의 뜻을 내 말로 설명해 봐.',x.definition,source);
+        add('basic',x.definition,x.term,source);
+      });
+      var pending=null;
+      section(text,'❓').forEach(function(line){
+        var q=/^(응용|실전)\s*(?:Q|문제)\s*[:：]\s*(.+)$/i.exec(line);
+        if(q){pending={stage:q[1]==='응용'?'application':'practice',question:q[2]};return}
+        var a=/^(?:A|답|정답)\s*[:：]\s*(.+)$/i.exec(line);
+        if(a&&pending)add(pending.stage,pending.question,a[1],source);
+        pending=null;
+      });
+    }
+    (Array.isArray(notes)?notes:[]).forEach(function(n){if(n&&name(n.subject)===subject)collect(n.sum,'저장 노트'+(typeof n.date==='string'?' · '+n.date:''))});
+    (Array.isArray(reviews)?reviews:[]).forEach(function(r){if(r&&name(r.subject)===subject)collect(r.note,'복습 메모'+(typeof r.date==='string'?' · '+r.date:''))});
+    return {subject:subject,stages:stages};
+  }
+  function questionBank(subject){
+    if(!permitted()||typeof subject!=='string'||!subject.trim()||subject.length>80)return null;
+    return stagedBank(subject,ls('fc_notes_v1',[]),state.reviews);
+  }
   function quizCards(r){
     return quizDefinitions(r,noteOf(r));
   }
@@ -251,6 +286,6 @@
     '.rc-ask{margin:6px 0;font-weight:700}.rc-rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rc-rate button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px!important;font-size:24px;border-radius:12px!important}.rc-rate b{font-size:15px}.rc-rate small{font-size:12.5px;color:var(--ink-3);font-weight:500}' +
     '.pv-story{border:2px solid var(--u-line);background:linear-gradient(var(--u-soft),var(--u-surface))}.pv-story-l{margin:0 0 8px;padding-left:18px;display:grid;gap:4px;font-size:15px}';
   document.head.appendChild(css);
-  window.FC_RECALL = { open: open, reschedule: reschedule, story: story, questions: questions, answer: answerText, preview: preview, reasonDetails: reasonDetails };
+  window.FC_RECALL = { open: open, reschedule: reschedule, story: story, questions: questions, answer: answerText, preview: preview, reasonDetails: reasonDetails, questionBank: questionBank };
   render();
 })();
