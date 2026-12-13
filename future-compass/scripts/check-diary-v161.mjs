@@ -880,3 +880,15 @@ assert.equal(h.removePracticeEntry(disk,a.id,'stale'),'conflict');assert.equal(m
 assert.equal(h.savePracticeEntry(disk,a),'saved');const raw=m.get(key);assert.equal(h.savePracticeEntry(disk,a),'saved');assert.equal(m.get(key),raw);assert.equal(h.removePracticeEntry({...disk,removeItem(){}},a.id,raw),'storage');assert.equal(m.get(key),raw);assert.equal(h.removePracticeEntry(disk,'bad key',raw),'invalid');assert.equal(h.removePracticeEntry(disk,a.id,null),'invalid');
 console.log('PASS: V245 late same-ID conflict check and exact-snapshot deletion; V246 offline recovery journey registered');
 }
+
+
+{
+const css=src('tablet.css');
+assert.match(css,/V247: accessible diary controls/);
+assert.match(css,/\.desk-workspace-groups,\.desk-workspace-links,\.desk-bank-tracks,\.desk-periods\) button\{min-height:44px/);
+assert.match(css,/\.desk-exam-preparation progress\{display:block;width:100%;max-width:100%/);
+assert.match(css,/@media\(min-width:768px\) and \(max-width:880px\)/);
+assert.match(css,/\.desk-workspace-groups\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
+assert.match(css,/button:focus-visible\{outline:2px solid var\(--desk-green\)/);
+console.log('PASS: V247 scoped tablet touch controls and responsive exam progress styling');
+}
