@@ -369,11 +369,25 @@
     var row=rows.find(function(x){return x.subject===selected})||rows[0]||null;
     return {subjects:rows.map(function(x){return x.subject}),selected:row?row.subject:'',row:row};
   }
+  // V199: preserve disclosures only for the same subject, stage and unique unchanged card.
+  function retainedBankDisclosures(before,after){
+    if(!before||!after||before.subject!==after.subject||before.stage!==after.stage)return [];
+    var old=new Map(),next=new Map();before.cards.forEach(function(x){var a=old.get(x.key)||[];a.push(x);old.set(x.key,a)});after.cards.forEach(function(x){next.set(x.key,(next.get(x.key)||0)+1)});
+    var indices=[];after.cards.forEach(function(x,i){var a=old.get(x.key);if(a&&a.length===1&&a[0].open&&next.get(x.key)===1)indices.push(i)});return indices;
+  }
+  function bankDisclosureState(host){
+    var bank=host&&host.querySelector('.desk-staged-bank');if(!bank)return null;
+    return {subject:bank.dataset.bankSubject,stage:bank.dataset.bankStage,cards:Array.from(bank.querySelectorAll('.desk-bank-cards details')).map(function(d){return {key:d.innerHTML,open:d.open}})};
+  }
+  function restoreBankDisclosures(host,before){
+    var after=bankDisclosureState(host);if(!after)return;
+    var cards=host.querySelectorAll('.desk-bank-cards details');retainedBankDisclosures(before,after).forEach(function(i){if(cards[i])cards[i].open=true});
+  }
   function stagedBankMarkup(bank,stage){
     if(!bank)return '';
     var names={concept:'개념 이해',basic:'기본 문제',application:'응용 문제',practice:'실전 연습'};
     var cards=bank.stages[stage]||[];
-    return '<section class="desk-staged-bank" aria-label="과목별 단계형 문제은행"><div class="desk-notebook-head"><h3>단계형 문제은행</h3><small>저장 자료 기반 · '+esc(bank.subject)+'</small></div>'+
+    return '<section class="desk-staged-bank" data-bank-subject="'+esc(bank.subject)+'" data-bank-stage="'+esc(stage)+'" aria-label="과목별 단계형 문제은행"><div class="desk-notebook-head"><h3>단계형 문제은행</h3><small>저장 자료 기반 · '+esc(bank.subject)+'</small></div>'+
       '<div class="desk-bank-stages" role="group" aria-label="학습 단계">'+Object.keys(names).map(function(k){return '<button type="button" data-desk-bank-stage="'+k+'" aria-pressed="'+(k===stage)+'">'+esc(names[k])+' ('+bank.stages[k].length+')</button>'}).join('')+'</div>'+
       '<p class="desk-muted">개념·기본은 노트 용어 정리를 사용해. 응용·실전은 직접 등록한 질문·답만 표시하며 실제 기출문제나 검증된 정답이라는 뜻은 아니야.</p>'+
       (cards.length?'<div class="desk-bank-cards">'+cards.map(function(x,i){return '<details><summary><b>문제 '+(i+1)+'</b> '+esc(x.question)+'</summary><p><b>저장된 답:</b> '+esc(x.answer)+'</p><small>'+esc(x.source)+' · 교과서와 비교해 스스로 확인</small></details>'}).join('')+'</div>':'<p class="desk-muted">이 단계에 등록된 문제가 없어. 노트에 용어: 뜻을 기록하거나, 질문 항목에 응용 Q: 질문 / A: 답 또는 실전 Q: 질문 / A: 답을 각각 한 줄씩 등록해 줘.</p>')+
@@ -678,6 +692,7 @@
     var data=JSON.stringify([repeatData,unitData,longGrowth,resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&notebookKeys.get(el)===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
+    var oldDisclosures=bankDisclosureState(el);
     notebookKeys.set(el,data);
     var goals=week.goals.map(function(r){return '<li><span aria-label="'+(r.st==='done'?'완료':'미완료')+'">'+(r.st==='done'?'✓':'○')+'</span> '+esc(r.title)+'</li>'}).join('');
     var historyHtml='';
@@ -764,6 +779,7 @@
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+subjectGrowthMarkup(subjectGrowth)+longitudinalMarkup(longGrowth)+report;
+    restoreBankDisclosures(el,oldDisclosures);
   }
 
 
@@ -850,10 +866,10 @@
   }
 
   // V160: section navigation without changing the selected date or stored records.
-  var deskSections=[['subject-home','과목별 공부방','.desk-subject-home'],['coach','학습 코치','.desk-coach'],['week-strategy','주간 전략','.desk-week-strategy'],['daily-plan','공부 순서','.desk-daily-plan'],['exam-sprint','시험 집중','.desk-exam-sprint'],['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['concepts','보완 개념','.desk-concepts'],['quiz','맞춤 문제','.desk-quiz'],['subject-growth','과목별 성장','.desk-subject-growth'],['growth','성장 보고서','.desk-growth'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal']];
+  var deskSections=[['subject-home','과목별 공부방','.desk-subject-home'],['coach','학습 코치','.desk-coach'],['week-strategy','주간 전략','.desk-week-strategy'],['daily-plan','공부 순서','.desk-daily-plan'],['exam-sprint','시험 집중','.desk-exam-sprint'],['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['concepts','보완 개념','.desk-concepts'],['quiz','맞춤 문제','.desk-quiz'],['subject-growth','과목별 성장','.desk-subject-growth'],['growth','성장 보고서','.desk-growth'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal'],['personal-coach','맞춤 코칭','.desk-personal-coach'],['unit-evidence','단원별 분석','.desk-unit-evidence'],['repeat-recall','반복 오답','.desk-repeat-recall'],['staged-bank','단계형 문제','.desk-staged-bank'],['transfer-bank','변형 문제','.desk-transfer-bank'],['practice-launch','시험 연습','.desk-practice-launch'],['practice-history','연습 기록','.desk-practice-history'],['long-growth','장기 성장','.desk-long-growth'],['resources','전자 학습 공간','.desk-resource-space']];
   function deskTarget(key,content){var row=deskSections.find(function(x){return x[0]===key});return row&&content?content.querySelector(row[2]):null;}
   // V181: four study workspaces, no hidden study records or new persistent storage.
-  var workspaceGroups=[['plan','계획·집중',['subject-home','tasks','daily-plan','coach','week-strategy','exam-sprint']],['practice','문제·복습',['quiz','review','concepts']],['record','학습 기록',['subject-growth','growth','reflection','notebook']],['library','학습 자료',['calendar','notes','exam']]];
+  var workspaceGroups=[['plan','계획·집중',['subject-home','tasks','daily-plan','coach','personal-coach','week-strategy','exam-sprint']],['practice','문제·복습',['quiz','review','concepts','unit-evidence','repeat-recall','staged-bank','transfer-bank','practice-launch']],['record','학습 기록',['subject-growth','growth','long-growth','practice-history','reflection','notebook']],['library','학습 자료',['resources','calendar','notes','exam']]];
   var workspace='plan',workspaceTarget='',workspaceReturn=null;
   function workspaceModel(available,selected,active){
     var rows=workspaceGroups.map(function(g){return {id:g[0],label:g[1],items:g[2].map(function(k){return available.find(function(x){return x[0]===k})}).filter(Boolean)}}).filter(function(g){return g.items.length});
@@ -961,7 +977,7 @@
     }
     if(b.hasAttribute('data-desk-ink-shortcut')){var ink=document.querySelector('.desk-library [data-diary-ink]');if(ink)ink.click();return}
     if(b.hasAttribute('data-desk-book-open')){var index=window.FC_BOOKS&&FC_BOOKS.subjectIndex&&FC_BOOKS.subjectIndex(subjectWorkspace);if(index&&index.rows.some(function(x){return x.id===b.dataset.deskBookOpen}))FC_BOOKS.open(b.dataset.deskBookOpen);return}
-    if(b.hasAttribute('data-desk-resource-practice')||b.hasAttribute('data-desk-resource-exam')){var target=document.querySelector(b.hasAttribute('data-desk-resource-practice')?'.desk-staged-bank':'.desk-practice-launch');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'auto'})}return}
+    if(b.hasAttribute('data-desk-resource-practice')||b.hasAttribute('data-desk-resource-exam')){jumpSection(b.hasAttribute('data-desk-resource-practice')?'staged-bank':'practice-launch');return}
     if(b.hasAttribute('data-desk-practice-start')){openPractice(b);return}
     if(b.hasAttribute('data-desk-practice-delete')){
       var id=b.dataset.deskPracticeDelete,list=practiceEntries(localStorage),entry=list.entries.find(function(x){return x.id===id&&x.subject===subjectWorkspace});

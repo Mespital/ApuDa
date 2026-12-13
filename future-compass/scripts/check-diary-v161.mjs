@@ -363,8 +363,8 @@ console.log('PASS: V180 shared dashboard evidence parity, non-mutating state, re
 {
 const nav=new Function(part(tablet,'  var deskSections=','  function clearWorkspace(')+';return {deskSections,workspaceModel,workspaceFor};')();
 const available=nav.deskSections,all=nav.workspaceModel(available,'plan','coach');
-assert.equal(all.groups.length,4);assert.equal(all.items.length,6);assert.equal(all.active,'coach');
-const keys=all.groups.flatMap(g=>g.items.map(x=>x[0]));assert.equal(keys.length,16);assert.equal(new Set(keys).size,16);
+assert.equal(all.groups.length,4);assert.equal(all.items.length,7);assert.equal(all.active,'coach');
+const keys=all.groups.flatMap(g=>g.items.map(x=>x[0]));assert.equal(keys.length,25);assert.equal(new Set(keys).size,25);
 assert.equal(nav.workspaceFor('quiz'),'practice');assert.equal(nav.workspaceFor('notes'),'library');assert.equal(nav.workspaceFor('growth'),'record');assert.equal(nav.workspaceFor('invalid'),'');
 assert.equal(nav.workspaceModel(available,'invalid','invalid').selected,'plan');assert.equal(nav.workspaceModel(available.filter(x=>x[0]==='notes'),'plan','coach').selected,'library');assert.equal(nav.workspaceModel([],null,null).selected,'');
 assert.equal(nav.workspaceModel(available,'practice','coach').active,'');assert.equal(nav.workspaceModel(available,'library','notes').active,'notes');
@@ -542,4 +542,13 @@ const f=new Function('plus','validDay',part(tablet,'  function repeatedRecall(',
 const day='2026-12-13',reviews=['a','b','c','d','e','f'].map(id=>({id,subject:'수학',title:id})).concat([{id:'g',subject:'영어'},{id:'h',subject:'수학',done:true},{id:'a',subject:'수학'}]),p={recall:{a:[{d:day,r:'bad'},{d:day,r:'meh',cause:'calculation'}],b:[{d:'2026-12-10',r:'bad'},{d:day,r:'meh'}],c:[{d:'2026-12-11',r:'bad'},{d:day,r:'good'}],d:[{d:'2026-10-01',r:'bad'},{d:day,r:'bad'},{d:'2026-12-14',r:'good'}],e:[{d:day,r:'meh'}],g:[{d:day,r:'bad'}],h:[{d:day,r:'bad'}]},again:{a:['2026-12-12'],b:['2026-12-15'],e:[day]},againDone:{'e@2026-12-13':1}},units={units:[{unit:'함수',items:[{id:'b'}]}]},before=JSON.stringify([reviews,p,units]),v=f(day,'수학',reviews,p,units);
 assert.equal(v.total,4);assert.equal(v.repeated,1);assert.equal(v.due,1);assert.equal(v.rows[0].id,'a');assert.equal(v.rows[0].difficultyDays,1);assert.equal(v.rows[0].checks,2);assert.equal(v.rows[0].recent.length,1);assert.equal(v.rows[0].recent[0].rating,'meh');assert.equal(v.rows[0].cause,'calculation');assert.equal(v.rows[1].id,'b');assert.equal(v.rows[1].unit,'함수');assert.equal(v.rows[1].difficultyDays,2);assert.equal(v.rows[1].due,null);assert.equal(v.rows[2].id,'d');assert.equal(v.rows[2].difficultyDays,1);assert.equal(v.rows[3].due,null);assert.equal(JSON.stringify([reviews,p,units]),before);assert.equal(f(day,'영어',reviews,p,units).total,1);assert.equal(f(day,'역사',reviews,p,units).total,0);assert.equal(f('2026-02-30','수학',reviews,p,units),null);assert.match(tablet,/repeatedRecallMarkup\(repeatData,day\)/);
 console.log('PASS: V198 repeat recall distinct dates, resolved exclusion, due priority, exact units, no mutation');
+}
+
+{
+const f=new Function(part(tablet,'  function retainedBankDisclosures(','  function bankDisclosureState(')+';return retainedBankDisclosures;')();
+const old={subject:'수학',stage:'concept',cards:[{key:'a',open:true},{key:'b',open:false},{key:'c',open:true}]},next={subject:'수학',stage:'concept',cards:[{key:'c'},{key:'a'},{key:'b'},{key:'d'}]},before=JSON.stringify([old,next]);
+assert.deepEqual(f(old,next),[0,1]);assert.deepEqual(f(old,{...next,subject:'영어'}),[]);assert.deepEqual(f(old,{...next,stage:'basic'}),[]);assert.deepEqual(f(old,{...next,cards:[{key:'a'},{key:'a'}]}),[]);assert.deepEqual(f({...old,cards:[{key:'a',open:true},{key:'a',open:false}]},next),[]);assert.deepEqual(f(old,{...next,cards:[{key:'changed'}]}),[]);assert.deepEqual(f(null,next),[]);assert.equal(JSON.stringify([old,next]),before);
+const nav=new Function(part(tablet,'  var deskSections=','  function clearWorkspace(')+';return {deskSections,workspaceModel,workspaceFor};')(),v=nav.workspaceModel(nav.deskSections,'practice','repeat-recall');
+assert.equal(v.items.length,8);assert.equal(v.active,'repeat-recall');assert.equal(nav.workspaceFor('long-growth'),'record');assert.equal(nav.workspaceFor('resources'),'library');assert.equal(nav.workspaceFor('personal-coach'),'plan');assert.equal(new Set(v.groups.flatMap(x=>x.items.map(y=>y[0]))).size,25);assert.match(tablet,/restoreBankDisclosures\(el,oldDisclosures\)/);assert.match(src('tablet.css'),/repeat\(4,minmax\(0,1fr\)\)/);
+console.log('PASS: V199 25-section navigation, same-card disclosure restoration, subject isolation and responsive journal');
 }
