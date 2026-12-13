@@ -459,6 +459,7 @@ let jobs=new Map(),seq=0,writes=[],errors=[],q=make(async(k,v)=>{writes.push([k,
 const a={s:[1],n:[]};q.enqueue('book-a',1,a);a.s.push(2);q.enqueue('book-b',1,{s:[9],n:[]});await q.flushBook('book-a');assert.deepEqual(writes,[['book-a#1',{s:[1],n:[]}]]);assert.equal(jobs.size,1);q.enqueue('book-b',1,{s:[10],n:[]});assert.equal(jobs.size,1);await q.flushBook('book-b');assert.deepEqual(writes[1],['book-b#1',{s:[10],n:[]}]);assert.equal(jobs.size,0);q.enqueue('book-a',2,{s:[],n:[]});q.discardBook('book-a');await q.flushBook('book-a');assert.equal(writes.length,2);assert.equal(errors.length,0);
 q=make(async()=>{throw Error('quota')},f=>0,()=>{},k=>errors.push(k));q.enqueue('book-c',1,{s:[],n:[]});await q.flushBook('book-c');assert.deepEqual(errors,['book-c#1']);
 assert.match(book,/R===reader&&el.isConnected&&permittedBooks/);assert.match(book,/inkWrites.flushBook\(reader.b.id\)/);assert.match(ink,/fc-ink-index/);
+const lists=new Function(part(src('sw.js'),'const ASSETS=','async function warmAssets(')+';return {assets:ASSETS,core:CORE_ASSETS};')();
 const html=src('study.html'),required=[...html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/g)].map(m=>m[1]).filter(x=>!/^https?:/.test(x));for(const p of required)assert.ok(lists.core.includes(p),p);assert.ok(lists.core.includes('vendor/pdfjs/pdf.worker.min.js'));
 console.log('PASS: V190 isolated ink write keys, close flush, cancellation, storage failure and complete offline study dependencies');
 }
