@@ -355,7 +355,7 @@
       '<p class="desk-muted">최근 등록 집중 시간은 참고량이야. 실제 가용 시간, 학교·학원 일정, 충분한 휴식과 수면을 먼저 확인해. 날짜를 자동 변경하지 않아.</p><button type="button" data-desk-ask="주간 학습 전략">흰둥이에게 주간 전략 질문</button>'+winterMarkup(v.winter,v.start)+'</section>';
   }
   // V182: read-only subject workspace, exact registered names; no automatic schedule changes.
-  var subjectWorkspace='',questionStage='concept';
+  var subjectWorkspace='',questionStage='concept',bankTrack='all';
   function subjectWorkspaceModel(day,selected,weekly,growth,notes,reviews,exams,sprint,coursePlan){
     var groups=new Map();
     function group(s){var name=String(s||'').trim()||'과목 미지정';if(!groups.has(name))groups.set(name,{subject:name,plans:[],notes:[],reviews:[],exams:[],growth:null,semesters:[]});return groups.get(name)}
@@ -395,15 +395,19 @@
     var after=bankDisclosureState(host);if(!after)return;
     var cards=host.querySelectorAll('.desk-bank-cards details');retainedBankDisclosures(before,after).forEach(function(i){if(cards[i])cards[i].open=true});
   }
+  function bankTrackCards(cards,track){
+    return (Array.isArray(cards)?cards:[]).filter(function(x){return track==='all'||(Array.isArray(x.tracks)?x.tracks:['unclassified']).some(function(t){return t===track||t==='both'&&(track==='school'||track==='suneung')})});
+  }
   function stagedBankMarkup(bank,stage){
     if(!bank)return '';
     var names={concept:'개념 이해',basic:'기본 문제',application:'응용 문제',practice:'실전 연습'};
-    var cards=bank.stages[stage]||[];
+    var cards=bankTrackCards(bank.stages[stage],bankTrack),tracks={all:'전체',school:'내신',suneung:'수능',both:'공통',unclassified:'미분류'};
     return '<section class="desk-staged-bank" data-bank-subject="'+esc(bank.subject)+'" data-bank-stage="'+esc(stage)+'" aria-label="과목별 단계형 문제은행"><div class="desk-notebook-head"><h3>단계형 문제은행</h3><small>저장 자료 기반 · '+esc(bank.subject)+'</small></div>'+
       '<div class="desk-bank-stages" role="group" aria-label="학습 단계">'+Object.keys(names).map(function(k){return '<button type="button" data-desk-bank-stage="'+k+'" aria-pressed="'+(k===stage)+'">'+esc(names[k])+' ('+bank.stages[k].length+')</button>'}).join('')+'</div>'+
+      '<div class="desk-bank-stages" role="group" aria-label="학습 목적">'+Object.keys(tracks).map(function(k){return '<button type="button" data-desk-bank-track="'+k+'" aria-pressed="'+(k===bankTrack)+'">'+tracks[k]+'</button>'}).join('')+'</div><p class="desk-muted">노트에 학습 구분: 내신 / 수능 / 공통 중 하나를 한 줄로 적어 줘. 공통은 내신·수능 양쪽에 표시돼. 미분류는 그대로 유지하며 기출문제라고 추정하지 않아.</p>'+
       '<p class="desk-muted">개념·기본은 노트 용어 정리를 사용해. 응용·실전은 직접 등록한 질문·답만 표시하며 실제 기출문제나 검증된 정답이라는 뜻은 아니야.</p>'+
       (bank.conflicts?'<p class="desk-plan-warning">저장된 답이 서로 다른 질문 '+bank.conflicts+'개(단계별 집계)를 제외했어. 원본 노트에서 답을 확인해 줘.</p>':'')+
-      (cards.length?'<div class="desk-bank-cards">'+cards.map(function(x,i){return '<details><summary><b>문제 '+(i+1)+'</b> '+esc(x.question)+'</summary><p><b>저장된 답:</b> '+esc(x.answer)+'</p><small>'+esc(x.source)+' · 교과서와 비교해 스스로 확인</small></details>'}).join('')+'</div>':'<p class="desk-muted">이 단계에 등록된 문제가 없어. 노트에 용어: 뜻을 기록하거나, 질문 항목에 응용 Q: 질문 / A: 답 또는 실전 Q: 질문 / A: 답을 각각 한 줄씩 등록해 줘.</p>')+
+      (cards.length?'<div class="desk-bank-cards">'+cards.map(function(x,i){return '<details><summary><b>문제 '+(i+1)+'</b> '+esc(x.question)+'</summary><p><b>저장된 답:</b> '+esc(x.answer)+'</p><small>'+esc(x.source)+' · '+esc((x.tracks||['unclassified']).map(function(t){return tracks[t]||'미분류'}).join(' / '))+' · 교과서와 비교해 스스로 확인</small></details>'}).join('')+'</div>':'<p class="desk-muted">이 단계에 등록된 문제가 없어. 노트에 용어: 뜻을 기록하거나, 질문 항목에 응용 Q: 질문 / A: 답 또는 실전 Q: 질문 / A: 답을 각각 한 줄씩 등록해 줘.</p>')+
       '<p class="desk-muted">단계별 최대 30개 · 답을 확인해도 학습 완료나 성적은 자동으로 기록되지 않아.</p></section>';
   }
   function transferMarkup(v,day){
@@ -447,13 +451,32 @@
       storage.setItem(key,raw);return storage.getItem(key)===raw?'saved':'storage';
     }catch(e){return 'storage'}
   }
+  // V225: repeated unresolved responses across distinct saved attempts.
+  function repeatedPracticeNeeds(rows){
+    var groups=new Map(),seen=new Set(),ordered=rows.slice().sort(function(a,b){return b.at-a.at||b.id.localeCompare(a.id)});
+    ordered.forEach(function(a){
+      if(seen.has(a.id))return;seen.add(a.id);
+      var local=new Map();
+      a.rows.forEach(function(q){
+        var key=JSON.stringify([a.scope,a.range,q.question,q.expected,q.auto]),old=local.get(key);
+        if(!old)local.set(key,q);else if(old.status!==q.status)local.set(key,Object.assign({},q,{status:'ambiguous'}));
+      });
+      local.forEach(function(q,key){
+        var g=groups.get(key)||{question:q.question,expected:q.expected,scopeTitle:a.scopeTitle,latest:q.status,at:a.at,attempts:0,needs:0};
+        g.attempts++;if(q.status==='incorrect'||q.status==='blank'||q.status==='manual')g.needs++;groups.set(key,g);
+      });
+    });
+    var list=Array.from(groups.values()).filter(function(x){return x.needs>=2&&['incorrect','blank','manual'].includes(x.latest)});
+    list.sort(function(a,b){return b.needs-a.needs||b.at-a.at||a.question.localeCompare(b.question,'ko')});
+    return {total:list.length,rows:list.slice(0,10)};
+  }
   function practiceAnalysis(entries,subject){
     var rows=entries.filter(function(x){return x.subject===subject}).sort(function(a,b){return b.at-a.at||b.id.localeCompare(a.id)}),latest=rows[0]||null,previous=null,delta=null;
     function signature(x){return JSON.stringify([x.scope,x.range,x.rows.map(function(q){return [q.question,q.expected,q.auto]}).sort(function(a,b){return JSON.stringify(a).localeCompare(JSON.stringify(b))})])}
     function rate(x){var n=x.counts.correct+x.counts.incorrect;return n?Math.round(100*x.counts.correct/n):null}
     if(latest){var latestSignature=signature(latest);previous=rows.slice(1).find(function(x){return signature(x)===latestSignature&&x.counts.correct+x.counts.incorrect===latest.counts.correct+latest.counts.incorrect&&x.counts.blank===latest.counts.blank&&x.counts.manual===latest.counts.manual})||null;if(previous&&rate(latest)!==null&&rate(previous)!==null)delta=rate(latest)-rate(previous)}
     var needs=latest?latest.rows.filter(function(q){return q.status==='incorrect'||q.status==='blank'||q.status==='manual'}):[];
-    return {subject:subject,count:rows.length,latest:latest,previous:previous,rate:latest?rate(latest):null,delta:delta,needs:needs,recent:rows.slice(0,5)};
+    return {subject:subject,count:rows.length,latest:latest,previous:previous,rate:latest?rate(latest):null,delta:delta,needs:needs,repeated:repeatedPracticeNeeds(rows),recent:rows.slice(0,5)};
   }
   // V187: export aggregate counts only, not stored answers/questions.
   function practiceCoachSummary(entries,day){
@@ -478,6 +501,7 @@
       (!store.available?'<p>기기 저장소를 읽을 수 없어.</p>':store.bad?'<p>읽을 수 없는 저장 기록 '+store.bad+'개가 있어. 자동 삭제하지 않아.</p>':'')+
       (v?'<div class="desk-learning-metrics"><div><small>최근 표기 일치율</small><b>'+(h.rate===null?'비교 없음':h.rate+'%')+'</b></div><div><small>비교 가능한 이전 대비</small><b>'+(h.delta===null?'비교 기록 부족':(h.delta>0?'+':'')+h.delta+'%p')+'</b></div><div><small>재확인 문항</small><b>'+h.needs.length+'개</b></div></div><p>최근 연습: '+esc(new Date(v.at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'}))+' · 일치 '+counts.correct+' · 불일치 '+counts.incorrect+' · 직접 채점 '+counts.manual+' · 미응답 '+counts.blank+'</p>'+
       (h.needs.length?'<h4>다음 학습에서 확인할 문항</h4><ul class="desk-note-list">'+h.needs.slice(0,5).map(function(q){return '<li><b>'+esc(q.question)+'</b><small>'+esc(q.status==='manual'?'직접 채점':q.status==='blank'?'미응답':'표기 불일치')+'</small></li>'}).join('')+'</ul><button type="button" data-desk-jump="week-strategy">주간 학습 전략 확인</button>':'<p class="desk-muted">최근 연습에서 추가 확인할 문항이 없어.</p>')+
+      (h.repeated&&h.repeated.total?'<h4>반복 재확인 문항</h4><p class="desk-muted">같은 범위·질문·저장 답 기준으로 서로 다른 저장 연습에서 2회 이상 재확인이 필요했고 최근에도 해결되지 않은 문항이야. 미응답과 직접 채점은 오답으로 단정하지 않아.</p><ul class="desk-note-list">'+h.repeated.rows.map(function(q){return '<li><div><b>'+esc(q.question)+'</b><small>'+esc(q.scopeTitle)+' · 재확인 '+q.needs+'/'+q.attempts+'회 · 최근 '+esc(q.latest==='incorrect'?'표기 불일치':q.latest==='blank'?'미응답':'직접 채점')+'</small></div></li>'}).join('')+'</ul>':'')+
       '<h4>최근 기록</h4>'+h.recent.map(function(x){return '<details><summary>'+esc(new Date(x.at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' · '+esc(x.scopeTitle)+' · '+x.rows.length+'문항</summary>'+x.rows.map(function(q){return '<article><b>'+esc(q.question)+'</b><p>내 답: '+esc(q.answer||'미응답')+'</p><p>저장 답: '+esc(q.expected)+'</p><small>'+esc(q.status==='correct'?'표기 일치':q.status==='incorrect'?'표기 불일치':q.status==='manual'?'직접 채점':'미응답')+'</small></article>'}).join('')+'<button type="button" data-desk-practice-delete="'+esc(x.id)+'">이 연습 기록 삭제</button></details>'}).join(''):'<p class="desk-muted">아직 저장한 연습 기록이 없어.</p>')+
       '<p class="desk-muted">최대 '+practiceLimit+'회 · 최근 5회 표시 · 기기 저장소 삭제 시 사라질 수 있어. 가족 동기화에는 포함되지 않아. 다이어리 백업으로 별도 보관할 수 있어.</p></section>';
   }
@@ -715,7 +739,7 @@
     var longGrowth=longitudinalGrowth(day,longDays,planner,state.tasks,state.reviews,historyStore.entries,historyStore.available);
     var unitData=subjectHome&&subjectHome.selected?unitEvidence(day,subjectHome.selected,shared.notes,state.reviews,planner):null;
     var repeatData=subjectHome&&subjectHome.selected?repeatedRecall(day,subjectHome.selected,state.reviews,planner,unitData):null;
-    var data=JSON.stringify([repeatData,unitData,longGrowth,resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
+    var data=JSON.stringify([repeatData,unitData,longGrowth,resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,bankTrack,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&notebookKeys.get(el)===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     var oldDisclosures=bankDisclosureState(el)||bankMemory;
@@ -1017,6 +1041,7 @@
       var id=b.dataset.deskPracticeDelete,list=practiceEntries(localStorage),entry=list.entries.find(function(x){return x.id===id&&x.subject===subjectWorkspace});
       if(entry&&confirm('이 기기의 선택한 연습 기록만 삭제할까?')){try{localStorage.removeItem(practicePrefix+entry.id);sync()}catch(e){b.textContent='삭제 실패 · 다시 시도'}}return;
     }
+    if(b.dataset.deskBankTrack&&['all','school','suneung','both','unclassified'].includes(b.dataset.deskBankTrack)){bankMemory=null;bankTrack=b.dataset.deskBankTrack;sync();var chosenTrack=document.querySelector('[data-desk-bank-track][aria-pressed="true"]');if(chosenTrack)chosenTrack.focus({preventScroll:true});return;}
     if(b.dataset.deskBankStage&&['concept','basic','application','practice'].includes(b.dataset.deskBankStage)){
       if(questionStage!==b.dataset.deskBankStage)bankMemory=null;questionStage=b.dataset.deskBankStage;sync();var selected=document.querySelector('[data-desk-bank-stage][aria-pressed="true"]');if(selected)selected.focus({preventScroll:true});return;
     }
@@ -1049,7 +1074,7 @@
     if(b.hasAttribute('data-desk-shiro')){var launch=document.querySelector('.shiro-launch'),panel=document.querySelector('.shiro-panel');if(launch&&(!panel||panel.hidden))launch.click();else if(panel){var input=panel.querySelector('input');if(input)input.focus({preventScroll:true})}return}
     if(b.hasAttribute('data-desk-wake')){if(wake||pending){requested=false;stopWake();status()}else{requested=true;grab()}}
   });
-  document.addEventListener('change',function(ev){if(!allowed())return;if(ev.target.matches('[data-desk-subject-home-select]')){bankMemory=null;subjectWorkspace=ev.target.value;questionStage='concept';sync();var field=document.querySelector('[data-desk-subject-home-select]');if(field)field.focus({preventScroll:true});return}if(ev.target.matches('[data-desk-subject]')){subjectFilter=ev.target.value;noteLimit=12;sync()}});
+  document.addEventListener('change',function(ev){if(!allowed())return;if(ev.target.matches('[data-desk-subject-home-select]')){bankMemory=null;subjectWorkspace=ev.target.value;questionStage='concept';bankTrack='all';sync();var field=document.querySelector('[data-desk-subject-home-select]');if(field)field.focus({preventScroll:true});return}if(ev.target.matches('[data-desk-subject]')){subjectFilter=ev.target.value;noteLimit=12;sync()}});
   document.addEventListener('input',function(ev){if(allowed()&&ev.target.matches('[data-desk-note-query]')){noteQuery=ev.target.value;noteLimit=12;clearTimeout(searchTimer);searchTimer=setTimeout(function(){if(allowed())sync()},250)}});
   function restoreReflectionDraft(form,draft){
     ['good','change','a1'].forEach(function(k){if(form.elements[k])form.elements[k].value=typeof draft[k]==='string'?draft[k]:''});
@@ -1066,7 +1091,7 @@
   document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form'))captureDraft()});
   document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal [data-pl-good],.desk-journal [data-pl-a1]'))captureDraft()});
   document.addEventListener('submit',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form[data-pl-close]'))reflectionDraft=null;},true);
-  window.addEventListener('pin-who',function(){bankMemory=null;closePractice(false);reflectionDraft=null;selectedDate='';subjectWorkspace='';questionStage='concept';immersive=false;clearWorkspace();closeView(false);applyView(enabled())});
+  window.addEventListener('pin-who',function(){bankMemory=null;closePractice(false);reflectionDraft=null;selectedDate='';subjectWorkspace='';questionStage='concept';bankTrack='all';immersive=false;clearWorkspace();closeView(false);applyView(enabled())});
   var scheduled=false;
   function queue(){if(scheduled||document.hidden)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;if(!document.hidden)sync()})}
   var content=document.getElementById('content');

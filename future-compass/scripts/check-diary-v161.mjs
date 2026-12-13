@@ -744,3 +744,15 @@ assert.equal(routine('10분 학습 루틴').localOnly,true);assert.match(routine
 const h=src('shiro-help.js'),q=new Function(part(h,'function diaryQuestion(','function answer(')+';return diaryQuestion;')();assert.equal(q('10분 학습 루틴'),true);assert.equal(q('25분 학습 루틴'),true);assert.match(tablet,/평가 기록 비율/);
 console.log('PASS: V223 unit assessment coverage and V224 bounded selectable study routines');
 }
+
+
+{
+const f=new Function(part(tablet,'  function repeatedPracticeNeeds(','  function practiceAnalysis(')+';return repeatedPracticeNeeds;')();
+const q={question:'함수',expected:'정의',auto:true,status:'incorrect'},a={id:'a',at:1,scope:'exam:a',scopeTitle:'시험 A',range:{from:1,to:2},rows:[q,q]},b={...a,id:'b',at:2},c={...a,id:'c',at:3,rows:[{...q,status:'correct'}]},raw=JSON.stringify([a,b,c]);
+assert.equal(f([a]).total,0);assert.equal(f([a,b]).rows[0].needs,2);assert.equal(f([a,b]).rows[0].attempts,2);assert.equal(f([a,a]).total,0);assert.equal(f([a,b,c]).total,0);assert.equal(f([a,{...b,scope:'exam:b'}]).total,0);assert.equal(f([a,{...b,rows:[{...q,expected:'다른 답'}]}]).total,0);assert.equal(JSON.stringify([a,b,c]),raw);
+const srcR=src('review-recall.js'),bank=new Function(part(srcR,'  function section(','  function questions(')+part(srcR,'  function quizDefinitions(','  function questionBank(')+';return stagedBank;')(),filter=new Function(part(tablet,'  function bankTrackCards(','  function stagedBankMarkup(')+';return bankTrackCards;')();
+const n=(track,q,a)=>({subject:'수학',sum:(track?'학습 구분: '+track+'\n':'')+'❓ 질문\n응용 Q: '+q+'\nA: '+a});
+const notes=[n('내신','문제1','답1'),n('수능','문제1','답1'),n('공통','문제2','답2'),n('','문제3','답3'),n('수능','문제4','답4'),n('내신','문제4','다른 답')],before=JSON.stringify(notes),v=bank('수학',notes,[]);
+assert.equal(v.conflicts,1);assert.deepEqual(v.stages.application[0].tracks,['school','suneung']);assert.equal(filter(v.stages.application,'school').length,2);assert.equal(filter(v.stages.application,'suneung').length,2);assert.equal(filter(v.stages.application,'both').length,1);assert.equal(filter(v.stages.application,'unclassified').length,1);assert.equal(filter(v.stages.application,'all').length,3);assert.equal(JSON.stringify(notes),before);assert.match(tablet,/data-desk-bank-track/);assert.match(tablet,/반복 재확인 문항/);
+console.log('PASS: V225 repeated unresolved practice evidence and V226 explicit school/CSAT bank classification');
+}

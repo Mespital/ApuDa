@@ -56,30 +56,33 @@
   }
   // V183: source-bound question bank; application and practice require explicitly recorded Q/A.
   function stagedBank(subject,notes,reviews){
-    var stages={concept:[],basic:[],application:[],practice:[]},seen=new Set(),answers=new Map(),conflicts=new Set();
+    var stages={concept:[],basic:[],application:[],practice:[]},seen=new Set(),answers=new Map(),conflicts=new Set(),cardsByKey=new Map();
     var name=function(x){return String(x||'').trim()||'과목 미지정'};
     var uncertain=function(x){return /확인 필요|불확실|추정|오류 가능|미확인|확인할 것/.test(x)};
-    function add(stage,q,a,source){
+    function add(stage,q,a,source,track){
       q=String(q||'').trim();a=String(a||'').trim();
       if(!q||!a||q.length>300||a.length>400||uncertain(q+' '+a)||q===a)return;
       var qkey=stage+'|'+q.normalize('NFKC').replace(/\s+/g,' ').trim(),ak=a.normalize('NFKC').replace(/\s+/g,' ').trim();
       if(answers.has(qkey)&&answers.get(qkey)!==ak)conflicts.add(qkey);
       else answers.set(qkey,ak);
-      var key=JSON.stringify([qkey,ak]);if(seen.has(key))return;seen.add(key);
-      if(stages[stage].length<30)stages[stage].push({question:q,answer:a,source:source});
+      var key=JSON.stringify([qkey,ak]);if(seen.has(key)){var old=cardsByKey.get(key);if(old&&!old.tracks.includes(track))old.tracks.push(track);return}seen.add(key);
+      if(stages[stage].length<30){var card={question:q,answer:a,source:source,tracks:[track]};stages[stage].push(card);cardsByKey.set(key,card)}
     }
     function collect(text,source){
       if(typeof text!=='string'||!text.trim())return;
+      // V226: explicit document metadata only; conflicting or absent labels stay unclassified.
+      var labels=Array.from(new Set(text.split(/\r?\n/).map(function(line){var m=/^\s*학습 구분\s*[:：]\s*(내신|수능|공통)\s*$/.exec(line);return m?m[1]:null}).filter(Boolean)));
+      var track=labels.length===1?{내신:'school',수능:'suneung',공통:'both'}[labels[0]]:'unclassified';
       quizDefinitions({note:text},null).forEach(function(x){
-        add('concept',x.term+'의 뜻을 내 말로 설명해 봐.',x.definition,source);
-        add('basic',x.definition,x.term,source);
+        add('concept',x.term+'의 뜻을 내 말로 설명해 봐.',x.definition,source,track);
+        add('basic',x.definition,x.term,source,track);
       });
       var pending=null;
       section(text,'❓').forEach(function(line){
         var q=/^(응용|실전)\s*(?:Q|문제)\s*[:：]\s*(.+)$/i.exec(line);
         if(q){pending={stage:q[1]==='응용'?'application':'practice',question:q[2]};return}
         var a=/^(?:A|답|정답)\s*[:：]\s*(.+)$/i.exec(line);
-        if(a&&pending)add(pending.stage,pending.question,a[1],source);
+        if(a&&pending)add(pending.stage,pending.question,a[1],source,track);
         pending=null;
       });
     }
