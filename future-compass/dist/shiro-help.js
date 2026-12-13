@@ -24,8 +24,8 @@ const faqs=[
 {keys:['응원','힘들','실패','못하','모르겠','불안'],text:'💌 아직 모르는 건 앞으로 발견할 게 있다는 뜻이야. 오늘은 10분만 해봐도 좋아. 네 속도로 하나씩 경험해보자, 승준아!',links:['quiz','plan']}
 ];
 // V219: only fixed, non-private question strings may use diary shortcuts.
-function diaryQuestion(q){return ['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일','복습 추천','최근 7일 공부시간','취약 개념','시험 직전 복습','오답 원인','과목별 성장 분석','주간 학습 전략','개인 맞춤 학습 코치','시험 연습 결과 분석','과목별 학습시간 배분','겨울방학 학습계획','10분 학습 루틴','15분 학습 루틴','25분 학습 루틴'].includes(q)}
-function answer(text){if(S&&S.dynamic){try{const dy=S.dynamic(text);if(dy)return Object.assign({dyn:true},dy)}catch{}if(diaryQuestion(text))return {dyn:true,localOnly:true,text:'공부방 기록을 확인하지 못했어. 잠금 해제 후 해당 메뉴에서 확인해 줘.',links:[]}}const n=text.toLowerCase().replace(/\s/g,''),list=S?S.faqs:faqs;let best=null,score=0;list.forEach((f,ix)=>{let sc=0;f.keys.forEach(k=>{if(n.includes(k.toLowerCase().replace(/\s/g,'')))sc+=k.length});if(ix===0&&sc)sc=Math.min(sc,1.5);if(sc>score){score=sc;best=f}});if(best)return Object.assign({},best,{weak:score<3});return (S?{weak:true,text:'🐶 그건 아직 준비한 안내에 없어. 아래 버튼을 누르거나 "시간표", "할 일", "기록"처럼 짧게 물어봐. 개선사항 보내기로 남겨줘도 돼!',links:['s_today','s_set']}:0)||{text:'🐶 그 질문은 내가 준비한 사용법 안내에서 찾지 못했어. 아래 메뉴를 골라보거나, 질문·개선사항 보내기로 운영자에게 남겨줘. 원하는 기능은 “직업 비교”, “뉴스”, “저장”처럼 말해줘!',links:['quiz','explore','news']}}
+function diaryQuestion(q){return ['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일','복습 추천','최근 7일 공부시간','취약 개념','시험 직전 복습','오답 원인','과목별 성장 분석','주간 학습 전략','개인 맞춤 학습 코치','시험 연습 결과 분석','과목별 학습시간 배분','겨울방학 학습계획','10분 학습 루틴','15분 학습 루틴','25분 학습 루틴','오늘 공부 마무리'].includes(q)}
+function answer(text){if(S&&S.dynamic){try{const dy=S.dynamic(text);if(dy)return Object.assign({dyn:true},dy)}catch{}}if(diaryQuestion(text))return {dyn:true,localOnly:true,text:'공부방 기록을 확인하지 못했어. 잠금 해제 후 해당 메뉴에서 확인해 줘.',links:[]};const n=text.toLowerCase().replace(/\s/g,''),list=S?S.faqs:faqs;let best=null,score=0;list.forEach((f,ix)=>{let sc=0;f.keys.forEach(k=>{if(n.includes(k.toLowerCase().replace(/\s/g,'')))sc+=k.length});if(ix===0&&sc)sc=Math.min(sc,1.5);if(sc>score){score=sc;best=f}});if(best)return Object.assign({},best,{weak:score<3});return (S?{weak:true,text:'🐶 그건 아직 준비한 안내에 없어. 아래 버튼을 누르거나 "시간표", "할 일", "기록"처럼 짧게 물어봐. 개선사항 보내기로 남겨줘도 돼!',links:['s_today','s_set']}:0)||{text:'🐶 그 질문은 내가 준비한 사용법 안내에서 찾지 못했어. 아래 메뉴를 골라보거나, 질문·개선사항 보내기로 운영자에게 남겨줘. 원하는 기능은 “직업 비교”, “뉴스”, “저장”처럼 말해줘!',links:['quiz','explore','news']}}
 function route(){const match=location.hash.match(/^#shiro-(future|life|career|plan|news|research|install)$/);if(match){if(match[1]==='install'){document.querySelector('[data-install]')?.click();return}const b=document.querySelector('[data-page="'+match[1]+'"]');if(b)b.click()}}
 window.addEventListener('hashchange',route);route();
 const css=document.createElement('link');css.rel='stylesheet';css.href='shiro-help.css';document.head.append(css);
@@ -34,7 +34,7 @@ const hint=document.createElement('div');hint.className='shiro-hint';hint.textCo
 const panel=document.createElement('section');panel.id='shiro-panel';panel.className='shiro-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','흰둥이 도움말');panel.innerHTML='<div class="shiro-head"><img src="shiro-letter.jpg" alt="편지를 물고 온 흰둥이"><div><strong>🐶 흰둥이 도우미</strong><small>사용법 · 메뉴 안내 · 의견 보내기</small></div><button type="button" aria-label="흰둥이 도움말 닫기">×</button></div><div class="shiro-quick" aria-label="빠른 도움말"></div><div class="shiro-scroll"><div class="shiro-messages" role="log" aria-live="polite" aria-label="흰둥이 대화"></div><div class="shiro-feedback" hidden></div></div><form class="shiro-compose"><input aria-label="흰둥이에게 물어볼 사용법" maxlength="200" placeholder="'+(S?S.placeholder:'직업 비교는 어떻게 해?')+'"><button type="submit">묻기</button></form>';document.body.append(panel);
 const quick=panel.querySelector('.shiro-quick'),messages=panel.querySelector('.shiro-messages'),feedback=panel.querySelector('.shiro-feedback'),scroll=panel.querySelector('.shiro-scroll'),compose=panel.querySelector('.shiro-compose');
 let welcomeBubble=null,conversationStarted=false;
-const recentTalk=[];
+const recentTalk=[];let chatEpoch=0;
 function beginChat(){
   if(conversationStarted)return;
   conversationStarted=true;panel.classList.add('shiro-chatting');
@@ -147,17 +147,19 @@ function ask(text,fromQuick=false){
     b.firstChild.textContent='지금은 가족 공유에 연결되지 않아 AI 질문을 보낼 수 없어. ChatGPT로 이어서 물어볼 수 있어.';
     b.classList.remove('shiro-think');chatGPTLinks(b,text);return;
   }
-  let timer;
+  const requestEpoch=chatEpoch;let timer;
   const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),8500)});
   Promise.race([
     F.call({action:'chat-fast',q:text,history:recentTalk.slice(-6),role:typeof PinGate!=='undefined'&&PinGate.who()==='parent'?'parent':'child'}),
     deadline
   ]).then(j=>{
+    if(requestEpoch!==chatEpoch||document.documentElement.classList.contains('pin-locked')){b.remove();return}
     if(!j||!j._ok||!j.text)throw new Error(j&&j.error||'unavailable');
     b.firstChild.textContent=formatShiroReply(j.text);
     rememberTalk(text,j.text);
     if(AI&&AI.study&&AI.study(text))addStudyActions(b,text);
   }).catch(e=>{
+    if(requestEpoch!==chatEpoch||document.documentElement.classList.contains('pin-locked')){b.remove();return}
     b.firstChild.textContent=e.message==='no_ai'
       ?'빠른 AI 답변이 아직 연결되지 않았어. 운영자가 서버에 Gemini API 키를 설정하면 사용할 수 있어. 지금은 ChatGPT에서 물어봐.'
       :e.message==='rate'?'잠깐 질문이 많아 제한됐어. ChatGPT에서 이어서 물어봐.'
@@ -193,7 +195,7 @@ window.addEventListener('fc-desk-ask',e=>{
   ask(q);
 });
 // Remove local private coach output on role transition or PIN lock.
-function clearLocalCoach(){messages.querySelectorAll('[data-local-coach]').forEach(b=>b.remove());recentTalk.length=0;}
+function clearLocalCoach(){chatEpoch++;messages.querySelectorAll('[data-local-coach],.shiro-think').forEach(b=>b.remove());recentTalk.length=0;}
 window.addEventListener('pin-who',clearLocalCoach);
 if(window.MutationObserver)new MutationObserver(()=>{if(document.documentElement.classList.contains('pin-locked'))clearLocalCoach()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 launch.onclick=()=>panel.hidden?open():close();panel.querySelector('.shiro-head button').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});compose.onsubmit=e=>{e.preventDefault();const input=compose.querySelector('input'),text=input.value.trim();if(text){input.value='';if(shiroTouchLayout()){input.blur();probeViewport()}ask(text)}};

@@ -772,3 +772,16 @@ assert.ok(rejects(()=>fn(silent,[['a','temp','new'],['c','value',null]]),'rollba
 assert.match(tablet,/desk-bank-stages desk-bank-tracks/);assert.match(src('tablet.css'),/desk-bank-stages\.desk-bank-tracks/);assert.match(src('tablet.css'),/prefers-reduced-motion:reduce/);
 console.log('PASS: V227 wrapping iPad controls and V228 checked restore, rollback verification and concurrent-write preservation');
 }
+
+
+{
+const f=new Function(part(study,'  function closingReview(','  function closingAnswer(')+';return closingReview;')();
+const s={day:'2026-12-13',daily:{rows:[{rank:0,title:'제출 확인',reason:'오늘 마감'},{rank:2,title:'수학',reason:'계획'}]},current:{daily:[{date:'2026-12-12',min:50},{date:'2026-12-13',min:25}],pending:[{id:'a'}]}},before=JSON.stringify(s),v=f(s);
+assert.equal(v.minutes,25);assert.equal(v.urgent,1);assert.equal(v.pending,1);assert.equal(v.next.length,2);assert.equal(f({day:s.day}).minutes,null);assert.equal(f(null),null);assert.equal(JSON.stringify(s),before);
+let calls=0;const answer=new Function('document','window','PinGate','dashboardInsights',part(study,'  function closingReview(','  function routineAnswer(')+';return closingAnswer;');
+const run=(locked,parent)=>answer({documentElement:{classList:{contains:()=>locked}}},{PinGate:true},{who:()=>parent?'parent':'child'},()=>{calls++;return s});
+assert.equal(run(false,false)('오늘 공부 마무리').localOnly,true);assert.equal(calls,1);assert.equal(run(true,false)('오늘 공부 마무리').localOnly,true);assert.equal(run(false,true)('하루 학습 정리').localOnly,true);assert.equal(calls,1);assert.equal(run(false,false)('수학 풀이'),null);
+const h=src('shiro-help.js'),lookup=new Function('S','faqs',part(h,'function diaryQuestion(','function route(')+';return answer;')(null,[]);
+assert.equal(lookup('오늘 공부 마무리').localOnly,true);assert.equal(lookup('15분 학습 루틴').localOnly,true);assert.match(h,/requestEpoch!==chatEpoch/);assert.match(h,/chatEpoch\+\+/);assert.match(tablet,/data-desk-ask="오늘 공부 마무리"/);
+console.log('PASS: V229 read-only closing reflection, local fail-closed shortcut and stale response isolation');
+}

@@ -619,6 +619,23 @@ window.SHIRO_STUDY = (function () {
     var p=null;try{if(snapshot===v&&sharedPractice&&Array.isArray(sharedPractice.subjects))p=sharedPractice;else if(window.FC_PRACTICE_COACH)p=FC_PRACTICE_COACH.summary(v.day)}catch(e){}
     var model=personalCoachModel(v,p);if([10,15,25].includes(requestedLimit))model.session=coachSessionPlan(v,p,requestedLimit);return model;
   }
+  // V229: a short reflection using only today's registered evidence, not a judgment of effort.
+  function closingReview(snapshot){
+    if(!snapshot)return null;
+    var d=snapshot.daily||{},c=snapshot.current||{},rows=Array.isArray(d.rows)?d.rows:[],todayRows=Array.isArray(c.daily)?c.daily.filter(function(x){return x.date===snapshot.day}):[],f=todayRows.length&&Number.isFinite(todayRows[0].min)?todayRows[0].min:null;
+    var urgent=rows.filter(function(x){return x.rank===0}),pending=Array.isArray(c.pending)?c.pending:[];
+    return {day:snapshot.day,minutes:f,urgent:urgent.length,pending:pending.length,next:rows.slice(0,3).map(function(x){return {title:String(x.title||'할 일'),reason:String(x.reason||'등록 항목')}})};
+  }
+  function closingAnswer(q){
+    var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
+    if(!/^(?:오늘공부마무리|오늘학습마무리|하루학습정리)(?:알려줘|추천|확인)?$/.test(n))return null;
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return {text:'학생 화면에서 잠금을 해제하고 하루 학습을 정리해 줘.',links:[],localOnly:true};
+    var v=closingReview(dashboardInsights());if(!v)return {text:'오늘의 등록 기록을 확인할 수 없어. 하루 기록을 직접 확인해 줘.',links:[],localOnly:true};
+    var lines=['오늘 공부 마무리 · '+v.day,'등록 집중 시간 '+(v.minutes===null||v.minutes===0?'기록 없음':v.minutes+'분')+' · 오늘까지 미완료 복습 '+v.pending+'개 · 마감 확인 '+v.urgent+'개'];
+    if(v.next.length){lines.push('아직 확인할 등록 항목:');v.next.forEach(function(x){lines.push('• '+x.title+' — '+x.reason)})}else lines.push('현재 추천할 미완료 항목이 없어.');
+    lines.push('오늘 잘한 것 한 가지, 내일 바꿀 것 한 가지, 내일 첫 할 일을 기록해 봐. 미기록은 공부하지 않았다는 뜻이 아니야. 일정을 확인하고 휴식과 수면을 챙겨 줘.');
+    return {text:lines.join('\n\n'),links:['s_today','s_week','s_review'],localOnly:true};
+  }
   function routineAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,''),m=/^(10|15|25)분(?:학습루틴|공부루틴)(?:추천|알려줘|확인)?$/.exec(n);
     if(!m)return null;
@@ -653,6 +670,7 @@ window.SHIRO_STUDY = (function () {
     // 다른 주제로 바뀌면 오래된 대화 맥락을 다음 질문에 오용하지 않는다.
     lastTopic='';lastTopicAt=0;
     var n0=String(text||'').replace(/\s/g,'');
+    var closing=closingAnswer(text);if(closing)return closing;
     var routine=routineAnswer(text);if(routine)return routine;
     var winter=winterAnswer(text);if(winter)return winter;
     var allocation=allocationAnswer(text);if(allocation)return allocation;
