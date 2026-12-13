@@ -562,3 +562,22 @@ assert.match(tablet,/pin-who',function\(\)\{bankMemory=null/);
 assert.match(tablet,/pagehide',function\(\)\{bankMemory=null/);
 console.log('PASS: V200 full-render disclosure retention and private memory cleanup');
 }
+
+
+{
+const valid=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
+const unit=new Function('plus','validDay',part(tablet,'  function unitEvidence(','  function unitEvidenceMarkup(')+';return unitEvidence;')(plus,valid);
+const repeat=new Function('plus','validDay',part(tablet,'  function repeatedRecall(','  function repeatedRecallMarkup(')+';return repeatedRecall;')(plus,valid);
+const day='2026-12-13',reviews=[{id:'a',subject:'수학',title:'<QA>',note:'단원: 함수'}],history=[{d:day,r:'meh',cause:'calculation'},{d:'2026-12-10',r:'bad'},...Array.from({length:15},()=>({d:'2026-12-14',r:'good'})),{d:'2026-02-30',r:'good'},{d:day,r:'invalid'}],p={recall:{a:history}},before=JSON.stringify([reviews,p]);
+const u=unit(day,'수학',[],reviews,p),v=repeat(day,'수학',reviews,p,u);
+assert.equal(u.units[0].meh,1);assert.equal(u.units[0].items[0].checks,2);
+assert.equal(v.total,1);assert.equal(v.repeated,1);assert.equal(v.rows[0].date,day);assert.equal(v.rows[0].cause,'calculation');assert.equal(v.rows[0].checks,2);assert.equal(v.rows[0].unit,'함수');
+assert.equal(JSON.stringify([reviews,p]),before);
+const long={recall:{a:Array.from({length:15},(_,i)=>({d:plus(day,-i),r:i===0?'meh':'bad'}))}};
+assert.equal(repeat(day,'수학',reviews,long,null).rows[0].checks,12);
+assert.equal(unit(day,'수학',[],reviews,long).units[0].items[0].checks,12);
+const markup=new Function('esc',part(tablet,'  function repeatedRecallMarkup(','  function subjectWorkspaceMarkup(')+';return repeatedRecallMarkup;')(s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'));
+const html=markup(v,day);assert.match(html,/다음 행동: 식을 한 줄씩 다시 쓰고 부호와 단위를 검산하기/);assert.match(html,/&lt;QA&gt;/);assert.doesNotMatch(html,/<QA>/);
+const unknown={...v,rows:v.rows.map(x=>({...x,cause:'unknown'}))};assert.match(markup(unknown,day),/정답을 가린 채 풀고 어려웠던 원인을 선택하기/);
+console.log('PASS: V201 valid chronological evidence before cap; V202 cause-specific actionable recall guidance and escaped labels');
+}
