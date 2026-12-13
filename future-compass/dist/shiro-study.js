@@ -318,6 +318,42 @@ window.SHIRO_STUDY = (function () {
     try{if(FC_PLANNER.free)free=FC_PLANNER.free()}catch(e){}
     return buildDailyPlan(today(),state.tasks,p.pri,state.dates,FC_PLANNER.portions(),insights.pending,free);
   }
+  // V172: self-assessment evidence, not inferred weakness or a test score.
+  function conceptEvidence(day,reviews,p){
+    var from=addD(day,-29),subjects=new Map(),items=[],seen=new Set(),total=0,unrated=0,improved=0;
+    var valid=function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d};
+    (Array.isArray(reviews)?reviews:[]).forEach(function(r){
+      if(!r||!r.id||r.done||seen.has(r.id))return;seen.add(r.id);
+      var raw=(p.recall||{})[r.id],history=(Array.isArray(raw)?raw:[]).slice(-12).filter(function(h){return h&&valid(h.d)&&h.d>=from&&h.d<=day&&['good','meh','bad'].includes(h.r)}).sort(function(a,b){return a.d.localeCompare(b.d)});
+      var subject=String(r.subject||'과목 미지정').trim()||'과목 미지정';
+      var group=subjects.get(subject)||{subject:subject,unrated:0,rated:0,needs:0,improved:0,checks:0};
+      subjects.set(subject,group);
+      if(!history.length){unrated++;group.unrated++;return}
+      total+=history.length;group.rated++;group.checks+=history.length;
+      var last=history[history.length-1],priorDifficulty=history.slice(0,-1).some(function(h){return h.r==='meh'||h.r==='bad'});
+      if(last.r==='good'){if(priorDifficulty){improved++;group.improved++}return}
+      group.needs++;
+      items.push({id:String(r.id),subject:subject,title:String(r.title||'복습'),rating:last.r,date:last.d,checks:history.length,difficult:history.filter(function(h){return h.r!=='good'}).length});
+    });
+    items.sort(function(a,b){return (a.rating==='bad'?0:1)-(b.rating==='bad'?0:1)||b.difficult-a.difficult||a.date.localeCompare(b.date)||a.id.localeCompare(b.id)});
+    return {from:from,end:day,checks:total,unrated:unrated,improved:improved,items:items,subjects:Array.from(subjects.values()).sort(function(a,b){return b.needs-a.needs||a.subject.localeCompare(b.subject,'ko')})};
+  }
+  function conceptInsights(){
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
+    return conceptEvidence(today(),state.reviews,FC_PLANNER.get()||{});
+  }
+  function conceptAnswer(q){
+    var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
+    if(!/^(?:내|나의|최근|과목별)?(?:취약개념|취약과목|어려운개념|헷갈리는개념|보완할개념)(?:분석|추천|목록|알려줘|뭐야|확인)?$/.test(n))return null;
+    var v=conceptInsights();
+    if(!v)return {text:'개인 복습 분석은 승준이 화면에서 확인할 수 있어.',links:[]};
+    var lines=['최근 30일 복습 자기평가 기준 · 보완할 개념 '+v.items.length+'개'];
+    v.items.slice(0,5).forEach(function(x){lines.push('• '+x.subject+' · '+x.title+' — '+(x.rating==='bad'?'모름':'헷갈림')+' ('+x.date.slice(5)+' 마지막 확인)')});
+    if(!v.items.length)lines.push(v.checks?'최근 평가에서 보완할 개념으로 표시된 항목이 없어.':'최근 자기평가가 아직 없어. 기억 확인을 먼저 해 봐.');
+    lines.push('최근 평가 미기록 '+v.unrated+'개 · 어려웠다가 최근 잘 앎으로 평가한 항목 '+v.improved+'개');
+    lines.push('항목별 최대 최근 12회 저장 기록만 사용해. 공부시간·성적 추정이 아니라 자기평가야. 평가 없는 과목은 취약하다고 판단하지 않아.');
+    return {text:lines.join('\n\n'),links:['s_review','s_today']};
+  }
   function coachAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
     var review=/^(?:오늘|지금|내|나의|밀린|남은)?(?:복습(?:추천|할것|할거|목록|우선순위|뭐부터|뭐해|계획|은|은뭐야)?|오답(?:추천|복습|다시보기|은)?)(?:좀|해줘|알려줘|해볼까|뭐야|있어|할까|는)?$/.test(n);
@@ -352,6 +388,7 @@ window.SHIRO_STUDY = (function () {
     // 다른 주제로 바뀌면 오래된 대화 맥락을 다음 질문에 오용하지 않는다.
     lastTopic='';lastTopicAt=0;
     var n0=String(text||'').replace(/\s/g,'');
+    var concept=conceptAnswer(text);if(concept)return concept;
     var coach=coachAnswer(text);if(coach)return coach;
     var insight=learningAnswer(n0);if(insight)return insight;
     if (/급식|점심|중식|밥뭐/.test(n0) && !/뜻|의미|개념/.test(n0)) {
@@ -467,5 +504,5 @@ window.SHIRO_STUDY = (function () {
     '백업': function () { go('settings', '#set-family'); },
     '처음 사용법': null, '하루 쓰는 법': null, 'A/B/C 우선순위': null
   };
-  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
+  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
 })();
