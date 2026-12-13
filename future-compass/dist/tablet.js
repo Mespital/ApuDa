@@ -201,7 +201,7 @@
   function recommendation(model){
     if(!model)return '공부 기록을 불러온 뒤 오늘 할 일을 정리해 보자.';
     if(model.left.length)return '추천: '+String(model.left[0].title||'첫 번째 할 일')+'부터 시작해 봐.';
-    if(model.due.length)return '추천: 오늘 예정된 복습부터 확인해 보자.';
+    if(model.due.length)return '추천: 오늘까지 예정된 복습부터 확인해 보자.';
     return model.tasks.length?'오늘 등록한 할 일을 모두 완료했어. 잠깐 쉬거나 하루를 정리해 봐.':'오늘 등록된 할 일이 없어. 필요한 공부 한 가지를 추가해 봐.';
   }
   // V165: compare equal elapsed calendar days, never a partial month to a full month.
@@ -440,7 +440,7 @@
       '<div class="desk-week-nav"><button type="button" data-desk-week="-7" aria-label="지난 주"'+(plus(selectedDate,-7)<plus(day,-90)?' disabled':'')+'>‹</button><span>'+esc(start.slice(0,7).replace('-','.'))+' · 날짜별 기록</span><button type="button" data-desk-week="7" aria-label="다음 주"'+(plus(selectedDate,7)>plus(day,30)?' disabled':'')+'>›</button><button type="button" data-desk-date="'+day+'">오늘</button></div><div class="desk-week-strip" aria-label="선택한 주의 날짜">'+week+'</div>'+
       (mission?'<p class="desk-mission">'+esc(mission)+'</p>':'')+
       '<div class="desk-progress"><div><span>오늘의 진행률</span><b>'+(model?done+' / '+total+' 완료':'기록 확인 중')+'</b></div><progress max="100" value="'+percent+'" aria-label="오늘 할 일 완료율"></progress></div>'+
-      '<div class="desk-metrics"><div><span>남은 할 일</span><strong>'+esc(model?model.left.length:'–')+'<small>개</small></strong></div><div><span>오늘 복습</span><strong>'+esc(model?model.due.length:'–')+'<small>개</small></strong></div><div><span>오늘 일정</span><strong>'+esc(model?model.schedule.length:'–')+'<small>개</small></strong></div></div>'+
+      '<div class="desk-metrics"><div><span>남은 할 일</span><strong>'+esc(model?model.left.length:'–')+'<small>개</small></strong></div><div><span>오늘까지 복습</span><strong>'+esc(model?model.due.length:'–')+'<small>개</small></strong></div><div><span>오늘 일정</span><strong>'+esc(model?model.schedule.length:'–')+'<small>개</small></strong></div></div>'+
       '<div class="desk-actions"><button type="button" data-desk-go="focus">집중 시작</button><button type="button" data-desk-go="table">학교 시간표</button><button type="button" data-desk-shiro>흰둥이에게 질문</button><button type="button" data-desk-wake>화면 켜두기</button></div><div class="desk-wake-status" role="status"></div>';
       if(!old)content.insertBefore(el,layout);
       var btn=el.querySelector('[data-desk-wake]');btn.hidden=!navigator.wakeLock;
@@ -480,7 +480,7 @@
     if(b.dataset.deskDate||b.dataset.deskWeek){var now=iso(new Date()),d=b.dataset.deskDate||plus(selectedDate||now,Number(b.dataset.deskWeek));if(validDay(d)&&d>=plus(now,-90)&&d<=plus(now,30)){selectedDate=d;sync();var selected=document.querySelector('.desk-weekday.is-selected');if(b.classList.contains('desk-month-day')){var page=document.querySelector('.desk-day-page')||document.querySelector('.desk-overview');if(page)page.scrollIntoView({block:'start'});}if(selected)selected.focus({preventScroll:true})}return}
     if(b.dataset.deskAsk){window.dispatchEvent(new CustomEvent('fc-desk-ask',{detail:{question:b.dataset.deskAsk}}));return}
     if(b.dataset.deskGo){nav(b.dataset.deskGo);return}
-    if(b.hasAttribute('data-desk-shiro')){var launch=document.querySelector('.shiro-launch');if(launch)launch.click();return}
+    if(b.hasAttribute('data-desk-shiro')){var launch=document.querySelector('.shiro-launch'),panel=document.querySelector('.shiro-panel');if(launch&&(!panel||panel.hidden))launch.click();else if(panel){var input=panel.querySelector('input');if(input)input.focus({preventScroll:true})}return}
     if(b.hasAttribute('data-desk-wake')){if(wake||pending){requested=false;stopWake();status()}else{requested=true;grab()}}
   });
   document.addEventListener('change',function(ev){if(allowed()&&ev.target.matches('[data-desk-subject]')){subjectFilter=ev.target.value;noteLimit=12;sync()}});
