@@ -82,3 +82,18 @@ assert.equal(reportResult.subjects.length,2);assert.equal(reportResult.subjects[
 assert.equal(growth.growthReport('2026-12-13',{},[],()=>null),null);
 assert.match(tablet,/항목별 최근 12회만 보존/);assert.match(tablet,/양쪽 기간 기록이 있어야/);
 console.log('PASS: V165 equal-day comparison, calendar boundaries, registered tasks and retained self-assessment');
+
+const viewSrc=part(tablet,'  function normalizeView(','  function updateViewControls(');
+const flags=new Set();let childRole=true,lockedRole=false,removed=0;
+const rootStub={classList:{contains:k=>k==='pin-locked'?lockedRole:flags.has(k),toggle:(k,on)=>on?flags.add(k):flags.delete(k)}};
+const prefs=new Function('localStorage','root','child',"var viewKey='test',immersive=false,viewPanel=null;"+viewSrc+";return {normalizeView,applyView,set:(v,on,p)=>{view=normalizeView(v);immersive=on;viewPanel=p},immersive:()=>immersive};")({getItem:()=>'{bad'},rootStub,()=>childRole);
+assert.deepEqual(prefs.normalizeView(null),{size:'normal',density:'comfortable'});
+assert.deepEqual(prefs.normalizeView({size:'bad',density:'bad'}),{size:'normal',density:'comfortable'});
+prefs.set({size:'large',density:'compact'},true,{remove:()=>removed++});prefs.applyView(true);
+assert.deepEqual([...flags].sort(),['tb-compact','tb-immersive','tb-large-text']);
+lockedRole=true;prefs.applyView(true);assert.equal(flags.size,0);assert.equal(prefs.immersive(),false);assert.equal(removed,1);
+lockedRole=false;prefs.set({size:'large',density:'compact'},true,null);childRole=false;prefs.applyView(true);assert.equal(flags.size,0);
+childRole=true;prefs.set({size:'large',density:'compact'},true,null);prefs.applyView(false);assert.equal(flags.size,0);assert.equal(prefs.immersive(),false);
+assert.match(tablet,/e\.key!=='Escape'/);assert.match(tablet,/viewButton\.setAttribute\('aria-expanded',String\(!!viewPanel\)\)/);
+const tabletCss=src('tablet.css');assert.match(tabletCss,/tb-immersive body\.app \.tb-side\{display:none!important\}/);assert.match(tabletCss,/today-focused\.tb-grid\{columns:auto!important/);
+console.log('PASS: V166 immersive view, device preferences, role/lock reset, accessible controls and diary layout');
