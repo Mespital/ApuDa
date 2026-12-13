@@ -424,7 +424,7 @@
     var rows=entries.filter(function(x){return x.subject===subject}).sort(function(a,b){return b.at-a.at||b.id.localeCompare(a.id)}),latest=rows[0]||null,previous=null,delta=null;
     function signature(x){return JSON.stringify([x.scope,x.range,x.rows.map(function(q){return [q.question,q.expected,q.auto]}).sort(function(a,b){return JSON.stringify(a).localeCompare(JSON.stringify(b))})])}
     function rate(x){var n=x.counts.correct+x.counts.incorrect;return n?Math.round(100*x.counts.correct/n):null}
-    if(latest){previous=rows.slice(1).find(function(x){return signature(x)===signature(latest)&&x.counts.correct+x.counts.incorrect===latest.counts.correct+latest.counts.incorrect&&x.counts.blank===latest.counts.blank&&x.counts.manual===latest.counts.manual})||null;if(previous&&rate(latest)!==null&&rate(previous)!==null)delta=rate(latest)-rate(previous)}
+    if(latest){var latestSignature=signature(latest);previous=rows.slice(1).find(function(x){return signature(x)===latestSignature&&x.counts.correct+x.counts.incorrect===latest.counts.correct+latest.counts.incorrect&&x.counts.blank===latest.counts.blank&&x.counts.manual===latest.counts.manual})||null;if(previous&&rate(latest)!==null&&rate(previous)!==null)delta=rate(latest)-rate(previous)}
     var needs=latest?latest.rows.filter(function(q){return q.status==='incorrect'||q.status==='blank'||q.status==='manual'}):[];
     return {subject:subject,count:rows.length,latest:latest,previous:previous,rate:latest?rate(latest):null,delta:delta,needs:needs,recent:rows.slice(0,5)};
   }
@@ -569,18 +569,33 @@
     (v.rows.length?'<h3>과목별 기록</h3><div class="desk-long-subjects">'+v.rows.slice(0,20).map(function(x){var b=x.current;return '<article><b>'+esc(x.subject)+'</b><small>집중 '+time(b)+' · 계획 '+b.done+'/'+b.tasks+' · 평가 '+b.ratings+'회 · 보완 후 잘 앎 '+b.recovered+'개</small><small>시험 연습 '+(b.attempts===null?'확인 불가':b.attempts+'회')+' · 집중 변화 '+(x.minuteDelta===null?'비교 없음':(x.minuteDelta>0?'+':'')+x.minuteDelta+'분')+'</small></article>'}).join('')+'</div>':'<p class="desk-muted">등록한 학습 기록이 없어.</p>')+
     '<p class="desk-muted">최근 16주·400건 집중 기록, 복습 항목별 최근 12회, 기기 시험 연습 최대 60회 기준. 완료율은 현재 저장 상태이며, 기록 없음은 공부를 하지 않았다는 뜻이 아니야. 실제 성적이나 정답률을 추정하지 않아.</p></section>';
   }
-  function drawNotebook(content,day,planner,model){
+  // V193: per-render memoization only; data is discarded after sync.
+  function memoRange(read,initial){
+    var ranges=new Map();
+    if(initial&&initial.start&&initial.end)ranges.set(initial.start+'|'+initial.end,initial);
+    return function(r){if(!r||!r.start||!r.end)return read(r);var key=r.start+'|'+r.end;if(!ranges.has(key))ranges.set(key,read(r));return ranges.get(key)}
+  }
+  function sharedStudyData(day){
+    var notes=[],portions=[],history={entries:[],bad:0,count:0,available:false};
+    try{if(window.FC_NOTES&&FC_NOTES.diaryIndex)notes=FC_NOTES.diaryIndex()}catch(e){}
+    try{if(window.FC_PLANNER&&FC_PLANNER.portions)portions=FC_PLANNER.portions()}catch(e){}
+    try{history=practiceEntries(localStorage)}catch(e){}
+    return {notes:notes,portions:portions,exams:examDashboard(day,typeof state!=='undefined'?state.dates:[],portions),history:history}
+  }
+  var notebookKeys=new WeakMap(),libraryKeys=new WeakMap();
+  function drawNotebook(content,day,planner,model,shared){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,typeof state!=='undefined'&&Array.isArray(state.tasks)?weeklyTaskReader(state.tasks,planner):readModel), m=chosen===day?model:readModel(chosen);
     var history=(planner.days||{})[chosen], el=content.querySelector('.desk-notebook');
-    var snapshot=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.dashboardInsights)snapshot=SHIRO_STUDY.dashboardInsights();if(snapshot&&snapshot.day!==day)snapshot=null}catch(e){snapshot=null}
-    var insights=null,currentInsights=null,period=null;try{
+    var snapshot=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.dashboardInsights)snapshot=SHIRO_STUDY.dashboardInsights(shared.portions);if(snapshot&&snapshot.day!==day)snapshot=null}catch(e){snapshot=null}
+    var insights=null,currentInsights=null,period=null,readPeriod=null;try{
       if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights){
         currentInsights=snapshot?snapshot.current:SHIRO_STUDY.learningInsights();
         if(SHIRO_STUDY.learningPeriod)period=SHIRO_STUDY.learningPeriod(day,studyPeriod);
-        insights=studyPeriod==='최근7일'?currentInsights:period?SHIRO_STUDY.learningInsights(period):currentInsights;
+        readPeriod=memoRange(function(r){return SHIRO_STUDY.learningInsights(r)},currentInsights);
+        insights=studyPeriod==='최근7일'?currentInsights:period?readPeriod(period):currentInsights;
       }
     }catch(e){}
-    var growth=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights)growth=growthReport(day,planner,typeof state!=='undefined'?state.tasks:[],function(r){return SHIRO_STUDY.learningInsights(r)})}catch(e){}
+    var growth=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights)growth=growthReport(day,planner,typeof state!=='undefined'?state.tasks:[],readPeriod||function(r){return SHIRO_STUDY.learningInsights(r)})}catch(e){}
     var daily=snapshot?snapshot.daily:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.dailyPlan)daily=SHIRO_STUDY.dailyPlan()}catch(e){}
     var concepts=snapshot?snapshot.concepts:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.conceptInsights)concepts=SHIRO_STUDY.conceptInsights()}catch(e){}
     var sprint=snapshot?snapshot.sprint:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.examSprintInsights)sprint=SHIRO_STUDY.examSprintInsights()}catch(e){}
@@ -589,20 +604,19 @@
     try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.subjectGrowthInsights)subjectGrowth=SHIRO_STUDY.subjectGrowthInsights()}catch(e){}
     var weeklyStrategy=snapshot?snapshot.weekly:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.weeklyStrategyInsights)weeklyStrategy=SHIRO_STUDY.weeklyStrategyInsights()}catch(e){}
     var subjectHome=null;try{
-      var homeNotes=window.FC_NOTES&&FC_NOTES.diaryIndex?FC_NOTES.diaryIndex():[],homePortions=window.FC_PLANNER&&FC_PLANNER.portions?FC_PLANNER.portions():[];
-      subjectHome=subjectWorkspaceModel(day,subjectWorkspace,weeklyStrategy,subjectGrowth,homeNotes,typeof state!=='undefined'?state.reviews:[],examDashboard(day,typeof state!=='undefined'?state.dates:[],homePortions),sprint);
+      subjectHome=subjectWorkspaceModel(day,subjectWorkspace,weeklyStrategy,subjectGrowth,shared.notes,typeof state!=='undefined'?state.reviews:[],shared.exams,sprint);
       subjectWorkspace=subjectHome.selected;
     }catch(e){}
     var bank=null;try{if(subjectHome&&subjectHome.selected&&window.FC_RECALL&&FC_RECALL.questionBank)bank=FC_RECALL.questionBank(subjectHome.selected)}catch(e){}
     var transfer=null;try{if(subjectHome&&subjectHome.selected&&window.FC_RECALL&&FC_RECALL.transferBank)transfer=FC_RECALL.transferBank(subjectHome.selected)}catch(e){}
-    var historyStore={entries:[],bad:0,count:0,available:false},practiceHistory=null;try{historyStore=practiceEntries(localStorage);if(subjectHome&&subjectHome.selected)practiceHistory=practiceAnalysis(historyStore.entries,subjectHome.selected)}catch(e){}
-    var personalCoach=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.personalCoachInsights)personalCoach=SHIRO_STUDY.personalCoachInsights(snapshot)}catch(e){}
+    var historyStore=shared.history,practiceHistory=null;try{if(subjectHome&&subjectHome.selected)practiceHistory=practiceAnalysis(historyStore.entries,subjectHome.selected)}catch(e){}
+    var personalCoach=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.personalCoachInsights)personalCoach=SHIRO_STUDY.personalCoachInsights(snapshot,{available:historyStore.available,subjects:historyStore.available?practiceCoachSummary(historyStore.entries,day):[],bad:historyStore.bad})}catch(e){}
     var resources=null;try{if(subjectHome&&subjectHome.selected)resources={books:window.FC_BOOKS&&FC_BOOKS.subjectIndex?FC_BOOKS.subjectIndex(subjectHome.selected):null,ink:window.FC_DIARY_INK&&FC_DIARY_INK.subjectIndex?FC_DIARY_INK.subjectIndex(subjectHome.selected):null}}catch(e){}
     var longGrowth=longitudinalGrowth(day,longDays,planner,state.tasks,state.reviews,historyStore.entries,historyStore.available);
     var data=JSON.stringify([longGrowth,resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
-    if(el&&el.dataset.key===data)return;
+    if(el&&notebookKeys.get(el)===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
-    el.dataset.key=data;
+    notebookKeys.set(el,data);
     var goals=week.goals.map(function(r){return '<li><span aria-label="'+(r.st==='done'?'완료':'미완료')+'">'+(r.st==='done'?'✓':'○')+'</span> '+esc(r.title)+'</li>'}).join('');
     var historyHtml='';
     if(chosen!==day){
@@ -731,21 +745,20 @@
         return {id:x.id,title:String(x.title||'시험'),subject:String(x.subject||''),date:x.date,dday:dday,portion:p||null};})
       .sort(function(a,b){return a.date.localeCompare(b.date)||a.title.localeCompare(b.title)});
   }
-  function drawStudyLibrary(content,day,planner){
+  function drawStudyLibrary(content,day,planner,shared){
     var el=content.querySelector('.desk-library');
     if(!el){el=document.createElement('section');el.className='desk-library';el.setAttribute('aria-label','과목 노트와 월간 학습 계획');content.append(el)}
-    var notes=window.FC_NOTES&&FC_NOTES.diaryIndex?FC_NOTES.diaryIndex():[], selected=selectedDate||day;
+    var notes=shared.notes, selected=selectedDate||day;
     var favorites=readFavorites(),folders=noteFolders(notes,favorites),subjects=folders.subjects.map(function(x){return x[0]});
     if(subjectFilter&&!subjects.includes(subjectFilter))subjectFilter='';
-    var portions=[];try{if(window.FC_PLANNER&&FC_PLANNER.portions)portions=FC_PLANNER.portions()}catch(e){}
-    var examRows=examDashboard(day,typeof state!=='undefined'?state.dates:[],portions),schoolExam=exam(day);
+    var portions=shared.portions,examRows=shared.exams,schoolExam=exam(day);
     var dates=monthOpen?monthDates(selected):[];
     var cells=monthCellFacts(dates,typeof state!=='undefined'?state.tasks:[],planner.pri,notes,planner.days);
     var key=JSON.stringify([day,selected,monthOpen,subjectFilter,noteQuery,notes,portions,cells,favorites,favoritesOnly,noteLimit,examRows,schoolExam]);
-    if(el.dataset.key===key)return;
+    if(libraryKeys.get(el)===key)return;
     var focused=document.activeElement, editing=focused&&el.contains(focused)&&focused.matches('[data-desk-note-query]'), caret=editing?focused.selectionStart:null;
     var expanded=Array.from(el.querySelectorAll('details.desk-note-item[open]')).map(function(n){return n.dataset.noteId});
-    el.dataset.key=key;
+    libraryKeys.set(el,key);
     var datesHTML=cells.map(function(cell){
       var d=cell.date,count=cell.count,done=cell.done,hasNote=cell.hasNote,hasReflection=cell.hasReflection,disabled=d<plus(day,-90)||d>plus(day,30);
       return '<button type="button" class="desk-month-day'+(d.slice(0,7)!==selected.slice(0,7)?' outside':'')+(d===selected?' is-selected':'')+'" data-desk-date="'+d+'" aria-pressed="'+(d===selected)+'" aria-label="'+esc(labelDay(d)+(count?' 할 일 '+done+'/'+count:'')+(hasNote?' 노트 있음':'')+(hasReflection?' 하루 기록 있음':''))+'"'+(disabled?' disabled':'')+'><b>'+Number(d.slice(8))+'</b><small>'+(count?done+'/'+count:'&nbsp;')+(hasNote?' · 노트':'')+(hasReflection?' · 기록':'')+'</small></button>';
@@ -861,7 +874,8 @@
     }
     // Reattach after overview redraw; keep the one settings button available in immersive mode.
     updateViewControls(bar,active);
-    drawNotebook(content,day,planner,model);
+    var shared=sharedStudyData(day);
+    drawNotebook(content,day,planner,model,shared);
     var journal=content.querySelector('.desk-journal');
     if(journal&&journal.dataset.day!==day){journal.remove();journal=null;reflectionDraft=null;}
     if(!journal&&window.FC_PLANNER&&typeof FC_PLANNER.dailyReflection==='function'){
@@ -873,7 +887,7 @@
         content.append(journal);
       }
     }
-    drawStudyLibrary(content,day,planner);
+    drawStudyLibrary(content,day,planner,shared);
     prioritizeSections(content,layout,day);sectionNav(content);
     tick();status();
   }
