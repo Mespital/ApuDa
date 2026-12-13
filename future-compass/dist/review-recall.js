@@ -89,6 +89,42 @@
     if(!permitted()||typeof subject!=='string'||!subject.trim()||subject.length>80)return null;
     return stagedBank(subject,ls('fc_notes_v1',[]),state.reviews);
   }
+  // V184: narrow, deterministic, independently calculable practice templates.
+  // Never reinterpret an arbitrary stored problem or claim a generated question is a past exam.
+  function transferProblems(subject,reviews,notes,planner,day){
+    var rows=[],seen=new Set(),hist=planner&&planner.recall||{},name=function(x){return String(x||'').trim()};
+    var valid=function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d};
+    function linear(seed){
+      var a=seed+2,b=2*seed-3,x=seed+1,y=a*x+b;
+      return {kind:'linear',question:'일차함수 y = '+a+'x '+(b<0?'− '+(-b):'+ '+b)+'에서 x = '+x+'일 때 y의 값은?',answer:String(y),explanation:a+' × '+x+' '+(b<0?'− '+(-b):'+ '+b)+' = '+y,values:{a:a,b:b,x:x,y:y}};
+    }
+    function advantage(seed){
+      var ax=2*seed+4,ay=seed+2,bx=seed+3,by=2*(seed+3);
+      // maximum output under identical resources, opportunity cost of X = Ymax/Xmax.
+      // Alternate the lower-cost country, using integer cross-products for exact comparison.
+      if(seed%2===0){var x=ax,y=ay;ax=bx;ay=by;bx=x;by=y}
+      var lhs=ay*bx,rhs=by*ax,winner=lhs<rhs?'갑국':'을국';
+      var ratio=function(n,d){return n===d?'1':n===2*d?'2':2*n===d?'1/2':n+'/'+d};
+      return {kind:'advantage',question:'같은 자원으로 갑국은 X재 '+ax+'개 또는 Y재 '+ay+'개, 을국은 X재 '+bx+'개 또는 Y재 '+by+'개를 최대 생산한다. 생산가능곡선이 직선일 때 X재 생산에 비교우위가 있는 국가는?',answer:winner,explanation:'X재 1개의 생산 기회비용은 갑국 Y재 '+ratio(ay,ax)+'개, 을국 Y재 '+ratio(by,bx)+'개. 기회비용이 작은 '+winner+'이 X재 생산에 비교우위를 가진다.',values:{ax:ax,ay:ay,bx:bx,by:by}};
+    }
+    (Array.isArray(reviews)?reviews:[]).forEach(function(r){
+      if(!r||!r.id||r.done||name(r.subject)!==subject||seen.has(r.id))return;seen.add(r.id);
+      var raw=hist[r.id],h=(Array.isArray(raw)?raw:[]).slice(-12).filter(function(x){return x&&valid(x.d)&&x.d<=day&&['good','meh','bad'].includes(x.r)}).sort(function(a,b){return a.d.localeCompare(b.d)}),last=h[h.length-1];
+      if(!last||last.r==='good'||last.d<addD(day,-29))return;
+      var linked=(Array.isArray(notes)?notes:[]).filter(function(n){return n&&n.review===r.id&&name(n.subject)===subject});
+      var evidence=[r.title,r.note].concat(linked.map(function(n){return n.sum})).filter(function(x){return typeof x==='string'}).join('\n');
+      var kind=subject==='수학'&&/일차함수|일차 함수/.test(evidence)?'linear':(subject==='통합사회'||subject==='경제')&&/비교\s*우위/.test(evidence)?'advantage':'';
+      var advice=reasonDetails(last.cause);
+      var variants=kind?[1,2,3].map(kind==='linear'?linear:advantage):[];
+      rows.push({id:String(r.id),title:String(r.title||'복습'),date:last.d,rating:last.r,cause:advice?advice.label:'원인 미선택',advice:advice?advice.advice:'원래 문제와 저장 노트를 비교해 봐.',kind:kind,variants:variants});
+    });
+    rows.sort(function(a,b){return b.date.localeCompare(a.date)||a.id.localeCompare(b.id)});
+    return {subject:subject,rows:rows.slice(0,10),total:rows.length};
+  }
+  function transferBank(subject){
+    if(!permitted()||typeof subject!=='string'||!subject.trim()||subject.length>80)return null;
+    return transferProblems(subject,state.reviews,ls('fc_notes_v1',[]),P(),today());
+  }
   function quizCards(r){
     return quizDefinitions(r,noteOf(r));
   }
@@ -286,6 +322,6 @@
     '.rc-ask{margin:6px 0;font-weight:700}.rc-rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rc-rate button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px!important;font-size:24px;border-radius:12px!important}.rc-rate b{font-size:15px}.rc-rate small{font-size:12.5px;color:var(--ink-3);font-weight:500}' +
     '.pv-story{border:2px solid var(--u-line);background:linear-gradient(var(--u-soft),var(--u-surface))}.pv-story-l{margin:0 0 8px;padding-left:18px;display:grid;gap:4px;font-size:15px}';
   document.head.appendChild(css);
-  window.FC_RECALL = { open: open, reschedule: reschedule, story: story, questions: questions, answer: answerText, preview: preview, reasonDetails: reasonDetails, questionBank: questionBank };
+  window.FC_RECALL = { open: open, reschedule: reschedule, story: story, questions: questions, answer: answerText, preview: preview, reasonDetails: reasonDetails, questionBank: questionBank, transferBank: transferBank };
   render();
 })();
