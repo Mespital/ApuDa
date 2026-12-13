@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var INK='fc_diary_ink_v1', FAV='fc-diary-favorites-v1', APP='future-compass-diary-local', MAX_FILE=4*1024*1024, MAX_INK=2000000;
-var dlg=null, preview=null, epoch=0;
+var dlg=null, preview=null, epoch=0, returnFocus=null;
 function allowed(){return !document.documentElement.classList.contains('pin-locked')&&!(window.PinGate&&PinGate.who&&PinGate.who()==='parent')}
 function obj(x){return x!==null&&typeof x==='object'&&!Array.isArray(x)}
 function need(ok){if(!ok)throw Error('invalid')}
@@ -42,7 +42,7 @@ function apply(storage,before,result){
 }
 function message(t){if(dlg)dlg.querySelector('[data-diary-backup-status]').textContent=t}
 function reset(){preview=null;epoch++;if(dlg)dlg.querySelector('[data-diary-backup-confirm]').disabled=true}
-function close(){reset();if(dlg){dlg.remove();dlg=null}}
+function close(restoreFocus){reset();if(dlg){dlg.remove();dlg=null}if(restoreFocus===true&&allowed()&&returnFocus&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null}
 function exportLocal(){
  if(!allowed())return;
  try{var x=current(),raw=JSON.stringify({app:APP,version:1,createdAt:new Date().toISOString(),ink:x.ink,favorites:x.favorites});need(raw.length<=MAX_FILE);
@@ -51,11 +51,11 @@ function exportLocal(){
 }
 function open(){
  if(!allowed()||dlg||document.querySelector('dialog[open]'))return;
- dlg=document.createElement('dialog');dlg.className='diary-local-backup';dlg.setAttribute('aria-label','다이어리 기기 기록 백업');
+ returnFocus=document.activeElement;dlg=document.createElement('dialog');dlg.className='diary-local-backup';dlg.setAttribute('aria-label','다이어리 기기 기록 백업');
  dlg.innerHTML='<div class="diary-backup-head"><h2>다이어리 백업</h2><button type="button" data-diary-backup-close>닫기</button></div><p>이 파일은 손글씨 페이지와 즐겨찾기 ID만 포함해. 시간표·할 일·시험·복습·기존 사진·음성 노트는 기존 공부방 백업을 따로 이용해 줘. 사진·음성 원본 파일은 별도 보관이 필요할 수 있어.</p><p>가족 동기화 자료, 인증 정보, API 키는 포함하지 않아. JSON 파일은 암호화되지 않으니 안전한 위치에 저장해.</p><button type="button" data-diary-backup-export>기기 기록 JSON 저장</button><label>백업 파일 선택<input type="file" accept=".json,application/json" data-diary-backup-file></label><p>복원은 새 페이지와 즐겨찾기만 추가해. 같은 날짜·과목의 필기가 다르면 기존 페이지를 유지해.</p><button type="button" data-diary-backup-confirm disabled>확인한 기록 추가</button><p role="status" aria-live="polite" data-diary-backup-status>파일을 선택하면 추가될 기록과 충돌 개수를 먼저 확인할 수 있어.</p>';
- document.body.append(dlg);dlg.showModal();
- dlg.addEventListener('cancel',function(e){e.preventDefault();close()});
- dlg.querySelector('[data-diary-backup-close]').onclick=close;
+ document.body.append(dlg);if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+ dlg.addEventListener('cancel',function(e){e.preventDefault();close(true)});
+ dlg.querySelector('[data-diary-backup-close]').onclick=function(){close(true)};
  dlg.querySelector('[data-diary-backup-export]').onclick=exportLocal;
  dlg.querySelector('[data-diary-backup-file]').onchange=async function(){
    reset();var id=epoch,file=this.files[0];if(!file||!allowed())return;
