@@ -348,6 +348,23 @@ window.SHIRO_STUDY = (function () {
     lines.push('일정·숙제·휴식과 수면을 먼저 확인해. 계획은 자동으로 저장하거나 변경하지 않아.');
     return {text:lines.join('\n\n'),links:['s_today','s_week','s_review']};
   }
+  // V180: compute shared evidence once per dashboard refresh, not a persistent data cache.
+  function dashboardSnapshot(day,tasks,dates,reviews,p,portions,free){
+    p=p||{};tasks=tasks||[];dates=dates||[];reviews=reviews||[];portions=portions||[];
+    var current=summarizeLearning(p,reviews,day),concepts=conceptEvidence(day,reviews,p);
+    var daily=buildDailyPlan(day,tasks,p.pri,dates,portions,current.pending,free);
+    var sprint=examSprint(day,dates,p,portions,concepts.items,current.pending);
+    var subject=subjectGrowth(day,tasks,reviews,p,concepts);
+    var weekly=weeklyStrategy(day,tasks,dates,reviews,p,concepts,sprint,current);
+    return {day:day,current:current,concepts:concepts,daily:daily,sprint:sprint,subject:subject,weekly:weekly};
+  }
+  function dashboardInsights(){
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
+    var p=FC_PLANNER.get()||{},free=null,portions=[];
+    try{if(FC_PLANNER.free)free=FC_PLANNER.free()}catch(e){}
+    if(FC_PLANNER.portions)portions=FC_PLANNER.portions();
+    return dashboardSnapshot(today(),state.tasks,state.dates,state.reviews,p,portions,free);
+  }
   function learningAnswer(n){
     var review=/^(?:오늘|지금|밀린|남은)?복습(?:추천|할거|할것|목록|뭐해|뭐부터|은|는|알려줘)?[?!~.]*$/.test(n);
     var stats=/^(?:최근7일|최근일주일|이번주|이번달|이번월|지난달|저번달)?(?:공부기록|공부시간|학습시간|학습분석|학습현황)(?:알려줘|은|는)?[?!~.]*$/.test(n);
@@ -637,5 +654,5 @@ window.SHIRO_STUDY = (function () {
     '백업': function () { go('settings', '#set-family'); },
     '처음 사용법': null, '하루 쓰는 법': null, 'A/B/C 우선순위': null
   };
-  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, subjectGrowthInsights: subjectGrowthInsights, weeklyStrategyInsights: weeklyStrategyInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examSprintInsights: examSprintInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
+  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, subjectGrowthInsights: subjectGrowthInsights, weeklyStrategyInsights: weeklyStrategyInsights, dashboardInsights: dashboardInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examSprintInsights: examSprintInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
 })();

@@ -328,13 +328,24 @@
       (v.rows.length>20?'<p class="desk-muted">전체 '+v.rows.length+'과목 중 20개 표시.</p>':'')+
       '<p class="desk-muted">과목명은 등록된 이름 그대로 집계해. 완료율은 계획일과 현재 저장 상태, 복습은 항목별 최대 최근 12회 이력 기준이야. 기록이 없는 과목은 실력을 판단하지 않아.</p><button type="button" data-desk-ask="과목별 성장 분석">흰둥이에게 분석 요청</button></section>';
   }
+  // V180: future records lead to their actual management tab, not an empty today panel.
+  function strategyAction(x,start){
+    if(x.type==='deadline')return {go:'dates'};
+    if(x.date>start&&x.type==='task')return {go:'week'};
+    if(x.date>start&&x.type==='review')return {go:'review'};
+    return {jump:x.target};
+  }
+  function strategyButton(x,start){
+    var a=strategyAction(x,start);
+    return '<button type="button" '+(a.go?'data-desk-go="'+esc(a.go)+'"':'data-desk-jump="'+esc(a.jump)+'"')+'>확인</button>';
+  }
   function weeklyStrategyMarkup(v){
     if(!v||!Array.isArray(v.rows))return '';
     var duration=function(x){return x===null?'미확인':x+'분'};
     return '<section class="desk-week-strategy" data-desk-section="week-strategy"><div class="desk-notebook-head"><h2>향후 7일 학습 전략</h2><small>추천 · 자동 저장 안 함</small></div><p class="desk-muted">'+esc(v.start)+' ~ '+esc(v.end)+' · 오늘 포함</p>'+
       '<div class="desk-learning-metrics"><div><small>예상 분량</small><b>'+v.estimated+'분</b></div><div><small>최근 7일 집중 참고량</small><b>'+esc(duration(v.reference))+'</b></div><div><small>배분 예시</small><b>'+esc(duration(v.allocated))+'</b></div></div>'+
       '<p class="desk-muted">'+(v.reference===null?'최근 집중 기록이 없어 분 단위 배분 합계는 제안하지 않아.':v.estimated>v.reference?'예상 분량이 참고량보다 많아. 추가 공부 가능 시간과 우선순위를 확인해 줘.':'참고량 안의 배분 예시야. 실제 가용 시간은 아니야.')+' 일정 확인만 필요한 '+v.manual+'개는 예상 분량에서 제외했어.</p>'+
-      (v.first.length?'<h3>먼저 확인할 3가지</h3><ol class="desk-week-priorities">'+v.first.map(function(x){return '<li><div><b>'+esc(x.subject)+' · '+esc(x.title)+'</b><small>'+esc(x.reason)+' · '+esc(x.date)+'</small><small>'+esc(x.min===null?'시간 확인 필요':x.proposed===null?'예상 '+x.min+'분':x.proposed===0?'추가 시간 확인':x.proposed+'분 제안 / 예상 '+x.min+'분')+'</small></div><button type="button" data-desk-jump="'+esc(x.target)+'">확인</button></li>'}).join('')+'</ol>':'<p class="desk-muted">등록된 미완료 계획이나 보완할 개념이 없어.</p>')+
+      (v.first.length?'<h3>먼저 확인할 3가지</h3><ol class="desk-week-priorities">'+v.first.map(function(x){return '<li><div><b>'+esc(x.subject)+' · '+esc(x.title)+'</b><small>'+esc(x.reason)+' · '+esc(x.date)+'</small><small>'+esc(x.min===null?'시간 확인 필요':x.proposed===null?'예상 '+x.min+'분':x.proposed===0?'추가 시간 확인':x.proposed+'분 제안 / 예상 '+x.min+'분')+'</small></div>'+strategyButton(x,v.start)+'</li>'}).join('')+'</ol>':'<p class="desk-muted">등록된 미완료 계획이나 보완할 개념이 없어.</p>')+
       (v.groups.length?'<h3>과목별 분량</h3><div class="desk-week-allocation">'+v.groups.slice(0,20).map(function(x){return '<div><b>'+esc(x.subject)+'</b><small>대상 '+x.count+'개 · 예상 '+x.minutes+'분 · 일정 확인 '+x.manual+'개</small><small>배분 예시 '+esc(duration(x.proposed))+'</small></div>'}).join('')+'</div>':'')+
       (v.groups.length>20?'<p class="desk-muted">과목 '+v.groups.length+'개 중 20개 표시.</p>':'')+
       '<p class="desk-muted">최근 등록 집중 시간은 참고량이야. 실제 가용 시간, 학교·학원 일정, 충분한 휴식과 수면을 먼저 확인해. 날짜를 자동 변경하지 않아.</p><button type="button" data-desk-ask="주간 학습 전략">흰둥이에게 주간 전략 질문</button></section>';
@@ -342,21 +353,22 @@
   function drawNotebook(content,day,planner,model){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,typeof state!=='undefined'&&Array.isArray(state.tasks)?weeklyTaskReader(state.tasks,planner):readModel), m=chosen===day?model:readModel(chosen);
     var history=(planner.days||{})[chosen], el=content.querySelector('.desk-notebook');
+    var snapshot=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.dashboardInsights)snapshot=SHIRO_STUDY.dashboardInsights();if(snapshot&&snapshot.day!==day)snapshot=null}catch(e){snapshot=null}
     var insights=null,currentInsights=null,period=null;try{
       if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights){
-        currentInsights=SHIRO_STUDY.learningInsights();
+        currentInsights=snapshot?snapshot.current:SHIRO_STUDY.learningInsights();
         if(SHIRO_STUDY.learningPeriod)period=SHIRO_STUDY.learningPeriod(day,studyPeriod);
         insights=studyPeriod==='최근7일'?currentInsights:period?SHIRO_STUDY.learningInsights(period):currentInsights;
       }
     }catch(e){}
     var growth=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights)growth=growthReport(day,planner,typeof state!=='undefined'?state.tasks:[],function(r){return SHIRO_STUDY.learningInsights(r)})}catch(e){}
-    var daily=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.dailyPlan)daily=SHIRO_STUDY.dailyPlan()}catch(e){}
-    var concepts=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.conceptInsights)concepts=SHIRO_STUDY.conceptInsights()}catch(e){}
-    var sprint=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.examSprintInsights)sprint=SHIRO_STUDY.examSprintInsights()}catch(e){}
+    var daily=snapshot?snapshot.daily:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.dailyPlan)daily=SHIRO_STUDY.dailyPlan()}catch(e){}
+    var concepts=snapshot?snapshot.concepts:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.conceptInsights)concepts=SHIRO_STUDY.conceptInsights()}catch(e){}
+    var sprint=snapshot?snapshot.sprint:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.examSprintInsights)sprint=SHIRO_STUDY.examSprintInsights()}catch(e){}
     var reviewRows=null;try{if(window.FC_PLANNER&&FC_PLANNER.again)reviewRows=reviewDeskData(FC_PLANNER.again(),planner.recall,day)}catch(e){}
-    var coach=coachModel(day,model,daily,currentInsights,concepts,reviewRows,sprint,planner,growth),subjectGrowth=null;
-    try{if(window.SHIRO_STUDY&&SHIRO_STUDY.subjectGrowthInsights)subjectGrowth=SHIRO_STUDY.subjectGrowthInsights()}catch(e){}
-    var weeklyStrategy=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.weeklyStrategyInsights)weeklyStrategy=SHIRO_STUDY.weeklyStrategyInsights()}catch(e){}
+    var coach=coachModel(day,model,daily,currentInsights,concepts,reviewRows,sprint,planner,growth),subjectGrowth=snapshot?snapshot.subject:null;
+    try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.subjectGrowthInsights)subjectGrowth=SHIRO_STUDY.subjectGrowthInsights()}catch(e){}
+    var weeklyStrategy=snapshot?snapshot.weekly:null;try{if(!snapshot&&window.SHIRO_STUDY&&SHIRO_STUDY.weeklyStrategyInsights)weeklyStrategy=SHIRO_STUDY.weeklyStrategyInsights()}catch(e){}
     var data=JSON.stringify([weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&el.dataset.key===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
