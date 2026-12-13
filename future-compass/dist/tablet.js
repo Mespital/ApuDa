@@ -135,8 +135,16 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
   function iso(d){return new Date(d.getTime()+9*3600000).toISOString().slice(0,10)}
   function plus(d,n){return new Date(Date.parse(d+'T12:00:00Z')+n*86400000).toISOString().slice(0,10)}
+  // V169: memoize school calendar scans until the day or source revision changes.
+  var examMemo=null;
+  function invalidateExam(){examMemo=null}
   function exam(day){
-    var cal=window.FC_CAL, rows=[];
+    var cal=window.FC_CAL;
+    if(examMemo&&examMemo.day===day&&examMemo.cal===cal)return examMemo.value;
+    var value=scanExam(day,cal);examMemo={day:day,cal:cal,value:value};return value;
+  }
+  function scanExam(day,cal){
+    var rows=[];
     if(cal&&typeof cal.schoolEvents==='function'){
       for(var i=-14;i<=90;i++){
         var date=plus(day,i);
@@ -198,6 +206,12 @@
     for(var i=0;i<7;i++){var m=read(plus(start,i));if(m&&Array.isArray(m.tasks)&&Array.isArray(m.left)){recorded++;total+=m.tasks.length;done+=m.tasks.length-m.left.length}}
     return {start:start,end:plus(start,6),total:total,done:done,recorded:recorded,goals:rocks.slice(0,3),goalsDone:rocks.filter(function(r){return r.st==='done'}).length};
   }
+  // Weekly totals require task data only, not seven full school/academy schedules.
+  function weeklyTaskReader(tasks,planner){
+    var byDate=new Map(),pri=planner.pri||{};
+    (tasks||[]).forEach(function(t){if(!t||!validDay(t.date)||(pri[t.id]||{}).st==='no')return;var list=byDate.get(t.date)||[];list.push(t);byDate.set(t.date,list)});
+    return function(d){var tasks=byDate.get(d)||[];return {tasks:tasks,left:tasks.filter(function(t){return !t.done})}};
+  }
   function recommendation(model){
     if(!model)return '공부 기록을 불러온 뒤 오늘 할 일을 정리해 보자.';
     if(model.left.length)return '추천: '+String(model.left[0].title||'첫 번째 할 일')+'부터 시작해 봐.';
@@ -247,7 +261,7 @@
     });
   }
   function drawNotebook(content,day,planner,model){
-    var chosen=selectedDate||day, week=weeklySummary(chosen,planner,readModel), m=chosen===day?model:readModel(chosen);
+    var chosen=selectedDate||day, week=weeklySummary(chosen,planner,typeof state!=='undefined'&&Array.isArray(state.tasks)?weeklyTaskReader(state.tasks,planner):readModel), m=chosen===day?model:readModel(chosen);
     var history=(planner.days||{})[chosen], el=content.querySelector('.desk-notebook');
     var insights=null,currentInsights=null,period=null;try{
       if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights){
@@ -494,7 +508,7 @@
   document.addEventListener('submit',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form[data-pl-close]'))reflectionDraft=null;},true);
   window.addEventListener('pin-who',function(){reflectionDraft=null;selectedDate='';immersive=false;closeView(false);applyView(enabled())});
   var scheduled=false;
-  function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;sync()})}
+  function queue(){if(scheduled||document.hidden)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;if(!document.hidden)sync()})}
   var content=document.getElementById('content');
   if(content&&window.MutationObserver)new MutationObserver(function(records){
     // Only follow app re-renders, not clock text changes or our own insertions.
@@ -504,7 +518,10 @@
   if(window.MutationObserver)new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',function(){if(document.hidden)stopWake();else {queue();grab()}});
   window.addEventListener('pagehide',function(){requested=false;stopWake()});
-  if(window.FC_CAL&&FC_CAL.ready)FC_CAL.ready.then(queue).catch(function(){});
-  setInterval(function(){tick();if(allowed())queue()},15000);
+  if(window.FC_CAL){if(typeof FC_CAL.onUpdate==='function')FC_CAL.onUpdate(function(){invalidateExam();queue()});else if(FC_CAL.ready)FC_CAL.ready.then(function(){invalidateExam();queue()}).catch(function(){})}
+  window.addEventListener('fc-schedule-updated',invalidateExam);
+  window.addEventListener('online',function(){invalidateExam();queue()});
+  // Background tabs do not need clock updates or full notebook calculations.
+  setInterval(function(){if(document.hidden)return;tick();if(allowed())queue()},15000);
   queue();
 })();
