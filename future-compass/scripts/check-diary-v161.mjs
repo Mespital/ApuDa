@@ -124,3 +124,26 @@ const failure={...device,setItem:(k,v)=>{if(k==='fav')throw Error('quota');disk.
 assert.ok(rejects(()=>backup.apply(failure,previous,merged),'storage'));assert.equal(disk.get('ink'),previous.rawInk);assert.equal(disk.get('fav'),previous.rawFavorites);
 assert.match(backupSrc,/pin-locked/);assert.doesNotMatch(backupSrc,/\bfetch\s*\(/);assert.match(tablet,/data-diary-backup-open/);
 console.log('PASS: V167 local diary backup validation, non-destructive merge, conflict handling, stale preview and rollback');
+
+const todaySrc=src('today-focus.js');
+const reviewRows=new Function(part(todaySrc,'  function reviewRows(','  function model(')+';return reviewRows;')();
+const todayRows=reviewRows(pp,backlog,'2026-12-12','2026-12-12',queue);
+assert.deepEqual(todayRows.map(x=>[x.id,x.reviewDue]),dq.map(x=>[x.r.id,x.date]));
+assert.deepEqual(reviewRows(pp,backlog,'2026-12-13','2026-12-12',queue).map(x=>x.id),['e']);
+assert.equal(reviewRows(pp,backlog,'2026-12-12','2026-12-12',queue)[0].reviewDue,'2026-11-01');
+assert.match(todaySrc,/esc\(m\.due\[0\]\.reviewDue\)/);
+const inkConflict=new Function(part(ink,' function pageStamp(',' function getPage(')+';return {pageStamp,pageChanged};')();
+const inkPageKey='2026-12-13|수학',inkBefore={[inkPageKey]:{title:'original',strokes:[]}};
+const stamp=inkConflict.pageStamp(inkBefore,inkPageKey);
+assert.equal(inkConflict.pageChanged(inkBefore,inkPageKey,stamp),false);
+assert.equal(inkConflict.pageChanged({...inkBefore,other:{title:'other'}},inkPageKey,stamp),false);
+assert.equal(inkConflict.pageChanged({[inkPageKey]:{title:'changed'}},inkPageKey,stamp),true);
+assert.equal(inkConflict.pageChanged({},inkPageKey,stamp),true);
+assert.equal(inkConflict.pageChanged(inkBefore,inkPageKey,null),true);
+assert.match(ink,/pageChanged\(all,k,pageBaseline\)/);
+assert.match(ink,/pageChanged\(all,key\(doc.date,doc.subject\),pageBaseline\)/);
+assert.match(tablet,/launch&&\(!panel\|\|panel.hidden\)/);
+assert.match(tablet,/오늘까지 복습/);
+assert.match(backupSrc,/typeof dlg.showModal==='function'/);
+assert.match(backupSrc,/restoreFocus===true&&allowed\(\)/);
+console.log('PASS: V168 review consistency, ink conflict protection, chat reentry and backup dialog accessibility');
