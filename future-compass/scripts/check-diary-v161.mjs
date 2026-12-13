@@ -204,3 +204,18 @@ assert.equal(dailyBuilder('2026-12-13',[],{},[],[],[],0).over,false);
 assert.match(study,/dailyPlan: dailyPlan/);assert.match(tablet,/SHIRO_STUDY\.dailyPlan\(\)/);
 assert.match(tablet,/소요 시간 미등록 제출 일정/);
 console.log('PASS: V171 shared daily plan priorities, workload estimates, exclusions, deduplication and non-mutating inputs');
+
+const conceptsBuilder=new Function('addD',part(study,'  function conceptEvidence(','  function conceptInsights(')+';return conceptEvidence;')(plus);
+const cr=[{id:'a',subject:'수학',title:'함수'},{id:'a',subject:'수학',title:'중복'},{id:'b',subject:'영어',title:'문법'},{id:'c',subject:'한국사',title:'고려'},{id:'d',subject:'수학',title:'완료',done:true},{id:'e',subject:'수학',title:'방정식'},{id:'f',title:'미지정'}];
+const cp={recall:{a:[{d:'2026-12-11',r:'meh'},{d:'2026-12-12',r:'bad'}],b:[{d:'2026-12-10',r:'bad'},{d:'2026-12-13',r:'good'}],c:[{d:'2026-11-13',r:'bad'}],d:[{d:'2026-12-13',r:'bad'}],e:[{d:'2026-12-13',r:'meh'},{d:'2026-12-14',r:'bad'},{d:'2026-11-31',r:'bad'},{d:'2026-12-13',r:'invalid'}]}};
+const cBefore=JSON.stringify([cr,cp]),ce=conceptsBuilder('2026-12-13',cr,cp);
+assert.equal(ce.from,'2026-11-14');assert.equal(ce.checks,5);assert.equal(ce.unrated,2);assert.equal(ce.improved,1);
+assert.deepEqual(ce.items.map(x=>x.id),['a','e']);assert.equal(ce.items[0].difficult,2);assert.equal(ce.items[1].rating,'meh');
+assert.equal(ce.subjects.find(x=>x.subject==='수학').needs,2);
+assert.equal(ce.subjects.find(x=>x.subject==='한국사').unrated,1);
+assert.equal(ce.subjects.find(x=>x.subject==='영어').improved,1);
+assert.equal(JSON.stringify([cr,cp]),cBefore);
+assert.equal(conceptsBuilder('2026-12-13',[],{}).items.length,0);
+assert.equal(conceptsBuilder('2026-12-13',[{id:'cap'}],{recall:{cap:Array.from({length:20},()=>({d:'2026-12-13',r:'bad'}))}}).checks,12);
+assert.match(study,/conceptInsights: conceptInsights/);assert.match(tablet,/SHIRO_STUDY\.conceptInsights\(\)/);assert.match(tablet,/평가가 없으면 취약으로 분류하지 않아/);
+console.log('PASS: V172 concept evidence window, rating history, exclusions, grouping and non-mutating inputs');
