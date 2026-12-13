@@ -516,3 +516,19 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app .desk-concepts .desk-growth-table th:first-child{text-align:left;width:40%}
  html.tb.tb-desk body.app .desk-concepts .desk-review-row button{min-height:44px}
 }
+
+/* V173 — note-bound retrieval practice. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-quiz{min-width:0;border:1px solid var(--desk-line);border-radius:8px;padding:18px;margin:18px 0;scroll-margin-top:110px}
+ html.tb.tb-desk body.app .desk-concepts .desk-review-row{flex-wrap:wrap}
+ html.tb.tb-desk body.app .desk-concepts .desk-review-row>div{flex:1 1 180px}
+}
+.rc-quiz{display:grid;gap:10px;margin:14px 0}
+.rc-quiz-card{padding:12px;border:1px solid var(--u-line);border-radius:9px;overflow-wrap:anywhere;background:var(--u-surface);color:var(--ink)}
+.rc-quiz-card p{line-height:1.6}
+.rc-quiz-card label{display:grid;gap:5px}
+.rc-quiz-card input{box-sizing:border-box;width:100%;min-height:44px;padding:8px;font-size:16px;border:1px solid var(--u-line);border-radius:6px;background:var(--u-soft);color:var(--ink)}
+.rc-quiz-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rc-quiz-actions button{min-height:44px;padding:8px 12px;border:1px solid var(--u-line);border-radius:6px;background:var(--u-soft);color:var(--ink)}
+.rc-quiz-card [hidden]{display:none!important}
+.rc-quiz-card [data-rc-quiz-result]{border-left:3px solid var(--accent);padding:8px;background:var(--u-soft)}
