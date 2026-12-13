@@ -463,3 +463,7 @@ const lists=new Function(part(src('sw.js'),'const ASSETS=','async function warmA
 const html=src('study.html'),required=[...html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/g)].map(m=>m[1]).filter(x=>!/^https?:/.test(x));for(const p of required)assert.ok(lists.core.includes(p),p);assert.ok(lists.core.includes('vendor/pdfjs/pdf.worker.min.js'));
 console.log('PASS: V190 isolated ink write keys, close flush, cancellation, storage failure and complete offline study dependencies');
 }
+
+{
+const files=new Function(part(src('textbook.js'),'  async function fileRecord(','  function putFile(')+';return {fileRecord,fileBlob};')();const original=new Blob(['test'],{type:'image/png'}),record=await files.fileRecord(original);assert.equal(record.version,1);assert.equal(record.bytes.byteLength,4);assert.equal(await files.fileBlob(record).text(),'test');assert.equal(files.fileBlob(original),original);assert.ok(rejects(()=>files.fileBlob(null)));console.log('PASS: V190 legacy Blob and byte-record compatibility');
+}
