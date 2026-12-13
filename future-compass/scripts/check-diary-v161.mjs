@@ -426,7 +426,7 @@ console.log('PASS: V186 local attempt validation, idempotency, capacity, exact c
 
 {
 const source=src('shiro-study.js'),model=new Function(part(source,'  function personalCoachModel(','  function personalCoachInsights(')+';return personalCoachModel;')();
-const summary=new Function(part(tablet,'  function practiceAnalysis(',"  if(typeof window!=='undefined')window.FC_PRACTICE_COACH=")+';return practiceCoachSummary;')();
+const summary=new Function(part(tablet,'  function repeatedPracticeNeeds(',"  if(typeof window!=='undefined')window.FC_PRACTICE_COACH=")+';return practiceCoachSummary;')();
 const day='2026-12-13',at=Date.parse(day+'T12:00:00+09:00'),q={question:'private question',expected:'private expected',answer:'private answer',auto:true,status:'incorrect'},x={subject:'수학',id:'a',at,scope:'',range:null,rows:[q],counts:{correct:0,incorrect:1,manual:0,blank:0}},older={...x,id:'b',at:at-40*86400000},future={...x,id:'c',at:at+86400000};
 const p=summary([x,older,future],day);assert.equal(p.length,1);assert.equal(p[0].count,1);assert.equal(p[0].rate,0);assert.equal(p[0].incorrect,1);assert.doesNotMatch(JSON.stringify(p),/private/);assert.equal(summary([older,future],day).length,0);
 const snap={day,current:{minutes:25,activeDays:1,pending:[{}]},daily:{free:40,rows:[{key:'task:a',rank:0,title:'마감',reason:'오늘 마감'},{key:'review:r',rank:3,title:'복습',reason:'오늘 복습',min:10}]},sprint:{rows:[{id:'exam:e',dday:2,title:'시험'}]},concepts:{items:[{id:'r',subject:'수학',title:'함수',rating:'bad'}]}},before=JSON.stringify([snap,p]),v=model(snap,{available:true,subjects:p});
@@ -755,4 +755,20 @@ const n=(track,q,a)=>({subject:'수학',sum:(track?'학습 구분: '+track+'\n':
 const notes=[n('내신','문제1','답1'),n('수능','문제1','답1'),n('공통','문제2','답2'),n('','문제3','답3'),n('수능','문제4','답4'),n('내신','문제4','다른 답')],before=JSON.stringify(notes),v=bank('수학',notes,[]);
 assert.equal(v.conflicts,1);assert.deepEqual(v.stages.application[0].tracks,['school','suneung']);assert.equal(filter(v.stages.application,'school').length,2);assert.equal(filter(v.stages.application,'suneung').length,2);assert.equal(filter(v.stages.application,'both').length,1);assert.equal(filter(v.stages.application,'unclassified').length,1);assert.equal(filter(v.stages.application,'all').length,3);assert.equal(JSON.stringify(notes),before);assert.match(tablet,/data-desk-bank-track/);assert.match(tablet,/반복 재확인 문항/);
 console.log('PASS: V225 repeated unresolved practice evidence and V226 explicit school/CSAT bank classification');
+}
+
+
+{
+const b=src('diary-backup.js'),fn=new Function(part(b,'function checkedWrites(','function applyV2(')+';return checkedWrites;')();
+const m=new Map([['a','original']]),disk={getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+fn(disk,[['a','new','original'],['b','added',null]]);assert.equal(m.get('a'),'new');assert.equal(m.get('b'),'added');
+assert.ok(rejects(()=>fn(disk,[['a','other','original']]),'changed'));assert.equal(m.get('a'),'new');
+const fail={...disk,setItem(k,v){if(k==='c')throw Error('quota');m.set(k,v)}};
+assert.ok(rejects(()=>fn(fail,[['a','temp','new'],['c','value',null]]),'storage'));assert.equal(m.get('a'),'new');assert.equal(m.has('c'),false);
+const concurrent={...disk,setItem(k,v){if(k==='c'){m.set('a','external');throw Error('quota')}m.set(k,v)}};
+assert.ok(rejects(()=>fn(concurrent,[['a','temp','new'],['c','value',null]]),'rollback'));assert.equal(m.get('a'),'external');
+m.set('a','new');const silent={...disk,setItem(k,v){if(k==='c')throw Error('quota');if(k==='a'&&v==='new')return;m.set(k,v)}};
+assert.ok(rejects(()=>fn(silent,[['a','temp','new'],['c','value',null]]),'rollback'));assert.equal(m.get('a'),'temp');
+assert.match(tablet,/desk-bank-stages desk-bank-tracks/);assert.match(src('tablet.css'),/desk-bank-stages\.desk-bank-tracks/);assert.match(src('tablet.css'),/prefers-reduced-motion:reduce/);
+console.log('PASS: V227 wrapping iPad controls and V228 checked restore, rollback verification and concurrent-write preservation');
 }

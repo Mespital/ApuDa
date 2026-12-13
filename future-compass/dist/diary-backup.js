@@ -41,13 +41,30 @@ function attemptMerge(before,imported,validate){
 function practiceValidator(x){return window.FC_PRACTICE_BACKUP&&FC_PRACTICE_BACKUP.validate?FC_PRACTICE_BACKUP.validate(x):null}
 function currentV2(){var v=current();v.attemptSnapshot=attemptSnapshot(localStorage,practiceValidator);return v}
 function mergeV2(before,imported,validate){var v=merge(before,imported);v.practice=attemptMerge(before.attemptSnapshot,imported.attempts||[],validate);return v}
+// V228: shared checked write/rollback; never overwrite a concurrent external change.
+function checkedWrites(storage,writes){
+ var completed=[];
+ try{writes.forEach(function(x){
+   if(storage.getItem(x[0])!==x[2])throw Error('changed');
+   storage.setItem(x[0],x[1]);completed.push(x);
+   if(storage.getItem(x[0])!==x[1])throw Error('storage');
+ })}
+ catch(e){
+   var failed=false;
+   completed.reverse().forEach(function(x){try{
+     if(storage.getItem(x[0])!==x[1]){failed=true;return}
+     if(x[2]===null)storage.removeItem(x[0]);else storage.setItem(x[0],x[2]);
+     if(storage.getItem(x[0])!==x[2])failed=true;
+   }catch(err){failed=true}});
+   if(failed)throw Error('rollback');
+   throw Error(e.message==='changed'?'changed':'storage');
+ }
+}
 function applyV2(storage,before,result,validate){
  if(storage.getItem(INK)!==before.rawInk||storage.getItem(FAV)!==before.rawFavorites||attemptStamp(attemptSnapshot(storage,validate).raw)!==attemptStamp(before.attemptSnapshot.raw))throw Error('changed');
  var writes=[];if(result.added)writes.push([INK,JSON.stringify(result.ink),before.rawInk]);if(result.newFavorites)writes.push([FAV,JSON.stringify(result.favorites),before.rawFavorites]);
  result.practice.added.forEach(function(x){writes.push(['fc-practice-attempt-v1:'+x.id,JSON.stringify(x),null])});
- var completed=[];
- try{writes.forEach(function(x){if(storage.getItem(x[0])!==x[2])throw Error('changed');storage.setItem(x[0],x[1]);completed.push(x);if(storage.getItem(x[0])!==x[1])throw Error('storage')})}
- catch(e){var failed=false;completed.reverse().forEach(function(x){try{if(storage.getItem(x[0])!==x[1]){failed=true;return}if(x[2]===null)storage.removeItem(x[0]);else storage.setItem(x[0],x[2])}catch(err){failed=true}});if(failed)throw Error('rollback');throw Error(e.message==='changed'?'changed':'storage')}
+ checkedWrites(storage,writes);
 }
 function current(){var a=localStorage.getItem(INK),b=localStorage.getItem(FAV);return {rawInk:a,rawFavorites:b,ink:validateInk(a===null?{}:JSON.parse(a)),favorites:validateFavorites(b===null?[]:JSON.parse(b))}}
 function samePage(a,b){return a.date===b.date&&a.subject===b.subject&&a.title===b.title&&JSON.stringify(a.strokes)===JSON.stringify(b.strokes)}
@@ -62,9 +79,7 @@ function merge(before,imported){
 function apply(storage,before,result){
  if(storage.getItem(INK)!==before.rawInk||storage.getItem(FAV)!==before.rawFavorites)throw Error('changed');
  var writes=[];if(result.added)writes.push([INK,JSON.stringify(result.ink),before.rawInk]);if(result.newFavorites)writes.push([FAV,JSON.stringify(result.favorites),before.rawFavorites]);
- var completed=[];
- try{writes.forEach(function(x){storage.setItem(x[0],x[1]);completed.push(x)})}
- catch(e){var failed=false;completed.reverse().forEach(function(x){try{if(x[2]===null)storage.removeItem(x[0]);else storage.setItem(x[0],x[2])}catch(err){failed=true}});if(failed)throw Error('rollback');throw Error('storage')}
+ checkedWrites(storage,writes);
 }
 // V194: read-only integrity report, never modifies or reveals records.
 function localHealth(storage,validate){
