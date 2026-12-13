@@ -4,10 +4,10 @@ on:
   push:
     # Isolated tests only; no deployment step.
     branches: [main, 'study/batch-v191-v196']
-    paths: ['.github/workflows/future-compass-browser-check.yml', 'future-compass/dist/tablet.js', 'future-compass/dist/textbook.js', 'future-compass/dist/sw.js', 'future-compass/dist/planner.js', 'future-compass/scripts/check-diary-v161.mjs', 'future-compass/dist/tablet.css', 'future-compass/dist/shiro-study.js', 'future-compass/dist/shiro-help.js', 'future-compass/dist/today-focus.js', 'future-compass/dist/diary-ink.js', 'future-compass/dist/diary-backup.js', 'future-compass/dist/review-recall.js', 'future-compass/dist/study.html']
+    paths: ['.github/workflows/future-compass-browser-check.yml', 'future-compass/dist/tablet.js', 'future-compass/dist/textbook.js', 'future-compass/dist/sw.js', 'future-compass/dist/planner.js', 'future-compass/scripts/check-diary-v161.mjs', 'future-compass/dist/tablet.css', 'future-compass/dist/shiro-study.js', 'future-compass/dist/shiro-help.js', 'future-compass/dist/today-focus.js', 'future-compass/dist/diary-ink.js', 'future-compass/dist/diary-backup.js', 'future-compass/dist/review-recall.js', 'future-compass/dist/study.html', 'future-compass/dist/grades.js']
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/future-compass-browser-check.yml', 'future-compass/dist/tablet.js', 'future-compass/dist/textbook.js', 'future-compass/dist/sw.js', 'future-compass/dist/planner.js', 'future-compass/scripts/check-diary-v161.mjs', 'future-compass/dist/tablet.css', 'future-compass/dist/shiro-study.js', 'future-compass/dist/shiro-help.js', 'future-compass/dist/today-focus.js', 'future-compass/dist/diary-ink.js', 'future-compass/dist/diary-backup.js', 'future-compass/dist/review-recall.js', 'future-compass/dist/study.html']
+    paths: ['.github/workflows/future-compass-browser-check.yml', 'future-compass/dist/tablet.js', 'future-compass/dist/textbook.js', 'future-compass/dist/sw.js', 'future-compass/dist/planner.js', 'future-compass/scripts/check-diary-v161.mjs', 'future-compass/dist/tablet.css', 'future-compass/dist/shiro-study.js', 'future-compass/dist/shiro-help.js', 'future-compass/dist/today-focus.js', 'future-compass/dist/diary-ink.js', 'future-compass/dist/diary-backup.js', 'future-compass/dist/review-recall.js', 'future-compass/dist/study.html', 'future-compass/dist/grades.js']
 permissions:
   contents: read
 jobs:

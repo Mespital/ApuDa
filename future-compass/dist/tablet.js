@@ -966,7 +966,8 @@
       journal.innerHTML='<div class="desk-section-label">DAILY REFLECTION <span>하루를 돌아보기</span></div>'+FC_PLANNER.dailyReflection();
       if(journal.querySelector('.pl-close')){
         var form=journal.querySelector('form[data-pl-close]');
-        if(form&&reflectionDraft&&reflectionDraft.day===day)['good','change','a1'].forEach(function(k){if(form.elements[k])form.elements[k].value=reflectionDraft[k]||''});
+        if(form&&reflectionDraft&&reflectionDraft.day===day)restoreReflectionDraft(form,reflectionDraft);
+        if(form){var hint=document.createElement('p');hint.className='desk-muted';hint.textContent='작성 중인 내용은 현재 화면 세션에서만 유지돼. 저장 버튼을 눌러 기록을 남겨 줘.';form.append(hint);}
         content.append(journal);
       }
     }
@@ -1021,9 +1022,17 @@
   });
   document.addEventListener('change',function(ev){if(!allowed())return;if(ev.target.matches('[data-desk-subject-home-select]')){bankMemory=null;subjectWorkspace=ev.target.value;questionStage='concept';sync();var field=document.querySelector('[data-desk-subject-home-select]');if(field)field.focus({preventScroll:true});return}if(ev.target.matches('[data-desk-subject]')){subjectFilter=ev.target.value;noteLimit=12;sync()}});
   document.addEventListener('input',function(ev){if(allowed()&&ev.target.matches('[data-desk-note-query]')){noteQuery=ev.target.value;noteLimit=12;clearTimeout(searchTimer);searchTimer=setTimeout(function(){if(allowed())sync()},250)}});
+  function restoreReflectionDraft(form,draft){
+    ['good','change','a1'].forEach(function(k){if(form.elements[k])form.elements[k].value=typeof draft[k]==='string'?draft[k]:''});
+    ['good','a1'].forEach(function(k){Array.from(form.querySelectorAll('[data-pl-'+k+']')).forEach(function(b){var selected=!!form.elements[k]&&form.elements[k].value===b.getAttribute('data-pl-'+k);b.classList.toggle('on',selected);b.setAttribute('aria-pressed',String(selected))})});
+  }
   function captureDraft(){
     var form=document.querySelector('.desk-journal form[data-pl-close]');
-    if(form&&allowed())reflectionDraft={day:iso(new Date()),good:form.elements.good.value,change:form.elements.change.value,a1:form.elements.a1.value};
+    if(form&&allowed()){
+      var d=form.closest('.desk-journal').dataset.day;
+      if(d!==iso(new Date()))return;
+      reflectionDraft={day:d,good:form.elements.good.value,change:form.elements.change.value,a1:form.elements.a1.value};
+    }
   }
   document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal form'))captureDraft()});
   document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.desk-journal [data-pl-good],.desk-journal [data-pl-a1]'))captureDraft()});
@@ -1039,7 +1048,7 @@
   ['resize','hashchange','pin-unlocked','pin-who','fc-schedule-updated','fc-diary-backup-restored','fc-books-index','fc-ink-index'].forEach(function(n){window.addEventListener(n,queue)});
   if(window.MutationObserver)new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',function(){if(document.hidden)stopWake();else {queue();grab()}});
-  window.addEventListener('pagehide',function(){bankMemory=null;requested=false;stopWake()});
+  window.addEventListener('pagehide',function(){bankMemory=null;reflectionDraft=null;requested=false;stopWake()});
   if(window.FC_CAL){if(typeof FC_CAL.onUpdate==='function')FC_CAL.onUpdate(function(){invalidateExam();queue()});else if(FC_CAL.ready)FC_CAL.ready.then(function(){invalidateExam();queue()}).catch(function(){})}
   window.addEventListener('fc-schedule-updated',invalidateExam);
   window.addEventListener('online',function(){invalidateExam();queue()});

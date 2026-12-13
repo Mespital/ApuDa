@@ -45,11 +45,28 @@
     else { out.kind = 'both'; out.need = (target - perfC) / (r.exam / 100); out.max = perfC + r.exam; }
     return out;
   }
+  // V205: distinguish actual recorded contribution from assumptions and raw-score changes.
+  function gradeEvidence(s,g,c) {
+    var tasks=s.tasks||[],P=g.p[s.subject]||{},r=s.ratio,valid=function(v,max){var n=num(v);return n!==null&&n>=0&&n<=max?n:null};
+    var total=tasks.reduce(function(a,t){return a+(t.pct||0)},0),scale=total&&r.perf?r.perf/total:1,actual=0,weight=0;
+    tasks.forEach(function(t,i){var mx=maxPts(t),w=(t.pct||0)*scale,v=valid(P[i],mx);if(mx>0&&v!==null){actual+=v/mx*w;weight+=w}});
+    var mid=c.midW>0?valid(c.mid,100):null,fin=c.finW>0?valid(c.fin,100):null;
+    if(mid!==null){actual+=mid*c.midW/100;weight+=c.midW}
+    if(fin!==null){actual+=fin*c.finW/100;weight+=c.finW}
+    var complete=Math.abs(weight-100)<0.000001,target=valid(g.t[s.subject],100);
+    return {actual:r1(actual),weight:r1(weight),complete:complete,target:target,gap:complete&&target!==null?r1(actual-target):null,change:mid!==null&&fin!==null?r1(fin-mid):null};
+  }
+  function evidenceMarkup(v){
+    var signed=function(x){return (x>0?'+':'')+x};
+    return '<p class="gd-split">실제 입력 반영 점수 <b>'+v.actual+'점</b> / 확인된 반영 비율 '+v.weight+'%'+(v.complete?' · 전체 입력 완료':' · 미입력 분량은 실제 점수에 포함하지 않음')+'</p>'+
+      (v.change===null?'':'<p class="gd-split">중간 → 기말 원점수 변화 '+signed(v.change)+'점 · 석차 또는 실력 변화와 동일하지 않아.</p>')+
+      (v.target===null?'':'<p class="gd-split">직접 설정한 목표 '+v.target+'점'+(v.gap===null?' · 전체 점수 입력 후 비교':' · 목표 대비 '+signed(v.gap)+'점')+'</p>');
+  }
   function needLine(c) {
     if (c.kind === 'perf') return '<p class="gd-res">수행평가만으로 성적이 나와. 지금 예상 <b>' + r1(c.total) + '점</b></p>';
-    if (c.kind === 'done') return '<p class="gd-res">학기 점수 <b>' + r1(c.total) + '점</b></p>';
+    if (c.kind === 'done') return '<p class="gd-res">가정 포함 계산값 <b>' + r1(c.total) + '점</b></p>';
     var who = c.kind === 'fin' ? '기말고사' : '중간·기말 평균', n = Math.ceil(c.need * 10) / 10;
-    if (c.need <= 0) return '<p class="gd-res ok">이미 목표 ' + c.target + '점을 넘었어. ' + who + '은 실수만 줄이면 돼 👍</p>';
+    if (c.need <= 0) return '<p class="gd-res ok">현재 가정 기준으로 목표 ' + c.target + '점에 도달할 수 있어. 실제 점수와 남은 평가를 확인해 줘.</p>';
     if (c.need > 100) return '<p class="gd-res hard">' + who + ' 100점이어도 최대 <b>' + r1(c.max) + '점</b>이야. 목표를 ' + Math.floor(c.max) + '점 이하로 잡거나, 남은 수행평가를 최대한 챙기자.</p>';
     return '<p class="gd-res">' + c.target + '점 받으려면 ' + who + ' <b>' + n + '점</b> 필요해' + (n >= 95 ? ' — 빡빡해, 수행평가부터 챙기자' : n <= 70 ? ' — 여유 있어' : '') + '</p>';
   }
@@ -63,13 +80,14 @@
       if (c.midW) body += '<label class="gd-in"><span>중간고사 원점수</span><span class="gd-of"><input type="number" inputmode="decimal" min="0" max="100" step="0.5" data-gd="m" data-s="' + id + '" value="' + (c.mid != null ? c.mid : '') + '" placeholder="아직"' + dis + '>/100</span></label>';
       body += '<label class="gd-in"><span>기말고사 원점수 <small>시험 끝나면</small></span><span class="gd-of"><input type="number" inputmode="decimal" min="0" max="100" step="0.5" data-gd="f" data-s="' + id + '" value="' + (c.fin != null ? c.fin : '') + '" placeholder="아직"' + dis + '>/100</span></label>';
     }
-    body += needLine(c) + '<p class="gd-scale">📏 ' + e(scale(s).line) + '</p><p class="gd-split">수행 반영 ' + r1(c.perfC) + ' / ' + (r.perf || 0) + (c.done < c.n ? ' <small>(안 한 수행 ' + Math.round(g.a * 100) + '% 가정 포함)</small>' : '') + (c.mid != null && c.midW ? ' · 중간 반영 ' + r1(c.mid * c.midW / 100) + ' / ' + c.midW : '') + '</p></div>';
+    body += needLine(c) + evidenceMarkup(gradeEvidence(s,g,c)) + '<p class="gd-scale">📏 ' + e(scale(s).line) + '</p><p class="gd-split">수행 반영 ' + r1(c.perfC) + ' / ' + (r.perf || 0) + (c.done < c.n ? ' <small>(안 한 수행 ' + Math.round(g.a * 100) + '% 가정 포함)</small>' : '') + (c.mid != null && c.midW ? ' · 중간 반영 ' + r1(c.mid * c.midW / 100) + ' / ' + c.midW : '') + '</p></div>';
     return '<details class="gd-s"' + (open[s.subject] ? ' open' : '') + ' data-gd-open="' + id + '">' + head + body + '</details>';
   }
   function shared() { var P = window.FC_PLANNER ? FC_PLANNER.get() : {}; return !!(P.share && P.share.grades); }
   function hidden() { return isParent() && !shared(); }   // 성적은 승준이가 공개를 켠 경우에만 엄마 화면에 (감수 ⑦-1)
   function view() {
     var L = subs(), g = G(), ro = isParent(), fe = finalExam();
+    if (document.documentElement.classList.contains('pin-locked')) return '<section class="card"><p>잠금을 해제한 뒤 내신 기록을 확인해 줘.</p></section>';
     if (hidden()) return '<div class="gd-wrap"><section class="gd-head"><h1>🎯 내신 목표 계산기</h1></section><section class="card"><p class="pl-big">성적·내신 목표는 승준이가 공개한 경우에만 보여요.</p><p class="muted">승준이가 ⚙️ 설정 → 플래너 → 엄마에게 보이기에서 고를 수 있어요. 점수 대신 "요즘 어떤 과목이 제일 신경 쓰여?"처럼 물어봐 주세요.</p></section></div>';
     if (!L) return '<section class="card"><p class="muted">평가계획을 불러오는 중이야…</p></section>';
     var ex = L.filter(function (s) { return s.ratio.exam; }), pf = L.filter(function (s) { return !s.ratio.exam; });
@@ -105,6 +123,7 @@
   document.addEventListener('change', function (ev) {
     var t = ev.target; if (tab !== 'grades' || isParent() || !t.dataset || !t.dataset.gd) return;
     var g = G(), k = t.dataset.gd, s = t.dataset.s, v = t.value === '' ? null : Number(t.value);
+    if (document.documentElement.classList.contains('pin-locked') || !['a','p','t','m','f'].includes(k)) return;
     if (v != null && (!isFinite(v) || v < 0)) v = null;
     if (k === 'a') g.a = Number(t.value) || 0.9;
     else if (k === 'p') { g.p[s] = g.p[s] || {}; if (v == null) delete g.p[s][t.dataset.i]; else g.p[s][t.dataset.i] = Math.min(v, Number(t.max) || v); }

@@ -602,3 +602,22 @@ assert.equal(calc(0).assigned,0);assert.equal(calc(100).remaining,40);assert.equ
 assert.match(tablet,/과목별 시간 배분/);assert.match(tablet,/분 압축 복습/);
 console.log('PASS: V203 short exam review by registered D-day; V204 bounded priority-based subject allocation');
 }
+
+
+{
+const gd=src('grades.js'),f=new Function(part(gd,'  function num(','  function subs(')+part(gd,'  function calc(','  function needLine(')+';return {calc,gradeEvidence,evidenceMarkup};')();
+const s={subject:'한국사',ratio:{perf:60,exam:40,mid:20,fin:20},tasks:[{pts:'100',pct:30},{pts:'100',pct:30}]};
+const g={p:{한국사:{0:100}},t:{한국사:80},m:{한국사:39},f:{한국사:70},a:.9},raw=JSON.stringify(g),v=f.gradeEvidence(s,g,f.calc(s,g));
+assert.equal(v.actual,51.8);assert.equal(v.weight,70);assert.equal(v.complete,false);assert.equal(v.gap,null);assert.equal(v.change,31);assert.match(f.evidenceMarkup(v),/미입력 분량/);assert.equal(JSON.stringify(g),raw);
+const full={...g,p:{한국사:{0:100,1:100}}},all=f.gradeEvidence(s,full,f.calc(s,full));
+assert.equal(all.actual,81.8);assert.equal(all.complete,true);assert.equal(all.gap,1.8);
+const missing={...full,m:{},f:{한국사:0}},m=f.gradeEvidence(s,missing,f.calc(s,missing));assert.equal(m.change,null);assert.equal(m.weight,80);assert.equal(m.complete,false);
+const bad={...g,p:{한국사:{0:-1}},m:{한국사:101}},b=f.gradeEvidence(s,bad,f.calc(s,bad));assert.equal(b.weight,20);assert.equal(b.actual,14);
+assert.match(gd,/가정 포함 계산값/);assert.match(gd,/pin-locked/);
+const restore=new Function(part(tablet,'  function restoreReflectionDraft(','  function captureDraft(')+';return restoreReflectionDraft;')();
+const button=value=>({on:false,pressed:null,getAttribute:()=>value,classList:{toggle(k,v){this.owner.on=v}},setAttribute(k,v){this.pressed=v}}),a=button('A'),z=button('Z');a.classList.owner=a;z.classList.owner=z;
+const form={elements:{good:{value:'old'},change:{value:'old'},a1:{value:'old'}},querySelectorAll:s=>s.includes('good')?[a,z]:[]};
+restore(form,{good:'A',change:'',a1:'next'});assert.equal(form.elements.good.value,'A');assert.equal(form.elements.change.value,'');assert.equal(form.elements.a1.value,'next');assert.equal(a.on,true);assert.equal(z.on,false);assert.equal(a.pressed,'true');assert.equal(z.pressed,'false');
+assert.match(tablet,/pagehide',function\(\)\{bankMemory=null;reflectionDraft=null/);
+console.log('PASS: V205 recorded grade evidence and raw score change; V206 reflection draft and selected chip restoration');
+}
