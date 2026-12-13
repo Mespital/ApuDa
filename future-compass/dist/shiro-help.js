@@ -25,7 +25,16 @@ const faqs=[
 ];
 // V219: only fixed, non-private question strings may use diary shortcuts.
 function diaryQuestion(q){return ['오늘 뭐부터 해야 해?','시험일정','학원은?','오늘 할 일','복습 추천','최근 7일 공부시간','취약 개념','시험 직전 복습','오답 원인','과목별 성장 분석','주간 학습 전략','개인 맞춤 학습 코치','시험 연습 결과 분석','과목별 학습시간 배분','겨울방학 학습계획','10분 학습 루틴','15분 학습 루틴','25분 학습 루틴','오늘 공부 마무리'].includes(q)}
-function answer(text){if(S&&S.dynamic){try{const dy=S.dynamic(text);if(dy)return Object.assign({dyn:true},dy)}catch{}}if(diaryQuestion(text))return {dyn:true,localOnly:true,text:'공부방 기록을 확인하지 못했어. 잠금 해제 후 해당 메뉴에서 확인해 줘.',links:[]};const n=text.toLowerCase().replace(/\s/g,''),list=S?S.faqs:faqs;let best=null,score=0;list.forEach((f,ix)=>{let sc=0;f.keys.forEach(k=>{if(n.includes(k.toLowerCase().replace(/\s/g,'')))sc+=k.length});if(ix===0&&sc)sc=Math.min(sc,1.5);if(sc>score){score=sc;best=f}});if(best)return Object.assign({},best,{weak:score<3});return (S?{weak:true,text:'🐶 그건 아직 준비한 안내에 없어. 아래 버튼을 누르거나 "시간표", "할 일", "기록"처럼 짧게 물어봐. 개선사항 보내기로 남겨줘도 돼!',links:['s_today','s_set']}:0)||{text:'🐶 그 질문은 내가 준비한 사용법 안내에서 찾지 못했어. 아래 메뉴를 골라보거나, 질문·개선사항 보내기로 운영자에게 남겨줘. 원하는 기능은 “직업 비교”, “뉴스”, “저장”처럼 말해줘!',links:['quiz','explore','news']}}
+// V238: fail closed for recognizably personal study-record requests, not general subject questions.
+function privateStudyQuestion(q){
+  if(diaryQuestion(q))return true;
+  const n=String(q||'').normalize('NFKC').replace(/\s/g,'').replace(/[?!~.]/g,'');
+  return /^(?:10|15|25)분(?:학습루틴|공부루틴)(?:추천|알려줘|확인)?$/.test(n)||
+    /^(?:오늘공부마무리|오늘학습마무리|하루학습정리|오늘뭐부터해|시험까지뭐부터해)(?:알려줘|추천|확인)?$/.test(n)||
+    /(?:나의|내가|내|승준이|승준의|공부방에등록된)(?:공부시간|학습시간|집중시간|학습기록|공부기록|시험일정|시험범위|성적|오답|복습기록|과제|시간표)/.test(n)||
+    /^(?:과목별학습시간배분|겨울방학학습계획|개인맞춤학습코치|시험연습결과분석|과목별성장분석|주간학습전략)(?:추천|알려줘|확인)?$/.test(n);
+}
+function answer(text){if(S&&S.dynamic){try{const dy=S.dynamic(text);if(dy)return Object.assign({dyn:true},dy,privateStudyQuestion(text)?{localOnly:true}:{})}catch{}}if(privateStudyQuestion(text))return {dyn:true,localOnly:true,text:'공부방 기록을 확인하지 못했어. 잠금 해제 후 해당 메뉴에서 확인해 줘.',links:[]};const n=text.toLowerCase().replace(/\s/g,''),list=S?S.faqs:faqs;let best=null,score=0;list.forEach((f,ix)=>{let sc=0;f.keys.forEach(k=>{if(n.includes(k.toLowerCase().replace(/\s/g,'')))sc+=k.length});if(ix===0&&sc)sc=Math.min(sc,1.5);if(sc>score){score=sc;best=f}});if(best)return Object.assign({},best,{weak:score<3});return (S?{weak:true,text:'🐶 그건 아직 준비한 안내에 없어. 아래 버튼을 누르거나 "시간표", "할 일", "기록"처럼 짧게 물어봐. 개선사항 보내기로 남겨줘도 돼!',links:['s_today','s_set']}:0)||{text:'🐶 그 질문은 내가 준비한 사용법 안내에서 찾지 못했어. 아래 메뉴를 골라보거나, 질문·개선사항 보내기로 운영자에게 남겨줘. 원하는 기능은 “직업 비교”, “뉴스”, “저장”처럼 말해줘!',links:['quiz','explore','news']}}
 function route(){const match=location.hash.match(/^#shiro-(future|life|career|plan|news|research|install)$/);if(match){if(match[1]==='install'){document.querySelector('[data-install]')?.click();return}const b=document.querySelector('[data-page="'+match[1]+'"]');if(b)b.click()}}
 window.addEventListener('hashchange',route);route();
 const css=document.createElement('link');css.rel='stylesheet';css.href='shiro-help.css';document.head.append(css);
@@ -124,10 +133,10 @@ function ask(text,fromQuick=false){
   beginChat();
   feedback.hidden=true;compose.hidden=false;
   const userBubble=add(text,true);
-  if(/개선사항|건의|오류|버그|이메일|운영자|문의/.test(text)&&!/엄마|아빠|부탁/.test(text)){showFeedback();return}
+  if(!privateStudyQuestion(text)&&/개선사항|건의|오류|버그|이메일|운영자|문의/.test(text)&&!/엄마|아빠|부탁/.test(text)){showFeedback();return}
   const result=answer(text),AI=window.SHIRO_AI;
   const act=fromQuick&&S&&S.actions&&S.actions[text];
-  if(act){add(result.text.split('\n')[0]);setTimeout(()=>{close(false);try{act()}catch(e){}},500);return}
+  if(act&&!result.localOnly){add(result.text.split('\n')[0]);setTimeout(()=>{close(false);try{act()}catch(e){}},500);return}
   if(result.dyn){const bubble=add(result.text,false,result.links||[]);if(result.localOnly){bubble.dataset.localCoach='true';userBubble.dataset.localCoach='true';return}if(AI&&AI.study&&AI.study(text))addStudyActions(bubble,text);return}
   if(/^(안녕|안녕하세요|하이|ㅎㅇ)[!?.~\s]*$/.test(text)){add('안녕! 궁금한 것을 짧게 물어봐. 어려운 문제는 ChatGPT로 이어서 풀 수 있어.');return}
   if(/^(고마워|감사해|감사합니다)[!?.~\s]*$/.test(text)){add('천만에! 더 궁금한 것도 물어봐.');return}

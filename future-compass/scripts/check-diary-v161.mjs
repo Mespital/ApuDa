@@ -349,7 +349,7 @@ console.log('PASS: V179 rolling strategy horizon, priority, reference cap, unkno
 {
 const all=new Function('addD',part(study,'  function summarizeLearning(','  function examSprintInsights(')+';return {dashboardSnapshot,summarizeLearning,conceptEvidence,buildDailyPlan,examSprint,subjectGrowth,weeklyStrategy};')(plus);
 const day='2026-12-13',tasks=[{id:'a',date:day,subject:'수학',title:'함수'}],dates=[{id:'e',date:'2026-12-15',kind:'시험',subject:'수학'}],reviews=[{id:'r',date:day,subject:'수학'}],p={focus:[{date:day,min:25,subject:'수학'}],again:{r:[day]},recall:{r:[{d:day,r:'meh',cause:'confusion'}]}},args=[day,tasks,dates,reviews,p,[],30],before=JSON.stringify(args),v=all.dashboardSnapshot(...args);
-assert.equal(v.day,day);assert.deepEqual(v.current,all.summarizeLearning(p,reviews,day));assert.deepEqual(v.concepts,all.conceptEvidence(day,reviews,p));assert.deepEqual(v.daily,all.buildDailyPlan(day,tasks,p.pri,dates,[],v.current.pending,30));assert.deepEqual(v.sprint,all.examSprint(day,dates,p,[],v.concepts.items,v.current.pending));assert.deepEqual(v.subject,all.subjectGrowth(day,tasks,reviews,p,v.concepts));assert.deepEqual(v.weekly,all.weeklyStrategy(day,tasks,dates,reviews,p,v.concepts,v.sprint,v.current));assert.equal(JSON.stringify(args),before);
+assert.equal(v.day,day);assert.deepEqual(v.current,all.summarizeLearning(p,reviews,day));assert.deepEqual(v.concepts,all.conceptEvidence(day,reviews,p));assert.deepEqual(v.daily,all.buildDailyPlan(day,tasks,p.pri,dates,[],v.current.pending,30,v.concepts.items));assert.deepEqual(v.sprint,all.examSprint(day,dates,p,[],v.concepts.items,v.current.pending));assert.deepEqual(v.subject,all.subjectGrowth(day,tasks,reviews,p,v.concepts));assert.deepEqual(v.weekly,all.weeklyStrategy(day,tasks,dates,reviews,p,v.concepts,v.sprint,v.current));assert.equal(JSON.stringify(args),before);
 assert.equal(all.dashboardSnapshot(day,[],[],[],{},[],null).weekly.reference,null);
 const action=new Function(part(tablet,'  function strategyAction(','  function strategyButton(')+';return strategyAction;')();
 assert.deepEqual(action({type:'deadline',date:day},day),{go:'dates'});assert.deepEqual(action({type:'task',date:'2026-12-15'},day),{go:'week'});assert.deepEqual(action({type:'review',date:'2026-12-15'},day),{go:'review'});assert.deepEqual(action({type:'task',date:day,target:'daily-plan'},day),{jump:'daily-plan'});
@@ -823,4 +823,17 @@ assert.deepEqual(d.rows.map(x=>x.key),['date:d','review:old','review:z','review:
 const exam=new Function('addD',part(study,'  function examSprint(','  function examSprintInsights(')+';return examSprint;')(plus),dates=[{id:'a',kind:'시험',subject:'수학',date:'2026-12-14'}],run=meta=>exam(day,dates,{dmeta:{a:meta}},[],[],[]).rows[0];
 assert.deepEqual(run({p1:10,p2:20,prog:15}).preparation,{total:11,covered:6,percent:55});assert.equal(run({p1:10,p2:20}).preparation.covered,null);assert.equal(run({p1:10,p2:20,prog:21}).preparation.percent,null);assert.equal(run({p1:10,p2:20,prog:9}).preparation.percent,0);assert.equal(run({p1:10,p2:20,prog:20}).preparation.percent,100);assert.equal(run({p1:10.5,p2:20}).preparation,null);assert.match(tablet,/등록 시험 범위 진도/);
 console.log('PASS: V235 evidence-based tie break preserving deadlines and V236 explicit registered exam range progress');
+}
+
+
+{
+const g=new Function('plus','validDay',part(tablet,'  function longitudinalGrowth(','  function longitudinalMarkup(')+';return longitudinalGrowth;')(plus,d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d);
+const day='2026-12-13',at=Date.parse(day+'T01:00:00+09:00'),p={focus:[{date:day,min:30,subject:'수학'},{date:day,min:10,subject:'영어'},{date:'2026-12-12',min:20,subject:'수학'}],recall:{r:[{d:day,r:'good'},{d:'2026-12-12',r:'bad'},...Array.from({length:13},()=>({d:'2026-12-14',r:'bad'}))]}},attempts=[{id:'a',at,subject:'수학'},{id:'a',at,subject:'수학'},{id:'b',at,subject:'수학'}],before=JSON.stringify([p,attempts]),v=g(day,7,p,[],[{id:'r',subject:'수학'}],attempts,true);
+assert.equal(v.current.meanActive,30);assert.equal(v.rows.find(x=>x.subject==='수학').current.meanActive,25);assert.equal(v.current.ratings,2);assert.equal(v.current.recovered,1);assert.equal(v.current.attempts,2);assert.equal(g(day,7,{},[],[],[],false).current.meanActive,null);assert.equal(JSON.stringify([p,attempts]),before);
+const h=src('shiro-help.js'),f=new Function('S','faqs',part(h,'function diaryQuestion(','function route(')+';return {privateStudyQuestion,answer};')(null,[]);
+for(const q of ['내 성적을 알려줘','내 학습 기록 확인','15분 공부 루틴 추천','오늘 공부 마무리','과목별 학습시간 배분 알려줘']){assert.equal(f.privateStudyQuestion(q),true);assert.equal(f.answer(q).localOnly,true)}
+for(const q of ['함수의 뜻','수능 수학 개념 설명','한국사 사건 순서'])assert.equal(f.privateStudyQuestion(q),false);
+const x=new Function('S','faqs',part(h,'function diaryQuestion(','function route(')+';return answer;')({dynamic:()=>({text:'local result',links:[]})},[]);
+assert.equal(x('내 시간표').localOnly,true);assert.match(h,/act&&!result.localOnly/);assert.match(tablet,/기록 있는 날 평균/);
+console.log('PASS: V237 active-day averages and chronological recall evidence; V238 personal study query fail-closed handling');
 }
