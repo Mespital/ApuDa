@@ -294,8 +294,8 @@
     }
     var periodOptions=[['최근7일','최근 7일'],['이번주','이번 주'],['이번달','이번 달'],['지난달','지난달']];
     var periodName=period?period.label:'최근 7일',range=insights?Math.round((Date.parse(insights.end)-Date.parse(insights.start))/86400000)+1:7;
-    var daily=insights&&Array.isArray(insights.daily)?insights.daily:[],peak=Math.max(1,...daily.map(function(x){return x.min}));
-    var graph=daily.length?'<div class="desk-trend" role="group" aria-label="날짜별 등록 집중 시간">'+daily.map(function(x){return '<div class="desk-trend-day" title="'+esc(x.date+' '+x.min+'분')+'" aria-label="'+esc(x.date+' '+x.min+'분')+'"><span class="desk-trend-bar"><i style="height:'+Math.round(x.min/peak*100)+'%"></i></span><small>'+Number(x.date.slice(8))+'</small></div>'}).join('')+'</div>':'';
+    var dailyTrend=insights&&Array.isArray(insights.daily)?insights.daily:[],peak=Math.max(1,...dailyTrend.map(function(x){return x.min}));
+    var graph=dailyTrend.length?'<div class="desk-trend" role="group" aria-label="날짜별 등록 집중 시간">'+dailyTrend.map(function(x){return '<div class="desk-trend-day" title="'+esc(x.date+' '+x.min+'분')+'" aria-label="'+esc(x.date+' '+x.min+'분')+'"><span class="desk-trend-bar"><i style="height:'+Math.round(x.min/peak*100)+'%"></i></span><small>'+Number(x.date.slice(8))+'</small></div>'}).join('')+'</div>':'';
     var learning=insights?'<section class="desk-learning"><div class="desk-notebook-head"><h2>'+esc(periodName)+' 학습 기록</h2><button type="button" data-desk-go="stats">전체 기록</button></div><div class="desk-periods" aria-label="학습 기록 기간">'+periodOptions.map(function(x){return '<button type="button" data-desk-period="'+x[0]+'" aria-pressed="'+(studyPeriod===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><p class="desk-muted">'+esc(insights.start)+' ~ '+esc(insights.end)+'</p><div class="desk-learning-metrics"><div><small>등록된 집중 시간</small><b>'+Math.floor(insights.minutes/60)+'시간 '+insights.minutes%60+'분</b></div><div><small>공부 시간 기록일</small><b>'+insights.activeDays+' / '+range+'일</b></div><div><small>현재 미완료 복습</small><b>'+(currentInsights?currentInsights.pending.length:0)+'개</b></div></div>'+
       graph+(insights.subjects.length?'<ul class="desk-note-list">'+insights.subjects.slice(0,6).map(function(x){return '<li>'+esc(x.subject)+' <small>'+x.min+'분</small><progress max="'+Math.max(1,insights.minutes)+'" value="'+x.min+'" aria-label="'+esc(x.subject)+' 집중 시간 비중"></progress></li>'}).join('')+'</ul>':'<p class="desk-muted">등록된 집중 시간 없음</p>')+
       '<p class="desk-muted">타이머·직접 입력 기록만 집계. 실제 전체 공부 시간이나 성적을 추정하지 않아.</p><div class="desk-ask-list"><button type="button" data-desk-ask="복습 추천">복습 추천 받기</button><button type="button" data-desk-ask="최근 7일 공부시간">흰둥이 7일 분석</button></div></section>':'';
@@ -322,7 +322,7 @@
         '<p class="desk-muted">지난달 같은 기간 자기평가 '+pt+'회 (잘 앎 '+pc.ratings.good+' · 헷갈림 '+pc.ratings.meh+' · 모름 '+pc.ratings.bad+'). 복습 기록은 항목별 최근 12회만 보존되며, 할 일·목표는 현재 저장 상태야. 기록량 변화는 성적이나 실력의 변화가 아니야.</p></section>';
     }
     var dailyPanel='';
-    if(daily){
+    if(daily&&Array.isArray(daily.rows)&&Array.isArray(daily.first)){
       dailyPanel='<section class="desk-daily-plan" data-desk-section="daily-plan"><div class="desk-notebook-head"><h2>오늘의 맞춤 공부 순서</h2><small>등록된 학습 기록 기준</small></div>'+
         '<div class="desk-learning-metrics"><div><small>추천 대상</small><b>'+daily.rows.length+'개</b></div><div><small>예상 공부 분량</small><b>'+daily.minutes+'분</b></div><div><small>남은 가용 시간 추정</small><b>'+(daily.free===null?'미확인':daily.free+'분')+'</b></div></div>'+
         (daily.unknown?'<p class="desk-muted">소요 시간 미등록 제출 일정 '+daily.unknown+'개는 분량 합계에서 제외했어.</p>':'')+
@@ -334,7 +334,7 @@
         '<div class="desk-ask-list"><button type="button" data-desk-go="focus">집중 시작</button><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">흰둥이에게 확인</button></div><p class="desk-muted">가용 시간은 학교·학원·이동·생활 일정에 따른 추정치야. 공부시간은 계획용이며, 등록된 일정이나 학습 기록을 자동 변경하지 않아.</p></section>';
     }
     var conceptPanel='';
-    if(concepts){
+    if(concepts&&Array.isArray(concepts.items)&&Array.isArray(concepts.subjects)){
       conceptPanel='<section class="desk-concepts" data-desk-section="concepts"><div class="desk-notebook-head"><h2>보완할 개념</h2><small>최근 30일 · 복습 자기평가</small></div><div class="desk-learning-metrics"><div><small>다시 확인할 개념</small><b>'+concepts.items.length+'개</b></div><div><small>어려웠다가 잘 앎</small><b>'+concepts.improved+'개</b></div><div><small>최근 평가 미기록</small><b>'+concepts.unrated+'개</b></div></div>'+
       (concepts.subjects.length?'<table class="desk-growth-table"><thead><tr><th>과목</th><th>보완</th><th>평가함</th><th>미기록</th></tr></thead><tbody>'+concepts.subjects.slice(0,12).map(function(x){return '<tr><th scope="row">'+esc(x.subject)+'</th><td>'+x.needs+'</td><td>'+x.rated+'</td><td>'+x.unrated+'</td></tr>'}).join('')+'</tbody></table>':'<p class="desk-muted">등록된 미완료 복습 항목이 없어.</p>')+
       (concepts.items.length?'<ul class="desk-note-list">'+concepts.items.slice(0,5).map(function(x){return '<li><div class="desk-review-row"><div><b>'+esc(x.subject)+' · '+esc(x.title)+'</b><small>'+esc(x.rating==='bad'?'모름':'헷갈림')+' · '+esc(x.date)+' · 최근 '+x.difficult+'/'+x.checks+'회 어려움</small></div><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'">기억 확인</button></div></li>'}).join('')+'</ul>':'<p class="desk-muted">'+(concepts.checks?'최근 평가에서 다시 확인할 개념으로 표시된 항목이 없어.':'최근 평가 기록이 없어. 기억 확인부터 시작해 봐.')+'</p>')+
