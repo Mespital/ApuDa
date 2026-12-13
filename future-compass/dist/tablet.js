@@ -934,7 +934,7 @@
     // Only follow app re-renders, not clock text changes or our own insertions.
     if(records.some(function(r){return Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(function(n){return n.nodeType===1&&!n.classList.contains('desk-overview')&&!n.classList.contains('desk-journal')&&!n.classList.contains('desk-notebook')&&!n.classList.contains('desk-library')&&!n.classList.contains('desk-section-nav')})}))queue();
   }).observe(content,{childList:true});
-  ['resize','hashchange','pin-unlocked','pin-who','fc-schedule-updated','fc-diary-backup-restored','fc-books-index'].forEach(function(n){window.addEventListener(n,queue)});
+  ['resize','hashchange','pin-unlocked','pin-who','fc-schedule-updated','fc-diary-backup-restored','fc-books-index','fc-ink-index'].forEach(function(n){window.addEventListener(n,queue)});
   if(window.MutationObserver)new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',function(){if(document.hidden)stopWake();else {queue();grab()}});
   window.addEventListener('pagehide',function(){requested=false;stopWake()});
