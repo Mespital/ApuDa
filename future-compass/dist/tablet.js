@@ -447,9 +447,17 @@
     try{
       var key=practicePrefix+x.id,raw=JSON.stringify(x),old=storage.getItem(key);
       if(old!==null){try{if(JSON.stringify(validatePracticeEntry(JSON.parse(old)))===raw)return 'saved'}catch(e){}return 'conflict'}
-      var list=practiceEntries(storage);if(!list.available)return 'storage';if(list.count>=practiceLimit)return 'full';
+      var list=practiceEntries(storage);if(!list.available)return 'storage';
+      // V245: check again after the potentially lengthy scan, preserving newly arrived same-ID records.
+      old=storage.getItem(key);if(old!==null){try{if(JSON.stringify(validatePracticeEntry(JSON.parse(old)))===raw)return 'saved'}catch(e){}return 'conflict'}
+      if(list.count>=practiceLimit)return 'full';
       storage.setItem(key,raw);return storage.getItem(key)===raw?'saved':'storage';
     }catch(e){return 'storage'}
+  }
+  // V245: delete only the exact snapshot selected by the student.
+  function removePracticeEntry(storage,id,expected){
+    if(typeof id!=='string'||!/^[-a-zA-Z0-9]+$/.test(id)||typeof expected!=='string')return 'invalid';
+    try{var k=practicePrefix+id;if(storage.getItem(k)!==expected)return 'conflict';storage.removeItem(k);return storage.getItem(k)===null?'removed':'storage'}catch(e){return 'storage'}
   }
   // V225: repeated unresolved responses across distinct saved attempts.
   function repeatedPracticeNeeds(rows){
@@ -1051,7 +1059,7 @@
     if(b.hasAttribute('data-desk-practice-start')){openPractice(b);return}
     if(b.hasAttribute('data-desk-practice-delete')){
       var id=b.dataset.deskPracticeDelete,list=practiceEntries(localStorage),entry=list.entries.find(function(x){return x.id===id&&x.subject===subjectWorkspace});
-      if(entry&&confirm('이 기기의 선택한 연습 기록만 삭제할까?')){try{localStorage.removeItem(practicePrefix+entry.id);sync()}catch(e){b.textContent='삭제 실패 · 다시 시도'}}return;
+      if(entry){try{var expected=localStorage.getItem(practicePrefix+entry.id),actual=expected===null?null:validatePracticeEntry(JSON.parse(expected));if(!actual||JSON.stringify(actual)!==JSON.stringify(entry)){sync();return}if(confirm('이 기기의 선택한 연습 기록만 삭제할까?')){var result=removePracticeEntry(localStorage,entry.id,expected);if(result==='removed')sync();else b.textContent=result==='conflict'?'기록 변경됨 · 다시 확인':'삭제 실패 · 다시 시도'}}catch(e){b.textContent='삭제 실패 · 다시 시도'}}return;
     }
     if(b.dataset.deskBankTrack&&['all','school','suneung','both','unclassified'].includes(b.dataset.deskBankTrack)){bankMemory=null;bankTrack=b.dataset.deskBankTrack;sync();var chosenTrack=document.querySelector('[data-desk-bank-track][aria-pressed="true"]');if(chosenTrack)chosenTrack.focus({preventScroll:true});return;}
     if(b.dataset.deskBankStage&&['concept','basic','application','practice'].includes(b.dataset.deskBankStage)){

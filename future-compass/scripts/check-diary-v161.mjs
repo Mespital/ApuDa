@@ -869,3 +869,14 @@ topic.saveTopic('exam');assert.equal(topic.followup('내일'),'내일 시험');t
 const h=src('shiro-help.js');assert.match(h,/messages\.replaceChildren\(\);welcomeBubble=null;recentTalk\.length=0/);assert.match(h,/S\.resetConversation\(\)/);assert.match(h,/epoch!==chatEpoch/);assert.match(h,/parent&&privateStudyQuestion\(text\)/);assert.match(h,/locked&&!wasLocked/);assert.match(ink,/clearReferenceOnChange\(dlg,doc,d,s\)/);assert.match(ink,/data-ink-reference/);
 console.log('PASS: V243 contextual note reference reset and V244 role-bound conversation cleanup');
 }
+
+
+{
+const h=new Function(part(tablet,'  var practicePrefix=','  function repeatedPracticeNeeds(')+';return {savePracticeEntry,validatePracticeEntry,removePracticeEntry};')();
+const row={question:'QA',answer:'A',expected:'A',source:'노트',auto:true,status:'correct'},a={version:1,id:'race',subject:'수학',scope:'',scopeTitle:'과목 전체',range:null,at:1000,minutes:5,elapsed:10,expired:false,rows:[row]},key='fc-practice-attempt-v1:race',other=JSON.stringify(h.validatePracticeEntry({...a,at:2000})),m=new Map(),disk={get length(){return m.size},key:i=>Array.from(m.keys())[i],getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+let scanned=false,writes=0;const race={...disk,get length(){if(!scanned){scanned=true;m.set(key,other)}return m.size},setItem(k,v){writes++;m.set(k,v)}};
+assert.equal(h.savePracticeEntry(race,a),'conflict');assert.equal(m.get(key),other);assert.equal(writes,0);
+assert.equal(h.removePracticeEntry(disk,a.id,'stale'),'conflict');assert.equal(m.get(key),other);assert.equal(h.removePracticeEntry(disk,a.id,other),'removed');assert.equal(m.has(key),false);
+assert.equal(h.savePracticeEntry(disk,a),'saved');const raw=m.get(key);assert.equal(h.savePracticeEntry(disk,a),'saved');assert.equal(m.get(key),raw);assert.equal(h.removePracticeEntry({...disk,removeItem(){}},a.id,raw),'storage');assert.equal(m.get(key),raw);assert.equal(h.removePracticeEntry(disk,'bad key',raw),'invalid');assert.equal(h.removePracticeEntry(disk,a.id,null),'invalid');
+console.log('PASS: V245 late same-ID conflict check and exact-snapshot deletion; V246 offline recovery journey registered');
+}
