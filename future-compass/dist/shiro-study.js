@@ -530,11 +530,47 @@ window.SHIRO_STUDY = (function () {
     }
     return {text:lines.join('\n\n')+'\n\n출처: 공부방 플래너·복습 기록. 추천 순서는 학습 제안이며 성적이나 실력을 판정한 결과가 아니야.',links:review?['s_review']:['s_today','s_review','s_dates','s_focus']};
   }
+  // V187: local evidence synthesis. No raw practice answers or external inference.
+  function personalCoachModel(snapshot,practice){
+    if(!snapshot)return null;
+    var daily=snapshot.daily||{},sprint=snapshot.sprint||{},current=snapshot.current||{},concepts=snapshot.concepts||{},next=[],seen=new Set();
+    var items=Array.isArray(daily.rows)?daily.rows:[],exams=Array.isArray(sprint.rows)?sprint.rows:[],weak=Array.isArray(concepts.items)?concepts.items:[],p=practice&&Array.isArray(practice.subjects)?practice.subjects:[],available=!!(practice&&practice.available);
+    function add(key,title,reason){if(seen.has(key)||next.length>=5)return;seen.add(key);next.push({title:title,reason:reason})}
+    items.filter(function(x){return x.rank===0}).slice(0,2).forEach(function(x){add(x.key,x.title,x.reason)});
+    exams.filter(function(x){return x.dday>=0&&x.dday<=3}).slice(0,2).forEach(function(x){add(x.id,x.title,x.dday===0?'시험 당일 · 준비물 및 일정 확인':'D-'+x.dday+' · 등록 범위 및 기존 오답 확인')});
+    items.filter(function(x){return x.rank!==0}).slice(0,2).forEach(function(x){add(x.key,x.title,x.reason+(x.min===null?'':' · 예상 '+x.min+'분'))});
+    weak.slice(0,2).forEach(function(x){add('review:'+x.id,x.subject+' · '+x.title,'최근 자기평가 '+(x.rating==='bad'?'모름':'헷갈림')+' · 기존 복습 확인')});
+    if(available)p.filter(function(x){return x.incorrect+x.blank+x.manual>0}).slice(0,2).forEach(function(x){add('practice:'+x.subject,x.subject+' 시험 연습 재확인','불일치 '+x.incorrect+' · 미응답 '+x.blank+' · 직접 채점 '+x.manual+'문항')});
+    return {day:snapshot.day,minutes:current.minutes||0,activeDays:current.activeDays||0,weakCount:weak.length,pending:Array.isArray(current.pending)?current.pending.length:0,budget:typeof daily.free==='number'?daily.free:null,next:next,practiceAvailable:available,attempts:available?p.reduce(function(n,x){return n+x.count},0):null,practice:available?p:[]};
+  }
+  function personalCoachInsights(snapshot){
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return null;
+    var v=snapshot&&snapshot.day===today()?snapshot:dashboardInsights();if(!v)return null;
+    var p=null;try{if(window.FC_PRACTICE_COACH)p=FC_PRACTICE_COACH.summary(v.day)}catch(e){}
+    return personalCoachModel(v,p);
+  }
+  function personalCoachAnswer(q){
+    var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,''),practice=/^(?:내|나의)?(?:시험연습결과분석|시험연습분석|연습성장분석)(?:알려줘|확인)?$/.test(n);
+    if(!practice&&!/^(?:내|나의)?(?:개인맞춤학습코치|맞춤학습전략|개인학습분석)(?:알려줘|추천|확인)?$/.test(n))return null;
+    var v=personalCoachInsights();if(!v)return {text:'개인 학습 분석은 잠금 해제된 학생 화면에서 확인할 수 있어.',links:[],localOnly:true};
+    var lines=[practice?'시험 연습 결과 분석 · 최근 30일':'개인 맞춤 학습 코치 · '+v.day];
+    if(!practice){
+      lines.push('최근 7일 등록 집중 '+(v.activeDays?v.minutes+'분':'기록 없음')+' · 보완할 복습 '+v.weakCount+'개 · 예정/밀린 복습 '+v.pending+'개');
+      lines.push(v.budget===null?'오늘 가용 시간은 확인되지 않았어.':'오늘 일정 기반 가용 시간 추정 '+v.budget+'분. 휴식과 실제 일정도 확인해 줘.');
+      if(v.next.length)v.next.forEach(function(x,i){lines.push((i+1)+'. '+x.title+' — '+x.reason)});else lines.push('추천할 등록 기록이 없어. 할 일과 시험 일정을 먼저 등록해 줘.');
+    }
+    if(!v.practiceAvailable)lines.push('이 기기의 시험 연습 이력을 확인할 수 없어.');
+    else if(!v.practice.length)lines.push('최근 30일 저장한 시험 연습 기록이 없어.');
+    else v.practice.slice(0,8).forEach(function(x){lines.push(x.subject+' · '+x.count+'회 · 최근 '+x.date+' · 응답한 단답형 표기 일치율 '+(x.rate===null?'비교 없음':x.rate+'%')+' · 재확인 '+(x.incorrect+x.blank+x.manual)+'문항'+(x.delta===null?' · 비교 기록 부족':' · 비교 가능한 직전 대비 '+(x.delta>0?'+':'')+x.delta+'%p'))});
+    lines.push('저장된 자료 기반이며 실제 학교 시험 성적이 아니야. 서술형은 직접 확인해 줘. 기록과 계획을 자동 변경하지 않아.');
+    return {text:lines.join('\n\n'),links:['s_today','s_week','s_review'],localOnly:true};
+  }
   function dynamic(text) {
     text=followup(text);
     // 다른 주제로 바뀌면 오래된 대화 맥락을 다음 질문에 오용하지 않는다.
     lastTopic='';lastTopicAt=0;
     var n0=String(text||'').replace(/\s/g,'');
+    var personal=personalCoachAnswer(text);if(personal)return personal;
     var sprint=examSprintAnswer(text);if(sprint)return sprint;
     var concept=conceptAnswer(text);if(concept)return concept;
     var coach=coachAnswer(text);if(coach)return coach;
@@ -619,7 +655,7 @@ window.SHIRO_STUDY = (function () {
     return '🐾 ' + name + '! ' + (L.length ? '오늘 할 일 ' + L.length + '개 남았어' : '오늘 할 일은 다 했어 👏') + (ex ? ' · ' + ex.title + ' D-' + gap(ex.date) : '') + '\n오늘 뭐부터 할지 모르겠어?';
   }
   var examples = ['오늘 뭐부터 해?', '시험까지 뭐부터 해?', '오늘 40분밖에 없어', '수학이 너무 밀렸어', '내일 시간표 알려줘', '시간표 어떻게 바꿔?'];
-  var chips = ['엄마·아빠에게 보내기', '공부 기록', '일정 넣기', '컨디션', '오늘 뭐부터 해?', '시험까지 뭐부터 해?', '오늘 40분밖에 없어', '내일 시간표 알려줘', '1분 말하기', '처음 사용법', '하루 쓰는 법', 'A/B/C 우선순위', '집중 타이머', '하루 마무리', '이번 주 큰 돌', '기록 보기', '다짐·학기 목표', '시간표 바꾸기', '교과서·예습', '학원', '이동·길찾기', '시험·수행평가', '복습·오답', '공부 명령어', '캐릭터 바꾸기', '가족 공유', '비밀번호', '백업'];
+  var chips = ['개인 맞춤 학습 코치','시험 연습 결과 분석','엄마·아빠에게 보내기', '공부 기록', '일정 넣기', '컨디션', '오늘 뭐부터 해?', '시험까지 뭐부터 해?', '오늘 40분밖에 없어', '내일 시간표 알려줘', '1분 말하기', '처음 사용법', '하루 쓰는 법', 'A/B/C 우선순위', '집중 타이머', '하루 마무리', '이번 주 큰 돌', '기록 보기', '다짐·학기 목표', '시간표 바꾸기', '교과서·예습', '학원', '이동·길찾기', '시험·수행평가', '복습·오답', '공부 명령어', '캐릭터 바꾸기', '가족 공유', '비밀번호', '백업'];
   /* 버튼을 누르면 설명만 하지 않고 그 화면으로 바로 이동·실행 */
   function go(t, sel, click) {
     if (typeof tab !== 'undefined' && tab !== t) location.hash = t;
@@ -654,5 +690,5 @@ window.SHIRO_STUDY = (function () {
     '백업': function () { go('settings', '#set-family'); },
     '처음 사용법': null, '하루 쓰는 법': null, 'A/B/C 우선순위': null
   };
-  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, subjectGrowthInsights: subjectGrowthInsights, weeklyStrategyInsights: weeklyStrategyInsights, dashboardInsights: dashboardInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examSprintInsights: examSprintInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
+  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, subjectGrowthInsights: subjectGrowthInsights, weeklyStrategyInsights: weeklyStrategyInsights, dashboardInsights: dashboardInsights, personalCoachInsights: personalCoachInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examSprintInsights: examSprintInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
 })();
