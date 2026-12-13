@@ -467,3 +467,44 @@ console.log('PASS: V190 isolated ink write keys, close flush, cancellation, stor
 {
 const files=new Function(part(src('textbook.js'),'  async function fileRecord(','  function putFile(')+';return {fileRecord,fileBlob};')();const original=new Blob(['test'],{type:'image/png'}),record=await files.fileRecord(original);assert.equal(record.version,1);assert.equal(record.bytes.byteLength,4);assert.equal(await files.fileBlob(record).text(),'test');assert.equal(files.fileBlob(original),original);assert.ok(rejects(()=>files.fileBlob(null)));console.log('PASS: V190 legacy Blob and byte-record compatibility');
 }
+
+{
+const backup2=new Function('INK','FAV','APP','MAX_FILE','MAX_INK',part(backupSrc,'function obj(','function message(')+';return {inspect,attemptSnapshot,attemptMerge,mergeV2,applyV2};')('ink','fav','future-compass-diary-local',4194304,2000000);
+const val=new Function(part(tablet,'  function validatePracticeEntry(','  function practiceEntries(')+';return validatePracticeEntry;')();
+const q={question:'정의',answer:'함수',expected:'함수',source:'노트',auto:true,status:'correct'},a={version:1,id:'a',subject:'수학',scope:'',scopeTitle:'과목 전체',range:null,at:1000,minutes:5,elapsed:10,expired:false,rows:[q]},c={...a,id:'c'},prefix='fc-practice-attempt-v1:',raw=JSON.stringify(val(a)),m=new Map([[prefix+'a',raw]]),disk={get length(){return m.size},key:i=>Array.from(m.keys())[i],getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+const before={ink:{},favorites:[],rawInk:null,rawFavorites:null,attemptSnapshot:backup2.attemptSnapshot(disk,val)},file={app:'future-compass-diary-local',version:2,createdAt:'2026-12-13T00:00:00Z',ink:{},favorites:['x'],attempts:[{...a,at:2000},c]};
+const imported=backup2.inspect(JSON.stringify(file),val),result=backup2.mergeV2(before,imported,val);assert.equal(result.practice.conflicts,1);assert.equal(result.practice.added.length,1);assert.equal(result.practice.added[0].id,'c');
+backup2.applyV2(disk,before,result,val);assert.equal(m.get(prefix+'a'),raw);assert.equal(JSON.parse(m.get(prefix+'c')).id,'c');assert.equal(m.get('fav'),'["x"]');assert.ok(rejects(()=>backup2.applyV2(disk,before,result,val),'changed'));
+assert.equal(backup2.attemptMerge(before.attemptSnapshot,[a],val).identical,1);assert.ok(rejects(()=>backup2.inspect(JSON.stringify({...file,attempts:[a,a]}),val)));assert.ok(rejects(()=>backup2.inspect(JSON.stringify({...file,attempts:[{...a,rows:[{...q,status:'incorrect'}]}]}),val)));
+const legacy=backup2.inspect(JSON.stringify({...file,version:1}),val);assert.equal(backup2.mergeV2(before,legacy,val).practice.added.length,0);
+m.delete(prefix+'c');m.delete('fav');const failure={get length(){return m.size},key:disk.key,getItem:disk.getItem,removeItem:disk.removeItem,setItem:(k,v)=>{if(k===prefix+'c')throw Error('quota');m.set(k,v)}};
+assert.ok(rejects(()=>backup2.applyV2(failure,before,result,val),'storage'));assert.equal(m.has('fav'),false);assert.equal(m.get(prefix+'a'),raw);m.set(prefix+'broken','not-json');assert.ok(rejects(()=>backup2.attemptSnapshot(disk,val)));assert.equal(m.get(prefix+'broken'),'not-json');
+assert.match(tablet,/FC_PRACTICE_BACKUP/);assert.doesNotMatch(src('family-sync.js'),/fc-practice-attempt-v1/);
+console.log('PASS: V191 legacy and v2 backup validation, practice conflict preservation, stale preview and rollback');
+}
+
+{
+const book=src('textbook.js'),f=new Function(part(book,'  function readerSpread(','  function openBook(')+';return {readerSpread,readerFit};')();
+assert.equal(f.readerSpread(1366,1024,'auto'),true);assert.equal(f.readerSpread(1024,1366,'auto'),false);assert.equal(f.readerSpread(820,1180,'double'),false);assert.equal(f.readerSpread(1366,1024,'single'),false);assert.equal(f.readerSpread(1024,1366,'double'),true);assert.equal(f.readerFit(820,1000,false).W,796);assert.equal(f.readerFit(10,10,true).W,1);
+const samples=new Function(part(ink,' function appendSamples(',' function pointerSamples(')+';return appendSamples;')(),points=[[0,0]];assert.deepEqual(samples(points,[[0,0],[1,1],[1,1],[2,2],[3,3]],3),[[1,1],[2,2]]);assert.equal(points.length,3);assert.deepEqual(samples(points,[[4,4]],3),[]);assert.match(ink,/ink-pen-only-canvas/);assert.match(src('tablet.css'),/touch-action:pan-x pan-y pinch-zoom/);
+console.log('PASS: V192 responsive reader constraints, explicit spread choice and bounded pencil samples');
+}
+
+{
+const source=new Function(part(tablet,'  function memoRange(','  function sharedStudyData(')+';return memoRange;')();
+let calls=0;const initial={start:'2026-12-07',end:'2026-12-13',minutes:25},reader=r=>{calls++;return {...r,minutes:calls}};
+const first=source(reader,initial);assert.equal(first({start:initial.start,end:initial.end}),initial);assert.equal(calls,0);
+const a={start:'2026-12-01',end:'2026-12-13'},b={start:'2026-12-01',end:'2026-12-12'};assert.equal(first(a),first({...a,label:'month'}));assert.equal(calls,1);assert.equal(first(b).minutes,2);assert.equal(calls,2);
+const second=source(reader,initial);assert.equal(second(a).minutes,3);assert.equal(calls,3);assert.match(tablet,/var shared=sharedStudyData\(day\)/);assert.match(tablet,/drawStudyLibrary\(content,day,planner,shared\)/);assert.match(tablet,/notebookKeys\.set\(el,data\)/);assert.match(tablet,/libraryKeys\.set\(el,key\)/);assert.match(src('shiro-study.js'),/snapshot===v&&sharedPractice/);
+console.log('PASS: V193 render-pass range reuse, independent next pass, shared sources and private render keys');
+}
+
+{
+const health=new Function('INK','FAV','APP','MAX_FILE','MAX_INK',part(backupSrc,'function obj(','function showHealth(')+';return localHealth;')('ink','fav','future-compass-diary-local',4194304,2000000);
+const val=new Function(part(tablet,'  function validatePracticeEntry(','  function practiceEntries(')+';return validatePracticeEntry;')();
+const a={version:1,id:'a',subject:'수학',scope:'',scopeTitle:'과목 전체',range:null,at:1000,minutes:5,elapsed:10,expired:false,rows:[{question:'개인 질문',answer:'비공개답',expected:'정답',source:'노트',auto:true,status:'incorrect'}]},m=new Map([['ink',JSON.stringify({[pk]:pg,'invalid':{}})],['fav','["x","x",""]'],['fc-practice-attempt-v1:a',JSON.stringify(a)],['fc-practice-attempt-v1:bad','bad-json'],['compass-study-v1',JSON.stringify({tasks:[{id:'x',date:pg.date},{id:'x',date:pg.date}],reviews:[],dates:[]})],['fc_planner_v1',JSON.stringify({focus:[{date:pg.date,min:20},{date:'2026-02-30',min:20}]})]]),disk={get length(){return m.size},key:i=>Array.from(m.keys())[i],getItem:k=>m.get(k)??null,setItem:()=>{throw Error('write forbidden')},removeItem:()=>{throw Error('delete forbidden')}},before=JSON.stringify([...m]),out=health(disk,val);
+assert.equal(out.length,5);for(const x of out){assert.equal(x.status,'review');assert.equal(x.valid,1)}assert.equal(out[1].issues,2);assert.equal(out[0].issues,1);assert.equal(out[2].issues,1);assert.equal(JSON.stringify([...m]),before);assert.doesNotMatch(JSON.stringify(out),/비공개답|개인 질문|bad-json/);
+m.clear();assert.ok(health(disk,val).every(x=>x.status==='empty'));m.set('ink','{');assert.equal(health(disk,val)[0].status,'review');assert.equal(health(disk,val)[1].status,'empty');
+const blocked={get length(){throw Error('blocked')},getItem(){throw Error('blocked')}};assert.equal(health(blocked,val)[2].status,'unavailable');assert.equal(health(blocked,val)[0].status,'unavailable');
+assert.match(backupSrc,/data-diary-health-status/);console.log('PASS: V194 read-only integrity, duplicate detection, partial damage, private content exclusion');
+}

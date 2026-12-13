@@ -127,12 +127,14 @@
   var R = null;   // {b, doc, page, spread, tool, color, ink:{}, undo:[], pencil}
   var TOOLS = [['hand', '✋', '넘기기'], ['pen', '✏️', '펜'], ['hl', '🖍', '형광펜'], ['erase', '🧽', '지우개'], ['note', '📝', '메모']];
   var PENC = ['#1f1b45', '#d9435d', '#2f6fdb'], HLC = ['rgba(255,214,0,.38)', 'rgba(120,230,160,.38)', 'rgba(255,150,200,.38)'];
-  function wideSpread() { return window.innerWidth >= 1000 && window.innerWidth > window.innerHeight; }
+  function readerSpread(w,h,choice){return w>=1000&&(choice==='double'||(choice==='auto'&&w>h))}
+  function wideSpread(){return readerSpread(window.innerWidth,window.innerHeight,'auto')}
+  function readerFit(w,h,spread){return {W:Math.max(1,spread?(w-24-16)/2:w-24),H:Math.max(1,h-24)}}
   function openBook(id) {
     if(!permittedBooks()||R||typeof id!=='string'||document.querySelector('dialog[open]'))return;
     get('books', id).then(function (b) {
       if (!b||!permittedBooks()||R||document.querySelector('dialog[open]')) return;
-      R = { b: b, page: Math.min(b.page || 1, b.pages), spread: wideSpread(), tool: 'hand', ci: 0, ink: {}, undo: [], pencil: false, zoom: 1 };
+      R = { b: b, page: Math.min(b.page || 1, b.pages), spread: wideSpread(), spreadChoice:'auto', viewport:'', tool: 'hand', ci: 0, ink: {}, undo: [], pencil: false, zoom: 1 };
       b.last = Date.now(); put('books', b.id, b);
       var box = document.createElement('div'); box.className = 'tbk-reader'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', b.title + ' 읽기');
       document.body.appendChild(box); document.documentElement.classList.add('tbk-open'); R.box = box;
@@ -154,6 +156,7 @@
   function pagesNow() { var p = R.page, out = [p]; if (R.spread && p + 1 <= R.b.pages) out.push(p + 1); return out; }
   function draw() {
     if (!R||!permittedBooks()||(R.b.kind==='pdf'&&!R.doc)) return;
+    R.viewport=innerWidth+'x'+innerHeight;
     var box = R.box;
     box.innerHTML = bar() + '<div class="tbk-stage' + (R.spread ? ' spread' : '') + '" data-tbk-stage>' + pagesNow().map(function (p) { return '<div class="tbk-page" data-p="' + p + '"><div class="tbk-paper"><canvas class="tbk-pc"></canvas><canvas class="tbk-ink"></canvas><div class="tbk-notes"></div></div><small class="tbk-pno">' + p + '</small></div>'; }).join('') + '</div><div class="tbk-side" hidden></div>';
     var stage = box.querySelector('.tbk-stage');
@@ -161,8 +164,7 @@
     R.b.page = R.page; put('books', R.b.id, R.b);
   }
   function fitWidth(stage) {
-    var W = stage.clientWidth - 24, H = stage.clientHeight - 24;
-    return { W: R.spread ? (W - 16) / 2 : W, H: H };
+    return readerFit(stage.clientWidth,stage.clientHeight,R.spread);
   }
   function paint(el, p) {
     var reader=R,stage = R.box.querySelector('.tbk-stage'), fit = fitWidth(stage), pc = el.querySelector('.tbk-pc'), ink = el.querySelector('.tbk-ink'), dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -268,7 +270,7 @@
     if (d.tbkClose != null) { closeR(); return; }
     if (d.tbkPrev != null) { go(R.page - (R.spread ? 2 : 1)); return; }
     if (d.tbkNext != null) { go(R.page + (R.spread ? 2 : 1)); return; }
-    if (d.tbkSpread != null) { R.spread = !R.spread; draw(); return; }
+    if (d.tbkSpread != null) { R.spreadChoice=R.spread?'single':'double';R.spread=readerSpread(innerWidth,innerHeight,R.spreadChoice);draw();return; }
     if (d.tbkZoom) { R.zoom = Math.max(0.6, Math.min(2.5, R.zoom + (+d.tbkZoom) * 0.2)); draw(); return; }
     if (d.tbkTool) { R.tool = d.tbkTool; R.ci = 0; draw(); return; }
     if (d.tbkColor) { R.ci = +d.tbkColor; draw(); return; }
@@ -286,7 +288,7 @@
   var sx = null;
   document.addEventListener('touchstart', function (ev) { if (!R || R.tool !== 'hand' && !R.pencil) return; if (!ev.target.closest('.tbk-stage') || ev.touches.length > 1) { sx = null; return; } sx = [ev.touches[0].clientX, ev.touches[0].clientY]; }, { passive: true });
   document.addEventListener('touchend', function (ev) { if (!R || !sx) return; var t = ev.changedTouches[0], dx = t.clientX - sx[0], dy = t.clientY - sx[1]; sx = null; if (Math.abs(dx) > 70 && Math.abs(dy) < 60 && R.zoom <= 1) go(R.page + (dx < 0 ? 1 : -1) * (R.spread ? 2 : 1)); }, { passive: true });
-  window.addEventListener('resize', function () { if (R) { clearTimeout(R.rt); R.rt = setTimeout(draw, 250); } });
+  window.addEventListener('resize',function(){if(R){var reader=R;clearTimeout(reader.rt);reader.rt=setTimeout(function(){if(R!==reader||!permittedBooks())return;var size=innerWidth+'x'+innerHeight;if(size===reader.viewport)return;reader.viewport=size;reader.spread=readerSpread(innerWidth,innerHeight,reader.spreadChoice);draw()},180)} });
   window.FC_BOOKS = { refresh: refresh, open: openBook, subjectIndex:indexBooks };
   function guardReader(){if(!permittedBooks()&&R)closeR()}
   window.addEventListener('pin-who',guardReader);

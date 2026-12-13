@@ -358,11 +358,11 @@ window.SHIRO_STUDY = (function () {
     var weekly=weeklyStrategy(day,tasks,dates,reviews,p,concepts,sprint,current);
     return {day:day,current:current,concepts:concepts,daily:daily,sprint:sprint,subject:subject,weekly:weekly};
   }
-  function dashboardInsights(){
+  function dashboardInsights(sharedPortions){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
     var p=FC_PLANNER.get()||{},free=null,portions=[];
     try{if(FC_PLANNER.free)free=FC_PLANNER.free()}catch(e){}
-    if(FC_PLANNER.portions)portions=FC_PLANNER.portions();
+    if(Array.isArray(sharedPortions))portions=sharedPortions;else if(FC_PLANNER.portions)portions=FC_PLANNER.portions();
     return dashboardSnapshot(today(),state.tasks,state.dates,state.reviews,p,portions,free);
   }
   function learningAnswer(n){
@@ -543,10 +543,10 @@ window.SHIRO_STUDY = (function () {
     if(available)p.filter(function(x){return x.incorrect+x.blank+x.manual>0}).slice(0,2).forEach(function(x){add('practice:'+x.subject,x.subject+' 시험 연습 재확인','불일치 '+x.incorrect+' · 미응답 '+x.blank+' · 직접 채점 '+x.manual+'문항')});
     return {day:snapshot.day,minutes:current.minutes||0,activeDays:current.activeDays||0,weakCount:weak.length,pending:Array.isArray(current.pending)?current.pending.length:0,budget:typeof daily.free==='number'?daily.free:null,next:next,practiceAvailable:available,attempts:available?p.reduce(function(n,x){return n+x.count},0):null,practice:available?p:[]};
   }
-  function personalCoachInsights(snapshot){
+  function personalCoachInsights(snapshot,sharedPractice){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return null;
     var v=snapshot&&snapshot.day===today()?snapshot:dashboardInsights();if(!v)return null;
-    var p=null;try{if(window.FC_PRACTICE_COACH)p=FC_PRACTICE_COACH.summary(v.day)}catch(e){}
+    var p=null;try{if(snapshot===v&&sharedPractice&&Array.isArray(sharedPractice.subjects))p=sharedPractice;else if(window.FC_PRACTICE_COACH)p=FC_PRACTICE_COACH.summary(v.day)}catch(e){}
     return personalCoachModel(v,p);
   }
   function personalCoachAnswer(q){
