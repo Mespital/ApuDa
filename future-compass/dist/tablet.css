@@ -609,3 +609,15 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app .desk-workspace-links button{min-width:0;white-space:normal;padding-inline:4px}
 }
 @media(max-width:767px){.desk-workspace-return{display:none!important}}
+
+/* V182: subject workspace uses existing notebook and local review controls. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-subject-home{border:1px solid var(--desk-line);border-radius:12px;padding:16px;margin:16px 0;min-width:0}
+ html.tb.tb-desk body.app .desk-subject-home label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ html.tb.tb-desk body.app .desk-subject-home select{font:inherit;min-height:44px;max-width:100%;color:var(--desk-ink);background:var(--desk-side);border:1px solid var(--desk-line);border-radius:7px;padding:6px 10px}
+ html.tb.tb-desk body.app .desk-subject-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ html.tb.tb-desk body.app .desk-subject-home-grid article{border:1px solid var(--desk-line);border-radius:9px;padding:12px;min-width:0;overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-subject-home-grid small{display:block;color:var(--desk-muted)}
+ html.tb.tb-desk body.app .desk-subject-home-grid button{min-height:44px;max-width:100%;white-space:normal;margin:4px 4px 4px 0}
+}
+@media(min-width:768px) and (max-width:1000px){html.tb.tb-desk body.app .desk-subject-home-grid{grid-template-columns:minmax(0,1fr)}}
