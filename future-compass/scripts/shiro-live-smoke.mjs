@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Public, non-personal production smoke test for Shiro. Never uses family credentials or API keys.
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const base = 'https://future.apuda.app';
 const out = [];
 const row = (name, status, details='') => { const r={name,status,details};out.push(r);console.log(status.toUpperCase()+' '+name+' '+details); };
-async function get(path,timeout=15000) { const t=Date.now(); const r=await fetch(base+path,{signal:AbortSignal.timeout(timeout),headers:{'cache-control':'no-cache'}});return {r,ms:Date.now()-t};}
+async function get(path,timeout=15000) { const t=Date.now(); const url=new URL(path,base); if(!url.pathname.startsWith('/write/api/'))url.searchParams.set('smoke_rev',process.env.GITHUB_SHA||String(t));const r=await fetch(url,{signal:AbortSignal.timeout(timeout),headers:{'cache-control':'no-cache'}});return {r,ms:Date.now()-t};}
 // A push-triggered smoke test can run before Netlify publishes the new service worker.
 // Read the expected cache version from the checked-out source to avoid hardcoded version drift.
 const swSource = readFileSync(new URL('../dist/sw.js', import.meta.url), 'utf8');
@@ -17,9 +18,10 @@ for (let attempt = 1; attempt <= 5; attempt++) {
     // The unique query parameter also bypasses stale intermediary caches.
     const {r,ms} = await get('/sw.js?shiro_smoke=' + Date.now() + '-' + attempt);
     const s = await r.text();
-    const matches = Boolean(expectedSWCache && s.includes(expectedSWCache));
+    const actualSWCache=s.match(/const CACHE\s*=\s*['"]([^'"]+)['"]/)?.[1]||'not-found';
+    const matches = Boolean(expectedSWCache && actualSWCache===expectedSWCache);
     swPassed = r.ok && matches;
-    swDetails = 'HTTP ' + r.status + ' / ' + ms + 'ms / expected=' + (expectedSWCache || 'not-found') + ' / match=' + matches + ' / attempt ' + attempt + '/5';
+    swDetails = 'HTTP ' + r.status + ' / ' + ms + 'ms / expected=' + (expectedSWCache || 'not-found') + ' / actual=' + actualSWCache + ' / match=' + matches + ' / attempt ' + attempt + '/5';
   } catch(e) {
     swDetails = e.name + ': ' + e.message + ' / attempt ' + attempt + '/5';
   }
@@ -265,6 +267,18 @@ try {
   const ok=r.ok&&s.includes('async function warmAssets(')&&s.includes('async function serveAsset(')&&s.includes('required offline assets unavailable');
   row('diary-v169-offline-worker',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / bounded cache and fallback safeguards '+ok);
 } catch(e){row('diary-v169-offline-worker','fail',e.name+': '+e.message);}
+// Exact deployed bytes, not just presence of a marker in an older or mixed release.
+const releaseAssets=['sw.js','study.html','tablet.js','tablet.css','today-focus.js','planner.js','review-recall.js','diary-ink.js','diary-backup.js','shiro-study.js','shiro-help.js'];
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const releaseResults=await Promise.all(releaseAssets.map(async asset=>{
+  try{
+    const local=readFileSync(new URL('../dist/'+asset,import.meta.url));
+    const {r}=await get('/'+asset);
+    const live=Buffer.from(await r.arrayBuffer());
+    return {asset,ok:r.ok&&hash(local)===hash(live),status:r.status,local:hash(local).slice(0,12),live:hash(live).slice(0,12)};
+  }catch(e){return {asset,ok:false,status:e.name,local:'-',live:'-'}}
+}));
+for(const x of releaseResults)row('release-exact-'+x.asset,x.ok?'pass':'fail','HTTP '+x.status+' / source='+x.local+' / live='+x.live);
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
@@ -284,5 +298,5 @@ if(status?.provider==='gemini'&&status?.ai===true&&!status?.code_required){
 row('authenticated-shiro-chat','skip','Family token required; cannot send a real Shiro chat question without an authenticated session.');
 const summary='## 흰둥이 실서비스 연결 점검\n\n'+out.map(x=>'| '+x.name+' | '+x.status+' | '+x.details.replaceAll('|','\\|').replaceAll('\n',' ')+' |').join('\n')+'\n';
 if(process.env.GITHUB_STEP_SUMMARY){const fs=await import('node:fs');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'|항목|상태|세부 결과|\n|---|---|---|\n'+summary.split('\n').slice(2).join('\n'));}
-{const fs=await import('node:fs');fs.writeFileSync('shiro-smoke.md','# 흰둥이 실서비스 검사 결과\n\n'+new Date().toISOString()+'\n\n| 항목 | 상태 | 상세 결과 |\n|---|---|---|\n'+out.map(x=>'| '+x.name+' | '+x.status+' | '+x.details.replaceAll('|','/').replaceAll('\\n',' ')+' |').join('\\n')+'\\n');}
+{const fs=await import('node:fs');fs.writeFileSync('shiro-smoke.md','# 흰둥이 실서비스 검사 결과\n\n'+new Date().toISOString()+'\n\nSource commit: '+(process.env.GITHUB_SHA||'local')+'\n\n| 항목 | 상태 | 상세 결과 |\n|---|---|---|\n'+out.map(x=>'| '+x.name+' | '+x.status+' | '+x.details.replaceAll('|','/').replaceAll('\n',' ')+' |').join('\n')+'\n');}
 if(out.some(x=>x.status==='fail'))process.exitCode=1;
