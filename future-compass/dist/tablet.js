@@ -119,6 +119,7 @@
       viewButton.onclick=function(){if(viewPanel){closeView(true);return}openView()};
     }
     viewButton.textContent=immersive?'화면 설정 · 몰입 중':'화면 설정';
+    viewButton.setAttribute('aria-expanded',String(!!viewPanel));
   }
   function closeView(focus){if(viewPanel){viewPanel.remove();viewPanel=null}if(viewButton){viewButton.setAttribute('aria-expanded','false');if(focus)viewButton.focus({preventScroll:true})}}
   function openView(){
