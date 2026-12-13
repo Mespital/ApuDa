@@ -489,3 +489,12 @@ assert.equal(f.readerSpread(1366,1024,'auto'),true);assert.equal(f.readerSpread(
 const samples=new Function(part(ink,' function appendSamples(',' function pointerSamples(')+';return appendSamples;')(),points=[[0,0]];assert.deepEqual(samples(points,[[0,0],[1,1],[1,1],[2,2],[3,3]],3),[[1,1],[2,2]]);assert.equal(points.length,3);assert.deepEqual(samples(points,[[4,4]],3),[]);assert.match(ink,/ink-pen-only-canvas/);assert.match(src('tablet.css'),/touch-action:pan-x pan-y pinch-zoom/);
 console.log('PASS: V192 responsive reader constraints, explicit spread choice and bounded pencil samples');
 }
+
+{
+const source=new Function(part(tablet,'  function memoRange(','  function sharedStudyData(')+';return memoRange;')();
+let calls=0;const initial={start:'2026-12-07',end:'2026-12-13',minutes:25},reader=r=>{calls++;return {...r,minutes:calls}};
+const first=source(reader,initial);assert.equal(first({start:initial.start,end:initial.end}),initial);assert.equal(calls,0);
+const a={start:'2026-12-01',end:'2026-12-13'},b={start:'2026-12-01',end:'2026-12-12'};assert.equal(first(a),first({...a,label:'month'}));assert.equal(calls,1);assert.equal(first(b).minutes,2);assert.equal(calls,2);
+const second=source(reader,initial);assert.equal(second(a).minutes,3);assert.equal(calls,3);assert.match(tablet,/var shared=sharedStudyData\(day\)/);assert.match(tablet,/drawStudyLibrary\(content,day,planner,shared\)/);assert.match(tablet,/notebookKeys\.set\(el,data\)/);assert.match(tablet,/libraryKeys\.set\(el,key\)/);assert.match(src('shiro-study.js'),/snapshot===v&&sharedPractice/);
+console.log('PASS: V193 render-pass range reuse, independent next pass, shared sources and private render keys');
+}
