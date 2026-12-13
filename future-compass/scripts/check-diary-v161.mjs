@@ -433,3 +433,11 @@ const snap={day,current:{minutes:25,activeDays:1,pending:[{}]},daily:{free:40,ro
 assert.equal(v.next[0].title,'마감');assert.equal(v.next[1].title,'시험');assert.equal(v.next.length,4);assert.equal(v.attempts,1);assert.equal(v.budget,40);assert.equal(v.weakCount,1);assert.equal(v.pending,1);assert.equal(v.activeDays,1);assert.equal(model(snap,null).practiceAvailable,false);assert.equal(model(snap,null).attempts,null);assert.equal(model(null,null),null);assert.equal(JSON.stringify([snap,p]),before);assert.match(source,/localOnly:true/);assert.match(src('shiro-help.js'),/result.localOnly/);assert.match(src('shiro-help.js'),/clearLocalCoach/);
 console.log('PASS: V187 priority ordering, 30-day local practice aggregate, no private answer leakage and no external route');
 }
+
+{
+const books=src('textbook.js'),f=new Function(part(books,'  function subjectBooks(','  var shelfStatus=')+';return subjectBooks;')();
+const rows=[{id:'a',title:'수학 책',subject:'수학',pages:40,page:12,last:20,marks:[{}],file:'private'},{id:'b',subject:'수학',pages:20,page:100,last:30},{id:'a',subject:'수학',pages:10},{id:'c',subject:'공통수학2',pages:30},{id:'d',subject:'수학',pages:0}],before=JSON.stringify(rows),v=f(rows,'수학');
+assert.equal(v.length,2);assert.equal(v[0].id,'b');assert.equal(v[0].page,20);assert.equal(v[1].page,12);assert.equal(v[1].marks,1);assert.doesNotMatch(JSON.stringify(v),/private/);assert.equal(f(rows,'공통수학2').length,1);assert.equal(f(rows,'영어').length,0);assert.equal(JSON.stringify(rows),before);
+assert.match(books,/if \(!b\|\|!permittedBooks\(\)\|\|R/);assert.match(books,/R!==reader/);assert.match(ink,/validDate\(initialDate\)\?initialDate:day\(\)/);assert.match(tablet,/data-desk-resource-practice/);assert.match(tablet,/fc-books-index/);
+console.log('PASS: V188 textbook metadata, resume pages, source exclusion and existing reader/ink links');
+}
