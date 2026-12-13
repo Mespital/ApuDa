@@ -46,7 +46,9 @@ const run = s => vm.runInContext(s, c), api = c.FC_TODAY_FOCUS;
 const ids = list => Array.from(list, x => x.id);
 assert.equal(run('today()'), day, 'Korean date across the UTC boundary');
 assert.deepEqual(ids(api.model().left), ['B', 'A', 'D', 'C']);
-assert.deepEqual(ids(api.model().due), ['r'], 'only today schedules, unique notes, no completed/future/old review');
+assert.deepEqual(ids(api.model().due), ['r3','r'], 'today and overdue schedules, unique notes, no completed/future review');
+assert.deepEqual(Array.from(api.model().due,x=>x.reviewDue), ['2026-10-23',day], 'oldest due date first');
+assert.deepEqual(ids(api.model({date:'2026-10-25',parent:false}).due), ['r2'], 'other date pages retain exact-date semantics');
 assert.match(content.innerHTML, /data-tn-open="talk"/);
 assert.match(content.innerHTML, /data-tn-open="photo"/);
 assert.doesNotMatch(content.innerHTML, /어제 미완료|내일 할 일|미래 시험|오늘 안 할 일|내일 복습할 개념/);
@@ -59,6 +61,8 @@ fire('change', { dataset: { check: 'tasks', id: 'B' }, checked: true, matches: (
 assert.equal(JSON.parse(storage.get('compass-study-v1')).tasks.find(x => x.id === 'B').done, true);
 assert.ok(!ids(api.model().left).includes('B'));
 run("FC_PLANNER.get().againDone['r@2026-10-24']=1");
+assert.deepEqual(ids(api.model().due), ['r3'], 'completing today occurrence preserves overdue item');
+run("FC_PLANNER.get().againDone['r3@2026-10-23']=1");
 assert.equal(api.model().due.length, 0);
 // Calendar weeks, including Sunday/Monday and a year boundary (not today + 7).
 for (const [date, next] of [['2026-10-24','2026-10-26'],['2026-10-25','2026-10-26'],['2026-10-26','2026-11-02'],['2026-12-31','2027-01-04']]) assert.equal(api.nextMonday(date), next);
@@ -81,7 +85,8 @@ assert.match(content.innerHTML, /오늘 학원/);
 assert.match(content.innerHTML, /가족 공유·엄마 체크/);
 assert.ok(!c.FC_WEEK.items(day).some(x => x.k === 'ex' || x.k === 'tk'));
 run("FC_PLANNER.get().share.review=true;FC_PLANNER.get().againDone={}");
-assert.equal(api.model().due.length, 1, 'explicit review sharing remains independent of flow');
+assert.deepEqual(ids(api.model().due), ['r3','r'], 'explicit review sharing includes overdue items independent of flow');
+assert.doesNotMatch(content.innerHTML,/data-rc-open/, 'parent cannot trigger child recall');
 role = 'child'; run('tab="today";state.tasks[0].title="<img src=x onerror=1>";render()');
 assert.match(content.innerHTML, /&lt;img/); assert.doesNotMatch(content.innerHTML, /<img src=x/);
 epoch = Date.parse('2026-10-24T16:00:00Z');
@@ -90,4 +95,4 @@ run('tab="family";render()'); assert.equal(c.location.hash, '#today', 'child pro
 const html = read('study.html');
 assert.ok(html.indexOf('today-focus.js') > html.indexOf('tablet.js'));
 assert.ok(html.includes('today-focus.css'));
-console.log('PASS: focused Today exact-day tasks/reviews/deadlines, three-row limit, persisted completion, readonly collection, KST rollover, calendar next-week navigation, holiday/weekend, parent privacy and escaped content.');
+console.log('PASS: focused Today exact-day tasks/deadlines and overdue review parity, three-row limit, persisted completion, readonly collection, KST rollover, calendar next-week navigation, holiday/weekend, parent privacy and escaped content.');
