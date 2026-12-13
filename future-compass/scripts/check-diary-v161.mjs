@@ -226,3 +226,17 @@ assert.match(notebookBody,/var dailyTrend=insights/);
 assert.match(notebookBody,/if\(daily&&Array\.isArray\(daily\.rows\)&&Array\.isArray\(daily\.first\)\)/);
 assert.match(notebookBody,/if\(concepts&&Array\.isArray\(concepts\.items\)&&Array\.isArray\(concepts\.subjects\)\)/);
 console.log('PASS: V172.1 separate daily trend and plan variables, defensive panel shapes');
+
+const recallQuizSrc=src('review-recall.js');
+const quizFns=new Function(part(recallQuizSrc,'  function section(','  function questions(')+part(recallQuizSrc,'  function quizDefinitions(','  /* ---------- 다음 날짜 정하기')+';return {quizDefinitions,sameTerm};')();
+const quizSource={sum:'📌 핵심\n- 핵심 정리\n🔑 용어\n- 기회비용: 포기한 대안의 가치\n- 비교우위: 상대적으로 낮은 기회비용\n- 오류: 확인 필요\n- 기회비용: 중복 정의\n- 자기참조: 자기참조를 뜻함\n⚠️ 확인\n- 잘못: 정보\n❓ 질문\n- 정의: 질문?'};
+const quizItems=quizFns.quizDefinitions({note:'🔑 용어\n- 다른 용어: 다른 정의'},quizSource);
+assert.equal(quizItems.length,2);assert.equal(quizItems[0].term,'기회비용');assert.equal(quizItems[0].definition,'포기한 대안의 가치');
+assert.equal(quizItems[0].source,'연결된 수업 노트 용어 정리');
+assert.equal(quizFns.quizDefinitions({note:'그냥 문장'},null).length,0);
+assert.equal(quizFns.quizDefinitions({note:'🔑 용어\n- 용어: 불확실한 뜻'},null).length,0);
+assert.equal(quizFns.quizDefinitions({note:'🔑 용어\n- 용어: 확인 가능한 뜻'},null)[0].source,'등록된 복습 메모 용어 정리');
+assert.equal(quizFns.quizDefinitions({note:'🔑 용어\n- 용어A: 첫째 정의\n- 용어B: 둘째 정의\n- 용어C: 셋째 정의\n- 용어D: 넷째 정의'},null).length,3);
+assert.equal(quizFns.sameTerm(' 기회 비용 ','기회비용'),true);assert.equal(quizFns.sameTerm('ABC','ａｂｃ'),true);assert.equal(quizFns.sameTerm('비교우위','기회비용'),false);
+assert.match(recallQuizSrc,/sheet\._quizCards=cards/);assert.match(recallQuizSrc,/!sheet\|\|!permitted\(\)\|\|!sheet\.contains\(b\)/);assert.match(tablet,/data-rc-quiz>문제 풀기/);
+console.log('PASS: V173 literal note quiz, uncertainty exclusions, hint controls and non-scoring comparison');
