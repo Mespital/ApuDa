@@ -541,7 +541,21 @@ window.SHIRO_STUDY = (function () {
     items.filter(function(x){return x.rank!==0}).slice(0,2).forEach(function(x){add(x.key,x.title,x.reason+(x.min===null?'':' · 예상 '+x.min+'분'))});
     weak.slice(0,2).forEach(function(x){add('review:'+x.id,x.subject+' · '+x.title,'최근 자기평가 '+(x.rating==='bad'?'모름':'헷갈림')+' · 기존 복습 확인')});
     if(available)p.filter(function(x){return x.incorrect+x.blank+x.manual>0}).slice(0,2).forEach(function(x){add('practice:'+x.subject,x.subject+' 시험 연습 재확인','불일치 '+x.incorrect+' · 미응답 '+x.blank+' · 직접 채점 '+x.manual+'문항')});
-    return {day:snapshot.day,minutes:current.minutes||0,activeDays:current.activeDays||0,weakCount:weak.length,pending:Array.isArray(current.pending)?current.pending.length:0,budget:typeof daily.free==='number'?daily.free:null,next:next,practiceAvailable:available,attempts:available?p.reduce(function(n,x){return n+x.count},0):null,practice:available?p:[]};
+    return {day:snapshot.day,minutes:current.minutes||0,activeDays:current.activeDays||0,weakCount:weak.length,pending:Array.isArray(current.pending)?current.pending.length:0,budget:typeof daily.free==='number'?daily.free:null,next:next,practiceAvailable:available,attempts:available?p.reduce(function(n,x){return n+x.count},0):null,practice:available?p:[],session:coachSessionPlan(snapshot,practice)};
+  }
+  // V195: a bounded, optional study block, not an automatic schedule.
+  function coachSessionPlan(snapshot,practice){
+    var daily=snapshot.daily||{},sprint=snapshot.sprint||{},concepts=snapshot.concepts||{},p=practice&&practice.available&&Array.isArray(practice.subjects)?practice.subjects:[];
+    var budget=typeof daily.free==='number'&&Number.isFinite(daily.free)&&daily.free>=0?Math.floor(daily.free):null,limit=budget===null?25:Math.min(25,budget),remaining=limit,candidates=[],seen=new Set(),checks=[];
+    function add(x){if(!x.key||seen.has(x.key))return;seen.add(x.key);candidates.push(x)}
+    (Array.isArray(daily.rows)?daily.rows:[]).filter(function(x){return x&&x.rank===0}).forEach(function(x){add({key:x.key,title:x.title,subject:x.subject||'',minutes:x.min,rank:0,target:'daily-plan',reason:x.reason,estimated:x.estimated!==false})});
+    (Array.isArray(sprint.rows)?sprint.rows:[]).filter(function(x){return x&&x.dday>=0&&x.dday<=3}).forEach(function(x){var key=x.id; if(!key)return;add({key:key,title:x.title,subject:x.subject||'',minutes:x.dday===0?null:15,rank:1,target:'exam-sprint',reason:x.dday===0?'시험 시간과 준비물 확인':'D-'+x.dday+' · 등록된 시험 범위와 오답 확인',estimated:true})});
+    (Array.isArray(daily.rows)?daily.rows:[]).filter(function(x){return x&&x.rank!==0}).forEach(function(x){add({key:x.key,title:x.title,subject:x.subject||'',minutes:x.min,rank:x.rank,target:x.type==='review'?'review':x.type==='exam'?'exam-sprint':'daily-plan',reason:x.reason,estimated:x.estimated!==false})});
+    (Array.isArray(concepts.items)?concepts.items:[]).forEach(function(x){if(!x||!x.id)return;add({key:'review:'+x.id,title:x.title,subject:x.subject||'',minutes:10,rank:3,target:'concepts',reason:x.rating==='bad'?'모름으로 평가한 개념':'헷갈림으로 평가한 개념',estimated:true})});
+    p.forEach(function(x){if(!x||!x.subject||!(x.incorrect+x.blank+x.manual>0))return;add({key:'practice:'+x.subject,title:x.subject+' 시험 연습 재확인',subject:x.subject,minutes:10,rank:4,target:'subject-home',reason:'불일치·미응답·직접 채점 문항 확인',estimated:true})});
+    candidates.sort(function(a,b){return a.rank-b.rank});
+    var blocks=[];candidates.forEach(function(x){if(x.minutes===null){if(checks.length<3)checks.push({title:x.title,reason:x.reason,target:x.target});return}if(!Number.isFinite(x.minutes)||x.minutes<=0||remaining<=0||blocks.length>=3)return;var requested=Math.max(1,Math.round(x.minutes)),n=Math.min(requested,remaining);remaining-=n;blocks.push({title:x.title,subject:x.subject,minutes:n,requested:requested,partial:n<requested,estimated:x.estimated,target:x.target,reason:x.reason})});
+    return {budget:budget,limit:limit,allocated:limit-remaining,remaining:remaining,blocks:blocks,checks:checks};
   }
   function personalCoachInsights(snapshot,sharedPractice){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return null;
@@ -558,6 +572,7 @@ window.SHIRO_STUDY = (function () {
       lines.push('최근 7일 등록 집중 '+(v.activeDays?v.minutes+'분':'기록 없음')+' · 보완할 복습 '+v.weakCount+'개 · 예정/밀린 복습 '+v.pending+'개');
       lines.push(v.budget===null?'오늘 가용 시간은 확인되지 않았어.':'오늘 일정 기반 가용 시간 추정 '+v.budget+'분. 휴식과 실제 일정도 확인해 줘.');
       if(v.next.length)v.next.forEach(function(x,i){lines.push((i+1)+'. '+x.title+' — '+x.reason)});else lines.push('추천할 등록 기록이 없어. 할 일과 시험 일정을 먼저 등록해 줘.');
+      var block=v.session;if(block){if(block.checks.length)lines.push('시간을 따로 확인할 항목: '+block.checks.map(function(x){return x.title}).join(' · '));lines.push(block.budget===null?'가용 시간이 미확인이므로 실제 여유가 있을 때만 최대 25분 연습해 줘.':'일정 기반 가용 시간 내 최대 '+block.limit+'분 학습 블록 제안.');if(block.blocks.length)block.blocks.forEach(function(x,i){lines.push((i+1)+'. '+x.title+' · '+x.minutes+'분'+(x.partial?' (일부만 시작)':'')+' — '+x.reason)});else lines.push('시간을 배정할 수 있는 등록 항목이 없어. 무리해서 공부 시간을 추가하지 마.');}
     }
     if(!v.practiceAvailable)lines.push('이 기기의 시험 연습 이력을 확인할 수 없어.');
     else if(!v.practice.length)lines.push('최근 30일 저장한 시험 연습 기록이 없어.');

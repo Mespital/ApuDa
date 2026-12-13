@@ -702,3 +702,13 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 .diary-ink-dialog .ink-head{position:sticky;top:0;background:var(--u-surface,#fffefa);padding:6px 0;z-index:2}
 .diary-ink-dialog canvas.ink-pen-only-canvas{touch-action:pan-x pan-y pinch-zoom}
 @media(min-width:768px) and (max-height:850px){.diary-ink-dialog{padding:12px 16px}.diary-ink-dialog .ink-info{margin:4px 0}.diary-ink-dialog .ink-fields,.diary-ink-dialog .ink-tools{margin:6px 0}}
+
+/* V195 — short, schedule-aware coaching block */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-coach-session{border-top:1px solid var(--desk-line);margin-top:14px;padding-top:12px;min-width:0}
+ html.tb.tb-desk body.app .desk-coach-session ol{list-style:decimal;padding-left:24px;margin:8px 0}
+ html.tb.tb-desk body.app .desk-coach-session li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--desk-line)}
+ html.tb.tb-desk body.app .desk-coach-session li small{display:block;overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-coach-session button{min-height:44px}
+ html.tb.tb-desk body.app .desk-coach-checks{border:1px solid var(--desk-line);border-radius:8px;padding:8px;overflow-wrap:anywhere}
+}

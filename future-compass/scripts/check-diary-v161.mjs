@@ -508,3 +508,14 @@ m.clear();assert.ok(health(disk,val).every(x=>x.status==='empty'));m.set('ink','
 const blocked={get length(){throw Error('blocked')},getItem(){throw Error('blocked')}};assert.equal(health(blocked,val)[2].status,'unavailable');assert.equal(health(blocked,val)[0].status,'unavailable');
 assert.match(backupSrc,/data-diary-health-status/);console.log('PASS: V194 read-only integrity, duplicate detection, partial damage, private content exclusion');
 }
+
+{
+const plan=new Function(part(src('shiro-study.js'),'  function coachSessionPlan(','  function personalCoachInsights(')+';return coachSessionPlan;')();
+const snap={daily:{free:20,rows:[{key:'task:a',title:'마감 과제',subject:'수학',rank:0,min:30,reason:'오늘 마감',estimated:false},{key:'date:d',title:'제출',rank:0,min:null,reason:'제출 확인'},{key:'exam:e',title:'시험 범위',rank:1,min:30,type:'exam'},{key:'review:r',title:'복습',rank:3,min:10,type:'review'}]},sprint:{rows:[{id:'exam:e',title:'수학 시험',dday:1},{id:'exam:today',title:'오늘 시험',dday:0}]},concepts:{items:[{id:'r',title:'개념',subject:'수학',rating:'bad'}]}},practice={available:true,subjects:[{subject:'영어',incorrect:1,blank:0,manual:0}]},before=JSON.stringify([snap,practice]);
+let v=plan(snap,practice);assert.equal(v.limit,20);assert.equal(v.allocated,20);assert.equal(v.blocks.length,1);assert.equal(v.blocks[0].title,'마감 과제');assert.equal(v.blocks[0].partial,true);assert.equal(v.checks.length,2);assert.equal(v.checks[1].target,'exam-sprint');assert.equal(v.remaining,0);
+v=plan({...snap,daily:{...snap.daily,free:0}},practice);assert.equal(v.blocks.length,0);assert.equal(v.checks.length,2);assert.equal(v.allocated,0);
+v=plan({daily:{free:null,rows:[]},concepts:{items:[{id:'r',title:'함수',rating:'bad'}]}},practice);assert.equal(v.budget,null);assert.equal(v.limit,25);assert.equal(v.allocated,20);assert.equal(v.blocks[0].target,'concepts');assert.equal(v.blocks[1].target,'subject-home');assert.equal(v.remaining,5);
+v=plan({daily:{free:90,rows:[]}},null);assert.equal(v.limit,25);assert.equal(v.blocks.length,0);assert.equal(v.remaining,25);
+v=plan({daily:{free:90,rows:[{key:'exam:e',rank:1,min:30,type:'exam',title:'범위'}]},sprint:{rows:[{id:'exam:e',dday:1,title:'시험'}]}},null);assert.equal(v.blocks.length,1);assert.equal(v.blocks[0].minutes,15);assert.equal(JSON.stringify([snap,practice]),before);assert.match(tablet,/coachSessionMarkup\(v.session\)/);
+console.log('PASS: V195 bounded optional session, deadline priority, zero and unknown budget, no duplicate exam and no writes');
+}

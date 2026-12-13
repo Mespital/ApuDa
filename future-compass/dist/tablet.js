@@ -525,12 +525,20 @@
       '<article><h3>시험·성장 기록</h3>'+list(g.exams,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date+' · '+(x.dday===0?'D-day':'D-'+x.dday)+' · '+x.source)+'</small><small>'+esc(x.portion?'오늘 범위 '+x.portion.from+'~'+x.portion.to+' '+(x.portion.unit||'p.'):'등록 범위 확인 필요')+'</small>'})+
       '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+resourceMarkup(g.subject,resources)+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+practiceHistoryMarkup(history,historyStore)+'</section>';
   }
+  function coachSessionMarkup(v){
+    if(!v)return '';
+    var target=function(x){return ['daily-plan','exam-sprint','review','concepts','subject-home'].includes(x)?x:'daily-plan'};
+    return '<div class="desk-coach-session"><h3>지금 시작하는 최대 25분 학습</h3><p class="desk-muted">'+esc(v.budget===null?'실제 여유 시간이 있을 때만 이용해.':'가용 시간 추정 '+v.budget+'분 중 '+v.allocated+'분 제안')+' · 제출 및 준비물 확인 시간은 별도야.</p>'+
+      (v.checks.length?'<div class="desk-coach-checks"><b>먼저 시간·상태 확인</b>'+v.checks.map(function(x){return '<div>'+esc(x.title)+' · '+esc(x.reason)+' <button type="button" data-desk-jump="'+target(x.target)+'">확인</button></div>'}).join('')+'</div>':'')+
+      (v.blocks.length?'<ol>'+v.blocks.map(function(x){return '<li><div><b>'+esc(x.subject?x.subject+' · '+x.title:x.title)+'</b><small>'+esc(x.reason)+' · '+(x.estimated?'제안 시간':'등록 예상 시간')+(x.partial?' · 일부만 시작':'')+'</small></div><strong>'+x.minutes+'분</strong><button type="button" data-desk-jump="'+target(x.target)+'">열기</button></li>'}).join('')+'</ol>':'<p class="desk-muted">배정 가능한 등록 항목이 없어. 일정을 먼저 확인해.</p>')+
+      '<p class="desk-muted">타이머는 자동 시작하지 않고 기존 계획·성적·복습 기록을 변경하지 않아.</p></div>';
+  }
   function personalCoachMarkup(v){
     if(!v)return '';
     return '<section class="desk-personal-coach" aria-label="흰둥이 개인 맞춤 학습 코치"><div class="desk-notebook-head"><h2>흰둥이 맞춤 학습 코치</h2><small>기기 내 분석 · '+esc(v.day)+'</small></div><p class="desk-muted">등록된 일정과 학습 기록에 기반한 추천이야. 학교 성적이나 실력을 추정하지 않아.</p>'+
       '<div class="desk-learning-metrics"><div><small>최근 7일 집중</small><b>'+(v.activeDays?v.minutes+'분':'기록 없음')+'</b></div><div><small>보완할 복습</small><b>'+v.weakCount+'개</b></div><div><small>최근 30일 연습 기록</small><b>'+(v.practiceAvailable?v.attempts+'회':'확인 불가')+'</b></div></div>'+
       (v.next.length?'<ol class="desk-note-list">'+v.next.map(function(x){return '<li><b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small></li>'}).join('')+'</ol>':'<p class="desk-muted">추천할 등록 기록이 없어. 할 일이나 시험 범위를 먼저 등록해 봐.</p>')+
-      '<p class="desk-muted">'+esc(v.budget===null?'오늘 가용 시간 미확인': '오늘 일정 기반 가용 시간 추정 '+v.budget+'분')+' · 추천은 계획을 자동 변경하지 않아.</p><button type="button" data-desk-ask="개인 맞춤 학습 코치">흰둥이에게 분석 요청</button><button type="button" data-desk-ask="시험 연습 결과 분석">시험 연습 분석</button></section>';
+      coachSessionMarkup(v.session)+ '<p class="desk-muted">'+esc(v.budget===null?'오늘 가용 시간 미확인': '오늘 일정 기반 가용 시간 추정 '+v.budget+'분')+' · 추천은 계획을 자동 변경하지 않아.</p><button type="button" data-desk-ask="개인 맞춤 학습 코치">흰둥이에게 분석 요청</button><button type="button" data-desk-ask="시험 연습 결과 분석">시험 연습 분석</button></section>';
   }
   // V189: rolling equal windows, recorded evidence only; retain existing storage limits.
   var longDays=30;
