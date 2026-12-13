@@ -308,6 +308,22 @@ window.SHIRO_STUDY = (function () {
     return {text:lines.join('\n\n'),links:['s_stats','s_today']};
   }
   // V179: rolling seven-day proposals, never write schedules or infer available time.
+  // V212: optional undated winter template from recorded self-assessment only.
+  function winterTemplate(concepts){
+    var groups=new Map(),seen=new Set();
+    (concepts&&Array.isArray(concepts.items)?concepts.items:[]).forEach(function(x){
+      if(!x||typeof x.id!=='string'||!x.id||seen.has(x.id)||typeof x.subject!=='string'||!x.subject.trim()||x.subject==='과목 미지정'||!['bad','meh'].includes(x.rating))return;
+      seen.add(x.id);var name=x.subject.trim(),g=groups.get(name)||{subject:name,needs:0,bad:0};
+      g.needs++;if(x.rating==='bad')g.bad++;groups.set(name,g);
+    });
+    var subjects=Array.from(groups.values()).sort(function(a,b){return b.bad-a.bad||b.needs-a.needs||a.subject.localeCompare(b.subject,'ko')}).slice(0,3);
+    var days=Array.from({length:7},function(_,i){
+      if(i===3||i===6)return {day:i+1,minutes:0,subject:null,action:'휴식 또는 밀린 일정 확인'};
+      var j=i>3?i-1:i,s=subjects.length?subjects[j%subjects.length].subject:null;
+      return {day:i+1,minutes:25,subject:s,action:i===5?'핵심 개념을 가리고 다시 설명하고 다음 주 복습 정리':s?'개념 5분 · 기존 문제 15분 · 오답 정리 5분':'직접 선택한 과목: 개념 5분 · 문제 15분 · 정리 5분'};
+    });
+    return {subjects:subjects,days:days,minutes:days.reduce(function(n,d){return n+d.minutes},0)};
+  }
   function weeklyStrategy(day,tasks,dates,reviews,p,concepts,sprint,recent){
     p=p||{};
     var end=addD(day,6),rows=[],seen=new Set(),groups=new Map(),weak=new Map();
@@ -330,12 +346,22 @@ window.SHIRO_STUDY = (function () {
       if(x.min===null){x.proposed=null;manual++}else{estimated+=x.min;x.proposed=remaining===null?null:Math.min(x.min,Math.max(0,remaining));if(x.proposed!==null){remaining-=x.proposed;allocated+=x.proposed}}
       var g=groups.get(x.subject)||{subject:x.subject,count:0,minutes:0,proposed:reference===null?null:0,manual:0};g.count++;if(x.min===null)g.manual++;else g.minutes+=x.min;if(g.proposed!==null&&x.proposed!==null)g.proposed+=x.proposed;groups.set(x.subject,g);
     });
-    return {start:day,end:end,reference:reference,estimated:estimated,allocated:reference===null?null:allocated,manual:manual,remaining:remaining,rows:rows,groups:Array.from(groups.values()),first:rows.slice(0,3)};
+    return {start:day,end:end,reference:reference,estimated:estimated,allocated:reference===null?null:allocated,manual:manual,remaining:remaining,rows:rows,groups:Array.from(groups.values()),first:rows.slice(0,3),winter:winterTemplate(concepts)};
   }
   function weeklyStrategyInsights(){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
     var c=conceptInsights(),e=examSprintInsights(),l=learningInsights();if(!c||!e||!l)return null;
     return weeklyStrategy(today(),state.tasks,state.dates,state.reviews,FC_PLANNER.get()||{},c,e,l);
+  }
+  function winterAnswer(q){
+    var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
+    if(!/^(?:겨울방학|방학)(?:맞춤)?(?:학습계획|공부계획|복습계획)(?:추천|알려줘|해줘|확인)?$/.test(n))return null;
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return {text:'개인 방학 계획은 잠금 해제된 학생 화면에서 확인할 수 있어.',links:[],localOnly:true};
+    var c=conceptInsights(),v=winterTemplate(c),lines=['겨울방학 7일 복습 예시 · 방학 일정 확인 후 시작','5일 × 25분 = '+v.minutes+'분, 휴식 2일. 실제 가용 시간은 미확인이야.'];
+    if(!v.subjects.length)lines.push('보완할 과목 기록이 없어 직접 과목을 선택해 줘.');
+    v.days.forEach(function(d){lines.push(d.day+'일차 · '+(d.subject?d.subject+' · ':'')+(d.minutes?d.minutes+'분 · ':'')+d.action)});
+    lines.push('최근 복습 자기평가 기준이며 고2 선택과목이나 실제 방학 날짜를 추정하지 않아. 계획은 자동 등록하지 않아.');
+    return {text:lines.join('\n'),links:['s_today','s_week','s_review'],localOnly:true};
   }
   function weeklyStrategyAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
@@ -615,6 +641,7 @@ window.SHIRO_STUDY = (function () {
     // 다른 주제로 바뀌면 오래된 대화 맥락을 다음 질문에 오용하지 않는다.
     lastTopic='';lastTopicAt=0;
     var n0=String(text||'').replace(/\s/g,'');
+    var winter=winterAnswer(text);if(winter)return winter;
     var allocation=allocationAnswer(text);if(allocation)return allocation;
     var personal=personalCoachAnswer(text);if(personal)return personal;
     var sprint=examSprintAnswer(text);if(sprint)return sprint;

@@ -655,3 +655,14 @@ let rejected=false;try{await f.warmAssets(c,['tablet.js'],async()=>html,['tablet
 assert.deepEqual(await f.warmAssets(c,['tablet.js','tablet.css'],async a=>a.endsWith('.js')?js:html,['tablet.js']),['tablet.css']);
 console.log('PASS: V209 cache MIME integrity, partial and redirected rejection, valid offline fallback and required asset gate');
 }
+
+
+{
+const gd=src('grades.js'),f=new Function(part(gd,'  function num(','  function subs(')+part(gd,'  function calc(','  function evidenceMarkup(')+';return examReview;')();
+const s={subject:'한국사',ratio:{perf:60,exam:40,mid:20,fin:20},tasks:[{pts:'100',pct:60}]},other={...s,subject:'수학'},g={p:{한국사:{0:100}},t:{한국사:80,수학:90},m:{한국사:39,수학:0},f:{한국사:70},a:.9},raw=JSON.stringify(g);
+const r=f([s,s,other],g);assert.equal(r.rows.length,2);assert.equal(r.complete,1);assert.equal(r.compared,1);assert.equal(r.met,1);assert.equal(r.paired,1);assert.equal(r.rows[0].actual,81.8);assert.equal(r.rows[0].change,31);assert.equal(r.rows[1].mid,0);assert.equal(r.rows[1].actual,null);assert.equal(r.rows[1].gap,null);assert.equal(JSON.stringify(g),raw);
+const winter=new Function(part(study,'  function winterTemplate(','  function weeklyStrategy(')+';return winterTemplate;')();
+const c={items:[{id:'a',subject:'한국사',rating:'bad'},{id:'b',subject:'수학',rating:'meh'},{id:'a',subject:'영어',rating:'bad'},{id:'c',subject:'과목 미지정',rating:'bad'},{id:'d',subject:'국어',rating:'good'}]},before=JSON.stringify(c),w=winter(c);
+assert.deepEqual(w.subjects.map(x=>x.subject),['한국사','수학']);assert.equal(w.days.length,7);assert.equal(w.minutes,125);assert.equal(w.days.filter(x=>x.minutes===0).length,2);assert.equal(w.days[0].subject,'한국사');assert.equal(winter(null).days[0].subject,null);assert.equal(JSON.stringify(c),before);assert.match(tablet,/winterMarkup\(v.winter,v.start\)/);assert.match(study,/var winter=winterAnswer\(text\)/);
+console.log('PASS: V211 post-exam recorded score overview; V212 undated optional winter study template');
+}

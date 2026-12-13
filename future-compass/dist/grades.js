@@ -56,6 +56,23 @@
     var complete=Math.abs(weight-100)<0.000001,target=valid(g.t[s.subject],100);
     return {actual:r1(actual),weight:r1(weight),complete:complete,target:target,gap:complete&&target!==null?r1(actual-target):null,change:mid!==null&&fin!==null?r1(fin-mid):null};
   }
+  // V211: read-only post-exam overview, no guessed grades or missing scores.
+  function examReview(subjects,g){
+    var seen=new Set(),rows=[];
+    (Array.isArray(subjects)?subjects:[]).forEach(function(s){
+      if(!s||typeof s.subject!=='string'||!s.subject.trim()||!s.ratio||seen.has(s.subject))return;
+      seen.add(s.subject);
+      var c=calc(s,g),v=gradeEvidence(s,g,c),valid=function(n){return typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=100};
+      rows.push({subject:s.subject,mid:c.midW>0&&valid(c.mid)?c.mid:null,fin:c.finW>0&&valid(c.fin)?c.fin:null,exam:!!s.ratio.exam,actual:v.complete?v.actual:null,weight:v.weight,target:v.target,gap:v.gap,change:v.change});
+    });
+    return {rows:rows,complete:rows.filter(function(r){return r.actual!==null}).length,compared:rows.filter(function(r){return r.gap!==null}).length,met:rows.filter(function(r){return r.gap!==null&&r.gap>=0}).length,paired:rows.filter(function(r){return r.change!==null}).length};
+  }
+  function examReviewMarkup(v){
+    var fmt=function(x){return x===null?'—':x+'점'},signed=function(x){return x===null?'—':(x>0?'+':'')+x+'점'};
+    return '<section class="card gd-review"><h2>시험 후 성적 돌아보기</h2><p class="muted">전체 입력 '+v.complete+'/'+v.rows.length+'과목 · 목표 비교 '+v.compared+'과목'+(v.compared?' · 목표 충족 '+v.met+'과목':'')+' · 중간·기말 비교 '+v.paired+'과목</p>'+
+      (v.rows.length?'<div class="gd-review-scroll" role="region" aria-label="과목별 입력 성적 비교" tabindex="0"><table><thead><tr><th scope="col">과목</th><th scope="col">중간</th><th scope="col">기말</th><th scope="col">변화</th><th scope="col">환산점수</th><th scope="col">목표차</th></tr></thead><tbody>'+v.rows.map(function(r){return '<tr><th scope="row">'+e(r.subject)+'</th><td>'+fmt(r.mid)+'</td><td>'+fmt(r.fin)+'</td><td>'+signed(r.change)+'</td><td>'+ (r.actual===null?'미완료 ('+r.weight+'%)':fmt(r.actual))+'</td><td>'+signed(r.gap)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p>확인할 과목이 없어.</p>')+
+      '<p class="muted small">같은 학기 입력 자료 기준. 미입력 점수는 0점으로 간주하지 않아. 중간·기말 난이도와 석차가 달라 원점수 변화는 실력 변화가 아니야.</p></section>';
+  }
   function evidenceMarkup(v){
     var signed=function(x){return (x>0?'+':'')+x};
     return '<p class="gd-split">실제 입력 반영 점수 <b>'+v.actual+'점</b> / 확인된 반영 비율 '+v.weight+'%'+(v.complete?' · 전체 입력 완료':' · 미입력 분량은 실제 점수에 포함하지 않음')+'</p>'+
@@ -93,6 +110,7 @@
     var ex = L.filter(function (s) { return s.ratio.exam; }), pf = L.filter(function (s) { return !s.ratio.exam; });
     var h = '<div class="gd-wrap"><section class="gd-head"><h1>🎯 내신 목표 계산기</h1><p>목표 점수를 넣으면 남은 시험에서 몇 점이 필요한지 거꾸로 계산해.' + (fe ? '<br><b>' + e(fe.title.replace(/\(.*?\)/, '')) + ' D-' + dday(fe.date) + '</b> (' + Number(fe.date.slice(5, 7)) + '/' + Number(fe.date.slice(8)) + ' 시작)' : '') + '</p></section>';
     h += '<section class="card gd-opt"><label class="gd-in"><span>아직 안 한 수행평가는</span><select data-gd="a"' + (ro ? ' disabled' : '') + '>' + [[1, '만점 가정'], [0.9, '90% 가정'], [0.8, '80% 가정'], [0.7, '70% 가정']].map(function (o) { return '<option value="' + o[0] + '"' + (Number(g.a) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' + (ro ? '<p class="muted small">엄마 화면은 보기 전용이야. 점수는 승준이가 넣어.</p>' : '') + '</section>';
+    h += examReviewMarkup(examReview(L,g));
     h += '<section class="card"><h2>📝 지필 있는 과목 <small>' + ex.length + '</small></h2><div class="gd-list">' + ex.map(function (s) { return subjCard(s, g, ro); }).join('') + '</div></section>';
     if (pf.length) h += '<section class="card"><h2>🎨 수행평가만 있는 과목 <small>' + pf.length + '</small></h2><div class="gd-list">' + pf.map(function (s) { return subjCard(s, g, ro); }).join('') + '</div></section>';
     h += '<details class="card gd-info"><summary><b>ℹ️ 성취도·등급은 어떻게 정해져?</b></summary><ul>' +
@@ -148,5 +166,6 @@
     '.gd-res{margin:6px 0 0;padding:10px 12px;border-radius:12px;background:var(--u-soft);font-size:15px;line-height:1.5;color:var(--ink)}.gd-res b{font-size:17px;color:var(--accent-ink)}.gd-res.ok{background:var(--u-soft);color:var(--ok-ink)}.gd-res.hard{background:var(--u-soft);color:var(--warn-ink)}.gd-split{margin:0;font-size:12.5px;color:var(--ink-2)}.gd-scale{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink);padding:6px 10px;border-radius:12px;background:var(--u-soft)}' +
     '.gd-opt{padding:12px 14px!important}.gd-info summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}.gd-info summary::-webkit-details-marker{display:none}.gd-info ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6;display:grid;gap:4px}' +
     '.gd-entry{display:flex!important;align-items:center;gap:10px;width:100%;min-height:56px!important;margin:0 0 12px;padding:10px 14px!important;border-radius:16px!important;border:1.5px solid var(--u-line)!important;background:var(--u-surface)!important;color:var(--ink)!important;text-align:left}.gd-entry>span:first-child{font-size:24px;flex:none}.gd-entry>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.gd-entry b{font-size:15px}.gd-entry small{font-size:12.5px;color:var(--ink-2)}.gd-entry i{font-style:normal;font-size:20px;color:var(--accent-ink);flex:none}';
+  css.textContent += '.gd-review-scroll{overflow-x:auto;max-width:100%}.gd-review-scroll table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}.gd-review-scroll th,.gd-review-scroll td{padding:9px 7px;border-bottom:1px solid var(--u-line);text-align:left}.gd-review-scroll:focus-visible{outline:2px solid var(--accent-ink)}';
   document.head.appendChild(css);
 })();

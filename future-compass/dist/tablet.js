@@ -339,6 +339,10 @@
     var a=strategyAction(x,start);
     return '<button type="button" '+(a.go?'data-desk-go="'+esc(a.go)+'"':'data-desk-jump="'+esc(a.jump)+'"')+'>확인</button>';
   }
+  function winterMarkup(v,start){
+    if(!v||!Array.isArray(v.days)||!/^\d{4}-(?:12|01|02)-\d{2}$/.test(start))return '';
+    return '<details class="desk-winter-plan"><summary><b>겨울방학 7일 복습 예시</b></summary><p class="desk-muted">방학 일정 확인 후 시작 · 5일 '+v.minutes+'분 · 휴식 2일 · 자동 등록 안 함</p><ol class="desk-plan-list">'+v.days.map(function(d){return '<li><div><b>'+d.day+'일차 · '+esc(d.subject||(d.minutes?'과목 직접 선택':'휴식'))+'</b><small>'+esc(d.action)+'</small></div><span>'+d.minutes+'분</span></li>'}).join('')+'</ol><p class="desk-muted">최근 자기평가를 참고한 선택형 계획이며 실제 가용 시간이나 방학 날짜는 추정하지 않아.</p><button type="button" data-desk-ask="겨울방학 학습계획">흰둥이에게 설명 요청</button></details>';
+  }
   function weeklyStrategyMarkup(v){
     if(!v||!Array.isArray(v.rows))return '';
     var duration=function(x){return x===null?'미확인':x+'분'};
@@ -348,7 +352,7 @@
       (v.first.length?'<h3>먼저 확인할 3가지</h3><ol class="desk-week-priorities">'+v.first.map(function(x){return '<li><div><b>'+esc(x.subject)+' · '+esc(x.title)+'</b><small>'+esc(x.reason)+' · '+esc(x.date)+'</small><small>'+esc(x.min===null?'시간 확인 필요':x.proposed===null?'예상 '+x.min+'분':x.proposed===0?'추가 시간 확인':x.proposed+'분 제안 / 예상 '+x.min+'분')+'</small></div>'+strategyButton(x,v.start)+'</li>'}).join('')+'</ol>':'<p class="desk-muted">등록된 미완료 계획이나 보완할 개념이 없어.</p>')+
       (v.groups.length?'<h3>과목별 분량</h3><div class="desk-week-allocation">'+v.groups.slice(0,20).map(function(x){return '<div><b>'+esc(x.subject)+'</b><small>대상 '+x.count+'개 · 예상 '+x.minutes+'분 · 일정 확인 '+x.manual+'개</small><small>배분 예시 '+esc(duration(x.proposed))+'</small></div>'}).join('')+'</div>':'')+
       (v.groups.length>20?'<p class="desk-muted">과목 '+v.groups.length+'개 중 20개 표시.</p>':'')+
-      '<p class="desk-muted">최근 등록 집중 시간은 참고량이야. 실제 가용 시간, 학교·학원 일정, 충분한 휴식과 수면을 먼저 확인해. 날짜를 자동 변경하지 않아.</p><button type="button" data-desk-ask="주간 학습 전략">흰둥이에게 주간 전략 질문</button></section>';
+      '<p class="desk-muted">최근 등록 집중 시간은 참고량이야. 실제 가용 시간, 학교·학원 일정, 충분한 휴식과 수면을 먼저 확인해. 날짜를 자동 변경하지 않아.</p><button type="button" data-desk-ask="주간 학습 전략">흰둥이에게 주간 전략 질문</button>'+winterMarkup(v.winter,v.start)+'</section>';
   }
   // V182: read-only subject workspace, exact registered names; no automatic schedule changes.
   var subjectWorkspace='',questionStage='concept';
