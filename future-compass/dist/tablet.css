@@ -532,3 +532,13 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 .rc-quiz-actions button{min-height:44px;padding:8px 12px;border:1px solid var(--u-line);border-radius:6px;background:var(--u-soft);color:var(--ink)}
 .rc-quiz-card [hidden]{display:none!important}
 .rc-quiz-card [data-rc-quiz-result]{border-left:3px solid var(--accent);padding:8px;background:var(--u-soft)}
+
+/* V174 — seven-day exam sprint. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-exam-sprint{min-width:0;border:1px solid var(--desk-line);border-radius:8px;padding:18px;margin:18px 0;scroll-margin-top:110px}
+ html.tb.tb-desk body.app .desk-sprint-list{display:grid;gap:12px}
+ html.tb.tb-desk body.app .desk-sprint-item{min-width:0;border:1px solid var(--desk-line);border-radius:8px;padding:14px;overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-sprint-item h3{font-size:18px;margin:0}
+ html.tb.tb-desk body.app .desk-sprint-item p{line-height:1.55;margin:8px 0}
+ html.tb.tb-desk body.app .desk-sprint-item .desk-review-row button{min-height:44px}
+}
