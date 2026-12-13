@@ -31,8 +31,20 @@
   function put(store, k, v) { return tx(store, 'readwrite', function (s) { return s.put(v, k); }); }
   function del(store, k) { return tx(store, 'readwrite', function (s) { return s.delete(k); }); }
   function all() { return tx('books', 'readonly', function (s) { return s.getAll(); }); }
-  function refresh() { return all().then(function (L) { books = (L || []).sort(function (a, b) { return (b.last || 0) - (a.last || 0); }); loaded = true; if (tab === 'books') render(); }).catch(function () { loaded = true; if (tab === 'books') render(); }); }
+  function refresh() { return all().then(function (L) { books = (L || []).sort(function (a, b) { return (b.last || 0) - (a.last || 0); }); loaded = true; shelfStatus='ready'; if (tab === 'books') render(); }).catch(function () { loaded = true; shelfStatus='error'; if (tab === 'books') render(); }).finally(function(){window.dispatchEvent(new Event('fc-books-index'))}); }
 
+  // V188: metadata only; exact subject names.
+  function permittedBooks(){return !isParent()&&!document.documentElement.classList.contains('pin-locked')}
+  function subjectBooks(rows,subject){
+    var seen=new Set();
+    return (Array.isArray(rows)?rows:[]).filter(function(b){if(!b||typeof b.id!=='string'||!b.id||seen.has(b.id)||b.subject!==subject||!Number.isInteger(b.pages)||b.pages<1)return false;seen.add(b.id);return true}).map(function(b){return {id:b.id,title:String(b.title||'교과서').slice(0,80),subject:b.subject,pages:b.pages,page:Math.max(1,Math.min(b.pages,Number.isInteger(b.page)?b.page:1)),last:Number.isFinite(b.last)?b.last:0,marks:Array.isArray(b.marks)?b.marks.length:0}}).sort(function(a,b){return b.last-a.last||a.id.localeCompare(b.id)});
+  }
+  var shelfStatus='idle';
+  function indexBooks(subject){
+    if(!permittedBooks())return null;
+    if(shelfStatus==='idle'){shelfStatus='loading';refresh()}
+    return {status:shelfStatus,rows:shelfStatus==='ready'?subjectBooks(books,subject):[]};
+  }
   function subjects() {
     var L = window.FC_GRADES && FC_GRADES.subjects ? FC_GRADES.subjects() : null, out = [];
     (L || []).forEach(function (s) { out.push(s.subject); });
@@ -111,15 +123,16 @@
   var PENC = ['#1f1b45', '#d9435d', '#2f6fdb'], HLC = ['rgba(255,214,0,.38)', 'rgba(120,230,160,.38)', 'rgba(255,150,200,.38)'];
   function wideSpread() { return window.innerWidth >= 1000 && window.innerWidth > window.innerHeight; }
   function openBook(id) {
+    if(!permittedBooks()||R||typeof id!=='string'||document.querySelector('dialog[open]'))return;
     get('books', id).then(function (b) {
-      if (!b) return;
+      if (!b||!permittedBooks()||R||document.querySelector('dialog[open]')) return;
       R = { b: b, page: Math.min(b.page || 1, b.pages), spread: wideSpread(), tool: 'hand', ci: 0, ink: {}, undo: [], pencil: false, zoom: 1 };
       b.last = Date.now(); put('books', b.id, b);
       var box = document.createElement('div'); box.className = 'tbk-reader'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', b.title + ' 읽기');
       document.body.appendChild(box); document.documentElement.classList.add('tbk-open'); R.box = box;
-      var ready = b.kind === 'pdf' ? get('files', b.id).then(loadPdf).then(function (d) { R.doc = d; }) : Promise.resolve();
+      var reader=R,ready = b.kind === 'pdf' ? get('files', b.id).then(loadPdf).then(function (d) { if(R!==reader||!permittedBooks()){d.destroy();return}reader.doc = d; }) : Promise.resolve();
       box.innerHTML = '<p class="tbk-loading">책을 펼치는 중…</p>';
-      ready.then(draw).catch(function () { box.innerHTML = '<div class="tbk-err"><p>책을 열지 못했어. 파일이 손상됐거나 기기 저장 공간이 지워졌을 수 있어.</p><button type="button" data-tbk-close>닫기</button></div>'; });
+      ready.then(function(){if(R===reader&&permittedBooks())draw()}).catch(function () { if(R!==reader)return;box.innerHTML = '<div class="tbk-err"><p>책을 열지 못했어. 파일이 손상됐거나 기기 저장 공간이 지워졌을 수 있어.</p><button type="button" data-tbk-close>닫기</button></div>'; });
     });
   }
   function bar() {
@@ -258,7 +271,10 @@
   document.addEventListener('touchstart', function (ev) { if (!R || R.tool !== 'hand' && !R.pencil) return; if (!ev.target.closest('.tbk-stage') || ev.touches.length > 1) { sx = null; return; } sx = [ev.touches[0].clientX, ev.touches[0].clientY]; }, { passive: true });
   document.addEventListener('touchend', function (ev) { if (!R || !sx) return; var t = ev.changedTouches[0], dx = t.clientX - sx[0], dy = t.clientY - sx[1]; sx = null; if (Math.abs(dx) > 70 && Math.abs(dy) < 60 && R.zoom <= 1) go(R.page + (dx < 0 ? 1 : -1) * (R.spread ? 2 : 1)); }, { passive: true });
   window.addEventListener('resize', function () { if (R) { clearTimeout(R.rt); R.rt = setTimeout(draw, 250); } });
-  window.FC_BOOKS = { refresh: refresh, open: openBook };
+  window.FC_BOOKS = { refresh: refresh, open: openBook, subjectIndex:indexBooks };
+  function guardReader(){if(!permittedBooks()&&R)closeR()}
+  window.addEventListener('pin-who',guardReader);
+  if(window.MutationObserver)new MutationObserver(guardReader).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
   var css = document.createElement('style');
   css.textContent = '.tbk-head{padding:2px 2px 10px}.tbk-head h1{margin:0;font-size:24px;color:var(--ink)}.tbk-head p{margin:4px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.55}' +

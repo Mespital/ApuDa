@@ -20,6 +20,10 @@
    return Object.keys(all||{}).map(function(k){return all[k]}).filter(function(p){return p&&validDate(p.date)&&typeof p.subject==='string'&&p.subject.trim()&&p.subject.length<=80})
      .sort(function(a,b){return String(b.updated||b.date).localeCompare(String(a.updated||a.date))||a.subject.localeCompare(b.subject)});
  }
+ function subjectInkIndex(subject){
+   if(!permitted())return null;
+   var all=read();return {available:storageOK,rows:storageOK?savedPages(all).filter(function(p){return p.subject===subject}).map(function(p){return {date:p.date,subject:p.subject,title:clean(p.title,80)}}):[]};
+ }
  function refreshPicker(){
    if(!dlg||!doc)return;
    var picker=dlg.querySelector('[data-ink-pages]');if(!picker)return;
@@ -52,7 +56,7 @@
  function finish(){if(!current)return;if(!permitted()){current=null;pointer=null;return}doc.strokes.push(current);redoStack=[];current=null;pointer=null;dirty=true;paint();persist()}
  function end(force){if(!dlg)return;if(!force&&current&&permitted())finish();if(!force&&!persist()&&!confirm('저장되지 않은 필기가 있어. 저장하지 않고 닫을까?'))return;clearTimeout(saveTimer);saveTimer=null;redoStack=[];dlg.remove();dlg=null;canvas=null;ctx=null;doc=null;current=null;pointer=null;dirty=false;if(!force&&previousFocus&&previousFocus.isConnected)previousFocus.focus();previousFocus=null}
  function load(d,s){if(!validDate(d)||!s)return;if(!persist())return;doc=getPage(d,s);redoStack=[];dlg.querySelector('[data-ink-title]').value=doc.title;paint();refreshPicker();say(storageOK?'필기할 수 있어. 획을 그릴 때마다 이 기기에 자동 저장돼.':'저장소를 읽지 못했어. PNG 내보내기를 사용해 줘.')}
- function open(initialSubject){
+ function open(initialSubject,initialDate){
    if(!permitted()||dlg||document.querySelector('dialog[open]'))return;
    previousFocus=document.activeElement;
    dlg=document.createElement('dialog');dlg.className='diary-ink-dialog';dlg.setAttribute('aria-label','손글씨 공부 노트');
@@ -65,7 +69,7 @@
    if(initial&&!subjects.includes(initial))subjects.push(initial);
    subjects.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;s.append(o)});
    if(initial&&subjects.includes(initial))s.value=initial;
-   d.value=day();canvas=dlg.querySelector('canvas');ctx=canvas.getContext('2d');doc=getPage(d.value,s.value);
+   d.value=validDate(initialDate)?initialDate:day();canvas=dlg.querySelector('canvas');ctx=canvas.getContext('2d');doc=getPage(d.value,s.value);
    if(!ctx){end(true);return}
    dlg.querySelector('[data-ink-title]').value=doc.title;paint();refreshPicker();say(storageOK?'획마다 이 기기에 자동 저장돼.':'저장소 확인 실패. PNG 내보내기를 사용해 줘.');
    d.onchange=s.onchange=function(){if(current)finish();load(d.value,s.value);d.value=doc.date;s.value=doc.subject;refreshPicker()};
@@ -87,7 +91,8 @@
    dlg.querySelector('[data-ink-close]').onclick=function(){end(false)};dlg.addEventListener('cancel',function(e){e.preventDefault();end(false)});
    if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
  }
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-diary-ink]');if(b&&permitted())open(b.dataset.inkInitialSubject)});
+ window.FC_DIARY_INK={subjectIndex:subjectInkIndex};
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-diary-ink]');if(b&&permitted())open(b.dataset.inkInitialSubject,b.dataset.inkInitialDate)});
  window.addEventListener('pin-who',function(){end(true)});
  if(window.MutationObserver)new MutationObserver(function(){if(!permitted())end(true)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  document.addEventListener('visibilitychange',function(){if(document.hidden&&dlg&&permitted()){if(current)finish();persist()}});

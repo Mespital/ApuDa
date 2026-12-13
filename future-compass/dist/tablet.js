@@ -502,7 +502,16 @@
     if(typeof practiceDialog.showModal==='function')practiceDialog.showModal();else practiceDialog.setAttribute('open','');
     if(practiceSession){updatePracticeClock();practiceTick=setInterval(updatePracticeClock,250)}
   }
-  function subjectWorkspaceMarkup(v,day,bank,transfer,history,historyStore){
+  function resourceMarkup(subject,resources){
+    if(!resources)return '';
+    var books=resources.books,ink=resources.ink,rows=books&&books.rows||[],pages=ink&&ink.rows||[];
+    return '<section class="desk-resource-space"><div class="desk-notebook-head"><h3>전자 학습 공간</h3><small>'+esc(subject)+' · 기기 전용</small></div><p class="desk-muted">원본과 필기는 기존 저장소에 보존돼. 과목명이 정확히 같은 자료만 표시해.</p><div class="desk-resource-grid"><article><h4>내 교과서</h4>'+
+      (books&&books.status==='ready'?(rows.length?rows.slice(0,5).map(function(x){return '<button type="button" data-desk-book-open="'+esc(x.id)+'"><b>'+esc(x.title)+'</b><small>'+x.page+'/'+x.pages+'쪽 · 책갈피 '+x.marks+'개 · 이어 읽기</small></button>'}).join(''):'<p class="desk-muted">이 과목에 등록된 교과서가 없어.</p>'):'<p class="desk-muted">'+(books&&books.status==='loading'?'책장 확인 중':'책장 확인 불가')+'</p>')+
+      '<button type="button" data-desk-go="books">내 교과서·공식 자료 열기</button></article><article><h4>저장한 손글씨</h4>'+
+      (ink&&ink.available?(pages.length?pages.slice(0,5).map(function(x){return '<button type="button" data-diary-ink data-ink-initial-subject="'+esc(x.subject)+'" data-ink-initial-date="'+esc(x.date)+'"><b>'+esc(x.title||'손글씨 노트')+'</b><small>'+esc(x.date)+' · 이어 쓰기</small></button>'}).join(''):'<p class="desk-muted">저장한 손글씨가 없어.</p>'):'<p class="desk-muted">필기 저장소 확인 불가</p>')+
+      '<button type="button" data-diary-ink data-ink-initial-subject="'+esc(subject)+'">오늘 필기 열기</button></article></div><div class="desk-ask-list"><button type="button" data-desk-resource-practice>문제은행으로 이동</button><button type="button" data-desk-resource-exam>시험 연습으로 이동</button></div><p class="desk-muted">교과서에서 문제나 시험 범위를 자동 추출하지 않아. 실제 인쇄 쪽수와 파일 쪽수는 다를 수 있어.</p></section>';
+  }
+  function subjectWorkspaceMarkup(v,day,bank,transfer,history,historyStore,resources){
     if(!v||!v.row)return '<section class="desk-subject-home" data-desk-section="subject-home"><h2>과목별 공부방</h2><p class="desk-muted">등록된 과목 기록이 아직 없어. 할 일, 노트, 복습 또는 시험을 등록해 봐.</p></section>';
     var g=v.row,c=g.growth&&g.growth.current;
     function list(items,render){return items.length?'<ul class="desk-note-list">'+items.slice(0,5).map(function(x){return '<li>'+render(x)+'</li>'}).join('')+'</ul>'+(items.length>5?'<p class="desk-muted">전체 '+items.length+'개 중 5개 표시</p>':''):'<p class="desk-muted">해당 기록 없음</p>'}
@@ -512,7 +521,7 @@
       '<article><h3>오답·맞춤 문제</h3>'+list(g.reviews,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>맞춤 문제</button>'})+'<button type="button" data-desk-go="review">전체 복습</button></article>'+
       '<article><h3>학습 노트</h3>'+list(g.notes,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date)+'</small>'})+(g.notes.length?'<button type="button" data-desk-subject-notes="'+esc(g.subject)+'">이 과목 노트 보기</button>':'')+'<button type="button" data-diary-ink data-ink-initial-subject="'+esc(g.subject)+'">이 과목 손글씨</button></article>'+
       '<article><h3>시험·성장 기록</h3>'+list(g.exams,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date+' · '+(x.dday===0?'D-day':'D-'+x.dday)+' · '+x.source)+'</small><small>'+esc(x.portion?'오늘 범위 '+x.portion.from+'~'+x.portion.to+' '+(x.portion.unit||'p.'):'등록 범위 확인 필요')+'</small>'})+
-      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+practiceHistoryMarkup(history,historyStore)+'</section>';
+      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+resourceMarkup(g.subject,resources)+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+practiceHistoryMarkup(history,historyStore)+'</section>';
   }
   function personalCoachMarkup(v){
     if(!v)return '';
@@ -549,7 +558,8 @@
     var transfer=null;try{if(subjectHome&&subjectHome.selected&&window.FC_RECALL&&FC_RECALL.transferBank)transfer=FC_RECALL.transferBank(subjectHome.selected)}catch(e){}
     var historyStore={entries:[],bad:0,count:0,available:false},practiceHistory=null;try{if(subjectHome&&subjectHome.selected){historyStore=practiceEntries(localStorage);practiceHistory=practiceAnalysis(historyStore.entries,subjectHome.selected)}}catch(e){}
     var personalCoach=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.personalCoachInsights)personalCoach=SHIRO_STUDY.personalCoachInsights(snapshot)}catch(e){}
-    var data=JSON.stringify([personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
+    var resources=null;try{if(subjectHome&&subjectHome.selected)resources={books:window.FC_BOOKS&&FC_BOOKS.subjectIndex?FC_BOOKS.subjectIndex(subjectHome.selected):null,ink:window.FC_DIARY_INK&&FC_DIARY_INK.subjectIndex?FC_DIARY_INK.subjectIndex(subjectHome.selected):null}}catch(e){}
+    var data=JSON.stringify([resources,personalCoach,practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&el.dataset.key===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     el.dataset.key=data;
@@ -634,7 +644,7 @@
       (sprint.rows.length>7?'<p class="desk-muted">가까운 시험 7개 표시 · 전체 시험 '+sprint.rows.length+'개</p>':'')+
       '<div class="desk-ask-list"><button type="button" data-desk-go="dates">시험 일정·범위</button><button type="button" data-desk-ask="시험 직전 복습">흰둥이에게 확인</button></div><p class="desk-muted">과목명이 정확히 같은 복습만 연결해. 실제 시험 범위 포함 여부는 직접 확인해 줘. 학교 공지만으로 과목·범위를 추정하지 않아.</p></section>';
     }
-    el.innerHTML=historyHtml+coachMarkup(coach)+subjectWorkspaceMarkup(subjectHome,day,bank,transfer,practiceHistory,historyStore)+personalCoachMarkup(personalCoach)+weeklyStrategyMarkup(weeklyStrategy)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
+    el.innerHTML=historyHtml+coachMarkup(coach)+subjectWorkspaceMarkup(subjectHome,day,bank,transfer,practiceHistory,historyStore,resources)+personalCoachMarkup(personalCoach)+weeklyStrategyMarkup(weeklyStrategy)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+subjectGrowthMarkup(subjectGrowth)+report;
@@ -834,6 +844,8 @@
       var active=content.querySelector('[data-desk-workspace][aria-pressed="true"]');if(active)active.focus({preventScroll:true});return;
     }
     if(b.hasAttribute('data-desk-ink-shortcut')){var ink=document.querySelector('.desk-library [data-diary-ink]');if(ink)ink.click();return}
+    if(b.hasAttribute('data-desk-book-open')){var index=window.FC_BOOKS&&FC_BOOKS.subjectIndex&&FC_BOOKS.subjectIndex(subjectWorkspace);if(index&&index.rows.some(function(x){return x.id===b.dataset.deskBookOpen}))FC_BOOKS.open(b.dataset.deskBookOpen);return}
+    if(b.hasAttribute('data-desk-resource-practice')||b.hasAttribute('data-desk-resource-exam')){var target=document.querySelector(b.hasAttribute('data-desk-resource-practice')?'.desk-staged-bank':'.desk-practice-launch');if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'auto'})}return}
     if(b.hasAttribute('data-desk-practice-start')){openPractice(b);return}
     if(b.hasAttribute('data-desk-practice-delete')){
       var id=b.dataset.deskPracticeDelete,list=practiceEntries(localStorage),entry=list.entries.find(function(x){return x.id===id&&x.subject===subjectWorkspace});
@@ -883,7 +895,7 @@
     // Only follow app re-renders, not clock text changes or our own insertions.
     if(records.some(function(r){return Array.from(r.addedNodes).concat(Array.from(r.removedNodes)).some(function(n){return n.nodeType===1&&!n.classList.contains('desk-overview')&&!n.classList.contains('desk-journal')&&!n.classList.contains('desk-notebook')&&!n.classList.contains('desk-library')&&!n.classList.contains('desk-section-nav')})}))queue();
   }).observe(content,{childList:true});
-  ['resize','hashchange','pin-unlocked','pin-who','fc-schedule-updated','fc-diary-backup-restored'].forEach(function(n){window.addEventListener(n,queue)});
+  ['resize','hashchange','pin-unlocked','pin-who','fc-schedule-updated','fc-diary-backup-restored','fc-books-index'].forEach(function(n){window.addEventListener(n,queue)});
   if(window.MutationObserver)new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',function(){if(document.hidden)stopWake();else {queue();grab()}});
   window.addEventListener('pagehide',function(){requested=false;stopWake()});
