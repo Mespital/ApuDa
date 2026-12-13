@@ -265,13 +265,25 @@
     });
   }
 
+  // V176: use the same task/review identifiers and action handlers as the original planner.
+  function coachRowAction(x){
+    var target=x.type==='review'?'review':x.type==='exam'?'exam-sprint':x.type==='deadline'?'daily-plan':'tasks';
+    var out={target:target,title:x.title,reason:x.reason},key=typeof x.key==='string'?x.key:'';
+    if(x.type==='task'&&key.startsWith('task:')&&key.length>5)out.taskId=key.slice(5);
+    if(x.type==='review'&&key.startsWith('review:')&&key.length>7){out.reviewId=key.slice(7);out.due=x.date}
+    return out;
+  }
+  function coachActionMarkup(x){
+    if(x.taskId)return '<button type="button" data-pl-play="'+esc(x.taskId)+'">바로 집중</button>';
+    if(x.reviewId)return '<button type="button" data-rc-open="'+esc(x.reviewId)+'" data-d="'+esc(x.due||'')+'"'+(x.quiz?' data-rc-quiz':'')+'>'+(x.quiz?'맞춤 문제':'기억 확인')+'</button>';
+    return '<button type="button" data-desk-jump="'+esc(x.target)+'">지금 확인</button>';
+  }
   // V175: derive coaching from existing records only; no new storage or network.
   function coachModel(day,model,daily,current,concepts,reviewRows,sprint,planner,growth){
     if(!model||!daily||!current||!concepts||!Array.isArray(reviewRows)||!sprint||!growth)return null;
     var rows=Array.isArray(daily.rows)?daily.rows:[],exams=Array.isArray(sprint.rows)?sprint.rows:[],weak=Array.isArray(concepts.items)?concepts.items:[];
     var urgent=rows.find(function(x){return x.rank===0}),exam=exams.find(function(x){return x.dday>=0&&x.dday<=3}),first=rows[0];
-    var action=function(x){return x.type==='review'?'review':x.type==='exam'?'exam-sprint':x.type==='deadline'?'daily-plan':'tasks'};
-    var next=urgent?{target:action(urgent),title:urgent.title,reason:urgent.reason}:exam?{target:'exam-sprint',title:exam.title,reason:exam.stage+' · 등록 일정 기준'}:first?{target:action(first),title:first.title,reason:first.reason}:weak.length?{target:'concepts',title:weak[0].title,reason:'최근 복습 자기평가에서 보완 필요'}:{target:'growth',title:'학습 기록 확인',reason:'등록된 미완료 우선 계획 없음'};
+    var next=urgent?coachRowAction(urgent):exam?{target:'exam-sprint',title:exam.title,reason:exam.stage+' · 등록 일정 기준'}:first?coachRowAction(first):weak.length?{target:'concepts',title:weak[0].title,reason:'최근 복습 자기평가에서 보완 필요',reviewId:weak[0].id,due:day,quiz:true}:{target:'growth',title:'학습 기록 확인',reason:'등록된 미완료 우선 계획 없음'};
     var todayFocus=(current.daily||[]).find(function(x){return x.date===day}),mins=todayFocus?todayFocus.min:0;
     var ratings={good:0,meh:0,bad:0};
     Object.values((planner||{}).recall||{}).forEach(function(h){if(Array.isArray(h))h.forEach(function(x){if(x&&x.d===day&&Object.prototype.hasOwnProperty.call(ratings,x.r))ratings[x.r]++})});
@@ -289,9 +301,9 @@
   function coachMarkup(c){
     if(!c)return '<section class="desk-coach" data-desk-section="coach"><h2>흰둥이 통합 학습 코치</h2><p class="desk-muted">학습 기록을 확인하는 중이야. 기존 메뉴를 이용해 줘.</p></section>';
     return '<section class="desk-coach" data-desk-section="coach"><div class="desk-notebook-head"><h2>흰둥이 통합 학습 코치</h2><small>오늘 · 실제 기록 기반</small></div>'+
-      '<div class="desk-coach-next"><small>지금 추천하는 한 가지</small><h3>'+esc(c.next.title)+'</h3><p>'+esc(c.next.reason)+'</p><button type="button" data-desk-jump="'+esc(c.next.target)+'">지금 확인</button></div>'+
+      '<div class="desk-coach-next"><small>지금 추천하는 한 가지</small><h3>'+esc(c.next.title)+'</h3><p>'+esc(c.next.reason)+'</p>'+coachActionMarkup(c.next)+'</div>'+
       '<ol class="desk-coach-steps">'+c.steps.map(function(x){return '<li><div><b>'+esc(x.label)+'</b><small>'+esc(x.detail)+'</small></div><button type="button" '+(x.go?'data-desk-go="'+esc(x.go)+'"':'data-desk-jump="'+esc(x.target)+'"')+'>'+esc(x.button)+'</button></li>'}).join('')+'</ol>'+
-      '<p class="desk-muted">복습 평가와 계획 변경은 기존 메뉴에 저장되며 추천도 다시 계산돼. 자기평가·기록은 시험 성적이나 실제 총 공부시간의 추정치가 아니야.</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">흰둥이에게 질문</button></div></section>';
+      '<p class="desk-muted">추천 항목을 눌러 바로 시작할 수 있어. 시험 범위와 제출 일정은 먼저 확인해 줘. 복습 평가와 계획 변경은 기존 메뉴에 저장되며 추천도 다시 계산돼. 자기평가·기록은 시험 성적이나 실제 총 공부시간의 추정치가 아니야.</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">흰둥이에게 질문</button></div></section>';
   }
   function drawNotebook(content,day,planner,model){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,typeof state!=='undefined'&&Array.isArray(state.tasks)?weeklyTaskReader(state.tasks,planner):readModel), m=chosen===day?model:readModel(chosen);

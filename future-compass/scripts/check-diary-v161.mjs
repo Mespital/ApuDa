@@ -265,7 +265,7 @@ assert.match(study,/examSprintInsights: examSprintInsights/);assert.match(tablet
 console.log('PASS: V174 exam sprint stages, exact subject matching, date bounds, range provenance and non-mutation');
 
 {
-const coachFn=new Function(part(tablet,'  function coachModel(','  function coachMarkup(')+';return coachModel;')();
+const coachFn=new Function(part(tablet,'  function coachRowAction(','  function coachMarkup(')+';return coachModel;')();
 const cd='2026-12-13', cm={tasks:[{id:'a'},{id:'b'}],left:[{id:'a'}]}, cp={rows:[{rank:0,type:'task',title:'오늘 마감',reason:'오늘 마감'}]}, ci={daily:[{date:cd,min:25}]}, cc={items:[{id:'r',title:'함수'}]}, cr=[{id:'r',overdue:true}], ce={rows:[{dday:1,title:'수학 시험',stage:'D-1 마무리'}]}, ch={recall:{r:[{d:cd,r:'meh'},{d:'2026-12-12',r:'good'}]}}, cg={now:90};
 const args=[cd,cm,cp,ci,cc,cr,ce,ch,cg], beforeCoach=JSON.stringify(args), co=coachFn(...args);
 assert.equal(co.steps.length,6);assert.equal(co.next.title,'오늘 마감');assert.equal(co.next.target,'tasks');
@@ -278,4 +278,29 @@ assert.equal(coachFn(cd,cm,{rows:[]},ci,{items:[]},[],{rows:[]},ch,cg).next.targ
 assert.equal(coachFn(cd,cm,null,ci,cc,cr,ce,ch,cg),null);
 assert.match(tablet,/coachMarkup\(coach\)/);assert.match(tablet,/data-desk-section="coach"/);
 console.log('PASS: V175 coaching, priority, deduplication, records and read-only state');
+}
+
+{
+const plannerSource=src('planner.js');
+const mode=new Function(part(plannerSource,'  function focusTaskMode(','  function focusAccess(')+';return focusTaskMode;')();
+const fresh={duration:1500,remaining:1500,end:0},paused={duration:1500,remaining:500,end:0},running={duration:1500,remaining:500,end:999},rest={duration:300,remaining:300,end:0,brk:true},task={id:'a',done:false};
+assert.equal(mode(fresh,'','a',task,false),'start');
+assert.equal(mode(paused,'a','a',task,false),'resume');
+assert.equal(mode(paused,'b','a',task,false),'busy');
+assert.equal(mode(paused,'','a',task,false),'busy');
+assert.equal(mode(running,'a','a',task,false),'running');
+assert.equal(mode(running,'b','a',task,false),'busy');
+assert.equal(mode(rest,'','a',task,false),'break');
+assert.equal(mode(fresh,'','a',{done:true},false),'unavailable');
+assert.equal(mode(fresh,'','a',null,false),'unavailable');
+assert.equal(mode(fresh,'','a',task,true),'unavailable');
+const coach=new Function(part(tablet,'  function coachRowAction(','  function coachMarkup(')+';return {coachModel,coachRowAction};')();
+const row={key:'task:a',type:'task',title:'과제',reason:'마감'};
+assert.equal(coach.coachRowAction(row).taskId,'a');
+assert.equal(coach.coachRowAction({key:'review:r',type:'review',date:'2026-12-13'}).reviewId,'r');
+assert.equal(coach.coachRowAction({key:'task:a',type:'deadline'}).taskId,undefined);
+assert.equal(coach.coachRowAction({key:'review:',type:'review'}).reviewId,undefined);
+assert.match(tablet,/coachActionMarkup\(c.next\)/);
+assert.match(plannerSource,/String\(task.subject\|\|''\)/);
+console.log('PASS: V176 direct actions, timer attribution, paused/running protection, completed and excluded tasks, explicit subject');
 }
