@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/future-compass-browser-check.yml', 'future-compass/dist/tablet.js', 'future-compass/dist/tablet.css', 'future-compass/dist/shiro-study.js', 'future-compass/dist/shiro-help.js', 'future-compass/dist/today-focus.js', 'future-compass/dist/diary-ink.js', 'future-compass/dist/diary-backup.js', 'future-compass/dist/review-recall.js', 'future-compass/dist/study.html']
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/future-compass-browser-check.yml', 'future-compass/dist/tablet.js', 'future-compass/dist/tablet.css', 'future-compass/dist/shiro-study.js', 'future-compass/dist/shiro-help.js', 'future-compass/dist/today-focus.js', 'future-compass/dist/diary-ink.js', 'future-compass/dist/diary-backup.js', 'future-compass/dist/review-recall.js', 'future-compass/dist/study.html']
 permissions:
   contents: read
 jobs:
@@ -15,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check diary regression
+        run: node future-compass/scripts/check-diary-v161.mjs
       - name: Install pinned browser test engine
         run: |
           mkdir -p "$RUNNER_TEMP/fc-browser"
@@ -74,6 +79,7 @@ jobs:
             f=await fixture(web,{width:1024,height:1366},true);const p=f.page;
             await check('WebKit 1024x1366 diary opens and sample data renders',async()=>{await visible(p,'.desk-overview');await visible(p,'.desk-growth');assert.match(await p.locator('#content').innerText(),/QA 수학 연습/);await narrow(p)});
             await check('Shared daily plan displays actual fixture tasks',async()=>{await visible(p,'.desk-daily-plan');assert.match(await p.locator('.desk-daily-plan').innerText(),/QA 수학 연습/);assert.ok(await p.locator('.desk-plan-list li').count()>0);await narrow(p)});
+            await check('Integrated coach renders six linked stages from actual fixture',async()=>{await visible(p,'.desk-coach');assert.equal(await p.locator('.desk-coach-steps li').count(),6);assert.match(await p.locator('.desk-coach').innerText(),/QA 수학 연습/);assert.match(await p.locator('.desk-coach').innerText(),/25분/);await click(p,'.desk-coach [data-desk-jump="quiz"]');assert.equal(await p.locator('.desk-quiz').getAttribute('tabindex'),'-1');await narrow(p)});
             await check('Today and overdue review queue agree',async()=>{await visible(p,'.desk-review-queue [data-rc-open="qa-review"]');assert.equal(await p.locator('.desk-review-queue [data-rc-open="qa-review"]').count(),1)});
             await check('Month opens and date selection changes notebook',async()=>{await click(p,'[data-desk-month-toggle]');await visible(p,'.desk-month-grid');await click(p,'.desk-month-grid [data-desk-date="'+prev+'"]');await visible(p,'.desk-day-page');await click(p,'.desk-day-page [data-desk-date="'+day+'"]')});
             await check('Period selector updates report range',async()=>{await click(p,'[data-desk-period="이번달"]');assert.equal(await p.locator('[data-desk-period="이번달"]').getAttribute('aria-pressed'),'true')});
@@ -81,7 +87,7 @@ jobs:
             await check('Recall reveals answer and saves rating locally',async()=>{await click(p,'.desk-review-queue [data-rc-open="qa-review"]');await visible(p,'.rc-sheet');await click(p,'[data-rc-show]');await click(p,'[data-rc-rate="meh"]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('fc_planner_v1')).recall?.['qa-review']?.some(x=>x.r==='meh'));await p.locator('.rc-sheet').waitFor({state:'hidden'})});
             await check('Concept evidence updates after a real recall rating',async()=>{await visible(p,'.desk-concepts');await p.locator('.desk-concepts [data-rc-open="qa-review"]:not([data-rc-quiz])').waitFor({state:'visible'});assert.match(await p.locator('.desk-concepts').innerText(),/헷갈림/);await click(p,'.desk-concepts [data-rc-open="qa-review"]:not([data-rc-quiz])');await visible(p,'.rc-sheet');await click(p,'[data-rc-show]');await click(p,'[data-rc-rate="good"]');await p.locator('.rc-sheet').waitFor({state:'hidden'});await p.locator('.desk-concepts [data-rc-open="qa-review"]:not([data-rc-quiz])').waitFor({state:'detached'});assert.match(await p.locator('.desk-concepts').innerText(),/어려웠다가 잘 앎/)});
             await check('Note quiz displays stored definition and staged answer',async()=>{
-              await p.evaluate(()=>{localStorage.setItem('fc_notes_v1',JSON.stringify([{id:'qa-note',review:'qa-review',date:'2026-12-13',subject:'수학',sum:'🔑 용어\n- 함수: 각 입력에 하나의 출력 대응\n⚠️ 확인\n- 미검증: 추정'}]));const p=FC_PLANNER.get();p.again['qa-review']=[new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date())];p.againDone={};FC_PLANNER.save();});
+              await p.evaluate(()=>{localStorage.setItem('fc_notes_v1',JSON.stringify([{id:'qa-note',review:'qa-review',date:'2026-12-13',subject:'수학',sum:'🔑 용어\n- 함수: 각 입력에 하나의 출력 대응\n⚠️ 확인\n- 미검증: 추정'}]));const p=FC_PLANNER.get();p.again['qa-review']=[new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date())];p.againDone={};FC_PLANNER.save();render();});
               await p.locator('.desk-quiz [data-rc-quiz]').first().waitFor({state:'visible'});
               await click(p,'.desk-quiz [data-rc-quiz]');await visible(p,'.rc-quiz-card');
               assert.match(await p.locator('.rc-quiz-card').first().innerText(),/각 입력에 하나의 출력 대응/);
@@ -123,7 +129,7 @@ jobs:
               await click(p,'[data-diary-backup-close]');
             });
             await check('Landscape 1366x1024 and split width 820 remain usable',async()=>{for(const viewport of [{width:1366,height:1024},{width:820,height:1180}]){await p.setViewportSize(viewport);await visible(p,'.desk-overview');await narrow(p)}});
-            await check('Parent switch removes private diary sections',async()=>{await p.evaluate(()=>PinGate.switchWho());await click(p,'[data-role="parent"]');await p.waitForFunction(()=>PinGate.who()==='parent'&&!document.documentElement.classList.contains('pin-locked'));await p.locator('.desk-overview').waitFor({state:'detached'});assert.equal(await p.locator('.desk-library').count(),0)});
+            await check('Parent switch removes private diary sections',async()=>{await p.evaluate(()=>PinGate.switchWho());await click(p,'[data-role="parent"]');await p.waitForFunction(()=>PinGate.who()==='parent'&&!document.documentElement.classList.contains('pin-locked'));await p.locator('.desk-overview').waitFor({state:'detached'});assert.equal(await p.locator('.desk-library').count(),0);assert.equal(await p.locator('.desk-coach').count(),0)});
             console.log('WebKit uncaught errors count '+f.errors.length);
             await check('WebKit no uncaught JavaScript errors',async()=>assert.deepEqual(f.errors,[]));
           }finally{await f?.context.close();await web.close()}
