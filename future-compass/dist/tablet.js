@@ -442,6 +442,8 @@
     if(!child()||root.classList.contains('pin-locked'))return null;
     var v=practiceEntries(localStorage);return v.available?{available:true,subjects:practiceCoachSummary(v.entries,day),bad:v.bad}:{available:false,subjects:[],bad:0};
   }};
+  // V191: single shared validator for portable local backups, never exposes data itself.
+  if(typeof window!=='undefined')window.FC_PRACTICE_BACKUP={validate:function(x){if(!child()||root.classList.contains('pin-locked'))return null;return validatePracticeEntry(x)}};
   function practiceHistoryMarkup(h,store){
     if(!h)return '';
     var v=h.latest,counts=v&&v.counts;
@@ -450,7 +452,7 @@
       (v?'<div class="desk-learning-metrics"><div><small>최근 표기 일치율</small><b>'+(h.rate===null?'비교 없음':h.rate+'%')+'</b></div><div><small>비교 가능한 이전 대비</small><b>'+(h.delta===null?'비교 기록 부족':(h.delta>0?'+':'')+h.delta+'%p')+'</b></div><div><small>재확인 문항</small><b>'+h.needs.length+'개</b></div></div><p>최근 연습: '+esc(new Date(v.at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'}))+' · 일치 '+counts.correct+' · 불일치 '+counts.incorrect+' · 직접 채점 '+counts.manual+' · 미응답 '+counts.blank+'</p>'+
       (h.needs.length?'<h4>다음 학습에서 확인할 문항</h4><ul class="desk-note-list">'+h.needs.slice(0,5).map(function(q){return '<li><b>'+esc(q.question)+'</b><small>'+esc(q.status==='manual'?'직접 채점':q.status==='blank'?'미응답':'표기 불일치')+'</small></li>'}).join('')+'</ul><button type="button" data-desk-jump="week-strategy">주간 학습 전략 확인</button>':'<p class="desk-muted">최근 연습에서 추가 확인할 문항이 없어.</p>')+
       '<h4>최근 기록</h4>'+h.recent.map(function(x){return '<details><summary>'+esc(new Date(x.at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' · '+esc(x.scopeTitle)+' · '+x.rows.length+'문항</summary>'+x.rows.map(function(q){return '<article><b>'+esc(q.question)+'</b><p>내 답: '+esc(q.answer||'미응답')+'</p><p>저장 답: '+esc(q.expected)+'</p><small>'+esc(q.status==='correct'?'표기 일치':q.status==='incorrect'?'표기 불일치':q.status==='manual'?'직접 채점':'미응답')+'</small></article>'}).join('')+'<button type="button" data-desk-practice-delete="'+esc(x.id)+'">이 연습 기록 삭제</button></details>'}).join(''):'<p class="desk-muted">아직 저장한 연습 기록이 없어.</p>')+
-      '<p class="desk-muted">최대 '+practiceLimit+'회 · 최근 5회 표시 · 기기 저장소 삭제 시 사라질 수 있어. 가족 동기화와 기존 필기 백업에는 포함되지 않아.</p></section>';
+      '<p class="desk-muted">최대 '+practiceLimit+'회 · 최근 5회 표시 · 기기 저장소 삭제 시 사라질 수 있어. 가족 동기화에는 포함되지 않아. 다이어리 백업으로 별도 보관할 수 있어.</p></section>';
   }
   function closePractice(restore){
     clearInterval(practiceTick);practiceTick=null;practiceSession=null;practicePending=null;

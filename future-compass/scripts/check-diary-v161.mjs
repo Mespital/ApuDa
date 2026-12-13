@@ -467,3 +467,18 @@ console.log('PASS: V190 isolated ink write keys, close flush, cancellation, stor
 {
 const files=new Function(part(src('textbook.js'),'  async function fileRecord(','  function putFile(')+';return {fileRecord,fileBlob};')();const original=new Blob(['test'],{type:'image/png'}),record=await files.fileRecord(original);assert.equal(record.version,1);assert.equal(record.bytes.byteLength,4);assert.equal(await files.fileBlob(record).text(),'test');assert.equal(files.fileBlob(original),original);assert.ok(rejects(()=>files.fileBlob(null)));console.log('PASS: V190 legacy Blob and byte-record compatibility');
 }
+
+{
+const backup2=new Function('INK','FAV','APP','MAX_FILE','MAX_INK',part(backupSrc,'function obj(','function message(')+';return {inspect,attemptSnapshot,attemptMerge,mergeV2,applyV2};')('ink','fav','future-compass-diary-local',4194304,2000000);
+const val=new Function(part(tablet,'  function validatePracticeEntry(','  function practiceEntries(')+';return validatePracticeEntry;')();
+const q={question:'정의',answer:'함수',expected:'함수',source:'노트',auto:true,status:'correct'},a={version:1,id:'a',subject:'수학',scope:'',scopeTitle:'과목 전체',range:null,at:1000,minutes:5,elapsed:10,expired:false,rows:[q]},c={...a,id:'c'},prefix='fc-practice-attempt-v1:',raw=JSON.stringify(val(a)),m=new Map([[prefix+'a',raw]]),disk={get length(){return m.size},key:i=>Array.from(m.keys())[i],getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+const before={ink:{},favorites:[],rawInk:null,rawFavorites:null,attemptSnapshot:backup2.attemptSnapshot(disk,val)},file={app:'future-compass-diary-local',version:2,createdAt:'2026-12-13T00:00:00Z',ink:{},favorites:['x'],attempts:[{...a,at:2000},c]};
+const imported=backup2.inspect(JSON.stringify(file),val),result=backup2.mergeV2(before,imported,val);assert.equal(result.practice.conflicts,1);assert.equal(result.practice.added.length,1);assert.equal(result.practice.added[0].id,'c');
+backup2.applyV2(disk,before,result,val);assert.equal(m.get(prefix+'a'),raw);assert.equal(JSON.parse(m.get(prefix+'c')).id,'c');assert.equal(m.get('fav'),'["x"]');assert.ok(rejects(()=>backup2.applyV2(disk,before,result,val),'changed'));
+assert.equal(backup2.attemptMerge(before.attemptSnapshot,[a],val).identical,1);assert.ok(rejects(()=>backup2.inspect(JSON.stringify({...file,attempts:[a,a]}),val)));assert.ok(rejects(()=>backup2.inspect(JSON.stringify({...file,attempts:[{...a,rows:[{...q,status:'incorrect'}]}]}),val)));
+const legacy=backup2.inspect(JSON.stringify({...file,version:1}),val);assert.equal(backup2.mergeV2(before,legacy,val).practice.added.length,0);
+m.delete(prefix+'c');m.delete('fav');const failure={get length(){return m.size},key:disk.key,getItem:disk.getItem,removeItem:disk.removeItem,setItem:(k,v)=>{if(k===prefix+'c')throw Error('quota');m.set(k,v)}};
+assert.ok(rejects(()=>backup2.applyV2(failure,before,result,val),'storage'));assert.equal(m.has('fav'),false);assert.equal(m.get(prefix+'a'),raw);m.set(prefix+'broken','not-json');assert.ok(rejects(()=>backup2.attemptSnapshot(disk,val)));assert.equal(m.get(prefix+'broken'),'not-json');
+assert.match(tablet,/FC_PRACTICE_BACKUP/);assert.doesNotMatch(src('family-sync.js'),/fc-practice-attempt-v1/);
+console.log('PASS: V191 legacy and v2 backup validation, practice conflict preservation, stale preview and rollback');
+}
