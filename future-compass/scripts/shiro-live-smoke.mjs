@@ -255,6 +255,16 @@ try {
   const ok=r.ok&&s.includes('restoreFocus===true&&allowed()')&&s.includes("typeof dlg.showModal==='function'");
   row('diary-v168-dialog-accessibility',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / backup dialog focus and fallback '+ok);
 } catch(e){row('diary-v168-dialog-accessibility','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('var examMemo=null;')&&s.includes('function weeklyTaskReader(')&&s.includes('if(document.hidden)return;tick()');
+  row('diary-v169-render-efficiency',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / calendar cache, weekly task indexing, hidden tab guard '+ok);
+} catch(e){row('diary-v169-render-efficiency','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/sw.js');const s=await r.text();
+  const ok=r.ok&&s.includes('async function warmAssets(')&&s.includes('async function serveAsset(')&&s.includes('required offline assets unavailable');
+  row('diary-v169-offline-worker',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / bounded cache and fallback safeguards '+ok);
+} catch(e){row('diary-v169-offline-worker','fail',e.name+': '+e.message);}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
