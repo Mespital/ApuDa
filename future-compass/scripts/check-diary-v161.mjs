@@ -730,3 +730,17 @@ const rows=[{id:'b',subject:'생명과학',pages:20,page:6,marks:[{p:3,label:' �
 assert.deepEqual(m.subjectBooks(rows,'생명과학')[0].bookmarks,[{page:3,label:'세포'},{page:8,label:'유전'}]);assert.equal(m.subjectBooks(rows,'수학').length,0);assert.deepEqual(m.bookSubjectChoices(['수학','생명과학'],plan,rows),['수학','생명과학','사회문화','경제수학']);assert.equal(JSON.stringify(rows),raw);assert.match(tablet,/data-desk-book-page/);assert.match(b,/function openBook\(id,initialPage\)/);assert.match(tablet,/coursePreparationMarkup\(v.courses\)/);
 console.log('PASS: V221 course preparation evidence and V222 selected textbook subjects and safe bookmark shortcuts');
 }
+
+
+{
+const valid=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
+const units=new Function('plus','validDay',part(tablet,'  function unitEvidence(','  function unitEvidenceMarkup(')+';return unitEvidence;')(plus,valid);
+const day='2026-12-13',reviews=['a','b','c'].map(id=>({id,subject:'생명과학',note:'단원: 세포'})),p={recall:{a:[{d:day,r:'good'}],b:[{d:day,r:'bad'}]}},raw=JSON.stringify([reviews,p]),v=units(day,'생명과학',[],reviews,p).units[0];
+assert.equal(v.rated,2);assert.equal(v.coverage,67);assert.equal(v.needs,1);assert.equal(v.unrated,1);assert.equal(units(day,'생명과학',[],reviews,{}).units[0].coverage,0);assert.equal(JSON.stringify([reviews,p]),raw);
+const plan=new Function(part(study,'  function coachSessionPlan(','  function personalCoachInsights(')+';return coachSessionPlan;')(),snap={daily:{free:12,rows:[{key:'t',title:'수학 복습',min:30,rank:2,type:'task'}]}},before=JSON.stringify(snap);
+assert.equal(plan(snap,null,10).allocated,10);assert.equal(plan(snap,null,15).allocated,12);assert.equal(plan(snap,null,25).limit,12);assert.equal(plan({daily:{free:0,rows:snap.daily.rows}},null,10).allocated,0);assert.equal(plan({daily:{free:null,rows:snap.daily.rows}},null,15).limit,15);assert.equal(plan(snap,null,999).limit,12);assert.equal(JSON.stringify(snap),before);
+const routine=new Function('personalCoachInsights',part(study,'  function routineAnswer(','  function personalCoachAnswer(')+';return routineAnswer;')((a,b,n)=>({session:plan(snap,null,n)}));
+assert.equal(routine('10분 학습 루틴').localOnly,true);assert.match(routine('15분 학습 루틴').text,/배정 12분/);assert.equal(routine('60분 학습 루틴'),null);
+const h=src('shiro-help.js'),q=new Function(part(h,'function diaryQuestion(','function answer(')+';return diaryQuestion;')();assert.equal(q('10분 학습 루틴'),true);assert.equal(q('25분 학습 루틴'),true);assert.match(tablet,/평가 기록 비율/);
+console.log('PASS: V223 unit assessment coverage and V224 bounded selectable study routines');
+}

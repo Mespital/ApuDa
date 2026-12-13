@@ -600,9 +600,9 @@ window.SHIRO_STUDY = (function () {
     return {day:snapshot.day,minutes:current.minutes||0,activeDays:current.activeDays||0,weakCount:weak.length,pending:Array.isArray(current.pending)?current.pending.length:0,budget:typeof daily.free==='number'?daily.free:null,next:next,practiceAvailable:available,attempts:available?p.reduce(function(n,x){return n+x.count},0):null,practice:available?p:[],session:coachSessionPlan(snapshot,practice)};
   }
   // V195: a bounded, optional study block, not an automatic schedule.
-  function coachSessionPlan(snapshot,practice){
+  function coachSessionPlan(snapshot,practice,requestedLimit){
     var daily=snapshot.daily||{},sprint=snapshot.sprint||{},concepts=snapshot.concepts||{},p=practice&&practice.available&&Array.isArray(practice.subjects)?practice.subjects:[];
-    var budget=typeof daily.free==='number'&&Number.isFinite(daily.free)&&daily.free>=0?Math.floor(daily.free):null,limit=budget===null?25:Math.min(25,budget),remaining=limit,candidates=[],seen=new Set(),checks=[];
+    var budget=typeof daily.free==='number'&&Number.isFinite(daily.free)&&daily.free>=0?Math.floor(daily.free):null,cap=[10,15,25].includes(requestedLimit)?requestedLimit:25,limit=budget===null?cap:Math.min(cap,budget),remaining=limit,candidates=[],seen=new Set(),checks=[];
     function add(x){if(!x.key||seen.has(x.key))return;seen.add(x.key);candidates.push(x)}
     (Array.isArray(daily.rows)?daily.rows:[]).filter(function(x){return x&&x.rank===0}).forEach(function(x){add({key:x.key,title:x.title,subject:x.subject||'',minutes:x.min,rank:0,target:'daily-plan',reason:x.reason,estimated:x.estimated!==false})});
     (Array.isArray(sprint.rows)?sprint.rows:[]).filter(function(x){return x&&x.dday>=0&&x.dday<=3}).forEach(function(x){var key=x.id; if(!key)return;add({key:key,title:x.title,subject:x.subject||'',minutes:x.dday===0?null:15,rank:1,target:'exam-sprint',reason:x.dday===0?'시험 시간과 준비물 확인':'D-'+x.dday+' · 등록된 시험 범위와 오답 확인',estimated:true})});
@@ -613,11 +613,23 @@ window.SHIRO_STUDY = (function () {
     var blocks=[];candidates.forEach(function(x){if(x.minutes===null){if(checks.length<3)checks.push({title:x.title,reason:x.reason,target:x.target});return}if(!Number.isFinite(x.minutes)||x.minutes<=0||remaining<=0||blocks.length>=3)return;var requested=Math.max(1,Math.round(x.minutes)),n=Math.min(requested,remaining);remaining-=n;blocks.push({title:x.title,subject:x.subject,minutes:n,requested:requested,partial:n<requested,estimated:x.estimated,target:x.target,reason:x.reason})});
     return {budget:budget,limit:limit,allocated:limit-remaining,remaining:remaining,blocks:blocks,checks:checks};
   }
-  function personalCoachInsights(snapshot,sharedPractice){
+  function personalCoachInsights(snapshot,sharedPractice,requestedLimit){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return null;
     var v=snapshot&&snapshot.day===today()?snapshot:dashboardInsights();if(!v)return null;
     var p=null;try{if(snapshot===v&&sharedPractice&&Array.isArray(sharedPractice.subjects))p=sharedPractice;else if(window.FC_PRACTICE_COACH)p=FC_PRACTICE_COACH.summary(v.day)}catch(e){}
-    return personalCoachModel(v,p);
+    var model=personalCoachModel(v,p);if([10,15,25].includes(requestedLimit))model.session=coachSessionPlan(v,p,requestedLimit);return model;
+  }
+  function routineAnswer(q){
+    var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,''),m=/^(10|15|25)분(?:학습루틴|공부루틴)(?:추천|알려줘|확인)?$/.exec(n);
+    if(!m)return null;
+    var minutes=Number(m[1]),v=personalCoachInsights(null,null,minutes);
+    if(!v)return {text:'잠금 해제된 학생 화면에서 학습 루틴을 확인해 줘.',links:[],localOnly:true};
+    var b=v.session,lines=[minutes+'분 학습 루틴 · 등록된 학습 기록 기준',b.budget===null?'실제 여유 시간이 있을 때만 시작해 줘.': '가용 시간 추정 '+b.budget+'분 · 배정 '+b.allocated+'분'];
+    if(b.checks.length)lines.push('먼저 확인: '+b.checks.map(function(x){return x.title}).join(' · '));
+    if(b.blocks.length)b.blocks.forEach(function(x,i){lines.push((i+1)+'. '+x.title+' · '+x.minutes+'분'+(x.partial?' (일부만 시작)':'')+' — '+x.reason)});
+    else lines.push('현재 배정할 수 있는 등록 항목이 없어. 실제 일정을 확인해 줘.');
+    lines.push('휴식과 준비 시간을 먼저 확인하고, 타이머와 학습 기록은 자동 변경하지 않아.');
+    return {text:lines.join('\n\n'),links:['s_today','s_week','s_review'],localOnly:true};
   }
   function personalCoachAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,''),practice=/^(?:내|나의)?(?:시험연습결과분석|시험연습분석|연습성장분석)(?:알려줘|확인)?$/.test(n);
@@ -641,6 +653,7 @@ window.SHIRO_STUDY = (function () {
     // 다른 주제로 바뀌면 오래된 대화 맥락을 다음 질문에 오용하지 않는다.
     lastTopic='';lastTopicAt=0;
     var n0=String(text||'').replace(/\s/g,'');
+    var routine=routineAnswer(text);if(routine)return routine;
     var winter=winterAnswer(text);if(winter)return winter;
     var allocation=allocationAnswer(text);if(allocation)return allocation;
     var personal=personalCoachAnswer(text);if(personal)return personal;

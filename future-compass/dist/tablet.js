@@ -555,7 +555,7 @@
       if(labels.length!==1){(labels.length?conflicts:unclassified).push(row);return}
       var g=units.get(labels[0])||{unit:labels[0],total:0,bad:0,meh:0,good:0,unrated:0,improved:0,difficult:0,items:[]};g.total++;g[status]++;g.difficult+=row.difficult;if(row.improved)g.improved++;g.items.push(row);units.set(g.unit,g);
     });
-    var rows=Array.from(units.values());rows.forEach(function(g){g.needs=g.bad+g.meh;g.items.sort(function(a,b){var rank={bad:0,meh:1,unrated:2,good:3};return rank[a.status]-rank[b.status]||b.difficult-a.difficult||a.id.localeCompare(b.id)})});
+    var rows=Array.from(units.values());rows.forEach(function(g){g.needs=g.bad+g.meh;g.rated=g.total-g.unrated;g.coverage=g.total?Math.round(g.rated/g.total*100):null;g.items.sort(function(a,b){var rank={bad:0,meh:1,unrated:2,good:3};return rank[a.status]-rank[b.status]||b.difficult-a.difficult||a.id.localeCompare(b.id)})});
     rows.sort(function(a,b){return b.bad-a.bad||b.needs-a.needs||b.difficult-a.difficult||a.unit.localeCompare(b.unit,'ko')});
     return {subject:subject,start:start,end:day,total:total,classified:total-unclassified.length-conflicts.length,units:rows,unclassified:unclassified,conflicts:conflicts};
   }
@@ -563,10 +563,10 @@
     if(!v)return '';
     function list(items){return items.slice(0,3).map(function(x){return '<li><b>'+esc(x.title)+'</b><small>'+esc({bad:'모름',meh:'헷갈림',good:'잘 앎',unrated:'최근 평가 없음'}[x.status])+' · '+x.checks+'회 평가</small><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'">기억 확인</button></li>'}).join('')}
     return '<section class="desk-unit-evidence"><div class="desk-notebook-head"><h3>시험 대비 단원별 복습 분석</h3><small>최근 30일 자기평가</small></div><p class="desk-muted">미완료 복습 '+v.total+'개 중 단원 확인 '+v.classified+'개 · 미분류 '+v.unclassified.length+'개 · 단원 표기 충돌 '+v.conflicts.length+'개. 저장 메모 또는 연결 노트에 명시된 단원만 분류해.</p>'+
-      (v.units.length?v.units.slice(0,10).map(function(g){return '<details'+(g.needs?' open':'')+'><summary><b>'+esc(g.unit)+'</b><small>보완 '+g.needs+'개 · 평가 없음 '+g.unrated+'개</small></summary><p>모름 '+g.bad+' · 헷갈림 '+g.meh+' · 잘 앎 '+g.good+' · 평가 없음 '+g.unrated+' · 같은 기간 내 보완 후 잘 앎 '+g.improved+'</p><ul class="desk-note-list">'+list(g.items)+'</ul>'+(g.items.length>3?'<p>3개 표시 · 전체 복습 '+g.total+'개</p>':'')+'</details>'}).join(''):'<p class="desk-muted">확인된 단원이 없어. 복습 메모나 연결된 노트의 한 줄에 예: 단원: 함수와 그래프 를 적어 봐.</p>')+
+      (v.units.length?v.units.slice(0,10).map(function(g){return '<details'+(g.needs?' open':'')+'><summary><b>'+esc(g.unit)+'</b><small>보완 '+g.needs+'개 · 평가 없음 '+g.unrated+'개</small></summary><p>평가 기록 '+g.rated+'/'+g.total+'개 ('+g.coverage+'%)</p><progress max="'+g.total+'" value="'+g.rated+'" aria-label="'+esc(g.unit)+' 평가 기록 비율"></progress><p>모름 '+g.bad+' · 헷갈림 '+g.meh+' · 잘 앎 '+g.good+' · 평가 없음 '+g.unrated+' · 같은 기간 내 보완 후 잘 앎 '+g.improved+'</p><ul class="desk-note-list">'+list(g.items)+'</ul>'+(g.items.length>3?'<p>3개 표시 · 전체 복습 '+g.total+'개</p>':'')+'</details>'}).join(''):'<p class="desk-muted">확인된 단원이 없어. 복습 메모나 연결된 노트의 한 줄에 예: 단원: 함수와 그래프 를 적어 봐.</p>')+
       (v.unclassified.length?'<details><summary>단원 미분류 '+v.unclassified.length+'개</summary><ul class="desk-note-list">'+list(v.unclassified)+'</ul></details>':'')+
       (v.conflicts.length?'<details><summary>단원 표기 충돌 '+v.conflicts.length+'개 · 원본 확인</summary><ul class="desk-note-list">'+list(v.conflicts)+'</ul></details>':'')+
-      '<p class="desk-muted">실제 학교 시험 출제 범위, 단원 전체 이해도 또는 예상 점수는 판단하지 않아. 최근 12회 이력 중 30일 평가만 집계해.</p><button type="button" data-desk-go="review">전체 복습·단원 표기 확인</button></section>';
+      '<p class="desk-muted">실제 학교 시험 출제 범위, 단원 전체 이해도 또는 예상 점수는 판단하지 않아. 평가 기록 비율은 등록 복습 중 최근 평가가 있는 비율이며 진도율이나 성취율이 아니야. 최근 12회 이력 중 30일 평가만 집계해.</p><button type="button" data-desk-go="review">전체 복습·단원 표기 확인</button></section>';
   }
   // V198: repeated difficulty means distinct dates, not duplicate clicks on one day.
   function repeatedRecall(day,subject,reviews,planner,unitData){
@@ -629,7 +629,7 @@
     return '<section class="desk-personal-coach" aria-label="흰둥이 개인 맞춤 학습 코치"><div class="desk-notebook-head"><h2>흰둥이 맞춤 학습 코치</h2><small>기기 내 분석 · '+esc(v.day)+'</small></div><p class="desk-muted">등록된 일정과 학습 기록에 기반한 추천이야. 학교 성적이나 실력을 추정하지 않아.</p>'+
       '<div class="desk-learning-metrics"><div><small>최근 7일 집중</small><b>'+(v.activeDays?v.minutes+'분':'기록 없음')+'</b></div><div><small>보완할 복습</small><b>'+v.weakCount+'개</b></div><div><small>최근 30일 연습 기록</small><b>'+(v.practiceAvailable?v.attempts+'회':'확인 불가')+'</b></div></div>'+
       (v.next.length?'<ol class="desk-note-list">'+v.next.map(function(x){return '<li><b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small></li>'}).join('')+'</ol>':'<p class="desk-muted">추천할 등록 기록이 없어. 할 일이나 시험 범위를 먼저 등록해 봐.</p>')+
-      coachSessionMarkup(v.session)+ '<p class="desk-muted">'+esc(v.budget===null?'오늘 가용 시간 미확인': '오늘 일정 기반 가용 시간 추정 '+v.budget+'분')+' · 추천은 계획을 자동 변경하지 않아.</p><button type="button" data-desk-ask="개인 맞춤 학습 코치">흰둥이에게 분석 요청</button><button type="button" data-desk-ask="시험 연습 결과 분석">시험 연습 분석</button></section>';
+      coachSessionMarkup(v.session)+'<div class="desk-ask-list" aria-label="학습 루틴 시간 선택">'+[10,15,25].map(function(n){return '<button type="button" data-desk-ask="'+n+'분 학습 루틴">'+n+'분 루틴</button>'}).join('')+'</div><p class="desk-muted">시간을 선택하면 흰둥이가 실제 등록 항목으로 다시 배정해. 자동으로 시작하지 않아.</p>'+ '<p class="desk-muted">'+esc(v.budget===null?'오늘 가용 시간 미확인': '오늘 일정 기반 가용 시간 추정 '+v.budget+'분')+' · 추천은 계획을 자동 변경하지 않아.</p><button type="button" data-desk-ask="개인 맞춤 학습 코치">흰둥이에게 분석 요청</button><button type="button" data-desk-ask="시험 연습 결과 분석">시험 연습 분석</button></section>';
   }
   // V189: rolling equal windows, recorded evidence only; retain existing storage limits.
   var longDays=30;
