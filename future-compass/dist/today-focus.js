@@ -10,6 +10,15 @@
   }
   function addDay(d, n) { return new Date(Date.parse(d + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
   function nextMonday(d) { return addDay(d, 7 - ((new Date(d + 'T12:00:00Z').getUTCDay() + 6) % 7)); }
+  // Today uses the same deduplicated overdue queue as Shiro and the diary.
+  function reviewRows(p,reviews,d,current,queue){
+    if(d===current&&typeof queue==='function')return queue(reviews,p,d).map(function(x){return Object.assign({},x.r,{reviewDue:x.date})});
+    var seen=new Set();
+    return (Array.isArray(reviews)?reviews:[]).filter(function(r){
+      if(!r||r.done||!r.id||seen.has(r.id)||!Array.isArray((p.again||{})[r.id])||!p.again[r.id].includes(d)||(p.againDone||{})[r.id+'@'+d])return false;
+      seen.add(r.id);return true;
+    }).map(function(r){return Object.assign({},r,{reviewDue:d})});
+  }
   function model(opts) {
     opts = opts || {};
     var d = opts.date || today(), parent = opts.parent == null ? isParent() : opts.parent;
@@ -18,7 +27,7 @@
     var tasks = flow ? (state.tasks || []).filter(function (x) { return x.date === d && (pri[x.id] || {}).st !== 'no'; }).slice() : [];
     tasks.sort(function (a, b) { return Number(a.done) - Number(b.done) || (rank[(pri[a.id] || {}).p] ?? 1) - (rank[(pri[b.id] || {}).p] ?? 1); });
     var left = tasks.filter(function (x) { return !x.done; });
-    var due = review ? (state.reviews || []).filter(function (r) { return !r.done && (p.again && p.again[r.id] || []).includes(d) && !(p.againDone || {})[r.id + '@' + d]; }) : [];
+    var due = review ? reviewRows(p,state.reviews,d,today(),g.FC_PLANNER&&g.FC_PLANNER.reviewQueue) : [];
     var schedule = g.FC_WEEK ? g.FC_WEEK.items(d, { exams: exams, flow: flow }).filter(function (x) { return x.k !== 'tk' && (exams || x.k !== 'ex'); }) : [];
     // 다른 날 계획한 일이라도 제출일이 오늘이면 '오늘 마감'에 표시한다.
     if (flow && exams) (state.tasks || []).forEach(function (x) {
@@ -50,8 +59,8 @@
       h += taskRows(m.left.slice(0, 3), m.parent);
       if (m.tasks.length > Math.min(3, m.left.length)) h += '<details class="tf-more" data-tf-more="tasks"' + (open.tasks ? ' open' : '') + '><summary>오늘 할 일 모두 보기 (' + m.tasks.length + '개)</summary>' + taskRows(m.tasks.slice(Math.min(3, m.left.length)), m.parent) + '</details>';
     }
-    if (m.review) h += '<div class="tf-recall"><span>오늘 복습 <b>' + m.due.length + '개</b></span>' +
-      (m.due.length && !m.parent ? '<button type="button" class="tf-link" data-rc-open="' + esc(m.due[0].id) + '" data-d="' + m.date + '">기억 확인 ›</button>' : '<small>' + (m.due.length ? '오늘 확인할 차례예요.' : '오늘 예정된 복습 완료') + '</small>') + '</div>';
+    if (m.review) h += '<div class="tf-recall"><span>오늘까지 복습 <b>' + m.due.length + '개</b></span>' +
+      (m.due.length && !m.parent ? '<button type="button" class="tf-link" data-rc-open="' + esc(m.due[0].id) + '" data-d="' + esc(m.due[0].reviewDue) + '">기억 확인 ›</button>' : '<small>' + (m.due.length ? '오늘까지 확인할 차례예요.' : '오늘까지 예정된 복습 없음') + '</small>') + '</div>';
     return h + '</section>';
   }
   function scheduleCard(m) {
