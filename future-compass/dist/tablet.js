@@ -438,7 +438,7 @@
       return {subject:subject,count:h.count,date:new Date(v.at+9*3600000).toISOString().slice(0,10),rate:h.rate,delta:h.delta,incorrect:v.counts.incorrect,manual:v.counts.manual,blank:v.counts.blank,total:v.rows.length};
     }).sort(function(a,b){return b.date.localeCompare(a.date)||a.subject.localeCompare(b.subject,'ko')});
   }
-  window.FC_PRACTICE_COACH={summary:function(day){
+  if(typeof window!=='undefined')window.FC_PRACTICE_COACH={summary:function(day){
     if(!child()||root.classList.contains('pin-locked'))return null;
     var v=practiceEntries(localStorage);return v.available?{available:true,subjects:practiceCoachSummary(v.entries,day),bad:v.bad}:{available:false,subjects:[],bad:0};
   }};
