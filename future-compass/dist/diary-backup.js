@@ -22,7 +22,33 @@ function validateInk(pages){
  need(JSON.stringify(out).length<=MAX_INK);return out;
 }
 function validateFavorites(a){need(Array.isArray(a)&&a.length<=500&&a.every(function(x){return typeof x==='string'&&x.length>0&&x.length<=200}));return Array.from(new Set(a))}
-function inspect(raw){need(typeof raw==='string'&&raw.length<=MAX_FILE);var x=JSON.parse(raw);need(obj(x)&&x.app===APP&&x.version===1&&typeof x.createdAt==='string'&&Number.isFinite(Date.parse(x.createdAt)));return {ink:validateInk(x.ink),favorites:validateFavorites(x.favorites)}}
+function inspect(raw,validate){need(typeof raw==='string'&&raw.length<=MAX_FILE);var x=JSON.parse(raw);need(obj(x)&&x.app===APP&&[1,2].includes(x.version)&&typeof x.createdAt==='string'&&Number.isFinite(Date.parse(x.createdAt)));var v={ink:validateInk(x.ink),favorites:validateFavorites(x.favorites)};if(x.version===2)v.attempts=validateAttempts(x.attempts,validate);return v}
+function validateAttempts(rows,validate){
+ need(Array.isArray(rows)&&rows.length<=60&&typeof validate==='function');var seen=new Set();
+ return rows.map(function(x){var v=validate(x);need(v&&typeof v.id==='string'&&/^[-a-zA-Z0-9]{1,100}$/.test(v.id)&&!seen.has(v.id)&&JSON.stringify(v).length<=100000);seen.add(v.id);return v});
+}
+function attemptSnapshot(storage,validate){
+ var raw=Object.create(null),rows=[];
+ for(var i=0;i<storage.length;i++){var k=storage.key(i);if(typeof k!=='string'||k.indexOf('fc-practice-attempt-v1:')!==0)continue;var v=storage.getItem(k);need(typeof v==='string'&&v.length<=100000);raw[k]=v;var row=validate(JSON.parse(v));need(row&&k==='fc-practice-attempt-v1:'+row.id);rows.push(row)}
+ return {raw:raw,rows:validateAttempts(rows,validate)};
+}
+function attemptStamp(raw){return JSON.stringify(Object.keys(raw).sort().map(function(k){return [k,raw[k]]}))}
+function attemptMerge(before,imported,validate){
+ var existing=new Map(before.rows.map(function(x){return [x.id,x]})),added=[],conflicts=0,identical=0;
+ validateAttempts(imported,validate).forEach(function(x){var old=existing.get(x.id);if(old){if(JSON.stringify(old)===JSON.stringify(x))identical++;else conflicts++;return}existing.set(x.id,x);added.push(x)});
+ need(existing.size<=60);return {added:added,conflicts:conflicts,identical:identical};
+}
+function practiceValidator(x){return window.FC_PRACTICE_BACKUP&&FC_PRACTICE_BACKUP.validate?FC_PRACTICE_BACKUP.validate(x):null}
+function currentV2(){var v=current();v.attemptSnapshot=attemptSnapshot(localStorage,practiceValidator);return v}
+function mergeV2(before,imported,validate){var v=merge(before,imported);v.practice=attemptMerge(before.attemptSnapshot,imported.attempts||[],validate);return v}
+function applyV2(storage,before,result,validate){
+ if(storage.getItem(INK)!==before.rawInk||storage.getItem(FAV)!==before.rawFavorites||attemptStamp(attemptSnapshot(storage,validate).raw)!==attemptStamp(before.attemptSnapshot.raw))throw Error('changed');
+ var writes=[];if(result.added)writes.push([INK,JSON.stringify(result.ink),before.rawInk]);if(result.newFavorites)writes.push([FAV,JSON.stringify(result.favorites),before.rawFavorites]);
+ result.practice.added.forEach(function(x){writes.push(['fc-practice-attempt-v1:'+x.id,JSON.stringify(x),null])});
+ var completed=[];
+ try{writes.forEach(function(x){if(storage.getItem(x[0])!==x[2])throw Error('changed');storage.setItem(x[0],x[1]);completed.push(x);if(storage.getItem(x[0])!==x[1])throw Error('storage')})}
+ catch(e){var failed=false;completed.reverse().forEach(function(x){try{if(storage.getItem(x[0])!==x[1]){failed=true;return}if(x[2]===null)storage.removeItem(x[0]);else storage.setItem(x[0],x[2])}catch(err){failed=true}});if(failed)throw Error('rollback');throw Error(e.message==='changed'?'changed':'storage')}
+}
 function current(){var a=localStorage.getItem(INK),b=localStorage.getItem(FAV);return {rawInk:a,rawFavorites:b,ink:validateInk(a===null?{}:JSON.parse(a)),favorites:validateFavorites(b===null?[]:JSON.parse(b))}}
 function samePage(a,b){return a.date===b.date&&a.subject===b.subject&&a.title===b.title&&JSON.stringify(a.strokes)===JSON.stringify(b.strokes)}
 function merge(before,imported){
@@ -45,14 +71,14 @@ function reset(){preview=null;epoch++;if(dlg)dlg.querySelector('[data-diary-back
 function close(restoreFocus){reset();if(dlg){dlg.remove();dlg=null}if(restoreFocus===true&&allowed()&&returnFocus&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null}
 function exportLocal(){
  if(!allowed())return;
- try{var x=current(),raw=JSON.stringify({app:APP,version:1,createdAt:new Date().toISOString(),ink:x.ink,favorites:x.favorites});need(raw.length<=MAX_FILE);
+ try{var x=currentV2(),raw=JSON.stringify({app:APP,version:2,createdAt:new Date().toISOString(),ink:x.ink,favorites:x.favorites,attempts:x.attemptSnapshot.rows});need(new Blob([raw]).size<=MAX_FILE);
  var url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='study-diary-local-'+new Date(Date.now()+9*3600000).toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},30000);message('백업 다운로드를 요청했어. 파일 앱에서 저장 여부를 확인해 줘.')}
  catch(e){message('저장소가 손상되었거나 백업 한도를 초과했어. 원본은 변경하지 않았어.')}
 }
 function open(){
  if(!allowed()||dlg||document.querySelector('dialog[open]'))return;
  returnFocus=document.activeElement;dlg=document.createElement('dialog');dlg.className='diary-local-backup';dlg.setAttribute('aria-label','다이어리 기기 기록 백업');
- dlg.innerHTML='<div class="diary-backup-head"><h2>다이어리 백업</h2><button type="button" data-diary-backup-close>닫기</button></div><p>이 파일은 손글씨 페이지와 즐겨찾기 ID만 포함해. 시간표·할 일·시험·복습·기존 사진·음성 노트는 기존 공부방 백업을 따로 이용해 줘. 사진·음성 원본 파일은 별도 보관이 필요할 수 있어.</p><p>가족 동기화 자료, 인증 정보, API 키는 포함하지 않아. JSON 파일은 암호화되지 않으니 안전한 위치에 저장해.</p><button type="button" data-diary-backup-export>기기 기록 JSON 저장</button><label>백업 파일 선택<input type="file" accept=".json,application/json" data-diary-backup-file></label><p>복원은 새 페이지와 즐겨찾기만 추가해. 같은 날짜·과목의 필기가 다르면 기존 페이지를 유지해.</p><button type="button" data-diary-backup-confirm disabled>확인한 기록 추가</button><p role="status" aria-live="polite" data-diary-backup-status>파일을 선택하면 추가될 기록과 충돌 개수를 먼저 확인할 수 있어.</p>';
+ dlg.innerHTML='<div class="diary-backup-head"><h2>다이어리 백업</h2><button type="button" data-diary-backup-close>닫기</button></div><p>이 파일은 손글씨 페이지, 즐겨찾기 ID, 저장한 시험 연습 답안·결과(최대 60회)를 포함해. 교과서 PDF·교과서 위 필기는 포함하지 않아. 시간표·할 일·시험·복습·기존 사진·음성 노트는 기존 공부방 백업을 따로 이용해 줘. 사진·음성 원본 파일은 별도 보관이 필요할 수 있어.</p><p>가족 동기화 자료, 인증 정보, API 키는 포함하지 않아. JSON 파일은 암호화되지 않으니 안전한 위치에 저장해.</p><button type="button" data-diary-backup-export>기기 기록 JSON 저장</button><label>백업 파일 선택<input type="file" accept=".json,application/json" data-diary-backup-file></label><p>복원은 새 페이지·즐겨찾기·시험 연습만 추가해. 동일 날짜·과목 필기 또는 동일 연습 ID가 다르면 기존 기록을 유지해. 이전 버전 백업도 읽을 수 있어.</p><button type="button" data-diary-backup-confirm disabled>확인한 기록 추가</button><p role="status" aria-live="polite" data-diary-backup-status>파일을 선택하면 추가될 기록과 충돌 개수를 먼저 확인할 수 있어.</p>';
  document.body.append(dlg);if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
  dlg.addEventListener('cancel',function(e){e.preventDefault();close(true)});
  dlg.querySelector('[data-diary-backup-close]').onclick=function(){close(true)};
@@ -60,12 +86,12 @@ function open(){
  dlg.querySelector('[data-diary-backup-file]').onchange=async function(){
    reset();var id=epoch,file=this.files[0];if(!file||!allowed())return;
    if(file.size>MAX_FILE){message('4MB 이하의 다이어리 백업 파일을 선택해 줘.');return}
-   try{var imported=inspect(await file.text());if(!dlg||id!==epoch||!allowed())return;var before=current(),result=merge(before,imported);preview={before:before,result:result};dlg.querySelector('[data-diary-backup-confirm]').disabled=!(result.added||result.newFavorites);message('추가 필기 '+result.added+'장 · 동일 '+result.identical+'장 · 충돌(기존 유지) '+result.conflicts+'장 · 추가 즐겨찾기 '+result.newFavorites+'개. '+(result.added||result.newFavorites?'확인 후 추가해 줘.':'새로 추가할 기록이 없어.'))}
-   catch(e){if(id===epoch)message('파일 형식·저장소·60페이지/500개 한도를 확인해 줘. 기록은 변경하지 않았어.')}
+   try{var raw=await file.text();if(!dlg||id!==epoch||!allowed())return;var imported=inspect(raw,practiceValidator),before=currentV2(),result=mergeV2(before,imported,practiceValidator);preview={before:before,result:result};dlg.querySelector('[data-diary-backup-confirm]').disabled=!(result.added||result.newFavorites||result.practice.added.length);message('추가 필기 '+result.added+'장 · 동일 '+result.identical+'장 · 충돌(기존 유지) '+result.conflicts+'장 · 추가 즐겨찾기 '+result.newFavorites+'개 · 추가 시험 연습 '+result.practice.added.length+'회 · 동일 '+result.practice.identical+'회 · 충돌(기존 유지) '+result.practice.conflicts+'회. '+(result.added||result.newFavorites||result.practice.added.length?'확인 후 추가해 줘.':'새로 추가할 기록이 없어.'))}
+   catch(e){if(id===epoch)message('파일 형식·저장소·60페이지/500개 즐겨찾기/60회 연습 한도를 확인해 줘. 기록은 변경하지 않았어.')}
  };
  dlg.querySelector('[data-diary-backup-confirm]').onclick=function(){
    if(!allowed()||!preview)return;
-   try{apply(localStorage,preview.before,preview.result);reset();message('새 기록을 추가했어. 기존 페이지와 가족 동기화 기록은 변경하지 않았어.');window.dispatchEvent(new Event('fc-diary-backup-restored'))}
+   try{applyV2(localStorage,preview.before,preview.result,practiceValidator);reset();message('새 기록을 추가했어. 기존 페이지와 가족 동기화 기록은 변경하지 않았어.');window.dispatchEvent(new Event('fc-diary-backup-restored'))}
    catch(e){reset();message(e.message==='changed'?'미리보기 이후 기록이 변경됐어. 파일을 다시 선택해 줘.':e.message==='rollback'?'저장 중 오류와 복구 오류가 발생했어. 기기 기록과 원본 백업을 확인해 줘.':'저장 공간을 확인해 줘. 기존 기록 복구를 시도했어.')}
  };
 }
