@@ -171,6 +171,39 @@
     if(model.due.length)return '추천: 오늘 예정된 복습부터 확인해 보자.';
     return model.tasks.length?'오늘 등록한 할 일을 모두 완료했어. 잠깐 쉬거나 하루를 정리해 봐.':'오늘 등록된 할 일이 없어. 필요한 공부 한 가지를 추가해 봐.';
   }
+  // V165: compare equal elapsed calendar days, never a partial month to a full month.
+  function reportPeriods(day){
+    var start=day.slice(0,7)+'-01',last=plus(start,-1),prev=last.slice(0,7)+'-01';
+    var n=Math.min(Number(day.slice(8)),Number(last.slice(8)));
+    return {current:{start:start,end:day},previous:{start:prev,end:plus(prev,n-1)},equalCurrent:{start:start,end:plus(start,n-1)},days:n};
+  }
+  function reportCounts(p,tasks,range){
+    var inRange=function(d){return typeof d==='string'&&validDay(d)&&d>=range.start&&d<=range.end};
+    var total=0,done=0,goals=0,goalsDone=0,ratings={good:0,meh:0,bad:0},reflect=0;
+    (Array.isArray(tasks)?tasks:[]).forEach(function(t){if(!t||!inRange(t.date)||((p.pri||{})[t.id]||{}).st==='no')return;total++;if(t.done)done++});
+    Object.keys(p.weeks||{}).filter(inRange).forEach(function(d){
+      var list=(p.weeks[d]||{}).rocks;if(!Array.isArray(list))return;
+      list.forEach(function(r){if(r&&String(r.title||'').trim()){goals++;if(r.st==='done')goalsDone++}});
+    });
+    Object.keys(p.recall||{}).forEach(function(id){
+      var list=p.recall[id];if(!Array.isArray(list))return;
+      list.forEach(function(r){if(r&&inRange(r.d)&&Object.prototype.hasOwnProperty.call(ratings,r.r))ratings[r.r]++});
+    });
+    Object.keys(p.days||{}).filter(inRange).forEach(function(d){if(p.days[d])reflect++});
+    return {total:total,done:done,goals:goals,goalsDone:goalsDone,ratings:ratings,reflect:reflect};
+  }
+  function subjectChange(a,b){
+    var map=new Map();
+    (a||[]).forEach(function(x){map.set(x.subject,{subject:x.subject,current:x.min,previous:0})});
+    (b||[]).forEach(function(x){var row=map.get(x.subject)||{subject:x.subject,current:0,previous:0};row.previous=x.min;map.set(x.subject,row)});
+    return Array.from(map.values()).sort(function(a,b){return Math.max(b.current,b.previous)-Math.max(a.current,a.previous)||a.subject.localeCompare(b.subject)});
+  }
+  function growthReport(day,p,tasks,read){
+    var ranges=reportPeriods(day),now=read(ranges.current),equal= ranges.current.end===ranges.equalCurrent.end?now:read(ranges.equalCurrent),prev=read(ranges.previous);
+    if(!now||!equal||!prev)return null;
+    return {ranges:ranges,now:now.minutes,recorded:now.activeDays,compareNow:equal.minutes,comparePrev:prev.minutes,compareDaysNow:equal.activeDays,compareDaysPrev:prev.activeDays,
+      counts:reportCounts(p,tasks,ranges.current),priorCounts:reportCounts(p,tasks,ranges.previous),subjects:subjectChange(equal.subjects,prev.subjects)};
+  }
   // V164: use the existing recall queue and rating history, never duplicate saved records.
   function reviewDeskData(queue,history,day){
     var labels={good:'잘 앎',meh:'헷갈림',bad:'모름'};
@@ -190,8 +223,9 @@
         insights=studyPeriod==='최근7일'?currentInsights:period?SHIRO_STUDY.learningInsights(period):currentInsights;
       }
     }catch(e){}
+    var growth=null;try{if(window.SHIRO_STUDY&&SHIRO_STUDY.learningInsights)growth=growthReport(day,planner,typeof state!=='undefined'?state.tasks:[],function(r){return SHIRO_STUDY.learningInsights(r)})}catch(e){}
     var reviewRows=null;try{if(window.FC_PLANNER&&FC_PLANNER.again)reviewRows=reviewDeskData(FC_PLANNER.again(),planner.recall,day)}catch(e){}
-    var data=JSON.stringify([reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
+    var data=JSON.stringify([growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&el.dataset.key===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     el.dataset.key=data;
@@ -219,10 +253,25 @@
         }).join('')+'</ul>':'<p class="desk-muted">오늘까지 예정된 미완료 복습이 없어. 새로 헷갈린 내용을 복습 목록에 추가해 봐.</p>')+
         (reviewRows.length>5?'<p class="desk-muted">오래 밀린 순서로 5개 표시 · 전체 복습에서 나머지 확인</p>':''):'<p class="desk-muted">복습 자료를 아직 확인하지 못했어.</p>')+
       '<p class="desk-muted">노트를 덮고 답한 후 잘 앎·헷갈림·모름을 고르면 기존 복습 일정이 자동 조정돼. 결과는 자기 평가이며 시험 성적을 의미하지 않아.</p></section>';
+    var mins=function(n){return Math.floor(n/60)+'시간 '+n%60+'분'};
+    var signed=function(n){return (n>0?'+':n<0?'−':'')+Math.abs(n)+'분'};
+    var report='';
+    if(growth){
+      var c=growth.counts,pc=growth.priorCounts,rt=c.ratings.good+c.ratings.meh+c.ratings.bad,pt=pc.ratings.good+pc.ratings.meh+pc.ratings.bad;
+      var compare=growth.compareDaysNow>0&&growth.compareDaysPrev>0;
+      report='<section class="desk-growth" data-desk-section="growth"><div class="desk-notebook-head"><h2>월간 학습 성장 보고서</h2><small>저장된 기록 기준</small></div>'+
+        '<p class="desk-muted">'+esc(growth.ranges.current.start)+' ~ '+esc(day)+' · 오늘 포함</p><div class="desk-learning-metrics"><div><small>이번 달 집중 기록</small><b>'+mins(growth.now)+'</b></div><div><small>등록된 할 일 완료</small><b>'+c.done+' / '+c.total+'</b></div><div><small>하루 기록 작성</small><b>'+c.reflect+'일</b></div></div>'+
+        '<h3>지난달 같은 기간과 비교</h3><p class="desk-muted">'+esc(growth.ranges.previous.start)+' ~ '+esc(growth.ranges.previous.end)+' / '+esc(growth.ranges.equalCurrent.start)+' ~ '+esc(growth.ranges.equalCurrent.end)+'</p>'+
+        '<p>지난달 '+mins(growth.comparePrev)+' → 이번 달 '+mins(growth.compareNow)+(compare?' · '+signed(growth.compareNow-growth.comparePrev):' · 양쪽 기간 기록이 있어야 변화량을 판단할 수 있어.')+'</p>'+
+        (growth.subjects.length?'<table class="desk-growth-table"><thead><tr><th>과목</th><th>지난달</th><th>이번 달</th><th>차이</th></tr></thead><tbody>'+growth.subjects.slice(0,12).map(function(x){return '<tr><th scope="row">'+esc(x.subject)+'</th><td>'+x.previous+'분</td><td>'+x.current+'분</td><td>'+(compare?signed(x.current-x.previous):'—')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="desk-muted">비교할 과목별 집중 기록 없음</p>')+
+        '<h3>주간 목표와 복습 기록</h3><p>이번 달 시작한 주의 목표 '+c.goalsDone+' / '+c.goals+' 완료'+(c.goals?' ('+Math.round(c.goalsDone/c.goals*100)+'%)':' · 목표 미등록')+'</p>'+
+        '<p>복습 자기평가 '+rt+'회 · 잘 앎 '+c.ratings.good+' · 헷갈림 '+c.ratings.meh+' · 모름 '+c.ratings.bad+'</p>'+
+        '<p class="desk-muted">지난달 같은 기간 자기평가 '+pt+'회 (잘 앎 '+pc.ratings.good+' · 헷갈림 '+pc.ratings.meh+' · 모름 '+pc.ratings.bad+'). 복습 기록은 항목별 최근 12회만 보존되며, 할 일·목표는 현재 저장 상태야. 기록량 변화는 성적이나 실력의 변화가 아니야.</p></section>';
+    }
     el.innerHTML=historyHtml+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
-      '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning;
+      '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+report;
   }
 
 
@@ -310,7 +359,7 @@
   }
 
   // V160: section navigation without changing the selected date or stored records.
-  var deskSections=[['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal']];
+  var deskSections=[['tasks','오늘 할 일','.tf-layout'],['notebook','학습 비서','.desk-notebook'],['review','오답·복습','.desk-review-queue'],['growth','성장 보고서','.desk-growth'],['calendar','달력','.desk-library-block[data-desk-section="calendar"]'],['notes','노트','.desk-library-block[data-desk-section="notes"]'],['exam','시험 계획','.desk-library-block[data-desk-section="exam"]'],['reflection','하루 기록','.desk-journal']];
   function deskTarget(key,content){var row=deskSections.find(function(x){return x[0]===key});return row&&content?content.querySelector(row[2]):null;}
   function sectionNav(content){
     var bar=content.querySelector('.desk-section-nav'), overview=content.querySelector('.desk-overview');
