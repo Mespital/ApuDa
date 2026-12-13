@@ -797,3 +797,19 @@ assert.deepEqual(f.scheduleHealth({againDone:{['a@'+day]:0,['b@'+day]:false}}),{
 assert.match(b,/복습 자기평가/);assert.match(b,/복습 예정·완료 기록/);assert.doesNotMatch(b,/\bfetch\s*\(/);
 console.log('PASS: V232 read-only recall and schedule integrity checks, malformed dates and duplicate occurrences');
 }
+
+
+{
+const b=src('textbook.js'),make=new Function(part(b,'  function inkWriteQueue(','  var inkWrites=')+';return inkWriteQueue;')();
+let fail=true,writes=[],errors=[],q=make(async(k,v)=>{if(fail)throw Error('quota');writes.push([k,v])},()=>0,()=>{},k=>errors.push(k));
+q.enqueue('a',1,{s:[1],n:[]});assert.deepEqual(await q.flushBook('a'),[false]);assert.deepEqual(q.peek('a',1),{s:[1],n:[]});assert.equal(errors.length,1);
+const copy=q.peek('a',1);copy.s.push(9);assert.deepEqual(q.peek('a',1).s,[1]);fail=false;assert.deepEqual(await q.flushAll(),[true]);assert.equal(q.peek('a',1),null);assert.equal(writes.length,1);
+let release;writes=[];q=make((k,v)=>new Promise(ok=>{writes.push(v.s[0]);release=ok}),()=>0,()=>{},()=>{});
+q.enqueue('a',1,{s:[1]});const first=q.flushBook('a');await Promise.resolve();q.enqueue('a',1,{s:[2]});const second=q.flushBook('a');assert.deepEqual(writes,[1]);release();await first;for(let i=0;i<8&&writes.length<2;i++)await Promise.resolve();assert.deepEqual(writes,[1,2]);release();await second;assert.equal(q.peek('a',1),null);
+q.enqueue('b',1,{s:[3]});const inflight=q.flushBook('b');await Promise.resolve();let discarded=false;const discard=q.discardBook('b').then(()=>{discarded=true});await Promise.resolve();assert.equal(discarded,false);release();await inflight;await discard;assert.equal(discarded,true);assert.equal(q.peek('b',1),null);
+const w=src('sw.js'),f=new Function('Response',part(w,'async function warmAssets(','self.addEventListener(\'install\'')+';return offlineMatch;')(MockResponse),html=new MockResponse('bad',{type:'text/html'}),js=new MockResponse('valid',{type:'application/javascript'}),r={url:'tablet.js?x',mode:'cors'};
+assert.equal((await f({match:async k=>typeof k==='string'?js:html},r,'tablet.js')).body,'valid');
+assert.equal((await f({match:async k=>{if(typeof k!=='string')throw Error('lookup');return js}},r,'tablet.js')).body,'valid');
+assert.match(b,/data-tbk-retry/);assert.match(b,/discardBook\(bk.id\)\.then/);
+console.log('PASS: V233 retryable serial ink writes and deletion ordering; V234 valid alternate offline cache lookup');
+}

@@ -86,6 +86,7 @@
     h += '<section class="card tbk-official"><h2>🌐 공식 디지털교과서</h2><p class="muted small">에듀넷 디지털교과서 웹 뷰어 — 학교에서 받은 계정(또는 에듀넷 계정)으로 로그인해. 외부 사이트라 로그인 유지를 위해 새 창으로 열어.</p><a class="tbk-btn primary" href="' + WEBDT + '" target="_blank" rel="noopener">디지털교과서 웹 뷰어 열기 ↗</a></section>';
     if (!par) {
       h += '<section class="card tbk-shelf"><div class="tbk-shelf-h"><h2>📚 내 책장</h2>' + (adding ? '' : '<button type="button" class="primary" data-tbk-add>＋ 교과서 넣기</button>') + '</div>';
+      h += '<p class="muted small">저장 실패한 필기는 현재 앱 세션에만 남아 있을 수 있어. 새로고침 전에 저장 재시도를 눌러 줘.</p><button type="button" data-tbk-retry>필기 저장 재시도</button>';
       if (adding) h += addForm();
       if (!loaded) h += '<p class="muted">책장을 여는 중…</p>';
       else if (!books.length && !adding) h += '<div class="tbk-empty"><p><b>아직 넣은 교과서가 없어.</b></p><ol><li>교과서 PDF 파일이 있으면 그대로 넣어.</li><li>없으면 이번 시험 범위 쪽을 사진으로 찍어 넣어도 돼 (여러 장 한 번에).</li><li>넣은 뒤에는 펜·형광펜으로 쓰고, 책갈피로 단원을 표시해.</li></ol></div>';
@@ -153,9 +154,9 @@
     var target=readerTarget(page+dir*step,total);return target===null?page:target;
   }
   function openBook(id,initialPage) {
-    if(!permittedBooks()||R||typeof id!=='string'||document.querySelector('dialog[open]'))return;
+    if(!permittedBooks()||R||typeof id!=='string'||deletingBooks.has(id)||document.querySelector('dialog[open]'))return;
     get('books', id).then(function (b) {
-      if (!b||!permittedBooks()||R||document.querySelector('dialog[open]')) return;
+      if (!b||!permittedBooks()||R||deletingBooks.has(id)||document.querySelector('dialog[open]')) return;
       R = { b: b, page: Number.isInteger(initialPage)&&initialPage>=1&&initialPage<=b.pages?initialPage:Math.max(1,Math.min(Number.isInteger(b.page)?b.page:1,b.pages)), spread: wideSpread(), spreadChoice:'auto', viewport:'', tool: 'hand', ci: 0, ink: {}, undo: [], pencil: false, zoom: 1 };
       b.last = Date.now(); put('books', b.id, b);
       var box = document.createElement('div'); box.className = 'tbk-reader'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', b.title + ' 읽기');
@@ -177,7 +178,7 @@
       '<span class="tbk-zoom"><button type="button" data-tbk-zoom="-1" aria-label="작게">－</button><button type="button" data-tbk-zoom="1" aria-label="크게">＋</button>' + (window.innerWidth >= 1000 ? '<button type="button" data-tbk-spread aria-pressed="' + R.spread + '">' + (R.spread ? '1쪽' : '2쪽') + '</button>' : '') + '</span></div>' +
       '<div class="tbk-tools" role="toolbar" aria-label="쓰기 도구">' + TOOLS.map(function (t) { return '<button type="button" data-tbk-tool="' + t[0] + '" aria-pressed="' + (R.tool === t[0]) + '" class="' + (R.tool === t[0] ? 'on' : '') + '"><i aria-hidden="true">' + t[1] + '</i><span>' + t[2] + '</span></button>'; }).join('') +
       '<span class="tbk-colors">' + (R.tool === 'hl' ? HLC : PENC).map(function (c, i) { return '<button type="button" data-tbk-color="' + i + '" class="' + (R.ci === i ? 'on' : '') + '" style="--c:' + c + '" aria-label="색 ' + (i + 1) + '"></button>'; }).join('') + '</span>' +
-      '<button type="button" data-tbk-study-note>손글씨 노트</button><button type="button" data-tbk-undo aria-label="되돌리기">↶</button><button type="button" data-tbk-mark aria-label="책갈피">🔖</button><button type="button" data-tbk-marks aria-label="책갈피 목록">📑</button>' +
+      '<button type="button" data-tbk-retry>저장 재시도</button><button type="button" data-tbk-study-note>손글씨 노트</button><button type="button" data-tbk-undo aria-label="되돌리기">↶</button><button type="button" data-tbk-mark aria-label="책갈피">🔖</button><button type="button" data-tbk-marks aria-label="책갈피 목록">📑</button>' +
       (R.pencil ? '<small class="tbk-pencil">✏️ 펜슬로만 쓰기</small>' : '') + '</div>';
   }
   function pagesNow() { var p = R.page, out = [p]; if (R.spread && p + 1 <= R.b.pages) out.push(p + 1); return out; }
@@ -208,17 +209,35 @@
     else done = getFile(reader.b.id+'#'+(p-1)).then(function (blob) { if(!active())return;if(!blob)throw Error('missing page');return new Promise(function (ok,no) { var img = new Image(), u = URL.createObjectURL(blob); img.onload = function () { try{if(active()){size(img.width, img.height);pc.getContext('2d').drawImage(img,0,0,pc.width,pc.height)}ok()}catch(e){no(e)}finally{URL.revokeObjectURL(u)} };img.onerror=function(){URL.revokeObjectURL(u);no(Error('image'))};img.src = u; }); });
     done.then(function () { if(active())return loadInk(reader,p); }).then(function () { if(active()){redrawInk(el,p);notes(el,p);bindInk(el,p)} }).catch(function(){if(active()){var msg=document.createElement('p');msg.className='tbk-page-error';msg.textContent='이 페이지를 읽을 수 없어. 저장 파일을 확인해 줘.';el.replaceChildren(msg)}});
   }
-  function loadInk(reader,p) { if(reader.ink[p])return Promise.resolve();return get('ink',reader.b.id+'#'+p).then(function(v){if(R===reader&&!reader.ink[p])reader.ink[p]=v||{s:[],n:[]}}); }
+  function loadInk(reader,p) { if(reader.ink[p])return Promise.resolve();var waiting=inkWrites.peek(reader.b.id,p);if(waiting){reader.ink[p]=waiting;return Promise.resolve()}return get('ink',reader.b.id+'#'+p).then(function(v){if(R===reader&&!reader.ink[p])reader.ink[p]=inkWrites.peek(reader.b.id,p)||v||{s:[],n:[]}}); }
   // V190: immutable book/page target and payload, isolated debounce per key.
   function inkWriteQueue(write,schedule,cancel,onError){
-    var pending=new Map();
-    function flush(key){var item=pending.get(key);if(!item)return Promise.resolve();cancel(item.timer);pending.delete(key);return Promise.resolve().then(function(){return write(key,item.value)}).catch(function(){onError(key)})}
-    function enqueue(book,page,value){var key=book+'#'+page,old=pending.get(key);if(old)cancel(old.timer);var item={value:JSON.parse(JSON.stringify(value)),timer:null};pending.set(key,item);item.timer=schedule(function(){flush(key)},400)}
+    var pending=new Map(),active=new Map();
+    function clone(v){return JSON.parse(JSON.stringify(v))}
+    function flush(key){
+      if(active.has(key))return active.get(key).then(function(){return flush(key)});
+      var item=pending.get(key);if(!item)return Promise.resolve(true);
+      cancel(item.timer);item.timer=null;
+      var job=Promise.resolve().then(function(){return write(key,item.value)}).then(function(){
+        if(pending.get(key)===item)pending.delete(key);return true;
+      },function(){if(pending.get(key)===item)onError(key);return false}).finally(function(){active.delete(key)});
+      active.set(key,job);return job;
+    }
+    function enqueue(book,page,value){
+      var key=book+'#'+page,old=pending.get(key);if(old)cancel(old.timer);
+      var item={value:clone(value),timer:null};pending.set(key,item);item.timer=schedule(function(){flush(key)},400);
+    }
     function flushBook(book){return Promise.all(Array.from(pending.keys()).filter(function(k){return k.indexOf(book+'#')===0}).map(flush))}
-    function discardBook(book){Array.from(pending.keys()).filter(function(k){return k.indexOf(book+'#')===0}).forEach(function(k){cancel(pending.get(k).timer);pending.delete(k)})}
-    return {enqueue:enqueue,flushBook:flushBook,discardBook:discardBook};
+    function flushAll(){return Promise.all(Array.from(pending.keys()).map(flush))}
+    function peek(book,page){var item=pending.get(book+'#'+page);return item?clone(item.value):null}
+    function discardBook(book){
+      var prefix=book+'#';Array.from(pending.keys()).filter(function(k){return k.indexOf(prefix)===0}).forEach(function(k){cancel(pending.get(k).timer);pending.delete(k)});
+      return Promise.all(Array.from(active.entries()).filter(function(x){return x[0].indexOf(prefix)===0}).map(function(x){return x[1]}));
+    }
+    return {enqueue:enqueue,flushBook:flushBook,flushAll:flushAll,peek:peek,discardBook:discardBook};
   }
-  var inkWrites=inkWriteQueue(function(k,v){return put('ink',k,v)},setTimeout,clearTimeout,function(){notice('교과서 필기 저장 실패 · 기기 저장 공간을 확인해 줘.')});
+  var inkWrites=inkWriteQueue(function(k,v){return put('ink',k,v)},setTimeout,clearTimeout,function(){if(permittedBooks())notice('필기 저장 실패 · 새로고침하지 말고 저장 재시도를 눌러 줘.')});
+  var deletingBooks=new Set();
   function saveInk(p){if(R&&R.ink[p]&&permittedBooks())inkWrites.enqueue(R.b.id,p,R.ink[p])}
   function redrawInk(el, p) {
     var c = el.querySelector('.tbk-ink'), g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
@@ -292,7 +311,8 @@
     if (d.tbkAdd != null) { adding = true; render(); return; }
     if (d.tbkCancel != null) { adding = false; render(); return; }
     if (d.tbkOpen) { openBook(d.tbkOpen); return; }
-    if (d.tbkDel) { if(!permittedBooks()||R)return;var bk = books.find(function (x) { return x.id === d.tbkDel; }); if (!bk || !confirm('"' + bk.title + '"을 책장에서 뺄까? 쓴 내용도 함께 지워져.')) return; inkWrites.discardBook(bk.id);var ks = [del('books', bk.id), del('files', bk.id)]; for (var i = 0; i < bk.pages; i++) { ks.push(del('files', bk.id + '#' + i)); ks.push(del('ink', bk.id + '#' + (i + 1))); } Promise.all(ks).then(refresh); return; }
+    if(d.tbkRetry!=null){inkWrites.flushAll().then(function(results){if(permittedBooks())notice(results.every(Boolean)?'대기 필기 저장 확인 완료':'아직 저장하지 못한 필기가 있어. 새로고침하지 말고 저장 공간을 확인해 줘.')});return;}
+    if (d.tbkDel) { if(!permittedBooks()||R||deletingBooks.has(d.tbkDel))return;var bk = books.find(function (x) { return x.id === d.tbkDel; }); if (!bk || !confirm('"' + bk.title + '"을 책장에서 뺄까? 쓴 내용도 함께 지워져.')) return; deletingBooks.add(bk.id);inkWrites.discardBook(bk.id).then(function(){var ks=[del('books',bk.id),del('files',bk.id)];for(var i=0;i<bk.pages;i++){ks.push(del('files',bk.id+'#'+i));ks.push(del('ink',bk.id+'#'+(i+1)))}return Promise.all(ks)}).catch(function(){if(permittedBooks())notice('책 삭제를 완료하지 못했어. 책장을 확인해 줘.')}).finally(function(){deletingBooks.delete(bk.id);refresh()});return; }
     if (!R) return;
     if (d.tbkStudyNote != null && R.box.contains(b)) {
       var ref=noteReference(R);
