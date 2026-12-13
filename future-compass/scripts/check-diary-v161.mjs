@@ -219,3 +219,10 @@ assert.equal(conceptsBuilder('2026-12-13',[],{}).items.length,0);
 assert.equal(conceptsBuilder('2026-12-13',[{id:'cap'}],{recall:{cap:Array.from({length:20},()=>({d:'2026-12-13',r:'bad'}))}}).checks,12);
 assert.match(study,/conceptInsights: conceptInsights/);assert.match(tablet,/SHIRO_STUDY\.conceptInsights\(\)/);assert.match(tablet,/평가가 없으면 취약으로 분류하지 않아/);
 console.log('PASS: V172 concept evidence window, rating history, exclusions, grouping and non-mutating inputs');
+
+const notebookBody=part(tablet,'  function drawNotebook(','  /* V155');
+assert.equal((notebookBody.match(/\bvar daily\s*=/g)||[]).length,1);
+assert.match(notebookBody,/var dailyTrend=insights/);
+assert.match(notebookBody,/if\(daily&&Array\.isArray\(daily\.rows\)&&Array\.isArray\(daily\.first\)\)/);
+assert.match(notebookBody,/if\(concepts&&Array\.isArray\(concepts\.items\)&&Array\.isArray\(concepts\.subjects\)\)/);
+console.log('PASS: V172.1 separate daily trend and plan variables, defensive panel shapes');
