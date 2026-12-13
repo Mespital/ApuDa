@@ -220,6 +220,16 @@ try {
   const ok=r.ok&&s.includes('V165 — monthly growth report')&&s.includes('.desk-growth-table');
   row('diary-v165-growth-style',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / monthly report styles '+ok);
 } catch(e){row('diary-v165-growth-style','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function normalizeView(')&&s.includes('function applyView(active)')&&s.includes('data-desk-immersive')&&s.includes('fc-desk-view-v1');
+  row('diary-v166-view-settings',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / immersive view and device preferences '+ok);
+} catch(e){row('diary-v166-view-settings','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.css');const s=await r.text();
+  const ok=r.ok&&s.includes('V166 — optional immersive diary')&&s.includes('tb-large-text')&&s.includes('tb-compact')&&s.includes('today-focused.tb-grid{columns:auto!important');
+  row('diary-v166-view-style',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / responsive display styles '+ok);
+} catch(e){row('diary-v166-view-style','fail',e.name+': '+e.message);}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
