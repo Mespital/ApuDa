@@ -858,3 +858,14 @@ assert.equal(new Set(ids.flatMap(id=>f.workspaceModel(all,id,'').items.map(x=>x[
 assert.match(tablet,/groups\.dataset\.key!==groupKey/);assert.match(tablet,/if\(b\.getAttribute\('aria-pressed'\)!==pressed\)/);assert.match(tablet,/workspace=id;workspaceTarget='';sectionNav\(content\)/);
 console.log('PASS: V241 stable workspace navigation state and V242 all 25 destinations');
 }
+
+
+{
+const f=new Function(part(ink,' function clearReferenceOnChange(',' function load(')+';return clearReferenceOnChange;')();
+let removed=0,dialog={querySelector:s=>s==='[data-ink-reference]'?{remove:()=>removed++}:null},p={date:'2026-12-13',subject:'수학'};
+f(dialog,p,p.date,p.subject);assert.equal(removed,0);f(dialog,p,'2026-12-12',p.subject);assert.equal(removed,1);f(dialog,p,p.date,'영어');assert.equal(removed,2);f(null,p,p.date,'영어');assert.equal(removed,2);
+const topic=new Function(part(study,"  var lastTopic='',lastTopicAt=0;","  function smartSchedule(")+';return {saveTopic,followup,resetConversation};')();
+topic.saveTopic('exam');assert.equal(topic.followup('내일'),'내일 시험');topic.resetConversation();assert.equal(topic.followup('내일'),'내일');
+const h=src('shiro-help.js');assert.match(h,/messages\.replaceChildren\(\);welcomeBubble=null;recentTalk\.length=0/);assert.match(h,/S\.resetConversation\(\)/);assert.match(h,/epoch!==chatEpoch/);assert.match(h,/parent&&privateStudyQuestion\(text\)/);assert.match(h,/locked&&!wasLocked/);assert.match(ink,/clearReferenceOnChange\(dlg,doc,d,s\)/);assert.match(ink,/data-ink-reference/);
+console.log('PASS: V243 contextual note reference reset and V244 role-bound conversation cleanup');
+}

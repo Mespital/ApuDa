@@ -130,13 +130,15 @@ function addStudyActions(b,q){
 function chatGPTLinks(b,text){addStudyActions(b,text)}
 
 function ask(text,fromQuick=false){
+  if(document.documentElement.classList.contains('pin-locked'))return;
   beginChat();
   feedback.hidden=true;compose.hidden=false;
   const userBubble=add(text,true);
   if(!privateStudyQuestion(text)&&/개선사항|건의|오류|버그|이메일|운영자|문의/.test(text)&&!/엄마|아빠|부탁/.test(text)){showFeedback();return}
-  const result=answer(text),AI=window.SHIRO_AI;
+  const parent=window.PinGate&&PinGate.who&&PinGate.who()==='parent';
+  const result=parent&&privateStudyQuestion(text)?{dyn:true,localOnly:true,text:'개인 학습 기록은 학생 화면에서 확인해 줘.',links:[]}:answer(text),AI=window.SHIRO_AI;
   const act=fromQuick&&S&&S.actions&&S.actions[text];
-  if(act&&!result.localOnly){add(result.text.split('\n')[0]);setTimeout(()=>{close(false);try{act()}catch(e){}},500);return}
+  if(act&&!result.localOnly){const epoch=chatEpoch;add(result.text.split('\n')[0]);setTimeout(()=>{if(epoch!==chatEpoch||document.documentElement.classList.contains('pin-locked'))return;close(false);try{act()}catch(e){}},500);return}
   if(result.dyn){const bubble=add(result.text,false,result.links||[]);if(result.localOnly){bubble.dataset.localCoach='true';userBubble.dataset.localCoach='true';return}if(AI&&AI.study&&AI.study(text))addStudyActions(bubble,text);return}
   if(/^(안녕|안녕하세요|하이|ㅎㅇ)[!?.~\s]*$/.test(text)){add('안녕! 궁금한 것을 짧게 물어봐. 어려운 문제는 ChatGPT로 이어서 풀 수 있어.');return}
   if(/^(고마워|감사해|감사합니다)[!?.~\s]*$/.test(text)){add('천만에! 더 궁금한 것도 물어봐.');return}
@@ -191,7 +193,7 @@ panel.addEventListener('focusin',e=>{if(shiroTouchLayout()&&e.target.matches('in
 panel.addEventListener('focusout',()=>{if(shiroTouchLayout()){probeViewport();setTimeout(()=>{if(!isEditingShiro())panel.classList.remove('shiro-typing')},100)}});
 window.addEventListener('orientationchange',probeViewport);
 
-function open(){clearTimeout(hintTimer);hint.hidden=true;panel.hidden=false;document.documentElement.classList.add('shiro-open');launch.setAttribute('aria-expanded','true');updateViewport();if(!shiroTouchLayout())compose.querySelector('input').focus();else panel.querySelector('.shiro-head button').focus({preventScroll:true})}
+function open(){if(document.documentElement.classList.contains('pin-locked'))return;clearTimeout(hintTimer);hint.hidden=true;panel.hidden=false;document.documentElement.classList.add('shiro-open');launch.setAttribute('aria-expanded','true');updateViewport();if(!shiroTouchLayout())compose.querySelector('input').focus();else panel.querySelector('.shiro-head button').focus({preventScroll:true})}
 function close(restoreFocus=true){const active=document.activeElement;if(panel.contains(active))active.blur();panel.hidden=true;panel.classList.remove('shiro-typing');document.documentElement.classList.remove('shiro-open');launch.setAttribute('aria-expanded','false');if(restoreFocus)launch.focus({preventScroll:true})}
 panel.addEventListener('click',event=>{if(event.target.closest('a.shiro-link'))close(false)});
 // Diary shortcuts submit only fixed public question text, never inject private records.
@@ -204,9 +206,10 @@ window.addEventListener('fc-desk-ask',e=>{
   ask(q);
 });
 // Remove local private coach output on role transition or PIN lock.
-function clearLocalCoach(){chatEpoch++;messages.querySelectorAll('[data-local-coach],.shiro-think').forEach(b=>b.remove());recentTalk.length=0;}
+function clearLocalCoach(){chatEpoch++;messages.replaceChildren();welcomeBubble=null;recentTalk.length=0;conversationStarted=false;panel.classList.remove('shiro-chatting');compose.querySelector('input').value='';feedback.hidden=true;compose.hidden=false;try{if(S&&S.resetConversation)S.resetConversation()}catch(e){}close(false);}
 window.addEventListener('pin-who',clearLocalCoach);
-if(window.MutationObserver)new MutationObserver(()=>{if(document.documentElement.classList.contains('pin-locked'))clearLocalCoach()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+let wasLocked=document.documentElement.classList.contains('pin-locked');
+if(window.MutationObserver)new MutationObserver(()=>{const locked=document.documentElement.classList.contains('pin-locked');if(locked&&!wasLocked){wasLocked=true;clearLocalCoach()}else wasLocked=locked}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 launch.onclick=()=>panel.hidden?open():close();panel.querySelector('.shiro-head button').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});compose.onsubmit=e=>{e.preventDefault();const input=compose.querySelector('input'),text=input.value.trim();if(text){input.value='';if(shiroTouchLayout()){input.blur();probeViewport()}ask(text)}};
 function showFeedback(){feedback.hidden=false;compose.hidden=true;if(!feedback.children.length){feedback.innerHTML=`<h3>💌 질문·개선사항 보내기</h3><form id="shiro-feedback-form"><label for="shiro-kind">어떤 이야기야?</label><select id="shiro-kind" name="category"><option>사용 질문</option><option>개선 제안</option><option>오류 신고</option><option>기타 의견</option></select><label for="shiro-message">전하고 싶은 이야기</label><textarea id="shiro-message" name="message" minlength="5" maxlength="2000" required placeholder="어떤 화면에서 무엇이 궁금했는지 알려줘. (5~2,000자)"></textarea><label for="shiro-email">답장 받을 이메일 (선택)</label><input class="shiro-email" id="shiro-email" name="email" type="email" maxlength="254" placeholder="답장이 필요할 때만 입력"><div class="shiro-honey" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div><label class="shiro-consent"><input type="checkbox" required><span>입력한 내용과 선택 이메일을 FormSubmit 전송 서비스로 보내 ${mail}에 전달하는 데 동의해요. 서비스는 제출 내용을 30일 보관합니다. 학교명·실명·성적·연락처는 적지 않아도 돼요.</span></label><p class="shiro-small">흰둥이 대화와 검사 답변은 함께 보내지 않아요. 비밀번호·인증번호는 입력하지 마세요.</p><button class="shiro-send" type="submit">💌 의견 보내기</button><div class="shiro-status" role="status" hidden></div><p class="shiro-small">메일 앱으로 직접 보내기: <a href="mailto:${mail}">${mail}</a></p></form>`;feedback.querySelector('form').onsubmit=sendFeedback}scroll.scrollTop=scroll.scrollHeight;if(window.matchMedia('(min-width:601px)').matches)feedback.querySelector('textarea').focus()}
 let sending=false;

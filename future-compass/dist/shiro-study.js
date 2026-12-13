@@ -197,6 +197,7 @@ window.SHIRO_STUDY = (function () {
   // 짧은 후속 질문은 같은 세션에서 직전 주제를 최대 3분만 유지.
   var lastTopic='',lastTopicAt=0;
   function saveTopic(s){lastTopic=s;lastTopicAt=Date.now();}
+  function resetConversation(){lastTopic='';lastTopicAt=0;}
   function followup(q){
     var s=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
     if(!lastTopic||Date.now()-lastTopicAt>180000||s.length>13||
@@ -804,5 +805,5 @@ window.SHIRO_STUDY = (function () {
     '백업': function () { go('settings', '#set-family'); },
     '처음 사용법': null, '하루 쓰는 법': null, 'A/B/C 우선순위': null
   };
-  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, subjectGrowthInsights: subjectGrowthInsights, weeklyStrategyInsights: weeklyStrategyInsights, dashboardInsights: dashboardInsights, personalCoachInsights: personalCoachInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examSprintInsights: examSprintInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
+  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, resetConversation:resetConversation, learningInsights: learningInsights, subjectGrowthInsights: subjectGrowthInsights, weeklyStrategyInsights: weeklyStrategyInsights, dashboardInsights: dashboardInsights, personalCoachInsights: personalCoachInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, conceptInsights: conceptInsights, examSprintInsights: examSprintInsights, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
 })();

@@ -58,7 +58,8 @@
  function point(e){var r=canvas.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(W,(e.clientX-r.left)*W/r.width))*10)/10,Math.round(Math.max(0,Math.min(H,(e.clientY-r.top)*H/r.height))*10)/10]}
  function finish(){if(!current)return;if(!permitted()){current=null;pointer=null;return}doc.strokes.push(current);redoStack=[];current=null;pointer=null;dirty=true;paint();persist()}
  function end(force){if(!dlg)return;if(!force&&current&&permitted())finish();if(!force&&!persist()&&!confirm('저장되지 않은 필기가 있어. 저장하지 않고 닫을까?'))return;clearTimeout(saveTimer);saveTimer=null;redoStack=[];dlg.remove();dlg=null;canvas=null;ctx=null;doc=null;current=null;pointer=null;dirty=false;if(!force&&previousFocus&&previousFocus.isConnected)previousFocus.focus();previousFocus=null;window.dispatchEvent(new Event('fc-ink-index'))}
- function load(d,s){if(!validDate(d)||!s)return;if(!persist())return;doc=getPage(d,s);redoStack=[];dlg.querySelector('[data-ink-title]').value=doc.title;paint();refreshPicker();say(storageOK?'필기할 수 있어. 획을 그릴 때마다 이 기기에 자동 저장돼.':'저장소를 읽지 못했어. PNG 내보내기를 사용해 줘.')}
+ function clearReferenceOnChange(dialog,previous,d,s){if(!dialog||!previous||previous.date===d&&previous.subject===s)return;var hint=dialog.querySelector('[data-ink-reference]');if(hint)hint.remove()}
+ function load(d,s){if(!validDate(d)||!s)return;if(!persist())return;clearReferenceOnChange(dlg,doc,d,s);doc=getPage(d,s);redoStack=[];dlg.querySelector('[data-ink-title]').value=doc.title;paint();refreshPicker();say(storageOK?'필기할 수 있어. 획을 그릴 때마다 이 기기에 자동 저장돼.':'저장소를 읽지 못했어. PNG 내보내기를 사용해 줘.')}
  function open(initialSubject,initialDate){
    if(!permitted()||dlg||document.querySelector('dialog[open]'))return;
    previousFocus=document.activeElement;
@@ -105,7 +106,7 @@
    if(!label||!permitted()||dlg||document.querySelector('dialog[open]'))return;
    open(ref.subject);
    if(!dlg)return;
-   var hint=document.createElement('p');hint.className='ink-info';hint.textContent=label;dlg.querySelector('.ink-head').after(hint);
+   var hint=document.createElement('p');hint.className='ink-info';hint.setAttribute('data-ink-reference','');hint.textContent=label;dlg.querySelector('.ink-head').after(hint);
  }
  window.FC_DIARY_INK={subjectIndex:subjectInkIndex,openReference:openReference};
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-diary-ink]');if(b&&permitted())open(b.dataset.inkInitialSubject,b.dataset.inkInitialDate)});
