@@ -282,6 +282,42 @@ window.SHIRO_STUDY = (function () {
   }
 
   // V158: study coaching uses registered records only; no external AI or invented weaknesses.
+  // V171: one read-only plan shared by the diary and the local coach.
+  function buildDailyPlan(day,tasks,pri,dates,portions,pending,free){
+    var rows=[],seen=new Set(),valid=function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d};
+    function add(row){if(seen.has(row.key))return;seen.add(row.key);rows.push(row)}
+    (tasks||[]).forEach(function(t){
+      if(!t||!t.id||t.done)return;var q=(pri||{})[t.id]||{};
+      if(q.st==='no')return;
+      var due=valid(q.due)?q.due:'',planned=valid(t.date)?t.date:'',urgent=!!due&&due<=day;
+      if(!urgent&&(!planned||planned>day))return;
+      var minutes=Number(q.est),custom=Number.isFinite(minutes)&&minutes>0&&minutes<=600;
+      add({key:'task:'+t.id,type:'task',title:String(t.title||'할 일'),subject:String(t.subject||''),date:urgent?due:planned,rank:urgent?0:q.p==='A'?2:planned<day?4:q.p==='C'?6:5,min:custom?Math.round(minutes):25,reason:urgent?(due<day?'마감 지남':'오늘 마감'):planned<day?'밀린 계획':q.p==='A'?'우선순위 A':'등록된 오늘 할 일',estimated:!custom});
+    });
+    (dates||[]).forEach(function(x){
+      if(!x||!x.id||x.done||x.kind==='시험'||!valid(x.date)||x.date>day)return;
+      add({key:'date:'+x.id,type:'deadline',title:String(x.title||'제출 일정'),subject:String(x.subject||''),date:x.date,rank:0,min:null,reason:x.date<day?'제출일 지남 · 상태 확인':'오늘 제출 · 상태 확인',estimated:true});
+    });
+    (portions||[]).forEach(function(x){
+      if(!x||!x.id||x.done||!Number.isFinite(x.dday)||x.dday<1)return;
+      add({key:'exam:'+x.id,type:'exam',title:String(x.subject||x.title||'시험')+' '+x.from+'~'+x.to+' '+String(x.unit||'p.'),subject:String(x.subject||''),date:addD(day,x.dday),rank:x.dday<=2?1:3,min:30,reason:'D-'+x.dday+' · 등록 범위 기준',estimated:true});
+    });
+    (pending||[]).forEach(function(x){
+      if(!x||!x.id||!valid(x.date)||x.date>day)return;
+      add({key:'review:'+x.id,type:'review',title:String(x.title||'복습'),subject:String(x.subject||''),date:x.date,rank:x.date<day?3:4,min:10,reason:x.date<day?'밀린 기억 확인':'오늘 기억 확인',estimated:true});
+    });
+    rows.sort(function(a,b){return a.rank-b.rank||a.date.localeCompare(b.date)||a.key.localeCompare(b.key)});
+    var budget=typeof free==='number'&&Number.isFinite(free)&&free>=0?Math.round(free):null;
+    var minutes=rows.reduce(function(n,x){return n+(x.min||0)},0),unknown=rows.filter(function(x){return x.min===null}).length;
+    return {day:day,rows:rows,minutes:minutes,unknown:unknown,free:budget,over:budget!==null&&minutes>budget,first:rows.slice(0,3)};
+  }
+  function dailyPlan(){
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
+    var p=FC_PLANNER.get()||{},insights=learningInsights(),free=null;
+    if(!insights)return null;
+    try{if(FC_PLANNER.free)free=FC_PLANNER.free()}catch(e){}
+    return buildDailyPlan(today(),state.tasks,p.pri,state.dates,FC_PLANNER.portions(),insights.pending,free);
+  }
   function coachAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
     var review=/^(?:오늘|지금|내|나의|밀린|남은)?(?:복습(?:추천|할것|할거|목록|우선순위|뭐부터|뭐해|계획|은|은뭐야)?|오답(?:추천|복습|다시보기|은)?)(?:좀|해줘|알려줘|해볼까|뭐야|있어|할까|는)?$/.test(n);
@@ -292,11 +328,6 @@ window.SHIRO_STUDY = (function () {
     var t=today(),insights=learningInsights();
     if(!insights)return {text:'학습 기록을 확인할 수 없어. 공부방 기록을 먼저 확인해 줘.',links:['s_review','s_today']};
     var ranked=insights.pending,late=ranked.filter(function(x){return x.date<t}).length;
-    var tasks=FC_PLANNER.todays().filter(function(x){return x&&x.t&&!x.t.done}).sort(function(a,b){
-      var aDue=a.q&&a.q.due&&a.q.due<=t?0:1,bDue=b.q&&b.q.due&&b.q.due<=t?0:1;
-      return aDue-bDue||({A:0,B:1,C:2}[a.q&&a.q.p]??1)-({A:0,B:1,C:2}[b.q&&b.q.p]??1);
-    });
-    var portions=FC_PLANNER.portions().filter(function(x){return x&&!x.done&&x.dday>0}).sort(function(a,b){return a.dday-b.dday});
     var lines=[];
     if(review){
       if(!ranked.length)return {text:'오늘까지 예정된 미완료 복습이 없어.\n새 노트를 만들거나 전에 어려웠던 개념을 스스로 설명해 봐.\n\n출처: 등록된 복습 날짜·완료 기록',links:['s_review']};
@@ -304,14 +335,15 @@ window.SHIRO_STUDY = (function () {
       ranked.slice(0,5).forEach(function(x){lines.push('• '+String(x.subject||'과목 미지정')+' · '+String(x.title||'복습')+' — '+(x.date<t?x.date.slice(5)+' 예정이었던 복습':'오늘 예정'))});
       lines.push('먼저 가장 오래 밀린 항목 1~2개를 노트 없이 떠올리고, 정리와 대조해 봐. 완료 여부는 복습 탭에서 직접 기록해 줘.');
     }else{
+      var daily=dailyPlan();
+      if(!daily)return {text:'공부 계획을 확인하지 못했어.',links:['s_today']};
       lines.push('오늘의 맞춤 공부 순서');
-      var urgent=tasks.find(function(x){return x.q&&x.q.due&&x.q.due<=t})||tasks.find(function(x){return x.q&&x.q.p==='A'});
-      if(urgent)lines.push('1. 우선 할 일: '+urgent.t.title+' ('+FC_PLANNER.est(urgent.t.id)+'분 예상)');
-      if(portions.length){var x=portions[0];lines.push('• 가까운 시험: '+(x.subject||x.title)+' D-'+x.dday+' · 오늘 '+x.from+'~'+x.to+' '+x.unit);}
-      if(ranked.length)lines.push('• 복습: '+ranked[0].title+'부터 ('+ranked.length+'개 예정, '+late+'개 밀림)');
-      if(!urgent&&tasks.length)lines.push('• 남은 할 일: '+tasks[0].t.title+' ('+FC_PLANNER.est(tasks[0].t.id)+'분 예상)');
-      if(lines.length===1)lines.push('등록된 미완료 할 일·시험 분량·예정 복습이 없어. 필요한 공부 한 가지를 등록해 봐.');
-      else lines.push('한 번에 전부 하려 하지 말고 첫 항목부터 시작해 봐.');
+      daily.first.forEach(function(x,i){lines.push((i+1)+'. '+x.title+' · '+x.reason+(x.min===null?' · 소요 시간 미등록':' · '+x.min+'분 예상'))});
+      if(!daily.rows.length)lines.push('등록된 미완료 할 일·시험 분량·예정 복습이 없어. 필요한 공부 한 가지를 등록해 봐.');
+      else{
+        lines.push('전체 '+daily.rows.length+'개 · 예상 '+daily.minutes+'분'+(daily.unknown?' + 시간 미등록 '+daily.unknown+'개':'')+(daily.free===null?'':' / 남은 가용 시간 추정 '+daily.free+'분'));
+        if(daily.over)lines.push('예상 분량이 가용 시간보다 많아. 마감부터 확인하고 긴 공부는 나눠서 진행해. 자동으로 일정을 변경하지 않아.');
+      }
     }
     return {text:lines.join('\n\n')+'\n\n출처: 공부방 플래너·복습 기록. 추천 순서는 학습 제안이며 성적이나 실력을 판정한 결과가 아니야.',links:review?['s_review']:['s_today','s_review','s_dates','s_focus']};
   }
@@ -435,5 +467,5 @@ window.SHIRO_STUDY = (function () {
     '백업': function () { go('settings', '#set-family'); },
     '처음 사용법': null, '하루 쓰는 법': null, 'A/B/C 우선순위': null
   };
-  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, learningPeriod: learningPeriod, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
+  return { actions: actions, menus: menus, faqs: faqs, chips: chips, intro: intro, dynamic: dynamic, learningInsights: learningInsights, learningPeriod: learningPeriod, dailyPlan: dailyPlan, examples: examples, placeholder: '예: 오늘 뭐부터 해?' };
 })();
