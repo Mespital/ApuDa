@@ -452,3 +452,18 @@ v=longitudinal(day,7,{focus:Array.from({length:400},()=>({date:day,min:1}))},[],
 v=longitudinal(day,7,{},[],[],[],true);assert.equal(v.current.focusRecords,0);assert.equal(v.current.completion,null);assert.equal(v.minuteDelta,null);assert.equal(JSON.stringify([p,tasks,reviews,attempts]),before);assert.equal(longitudinal(day,8,p,[],[],[],true),null);
 console.log('PASS: V189 exact rolling windows, 90-day retention guard, capped history, unique tasks, KST attempts and non-mutation');
 }
+
+{
+const book=src('textbook.js'),make=new Function(part(book,'  function inkWriteQueue(','  var inkWrites=')+';return inkWriteQueue;')();
+let jobs=new Map(),seq=0,writes=[],errors=[],q=make(async(k,v)=>{writes.push([k,v])},f=>{jobs.set(++seq,f);return seq},id=>jobs.delete(id),k=>errors.push(k));
+const a={s:[1],n:[]};q.enqueue('book-a',1,a);a.s.push(2);q.enqueue('book-b',1,{s:[9],n:[]});await q.flushBook('book-a');assert.deepEqual(writes,[['book-a#1',{s:[1],n:[]}]]);assert.equal(jobs.size,1);q.enqueue('book-b',1,{s:[10],n:[]});assert.equal(jobs.size,1);await q.flushBook('book-b');assert.deepEqual(writes[1],['book-b#1',{s:[10],n:[]}]);assert.equal(jobs.size,0);q.enqueue('book-a',2,{s:[],n:[]});q.discardBook('book-a');await q.flushBook('book-a');assert.equal(writes.length,2);assert.equal(errors.length,0);
+q=make(async()=>{throw Error('quota')},f=>0,()=>{},k=>errors.push(k));q.enqueue('book-c',1,{s:[],n:[]});await q.flushBook('book-c');assert.deepEqual(errors,['book-c#1']);
+assert.match(book,/R===reader&&el.isConnected&&permittedBooks/);assert.match(book,/inkWrites.flushBook\(reader.b.id\)/);assert.match(ink,/fc-ink-index/);
+const lists=new Function(part(src('sw.js'),'const ASSETS=','async function warmAssets(')+';return {assets:ASSETS,core:CORE_ASSETS};')();
+const html=src('study.html'),required=[...html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/g)].map(m=>m[1]).filter(x=>!/^https?:/.test(x));for(const p of required)assert.ok(lists.core.includes(p),p);assert.ok(lists.core.includes('vendor/pdfjs/pdf.worker.min.js'));
+console.log('PASS: V190 isolated ink write keys, close flush, cancellation, storage failure and complete offline study dependencies');
+}
+
+{
+const files=new Function(part(src('textbook.js'),'  async function fileRecord(','  function putFile(')+';return {fileRecord,fileBlob};')();const original=new Blob(['test'],{type:'image/png'}),record=await files.fileRecord(original);assert.equal(record.version,1);assert.equal(record.bytes.byteLength,4);assert.equal(await files.fileBlob(record).text(),'test');assert.equal(files.fileBlob(original),original);assert.ok(rejects(()=>files.fileBlob(null)));console.log('PASS: V190 legacy Blob and byte-record compatibility');
+}
