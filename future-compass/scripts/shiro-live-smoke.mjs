@@ -270,15 +270,23 @@ try {
 // Exact deployed bytes, not just presence of a marker in an older or mixed release.
 const releaseAssets=['sw.js','study.html','tablet.js','tablet.css','today-focus.js','planner.js','review-recall.js','diary-ink.js','diary-backup.js','shiro-study.js','shiro-help.js'];
 const hash=x=>createHash('sha256').update(x).digest('hex');
-const releaseResults=await Promise.all(releaseAssets.map(async asset=>{
-  try{
-    const local=readFileSync(new URL('../dist/'+asset,import.meta.url));
-    const {r}=await get('/'+asset);
-    const live=Buffer.from(await r.arrayBuffer());
-    return {asset,ok:r.ok&&hash(local)===hash(live),status:r.status,local:hash(local).slice(0,12),live:hash(live).slice(0,12)};
-  }catch(e){return {asset,ok:false,status:e.name,local:'-',live:'-'}}
-}));
-for(const x of releaseResults)row('release-exact-'+x.asset,x.ok?'pass':'fail','HTTP '+x.status+' / source='+x.local+' / live='+x.live);
+async function verifyAsset(asset){
+  let last={asset,ok:false,status:'not-run',local:'-',live:'-'};
+  for(let attempt=1;attempt<=3;attempt++){
+    try{
+      const local=readFileSync(new URL('../dist/'+asset,import.meta.url));
+      const {r}=await get('/'+asset+'?verify_attempt='+attempt+'-'+Date.now());
+      const live=Buffer.from(await r.arrayBuffer());
+      const sourceHash=hash(local),liveHash=hash(live);
+      last={asset,ok:r.ok&&sourceHash===liveHash,status:r.status,local:sourceHash.slice(0,12),live:liveHash.slice(0,12),attempt};
+      if(last.ok)return last;
+    }catch(e){last={asset,ok:false,status:e.name,local:'-',live:'-',attempt}}
+  }
+  return last;
+}
+const releaseResults=[];
+for(let i=0;i<releaseAssets.length;i+=3)releaseResults.push(...await Promise.all(releaseAssets.slice(i,i+3).map(verifyAsset)));
+for(const x of releaseResults)row('release-exact-'+x.asset,x.ok?'pass':'fail','HTTP '+x.status+' / source='+x.local+' / live='+x.live+' / attempt='+x.attempt);
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
