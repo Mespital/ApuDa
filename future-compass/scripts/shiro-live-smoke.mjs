@@ -267,6 +267,11 @@ try {
   const ok=r.ok&&s.includes('async function warmAssets(')&&s.includes('async function serveAsset(')&&s.includes('required offline assets unavailable');
   row('diary-v169-offline-worker',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / bounded cache and fallback safeguards '+ok);
 } catch(e){row('diary-v169-offline-worker','fail',e.name+': '+e.message);}
+try {
+  const a=await get('/shiro-study.js'),b=await get('/tablet.js');const s=await a.r.text(),t=await b.r.text();
+  const ok=a.r.ok&&b.r.ok&&s.includes('function buildDailyPlan(')&&s.includes('dailyPlan: dailyPlan')&&t.includes('SHIRO_STUDY.dailyPlan()')&&t.includes('desk-daily-plan');
+  row('diary-v171-shared-plan',ok?'pass':'fail','shared priority and workload plan '+ok);
+} catch(e){row('diary-v171-shared-plan','fail',e.name+': '+e.message);}
 // Exact deployed bytes, not just presence of a marker in an older or mixed release.
 const releaseAssets=['sw.js','study.html','tablet.js','tablet.css','today-focus.js','planner.js','review-recall.js','diary-ink.js','diary-backup.js','shiro-study.js','shiro-help.js'];
 const hash=x=>createHash('sha256').update(x).digest('hex');
