@@ -549,7 +549,7 @@
   function deskTarget(key,content){var row=deskSections.find(function(x){return x[0]===key});return row&&content?content.querySelector(row[2]):null;}
   // V181: four study workspaces, no hidden study records or new persistent storage.
   var workspaceGroups=[['plan','계획·집중',['tasks','daily-plan','coach','week-strategy','exam-sprint']],['practice','문제·복습',['quiz','review','concepts']],['record','학습 기록',['subject-growth','growth','reflection','notebook']],['library','학습 자료',['calendar','notes','exam']]];
-  var workspace='plan',workspaceTarget='',workspaceReturn=null,workspaceObserver=null,workspaceObserved=null;
+  var workspace='plan',workspaceTarget='',workspaceReturn=null;
   function workspaceModel(available,selected,active){
     var rows=workspaceGroups.map(function(g){return {id:g[0],label:g[1],items:g[2].map(function(k){return available.find(function(x){return x[0]===k})}).filter(Boolean)}}).filter(function(g){return g.items.length});
     var group=rows.find(function(g){return g.id===selected})||rows[0]||null;
@@ -557,21 +557,13 @@
   }
   function workspaceFor(key){var g=workspaceGroups.find(function(x){return x[2].includes(key)});return g?g[0]:''}
   function clearWorkspace(){
-    if(workspaceObserver)workspaceObserver.disconnect();workspaceObserver=null;workspaceObserved=null;
     if(workspaceReturn)workspaceReturn.remove();workspaceReturn=null;workspace='plan';workspaceTarget='';
   }
-  function ensureWorkspaceReturn(bar){
+  function ensureWorkspaceReturn(){
     if(!workspaceReturn||!workspaceReturn.isConnected){
       workspaceReturn=document.createElement('button');workspaceReturn.type='button';workspaceReturn.className='desk-workspace-return';workspaceReturn.textContent='학습 메뉴 ↑';workspaceReturn.setAttribute('aria-label','학습 메뉴로 돌아가기');
-      workspaceReturn.hidden=!!window.IntersectionObserver;
       workspaceReturn.onclick=function(){if(!allowed())return;var n=document.querySelector('.desk-section-nav');if(n){n.scrollIntoView({block:'start',behavior:'auto'});var b=n.querySelector('[data-desk-workspace][aria-pressed="true"]');if(b)b.focus({preventScroll:true})}};
       document.body.append(workspaceReturn);
-    }
-    if(workspaceObserved!==bar&&window.IntersectionObserver){
-      if(workspaceObserver)workspaceObserver.disconnect();
-      workspaceObserved=bar;
-      workspaceObserver=new IntersectionObserver(function(entries){if(workspaceReturn&&allowed())workspaceReturn.hidden=entries.some(function(e){return e.isIntersecting})},{threshold:0});
-      workspaceObserver.observe(bar);
     }
   }
   function sectionNav(content){
@@ -586,7 +578,7 @@
         '<div class="desk-workspace-links" role="group" aria-label="선택한 학습 공간 메뉴">'+v.items.map(function(x){return '<button type="button" data-desk-jump="'+x[0]+'"'+(v.active===x[0]?' aria-current="location"':'')+'>'+esc(x[1])+'</button>'}).join('')+
         (v.selected==='library'&&deskTarget('notes',content)?'<button type="button" data-desk-ink-shortcut>손글씨 바로 열기</button>':'')+'</div>';
     }
-    ensureWorkspaceReturn(bar);
+    ensureWorkspaceReturn();
   }
   function prioritizeSections(content,layout,day){
     var book=content.querySelector('.desk-notebook');if(!book||!layout)return;
