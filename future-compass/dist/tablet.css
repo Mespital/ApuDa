@@ -482,3 +482,12 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 .diary-local-backup :is(button,input){box-sizing:border-box;max-width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--u-line);border-radius:7px;background:var(--u-soft);color:var(--ink);font-size:16px}
 .diary-local-backup button:disabled{opacity:.45}
 .diary-local-backup [role="status"]{padding:12px;border-left:3px solid var(--accent);background:var(--u-soft);overflow-wrap:anywhere}
+
+
+/* V170.2 — settings are reachable inside Today even when the legacy header is hidden. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-page-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;min-width:0}
+ html.tb.tb-desk body.app .desk-page-toolbar .desk-page-label{margin:0}
+ html.tb.tb-desk body.app .desk-view-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ html.tb.tb-desk body.app .desk-view-actions .desk-view-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;white-space:normal}
+}
