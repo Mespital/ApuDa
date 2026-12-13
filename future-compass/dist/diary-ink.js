@@ -95,7 +95,19 @@
    dlg.querySelector('[data-ink-close]').onclick=function(){end(false)};dlg.addEventListener('cancel',function(e){e.preventDefault();end(false)});
    if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
  }
- window.FC_DIARY_INK={subjectIndex:subjectInkIndex};
+ // V207: contextual hint only, never overwrite existing title or strokes.
+ function referenceLabel(ref){
+   if(!ref||typeof ref.subject!=='string'||!ref.subject.trim()||typeof ref.title!=='string'||!Number.isInteger(ref.from)||!Number.isInteger(ref.to)||ref.from<1||ref.to<ref.from||ref.to-ref.from>1)return null;
+   return '읽던 자료: '+ref.title.slice(0,80)+' · 파일 '+ref.from+(ref.to!==ref.from?'~'+ref.to:'')+'쪽 (인쇄 쪽수와 다를 수 있어)';
+ }
+ function openReference(ref){
+   var label=referenceLabel(ref);
+   if(!label||!permitted()||dlg||document.querySelector('dialog[open]'))return;
+   open(ref.subject);
+   if(!dlg)return;
+   var hint=document.createElement('p');hint.className='ink-info';hint.textContent=label;dlg.querySelector('.ink-head').after(hint);
+ }
+ window.FC_DIARY_INK={subjectIndex:subjectInkIndex,openReference:openReference};
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-diary-ink]');if(b&&permitted())open(b.dataset.inkInitialSubject,b.dataset.inkInitialDate)});
  window.addEventListener('pin-who',function(){end(true)});
  if(window.MutationObserver)new MutationObserver(function(){if(!permitted())end(true)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});

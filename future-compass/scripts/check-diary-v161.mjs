@@ -621,3 +621,21 @@ restore(form,{good:'A',change:'',a1:'next'});assert.equal(form.elements.good.val
 assert.match(tablet,/pagehide',function\(\)\{bankMemory=null;reflectionDraft=null/);
 console.log('PASS: V205 recorded grade evidence and raw score change; V206 reflection draft and selected chip restoration');
 }
+
+
+{
+const book=src('textbook.js'),ref=new Function(part(book,'  function noteReference(','  function bar(')+';return noteReference;')();
+const r={b:{title:'교과서 <QA>',subject:'한국사',pages:10},page:9,spread:true},before=JSON.stringify(r);
+assert.deepEqual(ref(r),{subject:'한국사',title:'교과서 <QA>',from:9,to:10});assert.equal(ref({...r,page:10}).to,10);assert.equal(ref({...r,spread:false}).to,9);assert.equal(ref({...r,page:11}),null);assert.equal(ref({...r,b:{...r.b,subject:''}}),null);assert.equal(JSON.stringify(r),before);
+const label=new Function(part(ink,' function referenceLabel(',' function openReference(')+';return referenceLabel;')();
+assert.match(label(ref(r)),/파일 9~10쪽/);assert.equal(label({...ref(r),to:12}),null);assert.equal(label(null),null);assert.match(ink,/hint\.textContent=label/);assert.match(book,/if\(permittedBooks\(\)\)FC_DIARY_INK\.openReference\(ref\)/);
+const text=new Function(part(study,'  function allocationText(','  function allocationAnswer(')+';return allocationText;')();
+const a={allocation:{budget:30,assigned:30,remaining:0,unknown:1,subjects:[{subject:'수학',requested:45,allocated:30}]}},raw=JSON.stringify(a);
+assert.match(text(a),/가용 시간 추정 30분/);assert.match(text(a),/수학 · 예상 45분 \/ 추천 30분/);assert.match(text(a),/미등록 일정 1개/);assert.equal(JSON.stringify(a),raw);
+assert.match(text({allocation:{budget:null,unknown:0,subjects:[{subject:'영어',requested:15,allocated:null}]}}),/배정 미확인/);assert.match(text(null),/확인하지 못했어/);
+const answer=new Function('document','window','PinGate','dailyPlan','allocationText',part(study,'  function allocationAnswer(','  function coachAnswer(')+';return allocationAnswer;');
+let called=0;const run=(locked,parent)=>answer({documentElement:{classList:{contains:()=>locked}}},{PinGate:true},{who:()=>parent?'parent':'child'},()=>{called++;return a},text);
+assert.equal(run(false,false)('과목별 학습시간 배분').localOnly,true);assert.equal(called,1);assert.equal(run(true,false)('학습시간 배분').localOnly,true);assert.equal(run(false,true)('공부시간 배분').localOnly,true);assert.equal(called,1);assert.equal(run(false,false)('수학 문제'),null);
+assert.match(tablet,/data-desk-ask="과목별 학습시간 배분"/);
+console.log('PASS: V207 contextual local textbook-to-ink transition; V208 local-only allocation answers and role isolation');
+}

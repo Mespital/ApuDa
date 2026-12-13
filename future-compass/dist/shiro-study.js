@@ -513,6 +513,24 @@ window.SHIRO_STUDY = (function () {
     lines.push('등록 자료에 기반한 추천이야. 과목명이 정확히 같은 복습만 연결하며 실제 시험 범위 포함 여부는 직접 확인해 줘.');
     return {text:lines.join('\n\n'),links:['s_dates','s_review','s_today']};
   }
+  // V208: answer using the same local daily allocation as the diary.
+  function allocationText(daily){
+    if(!daily||!daily.allocation)return '등록된 계획이나 가용 시간을 확인하지 못했어. 오늘 탭에서 일정을 확인해 줘.';
+    var a=daily.allocation,lines=['오늘 과목별 학습시간 배분'];
+    lines.push(a.budget===null?'가용 시간 미확인 · 시간을 임의로 배정하지 않아.':'가용 시간 추정 '+a.budget+'분 · 배정 제안 '+a.assigned+'분 · 남은 '+a.remaining+'분');
+    a.subjects.slice(0,12).forEach(function(g){lines.push('• '+g.subject+' · 예상 '+g.requested+'분 / '+(g.allocated===null?'배정 미확인':'추천 '+g.allocated+'분'))});
+    if(a.subjects.length>12)lines.push('다른 과목은 오늘의 맞춤 공부 순서에서 확인해 줘.');
+    if(!a.subjects.length)lines.push('시간을 배정할 등록 학습 항목이 없어.');
+    if(a.unknown)lines.push('소요 시간 미등록 일정 '+a.unknown+'개는 별도 확인해 줘.');
+    lines.push('마감과 등록 우선순위를 먼저 고려해. 휴식과 실제 일정을 확인하고, 추천은 기록을 자동 변경하지 않아.');
+    return lines.join('\n');
+  }
+  function allocationAnswer(q){
+    var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
+    if(!/^(?:오늘|내)?(?:과목별(?:공부|학습)?시간배분|공부시간배분|학습시간배분)(?:추천|알려줘|해줘|확인)?$/.test(n))return null;
+    if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent'))return {text:'개인 시간 배분은 잠금 해제된 학생 화면에서 확인할 수 있어.',links:[],localOnly:true};
+    return {text:allocationText(dailyPlan()),links:['s_today','s_dates','s_focus'],localOnly:true};
+  }
   function coachAnswer(q){
     var n=String(q||'').replace(/\s/g,'').replace(/[?!~.]/g,'');
     var review=/^(?:오늘|지금|내|나의|밀린|남은)?(?:복습(?:추천|할것|할거|목록|우선순위|뭐부터|뭐해|계획|은|은뭐야)?|오답(?:추천|복습|다시보기|은)?)(?:좀|해줘|알려줘|해볼까|뭐야|있어|할까|는)?$/.test(n);
@@ -597,6 +615,7 @@ window.SHIRO_STUDY = (function () {
     // 다른 주제로 바뀌면 오래된 대화 맥락을 다음 질문에 오용하지 않는다.
     lastTopic='';lastTopicAt=0;
     var n0=String(text||'').replace(/\s/g,'');
+    var allocation=allocationAnswer(text);if(allocation)return allocation;
     var personal=personalCoachAnswer(text);if(personal)return personal;
     var sprint=examSprintAnswer(text);if(sprint)return sprint;
     var concept=conceptAnswer(text);if(concept)return concept;

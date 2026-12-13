@@ -746,7 +746,7 @@
           return '<li><div><b>'+esc(x.title)+'</b><small>'+esc(x.reason)+' · '+(x.min===null?'시간 미등록':x.min+'분 '+(x.estimated?'기본 예상':'등록 예상'))+'</small></div><button type="button" data-desk-'+(x.type==='review'?'jump="review"':x.type==='exam'?'jump="exam"':x.type==='deadline'?'go="dates"':'jump="tasks"')+'>확인</button></li>';
         }).join('')+'</ol>':'<p class="desk-muted">등록된 미완료 학습 계획이 없어. 필요한 공부 한 가지를 추가해 봐.</p>')+
         (daily.rows.length>3?'<p class="desk-muted">우선 3개 표시 · 나머지 '+(daily.rows.length-3)+'개는 기존 할 일·시험·복습 메뉴에서 확인.</p>':'')+
-        '<div class="desk-ask-list"><button type="button" data-desk-go="focus">집중 시작</button><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">흰둥이에게 확인</button></div><p class="desk-muted">가용 시간은 학교·학원·이동·생활 일정에 따른 추정치야. 공부시간은 계획용이며, 등록된 일정이나 학습 기록을 자동 변경하지 않아.</p></section>';
+        '<div class="desk-ask-list"><button type="button" data-desk-go="focus">집중 시작</button><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">흰둥이에게 확인</button><button type="button" data-desk-ask="과목별 학습시간 배분">시간 배분 설명</button></div><p class="desk-muted">가용 시간은 학교·학원·이동·생활 일정에 따른 추정치야. 공부시간은 계획용이며, 등록된 일정이나 학습 기록을 자동 변경하지 않아.</p></section>';
     }
     var conceptPanel='';
     if(concepts&&Array.isArray(concepts.items)&&Array.isArray(concepts.subjects)){

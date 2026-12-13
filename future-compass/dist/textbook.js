@@ -151,6 +151,11 @@
       ready.then(function(){if(R===reader&&permittedBooks())draw()}).catch(function () { if(R!==reader)return;box.innerHTML = '<div class="tbk-err"><p>책을 열지 못했어. 파일이 손상됐거나 기기 저장 공간이 지워졌을 수 있어.</p><button type="button" data-tbk-close>닫기</button></div>'; });
     });
   }
+  // V207: reference only; file page numbers are not printed textbook page numbers.
+  function noteReference(reader){
+    if(!reader||!reader.b||typeof reader.b.subject!=='string'||!reader.b.subject.trim()||!Number.isInteger(reader.page)||!Number.isInteger(reader.b.pages)||reader.page<1||reader.page>reader.b.pages)return null;
+    return {subject:reader.b.subject.trim().slice(0,40),title:String(reader.b.title||'교과서').slice(0,80),from:reader.page,to:reader.spread?Math.min(reader.page+1,reader.b.pages):reader.page};
+  }
   function bar() {
     var b = R.b, n = R.spread ? 2 : 1;
     return '<div class="tbk-top"><button type="button" data-tbk-close aria-label="책장으로">← 책장</button><b class="tbk-title">' + e(b.title) + '</b>' +
@@ -158,7 +163,7 @@
       '<span class="tbk-zoom"><button type="button" data-tbk-zoom="-1" aria-label="작게">－</button><button type="button" data-tbk-zoom="1" aria-label="크게">＋</button>' + (window.innerWidth >= 1000 ? '<button type="button" data-tbk-spread aria-pressed="' + R.spread + '">' + (R.spread ? '1쪽' : '2쪽') + '</button>' : '') + '</span></div>' +
       '<div class="tbk-tools" role="toolbar" aria-label="쓰기 도구">' + TOOLS.map(function (t) { return '<button type="button" data-tbk-tool="' + t[0] + '" aria-pressed="' + (R.tool === t[0]) + '" class="' + (R.tool === t[0] ? 'on' : '') + '"><i aria-hidden="true">' + t[1] + '</i><span>' + t[2] + '</span></button>'; }).join('') +
       '<span class="tbk-colors">' + (R.tool === 'hl' ? HLC : PENC).map(function (c, i) { return '<button type="button" data-tbk-color="' + i + '" class="' + (R.ci === i ? 'on' : '') + '" style="--c:' + c + '" aria-label="색 ' + (i + 1) + '"></button>'; }).join('') + '</span>' +
-      '<button type="button" data-tbk-undo aria-label="되돌리기">↶</button><button type="button" data-tbk-mark aria-label="책갈피">🔖</button><button type="button" data-tbk-marks aria-label="책갈피 목록">📑</button>' +
+      '<button type="button" data-tbk-study-note>손글씨 노트</button><button type="button" data-tbk-undo aria-label="되돌리기">↶</button><button type="button" data-tbk-mark aria-label="책갈피">🔖</button><button type="button" data-tbk-marks aria-label="책갈피 목록">📑</button>' +
       (R.pencil ? '<small class="tbk-pencil">✏️ 펜슬로만 쓰기</small>' : '') + '</div>';
   }
   function pagesNow() { var p = R.page, out = [p]; if (R.spread && p + 1 <= R.b.pages) out.push(p + 1); return out; }
@@ -275,6 +280,13 @@
     if (d.tbkOpen) { openBook(d.tbkOpen); return; }
     if (d.tbkDel) { if(!permittedBooks()||R)return;var bk = books.find(function (x) { return x.id === d.tbkDel; }); if (!bk || !confirm('"' + bk.title + '"을 책장에서 뺄까? 쓴 내용도 함께 지워져.')) return; inkWrites.discardBook(bk.id);var ks = [del('books', bk.id), del('files', bk.id)]; for (var i = 0; i < bk.pages; i++) { ks.push(del('files', bk.id + '#' + i)); ks.push(del('ink', bk.id + '#' + (i + 1))); } Promise.all(ks).then(refresh); return; }
     if (!R) return;
+    if (d.tbkStudyNote != null && R.box.contains(b)) {
+      var ref=noteReference(R);
+      if(!ref||!window.FC_DIARY_INK||typeof FC_DIARY_INK.openReference!=='function')return;
+      closeR();
+      if(permittedBooks())FC_DIARY_INK.openReference(ref);
+      return;
+    }
     if (d.tbkClose != null) { closeR(); return; }
     if (d.tbkPrev != null) { go(readerStep(R.page,R.b.pages,R.spread,-1)); return; }
     if (d.tbkNext != null) { go(readerStep(R.page,R.b.pages,R.spread,1)); return; }
