@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/future-compass-browser-check.yml', 'future-compass/dist/tablet.js', 'future-compass/dist/tablet.css', 'future-compass/dist/today-focus.js', 'future-compass/dist/diary-ink.js', 'future-compass/dist/diary-backup.js', 'future-compass/dist/review-recall.js', 'future-compass/dist/study.html']
+    paths: ['.github/workflows/future-compass-browser-check.yml', 'future-compass/dist/tablet.js', 'future-compass/dist/tablet.css', 'future-compass/dist/shiro-study.js', 'future-compass/dist/today-focus.js', 'future-compass/dist/diary-ink.js', 'future-compass/dist/diary-backup.js', 'future-compass/dist/review-recall.js', 'future-compass/dist/study.html']
 permissions:
   contents: read
 jobs:
@@ -73,6 +73,7 @@ jobs:
           try{
             f=await fixture(web,{width:1024,height:1366},true);const p=f.page;
             await check('WebKit 1024x1366 diary opens and sample data renders',async()=>{await visible(p,'.desk-overview');await visible(p,'.desk-growth');assert.match(await p.locator('#content').innerText(),/QA 수학 연습/);await narrow(p)});
+            await check('Shared daily plan displays actual fixture tasks',async()=>{await visible(p,'.desk-daily-plan');assert.match(await p.locator('.desk-daily-plan').innerText(),/QA 수학 연습/);assert.ok(await p.locator('.desk-plan-list li').count()>0);await narrow(p)});
             await check('Today and overdue review queue agree',async()=>{await visible(p,'.desk-review-queue [data-rc-open="qa-review"]');assert.equal(await p.locator('.desk-review-queue [data-rc-open="qa-review"]').count(),1)});
             await check('Month opens and date selection changes notebook',async()=>{await click(p,'[data-desk-month-toggle]');await visible(p,'.desk-month-grid');await click(p,'.desk-month-grid [data-desk-date="'+prev+'"]');await visible(p,'.desk-day-page');await click(p,'.desk-day-page [data-desk-date="'+day+'"]')});
             await check('Period selector updates report range',async()=>{await click(p,'[data-desk-period="이번달"]');assert.equal(await p.locator('[data-desk-period="이번달"]').getAttribute('aria-pressed'),'true')});
