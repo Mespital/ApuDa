@@ -491,3 +491,18 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
  html.tb.tb-desk body.app .desk-view-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
  html.tb.tb-desk body.app .desk-view-actions .desk-view-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;white-space:normal}
 }
+
+/* V171 — shared daily priority plan, estimated workload and time budget. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-daily-plan{min-width:0;border:1px solid var(--desk-line);border-radius:8px;padding:18px;margin:18px 0;scroll-margin-top:110px}
+ html.tb.tb-desk body.app .desk-plan-list{list-style:none;counter-reset:dailyplan;margin:12px 0;padding:0;display:grid;gap:8px}
+ html.tb.tb-desk body.app .desk-plan-list li{counter-increment:dailyplan;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--desk-line)}
+ html.tb.tb-desk body.app .desk-plan-list li::before{content:counter(dailyplan);display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--desk-side);color:var(--desk-ink);font-weight:700}
+ html.tb.tb-desk body.app .desk-plan-list li>div{display:grid;gap:5px;overflow-wrap:anywhere;min-width:0}
+ html.tb.tb-desk body.app .desk-plan-list b{font-size:17px}
+ html.tb.tb-desk body.app .desk-plan-list small{font-size:14px;color:var(--desk-muted)}
+ html.tb.tb-desk body.app .desk-plan-list button{min-height:44px;padding:8px 12px;border:1px solid var(--desk-line);border-radius:7px;background:var(--desk-side);color:var(--desk-ink);font:600 15px/1.4 system-ui}
+ html.tb.tb-desk body.app .desk-plan-warning{padding:10px 12px;border-left:3px solid var(--warn-ink);background:var(--desk-side);line-height:1.65;font-size:15px}
+ html.tb.tb-desk.tb-large-text body.app .desk-plan-list b{font-size:20px}
+ html.tb.tb-desk.tb-large-text body.app .desk-plan-list small{font-size:17px}
+}
