@@ -386,3 +386,18 @@ const notes=[{subject:'수학',date:'2026-12-13',sum:'🔑 용어\n- 함수: 각
 const v=bank('수학',notes,reviews);assert.equal(v.stages.concept.length,1);assert.equal(v.stages.basic.length,1);assert.equal(v.stages.application.length,1);assert.equal(v.stages.practice.length,1);assert.equal(v.stages.basic[0].answer,'함수');assert.equal(v.stages.concept[0].answer,'각 입력에 하나의 출력 대응');assert.equal(v.stages.application[0].answer,'함수가 아니다.');assert.equal(v.stages.practice[0].source,'저장 노트 · 2026-12-13');assert.equal(JSON.stringify([notes,reviews]),before);assert.equal(bank('영어',notes,reviews).stages.basic[0].answer,'명사');assert.equal(bank('한국사',notes,reviews).stages.basic.length,0);assert.equal(bank('수학',[{subject:'수학',sum:'❓ 질문\n- 응용 Q: 질문\n- 다른 문장\n- A: 답'}],[]).stages.application.length,0);assert.match(tablet,/data-desk-bank-stage/);assert.match(srcBank,/questionBank: questionBank/);
 console.log('PASS: V183 source-bound staged bank, exact subject isolation, explicit Q/A, uncertainty rejection, deduplication and read-only behavior');
 }
+
+{
+const transferSrc=src('review-recall.js'),day='2026-12-13';
+const transfer=new Function('addD',part(transferSrc,'  function transferProblems(','  function transferBank(')+part(transferSrc,'  function reasonDetails(','  function reasonMarkup(')+';return transferProblems;')(plus);
+const reviews=[{id:'m',subject:'수학',title:'일차함수'},{id:'e',subject:'통합사회',title:'비교우위'},{id:'u',subject:'수학',title:'도형'},{id:'g',subject:'수학',title:'일차함수'},{id:'o',subject:'수학',title:'일차함수'},{id:'d',subject:'수학',title:'일차함수',done:true}],p={recall:{m:[{d:day,r:'meh',cause:'calculation'}],e:[{d:day,r:'bad',cause:'confusion'}],u:[{d:day,r:'bad'}],g:[{d:day,r:'bad'},{d:day,r:'good'}],o:[{d:'2026-11-01',r:'bad'}],d:[{d:day,r:'bad'}]}},before=JSON.stringify([reviews,p]);
+const math=transfer('수학',reviews,[],p,day);assert.equal(math.total,2);assert.equal(math.rows[0].id,'m');assert.equal(math.rows[0].cause,'계산 실수');assert.equal(math.rows[0].variants.length,3);assert.equal(math.rows[1].variants.length,0);
+for(const q of math.rows[0].variants)assert.equal(Number(q.answer),q.values.a*q.values.x+q.values.b);
+const econ=transfer('통합사회',reviews,[],p,day);assert.equal(econ.total,1);assert.equal(econ.rows[0].variants.length,3);
+for(const q of econ.rows[0].variants){const x=q.values;assert.notEqual(x.ay*x.bx,x.by*x.ax);assert.equal(q.answer,x.ay*x.bx<x.by*x.ax?'갑국':'을국')}
+assert.equal(new Set(econ.rows[0].variants.map(x=>x.answer)).size,2);assert.equal(transfer('영어',reviews,[],p,day).total,0);assert.equal(JSON.stringify([reviews,p]),before);
+assert.equal(transfer('수학',[{id:'l',subject:'수학',title:'함수'}],[{review:'l',subject:'영어',sum:'일차함수'}],{recall:{l:[{d:day,r:'bad'}]}},day).rows[0].variants.length,0);
+assert.equal(transfer('수학',[{id:'l',subject:'수학',title:'함수'}],[{review:'l',subject:'수학',sum:'일차함수'}],{recall:{l:[{d:day,r:'bad'}]}},day).rows[0].variants.length,3);
+assert.match(tablet,/transferMarkup\(transfer,day\)/);assert.match(transferSrc,/transferBank: transferBank/);
+console.log('PASS: V184 error evidence, formula-calculated variants, exact subject and linked note isolation, recovery exclusion and non-mutation');
+}
