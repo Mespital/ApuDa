@@ -264,6 +264,7 @@ assert.equal(sprintFn('2026-12-13',[],{},[],[],[]).rows.length,0);
 assert.match(study,/examSprintInsights: examSprintInsights/);assert.match(tablet,/SHIRO_STUDY\.examSprintInsights\(\)/);assert.match(tablet,/실제 시험 범위 포함 여부는 직접 확인/);
 console.log('PASS: V174 exam sprint stages, exact subject matching, date bounds, range provenance and non-mutation');
 
+{
 const coachFn=new Function(part(tablet,'  function coachModel(','  function coachMarkup(')+';return coachModel;')();
 const cd='2026-12-13', cm={tasks:[{id:'a'},{id:'b'}],left:[{id:'a'}]}, cp={rows:[{rank:0,type:'task',title:'오늘 마감',reason:'오늘 마감'}]}, ci={daily:[{date:cd,min:25}]}, cc={items:[{id:'r',title:'함수'}]}, cr=[{id:'r',overdue:true}], ce={rows:[{dday:1,title:'수학 시험',stage:'D-1 마무리'}]}, ch={recall:{r:[{d:cd,r:'meh'},{d:'2026-12-12',r:'good'}]}}, cg={now:90};
 const args=[cd,cm,cp,ci,cc,cr,ce,ch,cg], beforeCoach=JSON.stringify(args), co=coachFn(...args);
@@ -277,3 +278,4 @@ assert.equal(coachFn(cd,cm,{rows:[]},ci,{items:[]},[],{rows:[]},ch,cg).next.targ
 assert.equal(coachFn(cd,cm,null,ci,cc,cr,ce,ch,cg),null);
 assert.match(tablet,/coachMarkup\(coach\)/);assert.match(tablet,/data-desk-section="coach"/);
 console.log('PASS: V175 coaching, priority, deduplication, records and read-only state');
+}
