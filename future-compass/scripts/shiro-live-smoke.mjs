@@ -210,6 +210,16 @@ try {
   const ok=r.ok&&s.includes('function permitted()')&&s.includes('due=pending?pending.date:t')&&s.includes("sheet.querySelector('.rc-ans').hidden");
   row('diary-v164-recall-guards',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / recall permissions and dates '+ok);
 } catch(e){row('diary-v164-recall-guards','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function growthReport(')&&s.includes('function reportPeriods(')&&s.includes('desk-growth-table');
+  row('diary-v165-growth-report',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / equal-period monthly growth report '+ok);
+} catch(e){row('diary-v165-growth-report','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/tablet.css');const s=await r.text();
+  const ok=r.ok&&s.includes('V165 — monthly growth report')&&s.includes('.desk-growth-table');
+  row('diary-v165-growth-style',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / monthly report styles '+ok);
+} catch(e){row('diary-v165-growth-style','fail',e.name+': '+e.message);}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
