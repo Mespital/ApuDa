@@ -41,6 +41,29 @@
     return String(r.note || (n && n.text) || '').trim() || '정리된 내용이 없어. 교과서·노트를 펴서 확인해봐.';
   }
 
+  // V173: literal note definitions only; no invented factual answers or external AI.
+  function quizDefinitions(review,note){
+    var src=note&&typeof note.sum==='string'&&note.sum.trim()?note.sum:String(review&&review.note||'');
+    var lines=section(src,'🔑'),out=[],seen=new Set();
+    lines.forEach(function(line){
+      var m=/^([^:：]{2,60})[:：]\s*(.{3,240})$/.exec(line);
+      if(!m)return;
+      var term=m[1].trim(),definition=m[2].trim();
+      if(!term||!definition||/확인 필요|불확실|추정|오류 가능|미확인|확인할 것/.test(line)||/[?？]/.test(term+definition)||seen.has(term)||definition.includes(term))return;
+      seen.add(term);out.push({term:term,definition:definition,source:note&&note.sum===src?'연결된 수업 노트 용어 정리':'등록된 복습 메모 용어 정리'});
+    });
+    return out.slice(0,3);
+  }
+  function quizCards(r){
+    return quizDefinitions(r,noteOf(r));
+  }
+  function quizMarkup(cards){
+    if(!cards.length)return '<p class="rc-quiz-empty">명확한 용어: 뜻 자료가 없어. 기존 확인 질문을 이용해 줘. 자료에 없는 정답은 만들지 않아.</p>';
+    return '<div class="rc-quiz"><p>노트 속 정의를 보고 용어를 떠올려 봐. 정답은 저장한 노트와 비교하는 기준이며 교과서 검증을 대신하지 않아.</p>'+cards.map(function(x,i){
+      return '<section class="rc-quiz-card"><b>문제 '+(i+1)+'</b><p>'+esc(x.definition)+'</p><label>내 답<input type="text" maxlength="120" data-rc-quiz-input autocomplete="off"></label><div class="rc-quiz-actions"><button type="button" data-rc-quiz-hint>힌트</button><button type="button" data-rc-quiz-answer>노트 정답 확인</button></div><p data-rc-quiz-hint-text hidden>용어의 첫 글자: '+esc(Array.from(x.term)[0])+' · '+Array.from(x.term.replace(/\s/g,'')).length+'글자 (공백 제외)</p><div data-rc-quiz-result hidden><b>노트에 기록된 용어: '+esc(x.term)+'</b><p>'+esc(x.source)+' · 표현이 달라도 뜻이 같으면 스스로 확인해 줘.</p><p data-rc-quiz-match></p></div></section>';
+    }).join('')+'</div>';
+  }
+  function sameTerm(a,b){return String(a||'').normalize('NFKC').replace(/\s/g,'').toLowerCase()===String(b||'').normalize('NFKC').replace(/\s/g,'').toLowerCase()}
   /* ---------- 다음 날짜 정하기 ---------- */
   function preview(rid, due) {   // 고르기 전에 다음 날짜 미리 보기 (reschedule과 같은 계산)
     var p = P(), t = today(), r = state.reviews.find(function (x) { return x.id === rid; }) || {};
@@ -74,18 +97,18 @@
   /* ---------- 시트 ---------- */
   var sheet = null;
   function close() { if (sheet) { sheet.remove(); sheet = null; } }
-  function open(rid, due) {
+  function open(rid, due, quiz) {
     if(!permitted()||!FP())return;
     var r = state.reviews.find(function (x) { return x.id === rid; }); if (!r||r.done) return;
     var t=today(),pending=FP().again().find(function(x){return x.r.id===rid});
     due=pending?pending.date:t; // voluntary practice uses today, never a future scheduled date
     close();
     var pv = preview(rid, due || today());
-    var qs = questions(r), ai = window.SHIRO_AI && SHIRO_AI.on && SHIRO_AI.on();
+    var qs = questions(r), cards=quiz?quizCards(r):[], ai = window.SHIRO_AI && SHIRO_AI.on && SHIRO_AI.on();
     sheet = document.createElement('div'); sheet.className = 'rc-wrap'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', '기억 확인');
     sheet.innerHTML = '<div class="rc-sheet"><div class="rc-top"><b>🧠 기억 확인</b><button type="button" class="rc-x" data-rc-close aria-label="닫기">✕</button></div>' +
       '<p class="rc-title">' + esc((r.subject ? r.subject + ' · ' : '') + r.title) + '</p>' +
-      '<p class="rc-how">노트는 덮고, 머릿속에서 꺼내서 답해봐. 말로 해도 되고 적어도 돼.</p>' +
+      '<p class="rc-how">노트는 덮고, 머릿속에서 꺼내서 답해봐. 말로 해도 되고 적어도 돼.</p>' + (quiz?quizMarkup(cards):'') +
       '<ol class="rc-qs">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' +
       '<textarea class="rc-my" rows="3" maxlength="600" placeholder="(선택) 내 답 적기"></textarea>' +
       '<button type="button" class="primary rc-show" data-rc-show>정리 보고 맞춰보기</button>' +
@@ -96,7 +119,7 @@
       '<button type="button" data-rc-rate="good">😀<b>잘 앎</b><small>' + pv.good + '</small></button>' +
       '<button type="button" data-rc-rate="meh">🤔<b>헷갈림</b><small>' + pv.meh + '</small></button>' +
       '<button type="button" data-rc-rate="bad">😵<b>모름</b><small>내일 다시</small></button></div></div></div>';
-    sheet.dataset.rid = rid; sheet.dataset.due = due;
+    sheet.dataset.rid = rid; sheet.dataset.due = due; sheet._quizCards=cards;
     document.body.appendChild(sheet);
   }
   function aiCheck(btn) {
@@ -114,10 +137,18 @@
   }
 
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-rc-open],[data-rc-close],[data-rc-show],[data-rc-rate],[data-rc-ai]');
+    var b = e.target.closest && e.target.closest('[data-rc-open],[data-rc-close],[data-rc-show],[data-rc-rate],[data-rc-ai],[data-rc-quiz-hint],[data-rc-quiz-answer]');
     if (!b) { if (sheet && e.target === sheet) close(); return; }
     var d = b.dataset;
-    if (d.rcOpen) { e.preventDefault(); e.stopPropagation(); open(d.rcOpen, d.d); return; }
+    if (d.rcOpen) { e.preventDefault(); e.stopPropagation(); open(d.rcOpen, d.d,b.hasAttribute('data-rc-quiz')); return; }
+    if(b.hasAttribute('data-rc-quiz-hint')||b.hasAttribute('data-rc-quiz-answer')){
+      if(!sheet||!permitted()||!sheet.contains(b))return;
+      var card=b.closest('.rc-quiz-card'),idx=Array.from(sheet.querySelectorAll('.rc-quiz-card')).indexOf(card),item=sheet._quizCards[idx];
+      if(!card||!item)return;
+      if(b.hasAttribute('data-rc-quiz-hint'))card.querySelector('[data-rc-quiz-hint-text]').hidden=false;
+      else{var input=card.querySelector('[data-rc-quiz-input]').value.trim();card.querySelector('[data-rc-quiz-result]').hidden=false;card.querySelector('[data-rc-quiz-match]').textContent=!input?'답을 적지 않았어. 노트와 비교해 봐.':sameTerm(input,item.term)?'노트 용어와 일치해.':'노트 용어와 표기가 달라. 뜻이 같은지 직접 확인해 줘.'}
+      return;
+    }
     if (b.hasAttribute('data-rc-close')) { close(); return; }
     if (b.hasAttribute('data-rc-show')) { sheet.querySelector('.rc-ans').hidden = false; b.hidden = true; return; }
     if (b.hasAttribute('data-rc-ai')) { aiCheck(b); return; }
