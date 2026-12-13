@@ -410,3 +410,16 @@ let v=f.practiceResult(pool.items,['함수','다른 표현']);assert.equal(v.cor
 assert.match(tablet,/closePractice\(false\);clearWorkspace/);assert.match(tablet,/practiceSession.end-Date.now\(\)/);assert.match(srcExam,/practicePool: practicePool/);
 console.log('PASS: V185 exact range matching, no scope inference, manual response distinction, empty data and non-mutation');
 }
+
+{
+const history=new Function(part(tablet,'  var practicePrefix=','  function practiceHistoryMarkup(')+';return {validatePracticeEntry,practiceEntries,savePracticeEntry,practiceAnalysis};')();
+const row={question:'함수의 뜻',answer:'함수',expected:'함수',source:'노트',auto:true,status:'correct'},base={version:1,id:'a',subject:'수학',scope:'',scopeTitle:'과목 전체',range:null,at:1000,minutes:5,elapsed:10,expired:false,rows:[row]},m=new Map(),storage={get length(){return m.size},key:i=>Array.from(m.keys())[i],getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,v)};
+assert.equal(history.savePracticeEntry(storage,base),'saved');assert.equal(history.savePracticeEntry(storage,base),'saved');assert.equal(m.size,1);assert.equal(history.savePracticeEntry(storage,{...base,at:2000}),'conflict');assert.equal(history.validatePracticeEntry({...base,rows:[{...row,status:'incorrect'}]}),null);assert.equal(history.validatePracticeEntry({...base,elapsed:301}),null);
+const other={...base,id:'b',at:2000,rows:[{...row,answer:'다른 말',status:'incorrect'}]};assert.equal(history.savePracticeEntry(storage,other),'saved');let list=history.practiceEntries(storage),h=history.practiceAnalysis(list.entries,'수학');assert.equal(h.rate,0);assert.equal(h.delta,-100);assert.equal(h.needs.length,1);assert.equal(h.count,2);
+assert.equal(history.savePracticeEntry(storage,{...base,id:'c',at:3000,scope:'exam:x',range:{from:1,to:2}}),'saved');h=history.practiceAnalysis(history.practiceEntries(storage).entries,'수학');assert.equal(h.delta,null);
+assert.equal(history.savePracticeEntry(storage,{...base,id:'d',at:4000,rows:[{...row,auto:false,status:'manual'}]}),'saved');h=history.practiceAnalysis(history.practiceEntries(storage).entries,'수학');assert.equal(h.rate,null);assert.equal(h.delta,null);assert.equal(h.needs.length,1);assert.equal(history.practiceAnalysis(history.practiceEntries(storage).entries,'영어').count,0);
+m.set('fc-practice-attempt-v1:bad','not-json');assert.equal(history.practiceEntries(storage).bad,1);assert.equal(m.get('fc-practice-attempt-v1:bad'),'not-json');
+for(let i=0;m.size<60;i++)m.set('fc-practice-attempt-v1:full-'+i,'broken');assert.equal(history.savePracticeEntry(storage,{...base,id:'new'}),'full');assert.equal(m.size,60);assert.equal(history.savePracticeEntry(storage,{...base,id:'error' ,rows:[] }),'invalid');
+assert.doesNotMatch(src('family-sync.js'),/fc-practice-attempt-v1/);assert.match(tablet,/data-practice-save/);
+console.log('PASS: V186 local attempt validation, idempotency, capacity, exact comparison and school-record isolation');
+}
