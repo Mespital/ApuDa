@@ -503,7 +503,7 @@ console.log('PASS: V193 render-pass range reuse, independent next pass, shared s
 const health=new Function('INK','FAV','APP','MAX_FILE','MAX_INK',part(backupSrc,'function obj(','function showHealth(')+';return localHealth;')('ink','fav','future-compass-diary-local',4194304,2000000);
 const val=new Function(part(tablet,'  function validatePracticeEntry(','  function practiceEntries(')+';return validatePracticeEntry;')();
 const a={version:1,id:'a',subject:'수학',scope:'',scopeTitle:'과목 전체',range:null,at:1000,minutes:5,elapsed:10,expired:false,rows:[{question:'개인 질문',answer:'비공개답',expected:'정답',source:'노트',auto:true,status:'incorrect'}]},m=new Map([['ink',JSON.stringify({[pk]:pg,'invalid':{}})],['fav','["x","x",""]'],['fc-practice-attempt-v1:a',JSON.stringify(a)],['fc-practice-attempt-v1:bad','bad-json'],['compass-study-v1',JSON.stringify({tasks:[{id:'x',date:pg.date},{id:'x',date:pg.date}],reviews:[],dates:[]})],['fc_planner_v1',JSON.stringify({focus:[{date:pg.date,min:20},{date:'2026-02-30',min:20}]})]]),disk={get length(){return m.size},key:i=>Array.from(m.keys())[i],getItem:k=>m.get(k)??null,setItem:()=>{throw Error('write forbidden')},removeItem:()=>{throw Error('delete forbidden')}},before=JSON.stringify([...m]),out=health(disk,val);
-assert.equal(out.length,5);for(const x of out){assert.equal(x.status,'review');assert.equal(x.valid,1)}assert.equal(out[1].issues,2);assert.equal(out[0].issues,1);assert.equal(out[2].issues,1);assert.equal(JSON.stringify([...m]),before);assert.doesNotMatch(JSON.stringify(out),/비공개답|개인 질문|bad-json/);
+assert.equal(out.length,7);for(const x of out.slice(0,5)){assert.equal(x.status,'review');assert.equal(x.valid,1)}assert.equal(out[5].status,'empty');assert.equal(out[6].status,'empty');assert.equal(out[1].issues,2);assert.equal(out[0].issues,1);assert.equal(out[2].issues,1);assert.equal(JSON.stringify([...m]),before);assert.doesNotMatch(JSON.stringify(out),/비공개답|개인 질문|bad-json/);
 m.clear();assert.ok(health(disk,val).every(x=>x.status==='empty'));m.set('ink','{');assert.equal(health(disk,val)[0].status,'review');assert.equal(health(disk,val)[1].status,'empty');
 const blocked={get length(){throw Error('blocked')},getItem(){throw Error('blocked')}};assert.equal(health(blocked,val)[2].status,'unavailable');assert.equal(health(blocked,val)[0].status,'unavailable');
 assert.match(backupSrc,/data-diary-health-status/);console.log('PASS: V194 read-only integrity, duplicate detection, partial damage, private content exclusion');
@@ -784,4 +784,16 @@ assert.equal(run(false,false)('오늘 공부 마무리').localOnly,true);assert.
 const h=src('shiro-help.js'),lookup=new Function('S','faqs',part(h,'function diaryQuestion(','function route(')+';return answer;')(null,[]);
 assert.equal(lookup('오늘 공부 마무리').localOnly,true);assert.equal(lookup('15분 학습 루틴').localOnly,true);assert.match(h,/requestEpoch!==chatEpoch/);assert.match(h,/chatEpoch\+\+/);assert.match(tablet,/data-desk-ask="오늘 공부 마무리"/);
 console.log('PASS: V229 read-only closing reflection, local fail-closed shortcut and stale response isolation');
+}
+
+
+{
+const b=src('diary-backup.js'),f=new Function(part(b,'function obj(','function showHealth(')+';return {recallHealth,scheduleHealth};')();
+const day='2026-12-13',p={recall:{a:[{d:day,r:'bad',cause:'concept'},{d:day,r:'good'},{d:'2026-02-30',r:'meh'},{d:day,r:'unknown'},{d:day,r:'good',cause:'time'}],b:'invalid'},again:{a:[day,day,'2026-12-15','2026-02-30'],b:[]},againDone:{['a@'+day]:1,['old@'+day]:true,'bad':1,'a@2026-02-30':1}},raw=JSON.stringify(p);
+assert.deepEqual(f.recallHealth(p),{valid:2,issues:4});assert.deepEqual(f.scheduleHealth(p),{valid:4,issues:4});assert.equal(JSON.stringify(p),raw);
+assert.deepEqual(f.recallHealth({}),{valid:0,issues:0});assert.deepEqual(f.scheduleHealth({}),{valid:0,issues:0});assert.deepEqual(f.scheduleHealth({again:[],againDone:[]}),{valid:0,issues:2});
+assert.deepEqual(f.recallHealth({recall:{a:Array.from({length:13},()=>({d:day,r:'meh'}))}}),{valid:13,issues:1});
+assert.deepEqual(f.scheduleHealth({againDone:{['a@'+day]:0,['b@'+day]:false}}),{valid:2,issues:0});assert.ok(rejects(()=>f.recallHealth({recall:[]})));
+assert.match(b,/복습 자기평가/);assert.match(b,/복습 예정·완료 기록/);assert.doesNotMatch(b,/\bfetch\s*\(/);
+console.log('PASS: V232 read-only recall and schedule integrity checks, malformed dates and duplicate occurrences');
 }

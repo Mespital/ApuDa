@@ -82,6 +82,39 @@ function apply(storage,before,result){
  checkedWrites(storage,writes);
 }
 // V194: read-only integrity report, never modifies or reveals records.
+// V232: validate persisted review history and scheduled occurrences without repairing records.
+function recallHealth(p){
+ need(obj(p));var valid=0,issues=0;
+ if(p.recall===undefined)return {valid:0,issues:0};
+ need(obj(p.recall));
+ Object.keys(p.recall).forEach(function(id){
+   var a=p.recall[id];if(!id||!Array.isArray(a)){issues++;return}
+   if(a.length>12)issues++;
+   a.forEach(function(x){
+     if(!obj(x)||!validDate(x.d)||!['good','meh','bad'].includes(x.r)){issues++;return}
+     if(x.cause!==undefined&&x.cause!==''&&(x.r==='good'||!['concept','confusion','calculation','interpretation','time','other'].includes(x.cause))){issues++;return}
+     valid++;
+   });
+ });
+ return {valid:valid,issues:issues};
+}
+function scheduleHealth(p){
+ need(obj(p));var valid=0,issues=0;
+ if(p.again!==undefined){
+   if(!obj(p.again))issues++;
+   else Object.keys(p.again).forEach(function(id){
+     var a=p.again[id];if(!id||!Array.isArray(a)){issues++;return}
+     var seen=new Set();a.forEach(function(d){if(!validDate(d)||seen.has(d)){issues++;return}seen.add(d);valid++});
+   });
+ }
+ if(p.againDone!==undefined){
+   if(!obj(p.againDone))issues++;
+   else Object.keys(p.againDone).forEach(function(k){
+     var at=k.lastIndexOf('@');if(at<=0||!validDate(k.slice(at+1))||![1,true,0,false].includes(p.againDone[k]))issues++;else valid++;
+   });
+ }
+ return {valid:valid,issues:issues};
+}
 function localHealth(storage,validate){
  var report=[];
  function row(label,status,valid,issues,limit){return {label:label,status:status,valid:valid,issues:issues,limit:limit}}
@@ -91,6 +124,8 @@ function localHealth(storage,validate){
  try{var good=0,bad=0,count=0;for(var i=0;i<storage.length;i++){var k=storage.key(i);if(typeof k!=='string'||k.indexOf('fc-practice-attempt-v1:')!==0)continue;count++;try{var raw=storage.getItem(k);need(typeof raw==='string'&&raw.length<=100000);var x=validate(JSON.parse(raw));need(x&&k==='fc-practice-attempt-v1:'+x.id);good++}catch(e){bad++}}if(count>60)bad++;report.push(row('시험 연습',bad?'review':good?'ok':'empty',good,bad,60))}catch(e){report.push(row('시험 연습','unavailable',null,null,60))}
  report.push(check('compass-study-v1','기본 학습 목록',function(v){need(obj(v));var valid=0,issues=0;['tasks','reviews','dates'].forEach(function(k){if(v[k]===undefined)return;if(!Array.isArray(v[k])){issues++;return}var seen=new Set();v[k].forEach(function(x){if(!obj(x)||typeof x.id!=='string'||!x.id||seen.has(x.id)){issues++;return}seen.add(x.id);valid++})});return {valid:valid,issues:issues}},null));
  report.push(check('fc_planner_v1','집중 기록',function(v){need(obj(v));if(v.focus===undefined)return {valid:0,issues:0};need(Array.isArray(v.focus));var valid=0,issues=0;v.focus.forEach(function(x){if(!obj(x)||!validDate(x.date)||!Number.isFinite(Number(x.min))||Number(x.min)<=0||Number(x.min)>600){issues++;return}valid++});if(v.focus.length>400)issues++;return {valid:valid,issues:issues}},400));
+ report.push(check('fc_planner_v1','복습 자기평가',recallHealth, null));
+ report.push(check('fc_planner_v1','복습 예정·완료 기록',scheduleHealth,null));
  return report;
 }
 function showHealth(){
@@ -98,7 +133,7 @@ function showHealth(){
  var target=dlg.querySelector('[data-diary-health-status]'),rows;try{rows=localHealth(localStorage,practiceValidator)}catch(e){target.textContent='저장소를 확인할 수 없어. 원본은 변경하지 않았어.';return}
  target.replaceChildren();var list=document.createElement('ul');
  rows.forEach(function(x){var li=document.createElement('li'),label=x.status==='review'?'확인 필요':x.status==='unavailable'?'확인 불가':x.status==='empty'?'기록 없음':'형식 검사 통과';li.textContent=x.label+': '+label+(x.valid===null?'':' · 형식 일치 '+x.valid+'건 · 점검 항목 '+x.issues+'건')+(x.limit?' · 기록 한도 '+x.limit:'');list.append(li)});target.append(list);
- var p=document.createElement('p');p.textContent='읽기 전용 형식 진단이야. 저장 가능 용량·교과서 원본·서버·가족 동기화는 검사하지 않아. 이상이 있어도 자동 삭제하거나 수정하지 않아. 원본 보존 후 기존 백업을 확인해 줘.';target.append(p);
+ var p=document.createElement('p');p.textContent='읽기 전용 형식 진단이야. 복습 일정과 자기평가의 날짜·형식도 확인해. 삭제한 항목의 과거 기록은 오류로 단정하지 않아. 저장 가능 용량·교과서 원본·서버·가족 동기화는 검사하지 않아. 이상이 있어도 자동 삭제하거나 수정하지 않아. 원본 보존 후 기존 백업을 확인해 줘.';target.append(p);
 }
 function message(t){if(dlg)dlg.querySelector('[data-diary-backup-status]').textContent=t}
 function reset(){preview=null;epoch++;if(dlg)dlg.querySelector('[data-diary-backup-confirm]').disabled=true}
