@@ -240,6 +240,21 @@ try {
   const ok=r.ok&&t.r.ok&&h.includes('src="diary-backup.js"')&&s.includes('data-diary-backup-open');
   row('diary-v167-backup-entry',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / backup entry '+ok);
 } catch(e){row('diary-v167-backup-entry','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/today-focus.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function reviewRows(')&&s.includes('g.FC_PLANNER.reviewQueue')&&s.includes('m.due[0].reviewDue');
+  row('diary-v168-review-parity',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / today overdue review parity '+ok);
+} catch(e){row('diary-v168-review-parity','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/diary-ink.js');const s=await r.text();
+  const ok=r.ok&&s.includes('function pageChanged(')&&s.includes('pageChanged(all,k,pageBaseline)')&&s.includes('pageChanged(all,key(doc.date,doc.subject),pageBaseline)');
+  row('diary-v168-ink-conflicts',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / page conflict protection '+ok);
+} catch(e){row('diary-v168-ink-conflicts','fail',e.name+': '+e.message);}
+try {
+  const {r,ms}=await get('/diary-backup.js');const s=await r.text();
+  const ok=r.ok&&s.includes('restoreFocus===true&&allowed()')&&s.includes("typeof dlg.showModal==='function'");
+  row('diary-v168-dialog-accessibility',ok?'pass':'fail','HTTP '+r.status+' / '+ms+'ms / backup dialog focus and fallback '+ok);
+} catch(e){row('diary-v168-dialog-accessibility','fail',e.name+': '+e.message);}
 let status=null;
 try{
   const {r,ms}=await get('/write/api/feedback');status=await r.json();
