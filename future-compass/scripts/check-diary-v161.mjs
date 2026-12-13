@@ -581,3 +581,24 @@ const html=markup(v,day);assert.match(html,/다음 행동: 식을 한 줄씩 다
 const unknown={...v,rows:v.rows.map(x=>({...x,cause:'unknown'}))};assert.match(markup(unknown,day),/정답을 가린 채 풀고 어려웠던 원인을 선택하기/);
 console.log('PASS: V201 valid chronological evidence before cap; V202 cause-specific actionable recall guidance and escaped labels');
 }
+
+
+{
+const day='2026-12-13';
+const sprint=new Function('addD',part(study,'  function examSprint(','  function examSprintInsights(')+';return examSprint;')(plus);
+const dates=[0,1,3,7].map(n=>({id:'e'+n,kind:'시험',date:plus(day,n),subject:'한국사',title:'한국사'}));
+const before=JSON.stringify(dates),v=sprint(day,dates,{},[],[{id:'r',subject:'한국사',title:'개념',rating:'bad'},{id:'other',subject:'수학',rating:'bad'}],[]);
+assert.deepEqual(v.rows.map(x=>x.quick?.minutes??null),[5,10,15,null]);
+for(const x of v.rows.filter(x=>x.quick))assert.equal(x.quick.steps.reduce((n,s)=>n+s.minutes,0),x.quick.minutes);
+assert.equal(v.rows[1].reviews.length,1);assert.match(v.rows[1].quick.steps[1].text,/등록된 같은 과목/);
+assert.match(sprint(day,dates,{},[],[],[]).rows[1].quick.steps[1].text,/교과서/);
+assert.equal(JSON.stringify(dates),before);
+const daily=new Function('addD',part(study,'  function buildDailyPlan(','  function dailyPlan(')+';return buildDailyPlan;')(plus);
+const tasks=[{id:'a',subject:'수학',title:'마감',date:day},{id:'b',subject:'한국사',title:'복습',date:day},{id:'c',subject:'영어',title:'단어',date:day}],pri={a:{due:day,est:20},b:{p:'A',est:25},c:{est:15}},deadline=[{id:'d',date:day,kind:'과제',subject:'영어'}],raw=JSON.stringify([tasks,pri,deadline]);
+const calc=budget=>daily(day,tasks,pri,deadline,[],[],budget).allocation;
+const a=calc(30);assert.equal(a.assigned,30);assert.equal(a.remaining,0);assert.deepEqual(a.subjects.map(x=>[x.subject,x.allocated]),[['수학',20],['한국사',10],['영어',0]]);
+assert.equal(a.unknown,1);assert.equal(calc(null).assigned,null);assert.ok(calc(null).subjects.every(x=>x.allocated===null));
+assert.equal(calc(0).assigned,0);assert.equal(calc(100).remaining,40);assert.equal(JSON.stringify([tasks,pri,deadline]),raw);
+assert.match(tablet,/과목별 시간 배분/);assert.match(tablet,/분 압축 복습/);
+console.log('PASS: V203 short exam review by registered D-day; V204 bounded priority-based subject allocation');
+}

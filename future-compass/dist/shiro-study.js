@@ -404,7 +404,17 @@ window.SHIRO_STUDY = (function () {
     rows.sort(function(a,b){return a.rank-b.rank||a.date.localeCompare(b.date)||a.key.localeCompare(b.key)});
     var budget=typeof free==='number'&&Number.isFinite(free)&&free>=0?Math.round(free):null;
     var minutes=rows.reduce(function(n,x){return n+(x.min||0)},0),unknown=rows.filter(function(x){return x.min===null}).length;
-    return {day:day,rows:rows,minutes:minutes,unknown:unknown,free:budget,over:budget!==null&&minutes>budget,first:rows.slice(0,3)};
+    // V204: allocate known work by existing priority, not automatic scheduling.
+    var groups=new Map(),remaining=budget;
+    rows.forEach(function(x){
+      if(x.min===null||!Number.isFinite(x.min)||x.min<=0)return;
+      var name=String(x.subject||'').trim()||'과목 미지정',g=groups.get(name)||{subject:name,requested:0,allocated:budget===null?null:0};
+      g.requested+=x.min;
+      if(remaining!==null){var n=Math.min(x.min,remaining);g.allocated+=n;remaining-=n}
+      groups.set(name,g);
+    });
+    var allocation={budget:budget,remaining:remaining,assigned:budget===null?null:budget-remaining,subjects:Array.from(groups.values()),unknown:unknown};
+    return {day:day,rows:rows,minutes:minutes,unknown:unknown,free:budget,over:budget!==null&&minutes>budget,first:rows.slice(0,3),allocation:allocation};
   }
   function dailyPlan(){
     if(document.documentElement.classList.contains('pin-locked')||(window.PinGate&&PinGate.who&&PinGate.who()==='parent')||!has()||!FC_PLANNER.get)return null;
@@ -419,7 +429,7 @@ window.SHIRO_STUDY = (function () {
     var valid=function(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d};
     (Array.isArray(reviews)?reviews:[]).forEach(function(r){
       if(!r||!r.id||r.done||seen.has(r.id))return;seen.add(r.id);
-      var raw=(p.recall||{})[r.id],history=(Array.isArray(raw)?raw:[]).slice(-12).filter(function(h){return h&&valid(h.d)&&h.d>=from&&h.d<=day&&['good','meh','bad'].includes(h.r)}).sort(function(a,b){return a.d.localeCompare(b.d)});
+      var raw=(p.recall||{})[r.id],history=(Array.isArray(raw)?raw:[]).filter(function(h){return h&&valid(h.d)&&h.d>=from&&h.d<=day&&['good','meh','bad'].includes(h.r)}).sort(function(a,b){return a.d.localeCompare(b.d)}).slice(-12);
       var subject=String(r.subject||'과목 미지정').trim()||'과목 미지정';
       var group=subjects.get(subject)||{subject:subject,unrated:0,rated:0,needs:0,improved:0,checks:0};
       subjects.set(subject,group);
@@ -470,7 +480,9 @@ window.SHIRO_STUDY = (function () {
       }
       var todayPortion=dday>0&&portion&&portion.dday===dday&&Number.isFinite(portion.from)&&Number.isFinite(portion.to)&&portion.to>=portion.from?{from:portion.from,to:portion.to,unit:String(portion.unit||'p.'),done:!!portion.done}:null;
       var advice=dday===0?'시험 시간과 준비물 확인 · 시험 전 핵심 개념만 짧게 확인':dday===1?'기존 오답과 핵심 요약 우선 · 충분한 수면':dday<=3?'어려운 개념부터 다시 풀고 등록 범위 빈틈 확인':'등록 범위와 남은 분량 확인 · 매일 나눠 복습';
-      rows.push({id:id,date:date,subject:subject,title:title,source:source,dday:dday,stage:stage,range:range,portion:todayPortion,reviews:Array.from(match.values()),advice:advice});
+      // V203: optional short review; no invented exam time or questions.
+      var quick=dday===0?{minutes:5,steps:[{minutes:2,text:'시험 시각과 준비물 확인'},{minutes:3,text:'이미 아는 핵심만 짧게 회상'}]}:dday===1?{minutes:10,steps:[{minutes:2,text:'실제 시험 범위 확인'},{minutes:5,text:match.size?'등록된 같은 과목 복습 중 핵심 1개 다시 풀기':'교과서 핵심 정의를 가리고 회상'},{minutes:3,text:'헷갈린 내용만 확인하고 마무리'}]}:dday<=3?{minutes:15,steps:[{minutes:3,text:'등록 범위와 남은 분량 확인'},{minutes:8,text:match.size?'같은 과목의 등록 오답 우선 복습':'교과서 범위에서 핵심 개념 복습'},{minutes:4,text:'스스로 설명하고 다시 볼 부분 표시'}]}:null;
+      rows.push({id:id,date:date,subject:subject,title:title,source:source,dday:dday,stage:stage,range:range,portion:todayPortion,reviews:Array.from(match.values()),advice:advice,quick:quick});
     }
     (dates||[]).forEach(function(x){
       if(!x||x.kind!=='시험'||!x.id||!valid(x.date))return;
@@ -496,7 +508,7 @@ window.SHIRO_STUDY = (function () {
     var v=examSprintInsights();
     if(!v)return {text:'시험 집중 복습은 승준이 화면에서 확인할 수 있어.',links:[]};
     var lines=['오늘부터 7일 이내 등록 시험 집중 복습'];
-    v.rows.slice(0,5).forEach(function(x){lines.push(x.date+' · '+x.title+' · '+x.stage+'\n'+x.advice+'\n'+(x.portion?'오늘 등록 분량 '+x.portion.from+'~'+x.portion.to+' '+x.portion.unit+(x.portion.done?' (완료 기록)':''):x.range?'등록 범위 남은 분량 '+x.range.remaining+' '+x.range.unit:'범위 미등록 또는 계산할 분량 없음')+'\n'+(x.reviews.length?'같은 과목 추천 복습: '+x.reviews.slice(0,3).map(function(r){return r.title}).join(', '):'같은 과목의 보완·예정 복습 기록 없음'))});
+    v.rows.slice(0,5).forEach(function(x){lines.push(x.date+' · '+x.title+' · '+x.stage+'\n'+x.advice+'\n'+(x.quick?'여유가 있을 때 '+x.quick.minutes+'분 압축 복습: '+x.quick.steps.map(function(s){return s.minutes+'분 '+s.text}).join(' → ')+'\n':'')+(x.portion?'오늘 등록 분량 '+x.portion.from+'~'+x.portion.to+' '+x.portion.unit+(x.portion.done?' (완료 기록)':''):x.range?'등록 범위 남은 분량 '+x.range.remaining+' '+x.range.unit:'범위 미등록 또는 계산할 분량 없음')+'\n'+(x.reviews.length?'같은 과목 추천 복습: '+x.reviews.slice(0,3).map(function(r){return r.title}).join(', '):'같은 과목의 보완·예정 복습 기록 없음'))});
     if(!v.rows.length)lines.push('7일 이내 직접 등록된 미완료 시험 또는 시험 과목이 없어. 학교 시험 일정과 실제 시험 범위를 확인해서 등록해 줘.');
     lines.push('등록 자료에 기반한 추천이야. 과목명이 정확히 같은 복습만 연결하며 실제 시험 범위 포함 여부는 직접 확인해 줘.');
     return {text:lines.join('\n\n'),links:['s_dates','s_review','s_today']};

@@ -739,6 +739,7 @@
     if(daily&&Array.isArray(daily.rows)&&Array.isArray(daily.first)){
       dailyPanel='<section class="desk-daily-plan" data-desk-section="daily-plan"><div class="desk-notebook-head"><h2>오늘의 맞춤 공부 순서</h2><small>등록된 학습 기록 기준</small></div>'+
         '<div class="desk-learning-metrics"><div><small>추천 대상</small><b>'+daily.rows.length+'개</b></div><div><small>예상 공부 분량</small><b>'+daily.minutes+'분</b></div><div><small>남은 가용 시간 추정</small><b>'+(daily.free===null?'미확인':daily.free+'분')+'</b></div></div>'+
+        (daily.allocation&&daily.allocation.subjects.length?'<h3>과목별 시간 배분</h3><table class="desk-growth-table"><thead><tr><th scope="col">과목</th><th scope="col">예상 분량</th><th scope="col">배정 제안</th></tr></thead><tbody>'+daily.allocation.subjects.map(function(g){return '<tr><th scope="row">'+esc(g.subject)+'</th><td>'+g.requested+'분</td><td>'+(g.allocated===null?'미확인':g.allocated+'분')+'</td></tr>'}).join('')+'</tbody></table><p class="desk-muted">'+(daily.allocation.remaining===null?'가용 시간을 확인한 뒤 배정해 줘.':'배정 후 남은 시간 '+daily.allocation.remaining+'분. 등록된 우선순위 순으로 배정했어.')+' 제출 시각과 휴식은 별도로 확인하고 실제 시간표를 자동 변경하지 않아.</p>':'')+
         (daily.unknown?'<p class="desk-muted">소요 시간 미등록 제출 일정 '+daily.unknown+'개는 분량 합계에서 제외했어.</p>':'')+
         (daily.over?'<p class="desk-plan-warning">예상 공부 분량이 남은 가용 시간보다 많아. 마감부터 확인하고 긴 공부는 나눠서 진행해.</p>':'')+
         (daily.first.length?'<ol class="desk-plan-list">'+daily.first.map(function(x){
@@ -769,6 +770,7 @@
       sprintPanel='<section class="desk-exam-sprint" data-desk-section="exam-sprint"><div class="desk-notebook-head"><h2>시험 직전 집중 복습</h2><small>오늘 ~ 7일 이내</small></div>'+
       (sprint.rows.length?'<div class="desk-sprint-list">'+sprint.rows.slice(0,7).map(function(x){
         return '<section class="desk-sprint-item"><div class="desk-notebook-head"><h3>'+esc(x.title)+'</h3><b>'+esc(x.dday===0?'D-day':'D-'+x.dday)+'</b></div><small>'+esc(x.date)+' · '+esc(x.source)+' · '+esc(x.stage)+'</small><p>'+esc(x.advice)+'</p>'+
+          (x.quick?'<h4>여유가 있을 때 '+x.quick.minutes+'분 압축 복습</h4><ol class="desk-plan-list">'+x.quick.steps.map(function(s){return '<li><div><b>'+esc(s.text)+'</b><small>'+s.minutes+'분</small></div></li>'}).join('')+'</ol><p class="desk-muted">시험 시각과 실제 범위를 먼저 확인하고 시간이 부족하면 생략해.</p>':'')+
           (x.range?'<p>등록 범위 '+esc(x.range.from)+'~'+esc(x.range.to)+' '+esc(x.range.unit)+' · 남은 '+esc(x.range.remaining)+' '+esc(x.range.unit)+'</p>':'<p class="desk-muted">등록 범위 미확인 · 실제 시험 범위 확인 필요</p>')+
           (x.portion?'<p>오늘 분량 '+esc(x.portion.from)+'~'+esc(x.portion.to)+' '+esc(x.portion.unit)+(x.portion.done?' · 완료 기록':'')+'</p>':'')+
           (x.reviews.length?'<ul class="desk-note-list">'+x.reviews.slice(0,3).map(function(r){return '<li><div class="desk-review-row"><div><b>'+esc(r.title)+'</b><small>'+esc(r.reason)+'</small></div><button type="button" data-rc-open="'+esc(r.id)+'" data-d="'+esc(day)+'" data-rc-quiz>다시 풀기</button></div></li>'}).join('')+'</ul>':'<p class="desk-muted">같은 과목의 보완·예정 복습 기록 없음.</p>')+
