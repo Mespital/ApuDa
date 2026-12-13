@@ -240,3 +240,26 @@ assert.equal(quizFns.quizDefinitions({note:'🔑 용어\n- 용어A: 첫째 정�
 assert.equal(quizFns.sameTerm(' 기회 비용 ','기회비용'),true);assert.equal(quizFns.sameTerm('ABC','ａｂｃ'),true);assert.equal(quizFns.sameTerm('비교우위','기회비용'),false);
 assert.match(recallQuizSrc,/sheet\._quizCards=cards/);assert.match(recallQuizSrc,/!sheet\|\|!permitted\(\)\|\|!sheet\.contains\(b\)/);assert.match(tablet,/data-rc-quiz>문제 풀기/);
 console.log('PASS: V173 literal note quiz, uncertainty exclusions, hint controls and non-scoring comparison');
+
+const sprintFn=new Function('addD',part(study,'  function examSprint(','  function examSprintInsights(')+';return examSprint;')(plus);
+const examFixture=[{id:'a',kind:'시험',date:'2026-12-14',subject:'수학',title:'수학 시험'},{id:'b',kind:'시험',date:'2026-12-13',subject:'영어',title:'영어 시험'},{id:'c',kind:'시험',date:'2026-12-16',subject:'한국사'},{id:'d',kind:'시험',date:'2026-12-20',subject:'사회'},{id:'future',kind:'시험',date:'2026-12-21'},{id:'past',kind:'시험',date:'2026-12-12'},{id:'done',kind:'시험',date:'2026-12-15',subject:'과학',done:true},{id:'task',kind:'과제',date:'2026-12-13'},{id:'invalid',kind:'시험',date:'2026-12-32'}];
+const sprintPlanner={dmeta:{a:{p1:10,p2:20,prog:15,unit:'p.'},b:{p1:5,p2:3}},examDays:{'2026-12-14':['수학','국어','국어'],'2026-12-15':['과학']}};
+const sprintPortions=[{id:'a',dday:1,from:16,to:20,unit:'p.',done:true},{id:'b',dday:0,from:1,to:10}];
+const sprintConcepts=[{id:'r1',subject:'수학',title:'함수',rating:'bad'},{id:'r2',subject:'영어',title:'문법',rating:'meh'},{id:'r3',subject:'수학Ⅱ',title:'다른 과목',rating:'bad'}];
+const sprintPending=[{id:'r1',subject:'수학',title:'중복'},{id:'r4',subject:'수학',title:'방정식'}];
+const sprintBefore=JSON.stringify([examFixture,sprintPlanner,sprintPortions,sprintConcepts,sprintPending]);
+const sx=sprintFn('2026-12-13',examFixture,sprintPlanner,sprintPortions,sprintConcepts,sprintPending);
+assert.equal(sx.rows.length,5);
+assert.deepEqual(sx.rows.map(x=>x.dday),[0,1,1,3,7]);
+const sa=sx.rows.find(x=>x.id==='exam:a'),sb=sx.rows.find(x=>x.id==='exam:b');
+assert.equal(sa.stage,'D-1 마무리');assert.equal(sa.range.remaining,5);assert.equal(sa.portion.done,true);
+assert.deepEqual(sa.reviews.map(x=>x.id),['r1','r4']);assert.equal(sa.reviews[0].reason,'모름');
+assert.equal(sb.range,null);assert.equal(sb.portion,null);assert.equal(sb.stage,'시험 당일');
+assert.equal(sx.rows.find(x=>x.id==='exam:c').stage,'D-3 오답 보완');
+assert.equal(sx.rows.find(x=>x.id==='exam:d').stage,'D-7 범위 점검');
+assert.equal(sx.rows.find(x=>x.subject==='국어').source,'등록 시험 시간표');
+assert.equal(sx.rows.find(x=>x.subject==='국어').range,null);
+assert.equal(JSON.stringify([examFixture,sprintPlanner,sprintPortions,sprintConcepts,sprintPending]),sprintBefore);
+assert.equal(sprintFn('2026-12-13',[],{},[],[],[]).rows.length,0);
+assert.match(study,/examSprintInsights: examSprintInsights/);assert.match(tablet,/SHIRO_STUDY\.examSprintInsights\(\)/);assert.match(tablet,/실제 시험 범위 포함 여부는 직접 확인/);
+console.log('PASS: V174 exam sprint stages, exact subject matching, date bounds, range provenance and non-mutation');
