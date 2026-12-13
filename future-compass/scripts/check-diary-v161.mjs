@@ -345,3 +345,17 @@ const missing=fn(day,tasks,dates,reviews,p,c,e,null);assert.equal(missing.refere
 assert.match(tablet,/weeklyStrategyMarkup\(weeklyStrategy\)/);assert.match(study,/weeklyStrategyInsights: weeklyStrategyInsights/);
 console.log('PASS: V179 rolling strategy horizon, priority, reference cap, unknown budgets, deduplication and read-only proposals');
 }
+
+{
+const all=new Function('addD',part(study,'  function summarizeLearning(','  function examSprintInsights(')+';return {dashboardSnapshot,summarizeLearning,conceptEvidence,buildDailyPlan,examSprint,subjectGrowth,weeklyStrategy};')(plus);
+const day='2026-12-13',tasks=[{id:'a',date:day,subject:'수학',title:'함수'}],dates=[{id:'e',date:'2026-12-15',kind:'시험',subject:'수학'}],reviews=[{id:'r',date:day,subject:'수학'}],p={focus:[{date:day,min:25,subject:'수학'}],again:{r:[day]},recall:{r:[{d:day,r:'meh',cause:'confusion'}]}},args=[day,tasks,dates,reviews,p,[],30],before=JSON.stringify(args),v=all.dashboardSnapshot(...args);
+assert.equal(v.day,day);assert.deepEqual(v.current,all.summarizeLearning(p,reviews,day));assert.deepEqual(v.concepts,all.conceptEvidence(day,reviews,p));assert.deepEqual(v.daily,all.buildDailyPlan(day,tasks,p.pri,dates,[],v.current.pending,30));assert.deepEqual(v.sprint,all.examSprint(day,dates,p,[],v.concepts.items,v.current.pending));assert.deepEqual(v.subject,all.subjectGrowth(day,tasks,reviews,p,v.concepts));assert.deepEqual(v.weekly,all.weeklyStrategy(day,tasks,dates,reviews,p,v.concepts,v.sprint,v.current));assert.equal(JSON.stringify(args),before);
+assert.equal(all.dashboardSnapshot(day,[],[],[],{},[],null).weekly.reference,null);
+const action=new Function(part(tablet,'  function strategyAction(','  function strategyButton(')+';return strategyAction;')();
+assert.deepEqual(action({type:'deadline',date:day},day),{go:'dates'});assert.deepEqual(action({type:'task',date:'2026-12-15'},day),{go:'week'});assert.deepEqual(action({type:'review',date:'2026-12-15'},day),{go:'review'});assert.deepEqual(action({type:'task',date:day,target:'daily-plan'},day),{jump:'daily-plan'});
+const lists=new Function(part(worker,'const ASSETS=','async function warmAssets(')+';return {assets:ASSETS,core:CORE_ASSETS};')();
+for(const k of ['review-recall.js','focus-mode.js','study.css','study-app.css','study-theme.css','ui-system.css','pin-gate.css','shiro-help.css','app-nav.js','lesson-context.js','lesson-context.css']){assert.ok(lists.core.includes(k));assert.ok(lists.assets.includes(k))}
+assert.ok(lists.core.every(k=>lists.assets.includes(k)));
+assert.match(tablet,/snapshot\?snapshot\.current:SHIRO_STUDY\.learningInsights\(\)/);assert.match(study,/dashboardInsights: dashboardInsights/);
+console.log('PASS: V180 shared dashboard evidence parity, non-mutating state, real future navigation and offline core completeness');
+}
