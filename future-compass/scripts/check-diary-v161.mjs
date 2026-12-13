@@ -363,11 +363,19 @@ console.log('PASS: V180 shared dashboard evidence parity, non-mutating state, re
 {
 const nav=new Function(part(tablet,'  var deskSections=','  function clearWorkspace(')+';return {deskSections,workspaceModel,workspaceFor};')();
 const available=nav.deskSections,all=nav.workspaceModel(available,'plan','coach');
-assert.equal(all.groups.length,4);assert.equal(all.items.length,5);assert.equal(all.active,'coach');
-const keys=all.groups.flatMap(g=>g.items.map(x=>x[0]));assert.equal(keys.length,15);assert.equal(new Set(keys).size,15);
+assert.equal(all.groups.length,4);assert.equal(all.items.length,6);assert.equal(all.active,'coach');
+const keys=all.groups.flatMap(g=>g.items.map(x=>x[0]));assert.equal(keys.length,16);assert.equal(new Set(keys).size,16);
 assert.equal(nav.workspaceFor('quiz'),'practice');assert.equal(nav.workspaceFor('notes'),'library');assert.equal(nav.workspaceFor('growth'),'record');assert.equal(nav.workspaceFor('invalid'),'');
 assert.equal(nav.workspaceModel(available,'invalid','invalid').selected,'plan');assert.equal(nav.workspaceModel(available.filter(x=>x[0]==='notes'),'plan','coach').selected,'library');assert.equal(nav.workspaceModel([],null,null).selected,'');
 assert.equal(nav.workspaceModel(available,'practice','coach').active,'');assert.equal(nav.workspaceModel(available,'library','notes').active,'notes');
-assert.match(tablet,/clearWorkspace\(\);monthOpen=false/);assert.match(tablet,/data-desk-ink-shortcut/);
+assert.match(tablet,/clearWorkspace\(\);subjectWorkspace='';monthOpen=false/);assert.match(tablet,/data-desk-ink-shortcut/);
 console.log('PASS: V181 grouped workspace completeness, available-target filtering, active state and role cleanup');
+}
+
+{
+const subjectModel=new Function(part(tablet,'  function subjectWorkspaceModel(','  function subjectWorkspaceMarkup(')+';return subjectWorkspaceModel;')();
+const day='2026-12-13',weekly={rows:[{key:'task:a',type:'task',subject:'수학',title:'함수',date:day},{key:'review:r',type:'review',subject:'수학',date:day,reason:'오늘 복습'},{key:'task:b',type:'task',subject:'영어',title:'문법',date:day}]},growth={rows:[{subject:'수학',current:{minutes:25},needs30:1}]},notes=[{id:'n',subject:'수학',topic:'함수'},{id:'n',subject:'수학',topic:'중복'},{id:'e',subject:'영어',topic:'문법'}],reviews=[{id:'r',subject:'수학',title:'함수 복습'},{id:'z',subject:'영어',done:true}],exams=[{id:'x',subject:'수학',date:'2026-12-15',dday:2,title:'시험'}],sprint={rows:[{id:'table:1',subject:'수학',date:'2026-12-15'},{id:'table:2',subject:'영어',date:'2026-12-16',dday:3}]},args=[day,'수학',weekly,growth,notes,reviews,exams,sprint],before=JSON.stringify(args);
+const v=subjectModel(...args);assert.equal(v.selected,'수학');assert.equal(v.subjects.length,2);assert.equal(v.row.plans.length,1);assert.equal(v.row.notes.length,1);assert.equal(v.row.reviews.length,1);assert.equal(v.row.reviews[0].priority,true);assert.equal(v.row.exams.length,1);assert.equal(v.row.growth.current.minutes,25);assert.equal(JSON.stringify(args),before);
+args[1]='영어';const e=subjectModel(...args);assert.equal(e.row.plans[0].title,'문법');assert.equal(e.row.notes[0].id,'e');assert.equal(e.row.reviews.length,0);assert.equal(e.row.exams.length,1);assert.equal(e.row.growth,null);assert.equal(subjectModel(day,'',null,null,[],[],[],null).row,null);assert.match(tablet,/data-desk-subject-home-select/);assert.match(ink,/inkInitialSubject/);
+console.log('PASS: V182 exact subject grouping, record deduplication, exam parity, empty data and no mutation');
 }
