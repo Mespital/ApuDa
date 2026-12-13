@@ -1,0 +1,212 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-13",
+  "collection_window": {
+    "start": "2026-12-12T09:00:00+09:00",
+    "end": "2026-12-13T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "[제약공시 책갈피] 12월 2주차 - 마더스제약·현대약품 外가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 서울 의료의 미래 모색…‘더 서울의사포럼’ 출범도 주요 변화로 확인됐습니다. 전체적으로는 투자·사업개발 · 정책·급여 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "[제약공시 책갈피] 12월 2주차 - 마더스제약·현대약품 外 - 메디파나뉴스",
+      "title": "[제약공시 책갈피] 12월 2주차 - 마더스제약·현대약품 外",
+      "category": [
+        "투자"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-13T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[메디파나뉴스 = 이정수 기자] 2026년 12월 2주차(12.7~12.11)에는 마더스제약이 일반투자자 공모청약 개시를 하루 앞두고 코스닥 상장 일정을 전면 취소하고 철회신고서를 제출했다. 다만 회사는 상장예비심사 효력이 유지되는 내년 4월 초까지 별도 예비심사 없이 증권신고서를 다시 제출할 수 있다는",
+        "복사하기 [메디파나뉴스 = 이정수 기자] 2026년 12월 2주차(12.7~12.11)에는 마더스제약이 일반투자자 공모청약 개시를 하루 앞두고 코스닥 상장 일정을 전면 취소하고 철회신고서를 제출했다.",
+        "다만 회사는 상장예비심사 효력이 유지되는 내년 4월 초까지 별도 예비심사 없이 증권신고서를 다시 제출할 수 있다는 점에서 변수는 남는다."
+      ],
+      "importance": "생산·투자 확대는 공급망 안정성과 글로벌 사업 확장, 중장기 생산능력 경쟁과 연결됩니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423997"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423997"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423997_332386_2935.png",
+      "score": 39,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "서울 의료의 미래 모색…‘더 서울의사포럼’ 출범 - 의학신문",
+      "title": "서울 의료의 미래 모색…‘더 서울의사포럼’ 출범",
+      "category": [
+        "정책"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-12T18:12:18+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=김현기 기자] 지역·필수의료 위기 속에서 서울 의료의 역할을 재정립하고, 의료현장의 목소리를 실질적인 정책으로 발전시키기 위한 의사들의 새로운",
+        "더 서울의사포럼 창립식(사진=의학신문 김현기) [의학신문·일간보사=김현기 기자] 지역·필수의료 위기 속에서 서울 의료의 역할을 재정립하고, 의료현장의 목소리를 실질적인 정책으로 발전시키기 위한 의사들의 새로운 정책 연구모임이 출범했다.",
+        "정부 정책에 대한 대응에 머무르지 않고 의료계 스스로 미래 의료에 대한 청사진을 제시하는 것은 물론 서울 의료계의 역량을 결집해 전체 의료계의 발전을 견인하겠다는 취지다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3018747"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018747"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3018747_419553_5110.jpg",
+      "score": 26,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "문선희 e-의료정보 부국장 모친상 - 의학신문",
+      "title": "문선희 e-의료정보 부국장 모친상",
+      "category": [
+        "ai"
+      ],
+      "publishers": [
+        "의학신문",
+        "메디파나뉴스",
+        "약사공론"
+      ],
+      "published_at": "2026-12-12T20:43:09+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 문선희 e-의료정보 부국장의 모친인 홍옥표 여사가 12일 별세했다. △ 빈소: 보람의정부장례식장 7호실△ 발인: 2026년 12",
+        "[의학신문·일간보사=이재원 기자] 문선희 e-의료정보 부국장의 모친인 홍옥표 여사가 12일 별세했다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3018748",
+        "https://www.medipana.com/news/articleView.html?idxno=423993",
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=551295"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018748"
+        },
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423993"
+        },
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551295"
+        }
+      ],
+      "thumbnail_url": "https://www.bosa.co.kr/image/logo/snslogotrans_20251212052521.png",
+      "score": 2,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "투자·사업개발",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
+      "examples": [
+        "[제약공시 책갈피] 12월 2주차 - 마더스제약·현대약품 外"
+      ]
+    },
+    {
+      "title": "정책·급여",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "서울 의료의 미래 모색…‘더 서울의사포럼’ 출범"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "문선희 e-의료정보 부국장 모친상"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": []
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "서울 의료의 미래 모색…‘더 서울의사포럼’ 출범",
+          "published_at": "2026-12-12T18:12:18+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018747"
+        },
+        {
+          "title": "문선희 e-의료정보 부국장 모친상",
+          "published_at": "2026-12-12T20:43:09+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018748"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "[제약공시 책갈피] 12월 2주차 - 마더스제약·현대약품 外",
+          "published_at": "2026-12-13T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423997"
+        },
+        {
+          "title": "문선희 e-의료정보 부국장 모친상",
+          "published_at": "2026-12-12T20:43:09+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018748"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "문선희 e-의료정보 부국장 모친상",
+          "published_at": "2026-12-12T20:43:09+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018748"
+        }
+      ]
+    }
+  ],
+  "insight": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름 동시에 정책·급여 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}
