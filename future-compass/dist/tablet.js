@@ -388,9 +388,58 @@
       (v.total>10?'<p class="desk-muted">최근 기록 10개 표시 · 전체는 복습 메뉴에서 확인</p>':'')+'<p class="desk-muted">답 확인은 기록을 변경하지 않으며 시험 점수로 계산하지 않아.</p></section>';
   }
   // V185: session-local examination; no timer or grade mutations.
-  var practiceDialog=null,practiceSession=null,practiceTick=null,practiceReturn=null;
+  var practiceDialog=null,practiceSession=null,practiceTick=null,practiceReturn=null,practicePending=null;
+  // V186: one local key per attempt. No family sync, automatic eviction or school grade write.
+  var practicePrefix='fc-practice-attempt-v1:',practiceLimit=60;
+  function validatePracticeEntry(x){
+    function str(v,max){return typeof v==='string'&&v.length<=max}
+    if(!x||x.version!==1||!str(x.id,100)||!/^[-a-zA-Z0-9]+$/.test(x.id)||!str(x.subject,80)||!x.subject.trim()||!str(x.scope,120)||!str(x.scopeTitle,180)||!Number.isFinite(x.at)||x.at<=0||![5,10,20].includes(x.minutes)||!Number.isInteger(x.elapsed)||x.elapsed<0||x.elapsed>x.minutes*60||typeof x.expired!=='boolean'||!Array.isArray(x.rows)||!x.rows.length||x.rows.length>20)return null;
+    var range=x.range;if(range!==null&&(!range||!Number.isInteger(range.from)||!Number.isInteger(range.to)||range.from<1||range.to<range.from||range.to>2000))return null;
+    var rows=[],counts={correct:0,incorrect:0,manual:0,blank:0};
+    for(var i=0;i<x.rows.length;i++){
+      var q=x.rows[i];if(!q||!str(q.question,300)||!q.question.trim()||!str(q.answer,400)||!str(q.expected,400)||!q.expected.trim()||!str(q.source,200)||typeof q.auto!=='boolean'||!Object.prototype.hasOwnProperty.call(counts,q.status))return null;
+      var same=q.answer.normalize('NFKC').replace(/\s/g,'').toLowerCase()===q.expected.normalize('NFKC').replace(/\s/g,'').toLowerCase();
+      var expected=!q.answer.trim()?'blank':q.auto?(same?'correct':'incorrect'):'manual';if(q.status!==expected)return null;
+      counts[q.status]++;rows.push({question:q.question,answer:q.answer,expected:q.expected,source:q.source,auto:q.auto,status:q.status});
+    }
+    return {version:1,id:x.id,subject:x.subject,scope:x.scope,scopeTitle:x.scopeTitle,range:range?{from:range.from,to:range.to}:null,at:x.at,minutes:x.minutes,elapsed:x.elapsed,expired:x.expired,rows:rows,counts:counts};
+  }
+  function practiceEntries(storage){
+    var entries=[],bad=0,count=0;
+    try{
+      for(var i=0;i<storage.length;i++){var k=storage.key(i);if(typeof k!=='string'||k.indexOf(practicePrefix)!==0)continue;count++;try{var raw=storage.getItem(k);if(typeof raw!=='string'||raw.length>100000)throw Error('size');var x=validatePracticeEntry(JSON.parse(raw));if(!x||practicePrefix+x.id!==k)throw Error('invalid');entries.push(x)}catch(e){bad++}}
+      entries.sort(function(a,b){return b.at-a.at||b.id.localeCompare(a.id)});return {entries:entries,bad:bad,count:count,available:true};
+    }catch(e){return {entries:[],bad:0,count:0,available:false}}
+  }
+  function savePracticeEntry(storage,entry){
+    var x=validatePracticeEntry(entry);if(!x)return 'invalid';
+    try{
+      var key=practicePrefix+x.id,raw=JSON.stringify(x),old=storage.getItem(key);
+      if(old!==null){try{if(JSON.stringify(validatePracticeEntry(JSON.parse(old)))===raw)return 'saved'}catch(e){}return 'conflict'}
+      var list=practiceEntries(storage);if(!list.available)return 'storage';if(list.count>=practiceLimit)return 'full';
+      storage.setItem(key,raw);return storage.getItem(key)===raw?'saved':'storage';
+    }catch(e){return 'storage'}
+  }
+  function practiceAnalysis(entries,subject){
+    var rows=entries.filter(function(x){return x.subject===subject}).sort(function(a,b){return b.at-a.at||b.id.localeCompare(a.id)}),latest=rows[0]||null,previous=null,delta=null;
+    function signature(x){return JSON.stringify([x.scope,x.range,x.rows.map(function(q){return [q.question,q.expected,q.auto]}).sort(function(a,b){return JSON.stringify(a).localeCompare(JSON.stringify(b))})])}
+    function rate(x){var n=x.counts.correct+x.counts.incorrect;return n?Math.round(100*x.counts.correct/n):null}
+    if(latest){previous=rows.slice(1).find(function(x){return signature(x)===signature(latest)&&x.counts.correct+x.counts.incorrect===latest.counts.correct+latest.counts.incorrect&&x.counts.blank===latest.counts.blank&&x.counts.manual===latest.counts.manual})||null;if(previous&&rate(latest)!==null&&rate(previous)!==null)delta=rate(latest)-rate(previous)}
+    var needs=latest?latest.rows.filter(function(q){return q.status==='incorrect'||q.status==='blank'||q.status==='manual'}):[];
+    return {subject:subject,count:rows.length,latest:latest,previous:previous,rate:latest?rate(latest):null,delta:delta,needs:needs,recent:rows.slice(0,5)};
+  }
+  function practiceHistoryMarkup(h,store){
+    if(!h)return '';
+    var v=h.latest,counts=v&&v.counts;
+    return '<section class="desk-practice-history"><div class="desk-notebook-head"><h3>시험 연습 기록</h3><small>기기 전용 · '+h.count+'회</small></div><p class="desk-muted">학교 시험 점수가 아니야. 표기 일치율은 응답한 자동 비교 문항만 계산하고, 동일 범위·동일 문항·동일 응답 분류 수에서만 이전 결과와 비교해.</p>'+
+      (!store.available?'<p>기기 저장소를 읽을 수 없어.</p>':store.bad?'<p>읽을 수 없는 저장 기록 '+store.bad+'개가 있어. 자동 삭제하지 않아.</p>':'')+
+      (v?'<div class="desk-learning-metrics"><div><small>최근 표기 일치율</small><b>'+(h.rate===null?'비교 없음':h.rate+'%')+'</b></div><div><small>비교 가능한 이전 대비</small><b>'+(h.delta===null?'비교 기록 부족':(h.delta>0?'+':'')+h.delta+'%p')+'</b></div><div><small>재확인 문항</small><b>'+h.needs.length+'개</b></div></div><p>최근 연습: '+esc(new Date(v.at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'}))+' · 일치 '+counts.correct+' · 불일치 '+counts.incorrect+' · 직접 채점 '+counts.manual+' · 미응답 '+counts.blank+'</p>'+
+      (h.needs.length?'<h4>다음 학습에서 확인할 문항</h4><ul class="desk-note-list">'+h.needs.slice(0,5).map(function(q){return '<li><b>'+esc(q.question)+'</b><small>'+esc(q.status==='manual'?'직접 채점':q.status==='blank'?'미응답':'표기 불일치')+'</small></li>'}).join('')+'</ul><button type="button" data-desk-jump="week-strategy">주간 학습 전략 확인</button>':'<p class="desk-muted">최근 연습에서 추가 확인할 문항이 없어.</p>')+
+      '<h4>최근 기록</h4>'+h.recent.map(function(x){return '<details><summary>'+esc(new Date(x.at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' · '+esc(x.scopeTitle)+' · '+x.rows.length+'문항</summary>'+x.rows.map(function(q){return '<article><b>'+esc(q.question)+'</b><p>내 답: '+esc(q.answer||'미응답')+'</p><p>저장 답: '+esc(q.expected)+'</p><small>'+esc(q.status==='correct'?'표기 일치':q.status==='incorrect'?'표기 불일치':q.status==='manual'?'직접 채점':'미응답')+'</small></article>'}).join('')+'<button type="button" data-desk-practice-delete="'+esc(x.id)+'">이 연습 기록 삭제</button></details>'}).join(''):'<p class="desk-muted">아직 저장한 연습 기록이 없어.</p>')+
+      '<p class="desk-muted">최대 '+practiceLimit+'회 · 최근 5회 표시 · 기기 저장소 삭제 시 사라질 수 있어. 가족 동기화와 기존 필기 백업에는 포함되지 않아.</p></section>';
+  }
   function closePractice(restore){
-    clearInterval(practiceTick);practiceTick=null;practiceSession=null;
+    clearInterval(practiceTick);practiceTick=null;practiceSession=null;practicePending=null;
     if(practiceDialog)practiceDialog.remove();practiceDialog=null;
     if(restore&&allowed()&&practiceReturn&&practiceReturn.isConnected)practiceReturn.focus({preventScroll:true});
     practiceReturn=null;
@@ -411,9 +460,11 @@
     if(!practiceDialog||!practiceSession||!allowed())return;
     clearInterval(practiceTick);practiceTick=null;
     var inputs=Array.from(practiceDialog.querySelectorAll('[data-practice-answer]')).map(function(x){return x.value}),v=FC_RECALL.practiceResult(practiceSession.items,inputs);
+    var session=practiceSession,now=Date.now();
+    practicePending=validatePracticeEntry({version:1,id:session.id,subject:session.subject,scope:session.scope,scopeTitle:session.scopeTitle,range:session.range,at:now,minutes:session.minutes,elapsed:Math.min(session.minutes*60,Math.max(0,Math.round((now-session.start)/1000))),expired:!!expired,rows:v.rows.map(function(q,i){return Object.assign({},q,{auto:!!session.items[i].auto})})});
     practiceSession=null;
     var labels={correct:'노트 용어 일치',incorrect:'표기 불일치 · 직접 확인',manual:'직접 채점 필요',blank:'미응답'};
-    practiceDialog.innerHTML='<div class="desk-notebook-head"><h2>연습 결과</h2><button type="button" data-practice-close>닫기</button></div><p>'+(expired?'제한시간 종료 · ':'제출 완료 · ')+'총 '+v.total+'문항</p><p>일치 '+v.correct+' · 불일치 '+v.incorrect+' · 직접 채점 '+v.manual+' · 미응답 '+v.blank+'</p><p class="desk-muted">노트 용어 표기 비교이며 실제 시험 점수가 아니야. 이 결과는 자동 저장되지 않아.</p>'+v.rows.map(function(x,i){return '<article><h3>'+ (i+1)+'. '+esc(labels[x.status])+'</h3><p>'+esc(x.question)+'</p><p>내 답: '+esc(x.answer||'미응답')+'</p><p>저장된 답: '+esc(x.expected)+'</p><small>'+esc(x.source)+'</small></article>'}).join('');
+    practiceDialog.innerHTML='<div class="desk-notebook-head"><h2>연습 결과</h2><button type="button" data-practice-close>닫기</button></div><p>'+(expired?'제한시간 종료 · ':'제출 완료 · ')+'총 '+v.total+'문항</p><p>일치 '+v.correct+' · 불일치 '+v.incorrect+' · 직접 채점 '+v.manual+' · 미응답 '+v.blank+'</p><p class="desk-muted">노트 용어 표기 비교이며 실제 시험 점수가 아니야. 저장 버튼을 누르면 이 기기에만 기록돼.</p><button type="button" data-practice-save>연습 결과 저장</button><p data-practice-save-status role="status"></p>'+v.rows.map(function(x,i){return '<article><h3>'+ (i+1)+'. '+esc(labels[x.status])+'</h3><p>'+esc(x.question)+'</p><p>내 답: '+esc(x.answer||'미응답')+'</p><p>저장된 답: '+esc(x.expected)+'</p><small>'+esc(x.source)+'</small></article>'}).join('');
     practiceDialog.querySelector('[data-practice-close]').focus({preventScroll:true});
   }
   function openPractice(button){
@@ -424,19 +475,20 @@
     var pool=FC_RECALL.practicePool(subject,scope);
     practiceReturn=button;practiceDialog=document.createElement('dialog');practiceDialog.className='desk-practice-dialog';practiceDialog.setAttribute('aria-label','시험 연습');
     practiceDialog.addEventListener('cancel',function(e){e.preventDefault();closePractice(true)});
-    practiceDialog.addEventListener('click',function(e){if(!allowed()){closePractice(false);return}var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-practice-close'))closePractice(true);if(b.hasAttribute('data-practice-submit'))finishPractice(false)});
+    practiceDialog.addEventListener('click',function(e){if(!allowed()){closePractice(false);return}var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-practice-close'))closePractice(true);if(b.hasAttribute('data-practice-submit'))finishPractice(false);if(b.hasAttribute('data-practice-save')&&practicePending){var status=savePracticeEntry(localStorage,practicePending),msg=practiceDialog.querySelector('[data-practice-save-status]');msg.textContent=status==='saved'?'이 기기에 저장했어.':status==='full'?'최대 60회에 도달했어. 기존 기록을 확인한 뒤 다시 저장해 줘.':'저장 실패. 기존 기록은 변경하지 않았어.';if(status==='saved'){b.disabled=true;sync()}}});
     document.body.append(practiceDialog);
     if(!pool||!pool.items.length){
       practiceDialog.innerHTML='<div class="desk-notebook-head"><h2>문제 자료 부족</h2><button type="button" data-practice-close>닫기</button></div><p>선택 범위에 확인된 문제가 없어. 과목 전체 연습으로 바꾸거나 노트에 시험 ID와 출처 쪽수를 명시해 줘.</p>'+(scope?'<p>시험 ID: '+esc(scope)+'</p>':'')+(pool&&pool.exam&&pool.exam.range?'<p>등록 범위 p.'+pool.exam.range.from+'~'+pool.exam.range.to+'</p>':'');
     }else{
       var items=pool.items.slice(0,count);
-      practiceSession={items:items,end:Date.now()+minutes*60000};
+      var start=Date.now(),id=window.crypto&&typeof crypto.randomUUID==='function'?crypto.randomUUID():start+'-'+Math.random().toString(36).slice(2);
+      practiceSession={id:id,subject:subject,scope:scope,scopeTitle:pool.exam?pool.exam.title:'과목 전체',range:pool.exam?pool.exam.range:null,items:items,minutes:minutes,start:start,end:start+minutes*60000};
       practiceDialog.innerHTML='<div class="desk-notebook-head"><h2>'+esc(subject)+' · '+(scope?'시험 범위 연습':'과목 전체 연습')+'</h2><button type="button" data-practice-close>종료</button></div><p>요청 '+count+'문항 / 실제 '+items.length+'문항 · '+minutes+'분 · 남은 시간 <b data-practice-clock role="timer"></b></p><p class="desk-muted">다른 집중 타이머와 별개이며 화면을 닫으면 답안은 저장되지 않아.</p>'+items.map(function(q,i){return '<article><h3>문제 '+(i+1)+'</h3><p>'+esc(q.question)+'</p><label>내 답<textarea data-practice-answer maxlength="400" rows="2"></textarea></label></article>'}).join('')+'<button type="button" data-practice-submit>답안 제출</button>';
     }
     if(typeof practiceDialog.showModal==='function')practiceDialog.showModal();else practiceDialog.setAttribute('open','');
     if(practiceSession){updatePracticeClock();practiceTick=setInterval(updatePracticeClock,250)}
   }
-  function subjectWorkspaceMarkup(v,day,bank,transfer){
+  function subjectWorkspaceMarkup(v,day,bank,transfer,history,historyStore){
     if(!v||!v.row)return '<section class="desk-subject-home" data-desk-section="subject-home"><h2>과목별 공부방</h2><p class="desk-muted">등록된 과목 기록이 아직 없어. 할 일, 노트, 복습 또는 시험을 등록해 봐.</p></section>';
     var g=v.row,c=g.growth&&g.growth.current;
     function list(items,render){return items.length?'<ul class="desk-note-list">'+items.slice(0,5).map(function(x){return '<li>'+render(x)+'</li>'}).join('')+'</ul>'+(items.length>5?'<p class="desk-muted">전체 '+items.length+'개 중 5개 표시</p>':''):'<p class="desk-muted">해당 기록 없음</p>'}
@@ -446,7 +498,7 @@
       '<article><h3>오답·맞춤 문제</h3>'+list(g.reviews,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.reason)+'</small><button type="button" data-rc-open="'+esc(x.id)+'" data-d="'+esc(day)+'" data-rc-quiz>맞춤 문제</button>'})+'<button type="button" data-desk-go="review">전체 복습</button></article>'+
       '<article><h3>학습 노트</h3>'+list(g.notes,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date)+'</small>'})+(g.notes.length?'<button type="button" data-desk-subject-notes="'+esc(g.subject)+'">이 과목 노트 보기</button>':'')+'<button type="button" data-diary-ink data-ink-initial-subject="'+esc(g.subject)+'">이 과목 손글씨</button></article>'+
       '<article><h3>시험·성장 기록</h3>'+list(g.exams,function(x){return '<b>'+esc(x.title)+'</b><small>'+esc(x.date+' · '+(x.dday===0?'D-day':'D-'+x.dday)+' · '+x.source)+'</small><small>'+esc(x.portion?'오늘 범위 '+x.portion.from+'~'+x.portion.to+' '+(x.portion.unit||'p.'):'등록 범위 확인 필요')+'</small>'})+
-      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+'</section>';
+      '<p>'+esc(c&&c.tasks?'최근 7일 계획 완료 '+c.done+'/'+c.tasks:'최근 7일 계획 기록 없음')+'</p><p>최근 보완 개념 '+esc(g.growth?String(g.growth.needs30)+'개':'기록 없음')+'</p><button type="button" data-desk-go="dates">시험·범위 등록</button><button type="button" data-desk-jump="subject-growth">성장 분석</button></article></div>'+stagedBankMarkup(bank,questionStage)+transferMarkup(transfer,day)+practiceSetup(g.subject,g.exams)+practiceHistoryMarkup(history,historyStore)+'</section>';
   }
   function drawNotebook(content,day,planner,model){
     var chosen=selectedDate||day, week=weeklySummary(chosen,planner,typeof state!=='undefined'&&Array.isArray(state.tasks)?weeklyTaskReader(state.tasks,planner):readModel), m=chosen===day?model:readModel(chosen);
@@ -474,7 +526,8 @@
     }catch(e){}
     var bank=null;try{if(subjectHome&&subjectHome.selected&&window.FC_RECALL&&FC_RECALL.questionBank)bank=FC_RECALL.questionBank(subjectHome.selected)}catch(e){}
     var transfer=null;try{if(subjectHome&&subjectHome.selected&&window.FC_RECALL&&FC_RECALL.transferBank)transfer=FC_RECALL.transferBank(subjectHome.selected)}catch(e){}
-    var data=JSON.stringify([transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
+    var historyStore={entries:[],bad:0,count:0,available:false},practiceHistory=null;try{if(subjectHome&&subjectHome.selected){historyStore=practiceEntries(localStorage);practiceHistory=practiceAnalysis(historyStore.entries,subjectHome.selected)}}catch(e){}
+    var data=JSON.stringify([practiceHistory,historyStore.bad,historyStore.available,transfer,bank,questionStage,subjectHome,weeklyStrategy,subjectGrowth,coach,sprint,concepts,daily,growth,reviewRows,chosen,day,week,history,m?m.tasks.map(function(x){return [x.id,x.title,x.subject,x.done]}):null,m?m.due.length:null,recommendation(model),insights,currentInsights&&currentInsights.pending.length,studyPeriod]);
     if(el&&el.dataset.key===data)return;
     if(!el){el=document.createElement('section');el.className='desk-notebook';el.setAttribute('aria-label','다이어리 기록과 학습 비서');content.insertBefore(el,content.querySelector('.tf-layout'))}
     el.dataset.key=data;
@@ -559,7 +612,7 @@
       (sprint.rows.length>7?'<p class="desk-muted">가까운 시험 7개 표시 · 전체 시험 '+sprint.rows.length+'개</p>':'')+
       '<div class="desk-ask-list"><button type="button" data-desk-go="dates">시험 일정·범위</button><button type="button" data-desk-ask="시험 직전 복습">흰둥이에게 확인</button></div><p class="desk-muted">과목명이 정확히 같은 복습만 연결해. 실제 시험 범위 포함 여부는 직접 확인해 줘. 학교 공지만으로 과목·범위를 추정하지 않아.</p></section>';
     }
-    el.innerHTML=historyHtml+coachMarkup(coach)+subjectWorkspaceMarkup(subjectHome,day,bank,transfer)+weeklyStrategyMarkup(weeklyStrategy)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
+    el.innerHTML=historyHtml+coachMarkup(coach)+subjectWorkspaceMarkup(subjectHome,day,bank,transfer,practiceHistory,historyStore)+weeklyStrategyMarkup(weeklyStrategy)+dailyPanel+sprintPanel+conceptPanel+quizPanel+'<div class="desk-notebook-grid"><section class="desk-week-goals"><div class="desk-notebook-head"><h2>'+esc(week.start.slice(5).replace('-','/'))+' ~ '+esc(week.end.slice(5).replace('-','/'))+' 주간 목표</h2><button type="button" data-desk-go="week">주간 계획</button></div>'+
       '<p class="desk-muted">목표 '+week.goalsDone+' / '+week.goals.length+' 완료 · 주간 할 일 '+(week.recorded===7?week.done+' / '+week.total+' 완료':'확인 필요')+'</p>'+
       (goals?'<ul class="desk-note-list">'+goals+'</ul>':'<p class="desk-muted">저장된 주간 목표가 없어. 주간 계획에서 3개 이내로 정해 봐.</p>')+'</section>'+
       '<section class="desk-assistant"><div class="desk-notebook-head"><h2>흰둥이 학습 비서</h2><small>공부방 기록 기반</small></div><p>'+esc(recommendation(model))+'</p><div class="desk-ask-list"><button type="button" data-desk-ask="오늘 뭐부터 해야 해?">오늘 뭐부터?</button><button type="button" data-desk-ask="시험일정">시험 일정</button><button type="button" data-desk-ask="학원은?">학원 일정</button><button type="button" data-desk-ask="오늘 할 일">할 일 확인</button></div><small class="desk-muted">질문을 누르면 흰둥이가 답해. 개인 기록은 자동으로 외부 AI에 전송하지 않아.</small></section></div>'+reviewPanel+learning+subjectGrowthMarkup(subjectGrowth)+report;
@@ -760,6 +813,10 @@
     }
     if(b.hasAttribute('data-desk-ink-shortcut')){var ink=document.querySelector('.desk-library [data-diary-ink]');if(ink)ink.click();return}
     if(b.hasAttribute('data-desk-practice-start')){openPractice(b);return}
+    if(b.hasAttribute('data-desk-practice-delete')){
+      var id=b.dataset.deskPracticeDelete,list=practiceEntries(localStorage),entry=list.entries.find(function(x){return x.id===id&&x.subject===subjectWorkspace});
+      if(entry&&confirm('이 기기의 선택한 연습 기록만 삭제할까?')){try{localStorage.removeItem(practicePrefix+entry.id);sync()}catch(e){b.textContent='삭제 실패 · 다시 시도'}}return;
+    }
     if(b.dataset.deskBankStage&&['concept','basic','application','practice'].includes(b.dataset.deskBankStage)){
       questionStage=b.dataset.deskBankStage;sync();var selected=document.querySelector('[data-desk-bank-stage][aria-pressed="true"]');if(selected)selected.focus({preventScroll:true});return;
     }

@@ -655,3 +655,12 @@ html.fc-dark .tb-side a,html.tb .tb-side a{text-decoration:none!important}
 .desk-practice-dialog article{border:1px solid var(--desk-line,var(--u-line));padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .desk-practice-dialog textarea{box-sizing:border-box;width:100%;min-height:60px;font:inherit;resize:vertical}
 .desk-practice-dialog button{min-height:44px;padding:8px 12px}
+
+/* V186: device-only practice history and evidence-aware comparison. */
+@media(min-width:768px){
+ html.tb.tb-desk body.app .desk-practice-history{margin-top:16px;border-top:1px solid var(--desk-line);padding-top:14px;min-width:0}
+ html.tb.tb-desk body.app .desk-practice-history details{margin:8px 0;padding:10px;border:1px solid var(--desk-line);border-radius:8px;overflow-wrap:anywhere}
+ html.tb.tb-desk body.app .desk-practice-history summary{min-height:44px;cursor:pointer;line-height:1.5}
+ html.tb.tb-desk body.app .desk-practice-history article{border-top:1px solid var(--desk-line);padding:8px 0}
+ html.tb.tb-desk body.app .desk-practice-history button{min-height:44px;max-width:100%;white-space:normal}
+}
