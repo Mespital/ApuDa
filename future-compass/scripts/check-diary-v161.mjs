@@ -902,3 +902,14 @@ assert.match(h,/if\(form\.isConnected===false\)return;if\(!response\.ok\)/);
 assert.match(h,/catch\{if\(form\.isConnected===false\)return;status\.textContent/);
 console.log('PASS: V252 feedback draft isolation and detached response guard');
 }
+
+
+{
+const b=src('diary-backup.js'),fn=new Function(part(b,'function checkedWrites(','function applyV2(')+';return checkedWrites;')();
+let m=new Map([['a','old'],['b','old-b']]);
+const disk={getItem:k=>m.get(k)??null,setItem(k,v){m.set(k,v);if(k==='b'&&v==='new-b')throw Error('after-write')},removeItem:k=>m.delete(k)};
+assert.ok(rejects(()=>fn(disk,[['a','new','old'],['b','new-b','old-b']]),'storage'));assert.equal(m.get('a'),'old');assert.equal(m.get('b'),'old-b');
+const concurrent={...disk,setItem(k,v){m.set(k,v);if(k==='b'&&v==='new-b')m.set('a','other-tab')}};
+assert.ok(rejects(()=>fn(concurrent,[['a','new','old'],['b','new-b','old-b']]),'rollback'));assert.equal(m.get('a'),'other-tab');assert.equal(m.get('b'),'old-b');
+console.log('PASS: V254 partial write rollback and final restore integrity verification');
+}

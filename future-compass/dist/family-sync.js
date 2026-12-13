@@ -8,10 +8,11 @@
   var KEYS = ['compass-study-v1', 'compass-study-plus-v1', 'fc_academy_v1', 'fc_academy_occurrences_v1', 'fc_teachers_v1', 'fc_offdays_v1', 'fc_preview_v1',
     'fc_hub_posts', 'compass-know-me-v1', 'compass-career-lab', 'compass-career-depth', 'future-compass-v2', 'fc_school_class', 'fc_places_v1', 'fc_avatar_v1', 'fc_planner_v1', 'fc_notes_v1', 'fc_cheer_v1', 'fc_mom_v1', 'fc_kid_v1', 'fc_life_v1', 'fc_av_child_v1', 'fc_av_parent_v1', 'fc_guard_v1', 'fc_path_v1', 'fc_grades_v1'];
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function set(k, v) { try { localStorage.setItem(k, v); return localStorage.getItem(k)===v; } catch (e) { return false; } }
   function obj(k) { try { return JSON.parse(get(k) || 'null'); } catch (e) { return null; } }
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36) + ':' + s.length; }
   function fam() { var f = obj(FAM); return f && f.token ? f : null; }
+  function sameFamily(f){var current=fam();return !!(f&&current&&current.token===f.token)}
   function device() { return (get('fc-device-id') || '').slice(0, 8); }
   function api(body) {
     return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
@@ -36,7 +37,7 @@
       var h = hash(v), m = meta[k];
       if (!m || m.h !== h) { var st = m && m.st != null ? m.st : null; meta[k] = { h: h, t: now, st: st, dirty: 1 }; out[k] = { v: v, t: now, by: device() }; if (st != null) out[k].base = st; n++; }
     });
-    if (n) set(META, JSON.stringify(meta));
+    if (n&&!set(META, JSON.stringify(meta)))return null;
     return n ? out : null;
   }
   /* 두 기기가 같은 묶음을 동시에 고쳤을 때: 목록(id 있는 항목)은 합치고, 같은 항목은 이 기기 것을 남긴다 */
@@ -69,6 +70,7 @@
     pushing = true;
     return api({ action: 'push', token: f.token, changes: ch }).then(function (j) {
       pushing = false;
+      if(!sameFamily(f))return;
       if (j.error === 'rejoin') { rejoin(); return; }
       var meta = obj(META) || {};
       if (!j._ok) { Object.keys(ch).forEach(function (k) { if (meta[k]) meta[k].h = 'retry'; }); set(META, JSON.stringify(meta)); return; }   // 다음에 다시 보냄
@@ -91,6 +93,7 @@
   function pull(first) {
     var f = fam(); if (!f) return Promise.resolve(0);
     return api({ action: 'pull', token: f.token }).then(function (j) {
+      if(!sameFamily(f))return 0;
       if (j.error === 'rejoin') { rejoin(); return 0; }
       if (j.live) setLive(j.live);
       if (!j._ok || !j.data) return 0;
@@ -98,19 +101,23 @@
       Object.keys(j.data).forEach(function (k) {
         if (KEYS.indexOf(k) < 0) return;
         var s = j.data[k], cur = get(k);
-        if (!s || typeof s.v !== 'string') return;
+        if (!s || typeof s.v !== 'string'||!Number.isFinite(s.t)||s.t<0) return;
+        var existing=meta[k];if(existing&&Number.isFinite(existing.st)&&s.t<existing.st)return;
         if (cur === s.v) { meta[k] = { h: hash(cur), t: Math.max(s.t, meta[k] ? meta[k].t : 0), st: s.t }; return; }
         // 처음 연결할 때: 이 기기 기록이 서버보다 훨씬 많으면(아이 폰) 빈 기록으로 덮어쓰지 않고 이 기기 것을 올린다
-        if (first && cur !== null && cur.length > s.v.length * 1.3 + 200) { set('fc-family-server-' + k, s.v); meta[k] = { h: 'force', t: Date.now(), st: s.t }; return; }
+        if (first && cur !== null && cur.length > s.v.length * 1.3 + 200) { if(set('fc-family-server-' + k, s.v))meta[k] = { h: 'force', t: Date.now(), st: s.t }; return; }
         var m = meta[k], known = m ? (m.st != null ? m.st : m.t) : 0;
         // 이 기기에 아직 못 올린 변경이 있는데 서버도 바뀌었으면: 덮어쓰지 않고 합친다(인터넷 끊겼다 돌아온 경우 등)
         if (!first && cur !== null && m && (m.dirty || m.h !== hash(cur)) && s.t > known) {
           if (s.by && s.by === device()) { m.st = s.t; return; }   // 서버 것은 이 기기가 올린 것 — 지금 변경은 곧 올라감
-          set('fc-family-conflict-' + k, s.v); set(k, mergeJSON(cur, s.v, k)); meta[k] = { h: 'merged', t: Date.now(), st: s.t }; applied++; return;
+          if(!set('fc-family-conflict-' + k, s.v))return;
+          if(!set(k, mergeJSON(cur, s.v, k)))return;
+          meta[k] = { h: 'merged', t: Date.now(), st: s.t }; applied++; return;
         }
         if (first || !m || s.t > known) {
-          if (first && cur !== null) set('fc-family-before-' + k, cur);    // 처음 합칠 때 이 기기 값은 따로 보관
-          set(k, s.v); meta[k] = { h: hash(s.v), t: s.t, st: s.t }; applied++;
+          if (first && cur !== null&&!set('fc-family-before-' + k, cur))return;    // preserve before replacing
+          if(!set(k, s.v))return;
+          meta[k] = { h: hash(s.v), t: s.t, st: s.t }; applied++;
         }
       });
       set(META, JSON.stringify(meta));

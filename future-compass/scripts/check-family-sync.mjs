@@ -57,3 +57,19 @@ const merge = new Function(src.slice(src.indexOf('  function mergeOccurrences'))
 const left = [{ ...first, start: '16:00' }], right = [{ ...first, start: '19:00' }];
 assert.deepEqual(merge(left, right), merge(right, left));
 console.log('PASS: family sync merges offline tasks and dated academy changes; newest occurrence edits and equal-clock ties converge.');
+
+
+// V253: simulated storage failure, stale response, and token replacement.
+{
+const values=new Map([['fc-device-id','qa-device'],['fc-family-v1',JSON.stringify({token:'qa-old'})]]);
+let failedKey='',response=null,release=null,requests=0;
+const disk={getItem:k=>values.get(k)??null,setItem(k,v){if(k===failedKey)throw Error('quota');values.set(k,String(v))},removeItem:k=>values.delete(k)};
+const win={localStorage:disk,sessionStorage:{getItem:()=>null,setItem(){}},document:{documentElement:{classList:{contains:()=>true}},addEventListener(){},visibilityState:'visible'},addEventListener(){},setInterval(){},setTimeout(){},location:{reload(){}},Date,JSON,Math,Promise,Object,Array,String,Number,fetch:async(u,o)=>{requests++;return {ok:true,status:200,json:()=>release?new Promise(ok=>{const cb=release;release=null;cb(ok)}):Promise.resolve(response)}}};
+win.window=win;vm.createContext(win);vm.runInContext(src,win);const f=win.FamilySync,k='compass-study-v1',meta='fc-family-meta-v1';
+response={data:{[k]:{v:'{"tasks":[]}',t:10}}};failedKey=k;assert.equal(await f.pullNow(),0);assert.equal(disk.getItem(k),null);assert.equal(JSON.parse(disk.getItem(meta)||'{}')[k],undefined);
+failedKey='';assert.equal(await f.pullNow(),1);assert.equal(JSON.parse(disk.getItem(meta))[k].st,10);
+response={data:{[k]:{v:'{"tasks":[{"id":"old"}]}',t:9}}};assert.equal(await f.pullNow(),0);assert.equal(disk.getItem(k),'{"tasks":[]}');
+let resolve;release=ok=>resolve=ok;const pending=f.pullNow();for(let i=0;i<10&&!resolve;i++)await Promise.resolve();assert.ok(resolve);disk.setItem('fc-family-v1',JSON.stringify({token:'qa-new'}));resolve({error:'rejoin'});assert.equal(await pending,0);assert.equal(JSON.parse(disk.getItem('fc-family-v1')).token,'qa-new');
+disk.setItem(k,'{"tasks":[{"id":"new"}]}');failedKey=meta;const prior=requests;await f.pushNow();assert.equal(requests,prior);
+console.log('PASS: V253 failed local write, stale pull, replaced token and metadata quota guards');
+}

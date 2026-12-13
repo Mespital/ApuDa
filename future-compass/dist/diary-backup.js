@@ -46,9 +46,12 @@ function checkedWrites(storage,writes){
  var completed=[];
  try{writes.forEach(function(x){
    if(storage.getItem(x[0])!==x[2])throw Error('changed');
-   storage.setItem(x[0],x[1]);completed.push(x);
+   try{storage.setItem(x[0],x[1])}catch(e){if(storage.getItem(x[0])===x[1])completed.push(x);throw e}
+   completed.push(x);
    if(storage.getItem(x[0])!==x[1])throw Error('storage');
- })}
+ });
+ // Verify the whole restore after the final write; another tab may have changed an earlier key.
+ completed.forEach(function(x){if(storage.getItem(x[0])!==x[1])throw Error('changed')})}
  catch(e){
    var failed=false;
    completed.reverse().forEach(function(x){try{
