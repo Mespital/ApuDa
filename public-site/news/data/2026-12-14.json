@@ -1,0 +1,406 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-14",
+  "collection_window": {
+    "start": "2026-12-13T09:00:00+09:00",
+    "end": "2026-12-14T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "야간 약사 2명이 입원 조제 1845건…원내 조제 가산 신설 필요가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 [메디파나뉴스 선정] 2026년 의료계 10대 뉴스도 주요 변화로 확인됐습니다. 전체적으로는 정책·급여 · 디지털헬스 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "야간 약사 2명이 입원 조제 1845건…원내 조제 가산 신설 필요 - 약사공론",
+      "title": "야간 약사 2명이 입원 조제 1845건…원내 조제 가산 신설 필요",
+      "category": [
+        "수가",
+        "약국"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-14T05:51:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "지역약국은 야간·공휴일 조제에 대해 30%의 수가 가산을 적용받지만, 의료기관 원내 조제는 일부 무균조제를 제외하면 별도의 시간대 가산이 없다.야간에도 응급환자와",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=551241"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551241"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/551241_454978_4428.png",
+      "score": 57,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "[메디파나뉴스 선정] 2026년 의료계 10대 뉴스",
+      "title": "[메디파나뉴스 선정] 2026년 의료계 10대 뉴스",
+      "category": [
+        "정책",
+        "공급"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-14T06:02:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "1. 지역의사제 본격 시행…첫 선발과 지역 정착 과제 지난해 12월 국회를 통과한 지역의사법이 올해 하위법령 정비를 마치고 본격적인 시행 단계에 들어섰다. 의대 정원 증원과 지역의사 양성이 연계되면서 의사인력 선발부터 교육·수련, 지역 배치에 이르는 새로운 인력 공급체계가 마련됐다. 정부는 2월 보건의료",
+        "복사하기 2026년, 올해 의료계는 2027학년도 의대 정원 확정과 함께 의정 갈등 이후 새로운 의료체계 안착을 모색하는 한편, 지역의사제 도입과 공공의대 신설 등 굵직한 인력·제도 개편 논의가 본격화되며 의료 시스템 전반에 변화를 줄 수 있는 구조적 전환이 이뤄졌다.",
+        "또 간호법 하위법령 시행에 따른 진료지원(PA) 간호사 제도화로 직역 간 역할 재정립이 추진되는 동시에, 12월 24일 비대면진료 본사업 시행을 앞두고 초·재진 기준 논란이 계속되면서 의료 현장 내에선 묘한 긴장감이 이어지고 있다."
+      ],
+      "importance": "공급 변화는 의약품 접근성과 의료현장 재고 운영, 대체치료 준비에 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=423637",
+        "https://www.medipana.com/news/articleView.html?idxno=423636"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423637"
+        },
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=423636"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/423637_332408_276.jpg",
+      "score": 45,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "권영희 약사회장 \"올해 정책 의제화 원년…내년에도 변화 추진\" - 메디파나뉴스",
+      "title": "권영희 약사회장 \"올해 정책 의제화 원년…내년에도 변화 추진\"",
+      "category": [
+        "정책",
+        "약국"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-14T06:02:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "권영희 대한약사회 회장이 2026년을 '정책 의제화 원년'으로 평가했다. 창고형 약국 규제 법안과 약사·한약사 교차고용금지 법안이 국회에서 통과 국면에 있는 것은 그 예다. 권영희 회장은 내년에도 약국 현장에서 변화를 느낄만한 입법과 행정 개선을 지속 추진하겠다는 포부를 밝혔다. 특히 약 배송 전면 확대",
+        "제공=대한약사회 권영희 대한약사회 회장이 2026년을 '정책 의제화 원년'으로 평가했다.",
+        "창고형 약국 규제 법안과 약사·한약사 교차고용금지 법안이 국회에서 통과 국면에 있는 것은 그 예다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=424004"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=424004"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424004_332411_4323.jpg",
+      "score": 41,
+      "oncology": null
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "[2026년 10대뉴스①] 우후죽순 창고형약국에 약사사회 '골치' - 약사공론",
+      "title": "[2026년 10대뉴스①] 우후죽순 창고형약국에 약사사회 '골치'",
+      "category": [
+        "약국"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-14T05:54:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "2026년 약업계는 약사의 역할과 약국의 운영환경, 의약품 유통과 산업의 미래를 둘러싼 굵직한 변화가 이어진 한 해였다.창고형 약국 확산에 대응한 규제 입법부터",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=551234"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551234"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/551234_454968_1832.jpg",
+      "score": 39,
+      "oncology": null
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "[의약품정책 랜덤박스] PHR, 지역약국 약료의 새로운 지평을 열다 - 약사공론",
+      "title": "[의약품정책 랜덤박스] PHR, 지역약국 약료의 새로운 지평을 열다",
+      "category": [
+        "정책",
+        "약국"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-14T05:48:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의약품정책 랜덤박스]는 (재)의약품정책연구소에서 관리·운영합니다.데이터가 자산이 되는 시대역사학자 유발 하라리(Yuval Noah Harari)는 저서 ‘21세",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=551180"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551180"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/551180_454924_547.jpg",
+      "score": 38,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "정책·급여",
+      "count": 5,
+      "change": "5건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "야간 약사 2명이 입원 조제 1845건…원내 조제 가산 신설 필요",
+        "[메디파나뉴스 선정] 2026년 의료계 10대 뉴스"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 4,
+      "change": "4건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "야간 약사 2명이 입원 조제 1845건…원내 조제 가산 신설 필요",
+        "[메디파나뉴스 선정] 2026년 의료계 10대 뉴스"
+      ]
+    },
+    {
+      "title": "의료현장",
+      "count": 4,
+      "change": "4건의 주요 이슈에서 반복적으로 확인",
+      "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+      "examples": [
+        "야간 약사 2명이 입원 조제 1845건…원내 조제 가산 신설 필요",
+        "권영희 약사회장 \"올해 정책 의제화 원년…내년에도 변화 추진\""
+      ]
+    },
+    {
+      "title": "공급·유통",
+      "count": 2,
+      "change": "2건의 주요 이슈에서 반복적으로 확인",
+      "implication": "의약품 공급 안정성과 유통 대응이 현장 리스크로 부각되는 흐름",
+      "examples": [
+        "[메디파나뉴스 선정] 2026년 의료계 10대 뉴스",
+        "[2026년 10대뉴스①] 우후죽순 창고형약국에 약사사회 '골치'"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": [
+        {
+          "title": "[데일리팜]CSO 수수료 65~100%…&#039;제 살 깎아먹기&#039; 영업의 속사정",
+          "published_at": "2026-12-14T06:00:55+09:00",
+          "verified": true,
+          "source_url": "https://www.dailypharm.com/user/news/345644"
+        }
+      ]
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "간암 국소치료 불가능해도 ‘질병 진행’ 없으면 삭감 우려...전신치료 전환 과제",
+          "published_at": "2026-12-14T05:55:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018746"
+        },
+        {
+          "title": "암 상병코드에 조직학적 정보 반영...요양급여 청구·심사 개선 모색",
+          "published_at": "2026-12-14T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018744"
+        },
+        {
+          "title": "한국로슈 다발성경화증 치료제 오크레부스②",
+          "published_at": "2026-12-14T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018538"
+        },
+        {
+          "title": "동화약품, 5대 성장축 육성 2030 중장기 로드맵 발표",
+          "published_at": "2026-12-14T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018760"
+        },
+        {
+          "title": "한의계 레이저·마취제 확산…피부과의사회 “치료용 EBD 면허 기준 세워야”",
+          "published_at": "2026-12-14T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018752"
+        },
+        {
+          "title": "항생제 원료약 中 100% 의존서 탈피",
+          "published_at": "2026-12-14T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018676"
+        },
+        {
+          "title": "“주사기 분야만 떠올리셨나요” A to Z로 풀어본 BD 인터벤셔널",
+          "published_at": "2026-12-14T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018751"
+        },
+        {
+          "title": "“종양만 떼어내지 않고, 환자 마음까지 치료한다”",
+          "published_at": "2026-12-14T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018769"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "[메디파나뉴스 선정] 2026년 의료계 10대 뉴스",
+          "published_at": "2026-12-14T06:02:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423637"
+        },
+        {
+          "title": "권영희 약사회장 \"올해 정책 의제화 원년…내년에도 변화 추진\"",
+          "published_at": "2026-12-14T06:02:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424004"
+        },
+        {
+          "title": "[수첩] 암환자에게도 '돌아갈 병원'이 필요하다",
+          "published_at": "2026-12-14T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423943"
+        },
+        {
+          "title": "[기고] 미용시술과 질환 치료, 진료기록에는 무엇을 남겨야 하나",
+          "published_at": "2026-12-14T05:59:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424005"
+        },
+        {
+          "title": "동화약품, 브랜드·채널 확대 전략화…수익성 확대 폭 키운다",
+          "published_at": "2026-12-14T06:03:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424002"
+        },
+        {
+          "title": "990원짜리 레이저 시술…가격표에 없는 '안전의 기준'",
+          "published_at": "2026-12-14T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423998"
+        },
+        {
+          "title": "[초점] 몸속에서 만드는 CAR-T…세포치료제 산업 판도 뒤집나",
+          "published_at": "2026-12-14T06:51:52+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424008"
+        },
+        {
+          "title": "조화와 협력의 상징 '붉은 양의 해'…제약바이오 양띠 경영인은?",
+          "published_at": "2026-12-14T06:04:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=423639"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "야간 약사 2명이 입원 조제 1845건…원내 조제 가산 신설 필요",
+          "published_at": "2026-12-14T05:51:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551241"
+        },
+        {
+          "title": "[2026년 10대뉴스①] 우후죽순 창고형약국에 약사사회 '골치'",
+          "published_at": "2026-12-14T05:54:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551234"
+        },
+        {
+          "title": "[의약품정책 랜덤박스] PHR, 지역약국 약료의 새로운 지평을 열다",
+          "published_at": "2026-12-14T05:48:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551180"
+        },
+        {
+          "title": "아뎀파스 CTEPH 급여 적용…수술·시술 넘어 약물치료 접근성 확대",
+          "published_at": "2026-12-14T05:51:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551301"
+        },
+        {
+          "title": "전산 착오로 덜 받은 약값…法 \"차액 지불해야\"",
+          "published_at": "2026-12-14T05:52:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551304"
+        },
+        {
+          "title": "[기획] AI 시대, 약사의 경쟁력은 무엇인가",
+          "published_at": "2026-12-14T05:53:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551270"
+        },
+        {
+          "title": "약사 숙원과제 입법성과로 잇따라 결실…\"한약사 문제, 이제 시작\"",
+          "published_at": "2026-12-14T05:55:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551312"
+        },
+        {
+          "title": "[동물의약품] 국내 주요 예방약의 성분별 특성과 약학적 관리",
+          "published_at": "2026-12-14T05:51:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551187"
+        }
+      ]
+    }
+  ],
+  "insight": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름 동시에 디지털헬스 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}
