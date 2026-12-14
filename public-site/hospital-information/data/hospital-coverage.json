@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-13T09:55:59+00:00",
+  "checked_at": "2026-12-14T10:33:13+00:00",
   "registered_hospitals": 30,
   "hospitals_with_matched_doctors": 8,
   "matched_doctors": 488,
@@ -265,8 +265,8 @@
       "official_staff_url": null,
       "matched_doctors": 0,
       "source_status": "REVIEW_REQUIRED",
-      "directory_http": null,
-      "diagnostic": "ConnectTimeout",
+      "directory_http": 200,
+      "diagnostic": "no-public-static-doctor-links-found",
       "candidate_links": []
     },
     {
@@ -349,8 +349,8 @@
       "official_staff_url": "https://www.cnuhh.com/medical/info/dept.cs?mode=doctor",
       "matched_doctors": 57,
       "source_status": "VERIFIED_MATCHES",
-      "directory_http": 200,
-      "diagnostic": null,
+      "directory_http": 404,
+      "diagnostic": "directory-http-404",
       "candidate_links": []
     },
     {
