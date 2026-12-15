@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 export const FAQ_CANCER_SLUGS = [
   "all", "aml", "biliary", "bladder", "brain", "breast", "cervical",
   "cml", "colorectal", "cup", "endometrial", "esophageal", "hodgkin",
-  "kidney", "laryngeal", "liver", "lymphoma", "melanoma", "myeloma",
+  "kidney", "laryngeal", "liver", "lung", "lymphoma", "melanoma", "myeloma",
   "nasopharyngeal", "oral", "ovarian", "pancreas", "pcnsl", "prostate",
   "sarcoma", "stomach", "testicular", "thyroid"
 ] as const;
