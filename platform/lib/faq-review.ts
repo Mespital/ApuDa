@@ -103,7 +103,12 @@ export async function fetchFAQDocument(slug: FAQCancerSlug): Promise<FAQDocument
   }
 
   const document = (await response.json()) as FAQDocument;
-  if (!document || document.slug !== slug || !Array.isArray(document.items)) {
+  if (
+    !document ||
+    document.slug !== slug ||
+    !Array.isArray(document.items) ||
+    document.items.some((item) => !item || typeof item !== "object" || Array.isArray(item))
+  ) {
     throw new Error("faq_content_invalid");
   }
 
@@ -115,10 +120,18 @@ export function buildFAQSourceSnapshot(
   item: FAQReviewItem
 ): { sources: FAQSourceSnapshot[]; allValid: boolean } {
   const refs = Array.isArray(item.review?.sourceRefs) ? item.review.sourceRefs : [];
-  const sourceMap = document.sources || {};
+  const sourceMap =
+    document.sources && typeof document.sources === "object" && !Array.isArray(document.sources)
+      ? document.sources
+      : {};
   const sources: FAQSourceSnapshot[] = refs.map((ref) => {
     const source = typeof ref === "string" ? sourceMap[ref] : undefined;
     const rawUrl = typeof source?.url === "string" ? source.url.trim() : "";
+    const title = typeof source?.title === "string" ? source.title.trim() : "";
+    const organization = typeof source?.organization === "string" ? source.organization.trim() : "";
+    const checkedAt = typeof source?.checkedAt === "string" ? source.checkedAt.trim() : "";
+    const scope = typeof source?.scope === "string" ? source.scope.trim() : "";
+    const evidenceType = typeof source?.evidenceType === "string" ? source.evidenceType.trim() : "";
     let parsed: URL | null = null;
     try {
       parsed = rawUrl ? new URL(rawUrl) : null;
@@ -127,24 +140,17 @@ export function buildFAQSourceSnapshot(
     }
     const host = parsed?.hostname.toLowerCase().replace(/\.$/, "") || "";
     const linkOnly = host === "nccn.org" || host.endsWith(".nccn.org");
-    const valid = Boolean(
-      source &&
-      parsed &&
-      parsed.protocol === "https:" &&
-      host &&
-      source.title?.trim() &&
-      source.checkedAt?.trim()
-    );
+    const valid = Boolean(source && parsed && parsed.protocol === "https:" && host && title && checkedAt);
     return {
-      ref: String(ref || ""),
-      title: source?.title?.trim() || null,
-      organization: source?.organization?.trim() || null,
+      ref: typeof ref === "string" ? ref : "",
+      title: title || null,
+      organization: organization || null,
       url: parsed && parsed.protocol === "https:" ? parsed.toString() : null,
-      checked_at: source?.checkedAt?.trim() || null,
+      checked_at: checkedAt || null,
       // NCCN is link-only under ApuDa's content policy. Do not expose or
       // snapshot any descriptive scope/evidence text for NCCN references.
-      scope: linkOnly ? null : source?.scope?.trim() || null,
-      evidence_type: linkOnly ? null : source?.evidenceType?.trim() || null,
+      scope: linkOnly ? null : scope || null,
+      evidence_type: linkOnly ? null : evidenceType || null,
       link_only: linkOnly,
       valid
     };
@@ -163,9 +169,9 @@ export function fingerprintFAQItem(
 ): string {
   const canonical = JSON.stringify({
     cancer_slug: slug,
-    faq_item_id: item.review?.id || "",
+    faq_item_id: typeof item.review?.id === "string" ? item.review.id : "",
     item_number: item.n,
-    item_version: item.review?.version || "legacy-unversioned",
+    item_version: getFAQItemVersion(item),
     question: item.q,
     answer: item.a,
     scope: item.review?.scope || "",
@@ -175,5 +181,7 @@ export function fingerprintFAQItem(
 }
 
 export function getFAQItemVersion(item: FAQReviewItem): string {
-  return item.review?.version?.trim() || "legacy-unversioned";
+  return typeof item.review?.version === "string" && item.review.version.trim()
+    ? item.review.version.trim()
+    : "legacy-unversioned";
 }
