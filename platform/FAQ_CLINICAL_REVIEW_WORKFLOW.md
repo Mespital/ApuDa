@@ -140,6 +140,21 @@ An NCCN-linked item may be clinically reviewed, but it cannot be marked patient-
 
 The output is a local audit report under `platform/artifacts/` (ignored by Git). Without exported review events, reviewers or assignments, the report correctly shows no completed reviews. The audit is read-only and is not a release or deployment command.
 
+For an administrator-run export, the Supabase SQL editor can return JSON arrays for the three tables:
+
+~~~sql
+select coalesce(jsonb_agg(to_jsonb(t) order by t.created_at), '[]'::jsonb)
+from public.faq_review_events t;
+
+select coalesce(jsonb_agg(to_jsonb(t) order by t.display_name), '[]'::jsonb)
+from public.faq_clinician_reviewers t;
+
+select coalesce(jsonb_agg(to_jsonb(t) order by t.cancer_slug), '[]'::jsonb)
+from public.faq_clinician_assignments t;
+~~~
+
+Save each result as the matching JSON file supplied to the CLI. Keep these exports in a private, access-controlled working directory; do not commit them to the repository.
+
 ## 8. Current environment limitations
 
 The Supabase project was previously observed as INACTIVE. This migration has not been applied, no reviewer account has been provisioned, and no live session, RLS policy, source fetch or decision write has been tested. The read-only audit CLI is designed to consume administrator-exported JSON; it has not been run against a live review ledger. The code in this branch is not a production-enabled review system until those checks pass in a separate test environment.
