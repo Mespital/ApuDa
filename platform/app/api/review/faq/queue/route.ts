@@ -4,6 +4,7 @@ import {
   buildFAQSourceSnapshot,
   fetchFAQDocument,
   fingerprintFAQItem,
+  getFAQItemVersion,
   isFAQCancerSlug,
   isReviewableFAQItem,
   type FAQDocument,
@@ -92,8 +93,8 @@ export async function GET(request: Request) {
 
   const mapped = document.items.map((item: FAQReviewItem) => {
     const itemIsValid = isReviewableFAQItem(cancerSlug, item);
-    const itemId = item.review?.id || "";
-    const version = item.review?.version?.trim() || "legacy-unversioned";
+    const itemId = typeof item.review?.id === "string" ? item.review.id : "";
+    const version = getFAQItemVersion(item);
     const { sources, allValid } = buildFAQSourceSnapshot(document, item);
     const contentSha256 = fingerprintFAQItem(cancerSlug, item, sources);
     const latest = itemIsValid && itemId ? latestByItem.get(itemId) : undefined;
@@ -109,9 +110,9 @@ export async function GET(request: Request) {
       id: itemId,
       itemNumber: item.n,
       version,
-      question: item.q,
-      answer: item.a,
-      scope: item.review?.scope || "",
+      question: typeof item.q === "string" ? item.q : "",
+      answer: typeof item.a === "string" ? item.a : "",
+      scope: typeof item.review?.scope === "string" ? item.review.scope : "",
       sourceSnapshot: sources,
       sourcesValid: allValid,
       contentSha256,
