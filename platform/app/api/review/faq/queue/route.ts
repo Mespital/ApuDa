@@ -81,6 +81,7 @@ export async function GET(request: Request) {
       "cancer_slug,faq_item_id,item_number,item_version,content_sha256,decision,reviewer_note,created_at"
     )
     .eq("cancer_slug", cancerSlug)
+    .eq("reviewer_user_id", user.id)
     .order("created_at", { ascending: false })
     .limit(2000);
 
