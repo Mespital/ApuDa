@@ -1,0 +1,126 @@
+# ApuDa clinician FAQ review workbench
+
+**Status:** source implementation only; not enabled in production.  
+**Route:** \`/review/faq\`  
+**Scope:** clinician review of the existing 30-cancer, 3,000-item patient-education FAQ corpus.
+
+## 1. Existing content source
+
+The workbench reads the current public FAQ JSON without copying or editing it:
+
+- \`public-site/library/faq/data/{cancerSlug}.json\`
+- each item is identified by \`review.id\` (for example, \`faq.breast.001\`);
+- the current version is \`review.version\`;
+- source identifiers are stored in \`review.sourceRefs\`;
+- source metadata is stored in the document-level \`sources\` object;
+- the original \`review.clinicalApproval\` remains unchanged by this workbench.
+
+The workbench fetches the deployed public JSON from \`APUDA_PUBLIC_CONTENT_BASE_URL\` (default: \`https://apuda.app\`). Set this server-only environment variable to the appropriate HTTPS preview host for pre-production testing. The endpoint is read-only and uses \`cache: no-store\`.
+
+## 2. Authentication and reviewer provisioning
+
+The route requires an existing My ApuDa Supabase Auth session. A user is not a reviewer merely because they can sign in.
+
+Reviewer records and cancer assignments are provisioned by an authorized project administrator through the Supabase SQL editor or a separate service-role-only administrative process. The browser has no reviewer self-registration, self-activation, or self-assignment capability.
+
+Example provisioning SQL (replace every placeholder with verified values; do not commit real user IDs or personal credentials):
+
+~~~sql
+insert into public.faq_clinician_reviewers (
+  user_id,
+  display_name,
+  specialty,
+  credential_label,
+  credential_verified_at,
+  is_active
+) values (
+  '<existing-auth-user-uuid>',
+  '<reviewer display name>',
+  '<verified specialty>',
+  '<verified credential label>',
+  now(),
+  true
+);
+
+insert into public.faq_clinician_assignments (
+  cancer_slug,
+  reviewer_user_id,
+  assignment_role,
+  active,
+  assigned_by
+) values (
+  'breast',
+  '<existing-auth-user-uuid>',
+  'primary',
+  true,
+  '<admin-auth-user-uuid>'
+);
+~~~
+
+The project administrator must verify the clinician's identity, professional credentials, specialty and authorization out of band before provisioning. \`credential_verified_at\` records that the verification occurred; it is not an automated license check. Only one active primary reviewer can be assigned to each cancer. Secondary reviewers are supported.
+
+## 3. Review process
+
+1. Sign in through My ApuDa.
+2. Open \`/review/faq\`. The server verifies the authenticated user, active reviewer record and active cancer assignment.
+3. Select an assigned cancer and a review status; search the question, answer or review scope.
+4. Read the exact patient-facing question and answer.
+5. Open the linked sources. Confirm that each source supports the statement and that its date and scope are appropriate.
+6. Confirm four separate dimensions before approval:
+   - clinical accuracy;
+   - source-reference verification;
+   - patient safety and escalation wording;
+   - Korean clinical context, including domestic approval, reimbursement and care pathways where relevant.
+7. Record one decision: \`approved\`, \`changes_requested\`, \`rejected\` or \`deferred\`.
+8. A note is required for all non-approval decisions. Approval requires all four checks and valid source metadata.
+
+NCCN material is link-only. The interface may show the external link and its metadata, but reviewers must not copy, download, summarize or ingest NCCN guideline content into ApuDa.
+
+## 4. Immutable review evidence
+
+The migration creates three tables:
+
+- \`faq_clinician_reviewers\`: administrator-provisioned reviewer identity and credential-verification metadata;
+- \`faq_clinician_assignments\`: administrator-provisioned cancer assignments;
+- \`faq_review_events\`: append-only decisions.
+
+Each decision records the cancer slug, FAQ item ID, item number, source/version snapshot, decision, reviewer checks, optional/required note, reviewer user ID and timestamp.
+
+The workbench computes a SHA-256 fingerprint from the exact question, answer, item version, review scope and referenced source metadata. The server recomputes the fingerprint immediately before saving. If the source content changed after the reviewer opened it, the API returns HTTP 409 and requires a reload. An older approval therefore becomes \`stale\` when the current content hash differs.
+
+Review events cannot be updated or deleted. A correction is recorded as a new event; the previous decision remains in the audit history.
+
+## 5. Security boundaries
+
+- RLS is enabled and forced on all three review tables.
+- Reviewers can read only their own active reviewer record and assignments.
+- Reviewers can read events only for cancers assigned to them.
+- Reviewers can append decisions only for an active assignment.
+- Authenticated users cannot create or edit reviewer records or assignments.
+- The application uses the user's Supabase session. It does not use or expose the Supabase service-role key.
+- The workbench does not access patient profiles, patient health records, appointments or patient consents.
+- The workbench does not edit public FAQ JSON, registry files or the AI service's read-only source mounts.
+- API responses use \`Cache-Control: no-store\`.
+- The public content host is fetched server-side; only allow HTTPS in production.
+
+## 6. Review approval is not publication
+
+A saved \`approved\` event is evidence that a reviewer approved a specific content hash. It does **not** set \`review.clinicalApproval\`, the document-level \`clinicalApproval\`, cancer-level \`faqApproval\`, or global \`humanApproval\` in the public registry.
+
+A separate release/export workflow must be designed and reviewed before any decision can update the public content repository. That workflow must:
+- verify the latest decision for every current FAQ item;
+- reject stale content hashes;
+- require the appropriate primary reviewer and any required second review;
+- require a separate accountable release approver;
+- set document-level and cancer-level approval only when all required items and sources meet policy;
+- preserve the current human review registry and its public transparency page;
+- create a reviewable Git commit/PR, never silently write to production;
+- keep global release approval separate from individual cancer approval.
+
+Until that release workflow is implemented and independently verified, the AI knowledge service must continue to return no approved patient-facing content for the current corpus.
+
+## 7. Current environment limitations
+
+The Supabase project was previously observed as INACTIVE. This migration has not been applied, no reviewer account has been provisioned, and no live session, RLS policy, source fetch or decision write has been tested. The code in this branch is not a production-enabled review system until those checks pass in a separate test environment.
+
+The workbench must not be used for patient-specific clinical decisions. It is a content quality and approval workflow only.
