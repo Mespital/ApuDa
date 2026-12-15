@@ -82,7 +82,10 @@ const ERROR_LABELS: Record<string, string> = {
   approval_checks_required: "승인 전에 네 가지 필수 확인 항목을 모두 체크해야 합니다.",
   review_note_required: "수정 요청·반려·보류에는 사유를 입력해야 합니다.",
   cancer_not_assigned: "이 암종은 현재 계정에 배정되어 있지 않습니다.",
-  review_decision_not_saved: "검토 기록을 저장하지 못했습니다."
+  review_decision_not_saved: "검토 기록을 저장하지 못했습니다.",
+  review_write_service_unavailable: "안전한 서버 저장 설정이 아직 완료되지 않았습니다.",
+  reviewer_assignment_no_longer_active: "감수자 또는 암종 배정이 비활성화되었습니다.",
+  faq_item_invalid: "원본 문항의 ID·번호·질문·답변 형식이 올바르지 않아 검토할 수 없습니다."
 };
 
 const EMPTY_CHECKS = {
