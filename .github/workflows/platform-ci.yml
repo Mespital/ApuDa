@@ -32,6 +32,9 @@ jobs:
       - name: Install
         run: npm install --no-audit --no-fund
 
+      - name: FAQ review helper tests
+        run: npm run test:review
+
       - name: Typecheck
         run: npm run typecheck
 
