@@ -100,7 +100,7 @@ Review events cannot be updated or deleted. A correction is recorded as a new ev
 - The application authenticates the reviewer with the user's Supabase session. The decision route uses the server-only `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`) for the privileged insert, after rechecking reviewer and assignment status. The key is never sent to the browser; authenticated users have SELECT-only access to the review-event table.
 - The workbench does not access patient profiles, patient health records, appointments or patient consents.
 - The workbench does not edit public FAQ JSON, registry files or the AI service's read-only source mounts.
-- API responses use `Cache-Control: no-store`.
+- Decision POSTs require a same-origin `Origin` header; API responses use `Cache-Control: no-store`.
 - The public content host is fetched server-side; only allow HTTPS in production.
 
 ## 6. Review approval is not publication
