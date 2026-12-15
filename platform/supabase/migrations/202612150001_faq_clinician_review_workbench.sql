@@ -136,7 +136,8 @@ create policy "assigned_reviewers_read_cancer_events"
   on public.faq_review_events
   for select to authenticated
   using (
-    exists (
+    faq_review_events.reviewer_user_id = (select auth.uid())
+    and exists (
       select 1
       from public.faq_clinician_reviewers r
       join public.faq_clinician_assignments a
