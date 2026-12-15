@@ -21,7 +21,7 @@ function errorResponse(error: string, status: number) {
 }
 
 const ALLOWED_FILTERS = new Set([
-  "all", "pending", "approved", "changes_requested", "rejected", "deferred", "stale"
+  "all", "pending", "approved", "changes_requested", "rejected", "deferred", "stale", "invalid"
 ]);
 
 export async function GET(request: Request) {
