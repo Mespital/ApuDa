@@ -59,7 +59,7 @@ function fixture(sourceUrl = "https://www.cancer.gov/example") {
     {
       cancer_slug: "breast",
       reviewer_user_id: "reviewer-primary",
-      assignment_role: "primary" as const,
+      assignment_role: "primary" as "primary" | "secondary",
       active: true
     }
   ];
