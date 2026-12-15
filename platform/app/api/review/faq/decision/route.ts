@@ -23,6 +23,15 @@ function errorResponse(error: string, status: number) {
 }
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  try {
+    if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
+      return errorResponse("same_origin_required", 403);
+    }
+  } catch {
+    return errorResponse("same_origin_required", 403);
+  }
+
   const supabase = await createClient();
   const {
     data: { user },
