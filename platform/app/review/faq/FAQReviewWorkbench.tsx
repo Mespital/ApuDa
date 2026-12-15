@@ -42,12 +42,10 @@ type ReviewItem = {
     decision: string;
     note: string;
     reviewedAt: string;
-    reviewerId: string;
   } | null;
 };
 
 type QueueResponse = {
-  reviewer: Reviewer;
   cancer: {
     slug: string;
     name: string;
