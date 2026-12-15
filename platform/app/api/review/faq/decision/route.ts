@@ -8,6 +8,7 @@ import {
   isFAQCancerSlug
 } from "@/lib/faq-review";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -113,7 +114,40 @@ export async function POST(request: Request) {
   }
 
   const sourceSnapshot = JSON.parse(JSON.stringify(sources)) as Json;
-  const { data: saved, error: insertError } = await supabase
+  let admin;
+  try {
+    admin = createAdminClient();
+  } catch {
+    return errorResponse("review_write_service_unavailable", 503);
+  }
+
+  // Re-check reviewer status and assignment immediately before the privileged
+  // insert. Authenticated clients have SELECT-only access to the event ledger.
+  const { data: currentReviewer, error: currentReviewerError } = await admin
+    .from("faq_clinician_reviewers")
+    .select("is_active")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  const { data: currentAssignment, error: currentAssignmentError } = await admin
+    .from("faq_clinician_assignments")
+    .select("id")
+    .eq("reviewer_user_id", user.id)
+    .eq("cancer_slug", cancerSlug)
+    .eq("active", true)
+    .limit(1)
+    .maybeSingle();
+
+  if (
+    currentReviewerError ||
+    currentAssignmentError ||
+    !currentReviewer?.is_active ||
+    !currentAssignment
+  ) {
+    return errorResponse("reviewer_assignment_no_longer_active", 403);
+  }
+
+  const { data: saved, error: insertError } = await admin
     .from("faq_review_events")
     .insert({
       cancer_slug: cancerSlug,
