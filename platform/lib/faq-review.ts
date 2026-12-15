@@ -108,6 +108,7 @@ export function buildFAQSourceSnapshot(
       parsed = null;
     }
     const host = parsed?.hostname.toLowerCase().replace(/\.$/, "") || "";
+    const linkOnly = host === "nccn.org" || host.endsWith(".nccn.org");
     const valid = Boolean(
       source &&
       parsed &&
@@ -122,9 +123,11 @@ export function buildFAQSourceSnapshot(
       organization: source?.organization?.trim() || null,
       url: parsed && parsed.protocol === "https:" ? parsed.toString() : null,
       checked_at: source?.checkedAt?.trim() || null,
-      scope: source?.scope?.trim() || null,
-      evidence_type: source?.evidenceType?.trim() || null,
-      link_only: host === "nccn.org" || host.endsWith(".nccn.org"),
+      // NCCN is link-only under ApuDa's content policy. Do not expose or
+      // snapshot any descriptive scope/evidence text for NCCN references.
+      scope: linkOnly ? null : source?.scope?.trim() || null,
+      evidence_type: linkOnly ? null : source?.evidenceType?.trim() || null,
+      link_only: linkOnly,
       valid
     };
   });
