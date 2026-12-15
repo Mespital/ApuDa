@@ -118,7 +118,7 @@ export async function POST(request: Request) {
 
     const activeAssignments = snapshot.assignments
       .filter((assignment) => assignment.cancer_slug === slug && assignment.active)
-      .sort((a, b) => a.reviewer_user_id.localeCompare(b.reviewer_user_id));
+      .sort((a, b) => a.reviewer_user_id < b.reviewer_user_id ? -1 : a.reviewer_user_id > b.reviewer_user_id ? 1 : 0);
     const registryCancers = snapshot.registry?.cancers;
     const registryRecords = Array.isArray(registryCancers)
       ? registryCancers
