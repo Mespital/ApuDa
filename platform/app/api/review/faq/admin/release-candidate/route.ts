@@ -98,7 +98,13 @@ export async function POST(request: Request) {
   for (const event of snapshot.events) {
     const key = [event.cancer_slug, event.faq_item_id, event.reviewer_user_id].join("|");
     const current = latestByReviewerItem.get(key);
-    if (!current || Date.parse(event.created_at) > Date.parse(current.created_at)) {
+    const eventTime = Date.parse(event.created_at);
+    const currentTime = current ? Date.parse(current.created_at) : Number.NEGATIVE_INFINITY;
+    if (
+      !current ||
+      eventTime > currentTime ||
+      (eventTime === currentTime && String(event.id || "") > String(current.id || ""))
+    ) {
       latestByReviewerItem.set(key, event);
     }
   }
