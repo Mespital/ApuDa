@@ -3,6 +3,7 @@ import type { Json } from "@/lib/database.types";
 import {
   buildFAQSourceSnapshot,
   fetchFAQDocument,
+  type FAQDocument,
   fingerprintFAQItem,
   isFAQCancerSlug
 } from "@/lib/faq-review";
@@ -88,7 +89,7 @@ export async function POST(request: Request) {
   if (assignmentError) return errorResponse("assignment_lookup_failed", 500);
   if (!assignment) return errorResponse("cancer_not_assigned", 403);
 
-  let document;
+  let document: FAQDocument;
   try {
     document = await fetchFAQDocument(cancerSlug);
   } catch {
