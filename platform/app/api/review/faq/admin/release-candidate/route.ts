@@ -5,7 +5,8 @@ import {
   FAQ_CANCER_SLUGS,
   buildFAQSourceSnapshot,
   fingerprintFAQItem,
-  getFAQItemVersion
+  getFAQItemVersion,
+  stableJsonStringify
 } from "@/lib/faq-review";
 import { loadFAQReviewAdminSnapshot } from "@/lib/faq-review-admin-data";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -180,7 +181,7 @@ export async function POST(request: Request) {
   };
 
   const manifestSha256 = createHash("sha256")
-    .update(JSON.stringify(manifest), "utf8")
+    .update(stableJsonStringify(manifest), "utf8")
     .digest("hex");
 
   let admin;
