@@ -6,7 +6,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:review": "tsx --test tests/faq-review.test.ts"
+    "test:review": "tsx --test tests/faq-review.test.ts tests/faq-review-readiness.test.ts",
+    "audit:faq-review": "tsx scripts/audit-faq-review-readiness.ts"
   },
   "dependencies": {
     "@supabase/ssr": "latest",
