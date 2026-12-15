@@ -2,10 +2,8 @@ import "server-only";
 
 import {
   FAQ_CANCER_SLUGS,
-  buildFAQSourceSnapshot,
   fetchFAQDocument,
   fetchFAQReviewRegistry,
-  fingerprintFAQItem,
   type FAQCancerSlug,
   type FAQDocument
 } from "@/lib/faq-review";
