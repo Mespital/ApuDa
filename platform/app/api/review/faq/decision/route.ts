@@ -5,7 +5,8 @@ import {
   fetchFAQDocument,
   type FAQDocument,
   fingerprintFAQItem,
-  isFAQCancerSlug
+  isFAQCancerSlug,
+  isReviewableFAQItem
 } from "@/lib/faq-review";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -99,6 +100,7 @@ export async function POST(request: Request) {
 
   const item = document.items.find((candidate) => candidate.review?.id === faqItemId);
   if (!item) return errorResponse("faq_item_not_found", 404);
+  if (!isReviewableFAQItem(cancerSlug, item)) return errorResponse("faq_item_invalid", 422);
 
   const version = item.review?.version?.trim() || "legacy-unversioned";
   if (version !== itemVersion) return errorResponse("faq_item_version_changed", 409);
