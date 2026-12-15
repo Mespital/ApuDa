@@ -44,6 +44,12 @@ export type FAQDocument = {
   sources?: Record<string, FAQSource>;
 };
 
+export type FAQReviewRegistryDocument = {
+  humanApproval?: string;
+  cancers?: Array<{ slug?: string; specialist?: string; faqApproval?: string }> |
+    Record<string, { slug?: string; specialist?: string; faqApproval?: string }>;
+};
+
 export type FAQSourceSnapshot = {
   ref: string;
   title: string | null;
@@ -195,4 +201,55 @@ export function getFAQItemVersion(item: FAQReviewItem): string {
   return typeof item.review?.version === "string" && item.review.version.trim()
     ? item.review.version.trim()
     : "legacy-unversioned";
+}
+
+
+export async function fetchFAQReviewRegistry(): Promise<FAQReviewRegistryDocument> {
+  const configuredBase = process.env.APUDA_PUBLIC_CONTENT_BASE_URL || "https://apuda.app";
+  let base: URL;
+  try {
+    base = new URL(configuredBase);
+  } catch {
+    throw new Error("faq_content_base_invalid");
+  }
+
+  if (
+    base.protocol !== "https:" &&
+    !(process.env.NODE_ENV !== "production" && base.protocol === "http:")
+  ) {
+    throw new Error("faq_content_base_must_use_https");
+  }
+
+  const url = new URL("/library/review/registry.json", base);
+  const response = await fetch(url, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+    headers: { Accept: "application/json", "Cache-Control": "no-cache", Pragma: "no-cache" }
+  });
+
+  if (!response.ok) {
+    throw new Error("faq_review_registry_unavailable");
+  }
+
+  const registry = (await response.json()) as unknown;
+  if (
+    !registry ||
+    typeof registry !== "object" ||
+    Array.isArray(registry) ||
+    !("cancers" in registry) ||
+    !("humanApproval" in registry)
+  ) {
+    throw new Error("faq_review_registry_invalid");
+  }
+
+  const typed = registry as FAQReviewRegistryDocument;
+  if (
+    typeof typed.humanApproval !== "string" ||
+    !typed.cancers ||
+    (!Array.isArray(typed.cancers) && typeof typed.cancers !== "object")
+  ) {
+    throw new Error("faq_review_registry_invalid");
+  }
+
+  return typed;
 }
