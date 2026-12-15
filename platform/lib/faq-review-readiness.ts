@@ -125,7 +125,6 @@ function latestEventMap(events: FAQReviewEventRecord[]) {
 function getItemStatus(args: {
   slug: FAQCancerSlug;
   item: FAQReviewItem;
-  document: FAQDocument;
   sourcesValid: boolean;
   activeAssignments: FAQReviewAssignmentRecord[];
   primaryAssignmentCount: number;
