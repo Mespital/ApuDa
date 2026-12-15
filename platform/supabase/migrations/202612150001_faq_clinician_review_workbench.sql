@@ -42,6 +42,10 @@ create unique index if not exists faq_clinician_one_active_primary_per_cancer
   on public.faq_clinician_assignments(cancer_slug)
   where active and assignment_role = 'primary';
 
+create unique index if not exists faq_clinician_one_active_assignment_per_reviewer
+  on public.faq_clinician_assignments(cancer_slug, reviewer_user_id)
+  where active;
+
 create index if not exists faq_clinician_assignments_reviewer_active_idx
   on public.faq_clinician_assignments(reviewer_user_id, cancer_slug)
   where active;
