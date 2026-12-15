@@ -22,7 +22,7 @@ create table if not exists public.faq_clinician_assignments (
   cancer_slug text not null check (cancer_slug in (
     'all', 'aml', 'biliary', 'bladder', 'brain', 'breast', 'cervical',
     'cml', 'colorectal', 'cup', 'endometrial', 'esophageal', 'hodgkin',
-    'kidney', 'laryngeal', 'liver', 'lymphoma', 'melanoma', 'myeloma',
+    'kidney', 'laryngeal', 'liver', 'lung', 'lymphoma', 'melanoma', 'myeloma',
     'nasopharyngeal', 'oral', 'ovarian', 'pancreas', 'pcnsl', 'prostate',
     'sarcoma', 'stomach', 'testicular', 'thyroid'
   )),
@@ -55,7 +55,7 @@ create table if not exists public.faq_review_events (
   cancer_slug text not null check (cancer_slug in (
     'all', 'aml', 'biliary', 'bladder', 'brain', 'breast', 'cervical',
     'cml', 'colorectal', 'cup', 'endometrial', 'esophageal', 'hodgkin',
-    'kidney', 'laryngeal', 'liver', 'lymphoma', 'melanoma', 'myeloma',
+    'kidney', 'laryngeal', 'liver', 'lung', 'lymphoma', 'melanoma', 'myeloma',
     'nasopharyngeal', 'oral', 'ovarian', 'pancreas', 'pcnsl', 'prostate',
     'sarcoma', 'stomach', 'testicular', 'thyroid'
   )),
