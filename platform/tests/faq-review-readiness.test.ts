@@ -7,7 +7,13 @@ import {
   type FAQDocument,
   type FAQReviewItem
 } from "../lib/faq-review";
-import { buildReadinessReport } from "../scripts/audit-faq-review-readiness";
+import {
+  buildFAQReviewReadiness,
+  type FAQReviewAdminRecord,
+  type FAQReviewAssignmentRecord,
+  type FAQReviewEventRecord,
+  type FAQReviewRegistry
+} from "../lib/faq-review-readiness";
 
 function fixture(sourceUrl = "https://www.cancer.gov/example") {
   const item: FAQReviewItem = {
@@ -38,7 +44,7 @@ function fixture(sourceUrl = "https://www.cancer.gov/example") {
       }
     }
   };
-  const registry = {
+  const registry: FAQReviewRegistry = {
     humanApproval: "approved",
     cancers: [
       {
@@ -48,25 +54,26 @@ function fixture(sourceUrl = "https://www.cancer.gov/example") {
       }
     ]
   };
-  const reviewers = [
+  const reviewers: FAQReviewAdminRecord[] = [
     {
       user_id: "reviewer-primary",
       is_active: true,
       credential_verified_at: "2026-11-01T00:00:00Z"
     }
   ];
-  const assignments = [
+  const assignments: FAQReviewAssignmentRecord[] = [
     {
       cancer_slug: "breast",
       reviewer_user_id: "reviewer-primary",
-      assignment_role: "primary" as "primary" | "secondary",
+      assignment_role: "primary",
       active: true
     }
   ];
   const sources = buildFAQSourceSnapshot(document, item).sources;
   const hash = fingerprintFAQItem("breast", item, sources);
-  const events = [
+  const events: FAQReviewEventRecord[] = [
     {
+      id: "event-primary-1",
       cancer_slug: "breast",
       faq_item_id: "faq.breast.001",
       content_sha256: hash,
@@ -79,7 +86,7 @@ function fixture(sourceUrl = "https://www.cancer.gov/example") {
 }
 
 function report(data: ReturnType<typeof fixture>) {
-  return buildReadinessReport({
+  return buildFAQReviewReadiness({
     slugs: ["breast"],
     documents: { breast: data.document },
     registry: data.registry,
@@ -103,7 +110,8 @@ testRunner("stale content fingerprint blocks clinical review readiness", () => {
   data.events[0].content_sha256 = "0".repeat(64);
   const result = report(data);
   assert.equal(result.cancers[0].reviewReady, false);
-  assert.equal(result.blockedByReason.review_event_stale, 1);
+  assert.equal(result.cancers[0].statuses.stale, 1);
+  assert.equal(result.blockedByReason.stale, 1);
 });
 
 testRunner("every active assigned reviewer must approve the current content", () => {
@@ -121,7 +129,8 @@ testRunner("every active assigned reviewer must approve the current content", ()
   });
   const result = report(data);
   assert.equal(result.cancers[0].reviewReady, false);
-  assert.equal(result.blockedByReason.review_event_missing, 1);
+  assert.equal(result.cancers[0].statuses.pending, 1);
+  assert.equal(result.blockedByReason.pending, 1);
 });
 
 testRunner("NCCN link-only sources may be clinically reviewed but cannot enter retrieval", () => {
@@ -148,4 +157,54 @@ testRunner("missing document-level clinical approval blocks retrieval but not re
   assert.equal(result.cancers[0].reviewReady, true);
   assert.equal(result.cancers[0].patientRetrievalReady, false);
   assert.equal(result.blockedByReason.document_clinical_approval_pending, 2);
+});
+
+testRunner("missing primary reviewer assignment marks the item unassigned", () => {
+  const data = fixture();
+  data.assignments = [];
+  const result = report(data);
+  assert.equal(result.cancers[0].statuses.unassigned, 1);
+  assert.equal(result.cancers[0].reviewReady, false);
+});
+
+testRunner("unverified reviewer credentials block review readiness", () => {
+  const data = fixture();
+  data.reviewers[0].credential_verified_at = null;
+  const result = report(data);
+  assert.equal(result.cancers[0].statuses.unassigned, 1);
+  assert.equal(result.blockedByReason.reviewer_unverified, 1);
+});
+
+testRunner("invalid source metadata blocks review readiness", () => {
+  const data = fixture("http://www.cancer.gov/example");
+  const result = report(data);
+  assert.equal(result.cancers[0].statuses.source_issue, 1);
+  assert.equal(result.cancers[0].reviewReady, false);
+});
+
+testRunner("latest non-approval decision overrides an older approval", () => {
+  const data = fixture();
+  data.events.push({
+    id: "event-primary-2",
+    cancer_slug: "breast",
+    faq_item_id: "faq.breast.001",
+    content_sha256: data.events[0].content_sha256,
+    decision: "changes_requested",
+    reviewer_user_id: "reviewer-primary",
+    created_at: "2026-12-02T00:00:00Z"
+  });
+  const result = report(data);
+  assert.equal(result.cancers[0].statuses.changes_requested, 1);
+  assert.equal(result.cancers[0].reviewReady, false);
+});
+
+testRunner("missing cancer registry approval blocks retrieval independently", () => {
+  const data = fixture();
+  data.registry.cancers = [
+    { slug: "breast", specialist: "유방외과 전문의", faqApproval: "pending" }
+  ];
+  const result = report(data);
+  assert.equal(result.cancers[0].reviewReady, true);
+  assert.equal(result.cancers[0].patientRetrievalReady, false);
+  assert.equal(result.blockedByReason.cancer_faq_approval_pending, 2);
 });
