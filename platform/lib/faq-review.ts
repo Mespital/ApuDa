@@ -57,6 +57,24 @@ export function isFAQCancerSlug(value: string): value is FAQCancerSlug {
   return (FAQ_CANCER_SLUGS as readonly string[]).includes(value);
 }
 
+export function isReviewableFAQItem(
+  slug: FAQCancerSlug,
+  item: FAQReviewItem
+): boolean {
+  const expectedId = "faq." + slug + "." + String(item.n).padStart(3, "0");
+  return Boolean(
+    Number.isInteger(item.n) &&
+    item.n >= 1 &&
+    item.n <= 100 &&
+    typeof item.q === "string" &&
+    item.q.trim() &&
+    typeof item.a === "string" &&
+    item.a.trim() &&
+    item.review &&
+    item.review.id === expectedId
+  );
+}
+
 export async function fetchFAQDocument(slug: FAQCancerSlug): Promise<FAQDocument> {
   const configuredBase = process.env.APUDA_PUBLIC_CONTENT_BASE_URL || "https://apuda.app";
   let base: URL;
