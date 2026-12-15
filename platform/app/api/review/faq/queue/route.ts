@@ -78,7 +78,7 @@ export async function GET(request: Request) {
   const { data: events, error: eventError } = await supabase
     .from("faq_review_events")
     .select(
-      "id,cancer_slug,faq_item_id,item_number,item_version,content_sha256,decision,reviewer_note,reviewer_user_id,created_at"
+      "cancer_slug,faq_item_id,item_number,item_version,content_sha256,decision,reviewer_note,created_at"
     )
     .eq("cancer_slug", cancerSlug)
     .order("created_at", { ascending: false })
@@ -122,8 +122,7 @@ export async function GET(request: Request) {
         ? {
             decision: latest.decision,
             note: latest.reviewer_note,
-            reviewedAt: latest.created_at,
-            reviewerId: latest.reviewer_user_id
+            reviewedAt: latest.created_at
           }
         : null
     };
@@ -142,11 +141,6 @@ export async function GET(request: Request) {
 
   return NextResponse.json(
     {
-      reviewer: {
-        displayName: reviewer.display_name,
-        specialty: reviewer.specialty,
-        credentialLabel: reviewer.credential_label
-      },
       cancer: {
         slug: document.slug,
         name: document.name || document.slug,
