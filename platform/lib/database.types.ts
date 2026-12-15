@@ -14,6 +14,126 @@ export type Database = {
   }
   public: {
     Tables: {
+      faq_clinician_reviewers: {
+        Row: {
+          user_id: string
+          display_name: string
+          specialty: string
+          credential_label: string
+          credential_verified_at: string | null
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          user_id: string
+          display_name: string
+          specialty: string
+          credential_label: string
+          credential_verified_at?: string | null
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          user_id?: string
+          display_name?: string
+          specialty?: string
+          credential_label?: string
+          credential_verified_at?: string | null
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      faq_clinician_assignments: {
+        Row: {
+          id: string
+          cancer_slug: string
+          reviewer_user_id: string
+          assignment_role: "primary" | "secondary"
+          active: boolean
+          assigned_by: string | null
+          assigned_at: string
+          ended_at: string | null
+        }
+        Insert: {
+          id?: string
+          cancer_slug: string
+          reviewer_user_id: string
+          assignment_role?: "primary" | "secondary"
+          active?: boolean
+          assigned_by?: string | null
+          assigned_at?: string
+          ended_at?: string | null
+        }
+        Update: {
+          id?: string
+          cancer_slug?: string
+          reviewer_user_id?: string
+          assignment_role?: "primary" | "secondary"
+          active?: boolean
+          assigned_by?: string | null
+          assigned_at?: string
+          ended_at?: string | null
+        }
+        Relationships: []
+      }
+      faq_review_events: {
+        Row: {
+          id: string
+          cancer_slug: string
+          faq_item_id: string
+          item_number: number
+          item_version: string
+          content_sha256: string
+          source_snapshot: Json
+          decision: "approved" | "changes_requested" | "rejected" | "deferred"
+          clinical_accuracy_confirmed: boolean
+          source_refs_verified: boolean
+          safety_review_confirmed: boolean
+          korea_context_confirmed: boolean
+          reviewer_note: string
+          reviewer_user_id: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          cancer_slug: string
+          faq_item_id: string
+          item_number: number
+          item_version: string
+          content_sha256: string
+          source_snapshot?: Json
+          decision: "approved" | "changes_requested" | "rejected" | "deferred"
+          clinical_accuracy_confirmed?: boolean
+          source_refs_verified?: boolean
+          safety_review_confirmed?: boolean
+          korea_context_confirmed?: boolean
+          reviewer_note?: string
+          reviewer_user_id: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          cancer_slug?: string
+          faq_item_id?: string
+          item_number?: number
+          item_version?: string
+          content_sha256?: string
+          source_snapshot?: Json
+          decision?: "approved" | "changes_requested" | "rejected" | "deferred"
+          clinical_accuracy_confirmed?: boolean
+          source_refs_verified?: boolean
+          safety_review_confirmed?: boolean
+          korea_context_confirmed?: boolean
+          reviewer_note?: string
+          reviewer_user_id?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       appointments: {
         Row: {
           appointment_type: string
