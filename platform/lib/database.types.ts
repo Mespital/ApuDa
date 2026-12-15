@@ -134,6 +134,66 @@ export type Database = {
         }
         Relationships: []
       }
+      faq_review_admins: {
+        Row: {
+          user_id: string
+          display_name: string
+          is_active: boolean
+          created_by: string | null
+          created_at: string
+        }
+        Insert: {
+          user_id: string
+          display_name: string
+          is_active?: boolean
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          user_id?: string
+          display_name?: string
+          is_active?: boolean
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      faq_review_release_candidates: {
+        Row: {
+          id: string
+          candidate_code: string
+          status: "prepared"
+          cancer_count: number
+          item_count: number
+          manifest_sha256: string
+          manifest: Json
+          created_by: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          candidate_code: string
+          status?: "prepared"
+          cancer_count: number
+          item_count: number
+          manifest_sha256: string
+          manifest: Json
+          created_by: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          candidate_code?: string
+          status?: "prepared"
+          cancer_count?: number
+          item_count?: number
+          manifest_sha256?: string
+          manifest?: Json
+          created_by?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       appointments: {
         Row: {
           appointment_type: string
