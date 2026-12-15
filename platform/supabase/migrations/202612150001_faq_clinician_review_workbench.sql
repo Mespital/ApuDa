@@ -144,25 +144,6 @@ create policy "assigned_reviewers_read_cancer_events"
     )
   );
 
-drop policy if exists "assigned_reviewers_append_decisions"
-  on public.faq_review_events;
-create policy "assigned_reviewers_append_decisions"
-  on public.faq_review_events
-  for insert to authenticated
-  with check (
-    reviewer_user_id = (select auth.uid())
-    and exists (
-      select 1
-      from public.faq_clinician_reviewers r
-      join public.faq_clinician_assignments a
-        on a.reviewer_user_id = r.user_id
-      where r.user_id = (select auth.uid())
-        and r.is_active
-        and a.active
-        and a.cancer_slug = faq_review_events.cancer_slug
-    )
-  );
-
 -- Reviewer identities and assignments are provisioned only by an authorized
 -- service-role/admin workflow. Authenticated reviewers can read, not self-assign.
 revoke all privileges on table public.faq_clinician_reviewers from public, anon, authenticated;
@@ -171,7 +152,10 @@ revoke all privileges on table public.faq_review_events from public, anon, authe
 
 grant select on table public.faq_clinician_reviewers to authenticated;
 grant select on table public.faq_clinician_assignments to authenticated;
-grant select, insert on table public.faq_review_events to authenticated;
+grant select on table public.faq_review_events to authenticated;
+-- Only the server-side decision route may append after validating the live session,
+-- active reviewer assignment and exact source-content fingerprint.
+grant insert on table public.faq_review_events to service_role;
 
 create or replace function public.prevent_faq_review_event_mutation()
 returns trigger
