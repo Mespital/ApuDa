@@ -119,8 +119,29 @@ A separate release/export workflow must be designed and reviewed before any deci
 
 Until that release workflow is implemented and independently verified, the AI knowledge service must continue to return no approved patient-facing content for the current corpus.
 
-## 7. Current environment limitations
+## 7. Read-only release-readiness audit
 
-The Supabase project was previously observed as INACTIVE. This migration has not been applied, no reviewer account has been provisioned, and no live session, RLS policy, source fetch or decision write has been tested. The code in this branch is not a production-enabled review system until those checks pass in a separate test environment.
+A separate CLI audit reads the local FAQ JSON and review registry plus JSON exports of the three Supabase tables. It does not connect to Supabase, change FAQ content, or publish approvals.
+
+~~~bash
+npm run audit:faq-review -- \
+  --events-file ./exports/faq_review_events.json \
+  --reviewers-file ./exports/faq_clinician_reviewers.json \
+  --assignments-file ./exports/faq_clinician_assignments.json \
+  --out ./artifacts/faq-review-readiness.json
+~~~
+
+The report deliberately separates two states:
+
+- **Review ready:** every current FAQ item has a current-hash approval from every active, credential-verified reviewer assigned to that cancer; source metadata is valid.
+- **Patient retrieval ready:** review ready plus document-level and item-level clinical approval, editorial approval, global human approval, cancer-level FAQ approval, assigned specialist, and no NCCN link-only source.
+
+An NCCN-linked item may be clinically reviewed, but it cannot be marked patient-retrieval-ready under the current AI service policy. A global registry approval remains a separate release gate.
+
+The output is a local audit report under `platform/artifacts/` (ignored by Git). Without exported review events, reviewers or assignments, the report correctly shows no completed reviews. The audit is read-only and is not a release or deployment command.
+
+## 8. Current environment limitations
+
+The Supabase project was previously observed as INACTIVE. This migration has not been applied, no reviewer account has been provisioned, and no live session, RLS policy, source fetch or decision write has been tested. The read-only audit CLI is designed to consume administrator-exported JSON; it has not been run against a live review ledger. The code in this branch is not a production-enabled review system until those checks pass in a separate test environment.
 
 The workbench must not be used for patient-specific clinical decisions. It is a content quality and approval workflow only.
