@@ -293,6 +293,7 @@ export default function FAQReviewWorkbench({
             <option value="rejected">반려</option>
             <option value="deferred">보류</option>
             <option value="stale">내용 변경 · 재검토</option>
+            <option value="invalid">문항 식별 오류</option>
           </select>
         </label>
         <form
@@ -327,6 +328,7 @@ export default function FAQReviewWorkbench({
           <div><strong>{queue.counts.approved || 0}</strong><span>검토 승인</span></div>
           <div><strong>{queue.counts.changes_requested || 0}</strong><span>수정 요청</span></div>
           <div><strong>{queue.counts.stale || 0}</strong><span>재검토 필요</span></div>
+          <div><strong>{queue.counts.invalid || 0}</strong><span>문항 오류</span></div>
         </section>
       )}
 
