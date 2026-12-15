@@ -5,6 +5,7 @@ import {
   fetchFAQDocument,
   type FAQDocument,
   fingerprintFAQItem,
+  getFAQItemVersion,
   isFAQCancerSlug,
   isReviewableFAQItem
 } from "@/lib/faq-review";
@@ -102,7 +103,7 @@ export async function POST(request: Request) {
   if (!item) return errorResponse("faq_item_not_found", 404);
   if (!isReviewableFAQItem(cancerSlug, item)) return errorResponse("faq_item_invalid", 422);
 
-  const version = item.review?.version?.trim() || "legacy-unversioned";
+  const version = getFAQItemVersion(item);
   if (version !== itemVersion) return errorResponse("faq_item_version_changed", 409);
 
   const { sources, allValid } = buildFAQSourceSnapshot(document, item);
