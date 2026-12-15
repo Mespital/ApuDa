@@ -209,7 +209,7 @@ export function stableJsonStringify(value: unknown): string {
     if (input && typeof input === "object") {
       const entries = Object.entries(input as Record<string, unknown>)
         .filter(([, entry]) => entry !== undefined)
-        .sort(([left], [right]) => left.localeCompare(right));
+        .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
       return Object.fromEntries(entries.map(([key, entry]) => [key, normalize(entry)]));
     }
     return input;
