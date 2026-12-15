@@ -203,6 +203,21 @@ export function getFAQItemVersion(item: FAQReviewItem): string {
     : "legacy-unversioned";
 }
 
+export function stableJsonStringify(value: unknown): string {
+  const normalize = (input: unknown): unknown => {
+    if (Array.isArray(input)) return input.map(normalize);
+    if (input && typeof input === "object") {
+      const entries = Object.entries(input as Record<string, unknown>)
+        .filter(([, entry]) => entry !== undefined)
+        .sort(([left], [right]) => left.localeCompare(right));
+      return Object.fromEntries(entries.map(([key, entry]) => [key, normalize(entry)]));
+    }
+    return input;
+  };
+
+  return JSON.stringify(normalize(value)) ?? "null";
+}
+
 
 export async function fetchFAQReviewRegistry(): Promise<FAQReviewRegistryDocument> {
   const configuredBase = process.env.APUDA_PUBLIC_CONTENT_BASE_URL || "https://apuda.app";
