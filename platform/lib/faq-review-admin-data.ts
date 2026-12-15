@@ -83,7 +83,15 @@ export async function loadFAQReviewAdminSnapshot() {
     const page = (data || []) as FAQReviewEventRecord[];
     events.push(...page);
     if (page.length < pageSize) break;
-    if (events.length >= maxEvents) throw new Error("review_event_ledger_limit_exceeded");
+    if (events.length >= maxEvents) {
+      const { data: overflow, error: overflowError } = await admin
+        .from("faq_review_events")
+        .select("id")
+        .range(maxEvents, maxEvents);
+      if (overflowError) throw new Error("review_event_ledger_unavailable");
+      if (overflow?.length) throw new Error("review_event_ledger_limit_exceeded");
+      break;
+    }
   }
 
   const report = buildFAQReviewReadiness({
