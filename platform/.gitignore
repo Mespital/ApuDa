@@ -9,3 +9,6 @@ out
 
 # Keep examples only
 !.env.example
+
+# Local audit reports
+artifacts/
