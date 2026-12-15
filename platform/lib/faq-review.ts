@@ -112,6 +112,13 @@ export async function fetchFAQDocument(slug: FAQCancerSlug): Promise<FAQDocument
     throw new Error("faq_content_invalid");
   }
 
+  const itemIds = document.items
+    .map((item) => (typeof item.review?.id === "string" ? item.review.id : ""))
+    .filter(Boolean);
+  if (new Set(itemIds).size !== itemIds.length) {
+    throw new Error("faq_content_duplicate_item_id");
+  }
+
   return document;
 }
 
