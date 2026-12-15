@@ -209,8 +209,8 @@ export default function FAQReviewAdminDashboard() {
               </p>
             </div>
             <div className={styles.gateActions}>
-              <span className={report.globalReleaseReady ? styles.ready : styles.blocked}>
-                {report.globalReleaseReady ? "RELEASE READY" : "NO-GO"}
+              <span className={releaseReady ? styles.ready : styles.blocked}>
+                {releaseReady ? "CANDIDATE READY" : "NO-GO"}
               </span>
               <button
                 type="button"
