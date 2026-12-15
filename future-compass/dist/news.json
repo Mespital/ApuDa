@@ -1,8 +1,80 @@
 {
-  "checked_at": "2026-12-14T06:13:12.766275+00:00",
-  "last_success_at": "2026-12-14T06:13:12.766275+00:00",
+  "checked_at": "2026-12-15T04:44:09.855377+00:00",
+  "last_success_at": "2026-12-15T04:44:09.855377+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+      "url": "https://openai.com/index/norad-tracks-santa-2026",
+      "source": "OpenAI",
+      "published_at": "2026-12-14T20:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Meet Skydive",
+      "url": "https://openai.com/index/meet-skydive",
+      "source": "OpenAI",
+      "published_at": "2026-12-14T18:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Is insurance the answer?",
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "source": "OpenAI",
+      "published_at": "2026-12-14T18:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Meet the new Gemini agent, built to stay steps ahead",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "source": "Google",
+      "published_at": "2026-12-14T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "The biggest upgrade to Gemini Live yet",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+      "source": "Google",
+      "published_at": "2026-12-14T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Preserving human understanding in the age of superintelligence",
+      "url": "https://openai.com/index/preserving-human-understanding",
+      "source": "OpenAI",
+      "published_at": "2026-12-14T12:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "How teams across MIXI build software with Codex",
+      "url": "https://openai.com/business/customer-stories/mixi-codex",
+      "source": "OpenAI",
+      "published_at": "2026-12-14T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "source": "OpenAI",
+      "published_at": "2026-12-14T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+      "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+      "source": "OpenAI",
+      "published_at": "2026-12-14T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Introducing GPT‑6.3 Astra",
       "url": "https://openai.com/index/introducing-gpt-6-3-astra",
@@ -170,90 +242,14 @@
       "published_at": "2026-12-09T22:30:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
-      "source": "OpenAI",
-      "published_at": "2026-12-09T18:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Partnering with scientists and clinicians to advance cancer research",
-      "url": "https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/",
-      "source": "Google",
-      "published_at": "2026-12-09T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "We’re co-designing an AI research assistant for policymakers.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
-      "source": "Google",
-      "published_at": "2026-12-09T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Google DeepMind and Cancer Research UK are launching a new fellowship for data science.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/",
-      "source": "Google",
-      "published_at": "2026-12-09T17:00:00+00:00",
-      "category": "과학·환경",
-      "domain": "energy"
-    },
-    {
-      "title": "7 ways to take the stress out of wedding planning with Gemini",
-      "url": "https://blog.google/products-and-platforms/products/gemini/wedding-planning-gemini/",
-      "source": "Google",
-      "published_at": "2026-12-09T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
-      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
-      "source": "OpenAI",
-      "published_at": "2026-12-09T16:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Bringing the Gemini agent to businesses everywhere",
-      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
-      "source": "Google",
-      "published_at": "2026-12-09T14:30:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Bringing a Google quantum computer to MIT’s campus",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
-      "source": "Google",
-      "published_at": "2026-12-09T11:30:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "How much water and electricity does AI use?",
-      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
-      "source": "OpenAI",
-      "published_at": "2026-12-09T09:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-14T06:13:12.766275+00:00",
+    "checked_at": "2026-12-15T04:44:09.855377+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
-      {
-        "date": "2026-12-14",
-        "title": "기말고사(1학년)"
-      },
       {
         "date": "2026-12-15",
         "title": "기말고사(1학년)"
@@ -564,7 +560,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-14T06:13:12.766275+00:00",
+    "last_success_at": "2026-12-15T04:44:09.855377+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }

@@ -7,7 +7,7 @@
     "code": "7010087",
     "homepage": "https://seocho.sen.hs.kr/"
   },
-  "checked_at": "2026-12-14T06:13:14.776199+00:00",
+  "checked_at": "2026-12-15T04:44:11.676894+00:00",
   "keyed": true,
   "school_year": 2026,
   "grade": 1,
@@ -15,10 +15,6 @@
   "semester": 2,
   "phase": "school",
   "schedule": [
-    {
-      "date": "2026-12-14",
-      "title": "기말고사(1학년)"
-    },
     {
       "date": "2026-12-15",
       "title": "기말고사(1학년)"
@@ -204,6 +200,11 @@
     },
     {
       "date": "2027-02-04",
+      "title": "겨울방학",
+      "off": true
+    },
+    {
+      "date": "2027-02-05",
       "title": "겨울방학",
       "off": true
     }
@@ -1122,5 +1123,5 @@
     "NEIS": "true",
     "DATA": "false"
   },
-  "last_success_at": "2026-12-14T06:13:14.776199+00:00"
+  "last_success_at": "2026-12-15T04:44:11.676894+00:00"
 }
