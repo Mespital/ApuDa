@@ -95,9 +95,9 @@ Review events cannot be updated or deleted. A correction is recorded as a new ev
 - RLS is enabled and forced on all three review tables.
 - Reviewers can read only their own active reviewer record and assignments.
 - Reviewers can read events only for cancers assigned to them.
-- Reviewers can append decisions only for an active assignment.
+- Reviewers cannot insert review events directly through the authenticated Supabase role. Only the server-side decision route can append events after validating the session, active reviewer, assignment and content fingerprint.
 - Authenticated users cannot create or edit reviewer records or assignments.
-- The application uses the user's Supabase session. It does not use or expose the Supabase service-role key.
+- The application authenticates the reviewer with the user's Supabase session. The decision route uses the server-only `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`) for the privileged insert, after rechecking reviewer and assignment status. The key is never sent to the browser; authenticated users have SELECT-only access to the review-event table.
 - The workbench does not access patient profiles, patient health records, appointments or patient consents.
 - The workbench does not edit public FAQ JSON, registry files or the AI service's read-only source mounts.
 - API responses use `Cache-Control: no-store`.
