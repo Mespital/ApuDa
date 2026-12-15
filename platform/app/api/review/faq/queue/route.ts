@@ -5,6 +5,7 @@ import {
   fetchFAQDocument,
   fingerprintFAQItem,
   isFAQCancerSlug,
+  isReviewableFAQItem,
   type FAQDocument,
   type FAQReviewItem
 } from "@/lib/faq-review";
@@ -90,12 +91,13 @@ export async function GET(request: Request) {
   }
 
   const mapped = document.items.map((item: FAQReviewItem) => {
+    const itemIsValid = isReviewableFAQItem(cancerSlug, item);
     const itemId = item.review?.id || "";
     const version = item.review?.version?.trim() || "legacy-unversioned";
     const { sources, allValid } = buildFAQSourceSnapshot(document, item);
     const contentSha256 = fingerprintFAQItem(cancerSlug, item, sources);
-    const latest = itemId ? latestByItem.get(itemId) : undefined;
-    const status = !itemId
+    const latest = itemIsValid && itemId ? latestByItem.get(itemId) : undefined;
+    const status = !itemIsValid
       ? "invalid"
       : !latest
         ? "pending"
