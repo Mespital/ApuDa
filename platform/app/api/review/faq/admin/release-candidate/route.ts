@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   if (!administrator?.is_active) return errorResponse("admin_access_required", 403);
 
   const incoming = await request.json().catch(() => null);
-  if (incoming !== null && (typeof incoming !== "object" || Array.isArray(incoming))) {
+  if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) {
     return errorResponse("invalid_request", 400);
   }
 
@@ -64,9 +64,20 @@ export async function POST(request: Request) {
     return errorResponse(key, 503);
   }
 
-  if (!snapshot.report.globalReleaseReady) {
+  const expectedCancerCount = FAQ_CANCER_SLUGS.length;
+  const expectedItemCount = expectedCancerCount * 100;
+  const corpusScopeComplete =
+    snapshot.report.totalCancerTypes === expectedCancerCount &&
+    snapshot.report.totalItems === expectedItemCount &&
+    snapshot.report.cancers.every((cancer) => cancer.totalItems === 100);
+
+  if (!snapshot.report.globalReleaseReady || !corpusScopeComplete) {
     return errorResponse("release_gate_blocked", 409, {
       globalReleaseReady: false,
+      corpusScopeComplete,
+      expectedCancerCount,
+      expectedItemCount,
+      totalCancerTypes: snapshot.report.totalCancerTypes,
       totalItems: snapshot.report.totalItems,
       patientRetrievalReadyItems: snapshot.report.patientRetrievalReadyItems,
       blockedByReason: snapshot.report.blockedByReason
@@ -92,13 +103,15 @@ export async function POST(request: Request) {
     }
   }
 
-  const cancerManifests = FAQ_CANCER_SLUGS.map((slug) => {
+  let cancerManifests;
+  try {
+    cancerManifests = FAQ_CANCER_SLUGS.map((slug) => {
     const document = snapshot.documents[slug];
     if (!document) throw new Error("release_source_document_missing");
 
-    const activeAssignments = snapshot.assignments.filter(
-      (assignment) => assignment.cancer_slug === slug && assignment.active
-    );
+    const activeAssignments = snapshot.assignments
+      .filter((assignment) => assignment.cancer_slug === slug && assignment.active)
+      .sort((a, b) => a.reviewer_user_id.localeCompare(b.reviewer_user_id));
 
     const items = document.items.map((item) => {
       const { sources, allValid } = buildFAQSourceSnapshot(document, item);
@@ -113,6 +126,7 @@ export async function POST(request: Request) {
         const event = latestByReviewerItem.get(key);
         if (
           !event ||
+          !event.id ||
           event.decision !== "approved" ||
           event.content_sha256 !== contentSha256
         ) {
@@ -140,7 +154,11 @@ export async function POST(request: Request) {
       editorial_approval: document.editorialApproval?.status || "missing",
       items
     };
-  });
+    });
+  } catch (error) {
+    const key = error instanceof Error ? error.message : "release_manifest_invalid";
+    return errorResponse(key, 409);
+  }
 
   const manifest = {
     schema_version: 1,
