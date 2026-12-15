@@ -64,7 +64,7 @@ const REVIEW_STATUSES = [
 
 type ReviewStatus = (typeof REVIEW_STATUSES)[number];
 
-function increment(target: Record<string, number>, key: string, amount = 1) {
+function increment<Key extends string>(target: Record<Key, number>, key: Key, amount = 1) {
   target[key] = (target[key] || 0) + amount;
 }
 
@@ -127,7 +127,6 @@ function getItemStatus(args: {
   item: FAQReviewItem;
   document: FAQDocument;
   sourcesValid: boolean;
-  linkOnly: boolean;
   activeAssignments: FAQReviewAssignmentRecord[];
   primaryAssignmentCount: number;
   verifiedReviewerIds: Set<string>;
@@ -289,7 +288,6 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
             item: item as FAQReviewItem,
             document,
             sourcesValid: allValid,
-            linkOnly: hasLinkOnlySource,
             activeAssignments,
             primaryAssignmentCount: primaryAssignments.length,
             verifiedReviewerIds,
