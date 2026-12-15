@@ -1,0 +1,56 @@
+.adminPage{max-width:1600px;margin:0 auto;padding:30px 22px 80px;color:#18334d}
+.adminInner{display:grid;gap:22px}
+.adminHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.adminHeader h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;line-height:1.2;margin:0 0 10px}
+.adminHeader p{color:#63788d;margin:0;line-height:1.65}
+.adminEyebrow,.panelEyebrow{font-size:11px;letter-spacing:.14em;font-weight:800;color:#55738f;margin:0 0 8px}
+.headerActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.headerActions a,.headerActions button,.gateActions button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border-radius:10px;border:1px solid #cbd9e6;background:#fff;color:#1c4569;font:inherit;font-size:13px;font-weight:750;text-decoration:none;cursor:pointer}
+.headerActions button:disabled,.gateActions button:disabled{opacity:.45;cursor:not-allowed}
+.error,.notice,.loading{padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #dce6ef}
+.error{color:#a12d35;border-color:#efc7cb}.notice{color:#176347;border-color:#b9dfd0}.loading{color:#60758a}
+.summaryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.summaryCard{background:#fff;border:1px solid #dce6ef;border-radius:15px;padding:17px;display:grid;gap:7px;min-height:120px}
+.summaryCard span{font-size:13px;color:#62778c;font-weight:700}
+.summaryCard strong{font-size:30px;letter-spacing:-.04em;color:#163d5e}
+.summaryCard small{font-size:12px;color:#8292a1}
+.gatePanel{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 22px;background:#fff;border:1px solid #dce6ef;border-radius:16px}
+.gatePanel h2{margin:0 0 7px;font-size:21px}.gatePanel p{margin:0;color:#667b8e;font-size:13px;line-height:1.6}
+.gateActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ready,.blocked{font-size:12px;letter-spacing:.08em;font-weight:900;border-radius:999px;padding:8px 11px}
+.ready{color:#176347;background:#e7f5ee}.blocked{color:#a13b42;background:#fff0f0}
+.gateActions button{background:#173f61;color:#fff;border-color:#173f61}
+.progressSection,.statusSection,.cancerSection,.blockerSection,.candidateSection{background:#fff;border:1px solid #dce6ef;border-radius:16px;padding:20px}
+.sectionHeading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.sectionHeading h2,.statusSection h2,.blockerSection h2{font-size:19px;margin:0 0 5px}
+.sectionHeading p{margin:0;color:#6c8093;font-size:12px;line-height:1.5}
+.sectionHeading>strong{font-size:26px;color:#1b486b}
+.progressTrack{height:10px;background:#edf2f6;border-radius:99px;overflow:hidden}
+.progressFill{height:100%;background:#2b7298;border-radius:99px;transition:width .2s ease}
+.progressLegend{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:#718396;font-size:12px}
+.statusSection h2{margin-bottom:14px}
+.statusGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.statusTile{border:1px solid #e2eaf1;border-radius:12px;padding:13px;display:grid;gap:5px}
+.statusTile strong{font-size:22px;color:#204d70}.statusTile span{font-size:12px;color:#667b8f;line-height:1.4}
+.tableWrap{overflow-x:auto}
+.tableWrap table{width:100%;border-collapse:collapse;min-width:900px;font-size:13px}
+.tableWrap th{text-align:left;color:#718397;font-size:11px;white-space:nowrap;padding:11px 9px;border-bottom:1px solid #dce6ef}
+.tableWrap td{padding:13px 9px;border-bottom:1px solid #edf1f5;white-space:nowrap}
+.tableWrap td:first-child{white-space:normal;min-width:130px}
+.tableWrap td strong,.tableWrap td small{display:block}
+.tableWrap td small{font-size:10px;color:#8593a1;margin-top:4px}
+.tableProgress{display:flex;align-items:center;gap:8px;min-width:100px}
+.tableProgress .progressTrack{width:66px;height:7px}
+.tableProgress small{margin:0!important;min-width:30px}
+.blockerSection ul{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.blockerSection li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #e5ebf1;border-radius:9px;font-size:12px;color:#64788c}
+.blockerSection li strong{color:#294e6c}
+.candidateSection .muted,.blockerSection>p{font-size:13px;color:#73869a}
+.candidateList{display:grid;gap:8px}
+.candidateList article{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 14px;border:1px solid #e1e9f0;border-radius:11px}
+.candidateList article>div{display:grid;gap:5px}
+.candidateList article>div:last-child{text-align:right}
+.candidateList strong{font-size:13px}.candidateList span,.candidateList small{font-size:11px;color:#75889a}
+.adminFooter{display:flex;justify-content:space-between;gap:12px;color:#8291a0;font-size:10px;padding:0 2px}
+@media(max-width:900px){.summaryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.statusGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.gatePanel,.adminHeader{align-items:flex-start;flex-direction:column}.gateActions{width:100%}}
+@media(max-width:560px){.adminPage{padding:20px 12px 50px}.summaryGrid{gap:8px}.summaryCard{padding:13px;min-height:104px}.summaryCard strong{font-size:25px}.statusGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.blockerSection ul{grid-template-columns:1fr}.progressLegend,.adminFooter{flex-direction:column}.candidateList article{align-items:flex-start;flex-direction:column}.candidateList article>div:last-child{text-align:left}}

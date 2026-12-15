@@ -4,6 +4,7 @@ import testRunner from "node:test";
 import {
   buildFAQSourceSnapshot,
   fingerprintFAQItem,
+  stableJsonStringify,
   isFAQCancerSlug,
   isReviewableFAQItem,
   type FAQDocument,
@@ -120,4 +121,18 @@ testRunner("content fingerprint is deterministic and changes with reviewed conte
 
   const changed = { ...item, a: item.a + " 추가 문장" };
   assert.notEqual(fingerprintFAQItem("breast", changed, sources), first);
+});
+
+testRunner("canonical JSON hash input is independent of object key order", () => {
+  const first = stableJsonStringify({
+    candidate: "A",
+    nested: { z: 2, a: 1 },
+    items: [{ version: "v1", id: "faq.breast.001" }]
+  });
+  const second = stableJsonStringify({
+    items: [{ id: "faq.breast.001", version: "v1" }],
+    nested: { a: 1, z: 2 },
+    candidate: "A"
+  });
+  assert.equal(first, second);
 });
