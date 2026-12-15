@@ -285,7 +285,6 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
         : getItemStatus({
             slug,
             item: item as FAQReviewItem,
-            document,
             sourcesValid: allValid,
             activeAssignments,
             primaryAssignmentCount: primaryAssignments.length,
