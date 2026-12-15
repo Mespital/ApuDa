@@ -27,6 +27,9 @@ create policy "review_admin_reads_own_active_record"
 revoke all privileges on table public.faq_review_admins from public, anon, authenticated;
 grant select on table public.faq_review_admins to authenticated;
 grant select on table public.faq_review_admins to service_role;
+grant select on table public.faq_clinician_reviewers to service_role;
+grant select on table public.faq_clinician_assignments to service_role;
+grant select on table public.faq_review_events to service_role;
 
 create table if not exists public.faq_review_release_candidates (
   id uuid primary key default gen_random_uuid(),
