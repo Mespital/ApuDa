@@ -96,11 +96,11 @@ The server recomputes the complete readiness report before creating a candidate.
 
 The candidate manifest records only release evidence, not the patient-facing question/answer text:
 
-- cancer slug and current document revision;
-- FAQ item ID, item number and version;
+- cancer slug, current document revision, cancer-level FAQ approval and specialist-assignment state;
+- FAQ item ID, item number, version and item-level clinical approval;
 - SHA-256 fingerprint of the exact reviewed item and source snapshot;
 - source-reference identifiers;
-- IDs of the latest approval events for all active assigned reviewers;
+- each active reviewer's user ID, assignment role and latest approval-event ID;
 - global approval state and candidate metadata.
 
 The manifest itself is hashed with SHA-256 and stored in \`faq_review_release_candidates\`. Candidate records are append-only. The only supported status is \`prepared\`.
