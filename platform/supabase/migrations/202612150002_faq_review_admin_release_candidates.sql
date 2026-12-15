@@ -26,10 +26,17 @@ create policy "review_admin_reads_own_active_record"
 
 revoke all privileges on table public.faq_review_admins from public, anon, authenticated;
 grant select on table public.faq_review_admins to authenticated;
+
+-- Revoke any broad default grants from the privileged application role, then
+-- grant only the operations required by the server routes.
+revoke all privileges on table public.faq_review_admins from service_role;
+revoke all privileges on table public.faq_clinician_reviewers from service_role;
+revoke all privileges on table public.faq_clinician_assignments from service_role;
+revoke all privileges on table public.faq_review_events from service_role;
 grant select on table public.faq_review_admins to service_role;
 grant select on table public.faq_clinician_reviewers to service_role;
 grant select on table public.faq_clinician_assignments to service_role;
-grant select on table public.faq_review_events to service_role;
+grant select, insert on table public.faq_review_events to service_role;
 
 create table if not exists public.faq_review_release_candidates (
   id uuid primary key default gen_random_uuid(),
@@ -53,7 +60,7 @@ alter table public.faq_review_release_candidates enable row level security;
 alter table public.faq_review_release_candidates force row level security;
 
 revoke all privileges on table public.faq_review_release_candidates
-  from public, anon, authenticated;
+  from public, anon, authenticated, service_role;
 grant select, insert on table public.faq_review_release_candidates to service_role;
 
 create or replace function public.prevent_faq_review_release_candidate_mutation()
