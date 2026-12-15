@@ -84,7 +84,7 @@ The migration creates three tables:
 - `faq_clinician_assignments`: administrator-provisioned cancer assignments;
 - `faq_review_events`: append-only decisions.
 
-Each decision records the cancer slug, FAQ item ID, item number, source/version snapshot, decision, reviewer checks, optional/required note, reviewer user ID and timestamp.
+Each decision records the cancer slug, FAQ item ID, item number, source/version snapshot, decision, reviewer checks, optional/required note, reviewer user ID and timestamp. Reviewer notes must contain content-editing rationale only; never enter patient names, clinical records or identifiable case details.
 
 The workbench computes a SHA-256 fingerprint from the exact question, answer, item version, review scope and referenced source metadata. The server recomputes the fingerprint immediately before saving. If the source content changed after the reviewer opened it, the API returns HTTP 409 and requires a reload. An older approval therefore becomes `stale` when the current content hash differs.
 
