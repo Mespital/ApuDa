@@ -29,6 +29,7 @@ export type FAQReviewItem = {
     sourceRefs?: string[];
     scope?: string;
     clinicalApproval?: string;
+    responsibleRole?: string;
   };
 };
 
@@ -95,7 +96,7 @@ export async function fetchFAQDocument(slug: FAQCancerSlug): Promise<FAQDocument
   const response = await fetch(url, {
     cache: "no-store",
     signal: AbortSignal.timeout(8000),
-    headers: { Accept: "application/json" }
+    headers: { Accept: "application/json", "Cache-Control": "no-cache", Pragma: "no-cache" }
   });
 
   if (!response.ok) {
@@ -182,6 +183,7 @@ export function fingerprintFAQItem(
     question: item.q,
     answer: item.a,
     scope: item.review?.scope || "",
+    responsible_role: typeof item.review?.responsibleRole === "string" ? item.review.responsibleRole : "",
     sources
   });
   return createHash("sha256").update(canonical, "utf8").digest("hex");
