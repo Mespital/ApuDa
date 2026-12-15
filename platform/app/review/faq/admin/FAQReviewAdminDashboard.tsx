@@ -144,6 +144,13 @@ export default function FAQReviewAdminDashboard() {
   const retrievalPercent = report
     ? percent(report.patientRetrievalReadyItems, report.totalItems)
     : 0;
+  const corpusScopeComplete = Boolean(
+    report &&
+      report.totalCancerTypes === 30 &&
+      report.totalItems === 3000 &&
+      report.cancers.every((cancer) => cancer.totalItems === 100)
+  );
+  const releaseReady = Boolean(report?.globalReleaseReady && corpusScopeComplete);
 
   return (
     <div className={styles.adminInner}>
@@ -194,10 +201,11 @@ export default function FAQReviewAdminDashboard() {
           <section className={styles.gatePanel}>
             <div>
               <span className={styles.panelEyebrow}>GLOBAL RELEASE GATE</span>
-              <h2>{report.globalReleaseReady ? "전체 공개 기준 충족" : "운영 공개 차단 상태"}</h2>
+              <h2>{releaseReady ? "전체 공개 후보 생성 조건 충족" : "운영 공개 차단 상태"}</h2>
               <p>
                 임상 감수 완료와 환자용 검색 공개는 별도 단계입니다.
                 현재 전체 사람 승인: <strong>{report.globalHumanApproval}</strong>
+                {!corpusScopeComplete && " · 30개 암종, 암종당 100문항의 전체 범위 확인 필요"}
               </p>
             </div>
             <div className={styles.gateActions}>
@@ -207,7 +215,7 @@ export default function FAQReviewAdminDashboard() {
               <button
                 type="button"
                 onClick={() => void createReleaseCandidate()}
-                disabled={!report.globalReleaseReady || creating || loading}
+                disabled={!releaseReady || creating || loading}
               >
                 {creating ? "후보 생성 중…" : "승인된 콘텐츠 릴리스 후보 생성"}
               </button>
