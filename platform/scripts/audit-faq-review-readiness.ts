@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import {
   FAQ_CANCER_SLUGS,
@@ -85,25 +86,18 @@ function increment(target: Record<string, number>, key: string) {
   target[key] = (target[key] || 0) + 1;
 }
 
-function latestEventForReviewer(
-  events: ReviewEvent[],
-  slug: string,
-  itemId: string,
-  reviewerId: string
-): ReviewEvent | undefined {
-  return events
-    .filter(
-      (event) =>
-        event.cancer_slug === slug &&
-        event.faq_item_id === itemId &&
-        event.reviewer_user_id === reviewerId
-    )
-    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
-}
 
 export function buildReadinessReport(input: ReadinessInput) {
   const registry = registryRecords(input.registry);
   const reviewersById = new Map(input.reviewers.map((reviewer) => [reviewer.user_id, reviewer]));
+  const latestEventsByReviewerItem = new Map<string, ReviewEvent>();
+  for (const event of input.events) {
+    const key = event.cancer_slug + "|" + event.faq_item_id + "|" + event.reviewer_user_id;
+    const current = latestEventsByReviewerItem.get(key);
+    if (!current || Date.parse(event.created_at) > Date.parse(current.created_at)) {
+      latestEventsByReviewerItem.set(key, event);
+    }
+  }
   const globalBlockers: Record<string, number> = {};
   const cancers = input.slugs.map((slug) => {
     const document = input.documents[slug] || null;
@@ -153,20 +147,26 @@ export function buildReadinessReport(input: ReadinessInput) {
     const itemBlockers: Record<string, number> = {};
 
     for (const item of items) {
-      const blockers = new Set<string>();
+      if (!item || typeof item !== "object") {
+        increment(itemBlockers, "invalid_faq_item");
+        continue;
+      }
+
+      const reviewBlockers = new Set<string>();
+      const retrievalBlockers = new Set<string>();
       if (!document || !isReviewableFAQItem(slug, item as FAQReviewItem)) {
-        blockers.add("invalid_faq_item");
+        reviewBlockers.add("invalid_faq_item");
       }
 
       const { sources, allValid } = document
         ? buildFAQSourceSnapshot(document, item as FAQReviewItem)
         : { sources: [], allValid: false };
 
-      if (!allValid) blockers.add("source_reference_invalid");
-      if (sources.some((source) => source.link_only)) blockers.add("nccn_link_only");
+      if (!allValid) reviewBlockers.add("source_reference_invalid");
+      if (sources.some((source) => source.link_only)) retrievalBlockers.add("nccn_link_only");
 
       if (!activeAssignments.length || !primaryAssignments.length || primaryAssignments.length > 1) {
-        blockers.add("reviewer_assignment_incomplete");
+        reviewBlockers.add("reviewer_assignment_incomplete");
       }
 
       const itemId = typeof item.review?.id === "string" ? item.review.id : "";
@@ -176,42 +176,39 @@ export function buildReadinessReport(input: ReadinessInput) {
 
       for (const entry of assignmentReviewers) {
         if (!entry.verified) {
-          blockers.add("reviewer_unverified");
+          reviewBlockers.add("reviewer_unverified");
           continue;
         }
-        const event = latestEventForReviewer(
-          input.events,
-          slug,
-          itemId,
-          entry.assignment.reviewer_user_id
-        );
+        const key = slug + "|" + itemId + "|" + entry.assignment.reviewer_user_id;
+        const event = latestEventsByReviewerItem.get(key);
         if (!event) {
-          blockers.add("review_event_missing");
+          reviewBlockers.add("review_event_missing");
         } else if (event.content_sha256 !== currentHash) {
-          blockers.add("review_event_stale");
+          reviewBlockers.add("review_event_stale");
         } else if (event.decision !== "approved") {
-          blockers.add("review_not_approved");
+          reviewBlockers.add("review_not_approved");
         }
       }
 
-      const reviewReady = blockers.size === 0;
+      const reviewReady = reviewBlockers.size === 0;
       if (reviewReady) reviewReadyItems += 1;
 
       const releaseGateReady = Boolean(
         reviewReady &&
+        retrievalBlockers.size === 0 &&
         document?.clinicalApproval === "approved" &&
         document.editorialApproval?.status === "approved" &&
         item.review?.clinicalApproval === "approved" &&
         input.registry?.humanApproval === "approved" &&
         registryRecord?.faqApproval === "approved" &&
-        specialistIsAssigned(registryRecord?.specialist) &&
-        !sources.some((source) => source.link_only)
+        specialistIsAssigned(registryRecord?.specialist)
       );
 
       if (releaseGateReady) {
         patientRetrievalReadyItems += 1;
       } else {
-        for (const blocker of blockers) increment(itemBlockers, blocker);
+        for (const blocker of reviewBlockers) increment(itemBlockers, blocker);
+        for (const blocker of retrievalBlockers) increment(itemBlockers, blocker);
         if (!document || document.clinicalApproval !== "approved") {
           increment(itemBlockers, "document_clinical_approval_pending");
         }
@@ -251,6 +248,11 @@ export function buildReadinessReport(input: ReadinessInput) {
       globalBlockers[reason] = (globalBlockers[reason] || 0) + count;
     }
 
+    const combinedBlockers = { ...cancerBlockers };
+    for (const [reason, count] of Object.entries(itemBlockers)) {
+      combinedBlockers[reason] = (combinedBlockers[reason] || 0) + count;
+    }
+
     return {
       slug,
       name: document?.name || slug,
@@ -260,7 +262,7 @@ export function buildReadinessReport(input: ReadinessInput) {
       reviewReady,
       patientRetrievalReady,
       activeReviewerCount: activeAssignments.length,
-      blockers: { ...cancerBlockers, ...itemBlockers }
+      blockers: combinedBlockers
     };
   });
 
@@ -347,7 +349,7 @@ async function main() {
   console.log("Report:", outputPath);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   main().catch((error) => {
     console.error("FAQ review readiness audit failed:", error instanceof Error ? error.message : "unknown_error");
     process.exitCode = 1;
