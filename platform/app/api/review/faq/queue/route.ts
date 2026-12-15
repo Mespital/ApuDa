@@ -35,7 +35,7 @@ export async function GET(request: Request) {
 
   const { data: reviewer, error: reviewerError } = await supabase
     .from("faq_clinician_reviewers")
-    .select("user_id,display_name,specialty,credential_label,is_active")
+    .select("user_id,is_active")
     .eq("user_id", user.id)
     .maybeSingle();
 
