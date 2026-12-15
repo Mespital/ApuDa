@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import {
   buildFAQSourceSnapshot,
-  FAQ_CANCER_SLUGS,
   fetchFAQDocument,
   fingerprintFAQItem,
   isFAQCancerSlug,
+  type FAQDocument,
   type FAQReviewItem
 } from "@/lib/faq-review";
 
@@ -66,7 +66,7 @@ export async function GET(request: Request) {
   const limit = Number.isInteger(limitValue) ? Math.min(Math.max(limitValue, 1), 50) : 20;
   const offset = Number.isInteger(offsetValue) ? Math.min(Math.max(offsetValue, 0), 100) : 0;
 
-  let document;
+  let document: FAQDocument;
   try {
     document = await fetchFAQDocument(cancerSlug);
   } catch {
