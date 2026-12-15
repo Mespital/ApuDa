@@ -449,7 +449,7 @@ export default function FAQReviewWorkbench({
                   onChange={(event) => setReviewerNote(event.target.value)}
                   maxLength={2000}
                   rows={4}
-                  placeholder="수정 요청·반려·보류 시 구체적인 사유를 남겨 주세요. 승인 시 보충 의견은 선택입니다."
+                  placeholder="수정 요청·반려·보류 시 구체적인 사유를 남겨 주세요. 환자 이름·진료기록 등 개인정보나 실제 환자 사례는 입력하지 마세요."
                 />
                 <div className={styles.reviewDecisionButtons}>
                   <button type="button" className={styles.approve} onClick={() => void submitDecision("approved")} disabled={!canApprove || submitting}>
