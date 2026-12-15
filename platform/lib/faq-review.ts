@@ -38,6 +38,8 @@ export type FAQDocument = {
   name?: string;
   updated?: string;
   revision?: string;
+  clinicalApproval?: string;
+  editorialApproval?: { status?: string };
   items: FAQReviewItem[];
   sources?: Record<string, FAQSource>;
 };
