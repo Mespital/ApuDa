@@ -119,6 +119,20 @@ export async function POST(request: Request) {
     const activeAssignments = snapshot.assignments
       .filter((assignment) => assignment.cancer_slug === slug && assignment.active)
       .sort((a, b) => a.reviewer_user_id.localeCompare(b.reviewer_user_id));
+    const registryCancers = snapshot.registry?.cancers;
+    const registryRecords = Array.isArray(registryCancers)
+      ? registryCancers
+      : registryCancers && typeof registryCancers === "object"
+        ? Object.values(registryCancers)
+        : [];
+    const registryCancer = registryRecords.find((record) => record.slug === slug);
+    const specialistValue = typeof registryCancer?.specialist === "string"
+      ? registryCancer.specialist.trim().toLocaleLowerCase("ko-KR")
+      : "";
+    const specialistAssigned = Boolean(
+      specialistValue &&
+      !["배정 대기", "unassigned", "pending", "미배정"].includes(specialistValue)
+    );
 
     const items = document.items.map((item) => {
       const { sources, allValid } = buildFAQSourceSnapshot(document, item);
@@ -128,7 +142,7 @@ export async function POST(request: Request) {
         throw new Error("release_item_source_gate_changed");
       }
 
-      const reviewEventIds = activeAssignments.map((assignment) => {
+      const reviewApprovals = activeAssignments.map((assignment) => {
         const key = [slug, faqItemId, assignment.reviewer_user_id].join("|");
         const event = latestByReviewerItem.get(key);
         if (
@@ -139,7 +153,11 @@ export async function POST(request: Request) {
         ) {
           throw new Error("release_review_ledger_changed");
         }
-        return event.id;
+        return {
+          reviewer_user_id: assignment.reviewer_user_id,
+          assignment_role: assignment.assignment_role,
+          review_event_id: event.id
+        };
       });
 
       return {
@@ -147,10 +165,11 @@ export async function POST(request: Request) {
         item_number: item.n,
         item_version: getFAQItemVersion(item),
         content_sha256: contentSha256,
+        item_clinical_approval: item.review?.clinicalApproval || "missing",
         source_refs: Array.isArray(item.review?.sourceRefs)
           ? item.review.sourceRefs.filter((ref): ref is string => typeof ref === "string")
           : [],
-        review_event_ids: reviewEventIds
+        review_approvals: reviewApprovals
       };
     });
 
@@ -159,6 +178,8 @@ export async function POST(request: Request) {
       document_revision: document.revision || null,
       document_clinical_approval: document.clinicalApproval || "missing",
       editorial_approval: document.editorialApproval?.status || "missing",
+      cancer_faq_approval: registryCancer?.faqApproval || "missing",
+      specialist_assigned: specialistAssigned,
       items
     };
     });
