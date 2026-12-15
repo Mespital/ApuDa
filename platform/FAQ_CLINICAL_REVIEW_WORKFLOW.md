@@ -160,3 +160,12 @@ Save each result as the matching JSON file supplied to the CLI. Keep these expor
 The Supabase project was previously observed as INACTIVE. This migration has not been applied, no reviewer account has been provisioned, and no live session, RLS policy, source fetch or decision write has been tested. The read-only audit CLI is designed to consume administrator-exported JSON; it has not been run against a live review ledger. The code in this branch is not a production-enabled review system until those checks pass in a separate test environment.
 
 The workbench must not be used for patient-specific clinical decisions. It is a content quality and approval workflow only.
+
+
+## 9. Cross-cancer administration
+
+The administrator-only dashboard at `/review/faq/admin` summarizes current-hash review status across all cancer types without exposing reviewer notes or patient-facing content. It requires a separately provisioned active row in `faq_review_admins`.
+
+See `FAQ_REVIEW_ADMIN_GUIDE.md` for administrator provisioning, readiness definitions, test sequence and the release-candidate boundary.
+
+A prepared release candidate stores a canonical-JSON SHA-256 manifest containing item identifiers, versions, current content hashes, source-reference IDs and the IDs of the latest approvals from all active assigned reviewers. It contains no patient-facing Q/A text. Candidate preparation is append-only and does not publish or deploy content.
