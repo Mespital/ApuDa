@@ -27,3 +27,7 @@ Thresholds are operational defaults and should be confirmed against the final co
 ## Read-only guarantee
 
 The module only reads JSON files and classifies their timestamps, counts, source states and report-date consistency. It does not publish, edit, delete, restart services, change credentials, or trigger collection jobs.
+
+## VPS diagnostic
+
+Run `bash automation/news-bot/diagnose-readonly.sh` from the repository checkout or copy it to the VPS and run it manually. The script reads the deployed publisher fingerprint, cron entry, data-file timestamps and log-marker counts. It reports only whether API credentials are present; it never prints credential values, raw log lines, or changes services or files.
