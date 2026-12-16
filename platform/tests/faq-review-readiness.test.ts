@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import testRunner from "node:test";
+import { readCompleteLedger } from "../lib/faq-review-ledger";
 
 import {
   buildFAQSourceSnapshot,
@@ -63,6 +64,9 @@ function fixture(sourceUrl = "https://www.cancer.gov/example") {
   ];
   const assignments: FAQReviewAssignmentRecord[] = [
     {
+      id: "assignment-primary-1",
+      assigned_at: "2026-11-03T00:00:00Z",
+      ended_at: null,
       cancer_slug: "breast",
       reviewer_user_id: "reviewer-primary",
       assignment_role: "primary",
@@ -122,6 +126,9 @@ testRunner("every active assigned reviewer must approve the current content", ()
     credential_verified_at: "2026-11-02T00:00:00Z"
   });
   data.assignments.push({
+    id: "assignment-secondary-1",
+    assigned_at: "2026-11-03T00:00:00Z",
+    ended_at: null,
     cancer_slug: "breast",
     reviewer_user_id: "reviewer-secondary",
     assignment_role: "secondary",
@@ -208,3 +215,101 @@ testRunner("missing cancer registry approval blocks retrieval independently", ()
   assert.equal(result.cancers[0].patientRetrievalReady, false);
   assert.equal(result.blockedByReason.cancer_faq_approval_pending, 2);
 });
+
+testRunner("reassignment makes a prior approval stale even when content is unchanged", () => {
+  const data = fixture();
+  data.assignments[0].id = "assignment-primary-2";
+  data.assignments[0].assigned_at = "2026-12-02T00:00:00Z";
+  const result = report(data);
+  assert.equal(result.cancers[0].statuses.stale, 1);
+  assert.deepEqual(result.cancers[0].actions, [{itemNumber: 1, status: "stale"}]);
+  assert.equal(result.globalReleaseReady, false);
+});
+
+testRunner("credential reverification requires a new decision", () => {
+  const data = fixture();
+  data.reviewers[0].credential_verified_at = "2026-12-02T00:00:00Z";
+  assert.equal(report(data).cancers[0].statuses.stale, 1);
+});
+
+testRunner("fresh approval after reassignment clears the stale state", () => {
+  const data = fixture();
+  data.assignments[0].assigned_at = "2026-12-02T00:00:00Z";
+  data.events.push({ ...data.events[0], id: "event-primary-2", created_at: "2026-12-03T00:00:00Z" });
+  assert.equal(report(data).globalReleaseReady, true);
+});
+
+testRunner("missing or invalid assignment timestamps fail closed", () => {
+  const data = fixture();
+  data.assignments[0].assigned_at = "";
+  assert.equal(report(data).cancers[0].statuses.unassigned, 1);
+  data.assignments[0].assigned_at = "invalid";
+  assert.equal(report(data).globalReleaseReady, false);
+});
+
+testRunner("contradictory simultaneous decisions cannot resolve to approval", () => {
+  const data = fixture();
+  data.events.push({ ...data.events[0], id: "000", decision: "changes_requested" });
+  assert.equal(report(data).cancers[0].statuses.changes_requested, 1);
+  assert.equal(report(data).globalReleaseReady, false);
+});
+
+testRunner("invalid event timestamps never count as approval", () => {
+  const data = fixture();
+  data.events[0].created_at = "invalid";
+  assert.equal(report(data).cancers[0].statuses.stale, 1);
+});
+
+testRunner("ended assignment reported active fails closed", () => {
+  const data = fixture();
+  data.assignments[0].ended_at = "2026-12-02T00:00:00Z";
+  assert.equal(report(data).cancers[0].statuses.unassigned, 1);
+});
+
+testRunner("assignment operations view excludes clinician identities and review notes", () => {
+  const data = fixture();
+  data.assignments.push({ ...data.assignments[0], id: "old-assignment", active: false, ended_at: "2026-11-02T00:00:00Z" });
+  const cancer = report(data).cancers[0];
+  assert.equal(cancer.totalAssignmentRecords, 2);
+  assert.equal(cancer.assignmentHistory.length, 2);
+  assert.equal(cancer.assignmentHistory[0].currentCycleValid, true);
+  assert.equal(cancer.assignmentHistory[1].currentCycleValid, false);
+  assert.equal(JSON.stringify(cancer.assignmentHistory).includes("reviewer-primary"), false);
+});
+
+testRunner("approval simultaneous with assignment or credential start requires new review", () => {
+  const data = fixture();
+  data.assignments[0].assigned_at = data.events[0].created_at;
+  assert.equal(report(data).cancers[0].statuses.stale, 1);
+});
+
+testRunner("missing assignment ID fails closed", () => {
+  const data = fixture();
+  data.assignments[0].id = "";
+  assert.equal(report(data).cancers[0].statuses.unassigned, 1);
+});
+
+testRunner("complete ledger reads all pages without dropping rows", async () => {
+  const rows = [{id:"a"}, {id:"b"}, {id:"c"}];
+  const result = await readCompleteLedger(async (from,to) => ({ data: rows.slice(from,to+1), error:null, count:rows.length }), row=>row.id, "ledger", 4, 2);
+  assert.deepEqual(result, rows);
+});
+
+testRunner("server page limit or truncated page fails closed", async () => {
+  await assert.rejects(readCompleteLedger(async () => ({data:[{id:"a"}], error:null, count:3}), row=>row.id, "ledger", 4, 2), /incomplete_page/);
+});
+
+testRunner("ledger count change fails closed", async () => {
+  await assert.rejects(readCompleteLedger(async (from) => from === 0 ?
+    {data:[{id:"a"},{id:"b"}],error:null,count:3} :
+    {data:[{id:"c"}],error:null,count:4}, row=>row.id, "ledger", 4, 2), /count_changed/);
+});
+
+testRunner("duplicate ledger key fails closed", async () => {
+  await assert.rejects(readCompleteLedger(async () => ({data:[{id:"a"},{id:"a"}],error:null,count:2}), row=>row.id, "ledger", 4, 2), /duplicate/);
+});
+
+testRunner("ledger overflow fails closed even if first page is complete", async () => {
+  await assert.rejects(readCompleteLedger(async () => ({data:[{id:"a"},{id:"b"}],error:null,count:5}), row=>row.id, "ledger", 4, 2), /limit/);
+});
+
