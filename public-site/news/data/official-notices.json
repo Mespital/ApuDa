@@ -1,8 +1,35 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-15T09:04:54.677186+09:00",
+  "generated_at": "2026-12-16T09:04:51.760198+09:00",
   "window_days": 30,
   "items": [
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시",
+      "published_at": "2026-12-15T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15216&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15216&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15216&data_tp=A&file_seq=2"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15216&data_tp=A&file_seq=3"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15216&data_tp=A&file_seq=4"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
     {
       "agency": "식품의약품안전처",
       "document_type": "제개정고시",
