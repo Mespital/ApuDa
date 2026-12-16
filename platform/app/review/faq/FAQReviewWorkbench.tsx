@@ -68,7 +68,7 @@ const STATUS_LABELS: Record<string, string> = {
   changes_requested: "수정 요청",
   rejected: "반려",
   deferred: "보류",
-  stale: "내용 변경 · 재검토",
+  stale: "원문·배정·자격 변경 · 재검토",
   invalid: "문항 식별 오류"
 };
 
@@ -82,7 +82,8 @@ const ERROR_LABELS: Record<string, string> = {
   cancer_not_assigned: "이 암종은 현재 계정에 배정되어 있지 않습니다.",
   review_decision_not_saved: "검토 기록을 저장하지 못했습니다.",
   review_write_service_unavailable: "안전한 서버 저장 설정이 아직 완료되지 않았습니다.",
-  reviewer_assignment_no_longer_active: "감수자 또는 암종 배정이 비활성화되었습니다.",
+  reviewer_credential_or_assignment_invalid: "감수자 자격 또는 배정 기간을 확인할 수 없습니다.",
+  reviewer_assignment_no_longer_active: "감수자 자격 또는 암종 배정 상태가 변경되었습니다.",
   faq_item_invalid: "원본 문항의 ID·번호·질문·답변 형식이 올바르지 않아 검토할 수 없습니다."
 };
 
@@ -290,7 +291,7 @@ export default function FAQReviewWorkbench({
             <option value="changes_requested">수정 요청</option>
             <option value="rejected">반려</option>
             <option value="deferred">보류</option>
-            <option value="stale">내용 변경 · 재검토</option>
+            <option value="stale">원문·배정·자격 변경 · 재검토</option>
             <option value="invalid">문항 식별 오류</option>
           </select>
         </label>
@@ -419,7 +420,7 @@ export default function FAQReviewWorkbench({
                   <h3>가장 최근 검토 기록</h3>
                   <p><strong>{STATUS_LABELS[selected.latestReview.decision] || selected.latestReview.decision}</strong> · {new Date(selected.latestReview.reviewedAt).toLocaleString("ko-KR")}</p>
                   {selected.latestReview.note && <p>{selected.latestReview.note}</p>}
-                  {selected.status === "stale" && <p className={styles.reviewError}>검토 후 원문 또는 출처가 변경되었습니다. 현재 버전으로 다시 검토해야 합니다.</p>}
+                  {selected.status === "stale" && <p className={styles.reviewError}>검토 후 원문·출처·배정 또는 자격 확인 상태가 변경되었습니다. 현재 조건에서 다시 검토해야 합니다.</p>}
                 </section>
               )}
 
@@ -471,3 +472,4 @@ export default function FAQReviewWorkbench({
     </main>
   );
 }
+
