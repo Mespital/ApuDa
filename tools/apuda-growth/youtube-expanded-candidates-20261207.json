@@ -1,0 +1,1010 @@
+{
+  "date": "2026-12-07",
+  "sourceBlob": "cf082e5adc8f77a0bad112b7308842e50151d573",
+  "baseCatalogBlob": "49fbbb66d94be935d81a5b92c4e32ec5617be0f6",
+  "selected": [
+    {
+      "id": "GiZNvtCDTnE",
+      "url": "https://www.youtube.com/watch?v=GiZNvtCDTnE",
+      "title": "Ep10 식도암 치료가 끝난 뒤 무엇을 살펴봐야 할까요",
+      "slug": "esophageal"
+    },
+    {
+      "id": "kIUj7GllIao",
+      "url": "https://www.youtube.com/watch?v=kIUj7GllIao",
+      "title": "Ep09 전이성 식도암에는 어떤 약을 쓸까요",
+      "slug": "esophageal"
+    },
+    {
+      "id": "knlnRJX4kPI",
+      "url": "https://www.youtube.com/watch?v=knlnRJX4kPI",
+      "title": "Ep08 수술하지 않고 식도암을 치료할 수 있을까요",
+      "slug": "esophageal"
+    },
+    {
+      "id": "iV5RfNugjwA",
+      "url": "https://www.youtube.com/watch?v=iV5RfNugjwA",
+      "title": "Ep06 초기 식도암은 내시경으로 치료할 수 있을까요",
+      "slug": "esophageal"
+    },
+    {
+      "id": "HskUduKxfyI",
+      "url": "https://www.youtube.com/watch?v=HskUduKxfyI",
+      "title": "Ep02 식도암은 어떤 검사로 확진할까요",
+      "slug": "esophageal"
+    },
+    {
+      "id": "MkKoid-XwOI",
+      "url": "https://www.youtube.com/watch?v=MkKoid-XwOI",
+      "title": "Ep01식도암 치료의 결정",
+      "slug": "esophageal"
+    },
+    {
+      "id": "ijrxz2Qyf1M",
+      "url": "https://www.youtube.com/watch?v=ijrxz2Qyf1M",
+      "title": "림프종 아형 구분 10",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "p5kNJCAfXQE",
+      "url": "https://www.youtube.com/watch?v=p5kNJCAfXQE",
+      "title": "림프종 아형 구분 9",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "ixV-Hn4Gle8",
+      "url": "https://www.youtube.com/watch?v=ixV-Hn4Gle8",
+      "title": "림프종 아형 구분 8",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "1Z0yYHUKyMY",
+      "url": "https://www.youtube.com/watch?v=1Z0yYHUKyMY",
+      "title": "림프종 아형 구분 7",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "-rUOD3rvKYk",
+      "url": "https://www.youtube.com/watch?v=-rUOD3rvKYk",
+      "title": "림프종 아형 구분 6",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "g6bnYyPQtvI",
+      "url": "https://www.youtube.com/watch?v=g6bnYyPQtvI",
+      "title": "림프종 아형 구분 5",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "IJkDmvK0M4Y",
+      "url": "https://www.youtube.com/watch?v=IJkDmvK0M4Y",
+      "title": "림프종 아형 구분 4",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "oLHQo5P31n4",
+      "url": "https://www.youtube.com/watch?v=oLHQo5P31n4",
+      "title": "림프종 아형 구분 3",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "vKBCP1LuCBo",
+      "url": "https://www.youtube.com/watch?v=vKBCP1LuCBo",
+      "title": "림프종 아형 구분 2",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "-c7CkacTCHI",
+      "url": "https://www.youtube.com/watch?v=-c7CkacTCHI",
+      "title": "림프종 아형 구분 1",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "zAjVXDTM1uY",
+      "url": "https://www.youtube.com/watch?v=zAjVXDTM1uY",
+      "title": "림프종DLBCL 치료의 결정 10",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "GrcYlI1L_qM",
+      "url": "https://www.youtube.com/watch?v=GrcYlI1L_qM",
+      "title": "림프종DLBCL 치료의 결정 9",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "WG1zu4H9bmM",
+      "url": "https://www.youtube.com/watch?v=WG1zu4H9bmM",
+      "title": "림프종DLBCL 치료의 결정 8",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "PDVrFEHB1aM",
+      "url": "https://www.youtube.com/watch?v=PDVrFEHB1aM",
+      "title": "림프종DLBCL 치료의 결정 7",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "px3tgX-bYJU",
+      "url": "https://www.youtube.com/watch?v=px3tgX-bYJU",
+      "title": "림프종DLBCL 치료의 결정 6",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "EbVZxHKxHps",
+      "url": "https://www.youtube.com/watch?v=EbVZxHKxHps",
+      "title": "림프종DLBCL 치료의 결정 5",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "ymwBMahQ31A",
+      "url": "https://www.youtube.com/watch?v=ymwBMahQ31A",
+      "title": "림프종DLBCL 치료의 결정 4",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "zi1LdkyaVds",
+      "url": "https://www.youtube.com/watch?v=zi1LdkyaVds",
+      "title": "림프종DLBCL 치료의 결정 3",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "dMPo2WY1dro",
+      "url": "https://www.youtube.com/watch?v=dMPo2WY1dro",
+      "title": "림프종DLBCL 치료의 결정 2",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "wDpZvBLHm3Q",
+      "url": "https://www.youtube.com/watch?v=wDpZvBLHm3Q",
+      "title": "림프종DLBCL 치료의 결정 1",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "_hOS35b_ygY",
+      "url": "https://www.youtube.com/watch?v=_hOS35b_ygY",
+      "title": "신장암 치료의 결정 10",
+      "slug": "kidney"
+    },
+    {
+      "id": "bMGmu35_woQ",
+      "url": "https://www.youtube.com/watch?v=bMGmu35_woQ",
+      "title": "신장암 치료의 결정 9",
+      "slug": "kidney"
+    },
+    {
+      "id": "eHcPqMpMDYM",
+      "url": "https://www.youtube.com/watch?v=eHcPqMpMDYM",
+      "title": "신장암 치료의 결정 8",
+      "slug": "kidney"
+    },
+    {
+      "id": "-mWdbte8Nng",
+      "url": "https://www.youtube.com/watch?v=-mWdbte8Nng",
+      "title": "신장암의 치료결정 7",
+      "slug": "kidney"
+    },
+    {
+      "id": "vdUPOmayXVo",
+      "url": "https://www.youtube.com/watch?v=vdUPOmayXVo",
+      "title": "신장암 치료의 결정 6",
+      "slug": "kidney"
+    },
+    {
+      "id": "i2ZoAYLSMA4",
+      "url": "https://www.youtube.com/watch?v=i2ZoAYLSMA4",
+      "title": "신장암의 치료결정 5",
+      "slug": "kidney"
+    },
+    {
+      "id": "8F6iqXYmeiM",
+      "url": "https://www.youtube.com/watch?v=8F6iqXYmeiM",
+      "title": "신장암 치료의 결정 4",
+      "slug": "kidney"
+    },
+    {
+      "id": "4nqK5n3iaFw",
+      "url": "https://www.youtube.com/watch?v=4nqK5n3iaFw",
+      "title": "신장암 치료의 결정 2",
+      "slug": "kidney"
+    },
+    {
+      "id": "5axxs8MlwUw",
+      "url": "https://www.youtube.com/watch?v=5axxs8MlwUw",
+      "title": "신장암 치료의 결정 1",
+      "slug": "kidney"
+    },
+    {
+      "id": "J21aO7-UR2s",
+      "url": "https://www.youtube.com/watch?v=J21aO7-UR2s",
+      "title": "자궁경부암의 치료결정 10",
+      "slug": "cervical"
+    },
+    {
+      "id": "7qaSRolAvog",
+      "url": "https://www.youtube.com/watch?v=7qaSRolAvog",
+      "title": "자궁경부암의 치료결정 7",
+      "slug": "cervical"
+    },
+    {
+      "id": "0LvpAEOpKt0",
+      "url": "https://www.youtube.com/watch?v=0LvpAEOpKt0",
+      "title": "자궁경부암의 치료결정 6",
+      "slug": "cervical"
+    },
+    {
+      "id": "G1acQBfnyD8",
+      "url": "https://www.youtube.com/watch?v=G1acQBfnyD8",
+      "title": "자궁경부암의 치료결정 5",
+      "slug": "cervical"
+    },
+    {
+      "id": "1HoeL6KSUY4",
+      "url": "https://www.youtube.com/watch?v=1HoeL6KSUY4",
+      "title": "자궁경부암의 치료결정 4",
+      "slug": "cervical"
+    },
+    {
+      "id": "iGMd_OH8RRA",
+      "url": "https://www.youtube.com/watch?v=iGMd_OH8RRA",
+      "title": "자궁경부암 치료의 결정 3",
+      "slug": "cervical"
+    },
+    {
+      "id": "vc_UcjezJbQ",
+      "url": "https://www.youtube.com/watch?v=vc_UcjezJbQ",
+      "title": "자궁경부암의 치료결정 2",
+      "slug": "cervical"
+    },
+    {
+      "id": "WtyeXKYdsJ4",
+      "url": "https://www.youtube.com/watch?v=WtyeXKYdsJ4",
+      "title": "자궁경부암의 치료결정 1",
+      "slug": "cervical"
+    },
+    {
+      "id": "TBmgjF92eEA",
+      "url": "https://www.youtube.com/watch?v=TBmgjF92eEA",
+      "title": "담도암의 치료결정 10",
+      "slug": "biliary"
+    },
+    {
+      "id": "gsWNnrDaIVE",
+      "url": "https://www.youtube.com/watch?v=gsWNnrDaIVE",
+      "title": "담도암 치료의 결정 9",
+      "slug": "biliary"
+    },
+    {
+      "id": "DjT1JkZ4DQI",
+      "url": "https://www.youtube.com/watch?v=DjT1JkZ4DQI",
+      "title": "담도암의 치료결정 8",
+      "slug": "biliary"
+    },
+    {
+      "id": "jdJfrqzTd7Y",
+      "url": "https://www.youtube.com/watch?v=jdJfrqzTd7Y",
+      "title": "담도암의 치료결정 7",
+      "slug": "biliary"
+    },
+    {
+      "id": "F_wyxTEorzc",
+      "url": "https://www.youtube.com/watch?v=F_wyxTEorzc",
+      "title": "담도암의 치료결정 6",
+      "slug": "biliary"
+    },
+    {
+      "id": "uRfJKzbUHwY",
+      "url": "https://www.youtube.com/watch?v=uRfJKzbUHwY",
+      "title": "담도암의 치료 5",
+      "slug": "biliary"
+    },
+    {
+      "id": "ADcqneHNv0w",
+      "url": "https://www.youtube.com/watch?v=ADcqneHNv0w",
+      "title": "담관암의 치료결정 4 #apuda",
+      "slug": "biliary"
+    },
+    {
+      "id": "Or49c_bwFeI",
+      "url": "https://www.youtube.com/watch?v=Or49c_bwFeI",
+      "title": "담관암의 치료결정 3",
+      "slug": "biliary"
+    },
+    {
+      "id": "vBKcb_vQcUY",
+      "url": "https://www.youtube.com/watch?v=vBKcb_vQcUY",
+      "title": "담관암의 치료결정 2",
+      "slug": "biliary"
+    },
+    {
+      "id": "D4WFgYoU4xU",
+      "url": "https://www.youtube.com/watch?v=D4WFgYoU4xU",
+      "title": "담도암의 치료결정 1",
+      "slug": "biliary"
+    },
+    {
+      "id": "lpMdrrggz7o",
+      "url": "https://www.youtube.com/watch?v=lpMdrrggz7o",
+      "title": "췌장암 치료의 결정 10",
+      "slug": "pancreas"
+    },
+    {
+      "id": "m5xyO58HH7M",
+      "url": "https://www.youtube.com/watch?v=m5xyO58HH7M",
+      "title": "췌장암의 치료결정 9",
+      "slug": "pancreas"
+    },
+    {
+      "id": "9icKg7LNhLY",
+      "url": "https://www.youtube.com/watch?v=9icKg7LNhLY",
+      "title": "췌장암 치료의 결정 8",
+      "slug": "pancreas"
+    },
+    {
+      "id": "MEeXVK7GUSA",
+      "url": "https://www.youtube.com/watch?v=MEeXVK7GUSA",
+      "title": "췌장암의 치료결정 7",
+      "slug": "pancreas"
+    },
+    {
+      "id": "EibXEu_Bmwc",
+      "url": "https://www.youtube.com/watch?v=EibXEu_Bmwc",
+      "title": "췌장암의 치료결정 6",
+      "slug": "pancreas"
+    },
+    {
+      "id": "fv7R4LW7uZU",
+      "url": "https://www.youtube.com/watch?v=fv7R4LW7uZU",
+      "title": "췌장암의 치료결정 5",
+      "slug": "pancreas"
+    },
+    {
+      "id": "8oE5ylBSLHQ",
+      "url": "https://www.youtube.com/watch?v=8oE5ylBSLHQ",
+      "title": "췌장암의 치료결정 4",
+      "slug": "pancreas"
+    },
+    {
+      "id": "vDrZYDO9GMU",
+      "url": "https://www.youtube.com/watch?v=vDrZYDO9GMU",
+      "title": "췌장암의 치료결정 3",
+      "slug": "pancreas"
+    },
+    {
+      "id": "f9V-rV6huQM",
+      "url": "https://www.youtube.com/watch?v=f9V-rV6huQM",
+      "title": "췌장암 치료의 결정 2",
+      "slug": "pancreas"
+    },
+    {
+      "id": "JqZpEMPLhNA",
+      "url": "https://www.youtube.com/watch?v=JqZpEMPLhNA",
+      "title": "췌장암의 치료결정 1",
+      "slug": "pancreas"
+    },
+    {
+      "id": "zuD0nHcXyak",
+      "url": "https://www.youtube.com/watch?v=zuD0nHcXyak",
+      "title": "갑상선암의 치료결정 9",
+      "slug": "thyroid"
+    },
+    {
+      "id": "DIV7snFNtBg",
+      "url": "https://www.youtube.com/watch?v=DIV7snFNtBg",
+      "title": "갑상선암의 치료결정 3",
+      "slug": "thyroid"
+    },
+    {
+      "id": "sdmW07E7O1k",
+      "url": "https://www.youtube.com/watch?v=sdmW07E7O1k",
+      "title": "갑상선암의 치료결정 2",
+      "slug": "thyroid"
+    },
+    {
+      "id": "XQ49EoTwxro",
+      "url": "https://www.youtube.com/watch?v=XQ49EoTwxro",
+      "title": "갑상선암 치료의 결정 1",
+      "slug": "thyroid"
+    },
+    {
+      "id": "Q_zX7XEE2bw",
+      "url": "https://www.youtube.com/watch?v=Q_zX7XEE2bw",
+      "title": "전립서 암의 치료 결정 10",
+      "slug": "prostate"
+    },
+    {
+      "id": "C8vYgfZw4Qk",
+      "url": "https://www.youtube.com/watch?v=C8vYgfZw4Qk",
+      "title": "전립선암의 치료결정 7",
+      "slug": "prostate"
+    },
+    {
+      "id": "hdDR-pX4jSU",
+      "url": "https://www.youtube.com/watch?v=hdDR-pX4jSU",
+      "title": "전립선암의 치료결정 6",
+      "slug": "prostate"
+    },
+    {
+      "id": "G-exRG6RVIQ",
+      "url": "https://www.youtube.com/watch?v=G-exRG6RVIQ",
+      "title": "전립선암의 치료결정 5",
+      "slug": "prostate"
+    },
+    {
+      "id": "a2Lil_SUeNI",
+      "url": "https://www.youtube.com/watch?v=a2Lil_SUeNI",
+      "title": "전립선암의 치료결정 4",
+      "slug": "prostate"
+    },
+    {
+      "id": "W7g8LAQl4Yw",
+      "url": "https://www.youtube.com/watch?v=W7g8LAQl4Yw",
+      "title": "전립선암의 치료결정 3",
+      "slug": "prostate"
+    },
+    {
+      "id": "ylwxDLQFa6M",
+      "url": "https://www.youtube.com/watch?v=ylwxDLQFa6M",
+      "title": "전립서암의 치료결정 2",
+      "slug": "prostate"
+    },
+    {
+      "id": "GUDPGyq4NM4",
+      "url": "https://www.youtube.com/watch?v=GUDPGyq4NM4",
+      "title": "전림선암의 치료결졍 1",
+      "slug": "prostate"
+    },
+    {
+      "id": "Uc0gkT8rHQs",
+      "url": "https://www.youtube.com/watch?v=Uc0gkT8rHQs",
+      "title": "간암 치료 10",
+      "slug": "liver"
+    },
+    {
+      "id": "_DUzPciheNQ",
+      "url": "https://www.youtube.com/watch?v=_DUzPciheNQ",
+      "title": "간암 치료 9",
+      "slug": "liver"
+    },
+    {
+      "id": "YyWo_BxUg04",
+      "url": "https://www.youtube.com/watch?v=YyWo_BxUg04",
+      "title": "간암 치료 8",
+      "slug": "liver"
+    },
+    {
+      "id": "shzUc58RIDE",
+      "url": "https://www.youtube.com/watch?v=shzUc58RIDE",
+      "title": "간암 치료 7",
+      "slug": "liver"
+    },
+    {
+      "id": "crPBIfP_tXc",
+      "url": "https://www.youtube.com/watch?v=crPBIfP_tXc",
+      "title": "간암 치료 6",
+      "slug": "liver"
+    },
+    {
+      "id": "QhynOrjwmRo",
+      "url": "https://www.youtube.com/watch?v=QhynOrjwmRo",
+      "title": "간암 치료 5",
+      "slug": "liver"
+    },
+    {
+      "id": "qeyCa79BKLE",
+      "url": "https://www.youtube.com/watch?v=qeyCa79BKLE",
+      "title": "간암 치료   4",
+      "slug": "liver"
+    },
+    {
+      "id": "NP_GTV1pfic",
+      "url": "https://www.youtube.com/watch?v=NP_GTV1pfic",
+      "title": "간암 치료 3",
+      "slug": "liver"
+    },
+    {
+      "id": "vexI0nQX-lc",
+      "url": "https://www.youtube.com/watch?v=vexI0nQX-lc",
+      "title": "간암의 치료 2",
+      "slug": "liver"
+    },
+    {
+      "id": "LpB9uuJwa94",
+      "url": "https://www.youtube.com/watch?v=LpB9uuJwa94",
+      "title": "간암 치료 1",
+      "slug": "liver"
+    },
+    {
+      "id": "ZhBrzJq2hxI",
+      "url": "https://www.youtube.com/watch?v=ZhBrzJq2hxI",
+      "title": "대장암 치료 10",
+      "slug": "colorectal"
+    },
+    {
+      "id": "xXfStYuGY28",
+      "url": "https://www.youtube.com/watch?v=xXfStYuGY28",
+      "title": "대장암 치료 9",
+      "slug": "colorectal"
+    },
+    {
+      "id": "0UvezPjQNqo",
+      "url": "https://www.youtube.com/watch?v=0UvezPjQNqo",
+      "title": "대장암의 치료 8",
+      "slug": "colorectal"
+    },
+    {
+      "id": "S1mOFM03g8Y",
+      "url": "https://www.youtube.com/watch?v=S1mOFM03g8Y",
+      "title": "대장암 치료 7",
+      "slug": "colorectal"
+    },
+    {
+      "id": "S3aCvx22GBk",
+      "url": "https://www.youtube.com/watch?v=S3aCvx22GBk",
+      "title": "대장암 치료 6",
+      "slug": "colorectal"
+    },
+    {
+      "id": "n7GEWpJ6TNY",
+      "url": "https://www.youtube.com/watch?v=n7GEWpJ6TNY",
+      "title": "대장암 치료 5",
+      "slug": "colorectal"
+    },
+    {
+      "id": "qYwocseEQeU",
+      "url": "https://www.youtube.com/watch?v=qYwocseEQeU",
+      "title": "대장암 치료 4",
+      "slug": "colorectal"
+    },
+    {
+      "id": "KQJTes_Rybk",
+      "url": "https://www.youtube.com/watch?v=KQJTes_Rybk",
+      "title": "대장암 치료 3",
+      "slug": "colorectal"
+    },
+    {
+      "id": "0qKd7oZxn8g",
+      "url": "https://www.youtube.com/watch?v=0qKd7oZxn8g",
+      "title": "대장암 치료 2",
+      "slug": "colorectal"
+    },
+    {
+      "id": "Xe_fBUjDzt4",
+      "url": "https://www.youtube.com/watch?v=Xe_fBUjDzt4",
+      "title": "대장암의 치료 1",
+      "slug": "colorectal"
+    },
+    {
+      "id": "3Rx-NMwzAiw",
+      "url": "https://www.youtube.com/watch?v=3Rx-NMwzAiw",
+      "title": "유방암 시리즈 10",
+      "slug": "breast"
+    },
+    {
+      "id": "5LL5pBG-W9E",
+      "url": "https://www.youtube.com/watch?v=5LL5pBG-W9E",
+      "title": "유방암 시리즈 9",
+      "slug": "breast"
+    },
+    {
+      "id": "cut_JutQFXo",
+      "url": "https://www.youtube.com/watch?v=cut_JutQFXo",
+      "title": "유방암 시리즈 8",
+      "slug": "breast"
+    },
+    {
+      "id": "jq3-b6eICrY",
+      "url": "https://www.youtube.com/watch?v=jq3-b6eICrY",
+      "title": "유방암 시리즈 7",
+      "slug": "breast"
+    },
+    {
+      "id": "1xp-Dczlnx8",
+      "url": "https://www.youtube.com/watch?v=1xp-Dczlnx8",
+      "title": "유방암 시리즈 6",
+      "slug": "breast"
+    },
+    {
+      "id": "zz34m6A4yLc",
+      "url": "https://www.youtube.com/watch?v=zz34m6A4yLc",
+      "title": "유방암 시리즈 5",
+      "slug": "breast"
+    },
+    {
+      "id": "gsPXbR-6Bj0",
+      "url": "https://www.youtube.com/watch?v=gsPXbR-6Bj0",
+      "title": "유방암 시리즈 4",
+      "slug": "breast"
+    },
+    {
+      "id": "3sghMeTazzA",
+      "url": "https://www.youtube.com/watch?v=3sghMeTazzA",
+      "title": "유방암 시리즈 3 #apuda",
+      "slug": "breast"
+    },
+    {
+      "id": "bg8syu9wv50",
+      "url": "https://www.youtube.com/watch?v=bg8syu9wv50",
+      "title": "유방암 시리즈 2 #apuda",
+      "slug": "breast"
+    },
+    {
+      "id": "p1dkQWLjbHs",
+      "url": "https://www.youtube.com/watch?v=p1dkQWLjbHs",
+      "title": "유방암 시리즈 1",
+      "slug": "breast"
+    },
+    {
+      "id": "r-cjbOs9Vwo",
+      "url": "https://www.youtube.com/watch?v=r-cjbOs9Vwo",
+      "title": "폐암 시리즈 10",
+      "slug": "lung"
+    },
+    {
+      "id": "wsgrwdblopQ",
+      "url": "https://www.youtube.com/watch?v=wsgrwdblopQ",
+      "title": "폐암 시리즈 9",
+      "slug": "lung"
+    },
+    {
+      "id": "vAjxaaJQE5I",
+      "url": "https://www.youtube.com/watch?v=vAjxaaJQE5I",
+      "title": "폐암 시리즈 8 #apuda",
+      "slug": "lung"
+    },
+    {
+      "id": "zkmKwV-sca4",
+      "url": "https://www.youtube.com/watch?v=zkmKwV-sca4",
+      "title": "폐암 시리즈 7",
+      "slug": "lung"
+    },
+    {
+      "id": "oDVwdiGfUVI",
+      "url": "https://www.youtube.com/watch?v=oDVwdiGfUVI",
+      "title": "폐암 시리즈 6",
+      "slug": "lung"
+    },
+    {
+      "id": "QwJedjJExfs",
+      "url": "https://www.youtube.com/watch?v=QwJedjJExfs",
+      "title": "폐암 시리즈 5",
+      "slug": "lung"
+    },
+    {
+      "id": "AbzMhe8kByE",
+      "url": "https://www.youtube.com/watch?v=AbzMhe8kByE",
+      "title": "폐암 시리즈 4",
+      "slug": "lung"
+    },
+    {
+      "id": "TQ7S6l_J_7k",
+      "url": "https://www.youtube.com/watch?v=TQ7S6l_J_7k",
+      "title": "폐암시리즈 3",
+      "slug": "lung"
+    },
+    {
+      "id": "127ejdSahUE",
+      "url": "https://www.youtube.com/watch?v=127ejdSahUE",
+      "title": "폐암시리즈 2",
+      "slug": "lung"
+    },
+    {
+      "id": "acQU-zKfu5g",
+      "url": "https://www.youtube.com/watch?v=acQU-zKfu5g",
+      "title": "폐암 시리즈 1",
+      "slug": "lung"
+    },
+    {
+      "id": "hGvn_GukJP8",
+      "url": "https://www.youtube.com/watch?v=hGvn_GukJP8",
+      "title": "같은 위암인데,왜 사람마다 치료가 달라질까요?",
+      "slug": "stomach"
+    },
+    {
+      "id": "b9l0yrFyDG0",
+      "url": "https://www.youtube.com/watch?v=b9l0yrFyDG0",
+      "title": "위암 치료에서 HER2, PD-L1만큼또 하나 중요해진 단서가 있습니다.",
+      "slug": "stomach"
+    },
+    {
+      "id": "sCy1yjiAgVg",
+      "url": "https://www.youtube.com/watch?v=sCy1yjiAgVg",
+      "title": "같은 위암인데, HER2 양성이면 왜 치료가 달라질까요?",
+      "slug": "stomach"
+    },
+    {
+      "id": "H1BCxUUffQc",
+      "url": "https://www.youtube.com/watch?v=H1BCxUUffQc",
+      "title": "수술로 위암을 다 떼어냈는데,왜 떼어낸 조직을 다시 검사할까요?",
+      "slug": "stomach"
+    },
+    {
+      "id": "V9LEQYJMZ8Q",
+      "url": "https://www.youtube.com/watch?v=V9LEQYJMZ8Q",
+      "title": "같은 위암인데, 왜 환자마다 치료약이 다를까요?",
+      "slug": "stomach"
+    },
+    {
+      "id": "9QaZheG6IEY",
+      "url": "https://www.youtube.com/watch?v=9QaZheG6IEY",
+      "title": "위암을 수술로 다 떼어냈는데,왜 항암치료를 또 해야 할까요?",
+      "slug": "stomach"
+    },
+    {
+      "id": "qkl5Knfy8SQ",
+      "url": "https://www.youtube.com/watch?v=qkl5Knfy8SQ",
+      "title": "위암은 이미 찾았는데,수술 전 검사는 왜 이렇게 많을까요?",
+      "slug": "stomach"
+    },
+    {
+      "id": "dscAtMhzd1g",
+      "url": "https://www.youtube.com/watch?v=dscAtMhzd1g",
+      "title": "위암이 작으면 무조건 1기일까요?",
+      "slug": "stomach"
+    },
+    {
+      "id": "Tm2TbOh2qGk",
+      "url": "https://www.youtube.com/watch?v=Tm2TbOh2qGk",
+      "title": "위암이면 무조건 위를 잘라내야 할까요?",
+      "slug": "stomach"
+    },
+    {
+      "id": "BGknv84bBfY",
+      "url": "https://www.youtube.com/watch?v=BGknv84bBfY",
+      "title": "유방암 BRCA 검사, 왜 피나 침으로 할 수 있을까요?｜BRCA 검사 방법과 의미",
+      "slug": "breast"
+    },
+    {
+      "id": "2tpT0rZcKK8",
+      "url": "https://www.youtube.com/watch?v=2tpT0rZcKK8",
+      "title": "암을 자라게 하던 HER2가 어떻게 치료 표적이 될까요?｜HER2 양성 유방암 표적치료의 원리",
+      "slug": "breast"
+    },
+    {
+      "id": "fEMr4XvON4o",
+      "url": "https://www.youtube.com/watch?v=fEMr4XvON4o",
+      "title": "수술이 끝났는데 왜 약을 5년씩 먹을까요?｜유방암 항호르몬치료를 오래 하는 이유",
+      "slug": "breast"
+    },
+    {
+      "id": "kgeERA-7qD4",
+      "url": "https://www.youtube.com/watch?v=kgeERA-7qD4",
+      "title": "폐암이 뇌로 전이되면 왜 치료가 달라질까요?｜폐암 뇌전이 치료의 기준",
+      "slug": "lung"
+    },
+    {
+      "id": "gMV1TByUmhY",
+      "url": "https://www.youtube.com/watch?v=gMV1TByUmhY",
+      "title": "PD-L1이 높으면 면역항암제가 더 잘 들을까요?｜폐암 면역항암제의 기준",
+      "slug": "lung"
+    },
+    {
+      "id": "z-eEV1-paZs",
+      "url": "https://www.youtube.com/watch?v=z-eEV1-paZs",
+      "title": "같은 폐암인데 왜 치료제가 달라질까요?｜EGFR·ALK·ROS1·BRAF 검사의 이유",
+      "slug": "lung"
+    },
+    {
+      "id": "ULecr9HfgMY",
+      "url": "https://www.youtube.com/watch?v=ULecr9HfgMY",
+      "title": "같은 폐암인데 왜 더 빨리 퍼질까요?｜소세포폐암(SCLC)이 다른 이유",
+      "slug": "lung"
+    },
+    {
+      "id": "Zsm-Mzc6d8Y",
+      "url": "https://www.youtube.com/watch?v=Zsm-Mzc6d8Y",
+      "title": "같은 폐암인데 왜 치료법은 달라질까요?｜비소세포폐암(NSCLC) 유전자 검사의 이유",
+      "slug": "lung"
+    },
+    {
+      "id": "UURzRnSiL80",
+      "url": "https://www.youtube.com/watch?v=UURzRnSiL80",
+      "title": "폐경 후 피가 비쳤다면 그냥 넘기면 안 되는 이유｜자궁내막암",
+      "slug": "endometrial"
+    },
+    {
+      "id": "ZAKfYfFg_8k",
+      "url": "https://www.youtube.com/watch?v=ZAKfYfFg_8k",
+      "title": "배가 자꾸 더부룩하고 금방 배부르다면?｜난소암이 보내는 신호",
+      "slug": "ovarian"
+    },
+    {
+      "id": "vHY8xfL6RZg",
+      "url": "https://www.youtube.com/watch?v=vHY8xfL6RZg",
+      "title": "오른쪽 윗배가 아프고 눈이 노래진다면?｜담낭암 신호",
+      "slug": "biliary"
+    },
+    {
+      "id": "lQ-7ILNcoR4",
+      "url": "https://www.youtube.com/watch?v=lQ-7ILNcoR4",
+      "title": "백혈구가 계속 높다면? 하나의 유전자 스위치가 만든 CML",
+      "slug": "cml"
+    },
+    {
+      "id": "kYcRdVCqjck",
+      "url": "https://www.youtube.com/watch?v=kYcRdVCqjck",
+      "title": "멍·피로·열이 함께 나타난다면?｜급성림프모구백혈병 ALL",
+      "slug": "all"
+    },
+    {
+      "id": "M8EkTPObpe0",
+      "url": "https://www.youtube.com/watch?v=M8EkTPObpe0",
+      "title": "갑자기 멍이 늘고 쉽게 지친다면?｜급성골수성백혈병 AML",
+      "slug": "aml"
+    },
+    {
+      "id": "NGGz4EXMOGo",
+      "url": "https://www.youtube.com/watch?v=NGGz4EXMOGo",
+      "title": "평생 있던 점이 갑자기 변한다면?｜흑색종 ABCDE 법칙",
+      "slug": "melanoma"
+    },
+    {
+      "id": "venPU4FCMF8",
+      "url": "https://www.youtube.com/watch?v=venPU4FCMF8",
+      "title": "허리통증·빈혈·신장수치가 함께 이상하다면?｜다발골수종",
+      "slug": "myeloma"
+    },
+    {
+      "id": "RcHn43h-Ulo",
+      "url": "https://www.youtube.com/watch?v=RcHn43h-Ulo",
+      "title": "열·야간발한·체중감소가 반복된다면?｜T세포 림프종",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "IVTmLvbJsus",
+      "url": "https://www.youtube.com/watch?v=IVTmLvbJsus",
+      "title": "같은 림프종인데 치료가 완전히 다른 이유｜B세포 림프종",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "5sadAN9d3mI",
+      "url": "https://www.youtube.com/watch?v=5sadAN9d3mI",
+      "title": "목의 멍울이 안 아픈데 계속 커진다면?｜림프종이 보내는 신호",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "vb6TMSMt9ZM",
+      "url": "https://www.youtube.com/watch?v=vb6TMSMt9ZM",
+      "title": "밥은 걸리고 물은 잘 넘어간다면?｜식도암의 대표 신호",
+      "slug": "esophageal"
+    },
+    {
+      "id": "eVMT3Fumyp0",
+      "url": "https://www.youtube.com/watch?v=eVMT3Fumyp0",
+      "title": "아프지 않은데 소변에 피가 보인다면?｜신장암 신호",
+      "slug": "kidney"
+    },
+    {
+      "id": "Xv0v8ey5I5s",
+      "url": "https://www.youtube.com/watch?v=Xv0v8ey5I5s",
+      "title": "통증 없이 혈뇨가 나왔다면?｜방광암이 보내는 신호",
+      "slug": "bladder"
+    },
+    {
+      "id": "SOZfJLWt-h4",
+      "url": "https://www.youtube.com/watch?v=SOZfJLWt-h4",
+      "title": "소변이 잘 나온다고 전립선암이 아닌 것은 아닙니다",
+      "slug": "prostate"
+    },
+    {
+      "id": "ZFXNrlaHlwI",
+      "url": "https://www.youtube.com/watch?v=ZFXNrlaHlwI",
+      "title": "갑상선 혹, 크기보다 더 중요한 것이 있습니다｜갑상선암",
+      "slug": "thyroid"
+    },
+    {
+      "id": "MNCO3DbyU5w",
+      "url": "https://www.youtube.com/watch?v=MNCO3DbyU5w",
+      "title": "간암은 왜 증상이 생기기 전에 찾아야 할까요?",
+      "slug": "liver"
+    },
+    {
+      "id": "Xg7EZCIZpPk",
+      "url": "https://www.youtube.com/watch?v=Xg7EZCIZpPk",
+      "title": "눈이 노래지고 살까지 빠진다면?｜췌장암이 보내는 신호",
+      "slug": "pancreas"
+    },
+    {
+      "id": "1CAGtf1Z5pE",
+      "url": "https://www.youtube.com/watch?v=1CAGtf1Z5pE",
+      "title": "치질인 줄 알았는데 혈변이 반복된다면?｜대장암 신호",
+      "slug": "colorectal"
+    },
+    {
+      "id": "M0xitOz8aqY",
+      "url": "https://www.youtube.com/watch?v=M0xitOz8aqY",
+      "title": "소화불량이 오래가고 체중까지 줄었다면?｜위암 신호",
+      "slug": "stomach"
+    },
+    {
+      "id": "aF7xP23nFlU",
+      "url": "https://www.youtube.com/watch?v=aF7xP23nFlU",
+      "title": "유방 멍울, 크기보다 더 중요한 변화가 있습니다｜유방암",
+      "slug": "breast"
+    },
+    {
+      "id": "-7cSavbJs-o",
+      "url": "https://www.youtube.com/watch?v=-7cSavbJs-o",
+      "title": "기침이 3주 넘게 계속되고 피가 섞인다면?｜폐암 신호",
+      "slug": "lung"
+    },
+    {
+      "id": "00TsVw4D1Mg",
+      "url": "https://www.youtube.com/watch?v=00TsVw4D1Mg",
+      "title": "‘림프종’은 하나의 암이 아닙니다｜종류가 수십 개인 이유",
+      "slug": "lymphoma"
+    },
+    {
+      "id": "75F2bdnMgCY",
+      "url": "https://www.youtube.com/watch?v=75F2bdnMgCY",
+      "title": "갑상선 암의 치료결정 10",
+      "slug": "thyroid"
+    },
+    {
+      "id": "5Yma5jlX-NE",
+      "url": "https://www.youtube.com/watch?v=5Yma5jlX-NE",
+      "title": "갑상선 암의 치료결정 7",
+      "slug": "thyroid"
+    },
+    {
+      "id": "s3wApFOfSnU",
+      "url": "https://www.youtube.com/watch?v=s3wApFOfSnU",
+      "title": "갑상선 암의 치료결정 6",
+      "slug": "thyroid"
+    },
+    {
+      "id": "mhthbv6xtso",
+      "url": "https://www.youtube.com/watch?v=mhthbv6xtso",
+      "title": "갑상선 암의 치료결정 5 #암치료",
+      "slug": "thyroid"
+    },
+    {
+      "id": "QerjYj23aEc",
+      "url": "https://www.youtube.com/watch?v=QerjYj23aEc",
+      "title": "갑상선 암의 치료결정 4",
+      "slug": "thyroid"
+    }
+  ],
+  "held": [
+    {
+      "id": "nSybzEXOGl4",
+      "reason": "bone/Ewing versus soft tissue scope"
+    },
+    {
+      "id": "h0Zuu_QVQFs",
+      "reason": "broad sarcoma scope, not explicitly soft tissue"
+    },
+    {
+      "id": "Fqbvd0BspD0",
+      "reason": "broad brain tumor scope, not explicitly glioblastoma"
+    },
+    {
+      "id": "cUscuyDN9Gs",
+      "reason": "duplicate prostate episode 9 title, compare contents before selection"
+    },
+    {
+      "id": "Q65G-YCmq20",
+      "reason": "duplicate prostate episode 8 title, compare contents before selection"
+    },
+    {
+      "id": "X6k8eSxib84",
+      "reason": "duplicate prostate episode 9 title, compare contents before selection"
+    },
+    {
+      "id": "NJOxoj5CiAs",
+      "reason": "duplicate prostate episode 8 title, compare contents before selection"
+    }
+  ],
+  "additionalWhitespaceMatches": [
+    "75F2bdnMgCY",
+    "5Yma5jlX-NE",
+    "s3wApFOfSnU",
+    "mhthbv6xtso",
+    "QerjYj23aEc"
+  ],
+  "limitations": [
+    "Title mapping not clinical content review",
+    "No short-form assumption; new entries externalOnly",
+    "Duplicate-number prostate episodes withheld pending content comparison",
+    "Explicit title-only mapping; general educational series excluded"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-07",
+  "snapshotStatus": "partial_day",
+  "source": "Jetpack and Metricool connector readback, user-provided Google Search Console overview screenshot",
+  "blogDaily": [
+    {
+      "date": "2026-12-05",
+      "views": 14,
+      "visitors": 5
+    },
+    {
+      "date": "2026-12-06",
+      "views": 18,
+      "visitors": 4
+    },
+    {
+      "date": "2026-12-07",
+      "views": 17,
+      "visitors": 3,
+      "partial": true
+    }
+  ],
+  "blogOutbound": {
+    "start": "2026-12-05",
+    "end": "2026-12-07",
+    "partial": true,
+    "apudaClicks": 2,
+    "legacyNetlifyClicks": 1
+  },
+  "instagram": {
+    "postId": 457080147,
+    "status": "PUBLISHED",
+    "autoPublish": true,
+    "publicUrl": "https://www.instagram.com/p/DgoT9cbm0kG/",
+    "publishedScheduledFor": "2026-12-07T11:03:00+09:00",
+    "duplicateManualRecord": 457055590,
+    "analyticsStatus": "reported_partial_day",
+    "analytics": {
+      "windowStart": "2026-12-07",
+      "windowEnd": "2026-12-07",
+      "organicReach": 15,
+      "organicViews": 28,
+      "organicLikes": 0,
+      "organicComments": 0,
+      "organicSaves": 0,
+      "organicShares": null,
+      "source": "Metricool IGPO06/14/28/13/08/15/27; same public URL"
+    }
+  },
+  "googleOverview": {
+    "clicks": 50,
+    "indexed": 462,
+    "notIndexed": 319,
+    "property": null,
+    "exactPeriod": null,
+    "impressions": null,
+    "ctr": null,
+    "position": null,
+    "eligibleIndexRate": null,
+    "note": "Screenshot overview only, property and exact dates unconfirmed; do not ingest as finalized performance totals"
+  },
+  "naver": {
+    "registeredSites": [
+      "https://apuda.app",
+      "https://blog.apuda.app"
+    ],
+    "source": "user screenshot",
+    "metrics": null
+  },
+  "limitations": [
+    "No causal attribution",
+    "Do not add daily unique browsers",
+    "Do not publish raw search queries",
+    "Legacy Netlify domain click is investigation candidate, not verified broken URL"
+  ]
+}

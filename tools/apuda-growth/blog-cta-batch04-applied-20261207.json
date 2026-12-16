@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-07",
+  "scope": "Eleven existing published posts, href-only edits",
+  "pilotRun": 47755102287,
+  "rollbackBlob": "06a784414e0f22dfc261baa8750b1ce52de4c28c",
+  "passed": 11,
+  "rows": [
+    {
+      "id": 215,
+      "slug": "colorectal",
+      "link": "https://blog.apuda.app/%eb%8c%80%ec%9e%a5%ec%95%94%c2%b7%ec%a7%81%ec%9e%a5%ec%95%94-%ec%b0%a8%ec%9d%b4%ec%99%80-%ec%b9%98%eb%a3%8c-%ed%95%b5%ec%8b%ac/",
+      "modified": "2026-12-07T14:35:02",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 429,
+      "slug": "lung",
+      "link": "https://blog.apuda.app/%ed%8f%90%ec%95%94-%ec%a7%84%eb%8b%a8-%ea%b2%80%ec%82%ac-ct%eb%b6%80%ed%84%b0-%ec%a1%b0%ec%a7%81%ea%b2%80%ec%82%ac%ea%b9%8c%ec%a7%80/",
+      "modified": "2026-12-07T14:35:13",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 381,
+      "slug": "liver",
+      "link": "https://blog.apuda.app/%ea%b0%84%ec%95%94-%ec%a7%84%eb%8b%a8-%ea%b2%80%ec%82%ac%ec%99%80-b%ed%98%95%ea%b0%84%ec%97%bc%ec%9d%98-%ec%97%b0%ea%b4%80%ec%84%b1/",
+      "modified": "2026-12-07T14:35:23",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 317,
+      "slug": "kidney",
+      "link": "https://blog.apuda.app/%ec%8b%a0%ec%9e%a5%ec%95%94-%ec%a7%84%eb%8b%a8-%ea%b2%80%ec%82%ac%ec%99%80-%ed%88%ac%eb%aa%85%ec%84%b8%ed%8f%ac%ed%98%95-%ec%8b%a0%ec%9e%a5%ec%95%94%ec%9d%98-%ed%8a%b9%ec%a7%95/",
+      "modified": "2026-12-07T14:35:35",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 257,
+      "slug": "endometrial",
+      "link": "https://blog.apuda.app/%ec%9e%90%ea%b6%81%eb%82%b4%eb%a7%89%ec%95%94-%ec%a1%b0%ec%a7%81%ea%b2%80%ec%82%ac%ec%99%80-%ec%a4%91%ec%9a%94-%ec%a0%95%eb%b3%b4/",
+      "modified": "2026-12-07T14:35:55",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 213,
+      "slug": "colorectal",
+      "link": "https://blog.apuda.app/%eb%8c%80%ec%9e%a5%ec%95%94-%ec%98%88%eb%b0%a9%ea%b3%bc-%ec%b9%98%eb%a3%8c%ec%9d%98-%ec%8b%9c%ec%9e%91-%eb%82%b4%ec%8b%9c%ea%b2%bd%eb%b6%80%ed%84%b0-%ec%9c%a0%ec%a0%84%ec%9e%90-%ea%b2%80%ec%82%ac/",
+      "modified": "2026-12-07T14:36:07",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 427,
+      "slug": "lung",
+      "link": "https://blog.apuda.app/%ed%8f%90%ec%95%94-%ec%b4%88%ea%b8%b0-%ec%a6%9d%ec%83%81%ea%b3%bc-%ec%a0%80%ec%84%a0%eb%9f%89-%ed%9d%89%eb%b6%80-ct-%ea%b2%80%ec%82%ac%ec%9d%98-%ec%a4%91%ec%9a%94%ec%84%b1/",
+      "modified": "2026-12-07T14:36:19",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 379,
+      "slug": "liver",
+      "link": "https://blog.apuda.app/%ea%b0%84%ec%95%94-%ec%b4%88%ea%b8%b0-%ec%a6%9d%ec%83%81%ea%b3%bc-%ec%9c%84%ed%97%98-%ec%8b%a0%ed%98%b8-%ec%a1%b0%ea%b8%b0-%eb%b0%9c%ea%b2%ac%ec%9d%84-%ec%9c%84%ed%95%9c-%ea%b2%80%ec%82%ac/",
+      "modified": "2026-12-07T14:36:31",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 315,
+      "slug": "kidney",
+      "link": "https://blog.apuda.app/%ec%8b%a0%ec%9e%a5%ec%95%94-%ec%b4%88%ea%b8%b0-%ec%a6%9d%ec%83%81%ea%b3%bc-%ec%9c%84%ed%97%98-%ec%8b%a0%ed%98%b8-%eb%b3%b5%eb%b6%80-ct-%ea%b2%80%ec%82%ac%ea%b0%80-%ec%a4%91%ec%9a%94%ed%95%9c/",
+      "modified": "2026-12-07T14:36:53",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 255,
+      "slug": "endometrial",
+      "link": "https://blog.apuda.app/%ec%9e%90%ea%b6%81%eb%82%b4%eb%a7%89%ec%95%94-%ec%b4%88%ea%b8%b0-%ec%a6%9d%ec%83%81%ea%b3%bc-%ea%b2%80%ec%82%ac%ec%9d%98-%ec%a4%91%ec%9a%94%ec%84%b1/",
+      "modified": "2026-12-07T14:37:02",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    },
+    {
+      "id": 211,
+      "slug": "colorectal",
+      "link": "https://blog.apuda.app/%eb%8c%80%ec%9e%a5%ec%95%94-%ec%b4%88%ea%b8%b0-%ec%a6%9d%ec%83%81%ea%b3%bc-%eb%b6%84%eb%b3%80%ec%9e%a0%ed%98%88%ea%b2%80%ec%82%ac-%ea%bc%ad-%ec%95%8c%ec%95%84%eb%91%90%ec%84%b8%ec%9a%94/",
+      "modified": "2026-12-07T14:37:15",
+      "status": "publish",
+      "exactCandidateMatch": true,
+      "onlyHrefChanged": true,
+      "metadataPreserved": true
+    }
+  ],
+  "limitations": [
+    "Canonical disease URLs and query behavior verified in six-post pilot; exact new post-specific URLs not individually HTTP tested",
+    "Public rendered HTML verified after each write through WordPress API, not browser cache",
+    "No visit or conversion lift measured",
+    "No Netlify deployment"
+  ]
+}

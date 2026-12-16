@@ -1,0 +1,434 @@
+{
+  "period": {
+    "from": "2026-11-07T00:00:00+09:00",
+    "to": "2026-12-07T23:59:59+09:00",
+    "partialEnd": true
+  },
+  "source": "Metricool YouTube published-in-range and daily evolution; connector may limit result size; not full inventory",
+  "catalog": {
+    "path": "public-site/assets/apuda-cancer-videos.js",
+    "blob": "810707ee12a3661ce96268f969e394ebc40aefd8",
+    "uniqueIds": 118
+  },
+  "channel": {
+    "daysWithViews": 28,
+    "observedViews": 32618,
+    "observedPublished": 106,
+    "observedGained": 52,
+    "observedLost": 6,
+    "latestSubscribers": "364.0",
+    "missingViewsDates": [
+      "20261205",
+      "20261206",
+      "20261207"
+    ]
+  },
+  "videoRows": 106,
+  "alreadyCataloged": 82,
+  "missingCatalogIds": 24,
+  "viewsAvailable": 0,
+  "candidateGroups": {
+    "cml": 11,
+    "all": 0,
+    "aml": 0,
+    "hodgkin": 1,
+    "brain": 0,
+    "myeloma": 0,
+    "melanoma": 0,
+    "sarcoma": 1,
+    "lung": 0,
+    "bladder": 0,
+    "vaccine": 10
+  },
+  "candidates": [
+    {
+      "id": "QeLf-36LHaA",
+      "url": "https://www.youtube.com/watch?v=QeLf-36LHaA",
+      "title": "Ep01 호지킨림프종HL",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "hodgkin"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "NX5qT0FCFSU",
+      "url": "https://www.youtube.com/watch?v=NX5qT0FCFSU",
+      "title": "Ep10 만성골수성백혈병CML",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "avPgoecWEeE",
+      "url": "https://www.youtube.com/watch?v=avPgoecWEeE",
+      "title": "Ep09 만성골수성백혈병CML",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "5lLg22E85OA",
+      "url": "https://www.youtube.com/watch?v=5lLg22E85OA",
+      "title": "Ep08 만성골수성백혈병CML #아프다",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "-nTaTg6hADY",
+      "url": "https://www.youtube.com/watch?v=-nTaTg6hADY",
+      "title": "Ep07 만성골수성백혈병CML #아프다",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "xxxwYasLKeQ",
+      "url": "https://www.youtube.com/watch?v=xxxwYasLKeQ",
+      "title": "Ep06 만성골수성백혈병CML",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "qNbEJqAuvRs",
+      "url": "https://www.youtube.com/watch?v=qNbEJqAuvRs",
+      "title": "Ep05 만성골수성백혈병CML",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "mXhGEGuQ3f8",
+      "url": "https://www.youtube.com/watch?v=mXhGEGuQ3f8",
+      "title": "Ep04 만성골수성백혈병CML",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "IeKCCGAz1O0",
+      "url": "https://www.youtube.com/watch?v=IeKCCGAz1O0",
+      "title": "Ep03 만성골수성백혈병CML",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "8DIxG0I1ZeE",
+      "url": "https://www.youtube.com/watch?v=8DIxG0I1ZeE",
+      "title": "Ep02 만성골수성백혈병CML",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "i1nvnXXQf1I",
+      "url": "https://www.youtube.com/watch?v=i1nvnXXQf1I",
+      "title": "Ep01 만성골수성백혈병CML",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "PCScJoH06H4",
+      "url": "https://www.youtube.com/watch?v=PCScJoH06H4",
+      "title": "ApuDa 만성골수성백혈병CML  치료의 결정",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "cml"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "h9E4-rGi_fE",
+      "url": "https://www.youtube.com/watch?v=h9E4-rGi_fE",
+      "title": "ApuDa 백신 핵심 1~10편 합본",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "LjblMYBn9Gs",
+      "url": "https://www.youtube.com/watch?v=LjblMYBn9Gs",
+      "title": "EP10 · 암 백신과 감염병 백신의 차이",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "bXCa9oxpgnY",
+      "url": "https://www.youtube.com/watch?v=bXCa9oxpgnY",
+      "title": "EP09 · 접종 후 열이 나는 이유",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "jgvr1t8U9dE",
+      "url": "https://www.youtube.com/watch?v=jgvr1t8U9dE",
+      "title": "EP08 · 백신을 맞아도 감염되는 이유",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "S7dGKPWMIu4",
+      "url": "https://www.youtube.com/watch?v=S7dGKPWMIu4",
+      "title": "EP07 · 면역증강제는 무슨 일을 할까",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "6dzWA2N2F3M",
+      "url": "https://www.youtube.com/watch?v=6dzWA2N2F3M",
+      "title": "EP06 · 추가접종은 면역계를 어떻게 깨울까",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "NspnO7-2eLA",
+      "url": "https://www.youtube.com/watch?v=NspnO7-2eLA",
+      "title": "EP05 · mRNA를 운반하는 LNP의 비밀",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "-idpCoRNbfQ",
+      "url": "https://www.youtube.com/watch?v=-idpCoRNbfQ",
+      "title": "EP04 · T세포는 감염된 세포를 어떻게 찾을까",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "kdCBUNTsjf0",
+      "url": "https://www.youtube.com/watch?v=kdCBUNTsjf0",
+      "title": "EP03 · 항체는 바이러스를 어떻게 막을까",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "MwfljLQxEGQ",
+      "url": "https://www.youtube.com/watch?v=MwfljLQxEGQ",
+      "title": "EP02 · 독감백신을 매년 맞아야 하는 이유",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "FP-RKksp7o4",
+      "url": "https://www.youtube.com/watch?v=FP-RKksp7o4",
+      "title": "Ep01 기존 백신과 mRNA 백신의 차이",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "vaccine"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    },
+    {
+      "id": "nSybzEXOGl4",
+      "url": "https://www.youtube.com/watch?v=nSybzEXOGl4",
+      "title": "Ep09 골육종과 유잉육종은 치료가 다릅니다 #아프다",
+      "alreadyCataloged": false,
+      "views": null,
+      "minutes": null,
+      "avg": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "explicitTitleGroups": [
+        "sarcoma"
+      ],
+      "status": "review_title_and_content_before_catalog_change"
+    }
+  ],
+  "limitations": [
+    "Catalog absence is not website-wide absence",
+    "Do not infer popularity from null video metrics",
+    "Do not infer a disease for title with no explicit group",
+    "Verify playlist, actual content, visibility, duplication and clinical scope before public catalog changes",
+    "No publish or deploy"
+  ]
+}
