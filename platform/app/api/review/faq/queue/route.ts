@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { chooseLatestReviewEvent, isReviewEventCurrent, reviewCycleStart } from "@/lib/faq-review-cycle";
+import { readCompleteLedger } from "@/lib/faq-review-ledger";
 import { createClient } from "@/lib/supabase/server";
 import {
   buildFAQSourceSnapshot,
@@ -35,7 +37,7 @@ export async function GET(request: Request) {
 
   const { data: reviewer, error: reviewerError } = await supabase
     .from("faq_clinician_reviewers")
-    .select("user_id,is_active")
+    .select("user_id,is_active,credential_verified_at")
     .eq("user_id", user.id)
     .maybeSingle();
 
@@ -44,7 +46,7 @@ export async function GET(request: Request) {
 
   const { data: assignments, error: assignmentError } = await supabase
     .from("faq_clinician_assignments")
-    .select("cancer_slug,assignment_role")
+    .select("id,cancer_slug,assignment_role,active,assigned_at,ended_at")
     .eq("reviewer_user_id", user.id)
     .eq("active", true)
     .order("cancer_slug", { ascending: true });
@@ -55,9 +57,10 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const cancerSlug = url.searchParams.get("cancerSlug") || "";
   if (!isFAQCancerSlug(cancerSlug)) return errorResponse("invalid_cancer_slug", 400);
-  if (!assignments.some((assignment) => assignment.cancer_slug === cancerSlug)) {
-    return errorResponse("cancer_not_assigned", 403);
-  }
+  const assignment = assignments.find((entry) => entry.cancer_slug === cancerSlug);
+  if (!assignment) return errorResponse("cancer_not_assigned", 403);
+  const cycle = reviewCycleStart(assignment, reviewer);
+  if (cycle === null) return errorResponse("reviewer_credential_or_assignment_invalid", 403);
 
   const statusFilter = url.searchParams.get("status") || "all";
   if (!ALLOWED_FILTERS.has(statusFilter)) return errorResponse("invalid_status_filter", 400);
@@ -75,21 +78,27 @@ export async function GET(request: Request) {
     return errorResponse("faq_content_unavailable", 503);
   }
 
-  const { data: events, error: eventError } = await supabase
-    .from("faq_review_events")
-    .select(
-      "cancer_slug,faq_item_id,item_number,item_version,content_sha256,decision,reviewer_note,created_at"
-    )
-    .eq("cancer_slug", cancerSlug)
-    .eq("reviewer_user_id", user.id)
-    .order("created_at", { ascending: false })
-    .limit(2000);
-
-  if (eventError) return errorResponse("review_history_unavailable", 500);
+  type QueueEvent = {
+    id: string; cancer_slug: string; faq_item_id: string; item_number: number;
+    item_version: string; content_sha256: string; decision: "approved" | "changes_requested" | "rejected" | "deferred";
+    reviewer_note: string; created_at: string;
+  };
+  let events: QueueEvent[];
+  try {
+    events = await readCompleteLedger<QueueEvent>((from, to) => supabase
+      .from("faq_review_events")
+      .select("id,cancer_slug,faq_item_id,item_number,item_version,content_sha256,decision,reviewer_note,created_at", { count: "exact" })
+      .eq("cancer_slug", cancerSlug)
+      .eq("reviewer_user_id", user.id)
+      .order("id", { ascending: true })
+      .range(from, to), (row) => row.id, "review_history_unavailable", 10000);
+  } catch {
+    return errorResponse("review_history_unavailable", 503);
+  }
 
   const latestByItem = new Map<string, NonNullable<typeof events>[number]>();
   for (const event of events || []) {
-    if (!latestByItem.has(event.faq_item_id)) latestByItem.set(event.faq_item_id, event);
+    latestByItem.set(event.faq_item_id, chooseLatestReviewEvent(latestByItem.get(event.faq_item_id), event));
   }
 
   const mapped = document.items.map((item: FAQReviewItem) => {
@@ -103,7 +112,7 @@ export async function GET(request: Request) {
       ? "invalid"
       : !latest
         ? "pending"
-        : latest.content_sha256 !== contentSha256
+        : !isReviewEventCurrent(latest, contentSha256, cycle)
           ? "stale"
           : latest.decision;
 
@@ -158,3 +167,4 @@ export async function GET(request: Request) {
     { headers: NO_STORE }
   );
 }
+

@@ -15,6 +15,7 @@ import {
   type FAQReviewRegistry
 } from "@/lib/faq-review-readiness";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { readCompleteLedger } from "./faq-review-ledger";
 
 async function mapWithConcurrency<T, R>(
   values: readonly T[],
@@ -35,21 +36,17 @@ async function mapWithConcurrency<T, R>(
 export async function loadFAQReviewAdminSnapshot() {
   const admin = createAdminClient();
 
-  const [reviewersResult, assignmentsResult, registryResult] = await Promise.all([
-    admin
+  const [reviewers, assignments, registryResult] = await Promise.all([
+    readCompleteLedger<FAQReviewAdminRecord>((from, to) => admin
       .from("faq_clinician_reviewers")
-      .select("user_id,is_active,credential_verified_at"),
-    admin
+      .select("user_id,is_active,credential_verified_at", { count: "exact" })
+      .order("user_id", { ascending: true }).range(from, to), (row) => row.user_id, "reviewer_ledger_unavailable", 10000),
+    readCompleteLedger<FAQReviewAssignmentRecord>((from, to) => admin
       .from("faq_clinician_assignments")
-      .select("cancer_slug,reviewer_user_id,assignment_role,active"),
+      .select("id,cancer_slug,reviewer_user_id,assignment_role,active,assigned_at,ended_at", { count: "exact" })
+      .order("id", { ascending: true }).range(from, to), (row) => row.id, "assignment_ledger_unavailable", 10000),
     fetchFAQReviewRegistry().catch(() => null)
   ]);
-
-  if (reviewersResult.error) throw new Error("reviewer_ledger_unavailable");
-  if (assignmentsResult.error) throw new Error("assignment_ledger_unavailable");
-
-  const reviewers = (reviewersResult.data || []) as FAQReviewAdminRecord[];
-  const assignments = (assignmentsResult.data || []) as FAQReviewAssignmentRecord[];
   const registry = (registryResult || null) as FAQReviewRegistry | null;
 
   const documentPairs = await mapWithConcurrency(
@@ -67,30 +64,10 @@ export async function loadFAQReviewAdminSnapshot() {
   const documents: Partial<Record<FAQCancerSlug, FAQDocument | null>> =
     Object.fromEntries(documentPairs);
 
-  const events: FAQReviewEventRecord[] = [];
-  const pageSize = 1000;
-  const maxEvents = 50000;
-  for (let offset = 0; offset < maxEvents; offset += pageSize) {
-    const { data, error } = await admin
-      .from("faq_review_events")
-      .select("id,cancer_slug,faq_item_id,content_sha256,decision,reviewer_user_id,created_at")
-      .order("created_at", { ascending: true })
-      .range(offset, offset + pageSize - 1);
-
-    if (error) throw new Error("review_event_ledger_unavailable");
-    const page = (data || []) as FAQReviewEventRecord[];
-    events.push(...page);
-    if (page.length < pageSize) break;
-    if (events.length >= maxEvents) {
-      const { data: overflow, error: overflowError } = await admin
-        .from("faq_review_events")
-        .select("id")
-        .range(maxEvents, maxEvents);
-      if (overflowError) throw new Error("review_event_ledger_unavailable");
-      if (overflow?.length) throw new Error("review_event_ledger_limit_exceeded");
-      break;
-    }
-  }
+  const events = await readCompleteLedger<FAQReviewEventRecord>((from, to) => admin
+    .from("faq_review_events")
+    .select("id,cancer_slug,faq_item_id,content_sha256,decision,reviewer_user_id,created_at", { count: "exact" })
+    .order("id", { ascending: true }).range(from, to), (row) => row.id || "", "review_event_ledger_unavailable", 50000);
 
   const report = buildFAQReviewReadiness({
     slugs: FAQ_CANCER_SLUGS,
@@ -118,3 +95,4 @@ export async function loadFAQReviewAdminSnapshot() {
     candidateHistoryAvailable: !candidateResult.error
   };
 }
+

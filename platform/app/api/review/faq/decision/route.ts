@@ -9,6 +9,7 @@ import {
   isFAQCancerSlug,
   isReviewableFAQItem
 } from "@/lib/faq-review";
+import { reviewCycleStart } from "@/lib/faq-review-cycle";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
 
   const { data: reviewer, error: reviewerError } = await supabase
     .from("faq_clinician_reviewers")
-    .select("user_id,is_active")
+    .select("user_id,is_active,credential_verified_at")
     .eq("user_id", user.id)
     .maybeSingle();
 
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
 
   const { data: assignment, error: assignmentError } = await supabase
     .from("faq_clinician_assignments")
-    .select("id")
+    .select("id,active,assigned_at,ended_at")
     .eq("reviewer_user_id", user.id)
     .eq("cancer_slug", cancerSlug)
     .eq("active", true)
@@ -100,6 +101,8 @@ export async function POST(request: Request) {
 
   if (assignmentError) return errorResponse("assignment_lookup_failed", 500);
   if (!assignment) return errorResponse("cancer_not_assigned", 403);
+  const initialCycle = reviewCycleStart(assignment, reviewer);
+  if (initialCycle === null) return errorResponse("reviewer_credential_or_assignment_invalid", 403);
 
   let document: FAQDocument;
   try {
@@ -137,13 +140,13 @@ export async function POST(request: Request) {
   // insert. Authenticated clients have SELECT-only access to the event ledger.
   const { data: currentReviewer, error: currentReviewerError } = await admin
     .from("faq_clinician_reviewers")
-    .select("is_active")
+    .select("is_active,credential_verified_at")
     .eq("user_id", user.id)
     .maybeSingle();
 
   const { data: currentAssignment, error: currentAssignmentError } = await admin
     .from("faq_clinician_assignments")
-    .select("id")
+    .select("id,active,assigned_at,ended_at")
     .eq("reviewer_user_id", user.id)
     .eq("cancer_slug", cancerSlug)
     .eq("active", true)
@@ -154,7 +157,11 @@ export async function POST(request: Request) {
     currentReviewerError ||
     currentAssignmentError ||
     !currentReviewer?.is_active ||
-    !currentAssignment
+    !currentAssignment ||
+    currentAssignment.id !== assignment.id ||
+    currentAssignment.assigned_at !== assignment.assigned_at ||
+    currentReviewer.credential_verified_at !== reviewer.credential_verified_at ||
+    reviewCycleStart(currentAssignment, currentReviewer) !== initialCycle
   ) {
     return errorResponse("reviewer_assignment_no_longer_active", 403);
   }
@@ -194,3 +201,4 @@ export async function POST(request: Request) {
     { headers: NO_STORE }
   );
 }
+

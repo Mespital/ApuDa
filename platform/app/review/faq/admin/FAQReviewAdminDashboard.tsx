@@ -18,6 +18,9 @@ type CancerProgress = {
   primaryReviewerCount: number;
   statuses: Record<string, number>;
   blockers: Record<string, number>;
+  actions: Array<{ itemNumber: number | null; status: string }>;
+  assignmentHistory: Array<{ id: string; role: string; active: boolean; assignedAt: string; endedAt: string | null; credentialVerifiedAt: string | null; currentCycleValid: boolean }>;
+  totalAssignmentRecords: number;
 };
 
 type ReadinessReport = {
@@ -54,7 +57,7 @@ type ProgressResponse = {
 const STATUS_LABELS: Record<string, string> = {
   approved: "현재 버전 승인",
   pending: "미검토·2차 감수 대기",
-  stale: "원문 변경",
+  stale: "원문·배정·자격 변경",
   changes_requested: "수정 요청",
   rejected: "반려",
   deferred: "보류",
@@ -79,6 +82,8 @@ export default function FAQReviewAdminDashboard() {
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [operationsSlug, setOperationsSlug] = useState("all");
+  const [actionFilter, setActionFilter] = useState("all");
 
   const loadProgress = useCallback(async () => {
     setLoading(true);
@@ -92,6 +97,7 @@ export default function FAQReviewAdminDashboard() {
       if (!response.ok) throw new Error(body.error || "progress_load_failed");
       setData(body as ProgressResponse);
     } catch (cause) {
+      setData(null);
       setError(
         cause instanceof Error && cause.message === "admin_access_required"
           ? "관리자 권한이 확인되지 않습니다."
@@ -150,7 +156,9 @@ export default function FAQReviewAdminDashboard() {
       report.totalItems === 3000 &&
       report.cancers.every((cancer) => cancer.totalItems === 100)
   );
-  const releaseReady = Boolean(report?.globalReleaseReady && corpusScopeComplete);
+  const releaseReady = Boolean(report?.globalReleaseReady && corpusScopeComplete && !error);
+  const operationsCancer = report?.cancers.find((cancer) => cancer.slug === operationsSlug) || report?.cancers[0];
+  const actionItems = operationsCancer?.actions.filter((action) => actionFilter === "all" || action.status === actionFilter) || [];
 
   return (
     <div className={styles.adminInner}>
@@ -309,6 +317,58 @@ export default function FAQReviewAdminDashboard() {
             </div>
           </section>
 
+          {operationsCancer && (
+            <section className={styles.cancerSection} aria-label="감수 운영 및 재검토 목록">
+              <div className={styles.sectionHeading}>
+                <div>
+                  <h2>감수 운영 및 재검토 목록</h2>
+                  <p>배정 기간과 자격 재확인 이후의 승인만 인정합니다. 이 화면은 조회 전용이며 의료진 배정이나 공개 상태를 변경하지 않습니다.</p>
+                </div>
+              </div>
+              <div className={styles.operationsControls}>
+                <label>암종 선택
+                  <select value={operationsCancer.slug} onChange={(event) => setOperationsSlug(event.target.value)}>
+                    {report.cancers.map((cancer) => <option key={cancer.slug} value={cancer.slug}>{cancer.name}</option>)}
+                  </select>
+                </label>
+                <label>재검토 유형
+                  <select value={actionFilter} onChange={(event) => setActionFilter(event.target.value)}>
+                    <option value="all">전체 미완료</option>
+                    {Object.entries(STATUS_LABELS).filter(([key]) => key !== "approved").map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                  </select>
+                </label>
+              </div>
+              <h3>배정 이력 (활성 전체 및 최근 종료 10건)</h3>
+              <p className={styles.muted}>전체 기록 {operationsCancer.totalAssignmentRecords}건 · 활성 {operationsCancer.activeReviewerCount}건 · 1차 {operationsCancer.primaryReviewerCount}건</p>
+              {operationsCancer.assignmentHistory.length ? (
+                <div className={styles.tableWrap}>
+                  <table>
+                    <thead><tr><th>역할</th><th>배정일</th><th>종료일</th><th>자격 확인일</th><th>현재 유효성</th></tr></thead>
+                    <tbody>{operationsCancer.assignmentHistory.map((assignment, index) => (
+                      <tr key={assignment.id || index}>
+                        <td>{assignment.role === "primary" ? "1차" : "2차"}</td>
+                        <td>{assignment.assignedAt ? formatDate(assignment.assignedAt) : "미확인"}</td>
+                        <td>{assignment.endedAt ? formatDate(assignment.endedAt) : "—"}</td>
+                        <td>{assignment.credentialVerifiedAt ? formatDate(assignment.credentialVerifiedAt) : "미확인"}</td>
+                        <td>{assignment.active ? (assignment.currentCycleValid ? "유효" : "확인 필요") : "종료"}</td>
+                      </tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              ) : <p className={styles.muted}>등록된 배정 기록이 없습니다.</p>}
+              <h3>미완료 문항 {actionItems.length}건</h3>
+              {actionItems.length ? (
+                <div className={styles.tableWrap}>
+                  <table>
+                    <thead><tr><th>문항 번호</th><th>조치 상태</th></tr></thead>
+                    <tbody>{actionItems.map((action, index) => (
+                      <tr key={index}><td>{action.itemNumber ?? "형식 확인 필요"}</td><td>{STATUS_LABELS[action.status] || action.status}</td></tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              ) : <p className={styles.muted}>선택한 유형의 미완료 문항이 없습니다.</p>}
+            </section>
+          )}
           <section className={styles.blockerSection}>
             <h2>공개 차단 사유</h2>
             {Object.keys(report.blockedByReason).length ? (
@@ -365,3 +425,4 @@ export default function FAQReviewAdminDashboard() {
     </div>
   );
 }
+

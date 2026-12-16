@@ -6,6 +6,7 @@ import {
   type FAQDocument,
   type FAQReviewItem
 } from "@/lib/faq-review";
+import { chooseLatestReviewEvent, isReviewEventCurrent, reviewCycleStart } from "./faq-review-cycle";
 
 export type FAQReviewRegistryCancer = {
   slug?: string;
@@ -25,6 +26,9 @@ export type FAQReviewAdminRecord = {
 };
 
 export type FAQReviewAssignmentRecord = {
+  id: string;
+  assigned_at: string;
+  ended_at: string | null;
   cancer_slug: string;
   reviewer_user_id: string;
   assignment_role: "primary" | "secondary";
@@ -100,7 +104,7 @@ function specialistIsAssigned(value: unknown): boolean {
   );
 }
 
-function latestEventMap(events: FAQReviewEventRecord[]) {
+export function latestEventMap(events: FAQReviewEventRecord[]) {
   const result = new Map<string, FAQReviewEventRecord>();
   for (const event of events) {
     const key = [
@@ -108,16 +112,7 @@ function latestEventMap(events: FAQReviewEventRecord[]) {
       event.faq_item_id,
       event.reviewer_user_id
     ].join("|");
-    const current = result.get(key);
-    const nextTime = Date.parse(event.created_at);
-    const currentTime = current ? Date.parse(current.created_at) : Number.NEGATIVE_INFINITY;
-    if (
-      !current ||
-      nextTime > currentTime ||
-      (nextTime === currentTime && String(event.id || "") > String(current.id || ""))
-    ) {
-      result.set(key, event);
-    }
+    result.set(key, chooseLatestReviewEvent(result.get(key), event));
   }
   return result;
 }
@@ -128,7 +123,7 @@ function getItemStatus(args: {
   sourcesValid: boolean;
   activeAssignments: FAQReviewAssignmentRecord[];
   primaryAssignmentCount: number;
-  verifiedReviewerIds: Set<string>;
+  reviewersById: Map<string, FAQReviewAdminRecord>;
   latestEvents: Map<string, FAQReviewEventRecord>;
   contentSha256: string;
 }): ReviewStatus {
@@ -138,7 +133,7 @@ function getItemStatus(args: {
     sourcesValid,
     activeAssignments,
     primaryAssignmentCount,
-    verifiedReviewerIds,
+    reviewersById,
     latestEvents,
     contentSha256
   } = args;
@@ -148,7 +143,7 @@ function getItemStatus(args: {
   if (
     activeAssignments.length === 0 ||
     primaryAssignmentCount !== 1 ||
-    activeAssignments.some((assignment) => !verifiedReviewerIds.has(assignment.reviewer_user_id))
+    activeAssignments.some((assignment) => reviewCycleStart(assignment, reviewersById.get(assignment.reviewer_user_id)) === null)
   ) {
     return "unassigned";
   }
@@ -164,7 +159,7 @@ function getItemStatus(args: {
       missing = true;
       continue;
     }
-    if (event.content_sha256 !== contentSha256) {
+    if (!isReviewEventCurrent(event, contentSha256, reviewCycleStart(assignment, reviewersById.get(assignment.reviewer_user_id)))) {
       stale = true;
       continue;
     }
@@ -183,16 +178,6 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
   const registry = getRegistryRecords(input.registry);
   const reviewersById = new Map(
     input.reviewers.map((reviewer) => [reviewer.user_id, reviewer])
-  );
-  const verifiedReviewerIds = new Set(
-    input.reviewers
-      .filter(
-        (reviewer) =>
-          reviewer.is_active &&
-          typeof reviewer.credential_verified_at === "string" &&
-          reviewer.credential_verified_at.trim()
-      )
-      .map((reviewer) => reviewer.user_id)
   );
   const latestEvents = latestEventMap(input.events);
   const globalBlockers: Record<string, number> = {};
@@ -214,9 +199,21 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
       unassigned: 0
     };
 
-    const activeAssignments = input.assignments.filter(
-      (assignment) => assignment.cancer_slug === slug && assignment.active
-    );
+    const cancerAssignments = input.assignments.filter((assignment) => assignment.cancer_slug === slug);
+    const activeAssignments = cancerAssignments.filter((assignment) => assignment.active);
+    const recentlyEnded = cancerAssignments.filter((assignment) => !assignment.active)
+      .sort((a, b) => String(b.ended_at || "").localeCompare(String(a.ended_at || "")) || String(a.id).localeCompare(String(b.id)))
+      .slice(0, 10);
+    // Administrator operations view: no reviewer IDs, names, notes or Q/A text.
+    const assignmentHistory = [...activeAssignments, ...recentlyEnded].map((assignment) => ({
+      id: assignment.id,
+      role: assignment.assignment_role,
+      active: assignment.active,
+      assignedAt: assignment.assigned_at,
+      endedAt: assignment.ended_at,
+      credentialVerifiedAt: reviewersById.get(assignment.reviewer_user_id)?.credential_verified_at || null,
+      currentCycleValid: reviewCycleStart(assignment, reviewersById.get(assignment.reviewer_user_id)) !== null
+    }));
     const primaryAssignments = activeAssignments.filter(
       (assignment) => assignment.assignment_role === "primary"
     );
@@ -249,9 +246,7 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
     for (const assignment of activeAssignments) {
       const reviewer = reviewersById.get(assignment.reviewer_user_id);
       if (
-        !reviewer ||
-        !reviewer.is_active ||
-        !verifiedReviewerIds.has(assignment.reviewer_user_id)
+        reviewCycleStart(assignment, reviewer) === null
       ) {
         unverifiedAssignmentCount += 1;
       }
@@ -261,6 +256,7 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
     }
 
     const items = document?.items || [];
+    const actions: Array<{ itemNumber: number | null; status: ReviewStatus }> = [];
     let reviewReadyItems = 0;
     let patientRetrievalReadyItems = 0;
 
@@ -268,6 +264,7 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
       if (!item || typeof item !== "object") {
         increment(statusCounts, "invalid");
         increment(itemBlockers, "invalid_faq_item");
+        actions.push({ itemNumber: null, status: "invalid" });
         continue;
       }
 
@@ -288,7 +285,7 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
             sourcesValid: allValid,
             activeAssignments,
             primaryAssignmentCount: primaryAssignments.length,
-            verifiedReviewerIds,
+            reviewersById,
             latestEvents,
             contentSha256
           });
@@ -298,6 +295,7 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
         reviewReadyItems += 1;
       } else {
         increment(itemBlockers, status);
+        actions.push({ itemNumber: Number.isInteger(item.n) ? item.n : null, status });
       }
 
       if (!reviewable) increment(itemBlockers, "invalid_faq_item");
@@ -373,6 +371,9 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
       verifiedReviewerCount: activeAssignments.length - unverifiedAssignmentCount,
       primaryReviewerCount: primaryAssignments.length,
       statuses: statusCounts,
+      actions,
+      assignmentHistory,
+      totalAssignmentRecords: cancerAssignments.length,
       blockers
     };
   });
@@ -409,3 +410,4 @@ export function buildFAQReviewReadiness(input: FAQReviewReadinessInput) {
     cancers
   };
 }
+

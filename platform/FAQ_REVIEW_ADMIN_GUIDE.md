@@ -16,6 +16,8 @@ The dashboard shows:
 - pending, stale, changes-requested, rejected and deferred items;
 - malformed FAQ rows and invalid source metadata;
 - active reviewer assignments and credential-verification coverage;
+- assignment lifecycle history (all active and the most recent ten ended rows per cancer), with verification dates and status;
+- a cancer/status filtered action queue of outstanding item numbers, without reviewer notes or question/answer text;
 - patient-retrieval readiness after all independent approval gates;
 - current release blockers and the most recent prepared candidate manifests.
 
@@ -65,10 +67,10 @@ A FAQ item is **clinically review-ready** only when:
 - its item ID, item number, question and answer pass structural validation;
 - every referenced source has a valid HTTPS URL, title and checked date;
 - exactly one active primary reviewer is assigned;
-- every active assigned reviewer is active and has credential-verification metadata;
-- every active assigned reviewer has a latest \`approved\` event for the exact current SHA-256 content fingerprint.
+- every active assigned reviewer has a valid assignment ID/start time, no end time, and an active valid credential verification timestamp;
+- every active assigned reviewer has a latest \`approved\` event for the exact current SHA-256 content fingerprint, strictly after both the current assignment start and latest credential verification.
 
-A newer \`changes_requested\`, \`rejected\` or \`deferred\` event overrides an older approval. Any content or source change makes an older review event stale.
+A newer \`changes_requested\`, \`rejected\` or \`deferred\` event overrides an older approval. A content/source change, reassignment or credential reverification makes an earlier review stale. Contradictory decisions at the same millisecond never resolve to approval. Malformed or missing cycle evidence fails closed.
 
 A FAQ item is **patient-retrieval-ready** only after clinical review readiness plus all separate publication gates:
 
@@ -100,7 +102,7 @@ The candidate manifest records only release evidence, not the patient-facing que
 - FAQ item ID, item number, version and item-level clinical approval;
 - SHA-256 fingerprint of the exact reviewed item and source snapshot;
 - source-reference identifiers;
-- each active reviewer's user ID, assignment role and latest approval-event ID;
+- each active reviewer's user ID, assignment role, assignment ID/start date, credential verification date and latest approval-event ID (manifest schema v2);
 - global approval state and candidate metadata.
 
 The manifest itself is hashed with SHA-256 and stored in \`faq_review_release_candidates\`. Candidate records are append-only. The only supported status is \`prepared\`.
@@ -117,7 +119,7 @@ Required server-only configuration:
 
 The secret key must never be exposed through \`NEXT_PUBLIC_*\`, browser bundles, logs, or client responses.
 
-The dashboard reads the current FAQ JSON documents and \`/library/review/registry.json\` server-side with cache bypass. Review events are read in pages of 1,000, with a 50,000-event safety ceiling. If the event ledger exceeds that ceiling, the API fails closed rather than reporting incomplete progress.
+The dashboard reads the current FAQ JSON documents and \`/library/review/registry.json\` server-side with cache bypass. Review events, reviewer records and assignment history are read in stable ID-ordered pages of 500, bounded to 50,000 events and 10,000 records per reviewer/assignment ledger. Exact row counts, stable unique ordering, page lengths and duplicate keys are checked; count drift, configured page truncation and overflow fail closed. This is not a transactional snapshot. If the event ledger exceeds that ceiling, the API fails closed rather than reporting incomplete progress.
 
 ## 6. Test and release sequence
 
@@ -137,3 +139,12 @@ The dashboard reads the current FAQ JSON documents and \`/library/review/registr
 The Supabase project was previously observed as INACTIVE. Neither migration has been applied to a live project, no administrator or clinician account has been provisioned, and no live RLS/API/database write has been tested.
 
 The dashboard and candidate APIs are code-complete candidates only until the separate test environment passes the sequence above. Do not deploy this feature to production or run migrations against production without explicit approval.
+
+## 8. RC8.3a operations boundary
+
+The operations panel is deliberately read-only: an authorized database operator still manages reviewer credential records and assignment lifecycle. Preserve old assignment rows, end the previous assignment and create a fresh row for any reassignment; do not reactivate a historical row or backdate a cycle. Reverification must record the new credential verification time. The offline audit assignments export must now include id, assigned_at and ended_at (null for active rows); older exports missing these fields fail closed.
+
+The new pre-insert check compares assignment IDs/start times and verification timestamps. The existing separate read and insert cannot guarantee atomicity against a reassignment concurrent with the write. Before enabling real clinician writes or adding a browser admin mutation workflow, a separately tested migration must bind the event to an assignment ID and credential cycle and use a transaction/locking guard. The database and the agent environment have no validated Supabase CLI/test project for this migration today. No identity, assignment, source document, review approval, or publication status is created or modified by this increment. Revalidate all candidates before release; historical candidates are not authorization.
+
+Additional synthetic test cases: reassignment with unchanged content, credential reverification, valid new approval, missing timestamps/assignment ID, concurrent-timestamp contradictory decisions, invalid event timestamp, active assignment with end date, and omission of reviewer identifiers in the operations view.
+

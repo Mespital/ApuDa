@@ -9,6 +9,8 @@ import {
   stableJsonStringify
 } from "@/lib/faq-review";
 import { loadFAQReviewAdminSnapshot } from "@/lib/faq-review-admin-data";
+import { latestEventMap } from "@/lib/faq-review-readiness";
+import { isReviewEventCurrent, reviewCycleStart } from "@/lib/faq-review-cycle";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/database.types";
@@ -92,23 +94,8 @@ export async function POST(request: Request) {
     "-" +
     randomUUID().slice(0, 8).toUpperCase();
 
-  const latestByReviewerItem = new Map<
-    string,
-    (typeof snapshot.events)[number]
-  >();
-  for (const event of snapshot.events) {
-    const key = [event.cancer_slug, event.faq_item_id, event.reviewer_user_id].join("|");
-    const current = latestByReviewerItem.get(key);
-    const eventTime = Date.parse(event.created_at);
-    const currentTime = current ? Date.parse(current.created_at) : Number.NEGATIVE_INFINITY;
-    if (
-      !current ||
-      eventTime > currentTime ||
-      (eventTime === currentTime && String(event.id || "") > String(current.id || ""))
-    ) {
-      latestByReviewerItem.set(key, event);
-    }
-  }
+  const latestByReviewerItem = latestEventMap(snapshot.events);
+  const reviewersById = new Map(snapshot.reviewers.map((reviewer) => [reviewer.user_id, reviewer]));
 
   let cancerManifests;
   try {
@@ -145,17 +132,22 @@ export async function POST(request: Request) {
       const reviewApprovals = activeAssignments.map((assignment) => {
         const key = [slug, faqItemId, assignment.reviewer_user_id].join("|");
         const event = latestByReviewerItem.get(key);
+        const reviewer = reviewersById.get(assignment.reviewer_user_id);
+        const cycle = reviewCycleStart(assignment, reviewer);
         if (
           !event ||
           !event.id ||
           event.decision !== "approved" ||
-          event.content_sha256 !== contentSha256
+          !isReviewEventCurrent(event, contentSha256, cycle)
         ) {
           throw new Error("release_review_ledger_changed");
         }
         return {
           reviewer_user_id: assignment.reviewer_user_id,
           assignment_role: assignment.assignment_role,
+          assignment_id: assignment.id,
+          assigned_at: assignment.assigned_at,
+          credential_verified_at: reviewer?.credential_verified_at,
           review_event_id: event.id
         };
       });
@@ -189,7 +181,7 @@ export async function POST(request: Request) {
   }
 
   const manifest = {
-    schema_version: 1,
+    schema_version: 2,
     candidate_code: candidateCode,
     generated_at: now.toISOString(),
     scope: "apuda_patient_faq_knowledge",
@@ -239,3 +231,4 @@ export async function POST(request: Request) {
     { status: 201, headers: NO_STORE }
   );
 }
+
