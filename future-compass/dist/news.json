@@ -1,8 +1,16 @@
 {
-  "checked_at": "2026-12-16T02:04:26.773094+00:00",
-  "last_success_at": "2026-12-16T02:04:26.773094+00:00",
+  "checked_at": "2026-12-16T15:11:43.582027+00:00",
+  "last_success_at": "2026-12-16T15:11:43.582027+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "How Deutsche Telekom turns conversation into connection",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "source": "OpenAI",
+      "published_at": "2026-12-16T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Gemini Decision 2: A frontier decision model",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
@@ -234,20 +242,12 @@
       "published_at": "2026-12-10T17:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "New updates to SynthID Detector",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
-      "source": "Google",
-      "published_at": "2026-12-10T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-16T02:04:26.773094+00:00",
+    "checked_at": "2026-12-16T15:11:43.582027+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -556,7 +556,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-16T02:04:26.773094+00:00",
+    "last_success_at": "2026-12-16T15:11:43.582027+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
