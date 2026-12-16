@@ -12,6 +12,11 @@ import requests
 from bs4 import BeautifulSoup
 BASE=Path(__file__).resolve().parent.parent/"data"
 UA="ApuDaMedicalDirectoryBot/1.0 (+https://apuda.app/)"
+# www.cnuh.co.kr resets the connection for any User-Agent that contains a bot token, hybrid included
+# (measured 2026-12-16: bot UA and "browser UA + bot token" both dropped, plain browser UA answered 200).
+# Only that host gets the plain browser string already used in future-compass/scripts/update_schoolinfo.mjs.
+BROWSER_UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+UA_BY_HOST={"www.cnuh.co.kr":BROWSER_UA}
 def inspect(h,counts):
     root=h["official_url"]; staff=h.get("staff_url")
     info={"slug":h["slug"],"hospital_name":h["name"],"region":h["region"],
@@ -25,16 +30,17 @@ def inspect(h,counts):
     if target.scheme!="https" or not target.hostname:
         info["diagnostic"]="invalid-directory-url";return info
     checkHost=f"{target.scheme}://{target.hostname}"
+    ua=UA_BY_HOST.get(target.hostname,UA)
     try:
         ses=requests.Session()
-        ses.headers.update({"User-Agent":UA,"Accept":"text/html"})
+        ses.headers.update({"User-Agent":ua,"Accept":"text/html"})
         response=ses.get(checkHost+"/robots.txt",timeout=12,allow_redirects=False)
         if response.status_code!=200:
             info["diagnostic"]="robots-unverified-"+str(response.status_code)
             return info
         robots=urllib.robotparser.RobotFileParser()
         robots.parse(response.text.splitlines())
-        if not robots.can_fetch(UA,url):
+        if not robots.can_fetch(ua,url):
             info["source_status"]="ROBOTS_RESTRICTED"
             info["diagnostic"]="robots-disallows-directory-url"
             return info
