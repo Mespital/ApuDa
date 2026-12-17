@@ -1,8 +1,48 @@
 {
-  "checked_at": "2026-12-17T12:40:54.573328+00:00",
-  "last_success_at": "2026-12-17T12:40:54.573328+00:00",
+  "checked_at": "2026-12-17T18:52:45.814523+00:00",
+  "last_success_at": "2026-12-17T18:52:45.814523+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "Inside our project to curb stop-and-go traffic",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/",
+      "source": "Google",
+      "published_at": "2026-12-17T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "A new fund to help scientists validate AI-generated ideas",
+      "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+      "source": "Google",
+      "published_at": "2026-12-17T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "source": "Google",
+      "published_at": "2026-12-17T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Global post-election report",
+      "url": "https://openai.com/index/global-post-election-report",
+      "source": "OpenAI",
+      "published_at": "2026-12-17T17:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "What artists taught us about creative tools in 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+      "source": "Google",
+      "published_at": "2026-12-17T14:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "PerfectTed is making AI everyone’s advantage",
       "url": "https://openai.com/business/customer-stories/perfectted",
@@ -202,52 +242,12 @@
       "published_at": "2026-12-14T18:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "Meet the new Gemini agent, built to stay steps ahead",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-      "source": "Google",
-      "published_at": "2026-12-14T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "The biggest upgrade to Gemini Live yet",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
-      "source": "Google",
-      "published_at": "2026-12-14T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Preserving human understanding in the age of superintelligence",
-      "url": "https://openai.com/index/preserving-human-understanding",
-      "source": "OpenAI",
-      "published_at": "2026-12-14T12:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "How teams across MIXI build software with Codex",
-      "url": "https://openai.com/business/customer-stories/mixi-codex",
-      "source": "OpenAI",
-      "published_at": "2026-12-14T00:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-      "source": "OpenAI",
-      "published_at": "2026-12-14T00:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-17T12:40:54.573328+00:00",
+    "checked_at": "2026-12-17T18:52:45.814523+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -556,7 +556,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-17T12:40:54.573328+00:00",
+    "last_success_at": "2026-12-17T18:52:45.814523+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
