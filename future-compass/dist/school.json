@@ -7,7 +7,7 @@
     "code": "7010087",
     "homepage": "https://seocho.sen.hs.kr/"
   },
-  "checked_at": "2026-12-17T18:52:47.272022+00:00",
+  "checked_at": "2026-12-17T23:27:04.463135+00:00",
   "keyed": true,
   "school_year": 2026,
   "grade": 1,
@@ -648,17 +648,17 @@
         "물만두튀김",
         "백김치"
       ],
-      "kcal": "824.7 Kcal",
+      "kcal": "825.0 Kcal",
       "ntr": {
-        "carb": 113.6,
-        "protein": 47.9,
+        "carb": 113.7,
+        "protein": 48.0,
         "fat": 18.6,
         "vitA": 130.3,
         "thiamin": 1.3,
         "ribo": 0.9,
         "vitC": 24.0,
         "ca": 163.5,
-        "fe": 6.7
+        "fe": 6.8
       }
     },
     {
@@ -1124,5 +1124,5 @@
     "NEIS": "true",
     "DATA": "false"
   },
-  "last_success_at": "2026-12-17T18:52:47.272022+00:00"
+  "last_success_at": "2026-12-17T23:27:04.463135+00:00"
 }
