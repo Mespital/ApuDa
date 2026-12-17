@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T10:07:19+00:00",
+  "checked_at": "2026-12-17T03:06:04+00:00",
   "registered_hospitals": 30,
   "hospitals_with_matched_doctors": 8,
   "matched_doctors": 489,
@@ -36,9 +36,9 @@
       "official_url": "https://www.snuh.org",
       "official_staff_url": "https://www.snuh.org/searchResult.do",
       "matched_doctors": 0,
-      "source_status": "REVIEW_REQUIRED",
-      "directory_http": null,
-      "diagnostic": "ConnectTimeout",
+      "source_status": "OFFICIAL_DIRECTORY_REACHABLE",
+      "directory_http": 200,
+      "diagnostic": null,
       "candidate_links": []
     },
     {
@@ -169,8 +169,8 @@
       "official_staff_url": null,
       "matched_doctors": 0,
       "source_status": "REVIEW_REQUIRED",
-      "directory_http": 200,
-      "diagnostic": "no-public-static-doctor-links-found",
+      "directory_http": null,
+      "diagnostic": "ConnectTimeout",
       "candidate_links": []
     },
     {
