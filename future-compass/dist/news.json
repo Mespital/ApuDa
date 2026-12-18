@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-18T18:42:30.399501+00:00",
-  "last_success_at": "2026-12-18T18:42:30.399501+00:00",
+  "checked_at": "2026-12-18T23:27:11.842878+00:00",
+  "last_success_at": "2026-12-18T23:27:11.842878+00:00",
   "failures": [],
   "articles": [
     {
@@ -8,6 +8,22 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
       "source": "Google",
       "published_at": "2026-12-18T16:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "source": "Google",
+      "published_at": "2026-12-18T16:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI",
+      "published_at": "2026-12-18T11:30:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
     },
@@ -30,6 +46,14 @@
     {
       "title": "Market beyond your means",
       "url": "https://openai.com/index/market-beyond-your-means",
+      "source": "OpenAI",
+      "published_at": "2026-12-18T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "From better models to faster inference with Etched",
+      "url": "https://openai.com/index/faster-inference-with-etched",
       "source": "OpenAI",
       "published_at": "2026-12-18T00:00:00+00:00",
       "category": "AI·컴퓨팅",
@@ -218,36 +242,12 @@
       "published_at": "2026-12-15T17:30:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "Helping AI understand people in their own languages and cultures",
-      "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/cultureseeds/",
-      "source": "Google",
-      "published_at": "2026-12-15T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "How scientists really use AI, according to new data",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-      "source": "Google",
-      "published_at": "2026-12-15T15:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "3 things we learned from 60 million AI interactions",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
-      "source": "Google",
-      "published_at": "2026-12-15T14:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-18T18:42:30.399501+00:00",
+    "checked_at": "2026-12-18T23:27:11.842878+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -552,7 +552,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-18T18:42:30.399501+00:00",
+    "last_success_at": "2026-12-18T23:27:11.842878+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
