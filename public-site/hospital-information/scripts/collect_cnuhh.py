@@ -8,7 +8,7 @@ import requests
 from bs4 import BeautifulSoup
 from collect_amc import REGEX,clean,clinical_role
 HOST="https://www.cnuhh.com"
-INDEX="/medical/info/dept.cs?mode=doctor&pageIndex={}"
+INDEX="/cnuhh/medical/info/dept.do?mode=doctor&pageIndex={}"
 UA="ApuDaMedicalDirectoryBot/1.0 (+https://apuda.app/)"
 def card_parser(card,source,timestamp):
     dl=card.select_one("div.doctor dl") or card.select_one("dl")
@@ -26,8 +26,8 @@ def card_parser(card,source,timestamp):
         link=urljoin(source,a.get("href",""))
         p=urlparse(link);q=parse_qs(p.query)
         if (p.scheme=="https" and p.hostname=="www.cnuhh.com" and
-            p.path=="/medical/info/dept.cs" and q.get("act")==["view"]
-            and re.fullmatch(r"[A-Z0-9]{3,12}",q.get("doctCd",[""])[0])):
+            p.path=="/cnuhh/medical/info/doctorView.do" and q.get("deptCode")
+            and re.fullmatch(r"[A-Z0-9]{3,12}",q.get("doctCode",[""])[0])):
             profile=link;break
     if not profile:return None
     role=clinical_role(department,specialty)

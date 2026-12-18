@@ -8,7 +8,7 @@ SOURCES=[
  ("ajou-cancer","https://hosp.ajoumc.or.kr","/doctor/profCancerList.do?deptNo=116",["이현우","안미선"]),
  ("ajou-urology","https://hosp.ajoumc.or.kr","/doctor/profDeptList.do?deptNo=5",["김선일","추설호"]),
  ("ajou-search","https://hosp.ajoumc.or.kr","/search/search.do?keyword=폐암",[]),
- ("hwasun","https://www.cnuhh.com","/medical/info/dept.cs?mode=doctor",["윤명하"]),
+ ("hwasun","https://www.cnuhh.com","/cnuhh/medical/info/dept.do?mode=doctor",["윤명하"]),
  ("ncc","https://www.ncc.re.kr","/ncc_about03_param.ncc?searchKey=&searchValue=&dept=",[]),
  ("kuh","https://www.kuh.ac.kr","/doctor/basicInfo.do?dr_sid=20140123",["최우석"]),
  ("snuh","https://www.snuh.org","/blog/01045/career.do",["류지곤"]),
