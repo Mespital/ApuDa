@@ -1,8 +1,40 @@
 {
-  "checked_at": "2026-12-18T12:17:15.044765+00:00",
-  "last_success_at": "2026-12-18T12:17:15.044765+00:00",
+  "checked_at": "2026-12-18T18:42:30.399501+00:00",
+  "last_success_at": "2026-12-18T18:42:30.399501+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "Introducing Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source": "Google",
+      "published_at": "2026-12-18T16:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "How we built Intelligent UI in ChatGPT",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "source": "OpenAI",
+      "published_at": "2026-12-18T08:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "OpenAI",
+      "published_at": "2026-12-18T08:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Market beyond your means",
+      "url": "https://openai.com/index/market-beyond-your-means",
+      "source": "OpenAI",
+      "published_at": "2026-12-18T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Inside our project to curb stop-and-go traffic",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/",
@@ -210,50 +242,14 @@
       "published_at": "2026-12-15T14:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "How Meesho lets AI clear low-risk pull requests",
-      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
-      "source": "OpenAI",
-      "published_at": "2026-12-15T08:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "AI use is accelerating. So is the gap between companies.",
-      "url": "https://openai.com/index/enterprise-ai-in-2027",
-      "source": "OpenAI",
-      "published_at": "2026-12-15T06:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-      "url": "https://openai.com/index/norad-tracks-santa-2026",
-      "source": "OpenAI",
-      "published_at": "2026-12-14T20:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Meet Skydive",
-      "url": "https://openai.com/index/meet-skydive",
-      "source": "OpenAI",
-      "published_at": "2026-12-14T18:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-18T12:17:15.044765+00:00",
+    "checked_at": "2026-12-18T18:42:30.399501+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
-      {
-        "date": "2026-12-18",
-        "title": "동아리"
-      },
       {
         "date": "2026-12-19",
         "title": "토요휴업일"
@@ -556,7 +552,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-18T12:17:15.044765+00:00",
+    "last_success_at": "2026-12-18T18:42:30.399501+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
