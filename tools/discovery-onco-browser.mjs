@@ -94,6 +94,43 @@ try {
       if(slug==='drugs')await p.locator('#dsupply').getByText('데이터 없음').waitFor();
     }
   });
+
+  // Two central catalogs: static links remain accessible with and without JS.
+  const hubTargets=['drugs','biomarkers','treatment-map','regimens'];
+  for(const width of [320,360,390,414,768,1440]) for(const slug of ['faq','first30']) for(const js of [false,true]){
+    await run('crosslinks:'+slug+':'+width+':js='+js,{viewport:{width,height:900},javaScriptEnabled:js},async p=>{
+      await goto(p,slug);
+      const nav=p.locator('nav[data-discovery-related="v32"]');
+      assert.equal(await nav.count(),1);
+      assert.ok(await nav.isVisible());
+      const links=nav.locator('a');
+      assert.equal(await links.count(),5);
+      const expected=[...hubTargets,slug==='faq'?'first30':'faq'].map(s=>'/library/'+s+'/');
+      assert.deepEqual(await links.evaluateAll(as=>as.map(a=>a.getAttribute('href'))),expected);
+      const layout=await nav.evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return {within:r.left>=-1&&r.right<=innerWidth+1,links:[...el.querySelectorAll('a')].map(a=>{const b=a.getBoundingClientRect();return {height:b.height,inside:b.left>=r.left-1&&b.right<=r.right+1}})};
+      });
+      assert.ok(layout.within,'related navigation outside viewport');
+      assert.ok(layout.links.every(x=>x.height>=43.5&&x.inside),'link hit area or wrapping');
+      await nav.locator('a[href="/library/treatment-map/"]').click();
+      await p.waitForURL(origin+'/library/treatment-map/');
+      assert.ok(await p.locator('h1').isVisible());
+    });
+  }
+  await run('crosslinks:all destinations',{viewport:{width:390,height:900},javaScriptEnabled:false},async p=>{
+    for(const slug of ['faq','first30']){
+      for(const dest of [...hubTargets,slug==='faq'?'first30':'faq']){
+        await goto(p,slug);
+        const [response]=await Promise.all([
+          p.waitForResponse(r=>r.url()===origin+'/library/'+dest+'/'&&r.request().isNavigationRequest()),
+          p.locator('nav[data-discovery-related="v32"] a[href="/library/'+dest+'/"]').click()
+        ]);
+        assert.equal(response.status(),200);
+        assert.ok(await p.locator('h1').first().isVisible(),dest);
+      }
+    }
+  });
 } finally {await browser.close();}
 const summary={scope:'real repository assets on local HTTP; external network, bot, news and supply not verified',total:results.length,passed:results.filter(x=>x.status==='PASS').length,failed:results.filter(x=>x.status==='FAIL').length,results};
 console.log(JSON.stringify(summary,null,2));
