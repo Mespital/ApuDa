@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-18T23:27:11.842878+00:00",
-  "last_success_at": "2026-12-18T23:27:11.842878+00:00",
+  "checked_at": "2026-12-19T04:35:04.072534+00:00",
+  "last_success_at": "2026-12-19T04:35:04.072534+00:00",
   "failures": [],
   "articles": [
     {
@@ -54,6 +54,22 @@
     {
       "title": "From better models to faster inference with Etched",
       "url": "https://openai.com/index/faster-inference-with-etched",
+      "source": "OpenAI",
+      "published_at": "2026-12-18T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "source": "OpenAI",
+      "published_at": "2026-12-18T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "url": "https://openai.com/business/customer-stories/qodo",
       "source": "OpenAI",
       "published_at": "2026-12-18T00:00:00+00:00",
       "category": "AI·컴퓨팅",
@@ -226,28 +242,12 @@
       "published_at": "2026-12-15T18:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "Dynamic Weird Machine Programming",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
-      "source": "OpenAI",
-      "published_at": "2026-12-15T18:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-      "source": "Google",
-      "published_at": "2026-12-15T17:30:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-18T23:27:11.842878+00:00",
+    "checked_at": "2026-12-19T04:35:04.072534+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -552,7 +552,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-18T23:27:11.842878+00:00",
+    "last_success_at": "2026-12-19T04:35:04.072534+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
