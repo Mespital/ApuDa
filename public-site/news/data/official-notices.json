@@ -1,8 +1,54 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-18T09:04:51.258117+09:00",
+  "generated_at": "2026-12-19T09:07:21.287167+09:00",
   "window_days": 30,
   "items": [
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "「희귀의약품 지정에 관한 규정」 일부개정 고시 알림",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15222&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15222&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15222&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "「의약품 제조 및 품질관리에 관한 규정」 일부개정고시(제2026-89호, 2026.12.18.)",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15221&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15221&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15221&data_tp=A&file_seq=2"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15221&data_tp=A&file_seq=3"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15221&data_tp=A&file_seq=4"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
     {
       "agency": "식품의약품안전처",
       "document_type": "제개정고시",
@@ -149,29 +195,6 @@
         {
           "label": "다운받기",
           "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15212&data_tp=A&file_seq=6"
-        }
-      ],
-      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
-    },
-    {
-      "agency": "식품의약품안전처",
-      "document_type": "제개정고시",
-      "category": "고시",
-      "title": "「유전자변형식품등의 표시기준」 일부개정고시(식품의약품안전처 고시 제2026-79호, 2026.12.4.)",
-      "published_at": "2026-12-04T00:00:00+09:00",
-      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15210&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "attachments": [
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15210&data_tp=A&file_seq=1"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15210&data_tp=A&file_seq=2"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15210&data_tp=A&file_seq=3"
         }
       ],
       "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
