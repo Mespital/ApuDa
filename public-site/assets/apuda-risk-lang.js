@@ -1,4 +1,8 @@
-// /risk/: reuse the cancer checker’s already-confirmed language, without auto-selecting.
+// /risk/: skip the startup language prompt when the screen already shows the right language.
+// - A confirmed choice the checker saved earlier always wins (it is never changed here).
+// - First visit with no saved choice: skip only for a Korean-first browser that already sees the
+//   Korean default (patient review P0, 2026-10-31). Nothing is saved for the person, and the 🌐
+//   button still opens the prompt; other browsers still see it on their first visit.
 (function(){
   'use strict';
   if(!/^\/risk\/?$/.test(location.pathname))return;
@@ -6,7 +10,9 @@
     // The checker has already restored and rendered this setting before the deferred bridge runs.
     var saved=typeof SAFE_STORE!=='undefined'&&typeof SAFE_STORE.get==='function' ? SAFE_STORE.get('apudaCancerCheckerLang') : null;
     var rendered=(document.documentElement.lang||'').toLowerCase().split('-')[0];
-    if(!/^(ko|en|ja|zh)$/.test(saved||'')||rendered!==saved||typeof closeLanguagePopup!=='function')return;
+    var first=(typeof navigator!=='undefined'&&((navigator.languages&&navigator.languages[0])||navigator.language))||'';
+    var skip=/^(ko|en|ja|zh)$/.test(saved||'') ? rendered===saved : (/^ko\b/i.test(first)&&rendered==='ko');
+    if(!skip||typeof closeLanguagePopup!=='function')return;
     var dialog=document.getElementById('language-overlay');
     var change=document.getElementById('lang-current');
     if(!dialog||!change)return;

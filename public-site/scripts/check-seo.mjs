@@ -74,6 +74,15 @@ assert(indexNowKeys.length === 1 && (await read(indexNowKeys[0])).trim() === ind
 const noteHtml = await read('note/index.html');
 const noteGuideHtml = await read('note-guide/index.html');
 const homepage = await read('index.html');
+// Home and about show the date the page itself last changed (not a medical review date).
+// Keep the visible date and the machine-readable one identical; bump both when the page changes.
+for (const [name, html] of [['Home', homepage], ['About', await read('about/index.html')]]) {
+  const stamp = html.match(/<span class="page-updated">페이지 마지막 수정 <time datetime="(\d{4})-(\d{2})-(\d{2})">(\d{4})\.(\d{2})\.(\d{2})<\/time><\/span>/);
+  assert(stamp && stamp.slice(1, 4).join('-') === stamp.slice(4, 7).join('-'), name + ' page update date missing or inconsistent');
+}
+const homeTitle = homepage.match(/<title>([^<]+)<\/title>/)?.[1];
+assert(homeTitle && homepage.includes('<meta property="og:title" content="' + homeTitle + '">'),
+  'Home <title> and og:title must match');
 const netlify = await read('netlify.toml');
 assert(/<meta name="robots" content="noindex">/.test(noteHtml), 'Patient note app needs noindex HTML fallback');
 assert(urls.includes('https://apuda.app/note-guide/'), 'Public note introduction missing from sitemap');

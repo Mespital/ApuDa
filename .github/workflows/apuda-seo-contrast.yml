@@ -42,5 +42,7 @@ jobs:
         run: node --test .github/tests/faq-sources-and-review.test.mjs
       - name: Test family navigation on service homepages
         run: node --test .github/tests/family-service-return.test.mjs
+      - name: Test /risk startup language prompt
+        run: node --test .github/tests/risk-language.test.mjs
       - name: Verify SEO, FAQ counts, and note-guide contrast
         run: node public-site/scripts/check-seo.mjs
