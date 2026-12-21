@@ -1,7 +1,7 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-20T09:04:46.786585+09:00",
-  "as_of": "2026-12-20T09:00:00+09:00",
+  "generated_at": "2026-12-21T09:04:44.361128+09:00",
+  "as_of": "2026-12-21T09:00:00+09:00",
   "periods": {
     "today": {
       "label": "오늘",
@@ -9,180 +9,207 @@
       "items": [
         {
           "rank": 1,
-          "canonical_issue": "특례 종료에도 전문약사 297명 응시…정규 수련체계 안착 - 메디파나뉴스",
-          "title": "특례 종료에도 전문약사 297명 응시…정규 수련체계 안착",
+          "canonical_issue": "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행 - 메디파나뉴스",
+          "title": "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행",
           "category": [
-            "복지부",
-            "병원"
-          ],
-          "publishers": [
-            "메디파나뉴스"
-          ],
-          "published_at": "2026-12-19T18:15:00+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "민간 전문약사 자격 취득자에 대한 특례가 종료된 이후 정규 수련과정 이수자만을 대상으로 처음 치러진 국가공인 전문약사 자격시험에 병원약사 297명이 응시했다. 보건복지부가 주최하고 한국병원약사회(회장 정경주, 이하 병원약사회)가 주관하는 '2026년도 제4회 전문약사 자격시험'(이하 전문약사시험)이 19",
-            "사진=메디파나뉴스 민간 전문약사 자격 취득자에 대한 특례가 종료된 이후 정규 수련과정 이수자만을 대상으로 처음 치러진 국가공인 전문약사 자격시험에 병원약사 297명이 응시했다.",
-            "보건복지부가 주최하고 한국병원약사회(회장 정경주, 이하 병원약사회)가 주관하는 '2026년도 제4회 전문약사 자격시험'(이하 전문약사시험)이 19일 오후 3시부터 서울시 서초구 경원중학교에서 진행됐다."
-          ],
-          "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
-          "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=424586"
-          ],
-          "source_links": [
-            {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=424586"
-            }
-          ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424586_333141_5815.jpg",
-          "score": 31,
-          "oncology": null
-        },
-        {
-          "rank": 2,
-          "canonical_issue": "[해설] 희귀의약품 지정이 끝은 아니다…달라지는 사후관리 체계 - 메디파나뉴스",
-          "title": "[해설] 희귀의약품 지정이 끝은 아니다…달라지는 사후관리 체계",
-          "category": [
-            "공급"
-          ],
-          "publishers": [
-            "메디파나뉴스"
-          ],
-          "published_at": "2026-12-19T20:52:19+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "과거 치료제가 없었던 희귀질환에 새로운 의약품이 등장하고, 하나의 질환을 대상으로 서로 다른 기술을 적용한 신약개발 경쟁이 벌어지는 등 희귀의약품을 둘러싼 환경이 달라지고 있다. 치료 대안이 제한적이었던 시기에는 새로운 의약품의 개발과 공급 자체가 중요한 과제였다면, 이제는 치료 선택지가 늘어나는 과정에",
-            "복사하기 실제 식약처 청사 사진을 활용한 AI 생성(ChatGPT) 이미지 과거 치료제가 없었던 희귀질환에 새로운 의약품이 등장하고, 하나의 질환을 대상으로 서로 다른 기술을 적용한 신약개발 경쟁이 벌어지는 등 희귀의약품을 둘러싼 환경이 달라지고 있다.",
-            "치료 대안이 제한적이었던 시기에는 새로운 의약품의 개발과 공급 자체가 중요한 과제였다면, 이제는 치료 선택지가 늘어나는 과정에서 개별 의약품이 갖는 의료적 필요성도 함께 살펴볼 수 있는 환경이 조성되고 있다."
-          ],
-          "importance": "공급 변화는 의약품 접근성과 의료현장 재고 운영, 대체치료 준비에 영향을 줄 수 있습니다.",
-          "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=424598"
-          ],
-          "source_links": [
-            {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=424598"
-            }
-          ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424598_333157_369.jpg",
-          "score": 30,
-          "oncology": null
-        },
-        {
-          "rank": 3,
-          "canonical_issue": "[제약공시 책갈피] 12월 3주차 - HK이노엔·셀트리온 外 - 메디파나뉴스",
-          "title": "[제약공시 책갈피] 12월 3주차 - HK이노엔·셀트리온 外",
-          "category": [
+            "허가",
+            "3상",
+            "임상 3상",
             "기술수출"
           ],
           "publishers": [
             "메디파나뉴스"
           ],
-          "published_at": "2026-12-20T06:00:00+09:00",
+          "published_at": "2026-12-21T08:14:10+09:00",
           "published_at_verified": true,
           "summary": [
-            "[메디파나뉴스 = 이정수 기자] 2026년 12월 3주차(12.14~12.18)에는 HK이노엔이 일본·이탈리아 현지 업체들과 위식도역류질환 신약 '케이캡' 기술수출 계약을 연달아 체결했다. 이번 연쇄 계약으로 HK이노엔은 미국·중국에 이어 일본, 유럽까지 글로벌 핵심 시장을 모두 확보하는 성과를 만들었다",
-            "복사하기 [메디파나뉴스 = 이정수 기자] 2026년 12월 3주차(12.14~12.18)에는 HK이노엔이 일본·이탈리아 현지 업체들과 위식도역류질환 신약 '케이캡' 기술수출 계약을 연달아 체결했다.",
-            "이번 연쇄 계약으로 HK이노엔은 미국·중국에 이어 일본, 유럽까지 글로벌 핵심 시장을 모두 확보하는 성과를 만들었다."
+            "한미약품이 15년 전 기술수출한 경구용 항암신약 '오락솔(Oraxol)'이 글로벌 상용화를 향한 새로운 도전에 나선다. 미국과 영국에서 잇따라 허가 장벽에 부딪힌 데다 기존 해외 파트너의 파산이라는 악재까지 겪었던 오락솔이 새로운 개발 주체를 만나 글로벌 임상 3상을 다시 추진하면서 기술수출 성과를 실현",
+            "복사하기 사진 속 캡슐은 실제 오락솔 제품이 아닌 기사 이해를 돕기 위한 연출 이미지입니다.",
+            "한미약품이 15년 전 기술수출한 경구용 항암신약 '오락솔(Oraxol)'이 글로벌 상용화를 향한 새로운 도전에 나선다."
           ],
           "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
           "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=424602"
+            "https://www.medipana.com/news/articleView.html?idxno=424650"
           ],
           "source_links": [
             {
               "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=424602"
+              "url": "https://www.medipana.com/news/articleView.html?idxno=424650"
             }
           ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424602_333162_530.png",
-          "score": 29,
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424650_333240_1137.jpg",
+          "score": 82,
+          "oncology": {
+            "is_oncology": true,
+            "cancer_types": [
+              "유방암"
+            ],
+            "drug_generic": [],
+            "drug_brand": [],
+            "targets": [],
+            "mechanism": [],
+            "biomarkers": [],
+            "trial_name": null,
+            "phase": "3",
+            "line_of_therapy": null,
+            "endpoints": {
+              "orr": null,
+              "pfs": null,
+              "os": null,
+              "hr": null,
+              "grade3plus_ae": null
+            },
+            "approval_status": "허가 관련",
+            "reimbursement_status": null,
+            "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+            "patient_relevance_score": 78,
+            "patient_relevance_labels": [
+              "허가",
+              "안전성",
+              "임상결과"
+            ],
+            "industry_summary": null
+          }
+        },
+        {
+          "rank": 2,
+          "canonical_issue": "'창고형 약국' 명칭 금지 내년 1월 이후 시행 유력 - 메디파나뉴스",
+          "title": "'창고형 약국' 명칭 금지 내년 1월 이후 시행 유력",
+          "category": [
+            "정책",
+            "복지부",
+            "약국"
+          ],
+          "publishers": [
+            "메디파나뉴스"
+          ],
+          "published_at": "2026-12-21T05:59:00+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "'창고형 약국' 등 소비자 의약품 오남용을 유발할 수 있는 약국 명칭 사용을 제한하는 하위법령 시행이 당초 예정됐던 오는 23일을 넘겨 내년 1월 이후로 미뤄질 것으로 전망된다. 특히 '메가', '테라' 등 이에 상응하는 외래어까지 규제 대상에 포함된다는 법제처 해석도 확인됐다. 양명철 보건복지부 약무정",
+            "사진=이정수 기자 '창고형 약국' 등 소비자 의약품 오남용을 유발할 수 있는 약국 명칭 사용을 제한하는 하위법령 시행이 당초 예정됐던 오는 23일을 넘겨 내년 1월 이후로 미뤄질 것으로 전망된다.",
+            "특히 '메가', '테라' 등 이에 상응하는 외래어까지 규제 대상에 포함된다는 법제처 해석도 확인됐다."
+          ],
+          "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+          "source_urls": [
+            "https://www.medipana.com/news/articleView.html?idxno=424640"
+          ],
+          "source_links": [
+            {
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=424640"
+            }
+          ],
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424640_333226_2353.jpg",
+          "score": 58,
+          "oncology": null
+        },
+        {
+          "rank": 3,
+          "canonical_issue": "야간·휴일 비대면진료 전담기관 출현 우려...복지부, 급여 제한 검토 - 의학신문",
+          "title": "야간·휴일 비대면진료 전담기관 출현 우려...복지부, 급여 제한 검토",
+          "category": [
+            "급여",
+            "복지부"
+          ],
+          "publishers": [
+            "의학신문"
+          ],
+          "published_at": "2026-12-20T12:00:00+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "[의학신문·일간보사=이재원 기자] 정부가 비대면진료 제도화 과정에서 야간·휴일 진료건수를 의료기관별 비대면진료 실시비율 상한 산정에서 제외한 가운데, 이를 악용한",
+            "[의학신문·일간보사=이재원 기자] 정부가 비대면진료 제도화 과정에서 야간·휴일 진료건수를 의료기관별 비대면진료 실시비율 상한 산정에서 제외한 가운데, 이를 악용한 사실상의 비대면진료 전담기관 출현을 방지하기 위해 건강보험 급여 제한 등 별도의 관리방안을 검토한다.",
+            "비대면진료 가산수가 폐지와 행정부담 증가에 따른 의료기관 참여 감소 가능성에 대해서는 자율참여 원칙을 유지하되 지역별 의료접근성 저하 여부를 지속적으로 파악해 보완책을 검토한다는 입장이다."
+          ],
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "source_urls": [
+            "https://www.bosa.co.kr/news/articleView.html?idxno=3019175"
+          ],
+          "source_links": [
+            {
+              "publisher": "의학신문",
+              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019175"
+            }
+          ],
+          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019175_419995_193.jpg",
+          "score": 55,
           "oncology": null
         },
         {
           "rank": 4,
-          "canonical_issue": "[해설] 임상시험용 의약품 관리의 변화…안전성과 개발 효율성 사이 - 메디파나뉴스",
-          "title": "[해설] 임상시험용 의약품 관리의 변화…안전성과 개발 효율성 사이",
+          "canonical_issue": "질병청, CSL시퀴러스 조류인플루엔자 백신 비축 완료...팬데믹 대응 강화 - 의학신문",
+          "title": "질병청, CSL시퀴러스 조류인플루엔자 백신 비축 완료...팬데믹 대응 강화",
           "category": [
-            "허가"
+            "질병청",
+            "인수",
+            "ai"
           ],
           "publishers": [
-            "메디파나뉴스"
+            "의학신문"
           ],
-          "published_at": "2026-12-19T10:08:17+09:00",
+          "published_at": "2026-12-21T06:00:00+09:00",
           "published_at_verified": true,
           "summary": [
-            "신약개발 과정에서 임상시험용의약품은 일반 시판 의약품과 다른 특성을 갖는다. 이미 허가받은 의약품은 제조공정과 제품 규격이 확립돼 있지만 개발 중인 의약품은 임상시험이 진행되는 과정에서도 제조방법이나 용량, 제형 등이 달라질 수 있다. 초기 임상에서는 확보하지 못했던 품질 관련 지식이 후기 임상으로 넘어",
-            "복사하기 실제 청사 사진 기반 AI 합성 이미지 신약개발 과정에서 임상시험용의약품은 일반 시판 의약품과 다른 특성을 갖는다.",
-            "이미 허가받은 의약품은 제조공정과 제품 규격이 확립돼 있지만 개발 중인 의약품은 임상시험이 진행되는 과정에서도 제조방법이나 용량, 제형 등이 달라질 수 있다."
+            "[의학신문·일간보사=이재원 기자] 질병관리청이 조류인플루엔자(Avian Influenza, AI) 인수감염에 대비해 초동대응인력 접종용 백신의 국내 비축을 완료했",
+            "[의학신문·일간보사=이재원 기자] 질병관리청이 조류인플루엔자(Avian Influenza, AI) 인수감염에 대비해 초동대응인력 접종용 백신의 국내 비축을 완료했다.",
+            "글로벌 인플루엔자 백신 전문기업 CSL 시퀴러스와의 공급 협력을 통해 감염병 위기 상황에서 활용할 수 있는 완제품 백신을 사전에 확보한 것으로, 유럽과 미국, 영국 등 주요국이 추진해 온 팬데믹 대비 전략과도 맥을 같이한다."
           ],
-          "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+          "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
           "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=424577"
+            "https://www.bosa.co.kr/news/articleView.html?idxno=3019303"
           ],
           "source_links": [
             {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=424577"
+              "publisher": "의학신문",
+              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019303"
             }
           ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424577_333124_20.jpg",
-          "score": 29,
+          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019303_420114_4557.jpg",
+          "score": 52,
           "oncology": null
         },
         {
           "rank": 5,
-          "canonical_issue": "의료기기 변경허가의 대전환…규제는 줄이고 기업 책임은 높인다 - 메디파나뉴스",
-          "title": "의료기기 변경허가의 대전환…규제는 줄이고 기업 책임은 높인다",
+          "canonical_issue": "미프지미소정 허가까지 5년…두 차례'중앙약심'서 무슨 논의 오갔나 - 약사공론",
+          "title": "미프지미소정 허가까지 5년…두 차례'중앙약심'서 무슨 논의 오갔나",
           "category": [
             "허가"
           ],
           "publishers": [
-            "메디파나뉴스"
+            "약사공론"
           ],
-          "published_at": "2026-12-19T10:28:25+09:00",
+          "published_at": "2026-12-21T05:53:00+09:00",
           "published_at_verified": true,
           "summary": [
-            "의료기기 기업의 제품 경쟁력은 최초 허가를 받는 순간에 완성되는 것이 아니다. 제품 출시 이후에도 의료현장의 요구와 기술 발전에 맞춰 성능을 개선하고 제품을 보완하는 과정에서 경쟁력이 만들어진다. 그러나 제품을 개선하는 기술의 발전 속도와 이를 시장에 반영하기 위한 규제절차 사이에는 간극이 존재해 왔다.",
-            "복사하기 국회의사당 실제 사진 기반 AI 합성 이미지 의료기기 기업의 제품 경쟁력은 최초 허가를 받는 순간에 완성되는 것이 아니다.",
-            "제품 출시 이후에도 의료현장의 요구와 기술 발전에 맞춰 성능을 개선하고 제품을 보완하는 과정에서 경쟁력이 만들어진다."
+            "국내 첫 임신중지의약품 '미프지미소정(미페프리스톤·미소프로스톨·현대약품)'의 품목허가에 앞서 진행된 중앙약사심의위원회(이하 중앙약심)에서 가교자료 제출 면제부터",
+            "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+            "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
           ],
           "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
           "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=424578"
+            "https://www.kpanews.co.kr/news/articleView.html?idxno=551753"
           ],
           "source_links": [
             {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=424578"
+              "publisher": "약사공론",
+              "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551753"
             }
           ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424578_333126_2458.jpg",
-          "score": 23,
+          "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/551753_455397_2448.png",
+          "score": 43,
           "oncology": null
         }
       ],
       "trends": [
-        {
-          "title": "신약·임상",
-          "count": 4,
-          "change": "4건의 주요 이슈에서 반복적으로 확인",
-          "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
-          "examples": [
-            "[해설] 희귀의약품 지정이 끝은 아니다…달라지는 사후관리 체계",
-            "[제약공시 책갈피] 12월 3주차 - HK이노엔·셀트리온 外"
-          ]
-        },
         {
           "title": "정책·급여",
           "count": 3,
           "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
           "examples": [
-            "특례 종료에도 전문약사 297명 응시…정규 수련체계 안착",
-            "[해설] 희귀의약품 지정이 끝은 아니다…달라지는 사후관리 체계"
+            "'창고형 약국' 명칭 금지 내년 1월 이후 시행 유력",
+            "야간·휴일 비대면진료 전담기관 출현 우려...복지부, 급여 제한 검토"
           ]
         },
         {
@@ -191,17 +218,28 @@
           "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
           "examples": [
-            "[해설] 희귀의약품 지정이 끝은 아니다…달라지는 사후관리 체계",
-            "[해설] 임상시험용 의약품 관리의 변화…안전성과 개발 효율성 사이"
+            "야간·휴일 비대면진료 전담기관 출현 우려...복지부, 급여 제한 검토",
+            "질병청, CSL시퀴러스 조류인플루엔자 백신 비축 완료...팬데믹 대응 강화"
           ]
         },
         {
-          "title": "의료현장",
-          "count": 1,
-          "change": "1건의 주요 이슈에서 반복적으로 확인",
-          "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+          "title": "투자·사업개발",
+          "count": 2,
+          "change": "2건의 주요 이슈에서 반복적으로 확인",
+          "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
           "examples": [
-            "특례 종료에도 전문약사 297명 응시…정규 수련체계 안착"
+            "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행",
+            "질병청, CSL시퀴러스 조류인플루엔자 백신 비축 완료...팬데믹 대응 강화"
+          ]
+        },
+        {
+          "title": "신약·임상",
+          "count": 2,
+          "change": "2건의 주요 이슈에서 반복적으로 확인",
+          "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+          "examples": [
+            "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행",
+            "미프지미소정 허가까지 5년…두 차례'중앙약심'서 무슨 논의 오갔나"
           ]
         }
       ]
@@ -285,6 +323,72 @@
         },
         {
           "rank": 1,
+          "canonical_issue": "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행 - 메디파나뉴스",
+          "title": "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행",
+          "category": [
+            "허가",
+            "3상",
+            "임상 3상",
+            "기술수출"
+          ],
+          "publishers": [
+            "메디파나뉴스"
+          ],
+          "published_at": "2026-12-21T08:14:10+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "한미약품이 15년 전 기술수출한 경구용 항암신약 '오락솔(Oraxol)'이 글로벌 상용화를 향한 새로운 도전에 나선다. 미국과 영국에서 잇따라 허가 장벽에 부딪힌 데다 기존 해외 파트너의 파산이라는 악재까지 겪었던 오락솔이 새로운 개발 주체를 만나 글로벌 임상 3상을 다시 추진하면서 기술수출 성과를 실현",
+            "복사하기 사진 속 캡슐은 실제 오락솔 제품이 아닌 기사 이해를 돕기 위한 연출 이미지입니다.",
+            "한미약품이 15년 전 기술수출한 경구용 항암신약 '오락솔(Oraxol)'이 글로벌 상용화를 향한 새로운 도전에 나선다."
+          ],
+          "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
+          "source_urls": [
+            "https://www.medipana.com/news/articleView.html?idxno=424650"
+          ],
+          "source_links": [
+            {
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=424650"
+            }
+          ],
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424650_333240_1137.jpg",
+          "score": 82,
+          "oncology": {
+            "is_oncology": true,
+            "cancer_types": [
+              "유방암"
+            ],
+            "drug_generic": [],
+            "drug_brand": [],
+            "targets": [],
+            "mechanism": [],
+            "biomarkers": [],
+            "trial_name": null,
+            "phase": "3",
+            "line_of_therapy": null,
+            "endpoints": {
+              "orr": null,
+              "pfs": null,
+              "os": null,
+              "hr": null,
+              "grade3plus_ae": null
+            },
+            "approval_status": "허가 관련",
+            "reimbursement_status": null,
+            "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+            "patient_relevance_score": 78,
+            "patient_relevance_labels": [
+              "허가",
+              "안전성",
+              "임상결과"
+            ],
+            "industry_summary": null
+          },
+          "report_date": "2026-12-21",
+          "period_rank": 3
+        },
+        {
+          "rank": 1,
           "canonical_issue": "비대면조제 약국 수가 5종 확정…월 2회 초과 약제비 전액부담 등 행정예고 - 약사공론",
           "title": "비대면조제 약국 수가 5종 확정…월 2회 초과 약제비 전액부담 등 행정예고",
           "category": [
@@ -317,7 +421,7 @@
           "score": 77,
           "oncology": null,
           "report_date": "2026-12-18",
-          "period_rank": 3
+          "period_rank": 4
         },
         {
           "rank": 1,
@@ -353,56 +457,10 @@
           "score": 75,
           "oncology": null,
           "report_date": "2026-12-16",
-          "period_rank": 4
-        },
-        {
-          "rank": 1,
-          "canonical_issue": "제6기 상급종합병원 소요병상수 4만6281병상…2293병상 줄어 - 메디파나뉴스",
-          "title": "제6기 상급종합병원 소요병상수 4만6281병상…2293병상 줄어",
-          "category": [
-            "수가",
-            "복지부",
-            "합병",
-            "병원"
-          ],
-          "publishers": [
-            "메디파나뉴스"
-          ],
-          "published_at": "2026-12-14T12:05:30+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "내년부터 적용되는 제6기 상급종합병원 지정을 위한 전국 소요병상수가 기존보다 2,293병상 줄어든 4만6281병상으로 산정됐다. 14일 보건복지부는 이 같은 내용을 담은 '진료권역별 상급종합병원의 소요병상수' 일부개정고시안을 고시했다. 이번 개정은 '상급종합병원의 지정 및 평가에 관한 규칙' 제3조제4항",
-            "사진=이정수 기자 내년부터 적용되는 제6기 상급종합병원 지정을 위한 전국 소요병상수가 기존보다",
-            "14일 보건복지부는 이 같은 내용을 담은 '진료권역별 상급종합병원의 소요병상수' 일부개정고시안을 고시했다."
-          ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
-          "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=424067"
-          ],
-          "source_links": [
-            {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=424067"
-            }
-          ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424067_332487_331.jpg",
-          "score": 71,
-          "oncology": null,
-          "report_date": "2026-12-15",
           "period_rank": 5
         }
       ],
       "trends": [
-        {
-          "title": "정책·급여",
-          "count": 5,
-          "change": "5건의 주요 이슈에서 반복적으로 확인",
-          "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
-          "examples": [
-            "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
-            "검사 수가·약가 인하에 고혈압학회 우려...“합병증 관리 위축 가능성”"
-          ]
-        },
         {
           "title": "투자·사업개발",
           "count": 4,
@@ -414,23 +472,33 @@
           ]
         },
         {
-          "title": "의료현장",
-          "count": 3,
-          "change": "3건의 주요 이슈에서 반복적으로 확인",
-          "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+          "title": "정책·급여",
+          "count": 4,
+          "change": "4건의 주요 이슈에서 반복적으로 확인",
+          "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
           "examples": [
-            "검사 수가·약가 인하에 고혈압학회 우려...“합병증 관리 위축 가능성”",
-            "비대면조제 약국 수가 5종 확정…월 2회 초과 약제비 전액부담 등 행정예고"
+            "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
+            "검사 수가·약가 인하에 고혈압학회 우려...“합병증 관리 위축 가능성”"
           ]
         },
         {
           "title": "신약·임상",
-          "count": 2,
-          "change": "2건의 주요 이슈에서 반복적으로 확인",
+          "count": 3,
+          "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
           "examples": [
             "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
-            "[결산] 분사부터 재통합까지…제약 R&D 달라진 셈법"
+            "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행"
+          ]
+        },
+        {
+          "title": "의료현장",
+          "count": 2,
+          "change": "2건의 주요 이슈에서 반복적으로 확인",
+          "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+          "examples": [
+            "검사 수가·약가 인하에 고혈압학회 우려...“합병증 관리 위축 가능성”",
+            "비대면조제 약국 수가 5종 확정…월 2회 초과 약제비 전액부담 등 행정예고"
           ]
         }
       ]
@@ -515,75 +583,6 @@
           "period_rank": 2
         },
         {
-          "rank": 1,
-          "canonical_issue": "큐로셀 '림카토', 급여가격 2.8억 확정…내달부터 건보 적용 - 메디파나뉴스",
-          "title": "큐로셀 '림카토', 급여가격 2.8억 확정…내달부터 건보 적용",
-          "category": [
-            "정책",
-            "급여",
-            "약가",
-            "복지부"
-          ],
-          "publishers": [
-            "메디파나뉴스"
-          ],
-          "published_at": "2026-11-20T17:32:51+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "CAR-T 치료제 전문 기업 큐로셀은 자사의 CD19 CAR-T 치료제 '림카토(RIMQARTO, 성분명 안발캅타젠오토류셀)'가 국민건강보험공단과의 약가 협상을 마치고 보건복지부 건강보험정책심의위원회(건정심)에 상정됐다고 20일 밝혔다. 림카토의 1회 투여당 상한금액은 2억8001만6050원으로 확정됐으",
-            "제공=큐로셀 CAR-T 치료제 전문 기업 큐로셀은 자사의 CD19 CAR-T 치료제 '림카토(RIMQARTO, 성분명 안발캅타젠오토류셀)'가 국민건강보험공단과의 약가 협상을 마치고 보건복지부 건강보험정책심의위원회(건정심)에 상정됐다고 20일 밝혔다.",
-            "림카토의 1회 투여당 상한금액은 2억8001만6050원으로 확정됐으며, 오는 12월 1일부터 건강보험 급여가 적용될 예정이다."
-          ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
-          "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=422331"
-          ],
-          "source_links": [
-            {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=422331"
-            }
-          ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202611/422331_330361_3213.jpg",
-          "score": 121,
-          "oncology": {
-            "is_oncology": true,
-            "cancer_types": [
-              "림프종"
-            ],
-            "drug_generic": [],
-            "drug_brand": [],
-            "targets": [],
-            "mechanism": [
-              "CAR-T"
-            ],
-            "biomarkers": [],
-            "trial_name": null,
-            "phase": "3",
-            "line_of_therapy": null,
-            "endpoints": {
-              "orr": null,
-              "pfs": null,
-              "os": null,
-              "hr": null,
-              "grade3plus_ae": null
-            },
-            "approval_status": "허가 관련",
-            "reimbursement_status": "급여 관련",
-            "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-            "patient_relevance_score": 90,
-            "patient_relevance_labels": [
-              "급여·접근성",
-              "허가",
-              "임상결과",
-              "지원제도"
-            ],
-            "industry_summary": null
-          },
-          "report_date": "2026-11-21",
-          "period_rank": 3
-        },
-        {
           "rank": 2,
           "canonical_issue": "검사 수가·약가 인하에 고혈압학회 우려...“합병증 관리 위축 가능성” - 의학신문",
           "title": "검사 수가·약가 인하에 고혈압학회 우려...“합병증 관리 위축 가능성”",
@@ -617,6 +616,72 @@
           "score": 101,
           "oncology": null,
           "report_date": "2026-12-17",
+          "period_rank": 3
+        },
+        {
+          "rank": 1,
+          "canonical_issue": "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행 - 메디파나뉴스",
+          "title": "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행",
+          "category": [
+            "허가",
+            "3상",
+            "임상 3상",
+            "기술수출"
+          ],
+          "publishers": [
+            "메디파나뉴스"
+          ],
+          "published_at": "2026-12-21T08:14:10+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "한미약품이 15년 전 기술수출한 경구용 항암신약 '오락솔(Oraxol)'이 글로벌 상용화를 향한 새로운 도전에 나선다. 미국과 영국에서 잇따라 허가 장벽에 부딪힌 데다 기존 해외 파트너의 파산이라는 악재까지 겪었던 오락솔이 새로운 개발 주체를 만나 글로벌 임상 3상을 다시 추진하면서 기술수출 성과를 실현",
+            "복사하기 사진 속 캡슐은 실제 오락솔 제품이 아닌 기사 이해를 돕기 위한 연출 이미지입니다.",
+            "한미약품이 15년 전 기술수출한 경구용 항암신약 '오락솔(Oraxol)'이 글로벌 상용화를 향한 새로운 도전에 나선다."
+          ],
+          "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
+          "source_urls": [
+            "https://www.medipana.com/news/articleView.html?idxno=424650"
+          ],
+          "source_links": [
+            {
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=424650"
+            }
+          ],
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424650_333240_1137.jpg",
+          "score": 82,
+          "oncology": {
+            "is_oncology": true,
+            "cancer_types": [
+              "유방암"
+            ],
+            "drug_generic": [],
+            "drug_brand": [],
+            "targets": [],
+            "mechanism": [],
+            "biomarkers": [],
+            "trial_name": null,
+            "phase": "3",
+            "line_of_therapy": null,
+            "endpoints": {
+              "orr": null,
+              "pfs": null,
+              "os": null,
+              "hr": null,
+              "grade3plus_ae": null
+            },
+            "approval_status": "허가 관련",
+            "reimbursement_status": null,
+            "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+            "patient_relevance_score": 78,
+            "patient_relevance_labels": [
+              "허가",
+              "안전성",
+              "임상결과"
+            ],
+            "industry_summary": null
+          },
+          "report_date": "2026-12-21",
           "period_rank": 4
         },
         {
@@ -695,9 +760,19 @@
       "trends": [
         {
           "title": "정책·급여",
-          "count": 6,
-          "change": "6건의 주요 이슈에서 반복적으로 확인",
+          "count": 5,
+          "change": "5건의 주요 이슈에서 반복적으로 확인",
           "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+          "examples": [
+            "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡"
+          ]
+        },
+        {
+          "title": "투자·사업개발",
+          "count": 4,
+          "change": "4건의 주요 이슈에서 반복적으로 확인",
+          "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
           "examples": [
             "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
             "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡"
@@ -714,19 +789,9 @@
           ]
         },
         {
-          "title": "투자·사업개발",
+          "title": "신약·임상",
           "count": 3,
           "change": "3건의 주요 이슈에서 반복적으로 확인",
-          "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
-          "examples": [
-            "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
-            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡"
-          ]
-        },
-        {
-          "title": "신약·임상",
-          "count": 2,
-          "change": "2건의 주요 이슈에서 반복적으로 확인",
           "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
           "examples": [
             "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
@@ -734,12 +799,12 @@
           ]
         },
         {
-          "title": "항암·정밀의료",
+          "title": "공급·유통",
           "count": 1,
           "change": "1건의 주요 이슈에서 반복적으로 확인",
-          "implication": "바이오마커·기전 중심 정밀의료 경쟁이 치료전략을 세분화하는 흐름",
+          "implication": "의약품 공급 안정성과 유통 대응이 현장 리스크로 부각되는 흐름",
           "examples": [
-            "큐로셀 '림카토', 급여가격 2.8억 확정…내달부터 건보 적용"
+            "검사 수가·약가 인하에 고혈압학회 우려...“합병증 관리 위축 가능성”"
           ]
         }
       ]
