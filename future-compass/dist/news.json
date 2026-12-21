@@ -1,8 +1,32 @@
 {
-  "checked_at": "2026-12-21T04:50:17.965669+00:00",
-  "last_success_at": "2026-12-21T04:50:17.965669+00:00",
+  "checked_at": "2026-12-21T14:40:47.265013+00:00",
+  "last_success_at": "2026-12-21T14:40:47.265013+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "Introducing OpenAI Voyager",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI",
+      "published_at": "2026-12-21T14:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "source": "OpenAI",
+      "published_at": "2026-12-21T06:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "The next generation of game development",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "source": "OpenAI",
+      "published_at": "2026-12-21T05:44:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Introducing Gemini Helium",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
@@ -218,36 +242,12 @@
       "published_at": "2026-12-15T18:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "Introducing Lyria 4 in Google Flow Music",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
-      "source": "Google",
-      "published_at": "2026-12-15T18:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Announcing the first research projects selected for REPLIQA",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/first-research-projects-selected-repliqa/",
-      "source": "Google",
-      "published_at": "2026-12-15T18:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "The judgement bubble",
-      "url": "https://openai.com/index/the-judgement-bubble",
-      "source": "OpenAI",
-      "published_at": "2026-12-15T18:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-21T04:50:17.965669+00:00",
+    "checked_at": "2026-12-21T14:40:47.265013+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -548,7 +548,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-21T04:50:17.965669+00:00",
+    "last_success_at": "2026-12-21T14:40:47.265013+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
