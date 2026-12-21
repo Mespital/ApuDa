@@ -1,8 +1,16 @@
 {
-  "checked_at": "2026-12-21T14:40:47.265013+00:00",
-  "last_success_at": "2026-12-21T14:40:47.265013+00:00",
+  "checked_at": "2026-12-21T22:53:07.661923+00:00",
+  "last_success_at": "2026-12-21T22:53:07.661923+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "source": "Google",
+      "published_at": "2026-12-21T16:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Introducing OpenAI Voyager",
       "url": "https://openai.com/index/voyager",
@@ -24,6 +32,14 @@
       "url": "https://openai.com/index/next-generation-game-development",
       "source": "OpenAI",
       "published_at": "2026-12-21T05:44:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI",
+      "published_at": "2026-12-21T00:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
     },
@@ -226,38 +242,14 @@
       "published_at": "2026-12-15T21:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "A more helpful creative agent in Google Flow",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-      "source": "Google",
-      "published_at": "2026-12-15T18:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Lyria 4: Evolving music generation into co-production",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-      "source": "Google",
-      "published_at": "2026-12-15T18:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-21T14:40:47.265013+00:00",
+    "checked_at": "2026-12-21T22:53:07.661923+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
-      {
-        "date": "2026-12-21",
-        "title": "금요일수업"
-      },
-      {
-        "date": "2026-12-21",
-        "title": "축제 리허설 및 동아리 부스 설치"
-      },
       {
         "date": "2026-12-22",
         "title": "축제"
@@ -548,7 +540,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-21T14:40:47.265013+00:00",
+    "last_success_at": "2026-12-21T22:53:07.661923+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
