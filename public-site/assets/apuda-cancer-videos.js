@@ -1,7 +1,8 @@
 (function (global) {
   'use strict';
   // ApuDa official YouTube uploads and shorts cross-checked on 2026-12-06 KST.
-  // Keep previous IDs and put the complete episode before individual Shorts.
+  // 2026-12-21: channel videos and Shorts verified; keep existing IDs, list full episodes first.
+  // Testicular EP01 explicitly labelled draft (시안) is withheld from the patient catalog.
   var catalog = {
     breast: [
       {"name": "유방암", "id": "CLpKUrsdqwE"},
@@ -161,9 +162,9 @@
       {"name":"간암은 왜 증상이 생기기 전에 찾아야 할까요?","id":"MNCO3DbyU5w","externalOnly":true}
     ],
     lymphoma: [
-      {"name": "림프종", "id": "UJe95LBjXgQ"},
-      {"name": "림프종 아형 구분", "id": "C-U62IjZgXQ"},
-      {"name": "림프종 투병 중이라면 꼭 알아야 할 3가지", "id": "nOk0qxWtaHM", "externalOnly": true},
+      {"name":"림프종","id":"UJe95LBjXgQ"},
+      {"name":"림프종 아형 구분","id":"C-U62IjZgXQ"},
+      {"name":"림프종 투병 중이라면 꼭 알아야 할 3가지","id":"nOk0qxWtaHM","externalOnly":true},
       {"name":"림프종 아형 구분 1","id":"-c7CkacTCHI","externalOnly":true},
       {"name":"림프종DLBCL 치료의 결정 1","id":"wDpZvBLHm3Q","externalOnly":true},
       {"name":"림프종 아형 구분 2","id":"vKBCP1LuCBo","externalOnly":true},
@@ -187,8 +188,7 @@
       {"name":"열·야간발한·체중감소가 반복된다면?｜T세포 림프종","id":"RcHn43h-Ulo","externalOnly":true},
       {"name":"같은 림프종인데 치료가 완전히 다른 이유｜B세포 림프종","id":"IVTmLvbJsus","externalOnly":true},
       {"name":"목의 멍울이 안 아픈데 계속 커진다면?｜림프종이 보내는 신호","id":"5sadAN9d3mI","externalOnly":true},
-      {"name":"‘림프종’은 하나의 암이 아닙니다｜종류가 수십 개인 이유","id":"00TsVw4D1Mg","externalOnly":true},
-      {"name":"원발성 중추신경계 림프종(PCNSL) 통합편","id":"LgXX_4fRxLo","externalOnly":true}
+      {"name":"‘림프종’은 하나의 암이 아닙니다｜종류가 수십 개인 이유","id":"00TsVw4D1Mg","externalOnly":true}
     ],
     cervical: [
       {"name": "자궁경부암", "id": "gccIZhC4LW4"},
@@ -337,11 +337,81 @@
       {"name":"백혈구가 계속 높다면? 하나의 유전자 스위치가 만든 CML","id":"lQ-7ILNcoR4","externalOnly":true}
     ],
     hodgkin: [
-      {"name":"호지킨림프종(HL) 01편","id":"QeLf-36LHaA","short":true,"externalOnly":true},
-      {"name":"호지킨림프종(HL) 치료의 결정 통합편","id":"IpxtQ4UQ9ow","externalOnly":true}
+      {"name":"호지킨림프종(HL) 치료의 결정 통합편","id":"IpxtQ4UQ9ow","externalOnly":true},
+      {"name":"호지킨림프종 01편","id":"QeLf-36LHaA","short":true,"externalOnly":true},
+      {"name":"호지킨림프종 02편","id":"iANLjFvcC4U","short":true,"externalOnly":true},
+      {"name":"호지킨림프종 03편","id":"PUX2DSUdPpo","short":true,"externalOnly":true},
+      {"name":"호지킨림프종 04편","id":"Jdv322_zWQU","short":true,"externalOnly":true},
+      {"name":"호지킨림프종 05편","id":"fKOTQepzexk","short":true,"externalOnly":true},
+      {"name":"호지킨림프종 06편","id":"JhbzmuIyBPo","short":true,"externalOnly":true},
+      {"name":"호지킨림프종 07편","id":"aM-VSDn6u9Y","short":true,"externalOnly":true},
+      {"name":"호지킨림프종 08편","id":"rWKKb6J-L_I","short":true,"externalOnly":true},
+      {"name":"호지킨림프종 09편","id":"w-0wHH1h2tQ","short":true,"externalOnly":true},
+      {"name":"호지킨림프종 10편","id":"UWskCOpUeKs","short":true,"externalOnly":true}
     ],
     endometrial: [
-      {"name":"폐경 후 피가 비쳤다면 그냥 넘기면 안 되는 이유｜자궁내막암","id":"UURzRnSiL80","externalOnly":true}
+      {"name":"자궁내막암 1~10편 합본","id":"19LePl5PY0k","externalOnly":true},
+      {"name":"폐경 후 피가 비쳤다면 그냥 넘기면 안 되는 이유｜자궁내막암","id":"UURzRnSiL80","externalOnly":true},
+      {"name":"자궁내막암 01편","id":"1rL5LFVbIqk","short":true,"externalOnly":true},
+      {"name":"자궁내막암 02편","id":"MX7Kk67JETg","short":true,"externalOnly":true},
+      {"name":"자궁내막암 03편","id":"ojJGvMYfGYM","short":true,"externalOnly":true},
+      {"name":"자궁내막암 04편","id":"w4QjTobu2qQ","short":true,"externalOnly":true},
+      {"name":"자궁내막암 05편","id":"BZN-5di3NLc","short":true,"externalOnly":true},
+      {"name":"자궁내막암 06편","id":"wJ90pYngFPo","short":true,"externalOnly":true},
+      {"name":"자궁내막암 07편","id":"GZHg1DxPUPU","short":true,"externalOnly":true},
+      {"name":"자궁내막암 08편","id":"T46qXHB94ME","short":true,"externalOnly":true},
+      {"name":"자궁내막암 09편","id":"E0u2mLyZ9No","short":true,"externalOnly":true},
+      {"name":"자궁내막암 10편","id":"6yrl9M4IC3k","short":true,"externalOnly":true}
+    ],
+    testicular: [
+      {"name":"고환암 1~10편 합본","id":"sTgirB4TwW8","externalOnly":true},
+      {"name":"고환암 02편","id":"1KjPrGlmWS4","short":true,"externalOnly":true},
+      {"name":"고환암 03편","id":"0qRLzlY2Brw","short":true,"externalOnly":true},
+      {"name":"고환암 04편","id":"LCkOf7Y6ciQ","short":true,"externalOnly":true},
+      {"name":"고환암 05편","id":"iQKlYnddHQc","short":true,"externalOnly":true},
+      {"name":"고환암 06편","id":"fudUIDJh508","short":true,"externalOnly":true},
+      {"name":"고환암 07편","id":"0akuLguM3UY","short":true,"externalOnly":true},
+      {"name":"고환암 08편","id":"LojD9auyjPY","short":true,"externalOnly":true},
+      {"name":"고환암 09편","id":"2bXkCqVtoPs","short":true,"externalOnly":true},
+      {"name":"고환암 10편","id":"NVd6UALsYxw","short":true,"externalOnly":true}
+    ],
+    laryngeal: [
+      {"name":"후두암 01편","id":"JX6gFLRE8Hs","short":true,"externalOnly":true},
+      {"name":"후두암 02편","id":"uMW8tzFmW9A","short":true,"externalOnly":true},
+      {"name":"후두암 03편","id":"ZFxVmPDOSfg","short":true,"externalOnly":true},
+      {"name":"후두암 04편","id":"2T-ReDq3u5c","short":true,"externalOnly":true},
+      {"name":"후두암 05편","id":"35aHs3T5e-4","short":true,"externalOnly":true},
+      {"name":"후두암 06편","id":"veWo2Ld_ZxI","short":true,"externalOnly":true},
+      {"name":"후두암 07편","id":"m6dx79KzWAQ","short":true,"externalOnly":true},
+      {"name":"후두암 08편","id":"yciZsVsanPI","short":true,"externalOnly":true},
+      {"name":"후두암 09편","id":"ax_Y9kUNe6A","short":true,"externalOnly":true},
+      {"name":"후두암 10편","id":"eg9kRUdGwKU","short":true,"externalOnly":true}
+    ],
+    pcnsl: [
+      {"name":"원발성 중추신경계 림프종(PCNSL) 통합편","id":"LgXX_4fRxLo","externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 01편","id":"Ei7ujbftI2k","short":true,"externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 02편","id":"Bo92LXOc8oo","short":true,"externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 03편","id":"WDtmzJgnDOY","short":true,"externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 04편","id":"g1FClPhYC14","short":true,"externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 05편","id":"1WEC4v0P10M","short":true,"externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 06편","id":"DThoq6G0qko","short":true,"externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 07편","id":"nMQTCcpjL2U","short":true,"externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 08편","id":"I9U692IbcGQ","short":true,"externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 09편","id":"mM7-59gweJw","short":true,"externalOnly":true},
+      {"name":"원발성 중추신경계 림프종 10편","id":"hP6kiuvnMUI","short":true,"externalOnly":true}
+    ],
+    cup: [
+      {"name":"원발불명암 치료의 결정 통합편","id":"Tp2goS3qXJM","externalOnly":true},
+      {"name":"원발불명암 01편","id":"0uHghaLNzOc","short":true,"externalOnly":true},
+      {"name":"원발불명암 02편","id":"BfANPMZowIs","short":true,"externalOnly":true},
+      {"name":"원발불명암 03편","id":"SohhepTM84w","short":true,"externalOnly":true},
+      {"name":"원발불명암 04편","id":"LUIu9ffe4I4","short":true,"externalOnly":true},
+      {"name":"원발불명암 05편","id":"D6KvL00ked0","short":true,"externalOnly":true},
+      {"name":"원발불명암 06편","id":"MBR7DTbTujY","short":true,"externalOnly":true},
+      {"name":"원발불명암 07편","id":"gnoQ5DTlhPo","short":true,"externalOnly":true},
+      {"name":"원발불명암 08편","id":"Y8HzMhEcg-Y","short":true,"externalOnly":true},
+      {"name":"원발불명암 09편","id":"GVdNwccFHN0","short":true,"externalOnly":true},
+      {"name":"원발불명암 10편","id":"qPqXZwec4vU","short":true,"externalOnly":true}
     ]
   };
   Object.keys(catalog).forEach(function (slug) {
