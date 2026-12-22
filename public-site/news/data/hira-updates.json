@@ -1,9 +1,24 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-21T09:05:10.486504+09:00",
+  "generated_at": "2026-12-22T09:05:24.351865+09:00",
   "window_days": 30,
   "status": "ok",
   "items": [
+    {
+      "agency": "건강보험심사평가원",
+      "document_type": "공식 고시·공지",
+      "category": "건강보험 기준",
+      "department": "자원운영부",
+      "title": "고시 제2026-263호 「의료장비현황 신고대상 및 식별부호화에 관한 기준」 일부개정 새글",
+      "published_at": "2026-12-21T00:00:00+09:00",
+      "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12429&brdScnBltNo=4&pgmid=HIRAA020002000100",
+      "detail_link_verified": true,
+      "attachments": [],
+      "summary": "「 국민건강보험법 시행규칙 」 제 12 조제 7 항 및 「 국민건강보험 요양급여의 기준에 관한 규칙 」 별표 1 제 8 호사목의 규정에 의한 「 의료장비현황 신고대상 및 식별부호화에 관한 기준 」 을 다음과 같이 개정 · 발령합니다 .",
+      "oncology_related": false,
+      "source_list_url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100",
+      "criteria_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000400"
+    },
     {
       "agency": "건강보험심사평가원",
       "document_type": "공식 고시·공지",
@@ -195,21 +210,6 @@
       "detail_link_verified": true,
       "attachments": [],
       "summary": "「 국민건강보험법 시행령 」 제 19 조제 1 항 및 [ 별표 2] 에 의한 「 본인일부부담금 산정특례에 관한 기준 」 ( 보건복지부 고시 2026-162 호 , 2026.7.30.) 을 다음과 같이 개정 · 발령합니다 .",
-      "oncology_related": false,
-      "source_list_url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100",
-      "criteria_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000400"
-    },
-    {
-      "agency": "건강보험심사평가원",
-      "document_type": "공식 고시·공지",
-      "category": "약제·급여",
-      "department": "약제성과평가부",
-      "title": "Anbalcabtagene autoleucel 주사제(품명:림카토주) 성과평가 운영계획 안내",
-      "published_at": "2026-12-02T00:00:00+09:00",
-      "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12389&brdScnBltNo=4&pgmid=HIRAA020002000100",
-      "detail_link_verified": true,
-      "attachments": [],
-      "summary": "",
       "oncology_related": false,
       "source_list_url": "https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100",
       "criteria_url": "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do?pgmid=HIRAA030069000400"
