@@ -1,13 +1,45 @@
 {
-  "checked_at": "2026-12-22T15:40:56.710128+00:00",
-  "last_success_at": "2026-12-22T15:40:56.710128+00:00",
+  "checked_at": "2026-12-22T21:17:55.642971+00:00",
+  "last_success_at": "2026-12-22T21:17:55.642971+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "How we got Gemini back to the frontier",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "source": "Google",
+      "published_at": "2026-12-22T19:20:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI",
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "GM is building its new in-car OnStar assistant with Google Cloud and Gemini",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/",
+      "source": "Google",
+      "published_at": "2026-12-22T16:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "Bringing real-time security oversight to AI agents",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
       "source": "Google",
       "published_at": "2026-12-22T14:30:00+00:00",
+      "category": "안전·보안",
+      "domain": "security"
+    },
+    {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI",
+      "published_at": "2026-12-22T12:00:00+00:00",
       "category": "안전·보안",
       "domain": "security"
     },
@@ -210,44 +242,12 @@
       "published_at": "2026-12-16T18:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "Generate more AI videos in Google Vids through January 31",
-      "url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
-      "source": "Google",
-      "published_at": "2026-12-16T17:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Make learning more engaging with Immersive Audio Overviews in Gemini Notebook.",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/",
-      "source": "Google",
-      "published_at": "2026-12-16T17:00:00+00:00",
-      "category": "교육·생활",
-      "domain": "education"
-    },
-    {
-      "title": "Providing schools and parents controls for AI products",
-      "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
-      "source": "Google",
-      "published_at": "2026-12-16T16:16:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "source": "Google",
-      "published_at": "2026-12-16T16:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-22T15:40:56.710128+00:00",
+    "checked_at": "2026-12-22T21:17:55.642971+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -536,7 +536,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-22T15:40:56.710128+00:00",
+    "last_success_at": "2026-12-22T21:17:55.642971+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
