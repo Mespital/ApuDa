@@ -1,6 +1,6 @@
 /* ApuDa Oncology Library data — 환자교육용 요약. 기준일 2026-11-06
    - 국내 허가·급여 조건은 적응증·치료단계별로 다르고 수시로 바뀌므로 이 파일은 "국내 승인/급여 여부"를 단정하지 않는다.
-   - 실시간 공급부족·뉴스는 /news/ 데이터에서 페이지가 직접 조회해 붙인다. */
+   - 공급 관련 신고 이력·뉴스는 /news/ 데이터에서 페이지가 조회하며, 현재 공급 상태로 단정하지 않는다. */
 window.APUDA_ONC = (function(){
 var CANCERS = {
   breast:{name:'유방암',vol:1}, lung:{name:'폐암',vol:2}, stomach:{name:'위암',vol:3}, colorectal:{name:'대장암',vol:4},
@@ -82,7 +82,7 @@ d('pi3k','PI3K·AKT 경로 억제제(알펠리십·카피바설팁)','Alpelisib/
 d('olaparib','올라파립','Olaparib','린파자','target','PARP 억제제 — DNA 복구가 약한(BRCA 등) 암세포를 공략',['breast','prostate','pancreas'],['BRCA'],'BRCA 변이 유방암 수술 후·전이성, HRR 변이 전립선암, 생식세포 BRCA 변이 췌장암 유지요법, 난소암',['빈혈','구역','피로'],'BRCA 결과는 가족의 위험과도 연결되어 유전상담을 권하기도 합니다.');
 d('everolimus','에베롤리무스','Everolimus','아피니토','target','mTOR 억제제',['breast','kidney'],['HR'],'호르몬양성 유방암(엑세메스탄 병용), 신장암 후기 치료, 신경내분비종양',['입안 염증','혈당·지질 상승','폐렴(비감염성)'],'입안 염증 예방용 가글을 함께 처방받기도 합니다.');
 /* ── 위·대장 ── */
-d('ramucirumab','라무시루맙','Ramucirumab','사이람자','antibody','혈관 생성 수용체(VEGFR-2)를 막는 항체',['stomach','liver','lung'],['AFP'],'위암 2차(파클리탁셀 병용), AFP 400 이상 간암 2차, 폐암 도세탁셀 병용',['혈압 상승','단백뇨','출혈'],'혈압과 소변 단백 검사를 정기적으로 봅니다.');
+d('ramucirumab','라무시루맙','Ramucirumab','사이람자','antibody','혈관 생성 수용체(VEGFR-2)를 막는 항체',['stomach','liver','lung'],['AFP'],'위암의 일부 2차 치료(파클리탁셀 병용), 간세포암의 일부 2차 치료, 폐암의 일부 치료(도세탁셀 병용). 간세포암에 대한 미국 FDA 적응증은 소라페닙 치료 후 AFP ≥400 ng/mL인 경우이며, 국내 허가·급여는 별도 확인이 필요합니다.',['혈압 상승','단백뇨','출혈'],'혈압과 소변 단백 검사를 정기적으로 봅니다. AFP 기준은 간세포암 맥락에서만 적용하며 PIVKA-II와 동일한 치료 선택 지표가 아닙니다.');
 d('zolbetuximab','졸베툭시맙','Zolbetuximab','빌로이','antibody','위암 세포 표면 Claudin 18.2에 붙는 항체',['stomach'],['CLDN18'],'CLDN18.2 양성·HER2 음성 진행성 위암 1차 항암 병용',['구역·구토(특히 첫 투여)','식욕 저하'],'구토 예방약을 충분히 쓰고, 첫 투여는 천천히 주입합니다.');
 d('bevacizumab','베바시주맙','Bevacizumab','아바스틴','antibody','종양 혈관을 만드는 VEGF를 차단하는 항체',['colorectal','lung','liver','cervical','kidney'],[],'대장암 항암 병용, 간암 1차(아테졸리주맙 병용), 자궁경부암, 폐암',['고혈압','단백뇨','출혈·상처 회복 지연','드물게 장천공'],'수술 전후에는 일정 기간 투여를 멈춥니다. 바이오시밀러가 많습니다.');
 d('cetuximab','세툭시맙','Cetuximab','얼비툭스','antibody','EGFR에 붙어 성장 신호를 막는 항체',['colorectal'],['KRAS','BRAF'],'RAS 정상(야생형) 전이성 대장암(특히 좌측 대장), BRAF V600E 대장암(엔코라페닙 병용)',['여드름 같은 발진','손발톱 염증','저마그네슘'],'RAS 변이가 있으면 효과가 없어 검사 결과가 꼭 필요합니다.');
@@ -111,7 +111,7 @@ d('ivosidenib','이보시데닙','Ivosidenib','티브소보','target','IDH1 변�
 d('zanidatamab','자니다타맙','Zanidatamab','','antibody','HER2 두 부위를 동시에 잡는 이중특이항체',['biliary'],['HER2'],'HER2 고발현(IHC 3+) 담도암 후기 치료(해외 승인)',['설사','주입 반응'],'담낭암에서 HER2 양성이 상대적으로 흔합니다.');
 /* ── 림프종 ── */
 d('rituximab','리툭시맙','Rituximab','맙테라','antibody','B림프구 표면 CD20에 붙는 항체',['lymphoma'],['CD20'],'미만성 거대 B세포 림프종 R-CHOP, 여포성 림프종 등 대부분의 B세포 림프종',['주입 반응(첫 투여)','감염','B형간염 재활성화'],'치료 전 B형간염 검사를 꼭 합니다. 피하주사·바이오시밀러 제형이 있습니다.');
-d('polatuzumab','폴라투주맙 베도틴','Polatuzumab vedotin','폴라이비','adc','CD79b를 겨냥한 ADC',['lymphoma'],['CD79B'],'미만성 거대 B세포 림프종 1차(Pola-R-CHP), 재발 시',['손발 저림','백혈구 감소','설사'],'1차 치료에서 빈크리스틴 대신 쓰는 구성(Pola-R-CHP)이 있습니다.');
+d('polatuzumab','폴라투주맙 베도틴','Polatuzumab vedotin','폴라이비','adc','CD79b 표적 항체약물접합체(ADC)',['lymphoma'],['CD79B'],'미만성 거대 B세포 림프종 1차(Pola-R-CHP) 및 일부 재발·불응성 상황',['손발 저림','백혈구 감소','설사'],'폴라투주맙의 직접 표적은 CD79b입니다. 병용요법의 리툭시맙은 CD20을 표적하며 두 약의 표적이 다릅니다. CD79b 단일 검사만으로 사용 가능 여부를 결정하지 않습니다.');
 d('brentuximab','브렌툭시맙 베도틴','Brentuximab vedotin','애드세트리스','adc','CD30을 겨냥한 ADC',['lymphoma'],['CD30'],'호지킨림프종, 역형성 대세포 림프종 등 CD30 양성 림프종',['손발 저림','백혈구 감소','피로'],'');
 d('btki','BTK 억제제(이브루티닙·자누브루티닙·아칼라브루티닙)','Ibrutinib/Zanubrutinib/Acalabrutinib','임브루비카·브루킨사·칼퀀스','target','B세포 성장 신호(BTK)를 막는 먹는 약',['lymphoma'],[],'외투세포림프종, 변연부림프종, 만성림프구성백혈병/소림프구성림프종 등',['멍·출혈','심방세동(일부)','설사','혈압 상승'],'수술·시술 전에는 일시 중단이 필요할 수 있습니다. 항응고제 복용 여부를 꼭 알리세요.',['이브루티닙','자누브루티닙','아칼라브루티닙']);
 d('cart','CD19 CAR-T 세포치료제','Tisagenlecleucel 등','킴리아·예스카타 등','cell','환자 T세포를 꺼내 암세포(CD19)를 찾도록 재설계해 다시 주입',['lymphoma'],['CD19'],'재발·불응 거대 B세포 림프종 등',['사이토카인 방출 증후군(고열)','신경독성(혼동·말 어눌함)','장기 감염 위험'],'치료 전후로 지정 병원 근처에 머물러야 하는 기간이 있습니다.',['킴리아','예스카타','티사젠렉류셀']);
@@ -142,12 +142,12 @@ var MARKERS = [
  {id:'IDH1',name:'IDH1',full:'IDH1 유전자 변이',kind:'target',cancers:['biliary'],test:'NGS',why:'간내 담관암의 약 10~20%에서 나타납니다.',result:'양성이면 IDH1 억제제를 고려할 수 있습니다(국내 사용 조건 확인 필요).',drugs:['ivosidenib'],q:'IDH1 결과가 있나요? 임상시험 기회도 있을까요?'},
  {id:'PSMA',name:'PSMA',full:'전립선특이막항원(영상)',kind:'target',cancers:['prostate'],test:'PSMA PET-CT',why:'전립선암 세포 표면 단백질로, 영상 진단과 방사성리간드 치료의 표적이 됩니다.',result:'PSMA PET 양성이면 루테튬-177 PSMA 치료 대상이 될 수 있습니다.',drugs:['lu177'],q:'PSMA PET 검사가 제 병기 확인이나 치료 선택에 도움이 될까요?'},
  {id:'PSA',name:'PSA',full:'전립선특이항원(혈액)',kind:'monitor',cancers:['prostate'],test:'혈액검사',why:'진단·위험도 분류(PSA·글리슨/ISUP 등급·병기)와 치료 효과·재발 추적의 핵심 지표입니다.',result:'수치 하나보다 변화 추세(배가 시간 등)가 더 중요합니다.',drugs:['adt','abiraterone','arpi'],q:'제 위험군은 무엇이고, PSA는 얼마 간격으로 확인하나요?'},
- {id:'AFP',name:'AFP',full:'알파태아단백(간암 종양표지자, 혈액)',kind:'monitor',cancers:['liver'],test:'혈액검사',why:'간암 진단 보조·치료 반응·재발 감시에 씁니다. AFP 400 ng/mL 이상은 일부 2차 치료(라무시루맙) 선택 기준입니다.',result:'모든 간암에서 오르는 것은 아니라 영상 검사와 함께 봅니다.',drugs:['ramucirumab'],q:'제 AFP는 치료 반응을 볼 때 쓸 수 있는 수치인가요?'},
- {id:'PIVKAII',name:'PIVKA-II',full:'간암 종양표지자(혈액, AFP와 별개 검사)',kind:'monitor',cancers:['liver'],test:'혈액검사',why:'간암 진단 보조·치료 반응·재발 감시에 AFP와 함께 참고하는 별개의 혈액 표지자입니다.',result:'라무시루맙 사용 기준(AFP)과는 다른 검사입니다. 모든 간암에서 오르는 것은 아니라 영상 검사와 함께 봅니다.',drugs:[],q:'제 AFP와 PIVKA-II는 각각 치료 반응을 볼 때 쓸 수 있는 수치인가요?'},
+ {id:'AFP',name:'AFP',full:'알파태아단백(Alpha-fetoprotein, 혈액검사)',kind:'monitor',cancers:['liver'],test:'혈액검사(AFP)',why:'간세포암의 진단 보조·치료 반응·재발 추적에 참고합니다. 라무시루맙의 미국 FDA 간세포암 적응증은 소라페닙 치료 후 AFP ≥400 ng/mL로 한정되며, 국내 허가·급여는 확인이 필요합니다.',result:'AFP 하나로 간암을 확진하거나 치료를 결정하지 않습니다. 영상·병기·간기능을 종합합니다.',drugs:['ramucirumab'],q:'제 AFP 수치가 치료 선택에 영향을 주나요? 국내 적용 기준도 확인했나요?'},
+ {id:'PIVKAII',name:'PIVKA-II',full:'비타민 K 결핍 또는 길항 단백 유도체(Des-gamma-carboxy prothrombin, DCP)',kind:'monitor',cancers:['liver'],test:'혈액검사(PIVKA-II 또는 DCP)',why:'간세포암의 진단 보조와 치료 반응·재발 추적에 참고하는 별개 혈액 표지자입니다.',result:'AFP와 다른 검사이며, PIVKA-II 값만으로 라무시루맙 사용 기준을 충족했다고 판단하지 않습니다.',drugs:[],q:'AFP와 PIVKA-II는 각각 어떤 의미이며 영상 소견과 어떻게 함께 해석하나요?'},
  {id:'CEA',name:'CEA · CA19-9',full:'소화기암 종양표지자(혈액)',kind:'monitor',cancers:['colorectal','pancreas','biliary','stomach'],test:'혈액검사',why:'수술 후 재발 감시와 항암 반응 추적에 참고합니다(CEA는 대장암, CA19-9는 췌장·담도암).',result:'담도가 막히면 CA19-9가 실제보다 높게 나올 수 있어 황달 해소 후 다시 봅니다.',drugs:[],q:'종양표지자 수치가 올랐을 때 바로 치료를 바꾸나요, 영상으로 확인하나요?'},
  {id:'TG',name:'티로글로불린 · TSH',full:'갑상선암 추적 지표(혈액)',kind:'monitor',cancers:['thyroid'],test:'혈액검사(티로글로불린·항티로글로불린항체·TSH)',why:'갑상선 전절제·방사성요오드 후 티로글로불린은 재발 감시 지표가 됩니다. TSH는 재발 위험에 맞춰 목표치를 정합니다.',result:'항티로글로불린항체가 있으면 수치 해석이 어려울 수 있습니다.',drugs:['levothyroxine','rai'],q:'제 TSH 목표 범위는 어떻게 되나요?'},
  {id:'CD20',name:'CD20',full:'B림프구 표면 항원',kind:'target',cancers:['lymphoma'],test:'조직 면역염색·유세포분석',why:'대부분의 B세포 림프종에서 양성이며 리툭시맙·이중항체 치료의 표적입니다.',result:'양성이면 항CD20 항체를 포함한 치료를 고려합니다.',drugs:['rituximab','bispecific'],q:'제 림프종은 B세포형인가요, T세포형인가요?'},
- {id:'CD79B',name:'CD79b',full:'B세포 수용체 구성 단백질',kind:'target',cancers:['lymphoma'],test:'조직 면역염색(림프종 진단 과정에서 함께 평가)',why:'폴라투주맙 베도틴이 붙는 표적입니다. 함께 쓰는 리툭시맙의 표적(CD20)과는 다른 단백질입니다.',result:'폴라투주맙 사용 여부는 림프종 아형·병기·이전 치료를 함께 보고 담당의가 판단합니다.',drugs:['polatuzumab'],q:'폴라투주맙(CD79b)과 리툭시맙(CD20)은 왜 함께 쓰나요?'},
+ {id:'CD79B',name:'CD79b',full:'B세포 수용체 구성 단백질(CD79b)',kind:'target',cancers:['lymphoma'],test:'림프종 조직검사와 면역표현형을 종합 평가',why:'폴라투주맙 베도틴의 직접 표적입니다. 함께 쓰는 리툭시맙의 표적은 CD20입니다.',result:'CD79b 발현 하나만으로 약을 선택하는 검사 기준이라고 단정하지 않습니다. 림프종 아형·병기·선행치료 및 요법을 함께 평가합니다.',drugs:['polatuzumab'],q:'폴라투주맙(CD79b)과 리툭시맙(CD20)은 어떤 역할로 함께 쓰나요?'},
  {id:'CD30',name:'CD30',full:'CD30 항원',kind:'target',cancers:['lymphoma'],test:'조직 면역염색',why:'호지킨림프종과 역형성 대세포림프종 등에서 양성입니다.',result:'양성이면 브렌툭시맙 베도틴을 고려할 수 있습니다.',drugs:['brentuximab'],q:'CD30 결과가 치료 선택에 영향을 주나요?'},
  {id:'CD19',name:'CD19',full:'B세포 표면 항원',kind:'target',cancers:['lymphoma'],test:'유세포분석·면역염색',why:'CAR-T 세포치료의 표적입니다.',result:'재발·불응 시 CAR-T 등 세포치료 상담의 근거가 됩니다.',drugs:['cart'],q:'재발하면 CAR-T나 이중항체 치료를 받을 수 있는 병원과 연결되나요?'},
  {id:'VHL',name:'VHL',full:'VHL 유전자 이상',kind:'target',cancers:['kidney'],test:'조직·혈액 유전자검사',why:'투명세포 신장암의 대부분에서 VHL 이상이 있고, 젊은 나이·양측성 신장암이면 유전성 VHL 증후군을 확인합니다.',result:'유전성이면 가족 검사·정기 검진이 권고됩니다.',drugs:['belzutifan'],q:'제 신장암이 유전성일 가능성이 있나요?'},
