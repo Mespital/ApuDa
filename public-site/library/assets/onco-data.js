@@ -1,6 +1,6 @@
 /* ApuDa Oncology Library data — 환자교육용 요약. 기준일 2026-11-06
    - 국내 허가·급여 조건은 적응증·치료단계별로 다르고 수시로 바뀌므로 이 파일은 "국내 승인/급여 여부"를 단정하지 않는다.
-   - 실시간 공급부족·뉴스는 /news/ 데이터에서 페이지가 직접 조회해 붙인다. */
+   - 공급 관련 신고 이력·뉴스는 /news/ 데이터에서 페이지가 조회하며, 현재 공급 상태로 단정하지 않는다. */
 window.APUDA_ONC = (function(){
 var CANCERS = {
   breast:{name:'유방암',vol:1}, lung:{name:'폐암',vol:2}, stomach:{name:'위암',vol:3}, colorectal:{name:'대장암',vol:4},
@@ -73,7 +73,7 @@ d('pertuzumab','퍼투주맙','Pertuzumab','퍼제타','antibody','트라스투�
 d('tdm1','트라스투주맙 엠탄신','Trastuzumab emtansine (T-DM1)','캐싸일라','adc','HER2 항체에 항암제를 붙인 ADC',['breast'],['HER2'],'수술 전 치료 후 잔여암이 남은 HER2 양성 유방암 보조요법 등',['혈소판 감소','간수치 상승','피로'],'수술 전 항암 결과(잔여암 여부)가 다음 치료를 바꾸는 대표적인 예입니다.');
 d('tdxd','트라스투주맙 데룩스테칸','Trastuzumab deruxtecan (T-DXd)','엔허투','adc','HER2 항체에 강력한 항암제를 붙인 ADC',['breast','stomach','lung'],['HER2'],'HER2 양성·HER2 저발현 유방암, HER2 양성 위암 2차, HER2 변이 폐암(해외에서는 HER2 고발현 고형암 전반 승인)',['구역','피로','탈모','간질성 폐질환(주의)'],'기침·숨참·발열이 생기면 폐 부작용 확인이 필요합니다. "HER2 저발현"이면 예전엔 대상이 아니던 환자도 해당될 수 있어요.');
 d('tucatinib','투카티닙','Tucatinib','투키사','target','HER2만 골라 막는 먹는 표적치료제',['breast','colorectal'],['HER2'],'뇌 전이 포함 HER2 양성 전이성 유방암, HER2 양성 대장암(해외)',['설사','손발바닥 증상','간수치 상승'],'카페시타빈·트라스투주맙과 함께 쓰는 경우가 많습니다.');
-d('sacituzumab','사시투주맙 고비테칸','Sacituzumab govitecan','트로델비','adc','TROP2를 겨냥한 ADC',['breast'],['HR'],'전이성 삼중음성 유방암, 호르몬양성/HER2음성 유방암 후기 치료',['백혈구 감소','설사','구역','탈모'],'설사·발열 대처법을 미리 받아 두세요.');
+d('sacituzumab','사시투주맙 고비테칸','Sacituzumab govitecan','트로델비','adc','TROP2를 겨냥한 ADC',['breast'],['TROP2'],'전이성 삼중음성 유방암, 호르몬양성/HER2음성 유방암 후기 치료',['백혈구 감소','설사','구역','탈모'],'설사·발열 대처법을 미리 받아 두세요.');
 d('cdk46','CDK4/6 억제제(팔보시클립·리보시클립·아베마시클립)','Palbociclib/Ribociclib/Abemaciclib','입랜스·키스칼리·버제니오','target','세포주기 진행을 멈추게 하는 먹는 표적치료제',['breast'],['HR'],'호르몬양성/HER2음성 유방암 — 전이성 1차(호르몬치료와 병용), 재발 고위험 수술 후 보조요법(아베마시클립·리보시클립)',['백혈구 감소','설사(아베마시클립)','피로','심전도 QT 변화(리보시클립)'],'호르몬치료제와 짝으로 먹습니다. 혈액검사 간격을 지키는 것이 중요합니다.',['팔보시클립','리보시클립','아베마시클립','입랜스','키스칼리','버제니오']);
 d('tamoxifen','타목시펜','Tamoxifen','놀바덱스','hormone','유방세포의 에스트로겐 수용체를 차단',['breast'],['HR'],'호르몬양성 유방암 수술 후 5~10년 보조요법(주로 폐경 전)',['안면홍조','질 분비물·출혈 변화','혈전(드묾)'],'비정상 질출혈이 있으면 산부인과 검진을 받으세요.');
 d('ai','아로마타제 억제제(레트로졸·아나스트로졸·엑세메스탄)','Letrozole/Anastrozole/Exemestane','페마라·아리미덱스·아로마신','hormone','폐경 후 몸에서 만드는 에스트로겐 생성을 차단',['breast'],['HR'],'폐경 후 호르몬양성 유방암 보조요법·전이성 치료, 폐경 전에는 난소기능억제와 병용',['관절통','골밀도 감소','안면홍조'],'뼈 건강을 위해 골밀도 검사와 운동·칼슘·비타민D 관리가 권장됩니다.',['레트로졸','아나스트로졸','엑세메스탄']);
@@ -82,7 +82,7 @@ d('pi3k','PI3K·AKT 경로 억제제(알펠리십·카피바설팁)','Alpelisib/
 d('olaparib','올라파립','Olaparib','린파자','target','PARP 억제제 — DNA 복구가 약한(BRCA 등) 암세포를 공략',['breast','prostate','pancreas'],['BRCA'],'BRCA 변이 유방암 수술 후·전이성, HRR 변이 전립선암, 생식세포 BRCA 변이 췌장암 유지요법, 난소암',['빈혈','구역','피로'],'BRCA 결과는 가족의 위험과도 연결되어 유전상담을 권하기도 합니다.');
 d('everolimus','에베롤리무스','Everolimus','아피니토','target','mTOR 억제제',['breast','kidney'],['HR'],'호르몬양성 유방암(엑세메스탄 병용), 신장암 후기 치료, 신경내분비종양',['입안 염증','혈당·지질 상승','폐렴(비감염성)'],'입안 염증 예방용 가글을 함께 처방받기도 합니다.');
 /* ── 위·대장 ── */
-d('ramucirumab','라무시루맙','Ramucirumab','사이람자','antibody','혈관 생성 수용체(VEGFR-2)를 막는 항체',['stomach','liver','lung'],['AFP'],'위암 2차(파클리탁셀 병용), AFP 400 이상 간암 2차, 폐암 도세탁셀 병용',['혈압 상승','단백뇨','출혈'],'혈압과 소변 단백 검사를 정기적으로 봅니다.');
+d('ramucirumab','라무시루맙','Ramucirumab','사이람자','antibody','혈관 생성 수용체(VEGFR-2)를 막는 항체',['stomach','liver','lung'],['AFP'],'위암의 일부 2차 치료(파클리탁셀 병용), 간세포암의 일부 2차 치료, 폐암의 일부 치료(도세탁셀 병용). 간세포암에 대한 미국 FDA 적응증은 소라페닙 치료 후 AFP ≥400 ng/mL인 경우이며, 국내 허가·급여는 별도 확인이 필요합니다.',['혈압 상승','단백뇨','출혈'],'혈압과 소변 단백 검사를 정기적으로 봅니다. AFP 기준은 간세포암 맥락에서만 적용하며 PIVKA-II와 동일한 치료 선택 지표가 아닙니다.');
 d('zolbetuximab','졸베툭시맙','Zolbetuximab','빌로이','antibody','위암 세포 표면 Claudin 18.2에 붙는 항체',['stomach'],['CLDN18'],'CLDN18.2 양성·HER2 음성 진행성 위암 1차 항암 병용',['구역·구토(특히 첫 투여)','식욕 저하'],'구토 예방약을 충분히 쓰고, 첫 투여는 천천히 주입합니다.');
 d('bevacizumab','베바시주맙','Bevacizumab','아바스틴','antibody','종양 혈관을 만드는 VEGF를 차단하는 항체',['colorectal','lung','liver','cervical','kidney'],[],'대장암 항암 병용, 간암 1차(아테졸리주맙 병용), 자궁경부암, 폐암',['고혈압','단백뇨','출혈·상처 회복 지연','드물게 장천공'],'수술 전후에는 일정 기간 투여를 멈춥니다. 바이오시밀러가 많습니다.');
 d('cetuximab','세툭시맙','Cetuximab','얼비툭스','antibody','EGFR에 붙어 성장 신호를 막는 항체',['colorectal'],['KRAS','BRAF'],'RAS 정상(야생형) 전이성 대장암(특히 좌측 대장), BRAF V600E 대장암(엔코라페닙 병용)',['여드름 같은 발진','손발톱 염증','저마그네슘'],'RAS 변이가 있으면 효과가 없어 검사 결과가 꼭 필요합니다.');
@@ -111,7 +111,7 @@ d('ivosidenib','이보시데닙','Ivosidenib','티브소보','target','IDH1 변�
 d('zanidatamab','자니다타맙','Zanidatamab','','antibody','HER2 두 부위를 동시에 잡는 이중특이항체',['biliary'],['HER2'],'HER2 고발현(IHC 3+) 담도암 후기 치료(해외 승인)',['설사','주입 반응'],'담낭암에서 HER2 양성이 상대적으로 흔합니다.');
 /* ── 림프종 ── */
 d('rituximab','리툭시맙','Rituximab','맙테라','antibody','B림프구 표면 CD20에 붙는 항체',['lymphoma'],['CD20'],'미만성 거대 B세포 림프종 R-CHOP, 여포성 림프종 등 대부분의 B세포 림프종',['주입 반응(첫 투여)','감염','B형간염 재활성화'],'치료 전 B형간염 검사를 꼭 합니다. 피하주사·바이오시밀러 제형이 있습니다.');
-d('polatuzumab','폴라투주맙 베도틴','Polatuzumab vedotin','폴라이비','adc','CD79b를 겨냥한 ADC',['lymphoma'],['CD20'],'미만성 거대 B세포 림프종 1차(Pola-R-CHP), 재발 시',['손발 저림','백혈구 감소','설사'],'1차 치료에서 빈크리스틴 대신 쓰는 구성(Pola-R-CHP)이 있습니다.');
+d('polatuzumab','폴라투주맙 베도틴','Polatuzumab vedotin','폴라이비','adc','CD79b 표적 항체약물접합체(ADC)',['lymphoma'],['CD79B'],'미만성 거대 B세포 림프종 1차(Pola-R-CHP) 및 일부 재발·불응성 상황',['손발 저림','백혈구 감소','설사'],'폴라투주맙의 직접 표적은 CD79b입니다. 병용요법의 리툭시맙은 CD20을 표적하며 두 약의 표적이 다릅니다. CD79b 단일 검사만으로 사용 가능 여부를 결정하지 않습니다.');
 d('brentuximab','브렌툭시맙 베도틴','Brentuximab vedotin','애드세트리스','adc','CD30을 겨냥한 ADC',['lymphoma'],['CD30'],'호지킨림프종, 역형성 대세포 림프종 등 CD30 양성 림프종',['손발 저림','백혈구 감소','피로'],'');
 d('btki','BTK 억제제(이브루티닙·자누브루티닙·아칼라브루티닙)','Ibrutinib/Zanubrutinib/Acalabrutinib','임브루비카·브루킨사·칼퀀스','target','B세포 성장 신호(BTK)를 막는 먹는 약',['lymphoma'],[],'외투세포림프종, 변연부림프종, 만성림프구성백혈병/소림프구성림프종 등',['멍·출혈','심방세동(일부)','설사','혈압 상승'],'수술·시술 전에는 일시 중단이 필요할 수 있습니다. 항응고제 복용 여부를 꼭 알리세요.',['이브루티닙','자누브루티닙','아칼라브루티닙']);
 d('cart','CD19 CAR-T 세포치료제','Tisagenlecleucel 등','킴리아·예스카타 등','cell','환자 T세포를 꺼내 암세포(CD19)를 찾도록 재설계해 다시 주입',['lymphoma'],['CD19'],'재발·불응 거대 B세포 림프종 등',['사이토카인 방출 증후군(고열)','신경독성(혼동·말 어눌함)','장기 감염 위험'],'치료 전후로 지정 병원 근처에 머물러야 하는 기간이 있습니다.',['킴리아','예스카타','티사젠렉류셀']);
@@ -131,6 +131,7 @@ var MARKERS = [
  {id:'NTRK',name:'NTRK',full:'NTRK1·2·3 융합',kind:'target',cancers:['lung','thyroid','colorectal'],test:'NGS(RNA 포함 권장)',why:'매우 드물지만 어떤 암에서든 나타날 수 있고, 찾으면 암종과 상관없이 쓰는 표적치료가 있습니다.',result:'양성이면 NTRK 억제제를 고려합니다.',drugs:['larotrectinib','entrectinib'],q:'제 NGS 검사에 융합 유전자(RNA) 분석이 포함됐나요?'},
  {id:'HER2',name:'HER2',full:'HER2 단백 과발현·유전자 증폭·변이',kind:'target',cancers:['breast','stomach','biliary','colorectal','lung'],test:'조직 면역염색(IHC 0~3+), 애매하면 ISH, 폐암은 NGS로 HER2 변이',why:'유방암·위암에서 HER2 양성은 항HER2 치료로 결과가 크게 좋아집니다. 최근엔 "HER2 저발현(IHC 1+, 2+/ISH-)" 유방암도 ADC 치료 대상이 되었습니다.',result:'IHC 3+ 또는 ISH 양성 = HER2 양성. IHC 1+·2+(ISH 음성) = HER2 저발현. 0 = 음성(초저발현 구분도 있음).',drugs:['trastuzumab','pertuzumab','tdm1','tdxd','tucatinib','zanidatamab'],q:'제 HER2는 IHC 몇 점인가요? HER2 저발현에 해당하나요?'},
  {id:'HR',name:'ER / PR',full:'에스트로겐·프로게스테론 수용체(호르몬 수용체)',kind:'hormone',cancers:['breast'],test:'조직 면역염색(%)',why:'유방암의 약 70%가 호르몬 수용체 양성입니다. 양성이면 5~10년 호르몬치료가 재발을 줄이는 핵심 치료입니다.',result:'ER 1% 이상이면 양성(1~10%는 저양성). HR+/HER2-, HER2+, 삼중음성으로 치료 큰 줄기가 갈립니다.',drugs:['tamoxifen','ai','fulvestrant','cdk46','pi3k','everolimus','sacituzumab'],q:'제 아형은 HR+/HER2-, HER2+, 삼중음성 중 무엇인가요? 재발점수(유전자 검사)가 필요한가요?'},
+ {id:'TROP2',name:'TROP2',full:'암세포 표면 단백질 TROP2',kind:'target',cancers:['breast'],test:'진료팀에 검사 필요 여부 확인',why:'사시투주맙 고비테칸이 붙는 표적입니다.',result:'사시투주맙 사용 여부는 유방암 아형(삼중음성, 호르몬양성/HER2음성)과 이전 치료를 함께 보고 담당의가 판단합니다. TROP2 검사가 따로 필요한지는 진료팀에 확인하세요.',drugs:['sacituzumab'],q:'사시투주맙을 쓰기 전에 TROP2 검사가 필요한가요?'},
  {id:'PIK3CA',name:'PIK3CA',full:'PIK3CA·AKT1·PTEN 변화',kind:'target',cancers:['breast'],test:'조직 또는 혈액 NGS',why:'호르몬양성 전이성 유방암의 약 40%에서 PIK3CA 변이가 있어 경로 억제제를 고려할 수 있습니다.',result:'양성이면 풀베스트란트와 병용하는 PI3K·AKT 억제제를 고려합니다.',drugs:['pi3k'],q:'전이성으로 진행했다면 PIK3CA·ESR1 같은 변이 검사를 다시 해 볼 수 있나요?'},
  {id:'BRCA',name:'BRCA1/2 · HRR',full:'BRCA1·BRCA2 등 상동재조합복구(HRR) 유전자 변이',kind:'target',cancers:['breast','prostate','pancreas'],test:'혈액(생식세포) 유전자검사 + 조직(체세포) NGS',why:'BRCA 변이 암은 DNA 복구가 약해 PARP 억제제·백금계에 반응이 좋을 수 있습니다. 생식세포 변이면 가족도 위험이 높을 수 있습니다.',result:'생식세포 BRCA 양성 → 유전상담·가족검사 권고, PARP 억제제 고려.',drugs:['olaparib','cisplatin'],q:'유전상담을 받아야 하나요? 가족도 검사를 받아야 하나요?'},
  {id:'PDL1',name:'PD-L1',full:'PD-L1 단백 발현(TPS·CPS)',kind:'io',cancers:['lung','stomach','cervical','breast','biliary','liver'],test:'조직 면역염색 — 폐암은 TPS(%), 위암·자궁경부암·유방암은 CPS(점수)',why:'면역항암제 효과를 예측하는 데 쓰입니다. 다만 낮아도 효과가 있을 수 있고, 높아도 반응이 없을 수 있습니다.',result:'폐암 TPS 50% 이상은 면역항암제 단독 고려 가능. 위암·자궁경부암은 CPS 기준으로 병용 여부를 판단합니다.',drugs:['pembrolizumab','nivolumab','atezolizumab','durvalumab'],q:'제 PD-L1 수치(TPS 또는 CPS)는 얼마이고, 면역항암제 사용에 어떤 의미인가요?'},
@@ -141,10 +142,12 @@ var MARKERS = [
  {id:'IDH1',name:'IDH1',full:'IDH1 유전자 변이',kind:'target',cancers:['biliary'],test:'NGS',why:'간내 담관암의 약 10~20%에서 나타납니다.',result:'양성이면 IDH1 억제제를 고려할 수 있습니다(국내 사용 조건 확인 필요).',drugs:['ivosidenib'],q:'IDH1 결과가 있나요? 임상시험 기회도 있을까요?'},
  {id:'PSMA',name:'PSMA',full:'전립선특이막항원(영상)',kind:'target',cancers:['prostate'],test:'PSMA PET-CT',why:'전립선암 세포 표면 단백질로, 영상 진단과 방사성리간드 치료의 표적이 됩니다.',result:'PSMA PET 양성이면 루테튬-177 PSMA 치료 대상이 될 수 있습니다.',drugs:['lu177'],q:'PSMA PET 검사가 제 병기 확인이나 치료 선택에 도움이 될까요?'},
  {id:'PSA',name:'PSA',full:'전립선특이항원(혈액)',kind:'monitor',cancers:['prostate'],test:'혈액검사',why:'진단·위험도 분류(PSA·글리슨/ISUP 등급·병기)와 치료 효과·재발 추적의 핵심 지표입니다.',result:'수치 하나보다 변화 추세(배가 시간 등)가 더 중요합니다.',drugs:['adt','abiraterone','arpi'],q:'제 위험군은 무엇이고, PSA는 얼마 간격으로 확인하나요?'},
- {id:'AFP',name:'AFP · PIVKA-II',full:'간암 종양표지자(혈액)',kind:'monitor',cancers:['liver'],test:'혈액검사',why:'간암 진단 보조·치료 반응·재발 감시에 씁니다. AFP 400 ng/mL 이상은 일부 2차 치료(라무시루맙) 선택 기준입니다.',result:'모든 간암에서 오르는 것은 아니라 영상 검사와 함께 봅니다.',drugs:['ramucirumab'],q:'제 AFP·PIVKA-II는 치료 반응을 볼 때 쓸 수 있는 수치인가요?'},
+ {id:'AFP',name:'AFP',full:'알파태아단백(Alpha-fetoprotein, 혈액검사)',kind:'monitor',cancers:['liver'],test:'혈액검사(AFP)',why:'간세포암의 진단 보조·치료 반응·재발 추적에 참고합니다. 라무시루맙의 미국 FDA 간세포암 적응증은 소라페닙 치료 후 AFP ≥400 ng/mL로 한정되며, 국내 허가·급여는 확인이 필요합니다.',result:'AFP 하나로 간암을 확진하거나 치료를 결정하지 않습니다. 영상·병기·간기능을 종합합니다.',drugs:['ramucirumab'],q:'제 AFP 수치가 치료 선택에 영향을 주나요? 국내 적용 기준도 확인했나요?'},
+ {id:'PIVKAII',name:'PIVKA-II',full:'비타민 K 결핍 또는 길항 단백 유도체(Des-gamma-carboxy prothrombin, DCP)',kind:'monitor',cancers:['liver'],test:'혈액검사(PIVKA-II 또는 DCP)',why:'간세포암의 진단 보조와 치료 반응·재발 추적에 참고하는 별개 혈액 표지자입니다.',result:'AFP와 다른 검사이며, PIVKA-II 값만으로 라무시루맙 사용 기준을 충족했다고 판단하지 않습니다.',drugs:[],q:'AFP와 PIVKA-II는 각각 어떤 의미이며 영상 소견과 어떻게 함께 해석하나요?'},
  {id:'CEA',name:'CEA · CA19-9',full:'소화기암 종양표지자(혈액)',kind:'monitor',cancers:['colorectal','pancreas','biliary','stomach'],test:'혈액검사',why:'수술 후 재발 감시와 항암 반응 추적에 참고합니다(CEA는 대장암, CA19-9는 췌장·담도암).',result:'담도가 막히면 CA19-9가 실제보다 높게 나올 수 있어 황달 해소 후 다시 봅니다.',drugs:[],q:'종양표지자 수치가 올랐을 때 바로 치료를 바꾸나요, 영상으로 확인하나요?'},
  {id:'TG',name:'티로글로불린 · TSH',full:'갑상선암 추적 지표(혈액)',kind:'monitor',cancers:['thyroid'],test:'혈액검사(티로글로불린·항티로글로불린항체·TSH)',why:'갑상선 전절제·방사성요오드 후 티로글로불린은 재발 감시 지표가 됩니다. TSH는 재발 위험에 맞춰 목표치를 정합니다.',result:'항티로글로불린항체가 있으면 수치 해석이 어려울 수 있습니다.',drugs:['levothyroxine','rai'],q:'제 TSH 목표 범위는 어떻게 되나요?'},
- {id:'CD20',name:'CD20',full:'B림프구 표면 항원',kind:'target',cancers:['lymphoma'],test:'조직 면역염색·유세포분석',why:'대부분의 B세포 림프종에서 양성이며 리툭시맙·이중항체 치료의 표적입니다.',result:'양성이면 항CD20 항체를 포함한 치료를 고려합니다.',drugs:['rituximab','bispecific','polatuzumab'],q:'제 림프종은 B세포형인가요, T세포형인가요?'},
+ {id:'CD20',name:'CD20',full:'B림프구 표면 항원',kind:'target',cancers:['lymphoma'],test:'조직 면역염색·유세포분석',why:'대부분의 B세포 림프종에서 양성이며 리툭시맙·이중항체 치료의 표적입니다.',result:'양성이면 항CD20 항체를 포함한 치료를 고려합니다.',drugs:['rituximab','bispecific'],q:'제 림프종은 B세포형인가요, T세포형인가요?'},
+ {id:'CD79B',name:'CD79b',full:'B세포 수용체 구성 단백질(CD79b)',kind:'target',cancers:['lymphoma'],test:'림프종 조직검사와 면역표현형을 종합 평가',why:'폴라투주맙 베도틴의 직접 표적입니다. 함께 쓰는 리툭시맙의 표적은 CD20입니다.',result:'CD79b 발현 하나만으로 약을 선택하는 검사 기준이라고 단정하지 않습니다. 림프종 아형·병기·선행치료 및 요법을 함께 평가합니다.',drugs:['polatuzumab'],q:'폴라투주맙(CD79b)과 리툭시맙(CD20)은 어떤 역할로 함께 쓰나요?'},
  {id:'CD30',name:'CD30',full:'CD30 항원',kind:'target',cancers:['lymphoma'],test:'조직 면역염색',why:'호지킨림프종과 역형성 대세포림프종 등에서 양성입니다.',result:'양성이면 브렌툭시맙 베도틴을 고려할 수 있습니다.',drugs:['brentuximab'],q:'CD30 결과가 치료 선택에 영향을 주나요?'},
  {id:'CD19',name:'CD19',full:'B세포 표면 항원',kind:'target',cancers:['lymphoma'],test:'유세포분석·면역염색',why:'CAR-T 세포치료의 표적입니다.',result:'재발·불응 시 CAR-T 등 세포치료 상담의 근거가 됩니다.',drugs:['cart'],q:'재발하면 CAR-T나 이중항체 치료를 받을 수 있는 병원과 연결되나요?'},
  {id:'VHL',name:'VHL',full:'VHL 유전자 이상',kind:'target',cancers:['kidney'],test:'조직·혈액 유전자검사',why:'투명세포 신장암의 대부분에서 VHL 이상이 있고, 젊은 나이·양측성 신장암이면 유전성 VHL 증후군을 확인합니다.',result:'유전성이면 가족 검사·정기 검진이 권고됩니다.',drugs:['belzutifan'],q:'제 신장암이 유전성일 가능성이 있나요?'},
@@ -245,7 +248,7 @@ var MAPS = {
   qs:['제 담도암 위치와 수술 가능성은요?','NGS 유전자 검사를 언제 하나요?','황달 관리는 어떻게 하나요?']},
  liver:{lead:'간암은 "암의 범위"와 "간 기능(남은 간의 체력)"을 함께 봐야 치료가 정해집니다.',
   steps:[
-   {t:'진단',q:'영상만으로 진단하기도',d:'간경변·B형/C형 간염이 있는 경우 특징적인 CT·MRI 소견만으로 진단할 수 있습니다.',m:['AFP']},
+   {t:'진단',q:'영상만으로 진단하기도',d:'간경변·B형/C형 간염이 있는 경우 특징적인 CT·MRI 소견만으로 진단할 수 있습니다.',m:['AFP','PIVKAII']},
    {t:'간 기능',q:'Child-Pugh 등급',d:'간 기능이 나쁘면 효과 좋은 치료도 견디기 어려워 선택지가 달라집니다.'},
    {t:'병기',q:'BCLC 병기',d:'종양 수·크기·혈관 침범·전이·전신 상태를 종합합니다.'},
    {t:'국소치료',q:'완치 목적',d:'절제술, 고주파열치료(RFA), 간이식이 완치 목적 치료입니다.'},
