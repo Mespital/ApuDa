@@ -53,7 +53,10 @@ try {
   // Keep the original hash and all HTML drift comparisons unchanged.
   const discoveryNavigationBlock = "  '## 의료정보 탐색 도구',\n  \"다음은 환자교육용 탐색 도구입니다. 개별 약제·검사·치료의 임상 승인이나 국내 허가·급여를 증명하는 목록은 아닙니다. 자료의 검토 범위와 담당 의료진의 안내를 확인하세요.\",\n  mdLink(\"항암제·약물군 정보 (Drug Hub)\", \"/library/drugs/\"),\n  mdLink(\"바이오마커 검사 안내\", \"/library/biomarkers/\"),\n  mdLink(\"암종별 치료결정 지도\", \"/library/treatment-map/\"),\n  mdLink(\"항암요법별 관리 가이드\", \"/library/regimens/\"),\n  '',\n";
   assert.equal(historicalSource.split(discoveryNavigationBlock).length, 2, 'Expected exactly one reviewed discovery navigation block');
-  const historicalWithoutDiscovery = historicalSource.replace(discoveryNavigationBlock, '');
+  // Reverse only the reviewed 2026-12-23 sitemap addition of /privacy/ and /terms/ for the historical fingerprint.
+  const legalPagesLine = "  '/privacy/', '/terms/',\n";
+  assert.equal(historicalSource.split(legalPagesLine).length, 2, 'Expected exactly one reviewed legal-pages sitemap line');
+  const historicalWithoutDiscovery = historicalSource.replace(discoveryNavigationBlock, '').replace(legalPagesLine, '');
   const blob = createHash('sha1').update('blob ' + Buffer.byteLength(historicalWithoutDiscovery, 'utf8') + '\0').update(historicalWithoutDiscovery).digest('hex');
   assert.equal(blob, '87ad547fda14d580e694e24c7ccab46e3361a1fc', 'Generator changed beyond the verified GEO16 patch; review baseline explicitly');
   await writeFile(generator, baselineSource, 'utf8');

@@ -388,6 +388,7 @@ const paths = [
   '/library/mini/', '/library/treatment-map/', '/library/drugs/',
   '/library/biomarkers/', '/library/regimens/', '/support/', '/support/v4/',
   '/news/', '/news/oncology/', '/note-guide/', '/watch/',
+  '/privacy/', '/terms/',
   ...[...books.values()].map((b) => '/library/first30/books/' + b.number),
   ...records.map((r) => '/library/faq/' + r.slug + '/'),
   ...topicPaths,

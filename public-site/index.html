@@ -9,7 +9,7 @@
 <title>암환자 정보·암환자 카페 | 아프다 ApuDa</title>
 <link rel="icon" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="암 진단을 받은 환자와 보호자를 위한 아프다 ApuDa. 30개 암종의 첫 30일 무료 안내서, FAQ 3,000문항, 치료 준비 정보와 네이버 암환자 카페를 한곳에서 확인하세요.">
+<meta name="description" content="암 진단을 받은 환자와 보호자를 위한 아프다 ApuDa. 30개 암종의 첫 30일 무료 안내서, FAQ 3,000문항, 치료 준비 정보와 아프다 카페(네이버 카페)를 한곳에서 확인하세요.">
 <link rel="canonical" href="https://apuda.app/">
 <meta property="og:url" content="https://apuda.app/">
 <meta property="og:type" content="website">
@@ -828,8 +828,12 @@
   </aside>
   <div id="frame">
     <a id="emergencyDoorLink" class="wf-exit" href="/emergency/" aria-label="응급 안내 · 병원 연락"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M7 12l3-3 4 1 3 3M12 15l-2-3"/></svg><span>응급 안내</span></a>
-    <img id="buildingIdle" class="building-media building-idle" src="assets/image/building-master.png"
-         alt="ApuDa 홈 — 1층 암검진·암 신호 확인부터 5층 암 커뮤니티까지 연결하는 5층 환자 케어 빌딩" draggable="false">
+    <picture style="display:contents">
+      <source media="(max-width:860px)" srcset="assets/image/building-mobile-home-v2.webp" type="image/webp">
+      <source srcset="assets/image/building-master.webp" type="image/webp">
+      <img id="buildingIdle" class="building-media building-idle" src="assets/image/building-master.png"
+         alt="ApuDa 홈 — 1층 암검진·암 신호 확인부터 5층 암 커뮤니티까지 연결하는 5층 환자 케어 빌딩" draggable="false" fetchpriority="high" decoding="async">
+    </picture>
     <video id="buildingVideoA" class="building-media building-video" muted playsinline preload="auto"></video>
     <video id="buildingVideoB" class="building-media building-video" muted playsinline preload="auto"></video>
         <div class="spot" id="spot"></div>
@@ -886,8 +890,8 @@
         <span class="thumb"><svg viewBox="0 0 92 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="92" height="70" fill="#F2F4F6"/><rect x="8" y="8" width="30" height="4" rx="2" fill="#16181D"/><g><rect x="8" y="19" width="76" height="13" rx="3" fill="#fff" stroke="#DDE1E6"/><circle cx="16" cy="25.5" r="3.6" fill="#A8321F"/><rect x="24" y="23" width="34" height="3" rx="1.5" fill="#5F6570"/><rect x="24" y="28" width="20" height="2.4" rx="1.2" fill="#BFC6CE"/></g><g><rect x="8" y="35" width="76" height="13" rx="3" fill="#fff" stroke="#DDE1E6"/><circle cx="16" cy="41.5" r="3.6" fill="#0B5FA5"/><rect x="24" y="39" width="28" height="3" rx="1.5" fill="#5F6570"/><rect x="24" y="44" width="24" height="2.4" rx="1.2" fill="#BFC6CE"/></g><g><rect x="8" y="51" width="76" height="13" rx="3" fill="#fff" stroke="#DDE1E6"/><circle cx="16" cy="57.5" r="3.6" fill="#B07C10"/><rect x="24" y="55" width="32" height="3" rx="1.5" fill="#5F6570"/><rect x="24" y="60" width="16" height="2.4" rx="1.2" fill="#BFC6CE"/></g></svg></span>
         <span class="body">
           <span class="nm">ApuDa<em>.care</em><span class="who">일상 건강</span></span>
-          <p class="ds">아플 때 병원에 가야 할지 판단하고, 놓치기 쉬운 성인 예방접종을 챙깁니다.
-           파상풍은 10년마다, 대상포진은 50세부터 — 아무도 알려주지 않는 것들입니다.</p>
+          <p class="ds">아플 때 병원에 가 볼 기준을 살펴보고, 놓치기 쉬운 성인 예방접종(파상풍·대상포진 등)을
+           질병관리청 예방접종도우미 일정과 함께 확인합니다.</p>
           <span class="go">예방접종 확인하러 가기 &rsaquo;</span>
         </span>
       </a>
@@ -956,7 +960,7 @@
 <script src="/assets/apuda-video-dialog.js?v=20261221-video353"></script>
 <script src="/assets/apuda-book-choice.js?v=20261206-focus"></script>
 <script src="/assets/apuda-building-monitors.js?v=20261209-no-floor1-badge"></script>
-<script src="/assets/apuda-building-life.js?v=20261018-patient-1"></script>
+<script src="/assets/apuda-building-life.js?v=20261223-webp"></script>
 <script src="/assets/apuda-floor-transition.js?v=20261019"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
@@ -1108,13 +1112,12 @@
   var pagerBtns=Array.prototype.slice.call(pager.querySelectorAll('button'));
   var glows={}, hz={}, wallCards={}, wallLabels={}, idleMasks={}, guideBtns={}, activities={}, cur=0, lastFocus=null;
   var interactionMode='building', activityTL=null, connectorPinned=false, connectorFloor=0, openDelay=null, roofTimer=null;
-  var buildingImage='assets/image/building-master.png';
+  var buildingImage='assets/image/building-master.webp';
 
   function applyIdleImage(){
+    // 화면 크기에 맞는 그림은 <picture>가 고른다(모바일 WebP / 데스크톱 WebP / PNG 대체).
     var narrow=matchMedia('(max-width:860px)').matches;
-    var nextSrc=narrow ? 'assets/image/building-mobile-home-v2.png' : 'assets/image/building-master.png';
-    if(buildingIdle.getAttribute('src')!==nextSrc) buildingIdle.setAttribute('src', nextSrc);
-    buildingImage=nextSrc;
+    buildingImage=narrow ? 'assets/image/building-mobile-home-v2.webp' : 'assets/image/building-master.webp';
   }
   var connector={root:connectorLine,a:connectorLine.querySelector('.connector-a'),b:connectorLine.querySelector('.connector-b'),
     c:connectorLine.querySelector('.connector-c'),start:connectorLine.querySelector('.connector-dot.start'),

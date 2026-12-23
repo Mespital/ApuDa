@@ -84,7 +84,7 @@
       sign.setAttribute('viewBox', mobile.matches ? '444 0 775 941' : '0 0 1672 941');
       nightPhoto.setAttribute('x', mobile.matches ? '444' : '0');
       nightPhoto.setAttribute('width', mobile.matches ? '775' : '1672');
-      nightPhoto.setAttribute('href', mobile.matches ? '/assets/image/building-mobile-home-v2.png' : '/assets/image/building-master.png');
+      nightPhoto.setAttribute('href', mobile.matches ? '/assets/image/building-mobile-home-v2.webp' : '/assets/image/building-master.webp');
     }
     syncViewport(); mobile.addEventListener('change', syncViewport);
     if(global.ApuDaBuildingMonitors)monitors=global.ApuDaBuildingMonitors.mount({frame:frame});
