@@ -1,8 +1,24 @@
 {
-  "checked_at": "2026-12-23T02:00:09.409371+00:00",
-  "last_success_at": "2026-12-23T02:00:09.409371+00:00",
+  "checked_at": "2026-12-23T22:42:35.501699+00:00",
+  "last_success_at": "2026-12-23T22:42:35.501699+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "How we’re partnering with Japan’s creative community to build AI responsibly",
+      "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/",
+      "source": "Google",
+      "published_at": "2026-12-23T02:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds",
+      "source": "OpenAI",
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "How we got Gemini back to the frontier",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
@@ -226,28 +242,12 @@
       "published_at": "2026-12-17T00:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-      "source": "Google",
-      "published_at": "2026-12-16T20:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
-    },
-    {
-      "title": "Here’s how we're helping communities and public health teams with Outbreak Resilience.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/google-earth-ai-outbreak-resilience/",
-      "source": "Google",
-      "published_at": "2026-12-16T18:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-23T02:00:09.409371+00:00",
+    "checked_at": "2026-12-23T22:42:35.501699+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -536,7 +536,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-23T02:00:09.409371+00:00",
+    "last_success_at": "2026-12-23T22:42:35.501699+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
