@@ -462,7 +462,6 @@
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
           "nci-hodgkin-hp",
-          "hodgkin-criteria-bmj",
           "lugano-2014"
         ],
         "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
@@ -481,7 +480,7 @@
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
           "nci-hodgkin-hp",
-          "hodgkin-criteria-bmj"
+          "lugano-2014"
         ],
         "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
@@ -618,8 +617,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-hodgkin-hp",
-          "hodgkin-criteria-bmj"
+          "nci-hodgkin-hp"
         ],
         "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
@@ -637,7 +635,6 @@
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
           "nci-hodgkin-hp",
-          "hodgkin-criteria-bmj",
           "lugano-2014"
         ],
         "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
@@ -1812,12 +1809,6 @@
       "checkedAt": "2026-12-01",
       "scope": "PET-CT 병기·반응 평가(5점 척도), 호지킨에서 일상적 골수생검 불필요, A·B 증상 표기, 정기 추적 스캔 권하지 않음"
     },
-    "hodgkin-criteria-bmj": {
-      "title": "BMJ Best Practice · Hodgkin lymphoma criteria (Lugano staging, Deauville, 초기 위험군)",
-      "url": "https://bestpractice-bmj-com.bibliotheek.ehb.be/topics/en-gb/311/criteria",
-      "checkedAt": "2026-12-01",
-      "scope": "벌키 기준(≥10cm 또는 흉곽 너비 3분의 1 초과), B증상 정의, 도빌 1~5점, 초기 유리군 기준(ESR 등)"
-    },
     "rathl-2016": {
       "title": "N Engl J Med (2016) · Adapted Treatment Guided by Interim PET-CT Scan in Advanced Hodgkin's Lymphoma (RATHL)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27332902/",
@@ -1832,7 +1823,7 @@
     },
     "bsh-irradiated-2020": {
       "title": "Br J Haematol (2020) · BSH Guidelines on the use of irradiated blood components",
-      "url": "https://onlinelibrary-wiley-com.bibliotheek.ehb.be/doi/full/10.1111/bjh.17015",
+      "url": "https://doi.org/10.1111/bjh.17015",
       "checkedAt": "2026-12-01",
       "scope": "호지킨림프종 환자는 평생 방사선 조사 혈액 권고(영국)"
     }
