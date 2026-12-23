@@ -19,7 +19,9 @@ function hasDraftCancer(x){return Array.isArray(x.cancers)&&x.cancers.some(funct
 function isNewOnly(x){return x.cancers.length&&x.cancers.every(function(c){return C[c]&&C[c].draft})}
 function byList(x,ctx,f){if(!x.by)return '';var ks=Object.keys(x.by).sort(function(a,b){return (a===ctx?-1:0)-(b===ctx?-1:0)});return '<div class="sec"><h4>암종별 쓰임</h4>'+ks.map(function(c){var e=x.by[c];return '<div class="bycan'+(c===ctx?' on':'')+'"><b>'+esc(C[c].name)+'</b><p>'+esc(e[f]||'')+'</p>'+(e.note?'<p class="bynote">'+esc(e.note)+'</p>':'')+(e.result&&f!=='result'?'<p class="bynote">결과 의미: '+esc(e.result)+'</p>':'')+'</div>'}).join('')+'</div>'}
 function cancerTags(list,link){return list.map(function(c){return link?'<a class="tag" href="/library/treatment-map/?cancer='+c+'">'+esc(C[c].name)+'</a>':'<span class="tag">'+esc(C[c].name)+'</span>'}).join('')}
-function markerTags(list,link){return list.map(function(m){var x=MK[m];if(!x)return '';return link?'<a class="tag m" href="/library/biomarkers/?id='+encodeURIComponent(m)+'">'+esc(x.name)+'</a>':'<span class="tag m">'+esc(x.name)+'</span>'}).join('')}
+/* 여러 암종에 쓰는 약은 바이오마커가 어느 암종 기준인지 괄호로 밝힌다(예: 세툭시맙 KRAS/RAS는 대장암 기준). */
+function markerLabel(x,cancers){if(!Array.isArray(cancers)||cancers.length<2||!Array.isArray(x.cancers))return x.name;var hit=cancers.filter(function(c){return x.cancers.indexOf(c)>=0&&C[c]});if(!hit.length||hit.length===cancers.length)return x.name;return x.name+' ('+hit.map(function(c){return C[c].name}).join('·')+')'}
+function markerTags(list,link,cancers){return list.map(function(m){var x=MK[m];if(!x)return '';return link?'<a class="tag m" href="/library/biomarkers/?id='+encodeURIComponent(m)+'">'+esc(markerLabel(x,cancers))+'</a>':'<span class="tag m">'+esc(markerLabel(x,cancers))+'</span>'}).join('')}
 function fmtDate(s){if(!s)return '';var d=new Date(s);if(isNaN(d))return String(s).slice(0,10);return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
 
 /* ── header ── */
@@ -112,7 +114,7 @@ function pageDrugs(){
     $('#cnt').textContent=arr.length+'개';
     $('#grid').innerHTML=arr.length?arr.map(function(d){
       return '<button class="card" data-id="'+d.id+'">'+typeBadge(d.type)+'<div><h3>'+esc(d.ko)+'</h3><span class="en">'+esc(d.en)+'</span></div>'+
-        ''+'<p>'+esc(d.moa)+'</p>'+(st.cancer&&d.by&&d.by[st.cancer]?'<p class="byline"><b>'+esc(C[st.cancer].name)+'에서:</b> '+esc(d.by[st.cancer].use)+'</p>':'')+'<div class="tags">'+cancerTags(d.cancers)+markerTags(d.markers)+'</div></button>';
+        ''+'<p>'+esc(d.moa)+'</p>'+(st.cancer&&d.by&&d.by[st.cancer]?'<p class="byline"><b>'+esc(C[st.cancer].name)+'에서:</b> '+esc(d.by[st.cancer].use)+'</p>':'')+'<div class="tags">'+cancerTags(d.cancers)+markerTags(d.markers,false,d.cancers)+'</div></button>';
     }).join(''):'<div class="empty">조건에 맞는 약물이 없습니다. 검색어를 줄이거나 필터를 해제해 보세요.</div>';
   }
   $('#grid').onclick=function(e){var b=e.target.closest('.card');if(!b)return;setQS({id:b.dataset.id},true);route()};
@@ -121,7 +123,7 @@ function pageDrugs(){
     dv.innerHTML='<div class="detail"><div><section class="panel"><div class="d-head"><div>'+typeBadge(d.type)+'<h2>'+esc(d.ko)+'</h2><div class="en">'+esc(d.en)+''+'</div></div><button class="closebtn" id="dclose">← 목록으로</button></div>'+
      '<div class="sec"><h4>기전 <span class="ev">허가사항 요약</span></h4><p>'+esc(d.moa)+'</p><p style="color:var(--muted);font-size:12.5px;margin-top:4px">'+esc(O.TYPES[d.type].label)+' — '+esc(O.TYPES[d.type].desc)+'</p></div>'+
      '<div class="sec"><h4>관련 암종</h4><div class="tags">'+cancerTags(d.cancers,true)+'</div></div>'+
-     (d.markers.length?'<div class="sec"><h4>주요 바이오마커</h4><div class="tags">'+markerTags(d.markers,true)+'</div></div>':'')+
+     (d.markers.length?'<div class="sec"><h4>주요 바이오마커</h4><div class="tags">'+markerTags(d.markers,true,d.cancers)+'</div></div>':'')+
      (showDraft?draftBox():'')+(be?'<div class="sec"><h4>'+esc(C[ctx].name)+'에서 쓰이는 상황</h4><p>'+esc(be.use)+'</p>'+(be.note?'<p class="bynote">'+esc(be.note)+'</p>':'')+'</div>':'')+'<div class="sec"><h4>'+(be?'다른 암종에서 주로 쓰이는 상황':'주로 쓰이는 상황')+' <span class="ev guide">가이드라인</span></h4><p>'+esc(d.use)+'</p></div>'+byList(d,ctx,'use')+
      '<div class="sec"><h4>흔히 알려진 부작용</h4><ul>'+d.se.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
      '<div class="sec meaning"><b>환자에게 의미</b><p>'+esc(d.note||'같은 약이라도 암종·병기·바이오마커·이전 치료에 따라 사용할 수 있는 조건이 다릅니다.')+'</p></div>'+
