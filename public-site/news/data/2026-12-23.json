@@ -1,0 +1,426 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-23",
+  "collection_window": {
+    "start": "2026-12-22T09:00:00+09:00",
+    "end": "2026-12-23T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "[2026년 결산] 요양병원 간병서비스 시범사업 놓고 의·정 견해차로 진통가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 제약사 담합에 '약가인하' 철퇴…1년여 만에 건보법 개정 본회의 문턱도 주요 변화로 확인됐습니다. 전체적으로는 정책·급여 · 디지털헬스 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "[2026년 결산] 요양병원 간병서비스 시범사업 놓고 의·정 견해차로 진통 - 의학신문",
+      "title": "[2026년 결산] 요양병원 간병서비스 시범사업 놓고 의·정 견해차로 진통",
+      "category": [
+        "급여",
+        "수가",
+        "병원"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-22T12:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이상만 기자] 내년 하반기부터 시행 예정인 정부의 간병급여 시범사업 추진 방안에 대해 요양병원계가 간병인력 확보 및 수가체계 개선을 요구하면서",
+        "[의학신문·일간보사=이상만 기자] 내년 하반기부터 시행 예정인 정부의 간병급여 시범사업 추진 방안에 대해 요양병원계가 간병인력 확보 및 수가체계 개선을 요구하면서 반발하고 있는 가운데 만약 정부가 제도 보완 없이 시범사업을 강행할 경우 전면 보이콧에 나서겠다는 입장이어서 난항이 예상된다.",
+        "앞서 정부와 요양병원계는 올해초부터 간병서비스 단계적 시행 방안(2027년~2030년)을 놓고 부족한 간병인력 확보 방안 및 간병서비스 지정 병원 선정 기준에 대한 견해차로 대립해 왔다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019002"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019002"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019002_419820_633.jpg",
+      "score": 65,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "제약사 담합에 '약가인하' 철퇴…1년여 만에 건보법 개정 본회의 문턱 - 메디파나뉴스",
+      "title": "제약사 담합에 '약가인하' 철퇴…1년여 만에 건보법 개정 본회의 문턱",
+      "category": [
+        "급여",
+        "약가"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-22T21:02:54+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "제약기업이 경쟁사와의 담합을 통해 지켜낸 약가가 오히려 경영 부담으로 돌아올 수 있게 됐다. 제네릭(복제약)의 시장 진입을 차단하는 등 부당한 방법으로 의약품 가격을 유지하는 행위에 대해 과징금뿐 아니라 건강보험 약가인하와 급여정지까지 가능하도록 하는 입법이 국회 본회의 문턱에 섰기 때문이다. 정부가 제",
+        "복사하기 AI 생성 이미지 제약기업이 경쟁사와의 담합을 통해 지켜낸 약가가 오히려 경영 부담으로 돌아올 수 있게 됐다.",
+        "제네릭(복제약)의 시장 진입을 차단하는 등 부당한 방법으로 의약품 가격을 유지하는 행위에 대해 과징금뿐 아니라 건강보험 약가인하와 급여정지까지 가능하도록 하는 입법이 국회 본회의 문턱에 섰기 때문이다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=424856"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=424856"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424856_333486_4711.jpg",
+      "score": 53,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "[데일리팜]채산성 악화에 공급 접는데…약가 승계 제한으로 &#039;진퇴양난&#039;",
+      "title": "[데일리팜]채산성 악화에 공급 접는데…약가 승계 제한으로 &#039;진퇴양난&#039;",
+      "category": [
+        "약가",
+        "공급"
+      ],
+      "publishers": [
+        "데일리팜"
+      ],
+      "published_at": "2026-12-23T06:00:59+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "채산성 악화와 판매부진으로 의약품 공급을 포기하는 사례가 잇따르는 가운데 품목 양도·양수에 따른 약가 승계 제한이 의약품의 시장 퇴출을 가속화할 수 있다는 우려가 나온다. 내년 기등재 의약품 약가인하를 앞두고 제약사들의 저수익 품목 구조조정이 불가피한 상황에서 다른 제약사에 품목을 넘겨 공급을 이어갈 수",
+        "[데일리팜=이혜경 기자] 채산성 악화와 판매부진으로 의약품 공급을 포기하는 사례가 잇따르는 가운데 품목 양도·양수에 따른 약가 승계 제한이 의약품의 시장 퇴출을 가속화할 수 있다는 우려가 나온다.",
+        "내년 기등재 의약품 약가인하를 앞두고 제약사들의 저수익 품목 구조조정이 불가피한 상황에서 다른 제약사에 품목을 넘겨 공급을 이어갈 수 있는 퇴로마저 좁아지고 있다는 지적이다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.dailypharm.com/user/news/345952"
+      ],
+      "source_links": [
+        {
+          "publisher": "데일리팜",
+          "url": "https://www.dailypharm.com/user/news/345952"
+        }
+      ],
+      "thumbnail_url": "https://vod.dailypharm.com/new_dailypharm/news/thumbnail/2026/12/22/862d54bb-9ed2-47dd-877d-3f32f06eb259.jpg",
+      "score": 47,
+      "oncology": null
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "반년 가까이 속 태운 구강붕해정 급여, 결국 ‘현행 유지’ - 약사공론",
+      "title": "반년 가까이 속 태운 구강붕해정 급여, 결국 ‘현행 유지’",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-22T12:03:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "구강붕해정(ODT)의 급여 일반원칙이 결국 현행대로 유지된다. 건강보험심사평가원 약제급여평가위원회(약평위)는 지난 11월 ODT 급여 일반원칙을 개정하지 않기로",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=551851"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551851"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/551851_455471_3210.png",
+      "score": 46,
+      "oncology": null
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "내년 중증 호산구성 천식 산정특례 기대감...표적치료 문턱 낮아지나 - 의학신문",
+      "title": "내년 중증 호산구성 천식 산정특례 기대감...표적치료 문턱 낮아지나",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-23T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 중증 호산구성 천식의 중증난치질환 산정특례 지정에 대한 기대감이 높아지고 있다. 생물학적제제의 잇따른 건강보험 급여 진입에도 높",
+        "[의학신문·일간보사=이재원 기자] 중증 호산구성 천식의 중증난치질환 산정특례 지정에 대한 기대감이 높아지고 있다.",
+        "생물학적제제의 잇따른 건강보험 급여 진입에도 높은 본인부담금으로 인해 치료를 포기하거나 중단하는 환자들이 존재하는 가운데, 내년에는 이들의 의료비 부담을 완화할 수 있는 제도적 개선이 이뤄질지 주목된다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019556"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019556"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019556_420376_364.jpg",
+      "score": 42,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 38,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "지원제도"
+        ],
+        "industry_summary": null
+      }
+    }
+  ],
+  "trends": [
+    {
+      "title": "정책·급여",
+      "count": 5,
+      "change": "5건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "[2026년 결산] 요양병원 간병서비스 시범사업 놓고 의·정 견해차로 진통",
+        "제약사 담합에 '약가인하' 철퇴…1년여 만에 건보법 개정 본회의 문턱"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 2,
+      "change": "2건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "제약사 담합에 '약가인하' 철퇴…1년여 만에 건보법 개정 본회의 문턱",
+        "반년 가까이 속 태운 구강붕해정 급여, 결국 ‘현행 유지’"
+      ]
+    },
+    {
+      "title": "의료현장",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+      "examples": [
+        "[2026년 결산] 요양병원 간병서비스 시범사업 놓고 의·정 견해차로 진통"
+      ]
+    },
+    {
+      "title": "공급·유통",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "의약품 공급 안정성과 유통 대응이 현장 리스크로 부각되는 흐름",
+      "examples": [
+        "[데일리팜]채산성 악화에 공급 접는데…약가 승계 제한으로 &#039;진퇴양난&#039;"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": [
+        {
+          "title": "[데일리팜]채산성 악화에 공급 접는데…약가 승계 제한으로 &#039;진퇴양난&#039;",
+          "published_at": "2026-12-23T06:00:59+09:00",
+          "verified": true,
+          "source_url": "https://www.dailypharm.com/user/news/345952"
+        }
+      ]
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "[2026년 결산] 요양병원 간병서비스 시범사업 놓고 의·정 견해차로 진통",
+          "published_at": "2026-12-22T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019002"
+        },
+        {
+          "title": "내년 중증 호산구성 천식 산정특례 기대감...표적치료 문턱 낮아지나",
+          "published_at": "2026-12-23T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019556"
+        },
+        {
+          "title": "AI 과신하는 환자·GLP-1으로 의료비 변화...새로운 건강위험 대응 시급",
+          "published_at": "2026-12-22T14:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019479"
+        },
+        {
+          "title": "[2026년 결산] 의료·돌봄시대 개막 불구 반쪽자리 정책 비판론 제기",
+          "published_at": "2026-12-22T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3018996"
+        },
+        {
+          "title": "정부, 100일·200일 내 국산 백신·치료제 확보 체계 구축",
+          "published_at": "2026-12-22T10:37:31+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019498"
+        },
+        {
+          "title": "정부, 보건의료 대표유망기술 30개 선정...R&D 전주기 지원",
+          "published_at": "2026-12-22T20:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019485"
+        },
+        {
+          "title": "[2026년 결산] 병·의원 가업상속공제 업종 포함 불구 실효성 논란",
+          "published_at": "2026-12-22T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019000"
+        },
+        {
+          "title": "‘피부과학’ 간판 건 네오팜, 마케팅 ‘질주’ 속 R&D 투자는 ‘제자리’",
+          "published_at": "2026-12-23T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019549"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "제약사 담합에 '약가인하' 철퇴…1년여 만에 건보법 개정 본회의 문턱",
+          "published_at": "2026-12-22T21:02:54+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424856"
+        },
+        {
+          "title": "[진단] 藥 제조에도 스며든 AI…대웅제약 공장 혁신 살펴보니",
+          "published_at": "2026-12-23T06:01:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424849"
+        },
+        {
+          "title": "제약산업 고용의 두 얼굴…대형 5.8%↑·중형 6.1%↓",
+          "published_at": "2026-12-22T10:45:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424795"
+        },
+        {
+          "title": "배움의 기회가 미래의 희망으로…명인 다문화장학재단 4년의 발자취",
+          "published_at": "2026-12-23T06:03:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424103"
+        },
+        {
+          "title": "[결산] 제약바이오 15개社 증시 입성…공모액 50% 감소",
+          "published_at": "2026-12-22T11:59:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424755"
+        },
+        {
+          "title": "[진단] 비대면진료 24일 개막…제도와 임상 사이 '안전의 간극'",
+          "published_at": "2026-12-23T06:01:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424830"
+        },
+        {
+          "title": "[결산] 물질 발굴부터 임상·실험까지…제약사 AI 활용 확산",
+          "published_at": "2026-12-23T06:02:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424852"
+        },
+        {
+          "title": "[CEO스토리④] 연구소에서 CEO까지…달라진 전문성",
+          "published_at": "2026-12-22T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424362"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "반년 가까이 속 태운 구강붕해정 급여, 결국 ‘현행 유지’",
+          "published_at": "2026-12-22T12:03:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551851"
+        },
+        {
+          "title": "대체약 없는 중증질환 약 46품목 공급중단 보고 늘었다",
+          "published_at": "2026-12-23T05:51:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551903"
+        },
+        {
+          "title": "K바이오 매출 절반 해외, 의약품 대기업 수출 비중 85%",
+          "published_at": "2026-12-22T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551881"
+        },
+        {
+          "title": "2027년 돈값 하는 영양제는?",
+          "published_at": "2026-12-23T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551898"
+        },
+        {
+          "title": "\"부가세 10% 깎아드려요\"…약국 인테리어, 그 제안의 함정",
+          "published_at": "2026-12-22T12:02:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551858"
+        },
+        {
+          "title": "[데스크칼럼] 2026년이 2027년에게 묻는다",
+          "published_at": "2026-12-23T05:53:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551819"
+        },
+        {
+          "title": "첨복단지 생산시설 3배 확대…의약품·의료기기 사업화 규제 푼다",
+          "published_at": "2026-12-22T17:06:50+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551888"
+        },
+        {
+          "title": "[별일이약] 약국 달력도 취향대로? \"나는 그 달력만 받아요\"",
+          "published_at": "2026-12-22T12:04:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551850"
+        }
+      ]
+    }
+  ],
+  "insight": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름 동시에 디지털헬스 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}
