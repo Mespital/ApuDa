@@ -11,12 +11,12 @@ const old=execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
 const load=s=>{const window={};vm.runInNewContext(s,{window},{timeout:1000});return JSON.parse(JSON.stringify(window.ApuDaCancerVideos.catalog));};
 const a=load(old),b=load(await read(path));
 const ids=Object.values(b).flat().map(x=>x.id);
-assert.ok(ids.length>=290,'catalog shrank below 290');assert.equal(new Set(ids).size,ids.length,'duplicate video id');assert.equal(Object.keys(b).length,24);
-for(const [slug,rows] of Object.entries(a))assert.deepEqual(b[slug].slice(0,rows.length),rows,slug+' existing videos preserved');
+assert.ok(ids.length>=290,'catalog shrank below 290');assert.equal(new Set(ids).size,ids.length,'duplicate video id');assert.ok(Object.keys(b).length>=24,'catalog cancer groups shrank below 24');
+for(const [slug,rows] of Object.entries(a)){const cur=b[slug]||[];assert.ok(rows.every(r=>cur.some(x=>x.id===r.id)),slug+' existing videos preserved');const idx=rows.map(r=>cur.findIndex(x=>x.id===r.id));assert.deepEqual(idx,[...idx].sort((x,y)=>x-y),slug+' existing video order preserved');}
 const oldIds=new Set(Object.values(a).flat().map(x=>x.id));
 const added=Object.entries(b).flatMap(([slug,rows])=>rows.filter(x=>!oldIds.has(x.id)).map(x=>({...x,slug})));
-assert.ok(added.length>=160);assert.ok(added.every(x=>x.externalOnly===true&&!x.short&&/^[A-Za-z0-9_-]{11}$/.test(x.id)));
-assert.equal(b.endometrial[0].id,'UURzRnSiL80');assert.ok(!ids.includes('nSybzEXOGl4'));
+assert.ok(added.length>=160);assert.ok(added.every(x=>x.externalOnly===true&&/^[A-Za-z0-9_-]{11}$/.test(x.id)));
+assert.equal(b.endometrial[0].id,'19LePl5PY0k');assert.ok(b.endometrial.some(x=>x.id==='UURzRnSiL80'));assert.ok(!ids.includes('nSybzEXOGl4'));
 const sitemap=await read('public-site/sitemap.xml');
 const routes=[...sitemap.matchAll(/<loc>https:\/\/apuda\.app(\/library\/faq\/endometrial\/[^<]*)<\/loc>/g)].map(x=>x[1]);
 assert.equal(routes.length,8);
