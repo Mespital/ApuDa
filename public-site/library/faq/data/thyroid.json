@@ -125,7 +125,7 @@
     {
       "n": 8,
       "q": "갑상선암 유전자 검사, 왜 중요할까요?",
-      "a": "유전자 검사는 두 가지 쓰임이 있어요. 세포검사 결과가 애매할 때(Bethesda 3·4단계) 암 가능성을 가늠하는 분자검사, 그리고 진행·재발암에서 BRAF·RET·NTRK 같은 변이를 찾아 맞는 표적치료를 고르는 검사예요. 수질암이면 유전되는 RET 변이 확인과 가족 상담이 필요해요. 내게 어떤 목적의 검사인지, 비용·급여는 어떤지(2026년 10월 기준, 원무과 확인) 물어보세요.",
+      "a": "유전자 검사는 두 가지 쓰임이 있어요. 세포검사 결과가 애매할 때(Bethesda 3·4단계) 암 가능성을 가늠하는 분자검사, 그리고 진행·재발암에서 BRAF·RET·NTRK 같은 변이를 찾아 맞는 표적치료를 고르는 검사예요. 수질암이면 유전되는 RET 변이 확인과 가족 상담이 필요해요. 내게 어떤 목적의 검사인지, 비용·급여는 어떤지(원무과 확인) 물어보세요.",
       "review": {
         "id": "faq.thyroid.008",
         "version": "20261106-source-map-v1",
@@ -211,7 +211,7 @@
     {
       "n": 13,
       "q": "갑상선암 표적치료, 어떤 치료일까요?",
-      "a": "표적치료는 암세포가 자라는 데 쓰는 특정 신호나 혈관 생성을 막는 먹는 약이에요. 갑상선암에서는 다중표적 약(대표 예: 렌바티닙)과, 유전자 검사로 찾은 BRAF·RET·NTRK 변이에 맞춘 약이 쓰여요. 고혈압·설사·피로·손발 피부 반응 같은 부작용이 있어 정기 점검이 필요해요. 국내 허가·급여는 2026년 10월 기준으로 담당의·원무과에 확인하세요.",
+      "a": "표적치료는 암세포가 자라는 데 쓰는 특정 신호나 혈관 생성을 막는 먹는 약이에요. 갑상선암에서는 다중표적 약(대표 예: 렌바티닙)과, 유전자 검사로 찾은 BRAF·RET·NTRK 변이에 맞춘 약이 쓰여요. 고혈압·설사·피로·손발 피부 반응 같은 부작용이 있어 정기 점검이 필요해요. 국내 허가·급여는 담당의·원무과에 확인하세요.",
       "review": {
         "id": "faq.thyroid.013",
         "version": "20261106-source-map-v1",
@@ -670,7 +670,7 @@
     },
     {
       "n": 41,
-      "q": "갑상선암 완치 후에도 추적검사가 중요한 이유",
+      "q": "갑상선암 완치 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "갑상선암은 천천히 자라서 재발이 치료 후 수년~10년 넘게 지나 나타나기도 해요. 그래서 정기 초음파와 티로글로불린 검사로 일찍 찾는 것이 중요하고, 일찍 찾으면 대부분 다시 치료할 수 있어요. 또 호르몬제 용량을 맞춰 심장·뼈 부작용을 줄이는 데도 추적이 필요해요. 추적 간격은 위험도와 치료 반응에 따라 조정되니 일정을 기록해 두세요.",
       "review": {
         "id": "faq.thyroid.041",
@@ -906,7 +906,6 @@
         "clinicalApproval": "pending",
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nhis-special",
           "nhis-cancer-copay-special"
         ],
         "scope": "산정특례 신청 시점·적용 범위·재등록 조건 2026-11-17: 국내 제도·상담전화 문장에 국내 공공기관 출처 추가(nhis-cancer-copay-special). 문장은 바꾸지 않았고 실제 전문의 검토는 여전히 대기 중입니다."
@@ -946,7 +945,7 @@
     },
     {
       "n": 58,
-      "q": "갑상선암 환자의 응급 증상, 언제 ER에 가야 할까요?",
+      "q": "갑상선암 환자의 응급 증상, 언제 응급실에 가야 할까요?",
       "a": "수술 후 목이 갑자기 붓고 숨이 차면 출혈(혈종)이 기도를 누르는 응급이니 즉시 119에 연락하세요. 입 주위·손발 저림이나 근육 경련은 처방받은 칼슘을 먹고 바로 연락하고, 심하면 응급실로 가세요. 진행암에서 목 덩이가 빠르게 커지며 숨이 차거나 삼키기 어렵거나 피 섞인 가래가 나와도 바로 응급실로 가세요.",
       "review": {
         "id": "faq.thyroid.058",
@@ -1308,7 +1307,7 @@
     },
     {
       "n": 80,
-      "q": "갑상선암 치료 중 38도 이상 발열, 언제 바로 병원에 가야 할까요?",
+      "q": "갑상선암 치료 중 38°C 이상 발열, 언제 바로 병원에 가야 할까요?",
       "a": "수술 후 38°C 이상 발열과 상처가 붉게 붓거나 고름이 나오면 감염 신호이니 바로 병원에 연락하세요. 표적치료·항암치료 중 38°C 이상 열이 나면 낮이든 밤이든 바로 연락하고, 오한·숨참·의식 저하가 있으면 응급실로 가세요. 해열제로 버티지 말고, 병원 평일·야간 연락처를 미리 저장해 두세요.",
       "review": {
         "id": "faq.thyroid.080",
@@ -1485,7 +1484,6 @@
         "clinicalApproval": "pending",
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nhis-special",
           "nhis-cancer-copay-special"
         ],
         "scope": "산정특례 신청 시점·적용 범위·재등록 조건 2026-11-17: 국내 제도·상담전화 문장에 국내 공공기관 출처 추가(nhis-cancer-copay-special). 문장은 바꾸지 않았고 실제 전문의 검토는 여전히 대기 중입니다."
@@ -1663,19 +1661,19 @@
       "scope": "확진 후 30일 이내 신청과 30일 경과 후 적용 시작일, 적용 범위·재등록 조건"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "checkedAt": "2026-10-19",
       "scope": "암 치료 중 발열·오한 등 감염 신호와 의료진 연락; 약 복용 전 상담"
     },
     "nhs-pancreas": {
-      "title": "NHS · Symptoms of pancreatic cancer",
+      "title": "NHS · 췌장암 증상",
       "url": "https://www.nhs.uk/conditions/pancreatic-cancer/symptoms/",
       "checkedAt": "2026-10-19",
       "scope": "새 황달은 일반적인 지속 증상 대기 기간과 구별해 신속히 진료; 영국 연락 경로는 한국에 그대로 적용하지 않음"
     },
     "nhs-biliary": {
-      "title": "NHS · Symptoms of bile duct cancer",
+      "title": "NHS · 담관암 증상",
       "url": "https://www.nhs.uk/conditions/bile-duct-cancer/symptoms/",
       "checkedAt": "2026-10-19",
       "scope": "새로 생긴 황달의 신속한 진료 확인; 재발 여부를 증상만으로 판단하지 않음"
@@ -1693,49 +1691,49 @@
       "scope": "절제 불가능·전이·재발 담도암 1차 면역·항암 병용의 국제 근거; 국내 허가·급여를 증명하는 자료는 아님"
     },
     "thyroid-nci-pdq": {
-      "title": "NCI · Thyroid Cancer Treatment (PDQ®)–Patient Version",
+      "title": "NCI · 갑상선암 치료 PDQ(환자용)",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
       "checkedAt": "2026-11-06",
       "scope": "조직형(유두·여포·수질·역형성), 위험요인(소아기 두경부 방사선·가족력·RET/MEN2), 증상, 초음파·세침흡인·후두경, 55세 기준 병기, 엽절제/전절제·방사성요오드·TSH 억제·외부방사선·표적치료(렌바티닙·소라페닙·셀퍼카티닙 등)·관찰, 임상시험; 국내 허가·급여 증명 아님"
     },
     "thyroid-acs-rai": {
-      "title": "American Cancer Society · Radioactive Iodine (Radioiodine) Therapy for Thyroid Cancer",
+      "title": "ACS · 갑상선암 방사성요오드 치료",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/thyroid-cancer/treating/radioactive-iodine.html",
       "checkedAt": "2026-11-06",
       "scope": "방사성요오드 적응, 1~2주 저요오드식, 호르몬 중단(피로·우울·체중증가·변비)/Thyrogen 준비, 귀가 후 주의사항, 침샘·입마름·맛 변화·오심, 여성 6개월 이상 임신 연기·남성 누적용량 영향(2024-08); 국내 핵의학과 격리·안내 기준은 별도"
     },
     "thyroid-acs-by-stage": {
-      "title": "American Cancer Society · Treatment of Thyroid Cancer, by Type and Stage",
+      "title": "ACS · 종류·병기별 갑상선암 치료",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/thyroid-cancer/treating/by-stage.html",
       "checkedAt": "2026-11-06",
       "scope": "유형·병기별 치료: 엽절제/전절제, 적극적 관찰, 림프절 절제, 위험도별 RAI, 수질암 RET 검사·가족검사, 역형성암, RAI 불응성 표적치료와 외부방사선(2024-08); 미국 FDA 기준, 국내 급여 아님"
     },
     "thyroid-acs-diagnosis": {
-      "title": "American Cancer Society · Tests for Thyroid Cancer",
+      "title": "ACS · 갑상선암 검사",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/thyroid-cancer/detection-diagnosis-staging/how-diagnosed.html",
       "checkedAt": "2026-11-06",
       "scope": "초음파·세침흡인, 애매한 결과의 분자검사(BRAF 등), 수술 후 티로글로불린 추적, 수질암 칼시토닌·CEA, 요오드 스캔, CT 조영제와 RAI 간섭, 후두경(2024-08); Bethesda 분류 세부는 없음"
     },
     "thyroid-cruk-surgery": {
-      "title": "Cancer Research UK · Problems after thyroid cancer surgery",
+      "title": "Cancer Research UK · 갑상선암 수술 후 문제",
       "organization": "Cancer Research UK",
       "url": "https://www.cancerresearchuk.org/about-cancer/thyroid-cancer/treatment/surgery/problems",
       "checkedAt": "2026-11-06",
       "scope": "수술 후 목소리 변화(대개 수주 내 회복, 음성치료 의뢰), 부갑상선 손상에 따른 저칼슘과 칼슘·비타민D, 출혈·상처 감염, 전절제 후 평생 호르몬제·TSH 억제(2026-10 검토); 영국 연락 경로(999 등)는 국내 적용 아님"
     },
     "thyroid-ata-surgery": {
-      "title": "American Thyroid Association · Thyroid Surgery (patient brochure)",
+      "title": "ATA · 갑상선 수술(환자 안내서)",
       "organization": "미국갑상선학회(ATA)",
       "url": "https://www.thyroid.org/wp-content/uploads/patients/brochures/ThyroidSurgery.pdf",
       "checkedAt": "2026-11-06",
       "scope": "되돌이후두신경 손상(일시 5~7%, 영구 약 0.5%), 전절제 후 부갑상선 기능저하 1~3%, 수술 후 2시간 내 출혈 위험, 2주간 무거운 것 들기 피하기, 전절제 후 평생 호르몬제(2024); 국내 수치 아님"
     },
     "thyroid-ata-biotin": {
-      "title": "American Thyroid Association · Biotin use can interfere with the management of thyroid diseases, including thyroid cancer (Clinical Thyroidology for the Public, 2022-01)",
+      "title": "ATA · 비오틴 복용이 갑상선암 등 갑상선 질환 관리에 미치는 영향(일반인용, 2022-01)",
       "organization": "미국갑상선학회(ATA)",
       "url": "https://www.thyroid.org/patient-thyroid-information/ct-for-patients/january-2022/vol-15-issue-1-p-7-8/",
       "checkedAt": "2026-11-06",
@@ -1756,77 +1754,77 @@
       "scope": "K-TIRADS 2~5 범주와 범주별 악성 위험·세침검사 크기 기준(3: ≥1.5 cm, 4·5: ≥1 cm), 미세석회화·비평행 방향·침상/미세분엽 경계 등 의심 소견, 미세/거대석회화 정의; 2021 개정 권고 원문이 아닌 리뷰"
     },
     "thyroid-kncc-screening": {
-      "title": "국가암정보센터 · 국가암검진 사업",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 국가암검진 사업",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "국가암검진 항목(위·간·폐·대장·유방·자궁경부)과 대상 연령·주기(2026-08-03 수정) — 갑상선암은 국가암검진 항목에 없음; 갑상선 검진 권고안 자체는 아님"
     },
     "thyroid-nci-side-effects": {
-      "title": "NCI · Side Effects of Cancer Treatment",
+      "title": "NCI · 암 치료 부작용",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects",
       "checkedAt": "2026-11-06",
       "scope": "항암·표적치료 부작용 주제 색인(피로·악액질·설사·변비·구강·오심구토·성건강 등); 개별 관리법은 하위 페이지, 갑상선암 특이 내용 아님"
     },
     "thyroid-nci-anxiety": {
-      "title": "NCI · Adjustment to Cancer: Anxiety and Distress (PDQ®)–Patient Version",
+      "title": "NCI · 암 적응: 불안과 고통 PDQ(환자용)",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/about-cancer/coping/feelings/anxiety-distress-pdq",
       "checkedAt": "2026-11-06",
       "scope": "진단·추적 시기 불안과 재발 걱정, 전문가 상담 시점, 이완·인지행동치료·지지 등 대처; 고통척도 4점 기준과 국내 위기상담 번호는 없음"
     },
     "thyroid-nci-palliative": {
-      "title": "NCI · Palliative Care in Cancer (fact sheet)",
+      "title": "NCI · 암 완화의료(설명 자료)",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "완화의료는 진단부터 치료와 병행 가능, 호스피스와의 구분; 2021 검토본, 국내 제도 아님"
     },
     "common-acs-activity": {
-      "title": "ACS · Physical Activity When You Have Cancer",
+      "title": "ACS · 암 환자의 신체활동",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/supportive-care/nutrition-activity-with-cancer/physical-activity-when-you-have-cancer.html",
       "checkedAt": "2026-11-06",
       "scope": "주 150~300분 중강도 유산소+주 2회 이상 근력운동, 천천히 시작, 뼈 전이·혈구 감소 등 주의; 1차 매핑(kidney/pancreas-acs-activity)에서 확인된 URL"
     },
     "common-acs-opioids": {
-      "title": "ACS · Opioids for Cancer Pain",
+      "title": "ACS · 암 통증과 마약성 진통제",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
     },
     "common-acs-return-work": {
-      "title": "ACS · Returning to Work After Cancer Treatment",
+      "title": "ACS · 암 치료 후 직장 복귀",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/survivorship/returning-to-work-after-cancer-treatment.html",
       "checkedAt": "2026-11-06",
       "scope": "단축·부분 근무로 단계적 복귀, 유연근무 등 조정, 회사에 알릴 범위는 본인이 결정, 복귀 전 의료진 확인, 초기 피로·집중력 저하; 미국 법·제도 기준(국내 병가·휴직 제도 아님)"
     },
     "common-acs-second-cancers": {
-      "title": "ACS · Second Cancers in Adults",
+      "title": "ACS · 성인의 이차암",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/survivorship/second-cancers-in-adults.html",
       "checkedAt": "2026-11-06",
       "scope": "생존자 정기 추적, 일반 암검진 지속+가족력·유전 상태에 따른 추가 검진, 흡연·음주·과체중·운동 부족 등 교정 가능한 위험요인"
     },
     "common-acs-second-opinion": {
-      "title": "ACS · Second Opinions for Cancer Treatment",
+      "title": "ACS · 암 치료 2차 의견",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/seeking-a-second-opinion.html",
       "checkedAt": "2026-11-06",
       "scope": "2차 의견이 필요한 상황(드문 암, 병기 불확실, 여러 선택지), 준비 서류(병리·수술기록·치료계획·약 목록), 기록 요청은 일찍·치료 시작 시점은 담당의와 상의; 슬라이드·영상 언급 없음"
     },
     "common-acs-vaccines": {
-      "title": "ACS · Vaccinations During Cancer Treatment",
+      "title": "ACS · 암 치료 중 예방접종",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/side-effects/infections/vaccination-during-cancer-treatment.html",
       "checkedAt": "2026-11-06",
       "scope": "매년 불활성화 독감 주사(코 분무형 제외), 폐렴구균 백신, 면역저하 시 생백신 비권장, 대상포진 백신은 생백신 아님, 가족·보호자 접종; 국내 접종 일정·급여는 아님"
     },
     "common-cdc-clots": {
-      "title": "CDC · Blood Clots (Deep Vein Thrombosis) — Cancer Survivors",
+      "title": "CDC · 암 생존자의 혈전(심부정맥혈전증)",
       "organization": "U.S. Centers for Disease Control and Prevention",
       "url": "https://www.cdc.gov/cancer-survivors/patients/blood-clots.html",
       "checkedAt": "2026-11-06",
@@ -1840,133 +1838,133 @@
       "scope": "19세 이상 누구나, 보건복지부 지정 등록기관에서 설명 듣고 작성, 언제든 변경·철회, 연명의료계획서 작성 시 효력 관계; 연명의료계획서 세부는 별도 메뉴"
     },
     "common-nci-caregivers": {
-      "title": "NCI · Support for Caregivers of Cancer Patients",
+      "title": "NCI · 암 환자 보호자 지원",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/coping/caregiver-support",
       "checkedAt": "2026-11-06",
       "scope": "보호자 역할 변화, 도움 요청·역할 분담, 보호자 자신의 휴식·건강·상담; 환자와 대화하는 구체적 표현은 다루지 않음"
     },
     "common-nci-pain": {
-      "title": "NCI · Pain and Cancer",
+      "title": "NCI · 암과 통증",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/pain",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 암 통증의 마약성 진통제, 처방대로 사용 시 대부분 안전, 변비 부작용, 통증 점수 기록; 1차 매핑(colorectal/stomach-nci-pain)에서 확인된 URL"
     },
     "common-nci-trusted-info": {
-      "title": "NCI · How to Find Cancer Resources You Can Trust",
+      "title": "NCI · 믿을 수 있는 암 정보 찾는 법",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/managing-care/using-trusted-resources",
       "checkedAt": "2026-11-06",
       "scope": "운영 주체·작성/검토 날짜·근거 출처 확인, 제품 판매·'완치' 주장 경계, 개인 체험담으로 치료 결정 금지, 의료진과 상의"
     },
     "thyroid-ata-incision": {
-      "title": "ATA · Care of the Surgical Incision",
+      "title": "ATA · 수술 상처 관리",
       "organization": "American Thyroid Association",
       "url": "https://www.thyroid.org/care-surgical-incision/",
       "checkedAt": "2026-11-06",
       "scope": "갑상선 수술 흉터 12~18개월 성숙, 자외선 차단, 수술 2주 후 마사지, 실리콘 시트·겔 3~4개월, 붉고 솟은 흉터에 레이저·스테로이드 주사"
     },
     "thyroid-btf-hair": {
-      "title": "British Thyroid Foundation · Hair loss and thyroid disorders",
+      "title": "British Thyroid Foundation · 탈모와 갑상선 질환",
       "organization": "British Thyroid Foundation",
       "url": "https://www.btf-thyroid.org/hair-loss-and-thyroid-disorders",
       "checkedAt": "2026-11-06",
       "scope": "심하거나 오래된 기능저하·항진 시 전반적 탈모, 큰 수술·질병 후 휴지기 탈모(일시적), 치료 후 수개월에 걸쳐 회복, 고용량 비오틴 검사 간섭. 표적치료제 모발 변화는 다루지 않음"
     },
     "thyroid-ata-hypo": {
-      "title": "ATA · Hypothyroidism (patient booklet)",
+      "title": "ATA · 갑상선기능저하증(환자 안내서)",
       "organization": "American Thyroid Association",
       "url": "https://www.thyroid.org/wp-content/uploads/patients/brochures/Hypothyroidism_web_booklet.pdf",
       "checkedAt": "2026-11-06",
       "scope": "갑상선기능저하 증상(피로·졸림·기억력·사고 둔화·우울·머리카락 가늘어짐·경미한 체중 증가), 갑상선암 TSH 억제 시 골밀도 감시"
     },
     "thyroid-mayo-hyper": {
-      "title": "Mayo Clinic · Hyperthyroidism (overactive thyroid)",
+      "title": "Mayo Clinic · 갑상선기능항진증",
       "organization": "Mayo Clinic",
       "url": "https://www.mayoclinic.org/diseases-conditions/hyperthyroidism/symptoms-causes/syc-20373659",
       "checkedAt": "2026-11-06",
       "scope": "갑상선기능항진 증상(빠르거나 불규칙한 맥박·두근거림·불안·수면 문제), 합병증(심방세동·심부전·골다공증). 호르몬제 과량 복용 원인은 명시 없음"
     },
     "thyroid-acs-risk": {
-      "title": "ACS · Thyroid Cancer Risk Factors",
+      "title": "ACS · 갑상선암 위험요인",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/types/thyroid-cancer/causes-risks-prevention/risk-factors.html",
       "checkedAt": "2026-11-06",
       "scope": "갑상선암은 여성에서 약 3배 흔함, 연령 정점 차이. 남성의 진행 양상 차이는 다루지 않음"
     },
     "thyroid-medlineplus-subacute": {
-      "title": "MedlinePlus · Subacute thyroiditis",
+      "title": "MedlinePlus · 아급성 갑상선염",
       "organization": "U.S. National Library of Medicine",
       "url": "https://medlineplus.gov/ency/article/000375.htm",
       "checkedAt": "2026-11-06",
       "scope": "아급성 갑상선염의 대표 증상인 목 통증(턱·귀 방사), 압통·발열·삼킴 통증. 결절 내 출혈·역형성암은 다루지 않음"
     },
     "common-nci-stress": {
-      "title": "NCI · Stress and Cancer (fact sheet)",
+      "title": "NCI · 스트레스와 암(설명 자료)",
       "organization": "National Cancer Institute",
       "url": "https://cancer.gov/about-cancer/coping/feelings/stress-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "스트레스와 암 발생 연관은 불분명(간접 경로 가능), 생존 영향 근거 약함, 사회적 지지·운동·디스트레스 선별·심리치료"
     },
     "common-nci-pathology": {
-      "title": "NCI · Pathology Reports (fact sheet)",
+      "title": "NCI · 병리 보고서(설명 자료)",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "병리보고서 구성(육안·현미경 소견, 조직형·등급, 림프절·절제연 상태, 병기, 바이오마커)과 담당의·병리의에게 설명 요청·2차 판독 방법. 암종별 세부 항목(신경·혈관 침범 등)은 다루지 않음"
     },
     "common-acs-pathology": {
-      "title": "ACS · Understanding Your Pathology Report",
+      "title": "ACS · 병리 보고서 이해하기",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/diagnosis-staging/tests/pathology-reports.html",
       "checkedAt": "2026-11-06",
       "scope": "병리보고서 섹션(진단·육안·현미경·요약·추가소견), 조직형·등급·절제연·림프절 상태, 결과 상담·2차 판독. 림프혈관 침범 등 암종별 항목은 개별 확인 필요"
     },
     "common-macmillan-mdt": {
-      "title": "Macmillan Cancer Support · Multidisciplinary team (MDT)",
+      "title": "Macmillan Cancer Support · 다학제 진료팀(MDT)",
       "organization": "Macmillan Cancer Support",
       "url": "https://www.macmillan.org.uk/cancer-information-and-support/treatment/your-treatment-options/your-multidisciplinary-team-mdt",
       "checkedAt": "2026-11-06",
       "scope": "다학제팀 구성(외과·종양내과·방사선종양·영상·병리·전문간호사 등)과 병기·전신상태·지침·환자 선호를 함께 검토해 치료계획을 정하는 방식. 영국 NHS 체계 기준이며 국내 다학제 진료 수가·운영은 병원별로 다름"
     },
     "common-espen-cancer-2016": {
-      "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+      "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
       "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
       "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
       "checkedAt": "2026-11-06",
       "scope": "암 환자 열량 25~30 kcal/kg/일, 단백질 >1 g/kg(가능하면 1.5 g/kg), 유산소+개별 저항운동 권고, 근육량 감소와 사망·수술합병증·용량제한 독성 연관. 간경변·신장질환 개별 목표는 별도"
     },
     "common-ccs-heart": {
-      "title": "Canadian Cancer Society · Heart problems (side effects)",
+      "title": "Canadian Cancer Society · 심장 문제(부작용)",
       "organization": "Canadian Cancer Society",
       "url": "https://cancer.ca/en/treatments/side-effects/heart-problems",
       "checkedAt": "2026-11-06",
       "scope": "심장독성 약제(안트라사이클린·트라스투주맙·5-FU·베바시주맙·수니티닙·소라페닙 등), 표적치료 고혈압, 심초음파(LVEF)·심전도·트로포닌/NT-proBNP, 흉통·숨참·두근거림 보고. 카페시타빈·갑상선호르몬은 명시 없음"
     },
     "common-ics-lost-for-words": {
-      "title": "Irish Cancer Society · Lost for Words: How to talk to someone with cancer",
+      "title": "Irish Cancer Society · 암 환자와 대화하는 법",
       "organization": "Irish Cancer Society",
       "url": "https://www.cancer.ie/sites/default/files/2019-11/lost_for_words_-_how_to_talk_to_someone_with_cancer_2017.pdf",
       "checkedAt": "2026-11-06",
       "scope": "들어주기 우선, 대화 의사 묻기, 침묵·곁에 있기, 구체적·작은 실질 도움, 섣부른 조언·치료 권유·'이해해' 피하기. '긍정적으로 생각해'·원인 탓 문구는 직접 다루지 않음"
     },
     "common-acs-other-health": {
-      "title": "ACS · When Cancer Isn't Your Only Health Problem",
+      "title": "ACS · 암 말고 다른 질환도 있을 때",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/other-health-problems-besides-cancer.html",
       "checkedAt": "2026-11-06",
       "scope": "당뇨(스테로이드·항암으로 혈당 상승), 심장질환·고혈압(일부 항암·표적치료 영향), 신장질환(항암 선택·일정 제한), 복용약 목록·주치의 협진. 간기능별 용량 기준은 없음"
     },
     "common-acs-tx-stop": {
-      "title": "ACS · If Cancer Treatments Stop Working",
+      "title": "ACS · 암 치료가 더 이상 듣지 않을 때",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/if-cancer-treatments-stop-working.html",
       "checkedAt": "2026-11-06",
       "scope": "치료 효과가 줄 때 다음 치료·임상시험, 이득과 부작용·삶의 질 비교, 목표 중심 결정, 의료진 질문, 완화의료·호스피스. 국내 연명의료 절차는 별도"
     },
     "common-nci-tx-questions": {
-      "title": "NCI · Questions to Ask Your Doctor about Treatment",
+      "title": "NCI · 치료에 대해 의사에게 물어볼 질문",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/questions",
       "checkedAt": "2026-11-06",
@@ -1997,7 +1995,7 @@
       "evidenceType": "primary-official-medical-source"
     },
     "pmc-ckd-thyroid-rai": {
-      "title": "Review (PMC11301390) · Thyroid disorders and chronic kidney disease",
+      "title": "J Clin Transl Endocrinol (2024) · Thyroid disorders and chronic kidney disease",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11301390",
       "checkedAt": "2026-12-01",
       "scope": "요오드는 주로 소변 배설, 말기신부전 환자의 방사성요오드 체내 잔류 증가"
@@ -2035,7 +2033,7 @@
       "scope": "초음파·세침흡인검사·중심침생검을 고려하는 상황"
     },
     "thy-bethesda": {
-      "title": "2023년 베데스다 갑상선 세포검사 분류 3판",
+      "title": "Thyroid (2023) · 2023년 베데스다 갑상선 세포검사 분류 3판",
       "organization": "Bethesda 분류 연구진",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37427847/",
       "checkedAt": "2026-12-07",

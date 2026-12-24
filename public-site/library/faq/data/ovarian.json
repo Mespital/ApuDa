@@ -289,8 +289,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
-          "ov-nci-pdq",
-          "nci-ovarian-hp"
+          "ov-nci-pdq"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
@@ -1713,7 +1712,7 @@
     {
       "n": 99,
       "q": "치료비와 돌봄 부담 때문에 치료를 조정해야 하면 어디에 상의하나요?",
-      "a": "병원 원무과, 의료사회복지팀에 본인부담 경감, 휴직, 상병수당(시범사업 지역인지 확인), 간병·이동·돌봄 지원 제도를 상담하세요. 난소암도 산정특례에 등록하면 보통 본인부담이 5%로 줄어드니 등록 여부를 확인하세요. 재난적의료비 지원이나 PARP 억제제 급여 기준도 확인해 보세요. 비용 때문에 임의로 약을 끊거나 검사를 건너뛰기 전에 치료팀과 대안을 먼저 상의하세요.",
+      "a": "병원 원무과, 의료사회복지팀에 본인부담 경감, 휴직, 상병수당(시행 지역·대상 여부는 국민건강보험공단에 확인), 간병·이동·돌봄 지원 제도를 상담하세요. 난소암도 산정특례에 등록하면 보통 본인부담이 5%로 줄어드니 등록 여부를 확인하세요. 재난적의료비 지원이나 PARP 억제제 급여 기준도 확인해 보세요. 비용 때문에 임의로 약을 끊거나 검사를 건너뛰기 전에 치료팀과 대안을 먼저 상의하세요.",
       "category": "followup",
       "review": {
         "id": "faq.ovarian.099",
@@ -1748,7 +1747,7 @@
   ],
   "sources": {
     "nci-ovarian-surveillance": {
-      "title": "Ovarian Cancer: Routine CA-125 and CT Surveillance",
+      "title": "NCI · 난소암: 정기 CA-125·CT 추적 검사",
       "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2016/surveillance-tests-ovarian",
       "organization": "National Cancer Institute",
       "scope": "CA-125 상승 기반 조기 항암과 정기 CT 검사의 효과 연구는 다름",
@@ -1756,7 +1755,7 @@
       "checkedAt": "2026-11-08"
     },
     "fda-ovarian-kras-2025": {
-      "title": "FDA Accelerated Approval — Avutometinib and Defactinib for KRAS-mutated Recurrent LGSOC",
+      "title": "FDA · Accelerated approval — avutometinib and defactinib for KRAS-mutated recurrent LGSOC",
       "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-combination-avutometinib-and-defactinib-kras-mutated-recurrent-low",
       "organization": "US Food and Drug Administration",
       "scope": "이전 전신치료한 KRAS 변이 재발성 저등급 장액성 난소암 대상",
@@ -1764,7 +1763,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1772,7 +1771,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-women": {
-      "title": "NCI · Female Fertility and Cancer Treatment",
+      "title": "NCI · 암 치료와 여성 생식력",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1780,7 +1779,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-nutrition": {
-      "title": "NCI · Weight Changes, Malnutrition, and Cancer",
+      "title": "NCI · 암과 체중 변화·영양실조",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/appetite-loss",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1788,7 +1787,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-cam": {
-      "title": "NCI · Complementary and Alternative Medicine",
+      "title": "NCI · 보완대체요법",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1796,7 +1795,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-feelings": {
-      "title": "NCI · Emotions and Cancer",
+      "title": "NCI · 암과 감정",
       "url": "https://www.cancer.gov/about-cancer/coping/feelings",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1804,7 +1803,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-genetics": {
-      "title": "NCI · Genetic Testing for Inherited Cancer Risk",
+      "title": "NCI · 유전성 암 위험 유전자검사",
       "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics/genetic-testing-fact-sheet",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1812,7 +1811,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-bowel": {
-      "title": "NCI · Bowel Obstruction and Cancer",
+      "title": "NCI · 암과 장폐색",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/bowel-obstruction",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1820,7 +1819,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-ovarian": {
-      "title": "NCI · Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancers Treatment (PDQ), Patient Version",
+      "title": "NCI · 상피성 난소암·난관암·원발성 복막암 치료 PDQ(환자용)",
       "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-epithelial-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1828,7 +1827,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-ovarian-hp": {
-      "title": "NCI · Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancer Treatment (PDQ), Health Professional Version",
+      "title": "NCI · 상피성 난소암·난관암·원발성 복막암 치료 PDQ(전문가용)",
       "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1836,7 +1835,7 @@
       "evidenceType": "official-professional-evidence-summary"
     },
     "nhs-ovarian-tests": {
-      "title": "NHS · Ovarian cancer: tests and next steps",
+      "title": "NHS · 난소암 검사와 다음 단계",
       "url": "https://www.nhs.uk/conditions/ovarian-cancer/tests-and-next-steps/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1844,7 +1843,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-ovarian-treatment": {
-      "title": "NHS · Ovarian cancer: treatment",
+      "title": "NHS · 난소암 치료",
       "url": "https://www.nhs.uk/conditions/ovarian-cancer/treatment/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1878,14 +1877,14 @@
       "scope": "백금·탁산 6~8주기가 표준, 중간 종양감축술은 3~4주기 후"
     },
     "nci-ovarian-ca125": {
-      "title": "NCI · Tumor Marker Tests in Common Use",
+      "title": "NCI · 흔히 쓰는 종양표지자 검사",
       "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-list",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-12-07",
       "evidenceType": "official-patient-guidance"
     },
     "nci-ovarian-borderline": {
-      "title": "NCI · Ovarian Borderline Tumors",
+      "title": "NCI · 난소 경계성 종양",
       "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-borderline-tumors-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-12-07",
