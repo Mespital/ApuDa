@@ -20,8 +20,7 @@
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "testis-nci-pdq-hp",
-          "testis-eau-diagnosis",
-          "nci-testicular-hp"
+          "testis-eau-diagnosis"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
@@ -428,8 +427,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
-          "testis-nci-pdq-hp",
-          "nci-testicular-hp"
+          "testis-nci-pdq-hp"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
@@ -482,8 +480,7 @@
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "testis-eau-diagnosis",
-          "testis-nci-pdq-hp",
-          "nci-testicular-hp"
+          "testis-nci-pdq-hp"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
@@ -501,8 +498,7 @@
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "testis-eau-diagnosis",
-          "testis-nci-pdq-hp",
-          "nci-testicular-hp"
+          "testis-nci-pdq-hp"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
@@ -521,7 +517,6 @@
         "sourceRefs": [
           "testis-medlineplus-ldh",
           "testis-nci-pdq-hp",
-          "nci-testicular-hp",
           "eau-testicular-2021-changes"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
@@ -627,8 +622,7 @@
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "testis-nci-pdq-hp",
-          "testis-eau-diagnosis",
-          "nci-testicular-hp"
+          "testis-eau-diagnosis"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
@@ -1833,7 +1827,7 @@
       "sourceUpdated": "2020-01-15"
     },
     "faq20261103-01": {
-      "title": "NCI · NCI 공식자료",
+      "title": "NCI · 고환암 병기별 치료",
       "url": "https://www.cancer.gov/types/testicular/treatment/by-stage",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",
@@ -1841,7 +1835,7 @@
       "evidenceType": "official-source-ai-draft"
     },
     "faq20261103-02": {
-      "title": "NCI · NCI 공식자료",
+      "title": "NCI · 암 진단 후 감정 다루기",
       "url": "https://www.cancer.gov/about-cancer/coping/feelings",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",
@@ -1849,7 +1843,7 @@
       "evidenceType": "official-source-ai-draft"
     },
     "faq20261103-03": {
-      "title": "NCI · NCI 공식자료",
+      "title": "NCI · 임상시험 안내",
       "url": "https://www.cancer.gov/about-cancer/treatment/clinical-trials",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",
@@ -1883,7 +1877,7 @@
       "scope": "β-hCG >5000·나쁨 예후군이면 뇌 MRI, PET는 정상피종 항암 후 잔존 종괴 평가에만, 블레오마이신 금기 시 EP×4"
     },
     "gct-pet-misuse-2019": {
-      "title": "Review (2019) · Common pitfalls in germ cell tumour management (PET use)",
+      "title": "ASCO Educ Book (2018) · State-of-the-art management of germ cell tumors (PET 오용 등)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6607431",
       "checkedAt": "2026-12-01",
       "scope": "PET는 정상피종 항암 후 3cm 초과 잔존 종괴 평가에 한정, 비정상피종 PET 음성 종괴도 기형종 가능"

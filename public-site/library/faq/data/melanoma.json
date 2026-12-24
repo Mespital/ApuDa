@@ -75,8 +75,7 @@
         "sourceRefs": [
           "mel-cap-biopsy-v11",
           "mel-nci-pdq-hp-2026",
-          "nci-melanoma",
-          "nci-melanoma-hp"
+          "nci-melanoma"
         ],
         "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
@@ -94,8 +93,7 @@
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "mel-nci-pdq-hp-2026",
-          "nci-melanoma",
-          "nci-melanoma-hp"
+          "nci-melanoma"
         ],
         "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }
@@ -113,8 +111,7 @@
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "mel-nci-pdq-hp-2026",
-          "nci-melanoma",
-          "nci-melanoma-hp"
+          "nci-melanoma"
         ],
         "scope": "AI 사전점검: 공식 출처와 대조한 환자 교육용 답변. 개별 진료 및 실제 전문의 승인과 별개."
       }

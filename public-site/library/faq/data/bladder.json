@@ -1860,7 +1860,7 @@
       "evidenceType": "professional-society-guideline"
     },
     "faq20261103-01": {
-      "title": "NCI · NCI 공식자료",
+      "title": "NCI · 방광암 치료(PDQ, 의료인용)",
       "url": "https://www.cancer.gov/types/bladder/hp/bladder-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",
@@ -1868,7 +1868,7 @@
       "evidenceType": "official-source-ai-draft"
     },
     "faq20261103-02": {
-      "title": "NCI · NCI 공식자료",
+      "title": "NCI · 암 치료 중 식욕 저하",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/appetite-loss",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",
@@ -1876,7 +1876,7 @@
       "evidenceType": "official-source-ai-draft"
     },
     "faq20261103-03": {
-      "title": "NCI · NCI 공식자료",
+      "title": "NCI · 암 치료 중 피로",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fatigue",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",
@@ -1884,7 +1884,7 @@
       "evidenceType": "official-source-ai-draft"
     },
     "faq20261103-04": {
-      "title": "NCI · NCI 공식자료",
+      "title": "NCI · 암 진단 후 감정 다루기",
       "url": "https://www.cancer.gov/about-cancer/coping/feelings",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",
@@ -1892,7 +1892,7 @@
       "evidenceType": "official-source-ai-draft"
     },
     "faq20261103-05": {
-      "title": "NCI · NCI 공식자료",
+      "title": "NCI · 임상시험 안내",
       "url": "https://www.cancer.gov/about-cancer/treatment/clinical-trials",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",
@@ -1942,7 +1942,7 @@
       "scope": "CrCl <60, ECOG 2, 2등급 이상 청력저하·신경병증, NYHA III 심부전이면 시스플라틴 부적합"
     },
     "auc-platinum-review-2024": {
-      "title": "Review (2024) · Platinum-based chemotherapy in the evolving treatment landscape for advanced urothelial carcinoma",
+      "title": "Oncologist (2024) · Reevaluating the role of platinum-based chemotherapy in advanced urothelial carcinoma",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11630754",
       "checkedAt": "2026-12-01",
       "scope": "엔포투맙 베도틴+펨브롤리주맙이 1차 선호 치료, Galsky 기준"

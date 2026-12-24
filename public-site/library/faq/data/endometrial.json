@@ -57,7 +57,6 @@
         "sourceRefs": [
           "endo-esgo-estro-esp-2025",
           "endo-nci-pdq-hp",
-          "nci-endometrial-hp",
           "nci-genetics"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
@@ -627,7 +626,6 @@
         "sourceRefs": [
           "endo-esgo-estro-esp-2025",
           "endo-nci-pdq-hp",
-          "nci-endometrial-hp",
           "ruby-2023",
           "nrg-gy018-2023"
         ],

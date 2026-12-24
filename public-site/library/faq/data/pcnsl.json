@@ -737,7 +737,8 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-editorial-draft-not-independently-reviewed",
         "sourceRefs": [
-          "nci-infection"
+          "eha-esmo-pcnsl-2024",
+          "nci-pcnsl-hp"
         ],
         "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
       }
@@ -754,7 +755,8 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-editorial-draft-not-independently-reviewed",
         "sourceRefs": [
-          "nci-infection"
+          "eha-esmo-pcnsl-2024",
+          "nci-pcnsl-hp"
         ],
         "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
       }
@@ -771,7 +773,8 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-editorial-draft-not-independently-reviewed",
         "sourceRefs": [
-          "nci-infection"
+          "eha-esmo-pcnsl-2024",
+          "nci-pcnsl-hp"
         ],
         "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
       }
@@ -788,9 +791,9 @@
         "clinicalApproval": "pending",
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-infection",
           "hdmtx-toxicity-2016",
-          "glucarpidase-consensus-2018"
+          "glucarpidase-consensus-2018",
+          "eviq-hdmtx-toxicity"
         ],
         "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
@@ -807,8 +810,8 @@
         "clinicalApproval": "pending",
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nci-infection",
-          "glucarpidase-consensus-2018"
+          "glucarpidase-consensus-2018",
+          "hdmtx-toxicity-2016"
         ],
         "scope": "2026-12-01: 응급·약물·검사 해석 문항을 국제 진료지침·1차 문헌과 문장 단위로 대조하고 출처 연결. 국내 허가·급여와 실제 전문의 검토는 여전히 대기 중입니다."
       }
@@ -825,7 +828,8 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-editorial-draft-not-independently-reviewed",
         "sourceRefs": [
-          "nci-infection"
+          "nci-infection",
+          "eha-esmo-pcnsl-2024"
         ],
         "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
       }
@@ -842,7 +846,8 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-editorial-draft-not-independently-reviewed",
         "sourceRefs": [
-          "nci-infection"
+          "hdmtx-toxicity-2016",
+          "eviq-hdmtx-toxicity"
         ],
         "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
       }
@@ -859,7 +864,8 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-editorial-draft-not-independently-reviewed",
         "sourceRefs": [
-          "nci-infection"
+          "nci-pcnsl-patient",
+          "nci-pcnsl-hp"
         ],
         "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
       }
@@ -876,7 +882,8 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-editorial-draft-not-independently-reviewed",
         "sourceRefs": [
-          "nci-infection"
+          "nci-infection",
+          "nci-pcnsl-patient"
         ],
         "scope": "AI 초안(2026-11-06 편집 보강 + AI 다관점 감수단 사전 점검 지적(심각·중대·경미) 반영). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
       }
@@ -893,7 +900,8 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-editorial-draft-not-independently-reviewed",
         "sourceRefs": [
-          "nci-infection"
+          "ipcg-response-2005",
+          "nci-pcnsl-hp"
         ],
         "scope": "AI 초안(2026-11-06 편집 보강: 기존 12암종 FAQ 수준으로 설명·주의 신호·진료 질문 보강). 해당 문항의 근거 일치, 최신 국내 진료지침·약제 허가·급여 및 실제 전문의 검토는 아직 완료되지 않았습니다."
       }
@@ -1821,7 +1829,7 @@
       "evidenceType": "official-clinical-safety-resource"
     },
     "faq20261103-01": {
-      "title": "NCI · 미국 국립암연구소(NCI)",
+      "title": "NCI · 임상시험 안내",
       "url": "https://www.cancer.gov/about-cancer/treatment/clinical-trials",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",

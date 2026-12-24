@@ -125,7 +125,7 @@
     {
       "n": 8,
       "q": "갑상선암 유전자 검사, 왜 중요할까요?",
-      "a": "유전자 검사는 두 가지 쓰임이 있어요. 세포검사 결과가 애매할 때(Bethesda 3·4단계) 암 가능성을 가늠하는 분자검사, 그리고 진행·재발암에서 BRAF·RET·NTRK 같은 변이를 찾아 맞는 표적치료를 고르는 검사예요. 수질암이면 유전되는 RET 변이 확인과 가족 상담이 필요해요. 내게 어떤 목적의 검사인지, 비용·급여는 어떤지(2026년 10월 기준, 원무과 확인) 물어보세요.",
+      "a": "유전자 검사는 두 가지 쓰임이 있어요. 세포검사 결과가 애매할 때(Bethesda 3·4단계) 암 가능성을 가늠하는 분자검사, 그리고 진행·재발암에서 BRAF·RET·NTRK 같은 변이를 찾아 맞는 표적치료를 고르는 검사예요. 수질암이면 유전되는 RET 변이 확인과 가족 상담이 필요해요. 내게 어떤 목적의 검사인지, 비용·급여는 어떤지(원무과 확인) 물어보세요.",
       "review": {
         "id": "faq.thyroid.008",
         "version": "20261106-source-map-v1",
@@ -211,7 +211,7 @@
     {
       "n": 13,
       "q": "갑상선암 표적치료, 어떤 치료일까요?",
-      "a": "표적치료는 암세포가 자라는 데 쓰는 특정 신호나 혈관 생성을 막는 먹는 약이에요. 갑상선암에서는 다중표적 약(대표 예: 렌바티닙)과, 유전자 검사로 찾은 BRAF·RET·NTRK 변이에 맞춘 약이 쓰여요. 고혈압·설사·피로·손발 피부 반응 같은 부작용이 있어 정기 점검이 필요해요. 국내 허가·급여는 2026년 10월 기준으로 담당의·원무과에 확인하세요.",
+      "a": "표적치료는 암세포가 자라는 데 쓰는 특정 신호나 혈관 생성을 막는 먹는 약이에요. 갑상선암에서는 다중표적 약(대표 예: 렌바티닙)과, 유전자 검사로 찾은 BRAF·RET·NTRK 변이에 맞춘 약이 쓰여요. 고혈압·설사·피로·손발 피부 반응 같은 부작용이 있어 정기 점검이 필요해요. 국내 허가·급여는 담당의·원무과에 확인하세요.",
       "review": {
         "id": "faq.thyroid.013",
         "version": "20261106-source-map-v1",
@@ -906,7 +906,6 @@
         "clinicalApproval": "pending",
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nhis-special",
           "nhis-cancer-copay-special"
         ],
         "scope": "산정특례 신청 시점·적용 범위·재등록 조건 2026-11-17: 국내 제도·상담전화 문장에 국내 공공기관 출처 추가(nhis-cancer-copay-special). 문장은 바꾸지 않았고 실제 전문의 검토는 여전히 대기 중입니다."
@@ -1485,7 +1484,6 @@
         "clinicalApproval": "pending",
         "aiCheck": "targeted-source-check",
         "sourceRefs": [
-          "nhis-special",
           "nhis-cancer-copay-special"
         ],
         "scope": "산정특례 신청 시점·적용 범위·재등록 조건 2026-11-17: 국내 제도·상담전화 문장에 국내 공공기관 출처 추가(nhis-cancer-copay-special). 문장은 바꾸지 않았고 실제 전문의 검토는 여전히 대기 중입니다."
@@ -1997,7 +1995,7 @@
       "evidenceType": "primary-official-medical-source"
     },
     "pmc-ckd-thyroid-rai": {
-      "title": "Review (PMC11301390) · Thyroid disorders and chronic kidney disease",
+      "title": "J Clin Transl Endocrinol (2024) · Thyroid disorders and chronic kidney disease",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11301390",
       "checkedAt": "2026-12-01",
       "scope": "요오드는 주로 소변 배설, 말기신부전 환자의 방사성요오드 체내 잔류 증가"
