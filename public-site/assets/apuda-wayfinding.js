@@ -59,7 +59,7 @@
 
   /* ── 머릿돌 ── */
   var STONE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4a5670" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>' +
-    '<span><b>머릿돌</b> · 모든 정보에 출처 표기 · 지원 정보 매월 갱신<br>아프다는 정보 제공 서비스예요. 진단·처방은 의료진과 상의하세요.</span>';
+    '<span><b>머릿돌</b> · 모든 정보에 출처 표기 · 지원 정보 매월 갱신<br>아프다는 정보 제공 서비스예요. 진단·처방은 의료진과 상의하고, 위급하면 바로 119에 연락하세요.</span>';
   function addStone(parent) {
     if (!parent || parent.querySelector('.wf-stone')) return;
     var p = document.createElement('p'); p.className = 'wf-stone'; p.innerHTML = STONE; parent.appendChild(p);

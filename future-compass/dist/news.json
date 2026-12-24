@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-23T22:42:35.501699+00:00",
-  "last_success_at": "2026-12-23T22:42:35.501699+00:00",
+  "checked_at": "2026-12-24T13:31:41.699675+00:00",
+  "last_success_at": "2026-12-24T13:31:41.699675+00:00",
   "failures": [],
   "articles": [
     {
@@ -14,6 +14,14 @@
     {
       "title": "Animating worlds",
       "url": "https://openai.com/index/animating-worlds",
+      "source": "OpenAI",
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
+    {
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "source": "OpenAI",
       "published_at": "2026-12-23T00:00:00+00:00",
       "category": "AI·컴퓨팅",
@@ -234,20 +242,12 @@
       "published_at": "2026-12-17T14:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "PerfectTed is making AI everyone’s advantage",
-      "url": "https://openai.com/business/customer-stories/perfectted",
-      "source": "OpenAI",
-      "published_at": "2026-12-17T00:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-23T22:42:35.501699+00:00",
+    "checked_at": "2026-12-24T13:31:41.699675+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -536,7 +536,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-23T22:42:35.501699+00:00",
+    "last_success_at": "2026-12-24T13:31:41.699675+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }

@@ -38,8 +38,7 @@
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "eso-nci-hp",
-          "nci-esophageal-overview",
-          "nci-esophageal-hp"
+          "nci-esophageal-overview"
         ],
         "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
@@ -57,8 +56,7 @@
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
           "eso-nci-stages",
-          "eso-nci-hp",
-          "nci-esophageal-hp"
+          "eso-nci-hp"
         ],
         "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
@@ -111,8 +109,7 @@
         "sourceRefs": [
           "eso-esge-esd",
           "eso-nci-hp",
-          "nci-esophageal",
-          "nci-esophageal-hp"
+          "nci-esophageal"
         ],
         "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
@@ -537,8 +534,7 @@
         "sourceRefs": [
           "eso-nci-stages",
           "eso-nci-hp",
-          "eso-esge-esd",
-          "nci-esophageal-hp"
+          "eso-esge-esd"
         ],
         "scope": "AI 사전점검: 근거 대조 및 환자용 설명 보강. 실제 전문의 승인 및 개별 진료 판단과 별개."
       }
@@ -1751,7 +1747,7 @@
   ],
   "sources": {
     "cap-esophagus-ajcc8": {
-      "title": "CAP Esophagus Resection Protocol — AJCC 8th Edition",
+      "title": "CAP · Esophagus Resection Protocol — AJCC 8th Edition",
       "url": "https://www.cap.org/wp-content/uploads/protocols/Esophagus_4.2.0.1.REL_CAPCP.pdf?download=true",
       "organization": "College of American Pathologists",
       "scope": "실제 식도위접합부 침범 여부와 2cm 병기 기준",
@@ -1759,7 +1755,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1767,7 +1763,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-nutrition": {
-      "title": "NCI · Weight Changes, Malnutrition, and Cancer",
+      "title": "NCI · 암과 체중 변화·영양실조",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/appetite-loss",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1775,7 +1771,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-cam": {
-      "title": "NCI · Complementary and Alternative Medicine",
+      "title": "NCI · 보완대체요법",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1783,7 +1779,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-mouth": {
-      "title": "NCI · Mouth and Throat Problems: Cancer Treatment Side Effects",
+      "title": "NCI · 입·목 문제: 암 치료 부작용",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1791,7 +1787,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-esophageal": {
-      "title": "NCI · Esophageal Cancer Treatment",
+      "title": "NCI · 식도암 치료",
       "url": "https://www.cancer.gov/types/esophageal/treatment",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1799,7 +1795,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-esophageal-hp": {
-      "title": "NCI · Esophageal Cancer Treatment (PDQ), Health Professional Version",
+      "title": "NCI · 식도암 치료 PDQ(전문가용)",
       "url": "https://www.cancer.gov/types/esophageal/hp/esophageal-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1807,7 +1803,7 @@
       "evidenceType": "official-professional-evidence-summary"
     },
     "nci-esophageal-overview": {
-      "title": "NCI · Esophageal Cancer",
+      "title": "NCI · 식도암",
       "url": "https://www.cancer.gov/types/esophageal",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1815,7 +1811,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-esophageal-treatment": {
-      "title": "NHS · Oesophageal cancer: treatment",
+      "title": "NHS · 식도암 치료",
       "url": "https://www.nhs.uk/conditions/oesophageal-cancer/treatment/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1823,7 +1819,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-esophageal-symptoms": {
-      "title": "NHS · Oesophageal cancer: symptoms",
+      "title": "NHS · 식도암 증상",
       "url": "https://www.nhs.uk/conditions/oesophageal-cancer/symptoms/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1831,7 +1827,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-dysphagia": {
-      "title": "NHS · Dysphagia: swallowing problems",
+      "title": "NHS · 삼킴곤란",
       "url": "https://www.nhs.uk/symptoms/swallowing-problems-dysphagia/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1840,7 +1836,7 @@
       "sourceUpdated": "2026-10-26"
     },
     "nci-palliative": {
-      "title": "NCI · Palliative Care in Cancer",
+      "title": "NCI · 암 완화의료",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1849,7 +1845,7 @@
       "sourceUpdated": "2021-11-01"
     },
     "faq20261103-01": {
-      "title": "NCI · NCI 식도암 병기별 치료 안내",
+      "title": "NCI · 식도암 병기별 치료",
       "url": "https://www.cancer.gov/types/esophageal/treatment/by-stage",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",
@@ -1874,7 +1870,7 @@
     },
     "esmo-oesophageal-2022": {
       "title": "Ann Oncol (2022) · Oesophageal cancer: ESMO Clinical Practice Guideline",
-      "url": "https://www.esmo.org/guidelines/gastrointestinal-cancers/oesophageal-cancer",
+      "url": "https://doi.org/10.1016/j.annonc.2022.07.003",
       "checkedAt": "2026-12-01",
       "scope": "진단·병기·위험평가·치료·추적 권고"
     },
@@ -1885,13 +1881,13 @@
       "scope": "편평세포암과 위식도 선암 구분, 절제 가능 선암은 ESOPEC에 따라 FLOT 우선, FLOT 부적합 시 수술 전 항암방사선 후 보조 니볼루맙"
     },
     "neoadj-esophageal-review-2025": {
-      "title": "Review (2025) · Neoadjuvant treatment of esophageal cancer",
+      "title": "Innov Surg Sci (2025) · Neoadjuvant treatment of esophageal cancer",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11934940/",
       "checkedAt": "2026-12-01",
       "scope": "CROSS(41.4Gy+카보플라틴·파클리탁셀) 완전관해 편평세포암 49%, 니볼루맙·트라스투주맙 표준치료 일부"
     },
     "dcrt-esophagectomy-2024": {
-      "title": "Study (2024) · Esophagectomy after definitive chemoradiation (50.4Gy vs CROSS 41.4Gy)",
+      "title": "Dis Esophagus (2024) · Esophagectomy after definitive chemoradiation (50.4Gy vs CROSS 41.4Gy)",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11518934/",
       "checkedAt": "2026-12-01",
       "scope": "근치적 항암방사선 50.4Gy, 수술 전 CROSS 41.4Gy"
@@ -1903,7 +1899,7 @@
       "scope": "누출 진단 중앙값 수술 후 6일, 대부분 치료로 회복"
     },
     "esophagectomy-complications-2023": {
-      "title": "Review (2023) · Understanding post-esophagectomy complications: the early complications",
+      "title": "J Clin Med (2023) · Understanding post-esophagectomy complications: the early complications",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10743498/",
       "checkedAt": "2026-12-01",
       "scope": "조기 합병증: 문합부 누출, 부정맥, 폐렴·흡인, 유미흉, 되돌이후두신경 마비"
