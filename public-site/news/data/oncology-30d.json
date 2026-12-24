@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-23T09:04:55.855712+09:00",
+  "generated_at": "2026-12-24T09:04:50.600913+09:00",
   "window": {
-    "start": "2026-11-23T09:00:00+09:00",
-    "end": "2026-12-23T09:00:00+09:00",
+    "start": "2026-11-24T09:00:00+09:00",
+    "end": "2026-12-24T09:00:00+09:00",
     "days": 30,
     "timezone": "Asia/Seoul"
   },
@@ -86,7 +86,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -151,7 +151,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -219,7 +219,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -289,7 +289,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "rank": null,
@@ -358,7 +358,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -423,7 +423,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "rank": null,
@@ -485,7 +485,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": 3,
@@ -552,7 +552,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -618,7 +618,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 29
+      "age_days": 30
     },
     {
       "rank": null,
@@ -680,7 +680,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": 3,
@@ -747,7 +747,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": 4,
@@ -813,7 +813,71 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
+    },
+    {
+      "rank": null,
+      "canonical_issue": "전립선암 신약 '플루빅토' 급여 불발…임핀지 희비 - 메디파나뉴스",
+      "title": "전립선암 신약 '플루빅토' 급여 불발…임핀지 희비",
+      "category": [
+        "급여",
+        "허가"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-23T19:41:25+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "전이성 거세저항성 전립선암 환자의 새로운 치료 옵션으로 주목받아 온 방사성 리간드 치료제 '플루빅토'가 건강보험 급여기준 설정에 이르지 못했다. 국내 허가 이후 2년 7개월이 지났지만 고가의 치료비에 따른 환자 접근성 문제는 여전히 과제로 남게 됐다. 건강보험심사평가원은 23일 제10차 중증(암)질환심의",
+        "복사하기 건강보험심사평가원 암질환심의위원회 전이성 거세저항성 전립선암 환자의 새로운 치료 옵션으로 주목받아 온 방사성 리간드 치료제 '플루빅토'가 건강보험 급여기준 설정에 이르지 못했다.",
+        "국내 허가 이후 2년 7개월이 지났지만 고가의 치료비에 따른 환자 접근성 문제는 여전히 과제로 남게 됐다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=424978"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=424978"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424978_333639_3644.jpg",
+      "score": 46,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "전립선암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 78,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가",
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": 1,
@@ -879,7 +943,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -941,7 +1005,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -1003,8 +1067,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -1068,7 +1132,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -1134,7 +1198,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": 2,
@@ -1200,7 +1264,75 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
+    },
+    {
+      "rank": null,
+      "canonical_issue": "키트루다 피하주사 급여기준 확대 추진…항암요법 4개 신설·25개 변경 - 약사공론",
+      "title": "키트루다 피하주사 급여기준 확대 추진…항암요법 4개 신설·25개 변경",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-24T05:51:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "항암제 4개 요법이 새롭게 건강보험 급여기준에 포함되고, 기존 25개 요법은 투여경로 변경에 따라 기준이 개정된다. 키트루다 피하주사제가 급여됨에 따라 펨브롤리주",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=552018"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552018"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/552018_455634_3039.png",
+      "score": 31,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "간암",
+          "다발골수종",
+          "식도암",
+          "골수종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [
+          "PD-L1"
+        ],
+        "trial_name": null,
+        "phase": "3",
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 76,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "임상결과",
+          "바이오마커"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -1264,7 +1396,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": 4,
@@ -1330,7 +1462,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
@@ -1399,71 +1531,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
-    },
-    {
-      "rank": null,
-      "canonical_issue": "유지요법과 바이오마커가 바꾸고 있는 난소암 치료 전략 '눈길' - 의학신문",
-      "title": "유지요법과 바이오마커가 바꾸고 있는 난소암 치료 전략 '눈길'",
-      "category": [
-        "급여",
-        "병원"
-      ],
-      "publishers": [
-        "의학신문"
-      ],
-      "published_at": "2026-11-24T06:00:00+09:00",
-      "published_at_verified": true,
-      "summary": [
-        "[의학신문·일간보사=김상일 기자] 난소암 치료가 수술과 항암화학요법 중심에서 재발을 늦추고 장기적으로 질병을 관리하는 방향으로 변화하고 있다. 특히 PARP 억제",
-        "[의학신문·일간보사=김상일 기자] 난소암 치료가 수술과 항암화학요법 중심에서 재발을 늦추고 장기적으로 질병을 관리하는 방향으로 변화하고 있다.",
-        "특히 PARP 억제제의 등장과 건강보험 급여 확대는 난소암 1차 유지요법의 접근성을 높이며 치료 패러다임 변화에 중요한 역할을 하고 있다."
-      ],
-      "importance": "기사에서 급여·약가 이슈가 함께 확인돼 시장 접근성과 환자 부담 변화를 후속 확인할 필요가 있습니다.",
-      "source_urls": [
-        "https://www.bosa.co.kr/news/articleView.html?idxno=3016962"
-      ],
-      "source_links": [
-        {
-          "publisher": "의학신문",
-          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3016962"
-        }
-      ],
-      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3016962_417925_4720.jpg",
-      "score": 11,
-      "oncology": {
-        "is_oncology": true,
-        "cancer_types": [
-          "난소암"
-        ],
-        "drug_generic": [],
-        "drug_brand": [],
-        "targets": [],
-        "mechanism": [],
-        "biomarkers": [],
-        "trial_name": null,
-        "phase": null,
-        "line_of_therapy": null,
-        "endpoints": {
-          "orr": null,
-          "pfs": null,
-          "os": null,
-          "hr": null,
-          "grade3plus_ae": null
-        },
-        "approval_status": null,
-        "reimbursement_status": "급여 관련",
-        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-        "patient_relevance_score": 66,
-        "patient_relevance_labels": [
-          "급여·접근성",
-          "바이오마커",
-          "가이드라인"
-        ],
-        "industry_summary": null
-      },
-      "freshness": "30d",
-      "age_days": 29
+      "age_days": 27
     },
     {
       "rank": null,
@@ -1527,7 +1595,69 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
+    },
+    {
+      "rank": null,
+      "canonical_issue": "한미약품, 하루 1알 전립선암 치료제 허가…1100억 시장 공략 - 메디파나뉴스",
+      "title": "한미약품, 하루 1알 전립선암 치료제 허가…1100억 시장 공략",
+      "category": [
+        "허가"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-23T15:32:39+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "한미약품이 독자적인 제제 기술을 기반으로 하루 한 알 복용이 가능한 전립선암 치료제를 개발하며 다국적 제약사 중심의 국내 전립선암 치료제 시장에서 입지 확대에 나선다. 엔잘루타마이드 성분 특허 만료 이후 시장 경쟁이 본격화된 가운데 단순한 제네릭 출시를 넘어 복약편의성을 차별화한 고함량 정제와 우선판매권",
+        "복사하기 한미약품 서울 송파구 소재 본사 전경 한미약품이 독자적인 제제 기술을 기반으로 하루 한 알 복용이 가능한 전립선암 치료제를 개발하며 다국적 제약사 중심의 국내 전립선암 치료제 시장에서 입지 확대에 나선다.",
+        "엔잘루타마이드 성분 특허 만료 이후 시장 경쟁이 본격화된 가운데 단순한 제네릭 출시를 넘어 복약편의성을 차별화한 고함량 정제와 우선판매권을 앞세워 시장 주도권을 확보하겠다는 전략이다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=424952"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=424952"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424952_333605_2622.jpg",
+      "score": 28,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "전립선암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": null,
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 60,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -1591,7 +1721,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": 3,
@@ -1653,7 +1783,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -1716,7 +1846,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "rank": null,
@@ -1778,74 +1908,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
-    },
-    {
-      "rank": null,
-      "canonical_issue": "신장암 치료 패러다임 변화…'카보메틱스' 2차 치료 역할 주목 - 약사공론",
-      "title": "신장암 치료 패러다임 변화…'카보메틱스' 2차 치료 역할 주목",
-      "category": [
-        "급여",
-        "수가",
-        "병원",
-        "ai"
-      ],
-      "publishers": [
-        "약사공론"
-      ],
-      "published_at": "2026-11-24T05:51:00+09:00",
-      "published_at_verified": true,
-      "summary": [
-        "신장암 치료에서 면역항암제의 역할이 커지면서 1차 치료 이후 질병이 진행한 환자를 위한 후속 치료의 중요성도 커지고 있다. 특히 면역항암제 이후 치료 효과를 뒷받",
-        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
-        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
-      ],
-      "importance": "기사에서 급여·약가 이슈가 함께 확인돼 시장 접근성과 환자 부담 변화를 후속 확인할 필요가 있습니다.",
-      "source_urls": [
-        "https://www.kpanews.co.kr/news/articleView.html?idxno=549626"
-      ],
-      "source_links": [
-        {
-          "publisher": "약사공론",
-          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=549626"
-        }
-      ],
-      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202611/549626_453771_3630.jpg",
-      "score": 19,
-      "oncology": {
-        "is_oncology": true,
-        "cancer_types": [
-          "신장암"
-        ],
-        "drug_generic": [],
-        "drug_brand": [],
-        "targets": [],
-        "mechanism": [],
-        "biomarkers": [
-          "EGFR"
-        ],
-        "trial_name": null,
-        "phase": null,
-        "line_of_therapy": null,
-        "endpoints": {
-          "orr": null,
-          "pfs": null,
-          "os": null,
-          "hr": null,
-          "grade3plus_ae": null
-        },
-        "approval_status": null,
-        "reimbursement_status": "급여 관련",
-        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-        "patient_relevance_score": 56,
-        "patient_relevance_labels": [
-          "급여·접근성",
-          "바이오마커"
-        ],
-        "industry_summary": null
-      },
-      "freshness": "30d",
-      "age_days": 29
+      "age_days": 21
     },
     {
       "rank": null,
@@ -1909,7 +1972,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -1975,7 +2038,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -2036,7 +2099,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
@@ -2098,133 +2161,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
-    },
-    {
-      "rank": null,
-      "canonical_issue": "큐리언트, 유증 706억 확정…주력 신약 개발·사업화 '전진' - 메디파나뉴스",
-      "title": "큐리언트, 유증 706억 확정…주력 신약 개발·사업화 '전진'",
-      "category": [
-        "ai"
-      ],
-      "publishers": [
-        "메디파나뉴스"
-      ],
-      "published_at": "2026-11-24T06:00:00+09:00",
-      "published_at_verified": true,
-      "summary": [
-        "큐리언트가 약 706억원 규모의 유상증자 발행조건을 확정하고 핵심 신약 파이프라인의 임상개발과 사업화에 자금을 집중한다. 전체 조달 예정액의 80% 이상을 연구개발(R&D)에 배정해 항체약물접합체(ADC)와 항암제 개발을 이어가는 한편, 추가 재원 확보를 통해 중장기 연구개발 기반을 강화한다는 계획이다.",
-        "복사하기 큐리언트 유상증자 및 신약 파이프라인 임상 개발 관련.",
-        "사진=AI 생성 이미지 큐리언트가 약 706억원 규모의 유상증자 발행조건을 확정하고 핵심 신약 파이프라인의 임상개발과 사업화에 자금을 집중한다."
-      ],
-      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
-      "source_urls": [
-        "https://www.medipana.com/news/articleView.html?idxno=422440"
-      ],
-      "source_links": [
-        {
-          "publisher": "메디파나뉴스",
-          "url": "https://www.medipana.com/news/articleView.html?idxno=422440"
-        }
-      ],
-      "thumbnail_url": "https://cdn.medipana.com/news/photo/202611/422440_330510_859.png",
-      "score": 6,
-      "oncology": {
-        "is_oncology": true,
-        "cancer_types": [],
-        "drug_generic": [],
-        "drug_brand": [],
-        "targets": [],
-        "mechanism": [
-          "ADC"
-        ],
-        "biomarkers": [
-          "HER2"
-        ],
-        "trial_name": null,
-        "phase": null,
-        "line_of_therapy": null,
-        "endpoints": {
-          "orr": null,
-          "pfs": null,
-          "os": null,
-          "hr": null,
-          "grade3plus_ae": null
-        },
-        "approval_status": null,
-        "reimbursement_status": null,
-        "patient_summary": "치료 중 안전성과 관련된 정보입니다. 복용·투여 변경은 담당 의료진과 상의해야 합니다.",
-        "patient_relevance_score": 54,
-        "patient_relevance_labels": [
-          "안전성",
-          "바이오마커"
-        ],
-        "industry_summary": null
-      },
-      "freshness": "30d",
       "age_days": 29
-    },
-    {
-      "rank": null,
-      "canonical_issue": "국산 CAR-T 치료제 림카토, 12월 급여 진입...1년간 치료성과 추적관리 - 의학신문",
-      "title": "국산 CAR-T 치료제 림카토, 12월 급여 진입...1년간 치료성과 추적관리",
-      "category": [
-        "급여"
-      ],
-      "publishers": [
-        "의학신문"
-      ],
-      "published_at": "2026-11-23T12:50:24+09:00",
-      "published_at_verified": true,
-      "summary": [
-        "[의학신문·일간보사=이재원 기자] 큐로셀의 국산 CAR-T 치료제 림카토(성분명 안발캅타젠 오토류셀)가 오는 12월 건강보험 급여 진입을 앞두고 고가의약품 급여관",
-        "[의학신문·일간보사=이재원 기자] 큐로셀의 국산 CAR-T 치료제 림카토(성분명 안발캅타젠 오토류셀)가 오는 12월 건강보험 급여 진입을 앞두고 고가의약품 급여관리 대상에 새롭게 포함된다.",
-        "급여 적용 이후에는 환자별 치료효과와 부작용 등을 1년간 추적관리하게 된다."
-      ],
-      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
-      "source_urls": [
-        "https://www.bosa.co.kr/news/articleView.html?idxno=3017099"
-      ],
-      "source_links": [
-        {
-          "publisher": "의학신문",
-          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017099"
-        }
-      ],
-      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017099_417960_496.jpg",
-      "score": 29,
-      "oncology": {
-        "is_oncology": true,
-        "cancer_types": [],
-        "drug_generic": [],
-        "drug_brand": [],
-        "targets": [],
-        "mechanism": [
-          "CAR-T"
-        ],
-        "biomarkers": [],
-        "trial_name": null,
-        "phase": null,
-        "line_of_therapy": null,
-        "endpoints": {
-          "orr": null,
-          "pfs": null,
-          "os": null,
-          "hr": null,
-          "grade3plus_ae": null
-        },
-        "approval_status": null,
-        "reimbursement_status": "급여 관련",
-        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-        "patient_relevance_score": 54,
-        "patient_relevance_labels": [
-          "급여·접근성",
-          "안전성"
-        ],
-        "industry_summary": null
-      },
-      "freshness": "30d",
-      "age_days": 30
     },
     {
       "rank": null,
@@ -2285,8 +2222,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -2348,7 +2285,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -2409,7 +2346,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "rank": null,
@@ -2478,8 +2415,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -2545,7 +2482,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -2606,7 +2543,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -2669,7 +2606,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -2733,7 +2670,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "rank": null,
@@ -2798,7 +2735,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -2866,7 +2803,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -2929,7 +2866,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": 5,
@@ -2988,8 +2925,132 @@
         ],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
+    },
+    {
+      "rank": null,
+      "canonical_issue": "임핀지 소세포폐암 급여 확대 암질심 통과...플루빅토·다잘렉스는 고배 - 의학신문",
+      "title": "임핀지 소세포폐암 급여 확대 암질심 통과...플루빅토·다잘렉스는 고배",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-23T19:55:35+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 아스트라제네카의 면역항암제 임핀지가 제한 병기 소세포폐암에 대한 건강보험 급여 확대 첫 관문을 통과했다. 반면 노바티스의 방사성",
+        "[의학신문·일간보사=이재원 기자] 아스트라제네카의 면역항암제 임핀지가 제한 병기 소세포폐암에 대한 건강보험 급여 확대 첫 관문을 통과했다.",
+        "반면 노바티스의 방사성리간드 치료제 플루빅토와 얀센의 다발골수종 치료제 다잘렉스 피하주사는 급여 문턱을 넘지 못했다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019657"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019657"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019657_420477_5317.jpg",
+      "score": 23,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "폐암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 36,
+        "patient_relevance_labels": [
+          "급여·접근성"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
+    },
+    {
+      "rank": null,
+      "canonical_issue": "임핀지, LS-SCLC 급여확대 암질심 통과…위암·방광암은 '자료보완' - 약사공론",
+      "title": "임핀지, LS-SCLC 급여확대 암질심 통과…위암·방광암은 '자료보완'",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-23T19:46:41+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "한국아스트라제네카의 임핀지가 제한 병기 소세포폐암(LS-SCLC) 적응증에 대한 급여기준 확대 심의를 통과했다.반면 위암과 근육 침습성 방광암 적응증은 자료보완",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=552014"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552014"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/552014_455629_4626.jpg",
+      "score": 25,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "폐암",
+          "위암",
+          "방광암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 36,
+        "patient_relevance_labels": [
+          "급여·접근성"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -3050,7 +3111,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -3109,7 +3170,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -3170,7 +3231,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -3232,7 +3293,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -3298,7 +3359,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "rank": null,
@@ -3359,7 +3420,66 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
+    },
+    {
+      "rank": null,
+      "canonical_issue": "[결산] 신약 6종, 10개국 문 열었다…2026 'K-신약' 해외 성적표 - 메디파나뉴스",
+      "title": "[결산] 신약 6종, 10개국 문 열었다…2026 'K-신약' 해외 성적표",
+      "category": [
+        "허가"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-24T06:04:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "국내 제약바이오기업들이 올해 미국과 중국, 일본 등 글로벌 주요 의약품 시장은 물론 중남미와 동남아시아, 중앙아시아로 신약의 영토를 넓혔다. 국산 위식도역류질환 치료제들이 해외 허가 성과를 견인한 가운데 항암제와 뇌전증 치료제도 선진 의약품 시장에서 새로운 사업 기회를 확보했다. 메디파나뉴스가 올해 1월",
+        "사진=AI 생성 이미지 국내 제약바이오기업들이 올해 미국과 중국, 일본 등 글로벌 주요 의약품 시장은 물론 중남미와 동남아시아, 중앙아시아로 신약의 영토를 넓혔다.",
+        "국산 위식도역류질환 치료제들이 해외 허가 성과를 견인한 가운데 항암제와 뇌전증 치료제도 선진 의약품 시장에서 새로운 사업 기회를 확보했다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=424822"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=424822"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424822_333441_1910.jpg",
+      "score": 31,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": null,
+        "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+        "patient_relevance_score": 32,
+        "patient_relevance_labels": [
+          "허가"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -3423,7 +3543,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -3482,7 +3602,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -3545,7 +3665,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -3608,7 +3728,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -3670,7 +3790,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -3729,7 +3849,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -3796,7 +3916,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -3857,7 +3977,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -3916,7 +4036,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "rank": null,
@@ -3977,7 +4097,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "rank": null,
@@ -4040,7 +4160,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "rank": null,
@@ -4103,7 +4223,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -4164,7 +4284,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -4225,7 +4345,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -4286,7 +4406,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -4348,7 +4468,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
+      "age_days": 23
     },
     {
       "rank": null,
@@ -4407,7 +4527,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -4466,7 +4586,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "rank": null,
@@ -4525,7 +4645,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -4584,7 +4704,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -4643,7 +4763,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -4702,7 +4822,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "rank": null,
@@ -4766,8 +4886,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -4831,7 +4951,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -4893,7 +5013,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
@@ -4954,7 +5074,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -5014,8 +5134,8 @@
         "patient_relevance_labels": [],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -5074,7 +5194,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -5137,7 +5257,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -5194,7 +5314,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -5253,7 +5373,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -5311,7 +5431,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -5370,8 +5490,8 @@
         "patient_relevance_labels": [],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -5430,7 +5550,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -5492,7 +5612,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -5551,7 +5671,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -5611,7 +5731,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
+      "age_days": 23
     },
     {
       "rank": null,
@@ -5668,7 +5788,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
+      "age_days": 23
     },
     {
       "rank": null,
@@ -5726,7 +5846,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     }
   ]
 }
