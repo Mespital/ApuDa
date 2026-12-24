@@ -3015,7 +3015,7 @@
           "sourceUpdated": "2021-11-01"
         },
         "faq20261103-01": {
-          "title": "NCI · NCI 식도암 병기별 치료 안내",
+          "title": "NCI · 식도암 병기별 치료",
           "url": "https://www.cancer.gov/types/esophageal/treatment/by-stage",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3157,7 +3157,7 @@
       ],
       "pdfVersion": "MINI PDF 미제공",
       "webRevision": "20261103-faq100-ai-draft-v1",
-      "checkedAt": "2026-11-02",
+      "checkedAt": "2026-12-24",
       "miniAvailable": false,
       "videoAvailable": false,
       "guideHref": "/library/first30/books/16",
@@ -3276,7 +3276,7 @@
           "evidenceType": "professional-society-guideline"
         },
         "faq20261103-01": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 방광암 치료(PDQ, 의료인용)",
           "url": "https://www.cancer.gov/types/bladder/hp/bladder-treatment-pdq",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3284,7 +3284,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-02": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 암 치료 중 식욕 저하",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/appetite-loss",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3292,7 +3292,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-03": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 암 치료 중 피로",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fatigue",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3300,7 +3300,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-04": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 암 진단 후 감정 다루기",
           "url": "https://www.cancer.gov/about-cancer/coping/feelings",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3308,7 +3308,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-05": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 임상시험 안내",
           "url": "https://www.cancer.gov/about-cancer/treatment/clinical-trials",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3324,20 +3324,52 @@
           "evidenceType": "primary-official-medical-source"
         },
         "khepi-quitline": {
-          "title": "금연길라잡이 · 금연상담전화(1544-9030)",
-          "url": "https://www.nosmokeguide.go.kr/helpness/counsel",
-          "organization": "보건복지부·한국건강증진개발원",
+          "title": "국립암센터 · 금연상담전화(1544-9030)",
+          "url": "https://www.ncc.re.kr/main.ncc?uri=manage03",
+          "organization": "국립암센터",
           "checkedAt": "2026-11-17",
-          "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
+          "scope": "금연상담전화 번호, 단계별 금연상담과 무료 프로그램 안내.",
           "evidenceType": "primary-official-medical-source"
         },
         "khepi-smoking-clinic": {
-          "title": "금연길라잡이 · 보건소 금연클리닉",
-          "url": "https://www.nosmokeguide.go.kr/helpness/clinic",
-          "organization": "보건복지부·한국건강증진개발원",
+          "title": "한국건강증진개발원 금연두드림 · 보건소 금연클리닉",
+          "url": "https://nosmk.khepi.or.kr/nsk/ntcc/subIndex/66.do",
+          "organization": "한국건강증진개발원 국가금연지원센터",
           "checkedAt": "2026-11-17",
-          "scope": "전국 보건소 금연클리닉: 무료, 6개월 금연상담과 니코틴 보조제(12주) 제공",
+          "scope": "보건소 금연클리닉 이용 방법과 금연상담·보조제 지원 안내.",
           "evidenceType": "primary-official-medical-source"
+        },
+        "eau-nmibc-diagnosis": {
+          "title": "EAU Guidelines · Non-muscle-invasive Bladder Cancer: Diagnosis",
+          "url": "https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer/chapter/diagnosis",
+          "organization": "European Association of Urology",
+          "checkedAt": "2026-12-07",
+          "scope": "소변 세포검사, 방광 상피내암, 조직 검체 및 재절제",
+          "evidenceType": "professional-society-guideline"
+        },
+        "eau-nmibc-2021": {
+          "title": "Eur Urol (2022) · EAU Guidelines on Non-muscle-invasive Bladder Cancer (Ta, T1, CIS)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34511303/",
+          "checkedAt": "2026-12-01",
+          "scope": "불완전 절제·근육층 없음·T1이면 2~6주 안 재TURB, 위험군별 보조치료(중간위험 BCG 1년, 고위험 1~3년), BCG 무반응 시 방광절제 고려"
+        },
+        "eaun-intravesical": {
+          "title": "EAUN · Intravesical instillation guideline — treatment by risk group & contraindications",
+          "url": "https://nurses.uroweb.org/guidelines/intravesical-instillation/chapter/primary-treatment-by-disease-type",
+          "checkedAt": "2026-12-01",
+          "scope": "고위험 BCG 유도+3·6·12·18·24·30·36개월 유지, 육안적 혈뇨 시 BCG·MMC 금기"
+        },
+        "galsky-cisplatin-unfit": {
+          "title": "J Clin Oncol (2011) · Treatment of metastatic urothelial cancer 'unfit' for cisplatin (Galsky criteria)",
+          "url": "https://synapse.mskcc.org/synapse/works/9433",
+          "checkedAt": "2026-12-01",
+          "scope": "CrCl <60, ECOG 2, 2등급 이상 청력저하·신경병증, NYHA III 심부전이면 시스플라틴 부적합"
+        },
+        "auc-platinum-review-2024": {
+          "title": "Review (2024) · Platinum-based chemotherapy in the evolving treatment landscape for advanced urothelial carcinoma",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11630754",
+          "checkedAt": "2026-12-01",
+          "scope": "엔포투맙 베도틴+펨브롤리주맙이 1차 선호 치료, Galsky 기준"
         }
       },
       "additionalDraftItems": 80,
@@ -3378,7 +3410,7 @@
       ],
       "pdfVersion": "MINI PDF 미제공",
       "webRevision": "20261103-faq100-ai-draft-v1",
-      "checkedAt": "2026-11-02",
+      "checkedAt": "2026-12-24",
       "miniAvailable": false,
       "videoAvailable": false,
       "guideHref": "/library/first30/books/17",
@@ -3467,7 +3499,7 @@
           "sourceUpdated": "2020-01-15"
         },
         "faq20261103-01": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 고환암 병기별 치료",
           "url": "https://www.cancer.gov/types/testicular/treatment/by-stage",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3475,7 +3507,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-02": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 암 진단 후 감정 다루기",
           "url": "https://www.cancer.gov/about-cancer/coping/feelings",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3483,7 +3515,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-03": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 임상시험 안내",
           "url": "https://www.cancer.gov/about-cancer/treatment/clinical-trials",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3491,12 +3523,60 @@
           "evidenceType": "official-source-ai-draft"
         },
         "khepi-quitline": {
-          "title": "금연길라잡이 · 금연상담전화(1544-9030)",
-          "url": "https://www.nosmokeguide.go.kr/helpness/counsel",
-          "organization": "보건복지부·한국건강증진개발원",
+          "title": "국립암센터 · 금연상담전화(1544-9030)",
+          "url": "https://www.ncc.re.kr/main.ncc?uri=manage03",
+          "organization": "국립암센터",
           "checkedAt": "2026-11-17",
-          "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
+          "scope": "금연상담전화 번호, 단계별 금연상담과 무료 프로그램 안내.",
           "evidenceType": "primary-official-medical-source"
+        },
+        "testis-nci-pdq-hp": {
+          "title": "NCI · 고환암 치료 PDQ",
+          "url": "https://www.cancer.gov/types/testicular/hp/testicular-treatment-pdq",
+          "checkedAt": "2026-12-07",
+          "scope": "고환암 조직형·병기·종양표지자"
+        },
+        "testis-eau-diagnosis": {
+          "title": "EAU · 고환암 진단 평가",
+          "url": "https://uroweb.org/guidelines/testicular-cancer/chapter/diagnostic-evaluation",
+          "checkedAt": "2026-12-07",
+          "scope": "수술 전후 표지자와 반감기, 병리"
+        },
+        "seom-testicular-2023": {
+          "title": "Clin Transl Oncol (2024) · SEOM clinical guideline on testicular germ cell tumours",
+          "url": "https://link.springer.com/article/10.1007/s12094-024-03532-2",
+          "checkedAt": "2026-12-01",
+          "scope": "반감기 AFP 5~7일·β-hCG 1~3일, 폐결절 >5개·나쁨 예후군·β-hCG >5000이면 뇌 영상, 주기마다 표지자 감소 불충분은 예후 불량"
+        },
+        "testis-medlineplus-ldh": {
+          "title": "MedlinePlus · LDH 검사",
+          "url": "https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-test/",
+          "checkedAt": "2026-12-07",
+          "scope": "LDH 검사와 비특이적 상승"
+        },
+        "eau-testicular-2021-changes": {
+          "title": "EAU Guidelines on Testicular Cancer — summary of changes 2021",
+          "url": "https://uroweb.org/guidelines/testicular-cancer/summary-of-changes/2021",
+          "checkedAt": "2026-12-01",
+          "scope": "표지자(AFP·β-hCG·LDH)는 수술 전후·추적 내내 측정, 좋음 예후 비정상피종은 BEP×3이 표준, 중간 예후는 BEP×4"
+        },
+        "ahs-testicular-2023": {
+          "title": "Alberta Health Services · Testicular cancer guideline (2023)",
+          "url": "https://tmpuat-www.albertahealthservices.ca/assets/info/hp/cancer/if-hp-cancer-guide-gu001-testicular.pdf",
+          "checkedAt": "2026-12-01",
+          "scope": "β-hCG >5000·나쁨 예후군이면 뇌 MRI, PET는 정상피종 항암 후 잔존 종괴 평가에만, 블레오마이신 금기 시 EP×4"
+        },
+        "gct-pet-misuse-2019": {
+          "title": "Review (2019) · Common pitfalls in germ cell tumour management (PET use)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6607431",
+          "checkedAt": "2026-12-01",
+          "scope": "PET는 정상피종 항암 후 3cm 초과 잔존 종괴 평가에 한정, 비정상피종 PET 음성 종괴도 기형종 가능"
+        },
+        "testis-followup-2022": {
+          "title": "Eur Urol Focus (2022) · Follow-up of testicular cancer: serum markers and imaging",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9465095",
+          "checkedAt": "2026-12-01",
+          "scope": "재발의 75~95%는 첫 2~3년, 95% 이상은 5년 안, 표지자만으로 잡히는 재발은 일부"
         }
       },
       "additionalDraftItems": 80,
@@ -3537,7 +3617,7 @@
       ],
       "pdfVersion": "MINI PDF 미제공",
       "webRevision": "20261103-faq100-ai-draft-v1",
-      "checkedAt": "2026-11-02",
+      "checkedAt": "2026-12-24",
       "miniAvailable": false,
       "videoAvailable": false,
       "guideHref": "/library/first30/books/18",
@@ -3617,7 +3697,7 @@
           "sourceUpdated": "2025-05-14"
         },
         "faq20261103-01": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 입술·구강암 치료(PDQ, 의료인용)",
           "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/lip-mouth-treatment-pdq",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3625,7 +3705,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-02": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 암 치료의 구강 합병증(PDQ)",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-pdq",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3633,7 +3713,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-03": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 임상시험 안내",
           "url": "https://www.cancer.gov/about-cancer/treatment/clinical-trials",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3641,7 +3721,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-04": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 암 진단 후 감정 다루기",
           "url": "https://www.cancer.gov/about-cancer/coping/feelings",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3649,7 +3729,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "faq20261103-05": {
-          "title": "NCI · NCI 공식자료",
+          "title": "NCI · 보완·대체요법 안내",
           "url": "https://www.cancer.gov/about-cancer/treatment/cam",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -3657,12 +3737,77 @@
           "evidenceType": "official-source-ai-draft"
         },
         "khepi-quitline": {
-          "title": "금연길라잡이 · 금연상담전화(1544-9030)",
-          "url": "https://www.nosmokeguide.go.kr/helpness/counsel",
-          "organization": "보건복지부·한국건강증진개발원",
+          "title": "국립암센터 · 금연상담전화(1544-9030)",
+          "url": "https://www.ncc.re.kr/main.ncc?uri=manage03",
+          "organization": "국립암센터",
           "checkedAt": "2026-11-17",
-          "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
+          "scope": "금연상담전화 번호, 단계별 금연상담과 무료 프로그램 안내.",
           "evidenceType": "primary-official-medical-source"
+        },
+        "oral-asco-neck": {
+          "title": "ASCO · 구강암과 구인두암의 목 림프절 평가",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7098829/",
+          "organization": "미국임상종양학회",
+          "checkedAt": "2026-12-07",
+          "evidenceType": "official-source"
+        },
+        "oral-nci-pdq-hp-2026": {
+          "title": "NCI · 입술·구강암 병기와 진료",
+          "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/lip-mouth-treatment-pdq",
+          "organization": "미국 국립암연구소",
+          "checkedAt": "2026-12-07",
+          "evidenceType": "official-source"
+        },
+        "oral-cap-specimen-v43": {
+          "title": "CAP · 구강암 병리 보고서 표준",
+          "url": "https://documents.cap.org/protocols/HN.Oral_4.3.0.0.REL_CAPCP.pdf",
+          "organization": "미국병리학회",
+          "checkedAt": "2026-12-07",
+          "evidenceType": "official-source"
+        },
+        "ajcc8-oral-table": {
+          "title": "Table · Oral cavity SCC T classification per AJCC 8th edition (DOI)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7352543/table/cancers-12-01543-t001",
+          "checkedAt": "2026-12-01",
+          "scope": "T1 ≤2cm·DOI ≤5mm, T2 DOI 5~10mm 등 침윤 깊이 반영"
+        },
+        "oral-close-margin-2017": {
+          "title": "JAMA Otolaryngol (2017) · Definition of 'close margin' in oral cancer surgery",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5824301",
+          "checkedAt": "2026-12-01",
+          "scope": "흔히 5mm 미만을 가까운 절제연으로 쓰지만 근거는 제한적, 1mm 미만이 재발 위험 구분에 적절"
+        },
+        "hn-postop-crt-review": {
+          "title": "Review (2018) · Postoperative combined modality treatment in high-risk resected HNSCC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6288294",
+          "checkedAt": "2026-12-01",
+          "scope": "절제연 양성·피막외침범은 고위험, 수술 후 6주를 넘겨 보조치료를 시작하면 불리"
+        },
+        "hn-adjuvant-crt-standard": {
+          "title": "Cancers (2021) · Adjuvant pembrolizumab + cisplatin-RT in high-risk HNSCC (background)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8230356",
+          "checkedAt": "2026-12-01",
+          "scope": "절제연 양성·피막외침범의 보조 표준은 시스플라틴 동시 방사선"
+        },
+        "oral-doi-end-2019": {
+          "title": "Review (2019) · Depth of invasion in oral cavity SCC and elective neck dissection",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/6685906",
+          "checkedAt": "2026-12-01",
+          "scope": "AJCC8 DOI 5mm 상향, 예방적 경부절제 기준은 대개 4mm 안팎(연구마다 3~10mm)"
+        },
+        "keynote048-realworld": {
+          "title": "Acta Oncol · Pembrolizumab first-line for recurrent/metastatic head and neck cancer (KEYNOTE-048 비교)",
+          "url": "https://medicaljournalssweden.se/actaoncologica/article/download/42128/48940/139388",
+          "checkedAt": "2026-12-01",
+          "scope": "KEYNOTE-048: PD-L1 CPS ≥20·≥1에서 펨브롤리주맙 단독 생존 이득"
+        },
+        "fda-pdl1-22c3-tps-cps-2026": {
+          "title": "FDA · PD-L1 IHC 22C3 TPS·CPS 판독 자료",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150013S032D.pdf",
+          "organization": "U.S. Food and Drug Administration",
+          "scope": "TPS/CPS 산정에 포함되는 세포와 검사별 구분",
+          "evidenceType": "primary-official-medical-source",
+          "checkedAt": "2026-12-07"
         }
       },
       "additionalDraftItems": 80,
@@ -4948,7 +5093,7 @@
       ],
       "pdfVersion": "MINI PDF 미제공",
       "webRevision": "20261103-faq100-ai-draft-v1",
-      "checkedAt": "2026-11-02",
+      "checkedAt": "2026-12-24",
       "miniAvailable": false,
       "videoAvailable": false,
       "guideHref": "/library/first30/books/27",
@@ -5022,7 +5167,7 @@
           "sourceUpdated": "2025-02-15"
         },
         "faq20261103-01": {
-          "title": "NCI · NCI · CML 치료(PDQ)",
+          "title": "NCI · 만성골수성백혈병 치료(PDQ, 의료인용)",
           "url": "https://www.cancer.gov/types/leukemia/hp/cml-treatment-pdq",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -5038,12 +5183,54 @@
           "evidenceType": "primary-official-medical-source"
         },
         "khepi-quitline": {
-          "title": "금연길라잡이 · 금연상담전화(1544-9030)",
-          "url": "https://www.nosmokeguide.go.kr/helpness/counsel",
-          "organization": "보건복지부·한국건강증진개발원",
+          "title": "국립암센터 · 금연상담전화(1544-9030)",
+          "url": "https://www.ncc.re.kr/main.ncc?uri=manage03",
+          "organization": "국립암센터",
           "checkedAt": "2026-11-17",
-          "scope": "금연상담전화 1544-9030 무료 맞춤 금연상담(전화·카카오톡 채팅)",
+          "scope": "금연상담전화 번호, 단계별 금연상담과 무료 프로그램 안내.",
           "evidenceType": "primary-official-medical-source"
+        },
+        "cml-milestones-eln2020-table": {
+          "title": "Table · CML response milestones (ELN 2020, NCCN 2023, ESMO 2017)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10133857/table/T1",
+          "checkedAt": "2026-12-01",
+          "scope": "3개월 ≤10%, 6개월 ≤1%, 12개월 ≤0.1%(MMR)"
+        },
+        "fda-sprycel-2018": {
+          "title": "FDA · SPRYCEL (dasatinib) Prescribing Information",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/021986s021lbl.pdf",
+          "checkedAt": "2026-12-01",
+          "scope": "제산제 동시 복용 피함, H2차단제·PPI 병용 피함, 흉막삼출 등 체액 저류"
+        },
+        "fda-tasigna-2017": {
+          "title": "FDA · TASIGNA (nilotinib) Prescribing Information",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/022068s026lbl.pdf",
+          "checkedAt": "2026-12-01",
+          "scope": "복용 2시간 전·1시간 후 공복, QT 연장 약·강한 CYP3A4 억제제 피함"
+        },
+        "medlineplus-dasatinib-missed": {
+          "title": "MedlinePlus · Dasatinib (복용법·빠뜨렸을 때)",
+          "url": "https://medlineplus.gov/druginfo/meds/a607063.html",
+          "checkedAt": "2026-12-01",
+          "scope": "제산제는 2시간 전후, 빠뜨린 회차는 건너뛰고 두 배 복용 금지"
+        },
+        "eln2025-cml-tfr-table": {
+          "title": "ELN 2025 criteria for TKI discontinuation in chronic-phase CML (표)",
+          "url": "https://karger.com/view-large/17954982",
+          "checkedAt": "2026-12-01",
+          "scope": "TKI 5년 초과, MR4 3년 초과 또는 MR4.5 2년 초과, 중단 후 6~8주→2개월→3~6개월 간격 PCR, MMR 소실 시 재시작"
+        },
+        "tfr-review-2021": {
+          "title": "Cancers (2021) · Treatment-Free Remission in CML: Can We Identify Prognostic Factors?",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8392063",
+          "checkedAt": "2026-12-01",
+          "scope": "TFR 성공 40~60%, 재발은 대개 첫 6개월 안"
+        },
+        "tfr-monitoring-2020": {
+          "title": "J Clin Med (2020) · Molecular monitoring after TKI discontinuation in CML",
+          "url": "https://www.mdpi.com/2077-0383/9/11/3692",
+          "checkedAt": "2026-12-01",
+          "scope": "분자 재발의 최대 80%가 중단 후 6~12개월 안에 발생"
         }
       },
       "additionalDraftItems": 80,
@@ -5291,7 +5478,7 @@
           "evidenceType": "official-clinical-safety-resource"
         },
         "faq20261103-01": {
-          "title": "NCI · 미국 국립암연구소(NCI)",
+          "title": "NCI · 임상시험 안내",
           "url": "https://www.cancer.gov/about-cancer/treatment/clinical-trials",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -5381,7 +5568,7 @@
       ],
       "pdfVersion": "MINI PDF 미제공",
       "webRevision": "20261103-faq100-ai-draft-v1",
-      "checkedAt": "2026-11-02",
+      "checkedAt": "2026-12-24",
       "miniAvailable": false,
       "videoAvailable": false,
       "guideHref": "/library/first30/books/30",
@@ -5452,7 +5639,7 @@
           "checkedAt": "2026-11-02"
         },
         "faq20261103-01": {
-          "title": "NCI · 미국 국립암연구소(NCI)",
+          "title": "NCI · 암 치료 부작용 안내",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects",
           "organization": "National Cancer Institute",
           "checkedAt": "재확인 대기",
@@ -5465,6 +5652,56 @@
           "organization": "국민건강보험공단",
           "checkedAt": "2026-11-17",
           "scope": "암 산정특례: 급여 진료 본인부담률 5%, 적용기간 5년, 비급여 미적용, 확진일부터 30일 이내 신청 시 확진일부터 적용, 기간 종료 시 계속 치료 중이면 재등록",
+          "evidenceType": "primary-official-medical-source"
+        },
+        "cup-seom-gecod-2025": {
+          "title": "SEOM·GECOD · 원발불명암 진료지침",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099792/",
+          "checkedAt": "2026-12-07",
+          "scope": "면역염색·원발 조직 추정과 종양 NGS의 목적"
+        },
+        "cup-nci-pdq-canonical": {
+          "title": "NCI · 원발불명암 진료 PDQ",
+          "url": "https://www.cancer.gov/types/unknown-primary/hp/unknown-primary-treatment-pdq",
+          "checkedAt": "2026-12-07",
+          "scope": "조직 진단, 병리·분자검사 및 종양 표적의 차이"
+        },
+        "cup-nci-biomarker-purpose": {
+          "title": "NCI · 암 치료와 바이오마커 검사",
+          "url": "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment",
+          "checkedAt": "2026-12-07",
+          "scope": "바이오마커 검사·순환 종양 DNA·의미 불확실 변이 해석"
+        },
+        "bmj-acup-subtypes": {
+          "title": "BMJ Best Practice · Adenocarcinoma of unknown primary site — favorable subtypes",
+          "url": "https://bestpractice.bmj.com/topics/en-gb/791",
+          "checkedAt": "2026-12-01",
+          "scope": "대장형 면역염색 선암, 40세 미만 남성의 종격동·후복막 저분화암(생식세포 기원), 신경내분비 아형"
+        },
+        "esmo-open-cup-subsets": {
+          "title": "ESMO Open (2016) · CUP favourable vs unfavourable subsets — learning objectives",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5070299/table/ESMOOPEN2016000097TB56",
+          "checkedAt": "2026-12-01",
+          "scope": "유리 아형(약 20%)은 해당 원발암처럼 치료: 겨드랑이 림프절 선암→유방암, 복막 장액성 선암→난소암, 목 림프절 편평세포암→두경부암, 내시경은 증상·징후가 있을 때만"
+        },
+        "esmo-cup-2023": {
+          "title": "Ann Oncol (2023) · Cancer of unknown primary: ESMO Clinical Practice Guideline",
+          "url": "https://esmo.org/guidelines/guidelines-by-topic/esmo-clinical-practice-guidelines-cancers-of-unknown-primary-site/clinical-practice-guideline-cancers-of-unknown-primary-site",
+          "checkedAt": "2026-12-01",
+          "scope": "원발불명암 진단·위험 평가·분류·치료·추적 권고"
+        },
+        "cup-subsets-chapter": {
+          "title": "Textbook chapter · Cancer of unknown primary site — favourable subsets",
+          "url": "https://dbpia.nl.go.kr/book/31808/chapter/266428073",
+          "checkedAt": "2026-12-01",
+          "scope": "정중선 저분화암(생식세포 증후군), 경화성 뼈전이+PSA 상승 남성 선암 등 유리 아형"
+        },
+        "cup-esmo-ntrk-methods": {
+          "title": "ESMO · NTRK 유전자 융합 검사 방법",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31268127/",
+          "organization": "European Society for Medical Oncology",
+          "scope": "pan-TRK 단백질 염색과 분자 검사 방법의 차이",
+          "checkedAt": "2026-12-07",
           "evidenceType": "primary-official-medical-source"
         }
       },

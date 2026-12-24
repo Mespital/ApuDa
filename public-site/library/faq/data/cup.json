@@ -57,8 +57,7 @@
         "sourceRefs": [
           "cup-seom-gecod-2025",
           "cup-nci-pdq-canonical",
-          "nci-cup",
-          "nci-cup-hp"
+          "nci-cup"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
@@ -1821,7 +1820,7 @@
       "checkedAt": "2026-11-02"
     },
     "faq20261103-01": {
-      "title": "NCI · 미국 국립암연구소(NCI)",
+      "title": "NCI · 암 치료 부작용 안내",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects",
       "organization": "National Cancer Institute",
       "checkedAt": "재확인 대기",

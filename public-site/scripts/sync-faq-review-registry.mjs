@@ -29,7 +29,7 @@ for (const slug of changed) {
 
 // 2026-12-24 AI 사전감수 즉시 수정 반영: 문항별 인용 출처를 등록부에 등재하고, FAQ 데이터에서
 // 바뀐 출처 주소는 갱신하며, FAQ 데이터에서 삭제된 출처는 등록부에서도 뺀다. 승인 상태는 바꾸지 않는다.
-const amended = ['kidney', 'liver', 'lung', 'lymphoma', 'esophageal', 'hodgkin', 'pcnsl'];
+const amended = ['kidney', 'liver', 'lung', 'lymphoma', 'esophageal', 'hodgkin', 'pcnsl', 'bladder', 'cml', 'cup', 'oral', 'testicular'];
 const amendedAt = '2026-12-24';
 const removedFromFaq = { hodgkin: ['hodgkin-criteria-bmj'] };
 for (const slug of amended) {

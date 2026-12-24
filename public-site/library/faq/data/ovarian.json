@@ -289,8 +289,7 @@
         "clinicalApproval": "pending",
         "aiCheck": "ai-evidence-precheck",
         "sourceRefs": [
-          "ov-nci-pdq",
-          "nci-ovarian-hp"
+          "ov-nci-pdq"
         ],
         "scope": "AI 사전점검: 환자 교육용 설명. 개별 진료 및 실제 전문의 승인과 별개."
       }
