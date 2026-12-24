@@ -1746,7 +1746,7 @@
   ],
   "sources": {
     "nci-cam": {
-      "title": "NCI · Complementary and Alternative Medicine",
+      "title": "NCI · 보완대체요법",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam",
       "organization": "National Cancer Institute",
       "scope": "특정 식품·보조제가 암을 치료·재발 예방한다는 근거 부재와 표준치료 대체 금지",
@@ -1754,7 +1754,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -1762,7 +1762,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-mouth": {
-      "title": "NCI · Oral Complications of Cancer Therapies (PDQ®)–Patient Version",
+      "title": "NCI · 암 치료의 구강 합병증 PDQ(환자용)",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-pdq",
       "organization": "National Cancer Institute",
       "scope": "두경부 치료 전 치과 점검·구강건조·삼킴 곤란·영양·흡인 위험·재활",
@@ -1770,7 +1770,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-nasopharyngeal": {
-      "title": "NCI · Nasopharyngeal Cancer Treatment (PDQ®)–Patient Version",
+      "title": "NCI · 비인두암 치료 PDQ(환자용)",
       "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/nasopharyngeal-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "비인두암 범위·EBV와 HPV의 차이·조직검사·병기·방사선 및 전신치료",
@@ -1778,7 +1778,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-npc-hp": {
-      "title": "NCI · Nasopharyngeal Carcinoma Treatment (PDQ®)–Health Professional Version",
+      "title": "NCI · 비인두암 치료 PDQ(전문가용)",
       "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/nasopharyngeal-treatment-pdq?redirect=true",
       "organization": "National Cancer Institute",
       "scope": "비인두암의 EBV 관련성·치료 후 청력·삼킴·갑상선 기능 등 추적 항목",
@@ -1786,7 +1786,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-supplements": {
-      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
+      "title": "NCI · 암 치료와 음식·건강보조식품의 상호작용 PDQ(환자용)",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "National Cancer Institute",
       "scope": "건강보조제·한약 성분·식품 농축물과 항암제 상호작용 가능성, 약 목록 공유",
@@ -1794,7 +1794,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-breathlessness": {
-      "title": "NHS · Shortness of breath",
+      "title": "NHS · 숨참",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",

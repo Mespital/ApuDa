@@ -1745,7 +1745,7 @@
   ],
   "sources": {
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1753,7 +1753,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-men": {
-      "title": "NCI · Male Fertility and Cancer Treatment",
+      "title": "NCI · 암 치료와 남성 생식력",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1761,7 +1761,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-cam": {
-      "title": "NCI · Complementary and Alternative Medicine",
+      "title": "NCI · 보완대체요법",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1769,7 +1769,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-sexual-men": {
-      "title": "NCI · Sexual Health Issues in Men with Cancer",
+      "title": "NCI · 남성 암 환자의 성 건강",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sexuality-men",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1777,7 +1777,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-testicular-hp": {
-      "title": "NCI · Testicular Cancer Treatment (PDQ), Health Professional Version",
+      "title": "NCI · 고환암 치료 PDQ(전문가용)",
       "url": "https://www.cancer.gov/types/testicular/hp/testicular-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1785,7 +1785,7 @@
       "evidenceType": "official-professional-evidence-summary"
     },
     "nci-testicular-treatment": {
-      "title": "NCI · Testicular Cancer Treatment",
+      "title": "NCI · 고환암 치료",
       "url": "https://www.cancer.gov/types/testicular/treatment",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1793,7 +1793,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-testicular-tests": {
-      "title": "NHS · Tests and next steps for testicular cancer",
+      "title": "NHS · 고환암 검사와 다음 단계",
       "url": "https://www.nhs.uk/conditions/testicular-cancer/tests-and-next-steps/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1801,7 +1801,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-testicular-treatment": {
-      "title": "NHS · Treatment for testicular cancer",
+      "title": "NHS · 고환암 치료",
       "url": "https://www.nhs.uk/conditions/testicular-cancer/treatment/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1809,7 +1809,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-breathless": {
-      "title": "NHS · Shortness of breath",
+      "title": "NHS · 숨참",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1818,7 +1818,7 @@
       "sourceUpdated": "2024-01-30"
     },
     "nci-nerve": {
-      "title": "NCI · Nerve Problems (Peripheral Neuropathy) and Cancer Treatment",
+      "title": "NCI · 암 치료 중 신경 문제(말초신경병증)",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",

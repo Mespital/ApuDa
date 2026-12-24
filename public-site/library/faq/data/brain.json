@@ -1764,7 +1764,7 @@
       "checkedAt": "2026-11-08"
     },
     "cuh-steroids": {
-      "title": "Cambridge University Hospitals(NHS) · Living with a brain tumour: Taking steroids",
+      "title": "Cambridge University Hospitals(NHS) · 뇌종양과 생활: 스테로이드 복용",
       "url": "https://www.cuh.nhs.uk/patient-information/living-with-a-brain-tumour-taking-steroids/",
       "organization": "Cambridge University Hospitals NHS Foundation Trust",
       "scope": "종양 주변 부종 완화와 항종양 치료의 구별·스테로이드 임의 중단 위험. 이 기관의 구체 감량표는 일반화하지 않음",
@@ -1788,7 +1788,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-brain": {
-      "title": "NCI · Adult Central Nervous System Tumors Treatment (PDQ®)–Patient Version",
+      "title": "NCI · 성인 중추신경계 종양 치료 PDQ(환자용)",
       "url": "https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "성인 원발성 중추신경계 종양과 전이성 종양의 구별·영상·조직검사·치료·지지요법",
@@ -1796,7 +1796,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -1804,7 +1804,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-palliative": {
-      "title": "NCI · Palliative Care in Cancer",
+      "title": "NCI · 암 완화의료",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "organization": "National Cancer Institute",
       "scope": "진단 단계부터 항암치료와 함께 제공할 수 있는 증상·심리·가족 지지",
@@ -1812,7 +1812,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-brain-urgent": {
-      "title": "NHS · Symptoms of a malignant brain tumour (brain cancer)",
+      "title": "NHS · 악성 뇌종양 증상",
       "url": "https://www.nhs.uk/conditions/malignant-brain-tumour/symptoms/",
       "organization": "NHS",
       "scope": "첫 발작·장시간 발작·갑작스럽고 극심한 두통·의식 저하 등 즉시 평가; 영국 응급번호를 한국에 옮기지 않음",
@@ -1820,7 +1820,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-breathlessness": {
-      "title": "NHS · Shortness of breath",
+      "title": "NHS · 숨참",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",

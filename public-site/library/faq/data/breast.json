@@ -1642,19 +1642,19 @@
       "scope": "확진 후 30일 이내 신청과 30일 경과 후 적용 시작일, 적용 범위·재등록 조건"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "checkedAt": "2026-10-19",
       "scope": "암 치료 중 발열·오한 등 감염 신호와 의료진 연락; 약 복용 전 상담"
     },
     "nhs-pancreas": {
-      "title": "NHS · Symptoms of pancreatic cancer",
+      "title": "NHS · 췌장암 증상",
       "url": "https://www.nhs.uk/conditions/pancreatic-cancer/symptoms/",
       "checkedAt": "2026-10-19",
       "scope": "새 황달은 일반적인 지속 증상 대기 기간과 구별해 신속히 진료; 영국 연락 경로는 한국에 그대로 적용하지 않음"
     },
     "nhs-biliary": {
-      "title": "NHS · Symptoms of bile duct cancer",
+      "title": "NHS · 담관암 증상",
       "url": "https://www.nhs.uk/conditions/bile-duct-cancer/symptoms/",
       "checkedAt": "2026-10-19",
       "scope": "새로 생긴 황달의 신속한 진료 확인; 재발 여부를 증상만으로 판단하지 않음"
@@ -1686,7 +1686,7 @@
       "scope": "40~69세 2년 간격 유방촬영 권고(B), 초음파·임상유방진찰 근거 불충분(I); 무증상 평균위험 여성 대상, 2015년 자료"
     },
     "breast-acs-symptoms": {
-      "title": "ACS · Signs and Symptoms of Breast Cancer",
+      "title": "ACS · 유방암 징후와 증상",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/types/breast-cancer/screening-tests-and-early-detection/breast-cancer-signs-and-symptoms.html",
       "checkedAt": "2026-11-06",
@@ -1700,14 +1700,14 @@
       "scope": "석회화(대·미세) 해석과 조직검사 기준, 치밀유방의 위험·판독 한계, BI-RADS; 추가검사 권고는 전문가 간 이견"
     },
     "breast-acs-followup": {
-      "title": "ACS · Follow-up Care After Breast Cancer Treatment",
+      "title": "ACS · 유방암 치료 후 추적 관리",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/types/breast-cancer/living-as-a-breast-cancer-survivor.html",
       "checkedAt": "2026-11-06",
       "scope": "추적 진찰 간격·연 1회 유방촬영, 무증상 시 정기 영상·혈액검사 비권고, 타목시펜 부인과 진찰, AI 골밀도, 폐경호르몬요법 주의, 성·가임력, 2차암 검진; 미국 기준"
     },
     "breast-acs-reconstruction-alt": {
-      "title": "ACS · Breast Reconstruction Alternatives",
+      "title": "ACS · 유방 재건 대신 고를 수 있는 방법",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/types/breast-cancer/reconstruction-surgery/breast-reconstruction-alternatives.html",
       "checkedAt": "2026-11-06",
@@ -1721,42 +1721,42 @@
       "scope": "감시림프절생검, 방사선 생략·단축 일정, 21유전자검사, 보조 CDK4/6·올라파립, KEYNOTE-522, KATHERINE, 전이성 CDK4/6·ADC(T-DXd ILD)·PIK3CA/ESR1, 추적검사 범위의 국제 근거; 국내 허가·급여 증명 아님"
     },
     "breast-nci-hormone": {
-      "title": "NCI · Hormone Therapy for Breast Cancer Fact Sheet",
+      "title": "NCI · 유방암 호르몬치료(설명 자료)",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/types/breast/breast-hormone-therapy-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "5년 이상 내분비요법의 재발 감소, 난소기능억제, 흔한 부작용과 상의 후 조정; 10년 연장 근거는 PDQ 참조"
     },
     "breast-nci-brca": {
-      "title": "NCI · BRCA Gene Changes: Cancer Risk and Genetic Testing",
+      "title": "NCI · BRCA 유전자 변화: 암 위험과 유전자검사",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "유전자검사 고려 대상(젊은 나이·남성 유방암·난소/췌장/전립선암 가족력), BRCA2와 남성 유방암, VUS 의미, PARP 억제제; 국내 검사 급여 기준 아님"
     },
     "breast-nci-lymphedema": {
-      "title": "NCI · Lymphedema and Cancer",
+      "title": "NCI · 암과 림프부종",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/lymphedema",
       "checkedAt": "2026-11-06",
       "scope": "림프절 절제·방사선 후 림프부종, 수개월~수년 뒤 발생, 초기 신호, 봉와직염 경고, 운동·압박"
     },
     "breast-nci-fertility": {
-      "title": "NCI · Female Fertility and Cancer",
+      "title": "NCI · 여성 암 환자의 생식력",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "checkedAt": "2026-11-06",
       "scope": "치료 전 가임력 상담, 난자·배아·난소조직 동결, GnRH 난소억제, 항암제의 난소 영향; 국내 비용·급여 아님"
     },
     "breast-nci-palliative": {
-      "title": "NCI · Palliative Care in Cancer",
+      "title": "NCI · 암 완화의료",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "완화의료는 진단 시점부터 치료와 병행 가능, 호스피스와 구분, 조기 통합의 삶의 질 이득"
     },
     "breast-acs-survivor-diet": {
-      "title": "ACS · Guideline for Diet and Physical Activity for Cancer Survivors",
+      "title": "ACS · 암 생존자 식생활·신체활동 지침",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/supportive-care/nutrition-activity-with-cancer/acs-nutrition-and-physical-activity-guideline-for-survivors.html",
       "checkedAt": "2026-11-06",
@@ -1770,63 +1770,63 @@
       "scope": "19세 이상 등록기관 방문 작성, 언제든 변경·철회, 연명의료계획서 작성 시 효력 관계"
     },
     "common-acs-cardio-oncology": {
-      "title": "ACS · What Is Cardio-Oncology?",
+      "title": "ACS · 종양심장학이란?",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/latest-news/what-is-cardio-oncology.html",
       "checkedAt": "2026-11-06",
       "scope": "안트라사이클린·HER2 표적·면역관문억제제·흉부 방사선의 심장 영향, 치료 전 심초음파·트로포닌·심전도, 치료 중·후 모니터링, 흉통·두근거림·부종·숨참 보고; 5-FU·VEGF 고혈압은 다루지 않음"
     },
     "common-acs-clinical-trial": {
-      "title": "ACS · Being Part of a Clinical Trial",
+      "title": "ACS · 임상시험 참여하기",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/clinical-trials/being-part-of-a-clinical-trial.html",
       "checkedAt": "2026-11-06",
       "scope": "동의서에서 확인할 목적·비용·방문·검사, 자발적 참여와 언제든 중단 가능, 이상 증상 보고; 국내 임상시험 검색 경로는 아님"
     },
     "common-acs-geriatric": {
-      "title": "ACS · How Geriatric Assessments Can Benefit Older Adults with Cancer",
+      "title": "ACS · 노인 암 환자에게 노인 포괄평가가 도움 되는 이유",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/latest-news/how-geriatric-assessments-can-benefit-older-adults-with-cancer.html",
       "checkedAt": "2026-11-06",
       "scope": "노인포괄평가 영역(기능·낙상·인지·약물·영양·정서·사회지지·동반질환·가치), 나이만으로 결정하지 않음, 부작용·입원 감소와 연관"
     },
     "common-acs-opioids": {
-      "title": "ACS · Opioids for Cancer Pain",
+      "title": "ACS · 암 통증과 마약성 진통제",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
     },
     "common-acs-return-work": {
-      "title": "ACS · Returning to Work After Cancer Treatment",
+      "title": "ACS · 암 치료 후 직장 복귀",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/survivorship/returning-to-work-after-cancer-treatment.html",
       "checkedAt": "2026-11-06",
       "scope": "단축·부분 근무로 단계적 복귀, 유연근무 등 조정, 회사에 알릴 범위는 본인이 결정, 복귀 전 의료진 확인, 초기 피로·집중력 저하; 미국 법·제도 기준(국내 병가·휴직 제도 아님)"
     },
     "common-acs-second-opinion": {
-      "title": "ACS · Second Opinions for Cancer Treatment",
+      "title": "ACS · 암 치료 2차 의견",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/seeking-a-second-opinion.html",
       "checkedAt": "2026-11-06",
       "scope": "2차 의견이 필요한 상황(드문 암, 병기 불확실, 여러 선택지), 준비 서류(병리·수술기록·치료계획·약 목록), 기록 요청은 일찍·치료 시작 시점은 담당의와 상의; 슬라이드·영상 언급 없음"
     },
     "common-acs-vaccines": {
-      "title": "ACS · Vaccinations During Cancer Treatment",
+      "title": "ACS · 암 치료 중 예방접종",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/side-effects/infections/vaccination-during-cancer-treatment.html",
       "checkedAt": "2026-11-06",
       "scope": "매년 불활성화 독감 주사(코 분무형 제외), 폐렴구균 백신, 면역저하 시 생백신 비권장, 대상포진 백신은 생백신 아님, 가족·보호자 접종; 국내 접종 일정·급여는 아님"
     },
     "common-cdc-cam": {
-      "title": "CDC · Complementary and Alternative Medicine — Cancer Survivors",
+      "title": "CDC · 암 생존자의 보완대체요법",
       "organization": "U.S. Centers for Disease Control and Prevention",
       "url": "https://www.cdc.gov/cancer-survivors/patients/complementary-alternative-medicine.html",
       "checkedAt": "2026-11-06",
       "scope": "보완요법(병행)과 대체요법(대신) 구분, 표준치료 효과를 떨어뜨릴 수 있음, 시작 전 의사와 상의"
     },
     "common-cdc-clots": {
-      "title": "CDC · Blood Clots (Deep Vein Thrombosis) — Cancer Survivors",
+      "title": "CDC · 암 생존자의 혈전(심부정맥혈전증)",
       "organization": "U.S. Centers for Disease Control and Prevention",
       "url": "https://www.cdc.gov/cancer-survivors/patients/blood-clots.html",
       "checkedAt": "2026-11-06",
@@ -1854,7 +1854,7 @@
       "scope": "진단·치료·추적 시기의 불안과 재발 걱정, 전문가 상담 시점, 이완·인지행동치료·지지; 고통척도 4점·국내 위기번호는 없음(1차 lung/thyroid에서 확인된 URL)"
     },
     "common-nci-cachexia": {
-      "title": "NCI · Cancer Cachexia",
+      "title": "NCI · 암 악액질",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/cancer-cachexia",
       "checkedAt": "2026-11-06",
@@ -1868,14 +1868,14 @@
       "scope": "세인트존스워트·항산화제 보충제·자몽과 항암치료 상호작용, 치료 전 보완요법 제품을 의료진과 상의; 한약 개별 근거는 아님"
     },
     "common-nci-caregivers": {
-      "title": "NCI · Support for Caregivers of Cancer Patients",
+      "title": "NCI · 암 환자 보호자 지원",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/coping/caregiver-support",
       "checkedAt": "2026-11-06",
       "scope": "보호자 역할 변화, 도움 요청·역할 분담, 보호자 자신의 휴식·건강·상담; 환자와 대화하는 구체적 표현은 다루지 않음"
     },
     "common-nci-constipation": {
-      "title": "NCI · Constipation and Cancer Treatment",
+      "title": "NCI · 암 치료 중 변비",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/constipation",
       "checkedAt": "2026-11-06",
@@ -1889,7 +1889,7 @@
       "scope": "2주 넘게 지속되는 우울 증상, 평가·상담·운동·항우울제 치료, 자살 위험 신호와 위기 연락(미국 988 기준 — 국내 ☎109는 별도 확인)"
     },
     "common-nci-diarrhea": {
-      "title": "NCI · Diarrhea and Cancer Treatment",
+      "title": "NCI · 암 치료 중 설사",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/diarrhea",
       "checkedAt": "2026-11-06",
@@ -1903,63 +1903,63 @@
       "scope": "암·치료와 관련된 피로의 원인, 의료진에게 알릴 변화, 운동과 일상 관리 안내."
     },
     "common-nci-hair": {
-      "title": "NCI · Hair Loss (Alopecia) and Cancer Treatment",
+      "title": "NCI · 암 치료 중 탈모",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/hair-loss",
       "checkedAt": "2026-11-06",
       "scope": "항암·방사선 탈모, 재성장 시기(항암 후 2~3개월·방사선 후 3~6개월), 순한 샴푸·부드러운 관리, 자외선 차단; 두피냉각은 관련 링크만"
     },
     "common-nci-memory": {
-      "title": "NCI · Memory or Concentration Problems and Cancer Treatment",
+      "title": "NCI · 암 치료 중 기억력·집중력 문제",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/memory",
       "checkedAt": "2026-11-06",
       "scope": "항암·뇌 방사선·면역치료 관련 인지 변화, 메모·목록·플래너 활용, 컨디션 좋은 시간에 중요한 일, 운동; 빈혈 언급 없음"
     },
     "common-nci-mouth": {
-      "title": "NCI · Mouth and Throat Problems and Cancer Treatment",
+      "title": "NCI · 암 치료 중 입·목 문제",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat",
       "checkedAt": "2026-11-06",
       "scope": "구강점막염: 매우 부드러운 칫솔, 소금·베이킹소다 가글, 맵고 짜고 딱딱한 음식 피하기, 치료 전 치과 점검, 먹기 힘든 통증·38°C 발열 시 연락"
     },
     "common-nci-nausea": {
-      "title": "NCI · Nausea and Vomiting and Cancer Treatment",
+      "title": "NCI · 암 치료 중 구역·구토",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting",
       "checkedAt": "2026-11-06",
       "scope": "항암 전 예방 구토억제제 투여, 조절 안 되는 구토의 탈수 위험(어지럼·쇠약)과 연락할 증상 확인; 국내 약제 급여는 아님"
     },
     "common-nci-nerve": {
-      "title": "NCI · Nerve Problems (Peripheral Neuropathy) and Cancer Treatment",
+      "title": "NCI · 암 치료 중 신경 문제(말초신경병증)",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems",
       "checkedAt": "2026-11-06",
       "scope": "치료 관련 말초신경병증 증상, 조기 보고, 낙상·화상 예방 요령; 특정 약제명·용량 조절은 다루지 않음"
     },
     "common-nci-pain": {
-      "title": "NCI · Pain and Cancer",
+      "title": "NCI · 암과 통증",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/pain",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 암 통증의 마약성 진통제, 처방대로 사용 시 대부분 안전, 변비 부작용, 통증 점수 기록; 1차 매핑(colorectal/stomach-nci-pain)에서 확인된 URL"
     },
     "common-nci-skin": {
-      "title": "NCI · Skin and Nail Changes during Cancer Treatment",
+      "title": "NCI · 암 치료 중 피부·손발톱 변화",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/skin-nail-changes",
       "checkedAt": "2026-11-06",
       "scope": "방사선 부위 피부 관리, 표적치료 발진(약 임의 중단 금지), 보습·자외선 차단, 수족증후군 등 보고할 증상; EGFR 억제제 개별 관리법은 없음"
     },
     "common-nci-sleep": {
-      "title": "NCI · Sleep Problems in People with Cancer",
+      "title": "NCI · 암 환자의 수면 문제",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sleep-problems",
       "checkedAt": "2026-11-06",
       "scope": "치료·약물·스트레스 관련 수면 문제, 수면 환경·취침 전 화면 줄이기, 인지행동치료·이완요법; 카페인·낮잠 기준은 명시 안 됨"
     },
     "common-nci-trusted-info": {
-      "title": "NCI · How to Find Cancer Resources You Can Trust",
+      "title": "NCI · 믿을 수 있는 암 정보 찾는 법",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/managing-care/using-trusted-resources",
       "checkedAt": "2026-11-06",
@@ -1973,35 +1973,35 @@
       "scope": "월경 후 3~4일 자가검진 시기, 거울 앞 관찰, 손가락 끝으로 원 그리며 촉진, 겨드랑이 멍울 확인. 폐경 후 시기·세 손가락 표현은 없음, 국가검진 대체 아님"
     },
     "common-nci-talk-children": {
-      "title": "NCI · Talking to Children about Your Cancer",
+      "title": "NCI · 자녀에게 내 암 이야기하기",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/coping/adjusting-to-cancer/talk-to-children",
       "checkedAt": "2026-11-06",
       "scope": "자녀에게 정직하게·나이에 맞게 알리기, '네 탓이 아니다' 안심시키기, 청소년·성인 자녀 대화법"
     },
     "common-nci-family-changes": {
-      "title": "NCI · Changes for the Family",
+      "title": "NCI · 가족에게 생기는 변화",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/coping/adjusting-to-cancer/changes-for-family",
       "checkedAt": "2026-11-06",
       "scope": "암 진단 후 가족 역할 변화·분담, 도움 요청('약함의 표시가 아님')과 할 일 목록, 가족회의, 대화가 어려울 때 의료진 의뢰"
     },
     "common-cdc-travel-immuno": {
-      "title": "CDC · Travelers with Weakened Immune Systems",
+      "title": "CDC · 면역이 약한 여행자",
       "organization": "Centers for Disease Control and Prevention",
       "url": "https://wwwnc.cdc.gov/travel/page/weakened-immune-systems",
       "checkedAt": "2026-11-06",
       "scope": "출발 4~6주 전 의료진 상담, 항암 중 생백신(황열 등) 금지, 약 넉넉히·접종기록 지참, 손위생·음식 주의. 덤핑·림프부종 등 수술 후 문제는 다루지 않음"
     },
     "common-nci-stress": {
-      "title": "NCI · Stress and Cancer (fact sheet)",
+      "title": "NCI · 스트레스와 암(설명 자료)",
       "organization": "National Cancer Institute",
       "url": "https://cancer.gov/about-cancer/coping/feelings/stress-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "스트레스와 암 발생 연관은 불분명(간접 경로 가능), 생존 영향 근거 약함, 사회적 지지·운동·디스트레스 선별·심리치료"
     },
     "common-macmillan-mdt": {
-      "title": "Macmillan Cancer Support · Multidisciplinary team (MDT)",
+      "title": "Macmillan Cancer Support · 다학제 진료팀(MDT)",
       "organization": "Macmillan Cancer Support",
       "url": "https://www.macmillan.org.uk/cancer-information-and-support/treatment/your-treatment-options/your-multidisciplinary-team-mdt",
       "checkedAt": "2026-11-06",
@@ -2015,42 +2015,42 @@
       "scope": "고형암 영상 반응평가 기준: 기준 영상 대비 완전관해·부분관해(≥30% 감소)·진행(≥20% 증가 또는 새 병변)·안정. 전문가용 임상시험 기준이며 면역치료 가성진행·PET 대사반응·담관 스텐트 영향은 다루지 않음"
     },
     "common-cruk-chemo-tests": {
-      "title": "Cancer Research UK · Tests before and during chemotherapy",
+      "title": "Cancer Research UK · 항암치료 전·중 검사",
       "organization": "Cancer Research UK",
       "url": "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/planning/chemotherapy-tests",
       "checkedAt": "2026-11-06",
       "scope": "항암 전·중 혈액검사로 신장·간 기능 확인, 기능 변화 시 용량 조정. 약제별 감량 기준은 다루지 않음"
     },
     "common-ics-lost-for-words": {
-      "title": "Irish Cancer Society · Lost for Words: How to talk to someone with cancer",
+      "title": "Irish Cancer Society · 암 환자와 대화하는 법",
       "organization": "Irish Cancer Society",
       "url": "https://www.cancer.ie/sites/default/files/2019-11/lost_for_words_-_how_to_talk_to_someone_with_cancer_2017.pdf",
       "checkedAt": "2026-11-06",
       "scope": "들어주기 우선, 대화 의사 묻기, 침묵·곁에 있기, 구체적·작은 실질 도움, 섣부른 조언·치료 권유·'이해해' 피하기. '긍정적으로 생각해'·원인 탓 문구는 직접 다루지 않음"
     },
     "common-acs-other-health": {
-      "title": "ACS · When Cancer Isn't Your Only Health Problem",
+      "title": "ACS · 암 말고 다른 질환도 있을 때",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/other-health-problems-besides-cancer.html",
       "checkedAt": "2026-11-06",
       "scope": "당뇨(스테로이드·항암으로 혈당 상승), 심장질환·고혈압(일부 항암·표적치료 영향), 신장질환(항암 선택·일정 제한), 복용약 목록·주치의 협진. 간기능별 용량 기준은 없음"
     },
     "common-ccs-heart": {
-      "title": "Canadian Cancer Society · Heart problems (side effects)",
+      "title": "Canadian Cancer Society · 심장 문제(부작용)",
       "organization": "Canadian Cancer Society",
       "url": "https://cancer.ca/en/treatments/side-effects/heart-problems",
       "checkedAt": "2026-11-06",
       "scope": "심장독성 약제(안트라사이클린·트라스투주맙·5-FU·베바시주맙·수니티닙·소라페닙 등), 표적치료 고혈압, 심초음파(LVEF)·심전도·트로포닌/NT-proBNP, 흉통·숨참·두근거림 보고. 카페시타빈·갑상선호르몬은 명시 없음"
     },
     "common-acs-tx-stop": {
-      "title": "ACS · If Cancer Treatments Stop Working",
+      "title": "ACS · 암 치료가 더 이상 듣지 않을 때",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/if-cancer-treatments-stop-working.html",
       "checkedAt": "2026-11-06",
       "scope": "치료 효과가 줄 때 다음 치료·임상시험, 이득과 부작용·삶의 질 비교, 목표 중심 결정, 의료진 질문, 완화의료·호스피스. 국내 연명의료 절차는 별도"
     },
     "common-cruk-chemo-change": {
-      "title": "Cancer Research UK · Changing your chemotherapy plan",
+      "title": "Cancer Research UK · 항암 계획 바꾸기",
       "organization": "Cancer Research UK",
       "url": "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/planning/changing-your-plan",
       "checkedAt": "2026-11-06",

@@ -1748,7 +1748,7 @@
   ],
   "sources": {
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1756,7 +1756,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-women": {
-      "title": "NCI · Female Fertility and Cancer Treatment",
+      "title": "NCI · 암 치료와 여성 생식력",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1764,7 +1764,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-men": {
-      "title": "NCI · Male Fertility and Cancer Treatment",
+      "title": "NCI · 암 치료와 남성 생식력",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1772,7 +1772,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-urinary": {
-      "title": "NCI · Urinary and Bladder Problems",
+      "title": "NCI · 소변·방광 문제",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/urination-changes",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1780,7 +1780,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-sexual-women": {
-      "title": "NCI · Sexual Health Issues in Women with Cancer",
+      "title": "NCI · 여성 암 환자의 성 건강",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sexuality-women",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1788,7 +1788,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-sexual-men": {
-      "title": "NCI · Sexual Health Issues in Men with Cancer",
+      "title": "NCI · 남성 암 환자의 성 건강",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sexuality-men",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1796,7 +1796,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-bladder-diagnosis": {
-      "title": "NCI · Bladder Cancer Diagnosis",
+      "title": "NCI · 방광암 진단",
       "url": "https://www.cancer.gov/types/bladder/diagnosis",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1804,7 +1804,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-bladder-stage": {
-      "title": "NCI · Treatment of Bladder Cancer by Stage",
+      "title": "NCI · 병기별 방광암 치료",
       "url": "https://www.cancer.gov/types/bladder/treatment/by-stage",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1812,7 +1812,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-bladder-treatment": {
-      "title": "NCI · Bladder Cancer Treatment",
+      "title": "NCI · 방광암 치료",
       "url": "https://www.cancer.gov/types/bladder/treatment",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1820,7 +1820,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-bladder-symptoms": {
-      "title": "NHS · Symptoms of bladder cancer",
+      "title": "NHS · 방광암 증상",
       "url": "https://www.nhs.uk/conditions/bladder-cancer/symptoms/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1836,7 +1836,7 @@
       "evidenceType": "professional-society-guideline"
     },
     "niddk-diversion": {
-      "title": "NIDDK · Urinary Diversion",
+      "title": "NIDDK · 요루(소변 길 바꾸기)",
       "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-diversion",
       "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
       "checkedAt": "2026-11-02",
@@ -1844,7 +1844,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-bladder-risk": {
-      "title": "NCI · Bladder Cancer Causes and Risk Factors",
+      "title": "NCI · 방광암의 원인과 위험요인",
       "url": "https://www.cancer.gov/types/bladder/causes-risk-factors",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
