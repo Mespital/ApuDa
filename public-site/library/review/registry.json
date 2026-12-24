@@ -1,5 +1,5 @@
 {
-  "revision": "20261224-faq-prereview-sources-v4",
+  "revision": "20261224-faq-prereview-sources-v5",
   "checkedAt": "2026-12-24",
   "mode": "FAQ 출처 및 의료안전성 AI 사전점검. 실제 임상 검토와 승인은 별도 기록하며 완료로 간주하지 않음",
   "humanApproval": "pending",
@@ -2017,7 +2017,7 @@
         },
         "rcna-1998-hepatic-calcification": {
           "title": "Radiologic Clinics of North America (1998) · Hepatic calcification",
-          "url": "https://www.em-consulte.com/article/606952/resume/hepatic-calcification",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9520990/",
           "checkedAt": "2026-12-01",
           "scope": "간 석회화의 흔한 원인(석회화 육아종 등)과 종양 동반 석회화"
         },
@@ -3053,7 +3053,7 @@
       ],
       "pdfVersion": "MINI PDF 미제공",
       "webRevision": "20261108-medical-safety-ai-pass-v2",
-      "checkedAt": "2026-11-08",
+      "checkedAt": "2026-12-24",
       "miniAvailable": false,
       "videoAvailable": false,
       "guideHref": "/library/first30/books/14",
@@ -3194,8 +3194,8 @@
           "scope": "FIGO 2023 병기와 분자분류(POLEmut·MMRd·NSMP·p53abn)를 반영한 위험군별 보조치료"
         },
         "ec-molecular-position-2026": {
-          "title": "Position paper · Molecular classification in endometrial cancer and ESGO 2025",
-          "url": "https://www.binasss.sa.cr/abr26/21.pdf",
+          "title": "Eur J Surg Oncol (2026) · Integrating molecular classification into endometrial cancer management (position paper)",
+          "url": "https://doi.org/10.1016/j.ejso.2026.111453",
           "checkedAt": "2026-12-01",
           "scope": "분자아형이 등급·조직형보다 예후 구분력 높음, NSMP는 ER·등급으로 세분, 분자아형으로 보조치료 감량 판단"
         },
@@ -3720,7 +3720,7 @@
         },
         "galsky-cisplatin-unfit": {
           "title": "J Clin Oncol (2011) · Treatment of metastatic urothelial cancer 'unfit' for cisplatin (Galsky criteria)",
-          "url": "https://synapse.mskcc.org/synapse/works/9433",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21555688/",
           "checkedAt": "2026-12-01",
           "scope": "CrCl <60, ECOG 2, 2등급 이상 청력저하·신경병증, NYHA III 심부전이면 시스플라틴 부적합"
         },
@@ -4848,7 +4848,7 @@
         },
         "perry-nejm-2017": {
           "title": "N Engl J Med (2017) · Short-Course Radiation plus Temozolomide in Elderly Patients with Glioblastoma",
-          "url": "https://experts.mcmaster.ca/scholarly-works/1074217",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28296618/",
           "checkedAt": "2026-12-01",
           "scope": "65세 이상: 40Gy/15회(3주)+테모졸로마이드가 방사선 단독보다 생존 연장, MGMT 메틸화에서 이득 큼"
         },
