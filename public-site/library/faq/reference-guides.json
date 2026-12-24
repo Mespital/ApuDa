@@ -11,11 +11,11 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Invasive Breast Cancer",
+     "title": "NCCN · 침윤성 유방암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/breast-invasive-patient.pdf"
     },
     {
-     "title": "NCCN · Metastatic Breast Cancer",
+     "title": "NCCN · 전이성 유방암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/stage_iv_breast-patient.pdf"
     }
    ]
@@ -29,11 +29,11 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Early & Locally Advanced NSCLC",
+     "title": "NCCN · 초기·국소 진행 비소세포폐암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/lung-early-stage-patient.pdf"
     },
     {
-     "title": "NCCN · Metastatic NSCLC",
+     "title": "NCCN · 전이성 비소세포폐암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/lung-metastatic-patient.pdf"
     }
    ]
@@ -47,7 +47,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Stomach Cancer",
+     "title": "NCCN · 위암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/stomach-patient.pdf"
     }
    ]
@@ -61,11 +61,11 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Colon Cancer",
+     "title": "NCCN · 결장암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/colon-patient.pdf"
     },
     {
-     "title": "NCCN · Rectal Cancer",
+     "title": "NCCN · 직장암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/rectal-patient.pdf"
     }
    ]
@@ -79,7 +79,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Thyroid Cancer",
+     "title": "NCCN · 갑상선암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/thyroid-patient.pdf"
     }
    ]
@@ -93,7 +93,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Kidney Cancer",
+     "title": "NCCN · 신장암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/kidney-patient.pdf"
     }
    ]
@@ -121,7 +121,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Pancreatic Cancer",
+     "title": "NCCN · 췌장암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/pancreatic-patient.pdf"
     }
    ]
@@ -135,7 +135,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Gallbladder and Bile Duct Cancers",
+     "title": "NCCN · 담낭암·담관암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/gallandbile-hp-patient.pdf"
     }
    ]
@@ -149,7 +149,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Liver Cancer",
+     "title": "NCCN · 간암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/liver-hp-patient.pdf"
     }
    ]
@@ -163,11 +163,11 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Diffuse Large B-Cell Lymphomas",
+     "title": "NCCN · 미만성 거대 B세포 림프종",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/nhl-diffuse-patient.pdf"
     },
     {
-     "title": "NCCN · Follicular Lymphoma",
+     "title": "NCCN · 여포성 림프종",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/nhl-follicular-patient.pdf"
     }
    ]
@@ -181,7 +181,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Cervical Cancer",
+     "title": "NCCN · 자궁경부암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/cervical-patient-guideline.pdf"
     }
    ]
@@ -209,7 +209,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Uterine Cancer",
+     "title": "NCCN · 자궁암(자궁내막암 포함)",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/uterine-patient.pdf"
     }
    ]
@@ -237,7 +237,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Bladder Cancer",
+     "title": "NCCN · 방광암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/bladder-patient.pdf"
     }
    ]
@@ -269,7 +269,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Mouth Cancer",
+     "title": "NCCN · 구강암",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/hn-oral-patient.pdf"
     }
    ]
@@ -311,7 +311,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Melanoma",
+     "title": "NCCN · 흑색종",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/melanoma-patient.pdf"
     }
    ]
@@ -339,7 +339,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Glioma",
+     "title": "NCCN · 신경교종",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/brain-gliomas-patient.pdf"
     }
    ]
@@ -375,7 +375,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Acute Myeloid Leukemia",
+     "title": "NCCN · 급성 골수성 백혈병",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/aml-patient.pdf"
     }
    ]
@@ -393,7 +393,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Acute Lymphoblastic Leukemia",
+     "title": "NCCN · 급성 림프모구 백혈병",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/all-patient.pdf"
     },
     {
@@ -415,7 +415,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Chronic Myeloid Leukemia",
+     "title": "NCCN · 만성 골수성 백혈병",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/cml-patient.pdf"
     }
    ]
@@ -429,7 +429,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Hodgkin Lymphoma",
+     "title": "NCCN · 호지킨 림프종",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/hodgkin-patient.pdf"
     },
     {
@@ -447,7 +447,7 @@
    ],
    "nccn": [
     {
-     "title": "NCCN · Primary Central Nervous System Lymphoma",
+     "title": "NCCN · 원발성 중추신경계 림프종",
      "url": "https://www.nccn.org/patients/guidelines/content/PDF/pcnsl-patient.pdf"
     }
    ]
