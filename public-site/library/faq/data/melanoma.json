@@ -1794,7 +1794,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-breathlessness": {
-      "title": "NHS · Shortness of breath",
+      "title": "NHS · 숨참",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",
@@ -1802,7 +1802,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-melanoma": {
-      "title": "NHS · What is melanoma skin cancer?",
+      "title": "NHS · 흑색종이란?",
       "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/what-is-melanoma-skin-cancer/",
       "organization": "NHS",
       "scope": "피부 흑색종과 자외선 노출·피부 보호; 모든 흑색종의 원인을 자외선으로 단정하지 않음",
@@ -1810,7 +1810,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-melanoma-symptoms": {
-      "title": "NHS · Symptoms of melanoma skin cancer",
+      "title": "NHS · 흑색종 증상",
       "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/symptoms/",
       "organization": "NHS",
       "scope": "새 점·변하는 점·손발바닥·손발톱의 변화와 진료 필요",

@@ -1661,13 +1661,13 @@
       "scope": "암 치료 중 발열·오한 등 감염 신호와 의료진 연락; 약 복용 전 상담"
     },
     "nhs-pancreas": {
-      "title": "NHS · Symptoms of pancreatic cancer",
+      "title": "NHS · 췌장암 증상",
       "url": "https://www.nhs.uk/conditions/pancreatic-cancer/symptoms/",
       "checkedAt": "2026-10-19",
       "scope": "새 황달은 일반적인 지속 증상 대기 기간과 구별해 신속히 진료; 영국 연락 경로는 한국에 그대로 적용하지 않음"
     },
     "nhs-biliary": {
-      "title": "NHS · Symptoms of bile duct cancer",
+      "title": "NHS · 담관암 증상",
       "url": "https://www.nhs.uk/conditions/bile-duct-cancer/symptoms/",
       "checkedAt": "2026-10-19",
       "scope": "새로 생긴 황달의 신속한 진료 확인; 재발 여부를 증상만으로 판단하지 않음"
@@ -1713,56 +1713,56 @@
       "scope": "담석이 가장 흔한 위험요인이지만 대부분 암이 되지 않음, 담낭 절제 중 우연 발견, 검사·병기(0~IV)·수술·완화 배액; 성별·용종 기준은 없음"
     },
     "biliary-acs-risk": {
-      "title": "ACS · Bile Duct Cancer Risk Factors",
+      "title": "ACS · 담관암 위험요인",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/causes-risks-prevention/risk-factors.html",
       "checkedAt": "2026-11-06",
       "scope": "원발성 경화성 담관염, 담관낭종, 간흡충, 간경변·B/C형간염, 염증성 장질환, 린치 증후군 등, 60~70대 호발; 한국 지역 유병률 세부는 없음"
     },
     "biliary-acs-diagnosis": {
-      "title": "ACS · Bile Duct Cancer Diagnostic Tests",
+      "title": "ACS · 담관암 진단 검사",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/detection-diagnosis-staging/how-diagnosed.html",
       "checkedAt": "2026-11-06",
       "scope": "초음파·CT·MRI/MRCP·EUS, ERCP·PTC, 조직·브러시 세포검사 한계, CA19-9·CEA의 한계와 추적, 바이오마커(FGFR2·IDH1·HER2·BRAF·MSI 등) 검사; 영상으로 흉터와 암 구분이 어려울 수 있음"
     },
     "biliary-acs-early-detection": {
-      "title": "ACS · Can Bile Duct Cancer Be Found Early?",
+      "title": "ACS · 담관암을 일찍 찾을 수 있을까?",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/detection-diagnosis-staging.html",
       "checkedAt": "2026-11-06",
       "scope": "일반인 선별검사로 쓸 검사가 없음; 고위험군 추적 기준은 다루지 않음"
     },
     "biliary-acs-by-situation": {
-      "title": "ACS · Bile Duct Cancer Stage and Treatment Options",
+      "title": "ACS · 담관암 병기와 치료 선택지",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/treating/based-on-situation.html",
       "checkedAt": "2026-11-06",
       "scope": "절제 가능/불가에 따른 치료 목표·순서, 수술 전 배액, 보조·선행 치료, 진행성 1차 젬시타빈+시스플라틴+펨브롤리주맙/더발루맙, 표적치료, 완화의료; 보조 카페시타빈 기간은 없음"
     },
     "biliary-acs-chemo": {
-      "title": "ACS · Chemotherapy for Bile Duct Cancer",
+      "title": "ACS · 담관암 항암치료",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/treating/chemotherapy.html",
       "checkedAt": "2026-11-06",
       "scope": "보조·진행성 항암 개요(젬시타빈+시스플라틴), 말초신경병증·구역·혈구 감소·구내염·신장/간 기능 이상 부작용"
     },
     "biliary-acs-palliative": {
-      "title": "ACS · Palliative Therapy for Bile Duct Cancer",
+      "title": "ACS · 담관암 완화치료",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/treating/palliative-therapy.html.html",
       "checkedAt": "2026-11-06",
       "scope": "스텐트·경피 배액관·우회술, 막힘 시 교체와 감염 위험, 통증·구역·가려움 약; 플라스틱/금속 비교·신경차단술은 없음"
     },
     "biliary-acs-surgery": {
-      "title": "ACS · Bile Duct Cancer Surgery",
+      "title": "ACS · 담관암 수술",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/treating/surgery.html",
       "checkedAt": "2026-11-06",
       "scope": "절제 가능성 판단, 진단적 복강경, 간내·간문부·원위부(휘플) 수술 방식, 담즙 누출·감염·간부전·영양 문제 합병증; 문맥색전술은 없음"
     },
     "biliary-acs-followup": {
-      "title": "ACS · Living as a Bile Duct Cancer Survivor",
+      "title": "ACS · 담관암 생존자로 살아가기",
       "organization": "미국암학회(ACS)",
       "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/after-treatment.html",
       "checkedAt": "2026-11-06",
@@ -1783,63 +1783,63 @@
       "scope": "19세 이상 본인 작성, 보건복지부 지정 등록기관, 변경·철회 가능; 연명의료계획서 작성 요건 세부는 이 페이지 본문에 없음"
     },
     "common-acs-activity": {
-      "title": "ACS · Physical Activity When You Have Cancer",
+      "title": "ACS · 암 환자의 신체활동",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/supportive-care/nutrition-activity-with-cancer/physical-activity-when-you-have-cancer.html",
       "checkedAt": "2026-11-06",
       "scope": "주 150~300분 중강도 유산소+주 2회 이상 근력운동, 천천히 시작, 뼈 전이·혈구 감소 등 주의; 1차 매핑(kidney/pancreas-acs-activity)에서 확인된 URL"
     },
     "common-acs-cardio-oncology": {
-      "title": "ACS · What Is Cardio-Oncology?",
+      "title": "ACS · 종양심장학이란?",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/latest-news/what-is-cardio-oncology.html",
       "checkedAt": "2026-11-06",
       "scope": "안트라사이클린·HER2 표적·면역관문억제제·흉부 방사선의 심장 영향, 치료 전 심초음파·트로포닌·심전도, 치료 중·후 모니터링, 흉통·두근거림·부종·숨참 보고; 5-FU·VEGF 고혈압은 다루지 않음"
     },
     "common-acs-geriatric": {
-      "title": "ACS · How Geriatric Assessments Can Benefit Older Adults with Cancer",
+      "title": "ACS · 노인 암 환자에게 노인 포괄평가가 도움 되는 이유",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/latest-news/how-geriatric-assessments-can-benefit-older-adults-with-cancer.html",
       "checkedAt": "2026-11-06",
       "scope": "노인포괄평가 영역(기능·낙상·인지·약물·영양·정서·사회지지·동반질환·가치), 나이만으로 결정하지 않음, 부작용·입원 감소와 연관"
     },
     "common-acs-opioids": {
-      "title": "ACS · Opioids for Cancer Pain",
+      "title": "ACS · 암 통증과 마약성 진통제",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
       "checkedAt": "2026-11-06",
       "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
     },
     "common-acs-return-work": {
-      "title": "ACS · Returning to Work After Cancer Treatment",
+      "title": "ACS · 암 치료 후 직장 복귀",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/survivorship/returning-to-work-after-cancer-treatment.html",
       "checkedAt": "2026-11-06",
       "scope": "단축·부분 근무로 단계적 복귀, 유연근무 등 조정, 회사에 알릴 범위는 본인이 결정, 복귀 전 의료진 확인, 초기 피로·집중력 저하; 미국 법·제도 기준(국내 병가·휴직 제도 아님)"
     },
     "common-acs-second-opinion": {
-      "title": "ACS · Second Opinions for Cancer Treatment",
+      "title": "ACS · 암 치료 2차 의견",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/seeking-a-second-opinion.html",
       "checkedAt": "2026-11-06",
       "scope": "2차 의견이 필요한 상황(드문 암, 병기 불확실, 여러 선택지), 준비 서류(병리·수술기록·치료계획·약 목록), 기록 요청은 일찍·치료 시작 시점은 담당의와 상의; 슬라이드·영상 언급 없음"
     },
     "common-acs-vaccines": {
-      "title": "ACS · Vaccinations During Cancer Treatment",
+      "title": "ACS · 암 치료 중 예방접종",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/side-effects/infections/vaccination-during-cancer-treatment.html",
       "checkedAt": "2026-11-06",
       "scope": "매년 불활성화 독감 주사(코 분무형 제외), 폐렴구균 백신, 면역저하 시 생백신 비권장, 대상포진 백신은 생백신 아님, 가족·보호자 접종; 국내 접종 일정·급여는 아님"
     },
     "common-cdc-cam": {
-      "title": "CDC · Complementary and Alternative Medicine — Cancer Survivors",
+      "title": "CDC · 암 생존자의 보완대체요법",
       "organization": "U.S. Centers for Disease Control and Prevention",
       "url": "https://www.cdc.gov/cancer-survivors/patients/complementary-alternative-medicine.html",
       "checkedAt": "2026-11-06",
       "scope": "보완요법(병행)과 대체요법(대신) 구분, 표준치료 효과를 떨어뜨릴 수 있음, 시작 전 의사와 상의"
     },
     "common-cdc-clots": {
-      "title": "CDC · Blood Clots (Deep Vein Thrombosis) — Cancer Survivors",
+      "title": "CDC · 암 생존자의 혈전(심부정맥혈전증)",
       "organization": "U.S. Centers for Disease Control and Prevention",
       "url": "https://www.cdc.gov/cancer-survivors/patients/blood-clots.html",
       "checkedAt": "2026-11-06",
@@ -1986,14 +1986,14 @@
       "scope": "운영 주체·작성/검토 날짜·근거 출처 확인, 제품 판매·'완치' 주장 경계, 개인 체험담으로 치료 결정 금지, 의료진과 상의"
     },
     "common-ccs-maintenance": {
-      "title": "Canadian Cancer Society · Glossary: maintenance therapy",
+      "title": "Canadian Cancer Society · 용어: 유지치료",
       "organization": "Canadian Cancer Society",
       "url": "https://cancer.ca/en/cancer-information/resources/glossary/m/maintenance-therapy",
       "checkedAt": "2026-11-06",
       "scope": "유지치료 정의(1차 치료 후 조절·재발 방지 목적, 장기간 가능, 약물·항체·호르몬 등). 담도암 특정 약제·국내 급여는 다루지 않음"
     },
     "biliary-cruk-diet": {
-      "title": "Cancer Research UK · Coping with diet problems caused by bile duct cancer",
+      "title": "Cancer Research UK · 담관암으로 생긴 식사 문제 대처",
       "organization": "Cancer Research UK",
       "url": "https://www.cancerresearchuk.org/about-cancer/bile-duct-cancer/living-with/eating-drinking",
       "checkedAt": "2026-11-06",
@@ -2007,21 +2007,21 @@
       "scope": "암 진단 후 가족 역할 변화·분담, 도움 요청('약함의 표시가 아님')과 할 일 목록, 가족회의, 대화가 어려울 때 의료진 의뢰"
     },
     "common-canceraustralia-family": {
-      "title": "Cancer Australia · Easing the way for family and friends",
+      "title": "Cancer Australia · 가족과 친구를 위한 안내",
       "organization": "Cancer Australia (Australian Government)",
       "url": "https://www.canceraustralia.gov.au/impacted-by-cancer/family-and-relationships/easing-the-way-for-family-and-friends",
       "checkedAt": "2026-11-06",
       "scope": "환자가 필요한 도움을 구체적으로 말하기, 주변의 다양한 반응, 스스로 고립되지 않기. 진료 동행·상담 서비스는 다루지 않음"
     },
     "common-macmillan-liver-mets": {
-      "title": "Macmillan Cancer Support · Symptoms of secondary cancer in the liver",
+      "title": "Macmillan Cancer Support · 간 전이암 증상",
       "organization": "Macmillan Cancer Support",
       "url": "https://macmillan.org.uk/cancer-information-and-support/secondary-liver-cancer/symptoms-of-secondary-cancer-in-the-liver",
       "checkedAt": "2026-11-06",
       "scope": "간 전이는 오래 무증상일 수 있음, 식욕 저하·조기 포만, 체중 감소, 오른쪽 윗배 통증, 발열, 복수, 황달, 증상 시 의료진 확인. 원발암별 차이는 다루지 않음"
     },
     "biliary-acs-gb-risk": {
-      "title": "ACS · Gallbladder Cancer Risk Factors",
+      "title": "ACS · 담낭암 위험요인",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/types/gallbladder-cancer/causes-risks-prevention/risk-factors.html",
       "checkedAt": "2026-11-06",
@@ -2035,7 +2035,7 @@
       "scope": "암 환자 열량 25~30 kcal/kg/일, 단백질 >1 g/kg(가능하면 1.5 g/kg), 유산소+개별 저항운동 권고, 근육량 감소와 사망·수술합병증·용량제한 독성 연관. 간경변·신장질환 개별 목표는 별도"
     },
     "common-acs-rehab": {
-      "title": "ACS · Cancer Rehabilitation (Rehab)",
+      "title": "ACS · 암 재활",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/supportive-care/what-is-cancer-rehabilitation.html",
       "checkedAt": "2026-11-06",
@@ -2049,14 +2049,14 @@
       "scope": "병리보고서 구성(육안·현미경 소견, 조직형·등급, 림프절·절제연 상태, 병기, 바이오마커)과 담당의·병리의에게 설명 요청·2차 판독 방법. 암종별 세부 항목(신경·혈관 침범 등)은 다루지 않음"
     },
     "common-acs-pathology": {
-      "title": "ACS · Understanding Your Pathology Report",
+      "title": "ACS · 병리 보고서 이해하기",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/diagnosis-staging/tests/pathology-reports.html",
       "checkedAt": "2026-11-06",
       "scope": "병리보고서 섹션(진단·육안·현미경·요약·추가소견), 조직형·등급·절제연·림프절 상태, 결과 상담·2차 판독. 림프혈관 침범 등 암종별 항목은 개별 확인 필요"
     },
     "common-macmillan-mdt": {
-      "title": "Macmillan Cancer Support · Multidisciplinary team (MDT)",
+      "title": "Macmillan Cancer Support · 다학제 진료팀(MDT)",
       "organization": "Macmillan Cancer Support",
       "url": "https://www.macmillan.org.uk/cancer-information-and-support/treatment/your-treatment-options/your-multidisciplinary-team-mdt",
       "checkedAt": "2026-11-06",
@@ -2070,21 +2070,21 @@
       "scope": "고형암 영상 반응평가 기준: 기준 영상 대비 완전관해·부분관해(≥30% 감소)·진행(≥20% 증가 또는 새 병변)·안정. 전문가용 임상시험 기준이며 면역치료 가성진행·PET 대사반응·담관 스텐트 영향은 다루지 않음"
     },
     "common-cruk-chemo-tests": {
-      "title": "Cancer Research UK · Tests before and during chemotherapy",
+      "title": "Cancer Research UK · 항암치료 전·중 검사",
       "organization": "Cancer Research UK",
       "url": "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/planning/chemotherapy-tests",
       "checkedAt": "2026-11-06",
       "scope": "항암 전·중 혈액검사로 신장·간 기능 확인, 기능 변화 시 용량 조정. 약제별 감량 기준은 다루지 않음"
     },
     "common-acs-other-health": {
-      "title": "ACS · When Cancer Isn't Your Only Health Problem",
+      "title": "ACS · 암 말고 다른 질환도 있을 때",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/other-health-problems-besides-cancer.html",
       "checkedAt": "2026-11-06",
       "scope": "당뇨(스테로이드·항암으로 혈당 상승), 심장질환·고혈압(일부 항암·표적치료 영향), 신장질환(항암 선택·일정 제한), 복용약 목록·주치의 협진. 간기능별 용량 기준은 없음"
     },
     "common-ics-lost-for-words": {
-      "title": "Irish Cancer Society · Lost for Words: How to talk to someone with cancer",
+      "title": "Irish Cancer Society · 암 환자와 대화하는 법",
       "organization": "Irish Cancer Society",
       "url": "https://www.cancer.ie/sites/default/files/2019-11/lost_for_words_-_how_to_talk_to_someone_with_cancer_2017.pdf",
       "checkedAt": "2026-11-06",
@@ -2098,14 +2098,14 @@
       "scope": "재발 시 재병기 검사, 치료 선택이 이전 치료·재발 위치·건강 상태에 따라 달라짐, 임상시험·완화의료, 정서적 대처"
     },
     "common-acs-tx-stop": {
-      "title": "ACS · If Cancer Treatments Stop Working",
+      "title": "ACS · 암 치료가 더 이상 듣지 않을 때",
       "organization": "American Cancer Society",
       "url": "https://www.cancer.org/cancer/making-treatment-decisions/if-cancer-treatments-stop-working.html",
       "checkedAt": "2026-11-06",
       "scope": "치료 효과가 줄 때 다음 치료·임상시험, 이득과 부작용·삶의 질 비교, 목표 중심 결정, 의료진 질문, 완화의료·호스피스. 국내 연명의료 절차는 별도"
     },
     "common-cruk-chemo-change": {
-      "title": "Cancer Research UK · Changing your chemotherapy plan",
+      "title": "Cancer Research UK · 항암 계획 바꾸기",
       "organization": "Cancer Research UK",
       "url": "https://www.cancerresearchuk.org/about-cancer/treatment/chemotherapy/planning/changing-your-plan",
       "checkedAt": "2026-11-06",

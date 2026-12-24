@@ -1820,7 +1820,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-bladder-symptoms": {
-      "title": "NHS · Symptoms of bladder cancer",
+      "title": "NHS · 방광암 증상",
       "url": "https://www.nhs.uk/conditions/bladder-cancer/symptoms/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1836,7 +1836,7 @@
       "evidenceType": "professional-society-guideline"
     },
     "niddk-diversion": {
-      "title": "NIDDK · Urinary Diversion",
+      "title": "NIDDK · 요루(소변 길 바꾸기)",
       "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-diversion",
       "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
       "checkedAt": "2026-11-02",

@@ -1795,7 +1795,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-oral-treatment": {
-      "title": "NHS · Treatment for mouth cancer",
+      "title": "NHS · 구강암 치료",
       "url": "https://www.nhs.uk/conditions/mouth-cancer/treatment/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1803,7 +1803,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-oral-symptoms": {
-      "title": "NHS · Symptoms of mouth cancer",
+      "title": "NHS · 구강암 증상",
       "url": "https://www.nhs.uk/conditions/mouth-cancer/symptoms/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1811,7 +1811,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-glossectomy": {
-      "title": "Gloucestershire Hospitals NHS · Discharge information following a Glossectomy",
+      "title": "Gloucestershire Hospitals(NHS) · 혀 절제술 후 퇴원 안내",
       "url": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/discharge-information-following-a-glossectomy-and-radial-free-forearm-flap-ghpi1671_06_21/",
       "organization": "Gloucestershire Hospitals NHS Foundation Trust",
       "checkedAt": "2026-11-02",
@@ -1819,7 +1819,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-dental-emergency": {
-      "title": "NHS · How to find an emergency or urgent NHS dentist appointment",
+      "title": "NHS · 응급 치과 진료 찾기",
       "url": "https://www.nhs.uk/nhs-services/dentists/how-to-find-an-nhs-dentist-in-an-emergency/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",

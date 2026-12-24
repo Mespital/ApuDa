@@ -1792,7 +1792,7 @@
       "evidenceType": "professional-consensus-criteria"
     },
     "nhs-myeloma-symptoms": {
-      "title": "NHS · Symptoms of myeloma",
+      "title": "NHS · 골수종 증상",
       "url": "https://www.nhs.uk/conditions/myeloma/symptoms/",
       "organization": "영국 국민보건서비스(NHS)",
       "checkedAt": "2026-11-02",
@@ -1801,7 +1801,7 @@
       "sourceUpdated": "2025-05-13"
     },
     "uclh-myeloma-bone": {
-      "title": "UCLH(NHS) · Myeloma and bone health",
+      "title": "UCLH(NHS) · 골수종과 뼈 건강",
       "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/myeloma-and-bone-health",
       "organization": "University College London Hospitals NHS Foundation Trust",
       "checkedAt": "2026-11-02",

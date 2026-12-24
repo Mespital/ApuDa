@@ -1835,7 +1835,7 @@
       "evidenceType": "official-professional-evidence-summary"
     },
     "nhs-ovarian-tests": {
-      "title": "NHS · Ovarian cancer: tests and next steps",
+      "title": "NHS · 난소암 검사와 다음 단계",
       "url": "https://www.nhs.uk/conditions/ovarian-cancer/tests-and-next-steps/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1843,7 +1843,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-ovarian-treatment": {
-      "title": "NHS · Ovarian cancer: treatment",
+      "title": "NHS · 난소암 치료",
       "url": "https://www.nhs.uk/conditions/ovarian-cancer/treatment/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",

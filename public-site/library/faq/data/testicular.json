@@ -1793,7 +1793,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-testicular-tests": {
-      "title": "NHS · Tests and next steps for testicular cancer",
+      "title": "NHS · 고환암 검사와 다음 단계",
       "url": "https://www.nhs.uk/conditions/testicular-cancer/tests-and-next-steps/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1801,7 +1801,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-testicular-treatment": {
-      "title": "NHS · Treatment for testicular cancer",
+      "title": "NHS · 고환암 치료",
       "url": "https://www.nhs.uk/conditions/testicular-cancer/treatment/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1809,7 +1809,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-breathless": {
-      "title": "NHS · Shortness of breath",
+      "title": "NHS · 숨참",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",

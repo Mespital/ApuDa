@@ -1807,7 +1807,7 @@
       "evidenceType": "official-evidence-summary"
     },
     "bcu-all-diagnosis": {
-      "title": "Blood Cancer United · Acute lymphoblastic leukemia (ALL) diagnosis",
+      "title": "Blood Cancer United · 급성림프모구백혈병(ALL) 진단",
       "url": "https://bloodcancerunited.org/blood-cancer/leukemia/acute-lymphoblastic-leukemia-all/diagnosis",
       "organization": "Blood Cancer United(구 Leukemia & Lymphoma Society)",
       "checkedAt": "2026-11-02",
@@ -1815,7 +1815,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "lls-adult-all-2024": {
-      "title": "LLS · Acute Lymphoblastic Leukemia in Adults — Revised 2024",
+      "title": "LLS · 성인 급성림프모구백혈병(2024 개정)",
       "url": "https://www.lls.org/sites/default/files/2024-05/PS33_AdultALL_2024_FINAL.pdf",
       "organization": "Leukemia & Lymphoma Society",
       "checkedAt": "2026-11-02",
@@ -1823,7 +1823,7 @@
       "evidenceType": "official-patient-booklet"
     },
     "bcu-all-treatment": {
-      "title": "Blood Cancer United · Acute lymphoblastic leukemia (ALL) treatment",
+      "title": "Blood Cancer United · 급성림프모구백혈병(ALL) 치료",
       "url": "https://bloodcancerunited.org/blood-cancer/leukemia/acute-lymphoblastic-leukemia-all/treatment",
       "organization": "Blood Cancer United(구 Leukemia & Lymphoma Society)",
       "checkedAt": "2026-11-02",
@@ -1867,7 +1867,7 @@
       "scope": "FDA REMS: 주입 후 4주간 치료센터 근처 체류, CRS·ICANS 대부분 2주 이내"
     },
     "oncolink-tisagenlecleucel": {
-      "title": "OncoLink · Tisagenlecleucel (Kymriah) patient information",
+      "title": "OncoLink · 티사젠렉류셀(킴리아) 환자 안내",
       "url": "https://www.oncolink.org/cancer-treatment/oncolink-rx/tisagenlecleucel-kymriah-R",
       "checkedAt": "2026-12-01",
       "scope": "주입 후 최소 8주 운전·중장비 조작 금지, CRS는 주입 후 4주까지"
@@ -1909,7 +1909,7 @@
       "scope": "MRD는 재발·생존의 가장 강력한 예측인자, 유세포·PCR·NGS 방법"
     },
     "lls-mrd-factsheet-2025": {
-      "title": "LLS · Facts about Measurable Residual Disease (2025)",
+      "title": "LLS · 측정가능 잔존질환(MRD) 안내(2025)",
       "url": "https://www.lls.org/sites/default/files/2025-06/FSHP5_MRD_HCP_FactSheet_0625.pdf",
       "checkedAt": "2026-12-01",
       "scope": "유세포분석 민감도 10^-4(0.01%)~10^-5, NGS 10^-6"

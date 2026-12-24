@@ -1795,7 +1795,7 @@
       "sourceUpdated": "2025-07-11"
     },
     "bcu-cml-treatment": {
-      "title": "Blood Cancer United · Chronic myeloid leukemia (CML) treatment",
+      "title": "Blood Cancer United · 만성골수성백혈병(CML) 치료",
       "url": "https://bloodcancerunited.org/blood-cancer/leukemia/chronic-myeloid-leukemia-cml/treatment",
       "organization": "Blood Cancer United(구 Leukemia & Lymphoma Society)",
       "checkedAt": "2026-11-02",
@@ -1803,7 +1803,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "medlineplus-dasatinib": {
-      "title": "MedlinePlus · Dasatinib — Drug Information",
+      "title": "MedlinePlus · 다사티닙 — 약 정보",
       "url": "https://www.medlineplus.gov/druginfo/meds/a607063.html",
       "organization": "미국 국립의학도서관(NLM) / American Society of Health-System Pharmacists",
       "checkedAt": "2026-11-02",

@@ -1811,7 +1811,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-esophageal-treatment": {
-      "title": "NHS · Oesophageal cancer: treatment",
+      "title": "NHS · 식도암 치료",
       "url": "https://www.nhs.uk/conditions/oesophageal-cancer/treatment/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1819,7 +1819,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-esophageal-symptoms": {
-      "title": "NHS · Oesophageal cancer: symptoms",
+      "title": "NHS · 식도암 증상",
       "url": "https://www.nhs.uk/conditions/oesophageal-cancer/symptoms/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
@@ -1827,7 +1827,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nhs-dysphagia": {
-      "title": "NHS · Dysphagia: swallowing problems",
+      "title": "NHS · 삼킴곤란",
       "url": "https://www.nhs.uk/symptoms/swallowing-problems-dysphagia/",
       "organization": "NHS",
       "checkedAt": "2026-11-02",
