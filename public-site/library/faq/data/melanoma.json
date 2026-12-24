@@ -1738,7 +1738,7 @@
   ],
   "sources": {
     "nci-cam": {
-      "title": "Complementary and Alternative Medicine",
+      "title": "NCI · Complementary and Alternative Medicine",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam",
       "organization": "National Cancer Institute",
       "scope": "특정 식품·보조제가 암을 치료·재발 예방한다는 근거 부재와 표준치료 대체 금지",
@@ -1746,7 +1746,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-immune-inflammation": {
-      "title": "Organ-Related Inflammation and Immunotherapy",
+      "title": "NCI · Organ-Related Inflammation and Immunotherapy",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/organ-inflammation",
       "organization": "National Cancer Institute",
       "scope": "면역관문억제제 관련 폐·장·내분비 등 염증 증상과 조기 의료진 연락",
@@ -1754,7 +1754,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -1762,7 +1762,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-melanoma": {
-      "title": "Melanoma Treatment (PDQ®)–Patient Version",
+      "title": "NCI · Melanoma Treatment (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "흑색종의 범위·두께·궤양·림프절과 병기·수술·전신치료·추적",
@@ -1770,7 +1770,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-melanoma-hp": {
-      "title": "Melanoma Treatment (PDQ®)–Health Professional Version",
+      "title": "NCI · Melanoma Treatment (PDQ®)–Health Professional Version",
       "url": "https://www.cancer.gov/types/skin/hp/melanoma-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "피부와 안구 흑색종의 차이·감시림프절·절제·고위험군 치료·BRAF 관련 치료",
@@ -1778,7 +1778,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-palliative": {
-      "title": "Palliative Care in Cancer",
+      "title": "NCI · Palliative Care in Cancer",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "organization": "National Cancer Institute",
       "scope": "진단 단계부터 항암치료와 함께 제공할 수 있는 증상·심리·가족 지지",
@@ -1786,7 +1786,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-supplements": {
-      "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
+      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "National Cancer Institute",
       "scope": "건강보조제·한약 성분·식품 농축물과 항암제 상호작용 가능성, 약 목록 공유",
@@ -1794,7 +1794,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-breathlessness": {
-      "title": "Shortness of breath",
+      "title": "NHS · Shortness of breath",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",
@@ -1802,7 +1802,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-melanoma": {
-      "title": "What is melanoma skin cancer?",
+      "title": "NHS · What is melanoma skin cancer?",
       "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/what-is-melanoma-skin-cancer/",
       "organization": "NHS",
       "scope": "피부 흑색종과 자외선 노출·피부 보호; 모든 흑색종의 원인을 자외선으로 단정하지 않음",
@@ -1810,7 +1810,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-melanoma-symptoms": {
-      "title": "Symptoms of melanoma skin cancer",
+      "title": "NHS · Symptoms of melanoma skin cancer",
       "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/symptoms/",
       "organization": "NHS",
       "scope": "새 점·변하는 점·손발바닥·손발톱의 변화와 진료 필요",

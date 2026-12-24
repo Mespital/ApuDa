@@ -661,7 +661,7 @@
     },
     {
       "n": 41,
-      "q": "담도암 완치 후에도 추적검사가 중요한 이유",
+      "q": "담도암 완치 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "완전 절제 후에도 담도암은 재발할 수 있고, 재발은 수술 후 처음 2~3년에 많은 편이에요. 일찍 발견하면 재수술·국소치료·표적치료 등 선택지가 넓어질 수 있어요. 또한 치료 후유증, 영양, 다른 암 검진도 함께 챙길 수 있으니 정해진 일정대로 추적검사를 받는 것이 좋아요.",
       "review": {
         "id": "faq.biliary.041",
@@ -1685,14 +1685,14 @@
       "scope": "절제 불가능·전이·재발 담도암 1차 면역·항암 병용의 국제 근거; 국내 허가·급여를 증명하는 자료는 아님"
     },
     "biliary-kcic-symptoms": {
-      "title": "국가암정보센터 · 담도암: 일반적 증상",
+      "title": "국가암지식정보센터 · 담도암: 일반적 증상",
       "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=3773&menu_seq=3784",
       "checkedAt": "2026-11-06",
       "scope": "담도암의 초기 증상과 담즙 흐름이 막힐 때 나타나는 황달 등."
     },
     "biliary-kcic-types": {
-      "title": "국가암정보센터 · 담도암: 정의 및 종류",
+      "title": "국가암지식정보센터 · 담도암: 정의 및 종류",
       "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=3773&menu_seq=3777",
       "checkedAt": "2026-11-06",
@@ -1853,15 +1853,15 @@
       "scope": "ESPEN 암 영양 권고 인용: 에너지 25~30 kcal/kg/일, 단백질 >1~1.5 g/kg/일; ESPEN 원문이 아닌 2차 인용 표이며 개인 목표는 영양사 평가 필요"
     },
     "common-kcic-fatigue-cause": {
-      "title": "국가암정보센터 · 암관련 피로의 원인",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로의 원인",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://cancer.go.kr/lay1/S1T417C419/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "피로 원인(치료·통증·빈혈·약물·수면·영양·우울), 원인별 관리, 저강도 운동부터 시작(골전이·발열 시 주의)"
     },
     "common-kcic-fatigue-cope": {
-      "title": "국가암정보센터 · 암관련 피로대처",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로대처",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T420C421/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "활동 우선순위·휴식 분배·도움 받기, 균형 잡힌 식사, 낮잠 30분 이내·규칙적 수면, 어지럼·호흡곤란·우울 시 상담"
@@ -2028,7 +2028,7 @@
       "scope": "담낭암은 여성에서 3~4배 많고 담석이 주요 위험인자(담석도 여성에 흔함). 간외 담관암의 성별 차이는 다루지 않음"
     },
     "common-espen-cancer-2016": {
-      "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+      "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
       "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
       "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
       "checkedAt": "2026-11-06",

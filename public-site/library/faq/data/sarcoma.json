@@ -1725,7 +1725,7 @@
   ],
   "sources": {
     "nci-sarcoma-advanced": {
-      "title": "Adult Soft Tissue Sarcoma Treatment (PDQ) — Health Professional Version",
+      "title": "NCI · Adult Soft Tissue Sarcoma Treatment (PDQ) — Health Professional Version",
       "url": "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/adult-soft-tissue-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "진행성 연부조직육종 독소루비신 단독 및 병용의 선택 조건",
@@ -1733,7 +1733,7 @@
       "checkedAt": "2026-11-08"
     },
     "fda-asps-atezolizumab": {
-      "title": "FDA Approval — Atezolizumab for Alveolar Soft Part Sarcoma",
+      "title": "FDA · Atezolizumab approval for alveolar soft part sarcoma",
       "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-disco-burst-edition-fda-approvals-tecentriq-atezolizumab-unresectable-or-metastatic-alveolar",
       "organization": "US Food and Drug Administration",
       "scope": "절제 불가 또는 전이성 포상연부육종의 미국 승인 사례",
@@ -1741,7 +1741,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-cam": {
-      "title": "Complementary and Alternative Medicine",
+      "title": "NCI · Complementary and Alternative Medicine",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam",
       "organization": "National Cancer Institute",
       "scope": "특정 식품·보조제가 암을 치료·재발 예방한다는 근거 부재와 표준치료 대체 금지",
@@ -1749,7 +1749,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -1757,7 +1757,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-pain": {
-      "title": "Cancer Pain (PDQ®)–Patient Version",
+      "title": "NCI · Cancer Pain (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/pain/pain-pdq",
       "organization": "National Cancer Institute",
       "scope": "개별 통증 평가·기록·의료진과 관리 계획 수립",
@@ -1765,7 +1765,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-palliative": {
-      "title": "Palliative Care in Cancer",
+      "title": "NCI · Palliative Care in Cancer",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "organization": "National Cancer Institute",
       "scope": "진단 단계부터 항암치료와 함께 제공할 수 있는 증상·심리·가족 지지",
@@ -1773,7 +1773,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-sarcoma": {
-      "title": "Soft Tissue Sarcoma Treatment (PDQ®)–Patient Version",
+      "title": "NCI · Soft Tissue Sarcoma Treatment (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/types/soft-tissue-sarcoma/patient/adult-soft-tissue-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "성인 연부조직육종의 아형·계획된 생검·병리 재검·등급과 병기·국소 및 전신치료",
@@ -1781,7 +1781,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-supplements": {
-      "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
+      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "National Cancer Institute",
       "scope": "건강보조제·한약 성분·식품 농축물과 항암제 상호작용 가능성, 약 목록 공유",
@@ -1789,7 +1789,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-breathlessness": {
-      "title": "Shortness of breath",
+      "title": "NHS · Shortness of breath",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",

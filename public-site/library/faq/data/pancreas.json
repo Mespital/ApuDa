@@ -660,7 +660,7 @@
     },
     {
       "n": 41,
-      "q": "췌장암 완치 후에도 추적검사가 중요한 이유",
+      "q": "췌장암 완치 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "치료가 잘 끝나도 췌장암은 재발이 첫 2년 안에 많아요. 재발을 일찍 찾으면 다시 치료 방향을 넓게 논의할 수 있어요. 보통 2년까지 3~6개월, 이후 6~12개월마다 CT(또는 MRI)와 CA19-9를 확인하고, 혈당·영양 상태도 함께 살펴요. 일정은 담당 의료진과 확인하세요.",
       "review": {
         "id": "faq.pancreas.041",
@@ -1844,15 +1844,15 @@
       "scope": "ESPEN 암 영양 권고 인용: 에너지 25~30 kcal/kg/일, 단백질 >1~1.5 g/kg/일; ESPEN 원문이 아닌 2차 인용 표이며 개인 목표는 영양사 평가 필요"
     },
     "common-kcic-fatigue-cause": {
-      "title": "국가암정보센터 · 암관련 피로의 원인",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로의 원인",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://cancer.go.kr/lay1/S1T417C419/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "피로 원인(치료·통증·빈혈·약물·수면·영양·우울), 원인별 관리, 저강도 운동부터 시작(골전이·발열 시 주의)"
     },
     "common-kcic-fatigue-cope": {
-      "title": "국가암정보센터 · 암관련 피로대처",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로대처",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T420C421/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "활동 우선순위·휴식 분배·도움 받기, 균형 잡힌 식사, 낮잠 30분 이내·규칙적 수면, 어지럼·호흡곤란·우울 시 상담"
@@ -2026,7 +2026,7 @@
       "scope": "가족력·유전 변이 고위험군 대상 연 1회 MRI/EUS 감시 연구(조기 발견·생존 향상), 위양성·위음성 위험. 특정 유전자명(BRCA2·PALB2)은 명시 없음"
     },
     "common-espen-cancer-2016": {
-      "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+      "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
       "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
       "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
       "checkedAt": "2026-11-06",

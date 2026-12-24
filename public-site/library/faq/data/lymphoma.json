@@ -669,7 +669,7 @@
     },
     {
       "n": 41,
-      "q": "림프종 완치 후에도 추적검사가 중요한 이유",
+      "q": "림프종 완치 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "완치 판정 뒤에도 일부는 늦게 재발할 수 있고, 특히 저등급 림프종은 오랜 기간 지켜보는 것이 좋아요. 치료로 인한 심장·갑상선 문제나 이차암 같은 늦은 부작용도 몇 년 뒤에 나타날 수 있어요. 담당의가 정한 추적 일정과 장기 검진 계획을 꾸준히 지켜 주세요.",
       "review": {
         "id": "faq.lymphoma.041",
@@ -1691,15 +1691,15 @@
       "scope": "절제 불가능·전이·재발 담도암 1차 면역·항암 병용의 국제 근거; 국내 허가·급여를 증명하는 자료는 아님"
     },
     "lymphoma-kcic-diagnosis": {
-      "title": "국가암정보센터 · 비호지킨 림프종: 진단방법",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 비호지킨 림프종: 진단방법",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=114462&menu_seq=114474",
       "checkedAt": "2026-11-06",
       "scope": "조직검사, 면역조직화학 염색 및 분자·유전 검사로 유형을 구분하는 과정."
     },
     "lymphoma-kcic-types": {
-      "title": "국가암정보센터 · 비호지킨 림프종: 정의 및 종류",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 비호지킨 림프종: 정의 및 종류",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=114462&menu_seq=114466",
       "checkedAt": "2026-11-06",
       "scope": "호지킨 림프종과 비호지킨 림프종의 구분 및 B·T/NK세포 아형 분류."
@@ -1845,8 +1845,8 @@
       "scope": "ESPEN 암 영양 권고 인용: 에너지 25~30 kcal/kg/일, 단백질 >1~1.5 g/kg/일; ESPEN 원문이 아닌 2차 인용 표이며 개인 목표는 영양사 평가 필요"
     },
     "common-kcic-fatigue-cope": {
-      "title": "국가암정보센터 · 암관련 피로대처",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로대처",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T420C421/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "활동 우선순위·휴식 분배·도움 받기, 균형 잡힌 식사, 낮잠 30분 이내·규칙적 수면, 어지럼·호흡곤란·우울 시 상담"
@@ -2034,7 +2034,7 @@
       "scope": "소아 NHL 아형 분포(버킷 ~40%, 림프모구성 ~20%, DLBCL 15~20%, ALCL ~10%)와 성인과 다른 아형 구성"
     },
     "common-espen-cancer-2016": {
-      "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+      "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
       "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
       "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
       "checkedAt": "2026-11-06",

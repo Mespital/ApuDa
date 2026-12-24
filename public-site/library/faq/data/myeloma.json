@@ -1743,7 +1743,7 @@
   ],
   "sources": {
     "fda-tecvayli-icans": {
-      "title": "TECVAYLI — US Prescribing Information (CRS/ICANS)",
+      "title": "FDA · TECVAYLI — US Prescribing Information (CRS/ICANS)",
       "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761291s018lbl.pdf",
       "organization": "US Food and Drug Administration",
       "scope": "이중특이항체 관련 신경독성·중증 증상에 대한 즉시 대응",
@@ -1751,7 +1751,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1760,7 +1760,7 @@
       "sourceUpdated": "2020-01-23"
     },
     "nci-interactions": {
-      "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1768,7 +1768,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-myeloma-patient": {
-      "title": "Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Patient Version",
+      "title": "NCI · Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Patient Version",
       "url": "https://www.cancer.gov/types/myeloma/patient/myeloma-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1776,7 +1776,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-myeloma-hp": {
-      "title": "Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Health Professional Version",
+      "title": "NCI · Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Health Professional Version",
       "url": "https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1784,7 +1784,7 @@
       "evidenceType": "official-evidence-summary"
     },
     "imwg-diagnosis": {
-      "title": "IMWG Criteria for the Diagnosis of Multiple Myeloma",
+      "title": "IMWG · Criteria for the Diagnosis of Multiple Myeloma",
       "url": "https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma",
       "organization": "International Myeloma Foundation / International Myeloma Working Group",
       "checkedAt": "2026-11-02",
@@ -1792,7 +1792,7 @@
       "evidenceType": "professional-consensus-criteria"
     },
     "nhs-myeloma-symptoms": {
-      "title": "Symptoms of myeloma",
+      "title": "NHS · Symptoms of myeloma",
       "url": "https://www.nhs.uk/conditions/myeloma/symptoms/",
       "organization": "영국 국민보건서비스(NHS)",
       "checkedAt": "2026-11-02",
@@ -1801,7 +1801,7 @@
       "sourceUpdated": "2025-05-13"
     },
     "uclh-myeloma-bone": {
-      "title": "Myeloma and bone health",
+      "title": "UCLH(NHS) · Myeloma and bone health",
       "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/myeloma-and-bone-health",
       "organization": "University College London Hospitals NHS Foundation Trust",
       "checkedAt": "2026-11-02",
@@ -1817,7 +1817,7 @@
       "evidenceType": "primary-official-medical-source"
     },
     "imwg-response-2016": {
-      "title": "IMWG response criteria (2016, Kumar et al.) — 요약",
+      "title": "Radiopaedia · IMWG response criteria (2016, Kumar et al.) — 요약",
       "url": "https://radiopaedia.org/articles/international-myeloma-working-group-response-criteria",
       "checkedAt": "2026-12-01",
       "scope": "부분반응 ≥50%, 매우 좋은 부분반응 ≥90%, 완전반응(면역고정 음성·형질세포 <5%), 진행: 최저치 대비 25% 이상(절대 0.5g/dL 이상)"

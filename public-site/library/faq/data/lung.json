@@ -657,7 +657,7 @@
     },
     {
       "n": 41,
-      "q": "폐암 완치 후에도 추적검사가 중요한 이유",
+      "q": "폐암 완치 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "치료가 잘 끝나도 재발이나 새로운 폐암이 생길 수 있어, 일정 기간 정기 흉부 CT로 추적해요. 일찍 발견하면 다시 근치 치료를 할 수 있는 경우도 있어요. 치료 후유증과 흡연 관련 다른 질환도 함께 살필 수 있으니, 추적 간격과 기간을 담당의에게 확인하고 일정을 놓치지 마세요.",
       "review": {
         "id": "faq.lung.041",
@@ -1679,29 +1679,29 @@
       "scope": "제한기 소세포폐암에서 항암방사선 뒤 면역항암제 공고요법이 표준 범주에 포함됨; 국내 허가·급여는 별도 확인"
     },
     "lung-kncc-nsclc-symptoms": {
-      "title": "국가암정보센터 · 비소세포폐암: 일반적 증상",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 비소세포폐암: 일반적 증상",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527135",
       "checkedAt": "2026-11-06",
       "scope": "비소세포폐암의 일반적인 증상과 초기 무증상. 응급 판단 기준을 제시하는 자료는 아님. 원문 최종수정 2019-08-07."
     },
     "lung-kncc-nsclc-diagnosis": {
-      "title": "국가암정보센터 · 비소세포폐암: 진단방법",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 비소세포폐암: 진단방법",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527136",
       "checkedAt": "2026-11-06",
       "scope": "기관지내시경, 초음파 기관지내시경, 경피적 검사 등 진단검사. 원문 최종수정 2019-08-07."
     },
     "lung-kncc-nsclc-treatment": {
-      "title": "국가암정보센터 · 비소세포폐암: 치료방법",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 비소세포폐암: 치료방법",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527140",
       "checkedAt": "2026-11-06",
       "scope": "치료 원칙과 수술·항암화학요법의 개요. 최신 약제나 급여 기준 확인용이 아님. 원문 최종수정 2019-08-07."
     },
     "lung-kncc-nsclc-recurrence": {
-      "title": "국가암정보센터 · 비소세포폐암: 재발 및 전이",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 비소세포폐암: 재발 및 전이",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527142",
       "checkedAt": "2026-11-06",
       "scope": "국소 재발과 원격전이 개요. 개별 증상의 응급 기준 또는 전이 부위별 치료 지침은 아님. 원문 최종수정 2019-08-07."
@@ -1721,8 +1721,8 @@
       "scope": "저선량 CT가 고위험 흡연자의 폐암 사망을 줄인 NLST 근거와 위양성·과잉진단·방사선 위해; 국내 검진 대상 기준은 아님"
     },
     "lung-kncc-screening": {
-      "title": "국가암정보센터 · 국가암검진 사업",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 국가암검진 사업",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "국가 폐암검진 대상(만 54~74세 30갑년 이상 고위험 흡연자)·2년 주기·저선량 CT+금연상담 및 위·간·대장·유방·자궁경부암 검진 항목(2026-08-03 수정); 본인부담 세부와 2026년 이후 확대안은 미반영"
@@ -1896,7 +1896,7 @@
       "scope": "흉통의 흔한 원인(소화기·근육·불안·폐감염·심장), 갑작스럽고 지속되는 흉통·방사통·숨참 동반 시 999. 폐암 침범 통증은 다루지 않음"
     },
     "common-espen-cancer-2016": {
-      "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+      "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
       "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
       "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
       "checkedAt": "2026-11-06",
@@ -1996,13 +1996,13 @@
       "scope": "폐암 병기와 치료 상황별 영상 추적·치료 후 평가"
     },
     "lung-ncc-screening": {
-      "title": "국가암정보센터 · 국가암검진 사업",
+      "title": "국가암지식정보센터 · 국가암검진 사업",
       "url": "https://cancer.go.kr/lay1/S1T261C262/contents.do",
       "checkedAt": "2026-12-05",
       "scope": "국가폐암검진 대상과 저선량 흉부 CT"
     },
     "lung-ncc-infection": {
-      "title": "국가암정보센터 · 항암치료 중 감염",
+      "title": "국가암지식정보센터 · 항암치료 중 감염",
       "url": "https://www.cancer.go.kr/lay1/S1T434C436/contents.do",
       "checkedAt": "2026-12-05",
       "scope": "항암치료 중 발열과 오한 대응"

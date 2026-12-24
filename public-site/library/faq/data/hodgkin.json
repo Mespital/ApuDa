@@ -1739,7 +1739,7 @@
   ],
   "sources": {
     "fda-hodgkin-nivo-2026": {
-      "title": "FDA Approves Nivolumab with AVD for Previously Untreated Hodgkin Lymphoma",
+      "title": "FDA · Nivolumab + AVD approval for previously untreated Hodgkin lymphoma",
       "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-nivolumab-chemotherapy-previously-untreated-hodgkin-lymphoma",
       "organization": "US Food and Drug Administration",
       "scope": "2026-03-20 미국 12세 이상 초치료 III·IV기 고전적 호지킨림프종 승인",
@@ -1747,7 +1747,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1756,7 +1756,7 @@
       "sourceUpdated": "2020-01-23"
     },
     "nci-interactions": {
-      "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1764,7 +1764,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-men": {
-      "title": "Male Fertility and Cancer Treatment",
+      "title": "NCI · Male Fertility and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1772,7 +1772,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-women": {
-      "title": "Female Fertility and Cancer Treatment",
+      "title": "NCI · Female Fertility and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1780,7 +1780,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-hodgkin-patient": {
-      "title": "Hodgkin Lymphoma Treatment (PDQ)–Patient Version",
+      "title": "NCI · Hodgkin Lymphoma Treatment (PDQ)–Patient Version",
       "url": "https://www.cancer.gov/types/lymphoma/patient/adult-hodgkin-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1788,7 +1788,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-hodgkin-hp": {
-      "title": "Hodgkin Lymphoma Treatment (PDQ)–Health Professional Version",
+      "title": "NCI · Hodgkin Lymphoma Treatment (PDQ)–Health Professional Version",
       "url": "https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
