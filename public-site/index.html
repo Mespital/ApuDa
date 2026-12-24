@@ -908,7 +908,7 @@
         <span class="thumb"><svg viewBox="0 0 92 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="92" height="70" fill="#F5F3F0"/><rect x="8" y="8" width="76" height="20" rx="4" fill="#fff" stroke="#E2DDD7"/><rect x="8" y="8" width="76" height="7" rx="4" fill="#A8321F"/><rect x="8" y="11" width="76" height="4" fill="#A8321F"/><rect x="13" y="19" width="40" height="3.2" rx="1.6" fill="#1C1917"/><rect x="13" y="24" width="26" height="2.4" rx="1.2" fill="#9A918C"/><rect x="8" y="32" width="76" height="14" rx="4" fill="#fff" stroke="#E2DDD7"/><rect x="8" y="32" width="4" height="14" rx="2" fill="#B07C10"/><rect x="17" y="36" width="34" height="2.8" rx="1.4" fill="#5F6570"/><rect x="17" y="41" width="22" height="2.4" rx="1.2" fill="#BFC6CE"/><rect x="8" y="50" width="76" height="14" rx="4" fill="#fff" stroke="#E2DDD7"/><rect x="8" y="50" width="4" height="14" rx="2" fill="#2F6357"/><rect x="17" y="54" width="30" height="2.8" rx="1.4" fill="#5F6570"/><rect x="17" y="59" width="18" height="2.4" rx="1.2" fill="#BFC6CE"/></svg></span>
         <span class="body">
           <span class="nm">ApuDa<em>.pet</em><span class="who">반려동물</span></span>
-          <p class="ds">지금 병원에 가야 할지, 집에서 지켜봐도 될지 증상으로 판단합니다.
+          <p class="ds">증상을 정리해 동물병원에 연락할 때 참고할 안내를 보여 드립니다. 진단은 수의사가 합니다.
            병원에 그대로 보여줄 사전 문진 요약도 만들어 드립니다.</p>
           <span class="go">증상 문진 열기 &rsaquo;</span>
         </span>
@@ -918,7 +918,7 @@
         <span class="body">
           <span class="nm">ApuDa<em>.farm</em><span class="who">축산 농가</span></span>
           <p class="ds">우리 농장에서 가장 가까운 가축전염병 발생지가 몇 km인지 계산하고,
-           증상이 신고 대상인지 알려드립니다. 매일 자동으로 갱신됩니다.</p>
+           의심 증상과 신고 방법을 안내합니다. 신고 여부 판단은 가축방역관이 합니다. 매일 자동으로 갱신됩니다.</p>
           <span class="go">발생 현황 보기 &rsaquo;</span>
         </span>
       </a>
@@ -1769,7 +1769,8 @@
   });
 })();
 </script>
-<script src="/assets/apuda-bot.js?v=20261208-reconcile-safety" data-context="home" defer></script>
+<!-- 길잡이(약 630KB)는 첫 화면이 다 뜬 뒤 불러온다 (감수단 2026-12-24). -->
+<script>(function(){function load(){if(window.ApudaBot||document.getElementById('apuda-bot-loader'))return;var s=document.createElement('script');s.id='apuda-bot-loader';s.src='/assets/apuda-bot.js?v=20261224-idle';s.setAttribute('data-context','home');document.body.appendChild(s)}function idle(){if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1500)}if(document.readyState==='complete')idle();else window.addEventListener('load',idle,{once:true})})();</script>
 
 <!-- 2026-10-31 환자감수단 P0: 상황별 시작점 · 패밀리 간판 정리 -->
 <style>

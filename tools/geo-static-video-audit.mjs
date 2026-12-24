@@ -56,7 +56,14 @@ try {
   // Reverse only the reviewed 2026-12-23 sitemap addition of /privacy/ and /terms/ for the historical fingerprint.
   const legalPagesLine = "  '/privacy/', '/terms/',\n";
   assert.equal(historicalSource.split(legalPagesLine).length, 2, 'Expected exactly one reviewed legal-pages sitemap line');
-  const historicalWithoutDiscovery = historicalSource.replace(discoveryNavigationBlock, '').replace(legalPagesLine, '');
+  // Reverse only the reviewed 2026-12-24 /emergency/ sitemap opt-in and FAQ notice wording for the historical fingerprint.
+  const emergencyLine = "  '/emergency/',\n";
+  const emergencyComment = "  // /emergency/ is deliberately noindex, so it stays out of the sitemap and llms.txt.\n";
+  assert.equal(historicalSource.split(emergencyLine).length, 2, 'Expected exactly one reviewed emergency sitemap line');
+  const noticeNew = '진단·치료·약물 변경은 담당 의료진과 상의하세요.';
+  const noticeOld = '진단·치료·약물 변경은 반드시 담당 의료진과 상의하세요.';
+  assert.equal(historicalSource.split(noticeNew).length, 3, 'Expected two reviewed FAQ notice lines');
+  const historicalWithoutDiscovery = historicalSource.replace(discoveryNavigationBlock, '').replace(legalPagesLine, '').replace(emergencyLine, emergencyComment).replaceAll(noticeNew, noticeOld);
   const blob = createHash('sha1').update('blob ' + Buffer.byteLength(historicalWithoutDiscovery, 'utf8') + '\0').update(historicalWithoutDiscovery).digest('hex');
   assert.equal(blob, '87ad547fda14d580e694e24c7ccab46e3361a1fc', 'Generator changed beyond the verified GEO16 patch; review baseline explicitly');
   await writeFile(generator, baselineSource, 'utf8');
