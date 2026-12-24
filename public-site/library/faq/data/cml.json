@@ -1745,7 +1745,7 @@
   ],
   "sources": {
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1754,7 +1754,7 @@
       "sourceUpdated": "2020-01-23"
     },
     "nci-interactions": {
-      "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1762,7 +1762,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-men": {
-      "title": "Male Fertility and Cancer Treatment",
+      "title": "NCI · Male Fertility and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1770,7 +1770,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-women": {
-      "title": "Female Fertility and Cancer Treatment",
+      "title": "NCI · Female Fertility and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1778,7 +1778,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-cml-patient": {
-      "title": "Chronic Myeloid Leukemia Treatment (PDQ)–Patient Version",
+      "title": "NCI · Chronic Myeloid Leukemia Treatment (PDQ)–Patient Version",
       "url": "https://www.cancer.gov/types/leukemia/patient/cml-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1786,7 +1786,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "eln-cml-2025": {
-      "title": "2025 European LeukemiaNet recommendations for the management of chronic myeloid leukemia",
+      "title": "ELN · 2025 European LeukemiaNet recommendations for the management of chronic myeloid leukemia",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12310532/",
       "organization": "European LeukemiaNet / Leukemia",
       "checkedAt": "2026-11-02",
@@ -1795,7 +1795,7 @@
       "sourceUpdated": "2025-07-11"
     },
     "bcu-cml-treatment": {
-      "title": "Chronic myeloid leukemia (CML) treatment",
+      "title": "Blood Cancer United · Chronic myeloid leukemia (CML) treatment",
       "url": "https://bloodcancerunited.org/blood-cancer/leukemia/chronic-myeloid-leukemia-cml/treatment",
       "organization": "Blood Cancer United(구 Leukemia & Lymphoma Society)",
       "checkedAt": "2026-11-02",
@@ -1803,7 +1803,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "medlineplus-dasatinib": {
-      "title": "Dasatinib — MedlinePlus Drug Information",
+      "title": "MedlinePlus · Dasatinib — Drug Information",
       "url": "https://www.medlineplus.gov/druginfo/meds/a607063.html",
       "organization": "미국 국립의학도서관(NLM) / American Society of Health-System Pharmacists",
       "checkedAt": "2026-11-02",
@@ -1836,7 +1836,7 @@
       "evidenceType": "primary-official-medical-source"
     },
     "eln2025-cml-tfr-table": {
-      "title": "ELN 2025 criteria for TKI discontinuation in chronic-phase CML (표)",
+      "title": "ELN · 2025 criteria for TKI discontinuation in chronic-phase CML (표)",
       "url": "https://karger.com/view-large/17954982",
       "checkedAt": "2026-12-01",
       "scope": "TKI 5년 초과, MR4 3년 초과 또는 MR4.5 2년 초과, 중단 후 6~8주→2개월→3~6개월 간격 PCR, MMR 소실 시 재시작"

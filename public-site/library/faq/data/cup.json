@@ -1756,7 +1756,7 @@
   ],
   "sources": {
     "nci-cam": {
-      "title": "Complementary and Alternative Medicine",
+      "title": "NCI · Complementary and Alternative Medicine",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam",
       "organization": "National Cancer Institute",
       "scope": "특정 식품·보조제가 암을 치료·재발 예방한다는 근거 부재와 표준치료 대체 금지",
@@ -1764,7 +1764,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-cup": {
-      "title": "Carcinoma of Unknown Primary Treatment (PDQ®)–Patient Version",
+      "title": "NCI · Carcinoma of Unknown Primary Treatment (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/types/unknown-primary/patient/unknown-primary-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "원발부위 미상 암의 정의·조직검사·검사 선택·치료 결정 및 원발부위 확인 후 변화",
@@ -1772,7 +1772,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-cup-hp": {
-      "title": "Cancer of Unknown Primary (CUP) Treatment (PDQ®)–Health Professional Version",
+      "title": "NCI · Cancer of Unknown Primary (CUP) Treatment (PDQ®)–Health Professional Version",
       "url": "https://www.cancer.gov/types/unknown-primary/hp/unknown-primary-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "병리·분자검사와 치료 가능한 특정 임상군·국소치료 및 전신치료. 미국 허가를 한국 허가·급여로 해석하지 않음",
@@ -1780,7 +1780,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -1788,7 +1788,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-pain": {
-      "title": "Cancer Pain (PDQ®)–Patient Version",
+      "title": "NCI · Cancer Pain (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/pain/pain-pdq",
       "organization": "National Cancer Institute",
       "scope": "개별 통증 평가·기록·의료진과 관리 계획 수립",
@@ -1796,7 +1796,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-palliative": {
-      "title": "Palliative Care in Cancer",
+      "title": "NCI · Palliative Care in Cancer",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "organization": "National Cancer Institute",
       "scope": "진단 단계부터 항암치료와 함께 제공할 수 있는 증상·심리·가족 지지",
@@ -1804,7 +1804,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-supplements": {
-      "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
+      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "National Cancer Institute",
       "scope": "건강보조제·한약 성분·식품 농축물과 항암제 상호작용 가능성, 약 목록 공유",
@@ -1812,7 +1812,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-breathlessness": {
-      "title": "Shortness of breath",
+      "title": "NHS · Shortness of breath",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",

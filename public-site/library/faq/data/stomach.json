@@ -670,7 +670,7 @@
     },
     {
       "n": 41,
-      "q": "위암 완치 후에도 추적검사가 중요한 이유",
+      "q": "위암 완치 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "치료가 잘 끝나도 재발은 대부분 5년 안에 생겨 적어도 5년은 추적을 이어 가는 것이 좋아요. 또 남은 위에 새 암이 생길 수 있어 내시경 추적이 중요하고, 위절제 후 빈혈·비타민 B12 부족 같은 문제도 검사로 찾을 수 있어요. 다음 검사 일정을 달력에 적어 두세요.",
       "review": {
         "id": "faq.stomach.041",
@@ -1696,22 +1696,22 @@
       "scope": "2026-10-01부터 CLDN18.2 양성·HER2 음성 절제 불가능 국소진행·전이성 위선암·위식도접합부선암 1차, 플루오로피리미딘·백금 항암 병용 시 급여(보도 기준)"
     },
     "stomach-kncc-treatment": {
-      "title": "국가암정보센터 · 위암 치료방법",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 위암 치료방법",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C213/cancer/view.do?cancer_seq=4661&menu_seq=4677",
       "checkedAt": "2026-11-06",
       "scope": "내시경 점막하박리술, 위아전·전절제·근위부·유문보존 수술, 개복·복강경·로봇 접근, 보조·선행·고식적 항암, 방사선은 거의 쓰지 않고 완화 목적. 증상·진단 본문은 없음"
     },
     "stomach-kncc-diet": {
-      "title": "국가암정보센터 · 위암 식생활(위 수술 후 식생활 포함)",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 위암 식생활(위 수술 후 식생활 포함)",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C213/cancer/view.do?cancer_seq=4661&menu_seq=4683",
       "checkedAt": "2026-11-06",
       "scope": "짠·탄 음식·흡연·과음 제한, 위절제 후 덤핑 예방(하루 6회 소량, 천천히, 식후 30~60분 뒤 수분), 체중 감소 시 간식, 근거 없는 보조식품 경계. 2019-11 갱신본"
     },
     "stomach-kncc-screening": {
-      "title": "국가암정보센터 · 국가암검진 사업",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 국가암검진 사업",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "위암 검진 만 40세 이상 2년 주기 위내시경(필요 시 조직진단), 수면·헬리코박터 검사는 본인부담. 비용·대상 세부는 공단 확인 필요"
@@ -1850,15 +1850,15 @@
       "scope": "ESPEN 암 영양 권고 인용: 에너지 25~30 kcal/kg/일, 단백질 >1~1.5 g/kg/일; ESPEN 원문이 아닌 2차 인용 표이며 개인 목표는 영양사 평가 필요"
     },
     "common-kcic-fatigue-cause": {
-      "title": "국가암정보센터 · 암관련 피로의 원인",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로의 원인",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://cancer.go.kr/lay1/S1T417C419/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "피로 원인(치료·통증·빈혈·약물·수면·영양·우울), 원인별 관리, 저강도 운동부터 시작(골전이·발열 시 주의)"
     },
     "common-kcic-fatigue-cope": {
-      "title": "국가암정보센터 · 암관련 피로대처",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로대처",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T420C421/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "활동 우선순위·휴식 분배·도움 받기, 균형 잡힌 식사, 낮잠 30분 이내·규칙적 수면, 어지럼·호흡곤란·우울 시 상담"
@@ -2039,7 +2039,7 @@
       "scope": "소화불량·윗배 통증 원인(위산·헬리코박터·궤양·역류·드물게 위암), 55세 이상·체중 감소·삼킴 곤란·반복 구토·빈혈·혈변/토혈 시 진료, 위내시경"
     },
     "common-espen-cancer-2016": {
-      "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+      "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
       "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
       "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
       "checkedAt": "2026-11-06",

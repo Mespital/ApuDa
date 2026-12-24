@@ -657,7 +657,7 @@
     },
     {
       "n": 41,
-      "q": "전립선암 완치 후에도 추적검사가 중요한 이유",
+      "q": "전립선암 완치 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "치료 후 오랜 시간이 지나 PSA가 다시 오르는 경우가 있어, 꾸준한 추적검사로 일찍 발견하면 구제 방사선 등 치료 선택지가 넓어져요. 호르몬치료의 장기 영향(뼈·심혈관)과 배뇨·성기능 문제도 함께 점검할 수 있어요. 언제까지, 얼마 간격으로 PSA를 볼지 담당의와 정해 두세요.",
       "review": {
         "id": "faq.prostate.041",
@@ -1674,22 +1674,22 @@
       "scope": "절제 불가능·전이·재발 담도암 1차 면역·항암 병용의 국제 근거; 국내 허가·급여를 증명하는 자료는 아님"
     },
     "prostate-kcic-symptoms": {
-      "title": "국가암정보센터 · 전립선암: 일반적 증상",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 전립선암: 일반적 증상",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4949&menu_seq=4960",
       "checkedAt": "2026-11-06",
       "scope": "초기 증상이 없을 수 있다는 설명과 배뇨 증상, 뼈 전이 시 통증 등. 응급 판단 기준 자료는 아님."
     },
     "prostate-kcic-diagnosis": {
-      "title": "국가암정보센터 · 전립선암: 진단방법",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 전립선암: 진단방법",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4949&menu_seq=4961",
       "checkedAt": "2026-11-06",
       "scope": "전립선 MRI와 PSMA PET/CT의 용도. 개별 판독이나 치료 반응을 판단하는 자료는 아님."
     },
     "prostate-kcic-treatment": {
-      "title": "국가암정보센터 · 전립선암: 치료방법",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 전립선암: 치료방법",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4949&menu_seq=4965",
       "checkedAt": "2026-11-06",
       "scope": "전이성 전립선암 치료와 호르몬·표적·방사성리간드 치료 등의 개요. 개별 약제의 허가·급여 확인용이 아님."

@@ -1757,7 +1757,7 @@
   ],
   "sources": {
     "cap-aml-who-icc": {
-      "title": "What's New in AML Classification — WHO 2022 vs ICC",
+      "title": "CAP · What's New in AML Classification — WHO 2022 vs ICC",
       "url": "https://www.cap.org/article/whats-new-in-aml-classification-who-2022-vs-international-consensus-classification/",
       "organization": "College of American Pathologists",
       "scope": "AML-MR에서 형태학적 이형성 단독 기준의 제외",
@@ -1765,7 +1765,7 @@
       "checkedAt": "2026-11-08"
     },
     "cdc-contact-vaccines": {
-      "title": "Altered Immunocompetence — Vaccination of Contacts",
+      "title": "CDC · Altered Immunocompetence — Vaccination of Contacts",
       "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/altered-immunocompetence.html",
       "organization": "US Centers for Disease Control and Prevention",
       "scope": "면역저하 환자의 가족 생백신·접촉 예외",
@@ -1773,7 +1773,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1782,7 +1782,7 @@
       "sourceUpdated": "2020-01-23"
     },
     "nci-bleeding": {
-      "title": "Bleeding and Bruising (Thrombocytopenia) and Cancer Treatment",
+      "title": "NCI · Bleeding and Bruising (Thrombocytopenia) and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/bleeding-bruising",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1791,7 +1791,7 @@
       "sourceUpdated": "2022-12-29"
     },
     "nci-interactions": {
-      "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1799,7 +1799,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-men": {
-      "title": "Male Fertility and Cancer Treatment",
+      "title": "NCI · Male Fertility and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1807,7 +1807,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-women": {
-      "title": "Female Fertility and Cancer Treatment",
+      "title": "NCI · Female Fertility and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1815,7 +1815,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-aml-patient": {
-      "title": "Acute Myeloid Leukemia Treatment (PDQ)–Patient Version",
+      "title": "NCI · Acute Myeloid Leukemia Treatment (PDQ)–Patient Version",
       "url": "https://www.cancer.gov/types/leukemia/patient/adult-aml-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1824,7 +1824,7 @@
       "sourceUpdated": "2025-05-16"
     },
     "nci-aml-hp": {
-      "title": "Acute Myeloid Leukemia Treatment (PDQ)–Health Professional Version",
+      "title": "NCI · Acute Myeloid Leukemia Treatment (PDQ)–Health Professional Version",
       "url": "https://www.cancer.gov/types/leukemia/hp/adult-aml-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1832,7 +1832,7 @@
       "evidenceType": "official-evidence-summary"
     },
     "eln-apl-emergency": {
-      "title": "Management of acute promyelocytic leukemia: updated recommendations from an expert panel of the European LeukemiaNet",
+      "title": "ELN · Management of acute promyelocytic leukemia: updated recommendations from an expert panel of the European LeukemiaNet",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6509567/",
       "organization": "European LeukemiaNet / Blood",
       "checkedAt": "2026-11-02",

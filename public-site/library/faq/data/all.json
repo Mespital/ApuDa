@@ -1757,7 +1757,7 @@
   ],
   "sources": {
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1766,7 +1766,7 @@
       "sourceUpdated": "2020-01-23"
     },
     "nci-bleeding": {
-      "title": "Bleeding and Bruising (Thrombocytopenia) and Cancer Treatment",
+      "title": "NCI · Bleeding and Bruising (Thrombocytopenia) and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/bleeding-bruising",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1775,7 +1775,7 @@
       "sourceUpdated": "2022-12-29"
     },
     "nci-fertility-men": {
-      "title": "Male Fertility and Cancer Treatment",
+      "title": "NCI · Male Fertility and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1783,7 +1783,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-women": {
-      "title": "Female Fertility and Cancer Treatment",
+      "title": "NCI · Female Fertility and Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1791,7 +1791,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-all-patient": {
-      "title": "Acute Lymphoblastic Leukemia Treatment (PDQ)–Patient Version",
+      "title": "NCI · Acute Lymphoblastic Leukemia Treatment (PDQ)–Patient Version",
       "url": "https://www.cancer.gov/types/leukemia/patient/adult-all-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1799,7 +1799,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-all-hp": {
-      "title": "Acute Lymphoblastic Leukemia Treatment (PDQ)–Health Professional Version",
+      "title": "NCI · Acute Lymphoblastic Leukemia Treatment (PDQ)–Health Professional Version",
       "url": "https://www.cancer.gov/types/leukemia/hp/adult-all-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1807,7 +1807,7 @@
       "evidenceType": "official-evidence-summary"
     },
     "bcu-all-diagnosis": {
-      "title": "Acute lymphoblastic leukemia (ALL) diagnosis",
+      "title": "Blood Cancer United · Acute lymphoblastic leukemia (ALL) diagnosis",
       "url": "https://bloodcancerunited.org/blood-cancer/leukemia/acute-lymphoblastic-leukemia-all/diagnosis",
       "organization": "Blood Cancer United(구 Leukemia & Lymphoma Society)",
       "checkedAt": "2026-11-02",
@@ -1815,7 +1815,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "lls-adult-all-2024": {
-      "title": "Acute Lymphoblastic Leukemia in Adults — Revised 2024",
+      "title": "LLS · Acute Lymphoblastic Leukemia in Adults — Revised 2024",
       "url": "https://www.lls.org/sites/default/files/2024-05/PS33_AdultALL_2024_FINAL.pdf",
       "organization": "Leukemia & Lymphoma Society",
       "checkedAt": "2026-11-02",
@@ -1823,7 +1823,7 @@
       "evidenceType": "official-patient-booklet"
     },
     "bcu-all-treatment": {
-      "title": "Acute lymphoblastic leukemia (ALL) treatment",
+      "title": "Blood Cancer United · Acute lymphoblastic leukemia (ALL) treatment",
       "url": "https://bloodcancerunited.org/blood-cancer/leukemia/acute-lymphoblastic-leukemia-all/treatment",
       "organization": "Blood Cancer United(구 Leukemia & Lymphoma Society)",
       "checkedAt": "2026-11-02",
@@ -1831,7 +1831,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-tumor-lysis": {
-      "title": "NCI Dictionary of Cancer Terms — tumor lysis syndrome",
+      "title": "NCI · Dictionary of Cancer Terms — tumor lysis syndrome",
       "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/tumor-lysis-syndrome",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1879,7 +1879,7 @@
       "scope": "아졸계 항진균제가 빈크리스틴 대사를 억제해 심한 신경독성"
     },
     "cpic-thiopurine-2018": {
-      "title": "CPIC Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2018 Update",
+      "title": "CPIC · Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2018 Update",
       "url": "https://pubmed.ncbi.nlm.nih.gov/30447069/",
       "checkedAt": "2026-12-01",
       "scope": "TPMT·NUDT15 유전형에 따른 메르캅토퓨린 시작 용량 조정"

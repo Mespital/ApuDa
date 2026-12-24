@@ -174,8 +174,8 @@
           "evidenceType": "primary-official-medical-source"
         },
         "lung-kncc-nsclc-symptoms": {
-          "title": "국가암정보센터 · 비소세포폐암: 일반적 증상",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 비소세포폐암: 일반적 증상",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527135",
           "checkedAt": "2026-11-06",
           "scope": "비소세포폐암의 일반적인 증상과 초기 무증상. 응급 판단 기준을 제시하는 자료는 아님. 원문 최종수정 2019-08-07."
@@ -195,8 +195,8 @@
           "scope": "저선량 CT가 고위험 흡연자의 폐암 사망을 줄인 NLST 근거와 위양성·과잉진단·방사선 위해; 국내 검진 대상 기준은 아님"
         },
         "lung-kncc-nsclc-diagnosis": {
-          "title": "국가암정보센터 · 비소세포폐암: 진단방법",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 비소세포폐암: 진단방법",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527136",
           "checkedAt": "2026-11-06",
           "scope": "기관지내시경, 초음파 기관지내시경, 경피적 검사 등 진단검사. 원문 최종수정 2019-08-07."
@@ -230,8 +230,8 @@
           "scope": "진행성 비소세포폐암의 PD-L1 조직 단백질 검사와 유전자 검사 구별"
         },
         "lung-kncc-nsclc-treatment": {
-          "title": "국가암정보센터 · 비소세포폐암: 치료방법",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 비소세포폐암: 치료방법",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527140",
           "checkedAt": "2026-11-06",
           "scope": "치료 원칙과 수술·항암화학요법의 개요. 최신 약제나 급여 기준 확인용이 아님. 원문 최종수정 2019-08-07."
@@ -264,8 +264,8 @@
           "scope": "암 치료 중 발열·오한 등 감염 신호와 의료진 연락; 약 복용 전 상담"
         },
         "lung-kncc-nsclc-recurrence": {
-          "title": "국가암정보센터 · 비소세포폐암: 재발 및 전이",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 비소세포폐암: 재발 및 전이",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4061&menu_seq=20527142",
           "checkedAt": "2026-11-06",
           "scope": "국소 재발과 원격전이 개요. 개별 증상의 응급 기준 또는 전이 부위별 치료 지침은 아님. 원문 최종수정 2019-08-07."
@@ -299,8 +299,8 @@
           "scope": "0~10 통증 척도, 중등도 이상 통증의 마약성 진통제, 변비 등 부작용 예방, 뼈 전이 통증의 완화 방사선; 일부에서 중독 가능성을 언급(중독 위험 '낮다'는 단정은 없음)"
         },
         "lung-kncc-screening": {
-          "title": "국가암정보센터 · 국가암검진 사업",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 국가암검진 사업",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do",
           "checkedAt": "2026-11-06",
           "scope": "국가 폐암검진 대상(만 54~74세 30갑년 이상 고위험 흡연자)·2년 주기·저선량 CT+금연상담 및 위·간·대장·유방·자궁경부암 검진 항목(2026-08-03 수정); 본인부담 세부와 2026년 이후 확대안은 미반영"
@@ -341,7 +341,7 @@
           "scope": "매년 불활성화 독감 주사(코 분무형 제외), 폐렴구균 백신, 면역저하 시 생백신 비권장, 대상포진 백신은 생백신 아님, 가족·보호자 접종; 국내 접종 일정·급여는 아님"
         },
         "common-espen-cancer-2016": {
-          "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+          "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
           "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
           "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
           "checkedAt": "2026-11-06",
@@ -403,7 +403,7 @@
           "scope": "폐암 병기와 치료 상황별 영상 추적·치료 후 평가"
         },
         "lung-ncc-screening": {
-          "title": "국가암정보센터 · 국가암검진 사업",
+          "title": "국가암지식정보센터 · 국가암검진 사업",
           "url": "https://cancer.go.kr/lay1/S1T261C262/contents.do",
           "checkedAt": "2026-12-05",
           "scope": "국가폐암검진 대상과 저선량 흉부 CT"
@@ -444,7 +444,7 @@
           "scope": "ESPEN 암 영양 권고 인용: 에너지 25~30 kcal/kg/일, 단백질 >1~1.5 g/kg/일; ESPEN 원문이 아닌 2차 인용 표이며 개인 목표는 영양사 평가 필요"
         },
         "lung-ncc-infection": {
-          "title": "국가암정보센터 · 항암치료 중 감염",
+          "title": "국가암지식정보센터 · 항암치료 중 감염",
           "url": "https://www.cancer.go.kr/lay1/S1T434C436/contents.do",
           "checkedAt": "2026-12-05",
           "scope": "항암치료 중 발열과 오한 대응"
@@ -747,7 +747,7 @@
           "scope": "초음파·세침흡인검사·중심침생검을 고려하는 상황"
         },
         "thy-bethesda": {
-          "title": "2023년 베데스다 갑상선 세포검사 분류 3판",
+          "title": "Thyroid (2023) · 2023년 베데스다 갑상선 세포검사 분류 3판",
           "organization": "Bethesda 분류 연구진",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37427847/",
           "checkedAt": "2026-12-07",
@@ -859,8 +859,8 @@
           "scope": "항암·표적치료 부작용 주제 색인(피로·악액질·설사·변비·구강·오심구토·성건강 등); 개별 관리법은 하위 페이지, 갑상선암 특이 내용 아님"
         },
         "thyroid-kncc-screening": {
-          "title": "국가암정보센터 · 국가암검진 사업",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 국가암검진 사업",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do",
           "checkedAt": "2026-11-06",
           "scope": "국가암검진 항목(위·간·폐·대장·유방·자궁경부)과 대상 연령·주기(2026-08-03 수정) — 갑상선암은 국가암검진 항목에 없음; 갑상선 검진 권고안 자체는 아님"
@@ -977,7 +977,7 @@
           "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
         },
         "common-espen-cancer-2016": {
-          "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+          "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
           "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
           "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
           "checkedAt": "2026-11-06",
@@ -1293,8 +1293,8 @@
           "scope": "암·치료와 관련된 피로의 원인, 의료진에게 알릴 변화, 운동과 일상 관리 안내."
         },
         "common-kcic-fatigue-cause": {
-          "title": "국가암정보센터 · 암관련 피로의 원인",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 암관련 피로의 원인",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://cancer.go.kr/lay1/S1T417C419/contents.do",
           "checkedAt": "2026-11-06",
           "scope": "피로 원인(치료·통증·빈혈·약물·수면·영양·우울), 원인별 관리, 저강도 운동부터 시작(골전이·발열 시 주의)"
@@ -1307,8 +1307,8 @@
           "scope": "중등도~중증 암 통증의 마약성 진통제, 처방대로 사용 시 대부분 안전, 변비 부작용, 통증 점수 기록; 1차 매핑(colorectal/stomach-nci-pain)에서 확인된 URL"
         },
         "common-kcic-fatigue-cope": {
-          "title": "국가암정보센터 · 암관련 피로대처",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 암관련 피로대처",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/S1T420C421/contents.do",
           "checkedAt": "2026-11-06",
           "scope": "활동 우선순위·휴식 분배·도움 받기, 균형 잡힌 식사, 낮잠 30분 이내·규칙적 수면, 어지럼·호흡곤란·우울 시 상담"
@@ -1321,7 +1321,7 @@
           "scope": "매년 불활성화 독감 주사(코 분무형 제외), 폐렴구균 백신, 면역저하 시 생백신 비권장, 대상포진 백신은 생백신 아님, 가족·보호자 접종; 국내 접종 일정·급여는 아님"
         },
         "common-espen-cancer-2016": {
-          "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+          "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
           "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
           "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
           "checkedAt": "2026-11-06",
@@ -1902,7 +1902,7 @@
           "scope": "주 150~300분 중강도 유산소+주 2회 이상 근력운동, 천천히 시작, 뼈 전이·혈구 감소 등 주의; 1차 매핑(kidney/pancreas-acs-activity)에서 확인된 URL"
         },
         "liver-easl-nutrition": {
-          "title": "EASL Clinical Practice Guidelines on nutrition in chronic liver disease (J Hepatol 2019;70:172-193)",
+          "title": "EASL · Clinical Practice Guidelines on nutrition in chronic liver disease (J Hepatol 2019;70:172-193)",
           "organization": "European Association for the Study of the Liver",
           "url": "https://easl.eu/publication/guideline-nutrition-in-chronic-liver-disease/",
           "checkedAt": "2026-11-06",
@@ -1971,8 +1971,8 @@
           "scope": "암·치료와 관련된 피로의 원인, 의료진에게 알릴 변화, 운동과 일상 관리 안내."
         },
         "common-kcic-fatigue-cause": {
-          "title": "국가암정보센터 · 암관련 피로의 원인",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 암관련 피로의 원인",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://cancer.go.kr/lay1/S1T417C419/contents.do",
           "checkedAt": "2026-11-06",
           "scope": "피로 원인(치료·통증·빈혈·약물·수면·영양·우울), 원인별 관리, 저강도 운동부터 시작(골전이·발열 시 주의)"
@@ -2002,8 +2002,8 @@
           "scope": "간암 파열: 드물지만 치명적, 급성 복통·혈역학 불안정"
         },
         "common-kcic-fatigue-cope": {
-          "title": "국가암정보센터 · 암관련 피로대처",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 암관련 피로대처",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/S1T420C421/contents.do",
           "checkedAt": "2026-11-06",
           "scope": "활동 우선순위·휴식 분배·도움 받기, 균형 잡힌 식사, 낮잠 30분 이내·규칙적 수면, 어지럼·호흡곤란·우울 시 상담"
@@ -2035,7 +2035,7 @@
           "scope": "매년 불활성화 독감 주사(코 분무형 제외), 폐렴구균 백신, 면역저하 시 생백신 비권장, 대상포진 백신은 생백신 아님, 가족·보호자 접종; 국내 접종 일정·급여는 아님"
         },
         "common-espen-cancer-2016": {
-          "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+          "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
           "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
           "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
           "checkedAt": "2026-11-06",
@@ -2348,15 +2348,15 @@
           "evidenceType": "official-source"
         },
         "lymphoma-kcic-diagnosis": {
-          "title": "국가암정보센터 · 비호지킨 림프종: 진단방법",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 비호지킨 림프종: 진단방법",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=114462&menu_seq=114474",
           "checkedAt": "2026-11-06",
           "scope": "조직검사, 면역조직화학 염색 및 분자·유전 검사로 유형을 구분하는 과정."
         },
         "lymphoma-kcic-types": {
-          "title": "국가암정보센터 · 비호지킨 림프종: 정의 및 종류",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 비호지킨 림프종: 정의 및 종류",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=114462&menu_seq=114466",
           "checkedAt": "2026-11-06",
           "scope": "호지킨 림프종과 비호지킨 림프종의 구분 및 B·T/NK세포 아형 분류."
@@ -2515,8 +2515,8 @@
           "scope": "암·치료와 관련된 피로의 원인, 의료진에게 알릴 변화, 운동과 일상 관리 안내."
         },
         "common-kcic-fatigue-cope": {
-          "title": "국가암정보센터 · 암관련 피로대처",
-          "organization": "국립암센터 국가암정보센터",
+          "title": "국가암지식정보센터 · 암관련 피로대처",
+          "organization": "국립암센터 국가암지식정보센터",
           "url": "https://www.cancer.go.kr/lay1/S1T420C421/contents.do",
           "checkedAt": "2026-11-06",
           "scope": "활동 우선순위·휴식 분배·도움 받기, 균형 잡힌 식사, 낮잠 30분 이내·규칙적 수면, 어지럼·호흡곤란·우울 시 상담"
@@ -2550,7 +2550,7 @@
           "scope": "노인포괄평가 영역(기능·낙상·인지·약물·영양·정서·사회지지·동반질환·가치), 나이만으로 결정하지 않음, 부작용·입원 감소와 연관"
         },
         "common-espen-cancer-2016": {
-          "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+          "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
           "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
           "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
           "checkedAt": "2026-11-06",
@@ -3174,7 +3174,7 @@
           "sourceUpdated": "2025-11-25"
         },
         "esgo-fertility-sparing": {
-          "title": "ESGO/ESHRE/ESGE Guidelines for Fertility-Sparing Treatment of Endometrial Carcinoma",
+          "title": "ESGO/ESHRE/ESGE · Guidelines for Fertility-Sparing Treatment of Endometrial Carcinoma",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10392114/",
           "organization": "ESGO / ESHRE / ESGE",
           "scope": "가임력 보존 치료의 3~6개월 조직학적 평가와 필요시 영상",
@@ -3382,7 +3382,7 @@
           "evidenceType": "official-source-ai-draft"
         },
         "cap-esophagus-ajcc8": {
-          "title": "CAP Esophagus Resection Protocol — AJCC 8th Edition",
+          "title": "CAP · Esophagus Resection Protocol — AJCC 8th Edition",
           "url": "https://www.cap.org/wp-content/uploads/protocols/Esophagus_4.2.0.1.REL_CAPCP.pdf?download=true",
           "organization": "College of American Pathologists",
           "scope": "실제 식도위접합부 침범 여부와 2cm 병기 기준",
@@ -3914,7 +3914,7 @@
           "scope": "LDH 검사와 비특이적 상승"
         },
         "eau-testicular-2021-changes": {
-          "title": "EAU Guidelines on Testicular Cancer — summary of changes 2021",
+          "title": "EAU · Guidelines on Testicular Cancer — summary of changes 2021",
           "url": "https://uroweb.org/guidelines/testicular-cancer/summary-of-changes/2021",
           "checkedAt": "2026-12-01",
           "scope": "표지자(AFP·β-hCG·LDH)는 수술 전후·추적 내내 측정, 좋음 예후 비정상피종은 BEP×3이 표준, 중간 예후는 BEP×4"
@@ -4757,7 +4757,7 @@
       "coreFaq": true,
       "sources": {
         "cuh-steroids": {
-          "title": "Living with a brain tumour: Taking steroids",
+          "title": "Cambridge University Hospitals(NHS) · Living with a brain tumour: Taking steroids",
           "url": "https://www.cuh.nhs.uk/patient-information/living-with-a-brain-tumour-taking-steroids/",
           "organization": "Cambridge University Hospitals NHS Foundation Trust",
           "scope": "종양 주변 부종 완화와 항종양 치료의 구별·스테로이드 임의 중단 위험. 이 기관의 구체 감량표는 일반화하지 않음",
@@ -4765,7 +4765,7 @@
           "checkedAt": "2026-11-02"
         },
         "eano-glioma": {
-          "title": "EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood",
+          "title": "EANO · Guidelines on the diagnosis and treatment of diffuse gliomas of adulthood",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7904519/",
           "organization": "European Association of Neuro-Oncology; Nature Reviews Clinical Oncology (2021)",
           "scope": "미만성교종의 안전한 수술·생검·발작 약의 적응증·MRI 해석과 가성진행·재활. 현 분류 설명은 2023 분자진단 지침과 교차 확인",
@@ -4773,7 +4773,7 @@
           "checkedAt": "2026-11-02"
         },
         "eano-molecular": {
-          "title": "Molecular diagnostic tools for the WHO 2021 classification of gliomas, glioneuronal and neuronal tumors; an EANO guideline",
+          "title": "EANO · Molecular diagnostic tools for the WHO 2021 classification of gliomas, glioneuronal and neuronal tumors; an EANO guideline",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10547522/",
           "organization": "European Association of Neuro-Oncology; Neuro-Oncology (2023)",
           "scope": "WHO CNS5의 조직·분자 통합진단, 미만성교종의 IDH·1p/19q 및 교모세포종 MGMT 검사 역할",
@@ -4781,7 +4781,7 @@
           "checkedAt": "2026-11-02"
         },
         "nci-brain": {
-          "title": "Adult Central Nervous System Tumors Treatment (PDQ®)–Patient Version",
+          "title": "NCI · Adult Central Nervous System Tumors Treatment (PDQ®)–Patient Version",
           "url": "https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq",
           "organization": "National Cancer Institute",
           "scope": "성인 원발성 중추신경계 종양과 전이성 종양의 구별·영상·조직검사·치료·지지요법",
@@ -4789,7 +4789,7 @@
           "checkedAt": "2026-11-02"
         },
         "nci-infection": {
-          "title": "Infection and Neutropenia during Cancer Treatment",
+          "title": "NCI · Infection and Neutropenia during Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
           "organization": "National Cancer Institute",
           "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -4797,7 +4797,7 @@
           "checkedAt": "2026-11-02"
         },
         "nci-palliative": {
-          "title": "Palliative Care in Cancer",
+          "title": "NCI · Palliative Care in Cancer",
           "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
           "organization": "National Cancer Institute",
           "scope": "진단 단계부터 항암치료와 함께 제공할 수 있는 증상·심리·가족 지지",
@@ -4805,7 +4805,7 @@
           "checkedAt": "2026-11-02"
         },
         "nhs-brain-urgent": {
-          "title": "Symptoms of a malignant brain tumour (brain cancer)",
+          "title": "NHS · Symptoms of a malignant brain tumour (brain cancer)",
           "url": "https://www.nhs.uk/conditions/malignant-brain-tumour/symptoms/",
           "organization": "NHS",
           "scope": "첫 발작·장시간 발작·갑작스럽고 극심한 두통·의식 저하 등 즉시 평가; 영국 응급번호를 한국에 옮기지 않음",
@@ -4813,7 +4813,7 @@
           "checkedAt": "2026-11-02"
         },
         "nhs-breathlessness": {
-          "title": "Shortness of breath",
+          "title": "NHS · Shortness of breath",
           "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
           "organization": "NHS",
           "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",
@@ -4821,7 +4821,7 @@
           "checkedAt": "2026-11-02"
         },
         "fda-temozolomide-pjp": {
-          "title": "Temozolomide — US Prescribing Information (PJP prophylaxis)",
+          "title": "DailyMed · Temozolomide — US Prescribing Information (PJP prophylaxis)",
           "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046a9011-3911-4d3f-a15f-fbb56d5aad56&type=display",
           "organization": "FDA / DailyMed",
           "scope": "신규 교모세포종에서 테모졸로마이드·방사선 병행 중 PJP 예방요법",
@@ -4926,7 +4926,7 @@
       "coreFaq": true,
       "sources": {
         "nci-infection": {
-          "title": "Infection and Neutropenia during Cancer Treatment",
+          "title": "NCI · Infection and Neutropenia during Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -4935,7 +4935,7 @@
           "sourceUpdated": "2020-01-23"
         },
         "nci-interactions": {
-          "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+          "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -4943,7 +4943,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-myeloma-patient": {
-          "title": "Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Patient Version",
+          "title": "NCI · Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/types/myeloma/patient/myeloma-treatment-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -4951,7 +4951,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-myeloma-hp": {
-          "title": "Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Health Professional Version",
+          "title": "NCI · Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Health Professional Version",
           "url": "https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -4959,7 +4959,7 @@
           "evidenceType": "official-evidence-summary"
         },
         "imwg-diagnosis": {
-          "title": "IMWG Criteria for the Diagnosis of Multiple Myeloma",
+          "title": "IMWG · Criteria for the Diagnosis of Multiple Myeloma",
           "url": "https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma",
           "organization": "International Myeloma Foundation / International Myeloma Working Group",
           "checkedAt": "2026-11-02",
@@ -4967,7 +4967,7 @@
           "evidenceType": "professional-consensus-criteria"
         },
         "nhs-myeloma-symptoms": {
-          "title": "Symptoms of myeloma",
+          "title": "NHS · Symptoms of myeloma",
           "url": "https://www.nhs.uk/conditions/myeloma/symptoms/",
           "organization": "영국 국민보건서비스(NHS)",
           "checkedAt": "2026-11-02",
@@ -4976,7 +4976,7 @@
           "sourceUpdated": "2025-05-13"
         },
         "uclh-myeloma-bone": {
-          "title": "Myeloma and bone health",
+          "title": "UCLH(NHS) · Myeloma and bone health",
           "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/myeloma-and-bone-health",
           "organization": "University College London Hospitals NHS Foundation Trust",
           "checkedAt": "2026-11-02",
@@ -4984,7 +4984,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "fda-tecvayli-icans": {
-          "title": "TECVAYLI — US Prescribing Information (CRS/ICANS)",
+          "title": "FDA · TECVAYLI — US Prescribing Information (CRS/ICANS)",
           "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761291s018lbl.pdf",
           "organization": "US Food and Drug Administration",
           "scope": "이중특이항체 관련 신경독성·중증 증상에 대한 즉시 대응",
@@ -5030,7 +5030,7 @@
           "scope": "턱뼈괴사·신독성 예방 전략, 척추성형술, 저선량 방사선"
         },
         "imwg-response-2016": {
-          "title": "IMWG response criteria (2016, Kumar et al.) — 요약",
+          "title": "Radiopaedia · IMWG response criteria (2016, Kumar et al.) — 요약",
           "url": "https://radiopaedia.org/articles/international-myeloma-working-group-response-criteria",
           "checkedAt": "2026-12-01",
           "scope": "부분반응 ≥50%, 매우 좋은 부분반응 ≥90%, 완전반응(면역고정 음성·형질세포 <5%), 진행: 최저치 대비 25% 이상(절대 0.5g/dL 이상)"
@@ -5093,7 +5093,7 @@
       "coreFaq": true,
       "sources": {
         "nci-infection": {
-          "title": "Infection and Neutropenia during Cancer Treatment",
+          "title": "NCI · Infection and Neutropenia during Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5102,7 +5102,7 @@
           "sourceUpdated": "2020-01-23"
         },
         "nci-bleeding": {
-          "title": "Bleeding and Bruising (Thrombocytopenia) and Cancer Treatment",
+          "title": "NCI · Bleeding and Bruising (Thrombocytopenia) and Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/bleeding-bruising",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5111,7 +5111,7 @@
           "sourceUpdated": "2022-12-29"
         },
         "nci-interactions": {
-          "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+          "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5119,7 +5119,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-fertility-men": {
-          "title": "Male Fertility and Cancer Treatment",
+          "title": "NCI · Male Fertility and Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5127,7 +5127,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-fertility-women": {
-          "title": "Female Fertility and Cancer Treatment",
+          "title": "NCI · Female Fertility and Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5135,7 +5135,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-aml-patient": {
-          "title": "Acute Myeloid Leukemia Treatment (PDQ)–Patient Version",
+          "title": "NCI · Acute Myeloid Leukemia Treatment (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/types/leukemia/patient/adult-aml-treatment-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5144,7 +5144,7 @@
           "sourceUpdated": "2025-05-16"
         },
         "nci-aml-hp": {
-          "title": "Acute Myeloid Leukemia Treatment (PDQ)–Health Professional Version",
+          "title": "NCI · Acute Myeloid Leukemia Treatment (PDQ)–Health Professional Version",
           "url": "https://www.cancer.gov/types/leukemia/hp/adult-aml-treatment-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5152,7 +5152,7 @@
           "evidenceType": "official-evidence-summary"
         },
         "eln-apl-emergency": {
-          "title": "Management of acute promyelocytic leukemia: updated recommendations from an expert panel of the European LeukemiaNet",
+          "title": "ELN · Management of acute promyelocytic leukemia: updated recommendations from an expert panel of the European LeukemiaNet",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6509567/",
           "organization": "European LeukemiaNet / Blood",
           "checkedAt": "2026-11-02",
@@ -5161,7 +5161,7 @@
           "sourceUpdated": "2019-02-25"
         },
         "cap-aml-who-icc": {
-          "title": "What's New in AML Classification — WHO 2022 vs ICC",
+          "title": "CAP · What's New in AML Classification — WHO 2022 vs ICC",
           "url": "https://www.cap.org/article/whats-new-in-aml-classification-who-2022-vs-international-consensus-classification/",
           "organization": "College of American Pathologists",
           "scope": "AML-MR에서 형태학적 이형성 단독 기준의 제외",
@@ -5169,7 +5169,7 @@
           "checkedAt": "2026-11-08"
         },
         "cdc-contact-vaccines": {
-          "title": "Altered Immunocompetence — Vaccination of Contacts",
+          "title": "CDC · Altered Immunocompetence — Vaccination of Contacts",
           "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/altered-immunocompetence.html",
           "organization": "US Centers for Disease Control and Prevention",
           "scope": "면역저하 환자의 가족 생백신·접촉 예외",
@@ -5459,7 +5459,7 @@
       "coreFaq": true,
       "sources": {
         "nci-infection": {
-          "title": "Infection and Neutropenia during Cancer Treatment",
+          "title": "NCI · Infection and Neutropenia during Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5468,7 +5468,7 @@
           "sourceUpdated": "2020-01-23"
         },
         "nci-interactions": {
-          "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+          "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5476,7 +5476,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-fertility-men": {
-          "title": "Male Fertility and Cancer Treatment",
+          "title": "NCI · Male Fertility and Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5484,7 +5484,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-fertility-women": {
-          "title": "Female Fertility and Cancer Treatment",
+          "title": "NCI · Female Fertility and Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5492,7 +5492,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-cml-patient": {
-          "title": "Chronic Myeloid Leukemia Treatment (PDQ)–Patient Version",
+          "title": "NCI · Chronic Myeloid Leukemia Treatment (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/types/leukemia/patient/cml-treatment-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5500,7 +5500,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "eln-cml-2025": {
-          "title": "2025 European LeukemiaNet recommendations for the management of chronic myeloid leukemia",
+          "title": "ELN · 2025 European LeukemiaNet recommendations for the management of chronic myeloid leukemia",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12310532/",
           "organization": "European LeukemiaNet / Leukemia",
           "checkedAt": "2026-11-02",
@@ -5509,7 +5509,7 @@
           "sourceUpdated": "2025-07-11"
         },
         "bcu-cml-treatment": {
-          "title": "Chronic myeloid leukemia (CML) treatment",
+          "title": "Blood Cancer United · Chronic myeloid leukemia (CML) treatment",
           "url": "https://bloodcancerunited.org/blood-cancer/leukemia/chronic-myeloid-leukemia-cml/treatment",
           "organization": "Blood Cancer United(구 Leukemia & Lymphoma Society)",
           "checkedAt": "2026-11-02",
@@ -5517,7 +5517,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "medlineplus-dasatinib": {
-          "title": "Dasatinib — MedlinePlus Drug Information",
+          "title": "MedlinePlus · Dasatinib — Drug Information",
           "url": "https://www.medlineplus.gov/druginfo/meds/a607063.html",
           "organization": "미국 국립의학도서관(NLM) / American Society of Health-System Pharmacists",
           "checkedAt": "2026-11-02",
@@ -5574,7 +5574,7 @@
           "scope": "제산제는 2시간 전후, 빠뜨린 회차는 건너뛰고 두 배 복용 금지"
         },
         "eln2025-cml-tfr-table": {
-          "title": "ELN 2025 criteria for TKI discontinuation in chronic-phase CML (표)",
+          "title": "ELN · 2025 criteria for TKI discontinuation in chronic-phase CML (표)",
           "url": "https://karger.com/view-large/17954982",
           "checkedAt": "2026-12-01",
           "scope": "TKI 5년 초과, MR4 3년 초과 또는 MR4.5 2년 초과, 중단 후 6~8주→2개월→3~6개월 간격 PCR, MMR 소실 시 재시작"
@@ -5637,7 +5637,7 @@
       "coreFaq": true,
       "sources": {
         "nci-infection": {
-          "title": "Infection and Neutropenia during Cancer Treatment",
+          "title": "NCI · Infection and Neutropenia during Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5646,7 +5646,7 @@
           "sourceUpdated": "2020-01-23"
         },
         "nci-interactions": {
-          "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+          "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5654,7 +5654,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-fertility-men": {
-          "title": "Male Fertility and Cancer Treatment",
+          "title": "NCI · Male Fertility and Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5662,7 +5662,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-fertility-women": {
-          "title": "Female Fertility and Cancer Treatment",
+          "title": "NCI · Female Fertility and Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5670,7 +5670,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-hodgkin-patient": {
-          "title": "Hodgkin Lymphoma Treatment (PDQ)–Patient Version",
+          "title": "NCI · Hodgkin Lymphoma Treatment (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/types/lymphoma/patient/adult-hodgkin-treatment-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5678,7 +5678,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-hodgkin-hp": {
-          "title": "Hodgkin Lymphoma Treatment (PDQ)–Health Professional Version",
+          "title": "NCI · Hodgkin Lymphoma Treatment (PDQ)–Health Professional Version",
           "url": "https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5686,7 +5686,7 @@
           "evidenceType": "official-evidence-summary"
         },
         "fda-hodgkin-nivo-2026": {
-          "title": "FDA Approves Nivolumab with AVD for Previously Untreated Hodgkin Lymphoma",
+          "title": "FDA · Nivolumab + AVD approval for previously untreated Hodgkin lymphoma",
           "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-nivolumab-chemotherapy-previously-untreated-hodgkin-lymphoma",
           "organization": "US Food and Drug Administration",
           "scope": "2026-03-20 미국 12세 이상 초치료 III·IV기 고전적 호지킨림프종 승인",
@@ -5771,7 +5771,7 @@
       "coreFaq": true,
       "sources": {
         "nci-infection": {
-          "title": "Infection and Neutropenia during Cancer Treatment",
+          "title": "NCI · Infection and Neutropenia during Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5780,7 +5780,7 @@
           "sourceUpdated": "2020-01-23"
         },
         "nci-interactions": {
-          "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+          "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5788,7 +5788,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-pcnsl-patient": {
-          "title": "Primary CNS Lymphoma Treatment (PDQ)–Patient Version",
+          "title": "NCI · Primary CNS Lymphoma Treatment (PDQ)–Patient Version",
           "url": "https://www.cancer.gov/types/lymphoma/patient/primary-cns-lymphoma-treatment-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5796,7 +5796,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "nci-pcnsl-hp": {
-          "title": "Primary Central Nervous System Lymphoma Treatment (PDQ)–Health Professional Version",
+          "title": "NCI · Primary Central Nervous System Lymphoma Treatment (PDQ)–Health Professional Version",
           "url": "https://www.cancer.gov/types/lymphoma/hp/primary-cns-lymphoma-treatment-pdq",
           "organization": "미국 국립암연구소(NCI)",
           "checkedAt": "2026-11-02",
@@ -5804,7 +5804,7 @@
           "evidenceType": "official-evidence-summary"
         },
         "eha-esmo-pcnsl-2024": {
-          "title": "Primary central nervous system lymphomas: EHA–ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up",
+          "title": "HemaSphere (2024) · Primary central nervous system lymphomas: EHA–ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up",
           "url": "https://onlinelibrary.wiley.com/doi/10.1002/hem3.89",
           "organization": "European Hematology Association / European Society for Medical Oncology",
           "checkedAt": "2026-11-02",
@@ -5813,7 +5813,7 @@
           "sourceUpdated": "2024-06-04"
         },
         "bcuuk-pcnsl": {
-          "title": "Primary CNS lymphoma (PCNSL)",
+          "title": "Blood Cancer UK · Primary CNS lymphoma (PCNSL)",
           "url": "https://bloodcancer.org.uk/understanding-blood-cancer/lymphoma/cns-lymphoma/",
           "organization": "Blood Cancer UK",
           "checkedAt": "2026-11-02",
@@ -5821,7 +5821,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "cruk-pcnsl": {
-          "title": "Primary central nervous system lymphoma (PCNSL)",
+          "title": "Cancer Research UK · Primary central nervous system lymphoma (PCNSL)",
           "url": "https://www.cancerresearchuk.org/about-cancer/brain-tumours/types/lymphoma-brain",
           "organization": "Cancer Research UK",
           "checkedAt": "2026-11-02",
@@ -5829,7 +5829,7 @@
           "evidenceType": "official-patient-guidance"
         },
         "eviq-hdmtx-toxicity": {
-          "title": "Management of high-dose methotrexate toxicity — ID 3535",
+          "title": "eviQ · Management of high-dose methotrexate toxicity — ID 3535",
           "url": "https://www.eviq.org.au/clinical-resources/side-effect-and-toxicity-management/prophylaxis-and-treatment/3535-management-of-high-dose-methotrexate-toxicity",
           "organization": "Cancer Institute NSW / eviQ",
           "checkedAt": "2026-11-02",
@@ -5934,7 +5934,7 @@
       "coreFaq": true,
       "sources": {
         "nci-cam": {
-          "title": "Complementary and Alternative Medicine",
+          "title": "NCI · Complementary and Alternative Medicine",
           "url": "https://www.cancer.gov/about-cancer/treatment/cam",
           "organization": "National Cancer Institute",
           "scope": "특정 식품·보조제가 암을 치료·재발 예방한다는 근거 부재와 표준치료 대체 금지",
@@ -5942,7 +5942,7 @@
           "checkedAt": "2026-11-02"
         },
         "nci-cup": {
-          "title": "Carcinoma of Unknown Primary Treatment (PDQ®)–Patient Version",
+          "title": "NCI · Carcinoma of Unknown Primary Treatment (PDQ®)–Patient Version",
           "url": "https://www.cancer.gov/types/unknown-primary/patient/unknown-primary-treatment-pdq",
           "organization": "National Cancer Institute",
           "scope": "원발부위 미상 암의 정의·조직검사·검사 선택·치료 결정 및 원발부위 확인 후 변화",
@@ -5950,7 +5950,7 @@
           "checkedAt": "2026-11-02"
         },
         "nci-cup-hp": {
-          "title": "Cancer of Unknown Primary (CUP) Treatment (PDQ®)–Health Professional Version",
+          "title": "NCI · Cancer of Unknown Primary (CUP) Treatment (PDQ®)–Health Professional Version",
           "url": "https://www.cancer.gov/types/unknown-primary/hp/unknown-primary-treatment-pdq",
           "organization": "National Cancer Institute",
           "scope": "병리·분자검사와 치료 가능한 특정 임상군·국소치료 및 전신치료. 미국 허가를 한국 허가·급여로 해석하지 않음",
@@ -5958,7 +5958,7 @@
           "checkedAt": "2026-11-02"
         },
         "nci-infection": {
-          "title": "Infection and Neutropenia during Cancer Treatment",
+          "title": "NCI · Infection and Neutropenia during Cancer Treatment",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
           "organization": "National Cancer Institute",
           "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -5966,7 +5966,7 @@
           "checkedAt": "2026-11-02"
         },
         "nci-pain": {
-          "title": "Cancer Pain (PDQ®)–Patient Version",
+          "title": "NCI · Cancer Pain (PDQ®)–Patient Version",
           "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/pain/pain-pdq",
           "organization": "National Cancer Institute",
           "scope": "개별 통증 평가·기록·의료진과 관리 계획 수립",
@@ -5974,7 +5974,7 @@
           "checkedAt": "2026-11-02"
         },
         "nci-palliative": {
-          "title": "Palliative Care in Cancer",
+          "title": "NCI · Palliative Care in Cancer",
           "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
           "organization": "National Cancer Institute",
           "scope": "진단 단계부터 항암치료와 함께 제공할 수 있는 증상·심리·가족 지지",
@@ -5982,7 +5982,7 @@
           "checkedAt": "2026-11-02"
         },
         "nci-supplements": {
-          "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
+          "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
           "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
           "organization": "National Cancer Institute",
           "scope": "건강보조제·한약 성분·식품 농축물과 항암제 상호작용 가능성, 약 목록 공유",
@@ -5990,7 +5990,7 @@
           "checkedAt": "2026-11-02"
         },
         "nhs-breathlessness": {
-          "title": "Shortness of breath",
+          "title": "NHS · Shortness of breath",
           "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
           "organization": "NHS",
           "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",

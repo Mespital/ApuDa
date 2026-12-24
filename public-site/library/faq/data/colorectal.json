@@ -667,7 +667,7 @@
     },
     {
       "n": 41,
-      "q": "대장암 완치 후에도 추적검사가 중요한 이유",
+      "q": "대장암 완치 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "수술과 치료가 잘 끝나도 일정 기간은 재발 가능성이 남아 있고, 재발은 대부분 수술 후 처음 몇 년 안에 생겨요. 일찍 찾으면 다시 수술 등으로 치료할 기회가 커져요. 또 남은 대장에 새 용종이나 암이 생길 수 있어 대장내시경도 계속 필요해요. 내 추적 일정표를 받아 두고 빠지지 않게 챙기세요.",
       "review": {
         "id": "faq.colorectal.041",
@@ -1686,22 +1686,22 @@
       "scope": "절제 불가능·전이·재발 담도암 1차 면역·항암 병용의 국제 근거; 국내 허가·급여를 증명하는 자료는 아님"
     },
     "colorectal-kncc-treatment": {
-      "title": "국가암정보센터 · 대장암 치료방법",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 대장암 치료방법",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C214/cancer/view.do?cancer_seq=3797&menu_seq=3813",
       "checkedAt": "2026-11-06",
       "scope": "내시경 절제, 결장·직장암별 수술(복회음절제 영구 장루, 저위전방절제 시 임시 회장루), 항암, 방사선, 표적치료제, 면역관문억제제. 증상·위험요인·검진 본문은 없음"
     },
     "colorectal-kncc-screening": {
-      "title": "국가암정보센터 · 국가암검진 사업",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 국가암검진 사업",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "대장암 검진 만 50세 이상 1년 주기 분변잠혈검사, 양성 시 대장내시경·조직진단 비용 공단 부담(전액 또는 일부), 수면·용종 제거 추가비용 본인부담"
     },
     "colorectal-kncc-diet": {
-      "title": "국가암정보센터 · 대장(직장)암 환자 식생활",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 대장(직장)암 환자 식생활",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4997&menu_seq=5019",
       "checkedAt": "2026-11-06",
       "scope": "직장 부분 절제 후 잦은 배변과 수분 6~10컵, 설사는 2~3개월 후 호전, 회장루는 묽은 배출로 수분 8~10컵·염분, 잘 씹으면 음식 제한 대개 불필요"
@@ -1840,15 +1840,15 @@
       "scope": "ESPEN 암 영양 권고 인용: 에너지 25~30 kcal/kg/일, 단백질 >1~1.5 g/kg/일; ESPEN 원문이 아닌 2차 인용 표이며 개인 목표는 영양사 평가 필요"
     },
     "common-kcic-fatigue-cause": {
-      "title": "국가암정보센터 · 암관련 피로의 원인",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로의 원인",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://cancer.go.kr/lay1/S1T417C419/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "피로 원인(치료·통증·빈혈·약물·수면·영양·우울), 원인별 관리, 저강도 운동부터 시작(골전이·발열 시 주의)"
     },
     "common-kcic-fatigue-cope": {
-      "title": "국가암정보센터 · 암관련 피로대처",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로대처",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T420C421/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "활동 우선순위·휴식 분배·도움 받기, 균형 잡힌 식사, 낮잠 30분 이내·규칙적 수면, 어지럼·호흡곤란·우울 시 상담"
@@ -1994,7 +1994,7 @@
       "scope": "간 전이는 오래 무증상일 수 있음, 식욕 저하·조기 포만, 체중 감소, 오른쪽 윗배 통증, 발열, 복수, 황달, 증상 시 의료진 확인. 원발암별 차이는 다루지 않음"
     },
     "common-espen-cancer-2016": {
-      "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+      "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
       "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
       "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
       "checkedAt": "2026-11-06",

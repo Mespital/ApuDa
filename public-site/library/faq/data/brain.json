@@ -1756,7 +1756,7 @@
   ],
   "sources": {
     "fda-temozolomide-pjp": {
-      "title": "Temozolomide — US Prescribing Information (PJP prophylaxis)",
+      "title": "DailyMed · Temozolomide — US Prescribing Information (PJP prophylaxis)",
       "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=046a9011-3911-4d3f-a15f-fbb56d5aad56&type=display",
       "organization": "FDA / DailyMed",
       "scope": "신규 교모세포종에서 테모졸로마이드·방사선 병행 중 PJP 예방요법",
@@ -1764,7 +1764,7 @@
       "checkedAt": "2026-11-08"
     },
     "cuh-steroids": {
-      "title": "Living with a brain tumour: Taking steroids",
+      "title": "Cambridge University Hospitals(NHS) · Living with a brain tumour: Taking steroids",
       "url": "https://www.cuh.nhs.uk/patient-information/living-with-a-brain-tumour-taking-steroids/",
       "organization": "Cambridge University Hospitals NHS Foundation Trust",
       "scope": "종양 주변 부종 완화와 항종양 치료의 구별·스테로이드 임의 중단 위험. 이 기관의 구체 감량표는 일반화하지 않음",
@@ -1772,7 +1772,7 @@
       "checkedAt": "2026-11-02"
     },
     "eano-glioma": {
-      "title": "EANO guidelines on the diagnosis and treatment of diffuse gliomas of adulthood",
+      "title": "EANO · Guidelines on the diagnosis and treatment of diffuse gliomas of adulthood",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7904519/",
       "organization": "European Association of Neuro-Oncology; Nature Reviews Clinical Oncology (2021)",
       "scope": "미만성교종의 안전한 수술·생검·발작 약의 적응증·MRI 해석과 가성진행·재활. 현 분류 설명은 2023 분자진단 지침과 교차 확인",
@@ -1780,7 +1780,7 @@
       "checkedAt": "2026-11-02"
     },
     "eano-molecular": {
-      "title": "Molecular diagnostic tools for the WHO 2021 classification of gliomas, glioneuronal and neuronal tumors; an EANO guideline",
+      "title": "EANO · Molecular diagnostic tools for the WHO 2021 classification of gliomas, glioneuronal and neuronal tumors; an EANO guideline",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10547522/",
       "organization": "European Association of Neuro-Oncology; Neuro-Oncology (2023)",
       "scope": "WHO CNS5의 조직·분자 통합진단, 미만성교종의 IDH·1p/19q 및 교모세포종 MGMT 검사 역할",
@@ -1788,7 +1788,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-brain": {
-      "title": "Adult Central Nervous System Tumors Treatment (PDQ®)–Patient Version",
+      "title": "NCI · Adult Central Nervous System Tumors Treatment (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "성인 원발성 중추신경계 종양과 전이성 종양의 구별·영상·조직검사·치료·지지요법",
@@ -1796,7 +1796,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -1804,7 +1804,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-palliative": {
-      "title": "Palliative Care in Cancer",
+      "title": "NCI · Palliative Care in Cancer",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "organization": "National Cancer Institute",
       "scope": "진단 단계부터 항암치료와 함께 제공할 수 있는 증상·심리·가족 지지",
@@ -1812,7 +1812,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-brain-urgent": {
-      "title": "Symptoms of a malignant brain tumour (brain cancer)",
+      "title": "NHS · Symptoms of a malignant brain tumour (brain cancer)",
       "url": "https://www.nhs.uk/conditions/malignant-brain-tumour/symptoms/",
       "organization": "NHS",
       "scope": "첫 발작·장시간 발작·갑작스럽고 극심한 두통·의식 저하 등 즉시 평가; 영국 응급번호를 한국에 옮기지 않음",
@@ -1820,7 +1820,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-breathlessness": {
-      "title": "Shortness of breath",
+      "title": "NHS · Shortness of breath",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",

@@ -1738,7 +1738,7 @@
   ],
   "sources": {
     "ntsp-laryngectomy-emergency": {
-      "title": "Emergency Laryngectomy Management Algorithm",
+      "title": "NTSP · Emergency Laryngectomy Management Algorithm",
       "url": "https://tracheostomy.org.uk/e-learning-files/NTSP_01_002-Emergency_Care_lo_pack/pdf/Laryngectomy_Algorithm.pdf",
       "organization": "National Tracheostomy Safety Project",
       "scope": "후두전절제 기공 호흡곤란 즉시 구조 요청 및 기공 호흡 경로",
@@ -1746,7 +1746,7 @@
       "checkedAt": "2026-11-08"
     },
     "nhs-laryngectomy-bleeding": {
-      "title": "Caring for My Laryngectomy — Bleeding Advice",
+      "title": "Gloucestershire Hospitals(NHS) · Caring for My Laryngectomy — Bleeding Advice",
       "url": "https://www.gloshospitals.nhs.uk/media/documents/Caring_for_my_Laryngectomy_GHPI1819_11_23.pdf",
       "organization": "Gloucestershire Hospitals NHS",
       "scope": "기공의 소량 혈흔은 상담, 활동성 선홍색 출혈은 응급 신고",
@@ -1754,7 +1754,7 @@
       "checkedAt": "2026-11-08"
     },
     "asha-laryngectomy": {
-      "title": "Communication After Total Laryngectomy",
+      "title": "ASHA · Communication After Total Laryngectomy",
       "url": "https://www.asha.org/practice-portal/clinical-topics/head-and-neck-cancer/communication-after-total-laryngectomy/",
       "organization": "American Speech-Language-Hearing Association",
       "scope": "후두전절제 후 음성 보철·전기후두·식도발성·보완대체 의사소통과 개별 재활",
@@ -1762,7 +1762,7 @@
       "checkedAt": "2026-11-02"
     },
     "cuh-stoma": {
-      "title": "Caring for a laryngeal stoma and voice prosthesis after a laryngectomy",
+      "title": "Cambridge University Hospitals(NHS) · Caring for a laryngeal stoma and voice prosthesis after a laryngectomy",
       "url": "https://www.cuh.nhs.uk/patient-information/caring-for-a-laryngeal-stoma-and-voice-prosthesis-after-a-laryngectomy/",
       "organization": "Cambridge University Hospitals NHS Foundation Trust",
       "scope": "후두전절제 후 영구 기공을 통한 호흡·의사소통·기공 관리·응급 호흡 경로",
@@ -1770,7 +1770,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-infection": {
-      "title": "Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -1778,7 +1778,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-laryngeal": {
-      "title": "Laryngeal Cancer Treatment (PDQ®)–Patient Version",
+      "title": "NCI · Laryngeal Cancer Treatment (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/laryngeal-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "후두의 부위·진단·병기·치료 선택·금연·추적관리",
@@ -1786,7 +1786,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-mouth": {
-      "title": "Oral Complications of Cancer Therapies (PDQ®)–Patient Version",
+      "title": "NCI · Oral Complications of Cancer Therapies (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-pdq",
       "organization": "National Cancer Institute",
       "scope": "두경부 치료 전 치과 점검·구강건조·삼킴 곤란·영양·흡인 위험·재활",
@@ -1794,7 +1794,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-supplements": {
-      "title": "Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
+      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "National Cancer Institute",
       "scope": "건강보조제·한약 성분·식품 농축물과 항암제 상호작용 가능성, 약 목록 공유",
@@ -1802,7 +1802,7 @@
       "checkedAt": "2026-11-02"
     },
     "nhs-breathlessness": {
-      "title": "Shortness of breath",
+      "title": "NHS · Shortness of breath",
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "organization": "NHS",
       "scope": "심한 호흡곤란·흉부 압박·갑작스러운 혼돈 등 즉시 평가가 필요한 호흡 관련 증상. 영국 응급번호를 한국에 그대로 적용하지 않음",

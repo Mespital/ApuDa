@@ -670,7 +670,7 @@
     },
     {
       "n": 41,
-      "q": "갑상선암 완치 후에도 추적검사가 중요한 이유",
+      "q": "갑상선암 완치 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "갑상선암은 천천히 자라서 재발이 치료 후 수년~10년 넘게 지나 나타나기도 해요. 그래서 정기 초음파와 티로글로불린 검사로 일찍 찾는 것이 중요하고, 일찍 찾으면 대부분 다시 치료할 수 있어요. 또 호르몬제 용량을 맞춰 심장·뼈 부작용을 줄이는 데도 추적이 필요해요. 추적 간격은 위험도와 치료 반응에 따라 조정되니 일정을 기록해 두세요.",
       "review": {
         "id": "faq.thyroid.041",
@@ -1754,8 +1754,8 @@
       "scope": "K-TIRADS 2~5 범주와 범주별 악성 위험·세침검사 크기 기준(3: ≥1.5 cm, 4·5: ≥1 cm), 미세석회화·비평행 방향·침상/미세분엽 경계 등 의심 소견, 미세/거대석회화 정의; 2021 개정 권고 원문이 아닌 리뷰"
     },
     "thyroid-kncc-screening": {
-      "title": "국가암정보센터 · 국가암검진 사업",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 국가암검진 사업",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "국가암검진 항목(위·간·폐·대장·유방·자궁경부)과 대상 연령·주기(2026-08-03 수정) — 갑상선암은 국가암검진 항목에 없음; 갑상선 검진 권고안 자체는 아님"
@@ -1929,7 +1929,7 @@
       "scope": "다학제팀 구성(외과·종양내과·방사선종양·영상·병리·전문간호사 등)과 병기·전신상태·지침·환자 선호를 함께 검토해 치료계획을 정하는 방식. 영국 NHS 체계 기준이며 국내 다학제 진료 수가·운영은 병원별로 다름"
     },
     "common-espen-cancer-2016": {
-      "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+      "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
       "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
       "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
       "checkedAt": "2026-11-06",
@@ -2033,7 +2033,7 @@
       "scope": "초음파·세침흡인검사·중심침생검을 고려하는 상황"
     },
     "thy-bethesda": {
-      "title": "2023년 베데스다 갑상선 세포검사 분류 3판",
+      "title": "Thyroid (2023) · 2023년 베데스다 갑상선 세포검사 분류 3판",
       "organization": "Bethesda 분류 연구진",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37427847/",
       "checkedAt": "2026-12-07",

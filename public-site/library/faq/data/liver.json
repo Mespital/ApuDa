@@ -671,7 +671,7 @@
     },
     {
       "n": 41,
-      "q": "간암 치료 후에도 추적검사가 중요한 이유",
+      "q": "간암 치료 후에도 추적검사가 중요한 이유는 무엇인가요?",
       "a": "간암은 치료한 자리뿐 아니라 남은 간에서 새로 생길 수 있어 오랫동안 정기 추적이 중요해요. 재발을 일찍 찾으면 다시 국소치료를 받을 수 있는 경우가 많고, 간기능 변화와 간염 상태도 함께 확인할 수 있어요. 추적 간격은 치료와 병원에 따라 다르지만 보통 첫 2년은 3~6개월마다, 그 뒤에도 정기적으로 영상·종양표지자를 확인하니 내 일정을 담당의에게 받아 두세요.",
       "review": {
         "id": "faq.liver.041",
@@ -1851,15 +1851,15 @@
       "scope": "암·항암 중 혈전 위험 증가, DVT(한쪽 팔다리 부종·통증·발적)와 폐색전(호흡곤란·흉통·객혈) 신호와 즉시 진료, 수술 전 예방약 상의, 장기 침상 시 위험"
     },
     "common-kcic-fatigue-cause": {
-      "title": "국가암정보센터 · 암관련 피로의 원인",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로의 원인",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://cancer.go.kr/lay1/S1T417C419/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "피로 원인(치료·통증·빈혈·약물·수면·영양·우울), 원인별 관리, 저강도 운동부터 시작(골전이·발열 시 주의)"
     },
     "common-kcic-fatigue-cope": {
-      "title": "국가암정보센터 · 암관련 피로대처",
-      "organization": "국립암센터 국가암정보센터",
+      "title": "국가암지식정보센터 · 암관련 피로대처",
+      "organization": "국립암센터 국가암지식정보센터",
       "url": "https://www.cancer.go.kr/lay1/S1T420C421/contents.do",
       "checkedAt": "2026-11-06",
       "scope": "활동 우선순위·휴식 분배·도움 받기, 균형 잡힌 식사, 낮잠 30분 이내·규칙적 수면, 어지럼·호흡곤란·우울 시 상담"
@@ -1991,7 +1991,7 @@
       "scope": "복수 원인(문맥압 상승·저알부민), 금주·나트륨 제한(약 1,500mg/일)·이뇨제·천자·TIPS, 간경변 시 NSAIDs 회피, 발열+복통 시 자발성 세균성 복막염 의심·즉시 연락"
     },
     "liver-easl-nutrition": {
-      "title": "EASL Clinical Practice Guidelines on nutrition in chronic liver disease (J Hepatol 2019;70:172-193)",
+      "title": "EASL · Clinical Practice Guidelines on nutrition in chronic liver disease (J Hepatol 2019;70:172-193)",
       "organization": "European Association for the Study of the Liver",
       "url": "https://easl.eu/publication/guideline-nutrition-in-chronic-liver-disease/",
       "checkedAt": "2026-11-06",
@@ -2026,7 +2026,7 @@
       "scope": "섬유층판형 간암은 10대~40세 미만의 건강한 간에서 발생, 초기 무증상, 복통·체중 감소·황달 등"
     },
     "common-espen-cancer-2016": {
-      "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+      "title": "ESPEN · Guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
       "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
       "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
       "checkedAt": "2026-11-06",
