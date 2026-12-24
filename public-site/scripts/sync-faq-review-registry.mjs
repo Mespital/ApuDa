@@ -57,7 +57,7 @@ for (const slug of amended) {
   entry.checkedAt = amendedAt;
 }
 
-registry.revision = '20261224-faq-prereview-sources-v3';
+registry.revision = '20261224-faq-prereview-sources-v4';
 registry.checkedAt = amendedAt;
 await writeFile(path, JSON.stringify(registry, null, 2) + '\n', 'utf8');
 console.log('Synced clinical source references for ' + (changed.length + amended.length) + ' FAQ categories; approval states unchanged');

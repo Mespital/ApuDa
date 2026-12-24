@@ -1,5 +1,5 @@
 {
-  "revision": "20261224-faq-prereview-sources-v3",
+  "revision": "20261224-faq-prereview-sources-v4",
   "checkedAt": "2026-12-24",
   "mode": "FAQ 출처 및 의료안전성 AI 사전점검. 실제 임상 검토와 승인은 별도 기록하며 완료로 간주하지 않음",
   "humanApproval": "pending",
@@ -1990,9 +1990,9 @@
           "scope": "시술 후 발열 최대 1주, 피로·식욕저하 2주 이상 가능"
         },
         "blt-hepatic-encephalopathy": {
-          "title": "British Liver Trust · Hepatic encephalopathy",
-          "url": "https://www.britishlivertrust.org.uk/liver-information/liver-conditions/hepatic-encephalopathy/",
-          "checkedAt": "2026-12-01",
+          "title": "Liver UK(구 British Liver Trust) · Hepatic encephalopathy (HE)",
+          "url": "https://liveruk.org/about-liver-disease/conditions/cirrhosis/he/",
+          "checkedAt": "2026-12-24",
           "scope": "변비·일부 진통제·감염 등 간성뇌증 유발 요인"
         },
         "mdpi-hcc-rupture-case": {
