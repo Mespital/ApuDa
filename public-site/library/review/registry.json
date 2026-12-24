@@ -675,7 +675,7 @@
       ],
       "pdfVersion": "v3.2 (2026-10-06)",
       "webRevision": "20261019.1",
-      "checkedAt": "2026-10-19",
+      "checkedAt": "2026-12-24",
       "miniAvailable": true,
       "videoAvailable": true,
       "guideHref": "/library/first30/books/05",
@@ -710,6 +710,365 @@
           "checkedAt": "2026-11-17",
           "scope": "갑상선암 로봇수술: 아직 건강보험 급여 적용이 되지 않아 비용이 많이 듦",
           "evidenceType": "primary-official-medical-source"
+        },
+        "thyroid-nci-pdq": {
+          "title": "NCI · Thyroid Cancer Treatment (PDQ®)–Patient Version",
+          "organization": "미국 국립암연구소(NCI)",
+          "url": "https://www.cancer.gov/types/thyroid/patient/thyroid-treatment-pdq",
+          "checkedAt": "2026-11-06",
+          "scope": "조직형(유두·여포·수질·역형성), 위험요인(소아기 두경부 방사선·가족력·RET/MEN2), 증상, 초음파·세침흡인·후두경, 55세 기준 병기, 엽절제/전절제·방사성요오드·TSH 억제·외부방사선·표적치료(렌바티닙·소라페닙·셀퍼카티닙 등)·관찰, 임상시험; 국내 허가·급여 증명 아님"
+        },
+        "thyroid-kjr-ktirads": {
+          "title": "Korean Journal of Radiology · K-TIRADS: Current Status, Challenges, and Future Perspectives (2021;22(9):1569-1578)",
+          "organization": "대한갑상선영상의학회 저자진(KJR)",
+          "url": "https://koreascience.kr/article/JAKO202119343243589.pdf",
+          "checkedAt": "2026-11-06",
+          "scope": "K-TIRADS 2~5 범주와 범주별 악성 위험·세침검사 크기 기준(3: ≥1.5 cm, 4·5: ≥1 cm), 미세석회화·비평행 방향·침상/미세분엽 경계 등 의심 소견, 미세/거대석회화 정의; 2021 개정 권고 원문이 아닌 리뷰"
+        },
+        "thyroid-acs-diagnosis": {
+          "title": "American Cancer Society · Tests for Thyroid Cancer",
+          "organization": "미국암학회(ACS)",
+          "url": "https://www.cancer.org/cancer/types/thyroid-cancer/detection-diagnosis-staging/how-diagnosed.html",
+          "checkedAt": "2026-11-06",
+          "scope": "초음파·세침흡인, 애매한 결과의 분자검사(BRAF 등), 수술 후 티로글로불린 추적, 수질암 칼시토닌·CEA, 요오드 스캔, CT 조영제와 RAI 간섭, 후두경(2024-08); Bethesda 분류 세부는 없음"
+        },
+        "thy-k-tirads": {
+          "title": "대한갑상선영상의학회 · K-TIRADS 합의 권고",
+          "organization": "대한갑상선영상의학회",
+          "url": "https://www.kjronline.org/DOIx.php?id=10.3348%2Fkjr.2021.0713",
+          "checkedAt": "2026-12-07",
+          "scope": "갑상선 초음파 분류와 조직검사 검토"
+        },
+        "thy-kta-nodules": {
+          "title": "대한갑상선학회 · 갑상선 결절 진료 지침 요약",
+          "organization": "대한갑상선학회",
+          "url": "https://www.e-enm.org/journal/view.php?doi=10.3803/EnM.2024.1938",
+          "checkedAt": "2026-12-07",
+          "scope": "초음파·세침흡인검사·중심침생검을 고려하는 상황"
+        },
+        "thy-bethesda": {
+          "title": "2023년 베데스다 갑상선 세포검사 분류 3판",
+          "organization": "Bethesda 분류 연구진",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37427847/",
+          "checkedAt": "2026-12-07",
+          "scope": "세침흡인검사 6개 분류의 공식 이름과 적용"
+        },
+        "thy-kta-cnb": {
+          "title": "대한갑상선학회 · 중심침생검 진료 지침",
+          "organization": "대한갑상선학회",
+          "url": "https://www.jpatholtm.org/journal/view.php?number=16885&viewtype=pubreader",
+          "checkedAt": "2026-12-07",
+          "scope": "중심침생검의 병리 진단 및 세포검사와의 차이"
+        },
+        "thyroid-acs-by-stage": {
+          "title": "American Cancer Society · Treatment of Thyroid Cancer, by Type and Stage",
+          "organization": "미국암학회(ACS)",
+          "url": "https://www.cancer.org/cancer/types/thyroid-cancer/treating/by-stage.html",
+          "checkedAt": "2026-11-06",
+          "scope": "유형·병기별 치료: 엽절제/전절제, 적극적 관찰, 림프절 절제, 위험도별 RAI, 수질암 RET 검사·가족검사, 역형성암, RAI 불응성 표적치료와 외부방사선(2024-08); 미국 FDA 기준, 국내 급여 아님"
+        },
+        "thyroid-kta-as-2025": {
+          "title": "대한갑상선학회 · 2025 저위험 갑상선유두암 적극적 관찰 진료권고안 (Endocrinol Metab 2025;40:307-341)",
+          "organization": "대한갑상선학회",
+          "url": "https://synapse.koreamed.org/upload/synapsexml/2008enm/pdf/enm-2025-2461.pdf",
+          "checkedAt": "2026-11-06",
+          "scope": "성인 1 cm 이하 저위험 유두암 적극적 관찰 대상·제외 기준(기관·되돌이후두신경 침범, 림프절·원격전이), 6개월~1년 초음파 추적, 진행 시 수술, 지연수술 재발 차이 없음, 연령별 진행률(30세 미만 높음, 60세 이상 이상적 대상), 임신은 금기 아님"
+        },
+        "thyroid-ata-surgery": {
+          "title": "American Thyroid Association · Thyroid Surgery (patient brochure)",
+          "organization": "미국갑상선학회(ATA)",
+          "url": "https://www.thyroid.org/wp-content/uploads/patients/brochures/ThyroidSurgery.pdf",
+          "checkedAt": "2026-11-06",
+          "scope": "되돌이후두신경 손상(일시 5~7%, 영구 약 0.5%), 전절제 후 부갑상선 기능저하 1~3%, 수술 후 2시간 내 출혈 위험, 2주간 무거운 것 들기 피하기, 전절제 후 평생 호르몬제(2024); 국내 수치 아님"
+        },
+        "thyroid-cruk-surgery": {
+          "title": "Cancer Research UK · Problems after thyroid cancer surgery",
+          "organization": "Cancer Research UK",
+          "url": "https://www.cancerresearchuk.org/about-cancer/thyroid-cancer/treatment/surgery/problems",
+          "checkedAt": "2026-11-06",
+          "scope": "수술 후 목소리 변화(대개 수주 내 회복, 음성치료 의뢰), 부갑상선 손상에 따른 저칼슘과 칼슘·비타민D, 출혈·상처 감염, 전절제 후 평생 호르몬제·TSH 억제(2026-10 검토); 영국 연락 경로(999 등)는 국내 적용 아님"
+        },
+        "thyroid-acs-rai": {
+          "title": "American Cancer Society · Radioactive Iodine (Radioiodine) Therapy for Thyroid Cancer",
+          "organization": "미국암학회(ACS)",
+          "url": "https://www.cancer.org/cancer/types/thyroid-cancer/treating/radioactive-iodine.html",
+          "checkedAt": "2026-11-06",
+          "scope": "방사성요오드 적응, 1~2주 저요오드식, 호르몬 중단(피로·우울·체중증가·변비)/Thyrogen 준비, 귀가 후 주의사항, 침샘·입마름·맛 변화·오심, 여성 6개월 이상 임신 연기·남성 누적용량 영향(2024-08); 국내 핵의학과 격리·안내 기준은 별도"
+        },
+        "thy-ata-dtc": {
+          "title": "미국갑상선학회 · 성인 분화갑상선암 지침 (2025 PDF)",
+          "organization": "미국갑상선학회",
+          "url": "https://thyca.org/wp-content/uploads/DTCGuidelines.pdf",
+          "checkedAt": "2026-12-07",
+          "scope": "수술 범위에 따른 추적검사, Tg·TgAb·초음파와 요오드 검사"
+        },
+        "thy-ata-tg": {
+          "title": "미국갑상선학회 · 티로글로불린 검사 안내",
+          "organization": "미국갑상선학회",
+          "url": "https://www.thyroid.org/professionals/laboratory-services-library/thyroglobulin-tg-assays/",
+          "checkedAt": "2026-12-07",
+          "scope": "일부 Tg 검사에 대한 TgAb 간섭"
+        },
+        "thyroid-nci-anxiety": {
+          "title": "NCI · Adjustment to Cancer: Anxiety and Distress (PDQ®)–Patient Version",
+          "organization": "미국 국립암연구소(NCI)",
+          "url": "https://www.cancer.gov/about-cancer/coping/feelings/anxiety-distress-pdq",
+          "checkedAt": "2026-11-06",
+          "scope": "진단·추적 시기 불안과 재발 걱정, 전문가 상담 시점, 이완·인지행동치료·지지 등 대처; 고통척도 4점 기준과 국내 위기상담 번호는 없음"
+        },
+        "common-acs-return-work": {
+          "title": "ACS · Returning to Work After Cancer Treatment",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/survivorship/returning-to-work-after-cancer-treatment.html",
+          "checkedAt": "2026-11-06",
+          "scope": "단축·부분 근무로 단계적 복귀, 유연근무 등 조정, 회사에 알릴 범위는 본인이 결정, 복귀 전 의료진 확인, 초기 피로·집중력 저하; 미국 법·제도 기준(국내 병가·휴직 제도 아님)"
+        },
+        "thyroid-ata-incision": {
+          "title": "ATA · Care of the Surgical Incision",
+          "organization": "American Thyroid Association",
+          "url": "https://www.thyroid.org/care-surgical-incision/",
+          "checkedAt": "2026-11-06",
+          "scope": "갑상선 수술 흉터 12~18개월 성숙, 자외선 차단, 수술 2주 후 마사지, 실리콘 시트·겔 3~4개월, 붉고 솟은 흉터에 레이저·스테로이드 주사"
+        },
+        "thyroid-btf-hair": {
+          "title": "British Thyroid Foundation · Hair loss and thyroid disorders",
+          "organization": "British Thyroid Foundation",
+          "url": "https://www.btf-thyroid.org/hair-loss-and-thyroid-disorders",
+          "checkedAt": "2026-11-06",
+          "scope": "심하거나 오래된 기능저하·항진 시 전반적 탈모, 큰 수술·질병 후 휴지기 탈모(일시적), 치료 후 수개월에 걸쳐 회복, 고용량 비오틴 검사 간섭. 표적치료제 모발 변화는 다루지 않음"
+        },
+        "thyroid-ata-hypo": {
+          "title": "ATA · Hypothyroidism (patient booklet)",
+          "organization": "American Thyroid Association",
+          "url": "https://www.thyroid.org/wp-content/uploads/patients/brochures/Hypothyroidism_web_booklet.pdf",
+          "checkedAt": "2026-11-06",
+          "scope": "갑상선기능저하 증상(피로·졸림·기억력·사고 둔화·우울·머리카락 가늘어짐·경미한 체중 증가), 갑상선암 TSH 억제 시 골밀도 감시"
+        },
+        "thyroid-mayo-hyper": {
+          "title": "Mayo Clinic · Hyperthyroidism (overactive thyroid)",
+          "organization": "Mayo Clinic",
+          "url": "https://www.mayoclinic.org/diseases-conditions/hyperthyroidism/symptoms-causes/syc-20373659",
+          "checkedAt": "2026-11-06",
+          "scope": "갑상선기능항진 증상(빠르거나 불규칙한 맥박·두근거림·불안·수면 문제), 합병증(심방세동·심부전·골다공증). 호르몬제 과량 복용 원인은 명시 없음"
+        },
+        "thyroid-nci-side-effects": {
+          "title": "NCI · Side Effects of Cancer Treatment",
+          "organization": "미국 국립암연구소(NCI)",
+          "url": "https://www.cancer.gov/about-cancer/treatment/side-effects",
+          "checkedAt": "2026-11-06",
+          "scope": "항암·표적치료 부작용 주제 색인(피로·악액질·설사·변비·구강·오심구토·성건강 등); 개별 관리법은 하위 페이지, 갑상선암 특이 내용 아님"
+        },
+        "thyroid-kncc-screening": {
+          "title": "국가암정보센터 · 국가암검진 사업",
+          "organization": "국립암센터 국가암정보센터",
+          "url": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do",
+          "checkedAt": "2026-11-06",
+          "scope": "국가암검진 항목(위·간·폐·대장·유방·자궁경부)과 대상 연령·주기(2026-08-03 수정) — 갑상선암은 국가암검진 항목에 없음; 갑상선 검진 권고안 자체는 아님"
+        },
+        "thyroid-ata-biotin": {
+          "title": "American Thyroid Association · Biotin use can interfere with the management of thyroid diseases, including thyroid cancer (Clinical Thyroidology for the Public, 2022-01)",
+          "organization": "미국갑상선학회(ATA)",
+          "url": "https://www.thyroid.org/patient-thyroid-information/ct-for-patients/january-2022/vol-15-issue-1-p-7-8/",
+          "checkedAt": "2026-11-06",
+          "scope": "비오틴이 일부 검사법에서 TSH·갑상선호르몬·티로글로불린 수치를 왜곡, 검사 3~5일 전 중단 권고; 소규모 연구 요약"
+        },
+        "nci-infection": {
+          "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+          "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
+          "checkedAt": "2026-10-19",
+          "scope": "암 치료 중 발열·오한 등 감염 신호와 의료진 연락; 약 복용 전 상담"
+        },
+        "thyroid-acs-risk": {
+          "title": "ACS · Thyroid Cancer Risk Factors",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/types/thyroid-cancer/causes-risks-prevention/risk-factors.html",
+          "checkedAt": "2026-11-06",
+          "scope": "갑상선암은 여성에서 약 3배 흔함, 연령 정점 차이. 남성의 진행 양상 차이는 다루지 않음"
+        },
+        "thyroid-medlineplus-subacute": {
+          "title": "MedlinePlus · Subacute thyroiditis",
+          "organization": "U.S. National Library of Medicine",
+          "url": "https://medlineplus.gov/ency/article/000375.htm",
+          "checkedAt": "2026-11-06",
+          "scope": "아급성 갑상선염의 대표 증상인 목 통증(턱·귀 방사), 압통·발열·삼킴 통증. 결절 내 출혈·역형성암은 다루지 않음"
+        },
+        "common-nci-stress": {
+          "title": "NCI · Stress and Cancer (fact sheet)",
+          "organization": "National Cancer Institute",
+          "url": "https://cancer.gov/about-cancer/coping/feelings/stress-fact-sheet",
+          "checkedAt": "2026-11-06",
+          "scope": "스트레스와 암 발생 연관은 불분명(간접 경로 가능), 생존 영향 근거 약함, 사회적 지지·운동·디스트레스 선별·심리치료"
+        },
+        "common-acs-vaccines": {
+          "title": "ACS · Vaccinations During Cancer Treatment",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/side-effects/infections/vaccination-during-cancer-treatment.html",
+          "checkedAt": "2026-11-06",
+          "scope": "매년 불활성화 독감 주사(코 분무형 제외), 폐렴구균 백신, 면역저하 시 생백신 비권장, 대상포진 백신은 생백신 아님, 가족·보호자 접종; 국내 접종 일정·급여는 아님"
+        },
+        "common-nci-caregivers": {
+          "title": "NCI · Support for Caregivers of Cancer Patients",
+          "organization": "National Cancer Institute",
+          "url": "https://www.cancer.gov/about-cancer/coping/caregiver-support",
+          "checkedAt": "2026-11-06",
+          "scope": "보호자 역할 변화, 도움 요청·역할 분담, 보호자 자신의 휴식·건강·상담; 환자와 대화하는 구체적 표현은 다루지 않음"
+        },
+        "common-acs-second-cancers": {
+          "title": "ACS · Second Cancers in Adults",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/survivorship/second-cancers-in-adults.html",
+          "checkedAt": "2026-11-06",
+          "scope": "생존자 정기 추적, 일반 암검진 지속+가족력·유전 상태에 따른 추가 검진, 흡연·음주·과체중·운동 부족 등 교정 가능한 위험요인"
+        },
+        "common-nci-pathology": {
+          "title": "NCI · Pathology Reports (fact sheet)",
+          "organization": "National Cancer Institute",
+          "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet",
+          "checkedAt": "2026-11-06",
+          "scope": "병리보고서 구성(육안·현미경 소견, 조직형·등급, 림프절·절제연 상태, 병기, 바이오마커)과 담당의·병리의에게 설명 요청·2차 판독 방법. 암종별 세부 항목(신경·혈관 침범 등)은 다루지 않음"
+        },
+        "common-acs-pathology": {
+          "title": "ACS · Understanding Your Pathology Report",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/diagnosis-staging/tests/pathology-reports.html",
+          "checkedAt": "2026-11-06",
+          "scope": "병리보고서 섹션(진단·육안·현미경·요약·추가소견), 조직형·등급·절제연·림프절 상태, 결과 상담·2차 판독. 림프혈관 침범 등 암종별 항목은 개별 확인 필요"
+        },
+        "common-macmillan-mdt": {
+          "title": "Macmillan Cancer Support · Multidisciplinary team (MDT)",
+          "organization": "Macmillan Cancer Support",
+          "url": "https://www.macmillan.org.uk/cancer-information-and-support/treatment/your-treatment-options/your-multidisciplinary-team-mdt",
+          "checkedAt": "2026-11-06",
+          "scope": "다학제팀 구성(외과·종양내과·방사선종양·영상·병리·전문간호사 등)과 병기·전신상태·지침·환자 선호를 함께 검토해 치료계획을 정하는 방식. 영국 NHS 체계 기준이며 국내 다학제 진료 수가·운영은 병원별로 다름"
+        },
+        "thyroid-nci-palliative": {
+          "title": "NCI · Palliative Care in Cancer (fact sheet)",
+          "organization": "미국 국립암연구소(NCI)",
+          "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
+          "checkedAt": "2026-11-06",
+          "scope": "완화의료는 진단부터 치료와 병행 가능, 호스피스와의 구분; 2021 검토본, 국내 제도 아님"
+        },
+        "thy-nci-pdq": {
+          "title": "NCI · 갑상선암 치료 PDQ",
+          "organization": "미국 국립암연구소",
+          "url": "https://www.cancer.gov/types/thyroid/hp/thyroid-treatment-pdq",
+          "checkedAt": "2026-12-07",
+          "scope": "분화암 및 수질암 추적 지표와 분자검사 검토"
+        },
+        "common-acs-second-opinion": {
+          "title": "ACS · Second Opinions for Cancer Treatment",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/making-treatment-decisions/seeking-a-second-opinion.html",
+          "checkedAt": "2026-11-06",
+          "scope": "2차 의견이 필요한 상황(드문 암, 병기 불확실, 여러 선택지), 준비 서류(병리·수술기록·치료계획·약 목록), 기록 요청은 일찍·치료 시작 시점은 담당의와 상의; 슬라이드·영상 언급 없음"
+        },
+        "common-nci-pain": {
+          "title": "NCI · Pain and Cancer",
+          "organization": "National Cancer Institute",
+          "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/pain",
+          "checkedAt": "2026-11-06",
+          "scope": "중등도~중증 암 통증의 마약성 진통제, 처방대로 사용 시 대부분 안전, 변비 부작용, 통증 점수 기록; 1차 매핑(colorectal/stomach-nci-pain)에서 확인된 URL"
+        },
+        "common-acs-opioids": {
+          "title": "ACS · Opioids for Cancer Pain",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/side-effects/pain/opioid-pain-medicines-for-cancer-pain.html",
+          "checkedAt": "2026-11-06",
+          "scope": "중등도~중증 통증의 마약성 진통제, 변비는 대개 예방·조절 가능, 용량·횟수 임의 변경 금지; 중독이 '드물다'고 단정하지는 않음"
+        },
+        "common-espen-cancer-2016": {
+          "title": "ESPEN guidelines on nutrition in cancer patients (Arends et al., Clin Nutr 2017)",
+          "organization": "European Society for Clinical Nutrition and Metabolism (NIHR Cancer and Nutrition 게시본)",
+          "url": "https://cancerandnutrition.nihr.ac.uk/wp-content/uploads/2017/10/ESPEN-guidelines.pdf",
+          "checkedAt": "2026-11-06",
+          "scope": "암 환자 열량 25~30 kcal/kg/일, 단백질 >1 g/kg(가능하면 1.5 g/kg), 유산소+개별 저항운동 권고, 근육량 감소와 사망·수술합병증·용량제한 독성 연관. 간경변·신장질환 개별 목표는 별도"
+        },
+        "common-acs-activity": {
+          "title": "ACS · Physical Activity When You Have Cancer",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/supportive-care/nutrition-activity-with-cancer/physical-activity-when-you-have-cancer.html",
+          "checkedAt": "2026-11-06",
+          "scope": "주 150~300분 중강도 유산소+주 2회 이상 근력운동, 천천히 시작, 뼈 전이·혈구 감소 등 주의; 1차 매핑(kidney/pancreas-acs-activity)에서 확인된 URL"
+        },
+        "common-cdc-clots": {
+          "title": "CDC · Blood Clots (Deep Vein Thrombosis) — Cancer Survivors",
+          "organization": "U.S. Centers for Disease Control and Prevention",
+          "url": "https://www.cdc.gov/cancer-survivors/patients/blood-clots.html",
+          "checkedAt": "2026-11-06",
+          "scope": "암·항암 중 혈전 위험 증가, DVT(한쪽 팔다리 부종·통증·발적)와 폐색전(호흡곤란·흉통·객혈) 신호와 즉시 진료, 수술 전 예방약 상의, 장기 침상 시 위험"
+        },
+        "common-ccs-heart": {
+          "title": "Canadian Cancer Society · Heart problems (side effects)",
+          "organization": "Canadian Cancer Society",
+          "url": "https://cancer.ca/en/treatments/side-effects/heart-problems",
+          "checkedAt": "2026-11-06",
+          "scope": "심장독성 약제(안트라사이클린·트라스투주맙·5-FU·베바시주맙·수니티닙·소라페닙 등), 표적치료 고혈압, 심초음파(LVEF)·심전도·트로포닌/NT-proBNP, 흉통·숨참·두근거림 보고. 카페시타빈·갑상선호르몬은 명시 없음"
+        },
+        "pmc-ckd-thyroid-rai": {
+          "title": "J Clin Transl Endocrinol (2024) · Thyroid disorders and chronic kidney disease",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11301390",
+          "checkedAt": "2026-12-01",
+          "scope": "요오드는 주로 소변 배설, 말기신부전 환자의 방사성요오드 체내 잔류 증가"
+        },
+        "nct02773667-rai-renal": {
+          "title": "ClinicalTrials.gov NCT02773667 · Renal tracer elimination in thyroid cancer patients treated with I-131",
+          "url": "https://clinicaltrials.gov/study/NCT02773667",
+          "checkedAt": "2026-12-01",
+          "scope": "I-131의 신장 배설과 신기능 저하 시 투여량 조정(담당의 판단)"
+        },
+        "jnm-2020-rai-dialysis": {
+          "title": "Journal of Nuclear Medicine (2020) · Management of patients with renal failure undergoing dialysis during 131I therapy",
+          "url": "https://jnm.snmjournals.org/content/jnumed/61/8/1161.full.pdf",
+          "checkedAt": "2026-12-01",
+          "scope": "투석 환자의 방사성요오드 치료 관리"
+        },
+        "jamaoto-2013-contrast-iodine": {
+          "title": "JAMA Otolaryngol Head Neck Surg (2013) · Urinary iodine excretion after contrast CT: implications for RAI",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23599025/",
+          "checkedAt": "2026-12-01",
+          "scope": "조영제 요오드가 방사성요오드 흡수와 경쟁해 치료를 지연시킬 수 있음"
+        },
+        "common-ics-lost-for-words": {
+          "title": "Irish Cancer Society · Lost for Words: How to talk to someone with cancer",
+          "organization": "Irish Cancer Society",
+          "url": "https://www.cancer.ie/sites/default/files/2019-11/lost_for_words_-_how_to_talk_to_someone_with_cancer_2017.pdf",
+          "checkedAt": "2026-11-06",
+          "scope": "들어주기 우선, 대화 의사 묻기, 침묵·곁에 있기, 구체적·작은 실질 도움, 섣부른 조언·치료 권유·'이해해' 피하기. '긍정적으로 생각해'·원인 탓 문구는 직접 다루지 않음"
+        },
+        "common-nci-trusted-info": {
+          "title": "NCI · How to Find Cancer Resources You Can Trust",
+          "organization": "National Cancer Institute",
+          "url": "https://www.cancer.gov/about-cancer/managing-care/using-trusted-resources",
+          "checkedAt": "2026-11-06",
+          "scope": "운영 주체·작성/검토 날짜·근거 출처 확인, 제품 판매·'완치' 주장 경계, 개인 체험담으로 치료 결정 금지, 의료진과 상의"
+        },
+        "common-acs-other-health": {
+          "title": "ACS · When Cancer Isn't Your Only Health Problem",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/making-treatment-decisions/other-health-problems-besides-cancer.html",
+          "checkedAt": "2026-11-06",
+          "scope": "당뇨(스테로이드·항암으로 혈당 상승), 심장질환·고혈압(일부 항암·표적치료 영향), 신장질환(항암 선택·일정 제한), 복용약 목록·주치의 협진. 간기능별 용량 기준은 없음"
+        },
+        "common-acs-tx-stop": {
+          "title": "ACS · If Cancer Treatments Stop Working",
+          "organization": "American Cancer Society",
+          "url": "https://www.cancer.org/cancer/making-treatment-decisions/if-cancer-treatments-stop-working.html",
+          "checkedAt": "2026-11-06",
+          "scope": "치료 효과가 줄 때 다음 치료·임상시험, 이득과 부작용·삶의 질 비교, 목표 중심 결정, 의료진 질문, 완화의료·호스피스. 국내 연명의료 절차는 별도"
+        },
+        "common-lst-advance": {
+          "title": "국립연명의료관리기관 · 사전연명의료의향서",
+          "organization": "국립연명의료관리기관(보건복지부)",
+          "url": "https://www.lst.go.kr/addt/medicalintent.do",
+          "checkedAt": "2026-11-06",
+          "scope": "19세 이상 누구나, 보건복지부 지정 등록기관에서 설명 듣고 작성, 언제든 변경·철회, 연명의료계획서 작성 시 효력 관계; 연명의료계획서 세부는 별도 메뉴"
+        },
+        "common-nci-tx-questions": {
+          "title": "NCI · Questions to Ask Your Doctor about Treatment",
+          "organization": "National Cancer Institute",
+          "url": "https://www.cancer.gov/about-cancer/treatment/questions",
+          "checkedAt": "2026-11-06",
+          "scope": "치료 선택지·목표·효과 판단, 임상시험, 2차 의견, 바로 연락할 부작용, 복용약·보충제 공유 등 진료실 질문 목록. 암종별 병기·유전자 질문은 포함하지 않음"
         }
       }
     },
@@ -3053,13 +3412,13 @@
           "scope": "누출 진단 중앙값 수술 후 6일, 대부분 치료로 회복"
         },
         "esophagectomy-complications-2023": {
-          "title": "Review (2023) · Understanding post-esophagectomy complications: the early complications",
+          "title": "J Clin Med (2023) · Understanding post-esophagectomy complications: the early complications",
           "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10743498/",
           "checkedAt": "2026-12-01",
           "scope": "조기 합병증: 문합부 누출, 부정맥, 폐렴·흡인, 유미흉, 되돌이후두신경 마비"
         },
         "dcrt-esophagectomy-2024": {
-          "title": "Study (2024) · Esophagectomy after definitive chemoradiation (50.4Gy vs CROSS 41.4Gy)",
+          "title": "Dis Esophagus (2024) · Esophagectomy after definitive chemoradiation (50.4Gy vs CROSS 41.4Gy)",
           "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11518934/",
           "checkedAt": "2026-12-01",
           "scope": "근치적 항암방사선 50.4Gy, 수술 전 CROSS 41.4Gy"
@@ -3077,7 +3436,7 @@
           "scope": "편평세포암과 위식도 선암 구분, 절제 가능 선암은 ESOPEC에 따라 FLOT 우선, FLOT 부적합 시 수술 전 항암방사선 후 보조 니볼루맙"
         },
         "neoadj-esophageal-review-2025": {
-          "title": "Review (2025) · Neoadjuvant treatment of esophageal cancer",
+          "title": "Innov Surg Sci (2025) · Neoadjuvant treatment of esophageal cancer",
           "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11934940/",
           "checkedAt": "2026-12-01",
           "scope": "CROSS(41.4Gy+카보플라틴·파클리탁셀) 완전관해 편평세포암 49%, 니볼루맙·트라스투주맙 표준치료 일부"
@@ -3366,7 +3725,7 @@
           "scope": "CrCl <60, ECOG 2, 2등급 이상 청력저하·신경병증, NYHA III 심부전이면 시스플라틴 부적합"
         },
         "auc-platinum-review-2024": {
-          "title": "Review (2024) · Platinum-based chemotherapy in the evolving treatment landscape for advanced urothelial carcinoma",
+          "title": "Oncologist (2024) · Reevaluating the role of platinum-based chemotherapy in advanced urothelial carcinoma",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11630754",
           "checkedAt": "2026-12-01",
           "scope": "엔포투맙 베도틴+펨브롤리주맙이 1차 선호 치료, Galsky 기준"
@@ -3567,7 +3926,7 @@
           "scope": "β-hCG >5000·나쁨 예후군이면 뇌 MRI, PET는 정상피종 항암 후 잔존 종괴 평가에만, 블레오마이신 금기 시 EP×4"
         },
         "gct-pet-misuse-2019": {
-          "title": "Review (2019) · Common pitfalls in germ cell tumour management (PET use)",
+          "title": "ASCO Educ Book (2018) · State-of-the-art management of germ cell tumors (PET 오용 등)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6607431",
           "checkedAt": "2026-12-01",
           "scope": "PET는 정상피종 항암 후 3cm 초과 잔존 종괴 평가에 한정, 비정상피종 PET 음성 종괴도 기형종 가능"
@@ -3766,7 +4125,7 @@
           "evidenceType": "official-source"
         },
         "ajcc8-oral-table": {
-          "title": "Table · Oral cavity SCC T classification per AJCC 8th edition (DOI)",
+          "title": "Cancers (2020) · Head and neck cancer care review (표: AJCC 8판 구강암 T 분류)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7352543/table/cancers-12-01543-t001",
           "checkedAt": "2026-12-01",
           "scope": "T1 ≤2cm·DOI ≤5mm, T2 DOI 5~10mm 등 침윤 깊이 반영"
@@ -3778,7 +4137,7 @@
           "scope": "흔히 5mm 미만을 가까운 절제연으로 쓰지만 근거는 제한적, 1mm 미만이 재발 위험 구분에 적절"
         },
         "hn-postop-crt-review": {
-          "title": "Review (2018) · Postoperative combined modality treatment in high-risk resected HNSCC",
+          "title": "Front Oncol (2018) · Postoperative combined modality treatment in high-risk resected HNSCC",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6288294",
           "checkedAt": "2026-12-01",
           "scope": "절제연 양성·피막외침범은 고위험, 수술 후 6주를 넘겨 보조치료를 시작하면 불리"
@@ -3790,7 +4149,7 @@
           "scope": "절제연 양성·피막외침범의 보조 표준은 시스플라틴 동시 방사선"
         },
         "oral-doi-end-2019": {
-          "title": "Review (2019) · Depth of invasion in oral cavity SCC and elective neck dissection",
+          "title": "Ann Transl Med (2019, 논평) · Depth of invasion for prognostic stratification in oral cavity cancer",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/6685906",
           "checkedAt": "2026-12-01",
           "scope": "AJCC8 DOI 5mm 상향, 예방적 경부절제 기준은 대개 4mm 안팎(연구마다 3~10mm)"
@@ -4391,7 +4750,7 @@
       ],
       "pdfVersion": "MINI PDF 미제공",
       "webRevision": "20261108-medical-safety-ai-pass-v2",
-      "checkedAt": "2026-11-08",
+      "checkedAt": "2026-12-24",
       "miniAvailable": false,
       "videoAvailable": false,
       "guideHref": "/library/first30/books/23",
@@ -4482,7 +4841,7 @@
           "scope": "절제 범위는 수술 후 24~72시간 MRI로 판단"
         },
         "gbm-psp-2025": {
-          "title": "Study (2025) · Pseudoprogression after chemoradiotherapy in glioblastoma: predictive factors and MGMT",
+          "title": "J Neurooncol (2025) · Clinical predictors of pseudoprogression in glioblastoma",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12552241",
           "checkedAt": "2026-12-01",
           "scope": "표준 60Gy/30회+테모졸로마이드 후 보조 6주기, 가성진행은 주로 6개월 이내"
@@ -4560,7 +4919,7 @@
       ],
       "pdfVersion": "MINI PDF 미제공",
       "webRevision": "20261108-medical-safety-ai-pass-v2",
-      "checkedAt": "2026-11-08",
+      "checkedAt": "2026-12-24",
       "miniAvailable": false,
       "videoAvailable": false,
       "guideHref": "/library/first30/books/24",
@@ -4647,7 +5006,7 @@
           "scope": "혈전 위험인자에 따라 아스피린 또는 저분자헤파린·와파린"
         },
         "imid-vte-table": {
-          "title": "Table · VTE prophylaxis in myeloma patients on IMiDs (NCCN 2018, EMN 2015)",
+          "title": "Crit Rev Oncol Hematol (2019) · Myeloma treatment in older or frail patients (표: IMiD 사용 시 혈전 예방, NCCN 2018·EMN 2015)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6508081/table/T3",
           "checkedAt": "2026-12-01",
           "scope": "위험인자 0~1개 아스피린, 2개 이상·고용량 덱사메타손 병용 시 저분자헤파린"
@@ -4727,7 +5086,7 @@
       ],
       "pdfVersion": "MINI PDF 미제공",
       "webRevision": "20261108-medical-safety-ai-pass-v2",
-      "checkedAt": "2026-11-08",
+      "checkedAt": "2026-12-24",
       "miniAvailable": false,
       "videoAvailable": false,
       "guideHref": "/library/first30/books/25",
@@ -4894,7 +5253,7 @@
           "scope": "호중구감소성 발열: 분류 후 1시간 안에 경험적 항생제"
         },
         "iron-overload-mds-guidelines": {
-          "title": "Table · Guidelines for the treatment of iron overload in myelodysplastic syndromes",
+          "title": "Expert Rev Hematol (2013) · Iron chelation therapy in myelodysplastic syndromes (표: 철과부하 치료 지침 비교)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124619/table/T2",
           "checkedAt": "2026-12-01",
           "scope": "철 킬레이트 시작 기준은 지침마다 다름(적혈구 20단위 안팎, 페리틴 1,000 이상 등)"
@@ -5191,7 +5550,7 @@
           "evidenceType": "primary-official-medical-source"
         },
         "cml-milestones-eln2020-table": {
-          "title": "Table · CML response milestones (ELN 2020, NCCN 2023, ESMO 2017)",
+          "title": "Blood Res (2023) · Asciminib 리뷰 (표: CML 반응 기준 ELN 2020·NCCN 2023·ESMO 2017)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10133857/table/T1",
           "checkedAt": "2026-12-01",
           "scope": "3개월 ≤10%, 6개월 ≤1%, 12개월 ≤0.1%(MMR)"

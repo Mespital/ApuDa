@@ -1876,13 +1876,13 @@
       "evidenceType": "primary-official-medical-source"
     },
     "ajcc8-oral-table": {
-      "title": "Table · Oral cavity SCC T classification per AJCC 8th edition (DOI)",
+      "title": "Cancers (2020) · Head and neck cancer care review (표: AJCC 8판 구강암 T 분류)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7352543/table/cancers-12-01543-t001",
       "checkedAt": "2026-12-01",
       "scope": "T1 ≤2cm·DOI ≤5mm, T2 DOI 5~10mm 등 침윤 깊이 반영"
     },
     "oral-doi-end-2019": {
-      "title": "Review (2019) · Depth of invasion in oral cavity SCC and elective neck dissection",
+      "title": "Ann Transl Med (2019, 논평) · Depth of invasion for prognostic stratification in oral cavity cancer",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/6685906",
       "checkedAt": "2026-12-01",
       "scope": "AJCC8 DOI 5mm 상향, 예방적 경부절제 기준은 대개 4mm 안팎(연구마다 3~10mm)"
@@ -1894,7 +1894,7 @@
       "scope": "흔히 5mm 미만을 가까운 절제연으로 쓰지만 근거는 제한적, 1mm 미만이 재발 위험 구분에 적절"
     },
     "hn-postop-crt-review": {
-      "title": "Review (2018) · Postoperative combined modality treatment in high-risk resected HNSCC",
+      "title": "Front Oncol (2018) · Postoperative combined modality treatment in high-risk resected HNSCC",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6288294",
       "checkedAt": "2026-12-01",
       "scope": "절제연 양성·피막외침범은 고위험, 수술 후 6주를 넘겨 보조치료를 시작하면 불리"

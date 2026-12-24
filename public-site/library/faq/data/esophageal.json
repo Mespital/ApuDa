@@ -1881,13 +1881,13 @@
       "scope": "편평세포암과 위식도 선암 구분, 절제 가능 선암은 ESOPEC에 따라 FLOT 우선, FLOT 부적합 시 수술 전 항암방사선 후 보조 니볼루맙"
     },
     "neoadj-esophageal-review-2025": {
-      "title": "Review (2025) · Neoadjuvant treatment of esophageal cancer",
+      "title": "Innov Surg Sci (2025) · Neoadjuvant treatment of esophageal cancer",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11934940/",
       "checkedAt": "2026-12-01",
       "scope": "CROSS(41.4Gy+카보플라틴·파클리탁셀) 완전관해 편평세포암 49%, 니볼루맙·트라스투주맙 표준치료 일부"
     },
     "dcrt-esophagectomy-2024": {
-      "title": "Study (2024) · Esophagectomy after definitive chemoradiation (50.4Gy vs CROSS 41.4Gy)",
+      "title": "Dis Esophagus (2024) · Esophagectomy after definitive chemoradiation (50.4Gy vs CROSS 41.4Gy)",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11518934/",
       "checkedAt": "2026-12-01",
       "scope": "근치적 항암방사선 50.4Gy, 수술 전 CROSS 41.4Gy"
@@ -1899,7 +1899,7 @@
       "scope": "누출 진단 중앙값 수술 후 6일, 대부분 치료로 회복"
     },
     "esophagectomy-complications-2023": {
-      "title": "Review (2023) · Understanding post-esophagectomy complications: the early complications",
+      "title": "J Clin Med (2023) · Understanding post-esophagectomy complications: the early complications",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10743498/",
       "checkedAt": "2026-12-01",
       "scope": "조기 합병증: 문합부 누출, 부정맥, 폐렴·흡인, 유미흉, 되돌이후두신경 마비"
