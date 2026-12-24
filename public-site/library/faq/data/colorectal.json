@@ -1656,7 +1656,7 @@
       "scope": "확진 후 30일 이내 신청과 30일 경과 후 적용 시작일, 적용 범위·재등록 조건"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "checkedAt": "2026-10-19",
       "scope": "암 치료 중 발열·오한 등 감염 신호와 의료진 연락; 약 복용 전 상담"
@@ -1770,14 +1770,14 @@
       "scope": "임시·영구 장루, 장루전문간호사 교육·지원, 직장·운동·수영 가능, 성생활·관계 고민. 수술 전 위치 표시·탈장 예방은 다루지 않음"
     },
     "colorectal-nci-palliative": {
-      "title": "NCI · Palliative Care in Cancer",
+      "title": "NCI · 암 완화의료",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "완화의료는 진단부터 치료와 함께 가능, 호스피스와의 구분, 통증·피로·숨참·불안 등 증상 관리"
     },
     "colorectal-nci-pain": {
-      "title": "NCI · Pain and Cancer Treatment",
+      "title": "NCI · 암 치료와 통증",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/pain",
       "checkedAt": "2026-11-06",
@@ -1868,21 +1868,21 @@
       "scope": "진단·치료·추적 시기의 불안과 재발 걱정, 전문가 상담 시점, 이완·인지행동치료·지지; 고통척도 4점·국내 위기번호는 없음(1차 lung/thyroid에서 확인된 URL)"
     },
     "common-nci-cachexia": {
-      "title": "NCI · Cancer Cachexia",
+      "title": "NCI · 암 악액질",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/cancer-cachexia",
       "checkedAt": "2026-11-06",
       "scope": "악액질은 근육·지방이 함께 빠지고 영양 보충만으로 회복이 어려움, 조기 선별·영양·약물·운동 병행; 1차 pancreas에서 확인된 URL"
     },
     "common-nci-caregivers": {
-      "title": "NCI · Support for Caregivers of Cancer Patients",
+      "title": "NCI · 암 환자 보호자 지원",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/coping/caregiver-support",
       "checkedAt": "2026-11-06",
       "scope": "보호자 역할 변화, 도움 요청·역할 분담, 보호자 자신의 휴식·건강·상담; 환자와 대화하는 구체적 표현은 다루지 않음"
     },
     "common-nci-constipation": {
-      "title": "NCI · Constipation and Cancer Treatment",
+      "title": "NCI · 암 치료 중 변비",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/constipation",
       "checkedAt": "2026-11-06",
@@ -1896,7 +1896,7 @@
       "scope": "2주 넘게 지속되는 우울 증상, 평가·상담·운동·항우울제 치료, 자살 위험 신호와 위기 연락(미국 988 기준 — 국내 ☎109는 별도 확인)"
     },
     "common-nci-diarrhea": {
-      "title": "NCI · Diarrhea and Cancer Treatment",
+      "title": "NCI · 암 치료 중 설사",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/diarrhea",
       "checkedAt": "2026-11-06",
@@ -1910,70 +1910,70 @@
       "scope": "암·치료와 관련된 피로의 원인, 의료진에게 알릴 변화, 운동과 일상 관리 안내."
     },
     "common-nci-fertility-men": {
-      "title": "NCI · Male Fertility and Cancer",
+      "title": "NCI · 남성 암 환자의 생식력",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
       "checkedAt": "2026-11-06",
       "scope": "치료 전 정자 보관, 항암·골반 방사선·수술의 생식력 영향; 1차 매핑(prostate-nci-fertility-men)에서 확인된 URL"
     },
     "common-nci-fertility-women": {
-      "title": "NCI · Female Fertility and Cancer",
+      "title": "NCI · 여성 암 환자의 생식력",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "checkedAt": "2026-11-06",
       "scope": "치료 시작 전 생식력 보존 상담, 난자·배아 동결, 항암·골반 방사선의 영향; 국내 비용·급여 아님(1차 매핑에서 확인된 URL)"
     },
     "common-nci-hair": {
-      "title": "NCI · Hair Loss (Alopecia) and Cancer Treatment",
+      "title": "NCI · 암 치료 중 탈모",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/hair-loss",
       "checkedAt": "2026-11-06",
       "scope": "항암·방사선 탈모, 재성장 시기(항암 후 2~3개월·방사선 후 3~6개월), 순한 샴푸·부드러운 관리, 자외선 차단; 두피냉각은 관련 링크만"
     },
     "common-nci-memory": {
-      "title": "NCI · Memory or Concentration Problems and Cancer Treatment",
+      "title": "NCI · 암 치료 중 기억력·집중력 문제",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/memory",
       "checkedAt": "2026-11-06",
       "scope": "항암·뇌 방사선·면역치료 관련 인지 변화, 메모·목록·플래너 활용, 컨디션 좋은 시간에 중요한 일, 운동; 빈혈 언급 없음"
     },
     "common-nci-mouth": {
-      "title": "NCI · Mouth and Throat Problems and Cancer Treatment",
+      "title": "NCI · 암 치료 중 입·목 문제",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat",
       "checkedAt": "2026-11-06",
       "scope": "구강점막염: 매우 부드러운 칫솔, 소금·베이킹소다 가글, 맵고 짜고 딱딱한 음식 피하기, 치료 전 치과 점검, 먹기 힘든 통증·38°C 발열 시 연락"
     },
     "common-nci-nausea": {
-      "title": "NCI · Nausea and Vomiting and Cancer Treatment",
+      "title": "NCI · 암 치료 중 구역·구토",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting",
       "checkedAt": "2026-11-06",
       "scope": "항암 전 예방 구토억제제 투여, 조절 안 되는 구토의 탈수 위험(어지럼·쇠약)과 연락할 증상 확인; 국내 약제 급여는 아님"
     },
     "common-nci-skin": {
-      "title": "NCI · Skin and Nail Changes during Cancer Treatment",
+      "title": "NCI · 암 치료 중 피부·손발톱 변화",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/skin-nail-changes",
       "checkedAt": "2026-11-06",
       "scope": "방사선 부위 피부 관리, 표적치료 발진(약 임의 중단 금지), 보습·자외선 차단, 수족증후군 등 보고할 증상; EGFR 억제제 개별 관리법은 없음"
     },
     "common-nci-sleep": {
-      "title": "NCI · Sleep Problems in People with Cancer",
+      "title": "NCI · 암 환자의 수면 문제",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sleep-problems",
       "checkedAt": "2026-11-06",
       "scope": "치료·약물·스트레스 관련 수면 문제, 수면 환경·취침 전 화면 줄이기, 인지행동치료·이완요법; 카페인·낮잠 기준은 명시 안 됨"
     },
     "common-nci-trusted-info": {
-      "title": "NCI · How to Find Cancer Resources You Can Trust",
+      "title": "NCI · 믿을 수 있는 암 정보 찾는 법",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/managing-care/using-trusted-resources",
       "checkedAt": "2026-11-06",
       "scope": "운영 주체·작성/검토 날짜·근거 출처 확인, 제품 판매·'완치' 주장 경계, 개인 체험담으로 치료 결정 금지, 의료진과 상의"
     },
     "common-nci-family-changes": {
-      "title": "NCI · Changes for the Family",
+      "title": "NCI · 가족에게 생기는 변화",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/coping/adjusting-to-cancer/changes-for-family",
       "checkedAt": "2026-11-06",
@@ -2029,7 +2029,7 @@
       "scope": "당뇨(스테로이드·항암으로 혈당 상승), 심장질환·고혈압(일부 항암·표적치료 영향), 신장질환(항암 선택·일정 제한), 복용약 목록·주치의 협진. 간기능별 용량 기준은 없음"
     },
     "common-nci-recurrent": {
-      "title": "NCI · Recurrent Cancer: When Cancer Comes Back",
+      "title": "NCI · 재발암: 암이 다시 생겼을 때",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/types/recurrent-cancer",
       "checkedAt": "2026-11-06",

@@ -1761,7 +1761,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1769,7 +1769,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-women": {
-      "title": "NCI · Female Fertility and Cancer Treatment",
+      "title": "NCI · 암 치료와 여성 생식력",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1777,7 +1777,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-nutrition": {
-      "title": "NCI · Weight Changes, Malnutrition, and Cancer",
+      "title": "NCI · 암과 체중 변화·영양실조",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/appetite-loss",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1785,7 +1785,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-feelings": {
-      "title": "NCI · Emotions and Cancer",
+      "title": "NCI · 암과 감정",
       "url": "https://www.cancer.gov/about-cancer/coping/feelings",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1793,7 +1793,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-genetics": {
-      "title": "NCI · Genetic Testing for Inherited Cancer Risk",
+      "title": "NCI · 유전성 암 위험 유전자검사",
       "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics/genetic-testing-fact-sheet",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1801,7 +1801,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-urinary": {
-      "title": "NCI · Urinary and Bladder Problems",
+      "title": "NCI · 소변·방광 문제",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/urination-changes",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1809,7 +1809,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-sexual-women": {
-      "title": "NCI · Sexual Health Issues in Women with Cancer",
+      "title": "NCI · 여성 암 환자의 성 건강",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/sexuality-women",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1817,7 +1817,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-endometrial": {
-      "title": "NCI · Endometrial Cancer Treatment",
+      "title": "NCI · 자궁내막암 치료",
       "url": "https://www.cancer.gov/types/uterine/endometrial/treatment",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1825,7 +1825,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-endometrial-hp": {
-      "title": "NCI · Endometrial Cancer Treatment (PDQ), Health Professional Version",
+      "title": "NCI · 자궁내막암 치료 PDQ(전문가용)",
       "url": "https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",

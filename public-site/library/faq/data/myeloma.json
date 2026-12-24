@@ -1751,7 +1751,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1760,7 +1760,7 @@
       "sourceUpdated": "2020-01-23"
     },
     "nci-interactions": {
-      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ)–Patient Version",
+      "title": "NCI · 암 치료와 음식·건강보조식품의 상호작용 PDQ(환자용)",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1768,7 +1768,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-myeloma-patient": {
-      "title": "NCI · Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Patient Version",
+      "title": "NCI · 형질세포 종양(다발골수종 포함) 치료 PDQ(환자용)",
       "url": "https://www.cancer.gov/types/myeloma/patient/myeloma-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1776,7 +1776,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-myeloma-hp": {
-      "title": "NCI · Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment (PDQ)–Health Professional Version",
+      "title": "NCI · 형질세포 종양(다발골수종 포함) 치료 PDQ(전문가용)",
       "url": "https://www.cancer.gov/types/myeloma/hp/myeloma-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",

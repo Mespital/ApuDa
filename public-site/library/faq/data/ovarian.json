@@ -1747,7 +1747,7 @@
   ],
   "sources": {
     "nci-ovarian-surveillance": {
-      "title": "NCI · Ovarian Cancer: Routine CA-125 and CT Surveillance",
+      "title": "NCI · 난소암: 정기 CA-125·CT 추적 검사",
       "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2016/surveillance-tests-ovarian",
       "organization": "National Cancer Institute",
       "scope": "CA-125 상승 기반 조기 항암과 정기 CT 검사의 효과 연구는 다름",
@@ -1763,7 +1763,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1771,7 +1771,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-women": {
-      "title": "NCI · Female Fertility and Cancer Treatment",
+      "title": "NCI · 암 치료와 여성 생식력",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1779,7 +1779,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-nutrition": {
-      "title": "NCI · Weight Changes, Malnutrition, and Cancer",
+      "title": "NCI · 암과 체중 변화·영양실조",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/appetite-loss",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1787,7 +1787,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-cam": {
-      "title": "NCI · Complementary and Alternative Medicine",
+      "title": "NCI · 보완대체요법",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1795,7 +1795,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-feelings": {
-      "title": "NCI · Emotions and Cancer",
+      "title": "NCI · 암과 감정",
       "url": "https://www.cancer.gov/about-cancer/coping/feelings",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1803,7 +1803,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-genetics": {
-      "title": "NCI · Genetic Testing for Inherited Cancer Risk",
+      "title": "NCI · 유전성 암 위험 유전자검사",
       "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics/genetic-testing-fact-sheet",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1811,7 +1811,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-bowel": {
-      "title": "NCI · Bowel Obstruction and Cancer",
+      "title": "NCI · 암과 장폐색",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/bowel-obstruction",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1819,7 +1819,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-ovarian": {
-      "title": "NCI · Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancers Treatment (PDQ), Patient Version",
+      "title": "NCI · 상피성 난소암·난관암·원발성 복막암 치료 PDQ(환자용)",
       "url": "https://www.cancer.gov/types/ovarian/patient/ovarian-epithelial-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1827,7 +1827,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-ovarian-hp": {
-      "title": "NCI · Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancer Treatment (PDQ), Health Professional Version",
+      "title": "NCI · 상피성 난소암·난관암·원발성 복막암 치료 PDQ(전문가용)",
       "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1877,14 +1877,14 @@
       "scope": "백금·탁산 6~8주기가 표준, 중간 종양감축술은 3~4주기 후"
     },
     "nci-ovarian-ca125": {
-      "title": "NCI · Tumor Marker Tests in Common Use",
+      "title": "NCI · 흔히 쓰는 종양표지자 검사",
       "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-list",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-12-07",
       "evidenceType": "official-patient-guidance"
     },
     "nci-ovarian-borderline": {
-      "title": "NCI · Ovarian Borderline Tumors",
+      "title": "NCI · 난소 경계성 종양",
       "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-borderline-tumors-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-12-07",

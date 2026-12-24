@@ -1755,7 +1755,7 @@
   ],
   "sources": {
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1763,7 +1763,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-nutrition": {
-      "title": "NCI · Weight Changes, Malnutrition, and Cancer",
+      "title": "NCI · 암과 체중 변화·영양실조",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/appetite-loss",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1771,7 +1771,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-mouth": {
-      "title": "NCI · Mouth and Throat Problems: Cancer Treatment Side Effects",
+      "title": "NCI · 입·목 문제: 암 치료 부작용",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1779,7 +1779,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-oral": {
-      "title": "NCI · Lip and Oral Cavity Cancer Treatment (PDQ), Patient Version",
+      "title": "NCI · 입술·구강암 치료 PDQ(환자용)",
       "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/lip-mouth-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1787,7 +1787,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-headneck": {
-      "title": "NCI · Head and Neck Cancers",
+      "title": "NCI · 두경부암",
       "url": "https://www.cancer.gov/types/head-and-neck/head-neck-fact-sheet",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",

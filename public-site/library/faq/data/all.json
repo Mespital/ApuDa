@@ -1757,7 +1757,7 @@
   ],
   "sources": {
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1766,7 +1766,7 @@
       "sourceUpdated": "2020-01-23"
     },
     "nci-bleeding": {
-      "title": "NCI · Bleeding and Bruising (Thrombocytopenia) and Cancer Treatment",
+      "title": "NCI · 암 치료 중 출혈·멍(혈소판감소증)",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/bleeding-bruising",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1775,7 +1775,7 @@
       "sourceUpdated": "2022-12-29"
     },
     "nci-fertility-men": {
-      "title": "NCI · Male Fertility and Cancer Treatment",
+      "title": "NCI · 암 치료와 남성 생식력",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-men",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1783,7 +1783,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-fertility-women": {
-      "title": "NCI · Female Fertility and Cancer Treatment",
+      "title": "NCI · 암 치료와 여성 생식력",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1791,7 +1791,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-all-patient": {
-      "title": "NCI · Acute Lymphoblastic Leukemia Treatment (PDQ)–Patient Version",
+      "title": "NCI · 급성림프모구백혈병 치료 PDQ(환자용)",
       "url": "https://www.cancer.gov/types/leukemia/patient/adult-all-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1799,7 +1799,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-all-hp": {
-      "title": "NCI · Acute Lymphoblastic Leukemia Treatment (PDQ)–Health Professional Version",
+      "title": "NCI · 급성림프모구백혈병 치료 PDQ(전문가용)",
       "url": "https://www.cancer.gov/types/leukemia/hp/adult-all-treatment-pdq",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",
@@ -1831,7 +1831,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-tumor-lysis": {
-      "title": "NCI · Dictionary of Cancer Terms — tumor lysis syndrome",
+      "title": "NCI · 암 용어 사전 — 종양용해증후군",
       "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/tumor-lysis-syndrome",
       "organization": "미국 국립암연구소(NCI)",
       "checkedAt": "2026-11-02",

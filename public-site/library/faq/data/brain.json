@@ -1788,7 +1788,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-brain": {
-      "title": "NCI · Adult Central Nervous System Tumors Treatment (PDQ®)–Patient Version",
+      "title": "NCI · 성인 중추신경계 종양 치료 PDQ(환자용)",
       "url": "https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq",
       "organization": "National Cancer Institute",
       "scope": "성인 원발성 중추신경계 종양과 전이성 종양의 구별·영상·조직검사·치료·지지요법",
@@ -1796,7 +1796,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "scope": "암 치료 중 38°C 이상 발열·오한 등 감염 신호와 즉시 연락, 해열제 복용 전 상담",
@@ -1804,7 +1804,7 @@
       "checkedAt": "2026-11-02"
     },
     "nci-palliative": {
-      "title": "NCI · Palliative Care in Cancer",
+      "title": "NCI · 암 완화의료",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "organization": "National Cancer Institute",
       "scope": "진단 단계부터 항암치료와 함께 제공할 수 있는 증상·심리·가족 지지",

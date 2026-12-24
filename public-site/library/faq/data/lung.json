@@ -1643,7 +1643,7 @@
       "scope": "확진 후 30일 이내 신청과 30일 경과 후 적용 시작일, 적용 범위·재등록 조건"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "checkedAt": "2026-10-19",
       "scope": "암 치료 중 발열·오한 등 감염 신호와 의료진 연락; 약 복용 전 상담"
@@ -1707,14 +1707,14 @@
       "scope": "국소 재발과 원격전이 개요. 개별 증상의 응급 기준 또는 전이 부위별 치료 지침은 아님. 원문 최종수정 2019-08-07."
     },
     "lung-nci-nsclc": {
-      "title": "NCI · Non-Small Cell Lung Cancer Treatment (PDQ®)–Patient Version",
+      "title": "NCI · 비소세포폐암 치료 PDQ(환자용)",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq",
       "checkedAt": "2026-11-06",
       "scope": "위험요인(흡연·간접흡연·라돈·대기오염·직업 노출·가족력), 증상, 조직검사·바이오마커 검사, TNM 병기, 수술·SBRT·항암·표적(오시머티닙·레이저티닙·아미반타맙·다토포타맙 등)·면역·유지요법, 병기별·재발 치료, 추적검사, 임상시험; 미국 기준이며 국내 허가·급여 증명 아님"
     },
     "lung-nci-screening": {
-      "title": "NCI · Lung Cancer Screening (PDQ®)–Patient Version",
+      "title": "NCI · 폐암 검진 PDQ(환자용)",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
       "checkedAt": "2026-11-06",
@@ -1735,42 +1735,42 @@
       "scope": "CT 폐결절 대부분이 암이 아님(과거 감염·흉터), 크기·모양·고형/간유리 판단, 반복 CT·PET·조직검사 경로; 석회화 양상과 국내 추적 간격 기준은 다루지 않음"
     },
     "lung-nci-side-effects": {
-      "title": "NCI · Side Effects of Cancer Treatment",
+      "title": "NCI · 암 치료 부작용",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects",
       "checkedAt": "2026-11-06",
       "scope": "항암치료 부작용 주제 색인(빈혈·악액질·변비·설사·피로·탈모·구강·오심구토·말초신경병증·영양·수면·기억력·피부·생식력·성건강 등); 개별 관리법은 하위 페이지, 약제별 빈도·국내 지침 아님"
     },
     "lung-nci-pain": {
-      "title": "NCI · Cancer Pain (PDQ®)–Patient Version",
+      "title": "NCI · 암 통증 PDQ(환자용)",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/pain/pain-pdq",
       "checkedAt": "2026-11-06",
       "scope": "0~10 통증 척도, 중등도 이상 통증의 마약성 진통제, 변비 등 부작용 예방, 뼈 전이 통증의 완화 방사선; 일부에서 중독 가능성을 언급(중독 위험 '낮다'는 단정은 없음)"
     },
     "lung-nci-palliative": {
-      "title": "NCI · Palliative Care in Cancer (fact sheet)",
+      "title": "NCI · 암 완화의료(설명 자료)",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "checkedAt": "2026-11-06",
       "scope": "완화의료는 진단부터 생애말기까지 항암치료와 병행 가능, 호스피스는 완치 목표가 아닐 때의 돌봄; 2021 검토본, 국내 호스피스 제도 아님"
     },
     "lung-nci-anxiety": {
-      "title": "NCI · Adjustment to Cancer: Anxiety and Distress (PDQ®)–Patient Version",
+      "title": "NCI · 암 적응: 불안과 고통 PDQ(환자용)",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/about-cancer/coping/feelings/anxiety-distress-pdq",
       "checkedAt": "2026-11-06",
       "scope": "진단·치료·추적 시기 불안과 재발 걱정, 전문가 상담 시점, 이완·인지행동치료·가족 지지 등 대처; 고통척도 4점 기준과 국내 위기상담 번호는 없음"
     },
     "lung-nci-diet-interactions": {
-      "title": "NCI · Cancer Therapy Interactions With Foods and Dietary Supplements (PDQ®)–Patient Version",
+      "title": "NCI · 암 치료와 음식·건강보조식품의 상호작용 PDQ(환자용)",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam/patient/dietary-interactions-pdq",
       "checkedAt": "2026-11-06",
       "scope": "세인트존스워트·자몽·항산화제 보충제와 항암치료 상호작용, 치료 전 보완요법 의료진 상의; 한약 개별 근거는 아님"
     },
     "lung-nci-fertility-women": {
-      "title": "NCI · Female Fertility and Cancer",
+      "title": "NCI · 여성 암 환자의 생식력",
       "organization": "미국 국립암연구소(NCI)",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fertility-women",
       "checkedAt": "2026-11-06",
@@ -1854,14 +1854,14 @@
       "scope": "ESPEN 암 영양 권고 인용: 에너지 25~30 kcal/kg/일, 단백질 >1~1.5 g/kg/일; ESPEN 원문이 아닌 2차 인용 표이며 개인 목표는 영양사 평가 필요"
     },
     "common-nci-caregivers": {
-      "title": "NCI · Support for Caregivers of Cancer Patients",
+      "title": "NCI · 암 환자 보호자 지원",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/coping/caregiver-support",
       "checkedAt": "2026-11-06",
       "scope": "보호자 역할 변화, 도움 요청·역할 분담, 보호자 자신의 휴식·건강·상담; 환자와 대화하는 구체적 표현은 다루지 않음"
     },
     "common-nci-trusted-info": {
-      "title": "NCI · How to Find Cancer Resources You Can Trust",
+      "title": "NCI · 믿을 수 있는 암 정보 찾는 법",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/managing-care/using-trusted-resources",
       "checkedAt": "2026-11-06",
@@ -1875,7 +1875,7 @@
       "scope": "호흡재활 구성(운동훈련·호흡법·교육·영양·심리 지원), 폐 수술 전후 대상 포함. 폐암 자체 적응증은 명시 없음"
     },
     "common-nci-cardiopulmonary": {
-      "title": "NCI · Cardiopulmonary Syndromes (PDQ®)–Patient Version",
+      "title": "NCI · 심폐 증후군 PDQ(환자용)",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/cardiopulmonary-pdq",
       "checkedAt": "2026-11-06",
@@ -1959,7 +1959,7 @@
       "scope": "혈구 감소 시 지연, 장기 영향 시 용량 감량, 스캔·종양표지자상 반응 부족 시 약제 변경. 치료 중단 결정 자체는 다루지 않음"
     },
     "common-nci-tx-questions": {
-      "title": "NCI · Questions to Ask Your Doctor about Treatment",
+      "title": "NCI · 치료에 대해 의사에게 물어볼 질문",
       "organization": "National Cancer Institute",
       "url": "https://www.cancer.gov/about-cancer/treatment/questions",
       "checkedAt": "2026-11-06",

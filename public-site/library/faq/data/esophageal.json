@@ -1755,7 +1755,7 @@
       "checkedAt": "2026-11-08"
     },
     "nci-infection": {
-      "title": "NCI · Infection and Neutropenia during Cancer Treatment",
+      "title": "NCI · 암 치료 중 감염과 호중구감소증",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1763,7 +1763,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-nutrition": {
-      "title": "NCI · Weight Changes, Malnutrition, and Cancer",
+      "title": "NCI · 암과 체중 변화·영양실조",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/appetite-loss",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1771,7 +1771,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-cam": {
-      "title": "NCI · Complementary and Alternative Medicine",
+      "title": "NCI · 보완대체요법",
       "url": "https://www.cancer.gov/about-cancer/treatment/cam",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1779,7 +1779,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-mouth": {
-      "title": "NCI · Mouth and Throat Problems: Cancer Treatment Side Effects",
+      "title": "NCI · 입·목 문제: 암 치료 부작용",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1787,7 +1787,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-esophageal": {
-      "title": "NCI · Esophageal Cancer Treatment",
+      "title": "NCI · 식도암 치료",
       "url": "https://www.cancer.gov/types/esophageal/treatment",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1795,7 +1795,7 @@
       "evidenceType": "official-patient-guidance"
     },
     "nci-esophageal-hp": {
-      "title": "NCI · Esophageal Cancer Treatment (PDQ), Health Professional Version",
+      "title": "NCI · 식도암 치료 PDQ(전문가용)",
       "url": "https://www.cancer.gov/types/esophageal/hp/esophageal-treatment-pdq",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1803,7 +1803,7 @@
       "evidenceType": "official-professional-evidence-summary"
     },
     "nci-esophageal-overview": {
-      "title": "NCI · Esophageal Cancer",
+      "title": "NCI · 식도암",
       "url": "https://www.cancer.gov/types/esophageal",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
@@ -1836,7 +1836,7 @@
       "sourceUpdated": "2026-10-26"
     },
     "nci-palliative": {
-      "title": "NCI · Palliative Care in Cancer",
+      "title": "NCI · 암 완화의료",
       "url": "https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
       "organization": "National Cancer Institute",
       "checkedAt": "2026-11-02",
