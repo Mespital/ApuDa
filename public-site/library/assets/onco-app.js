@@ -89,7 +89,7 @@ function pageDrugs(){
   var st={q:qs().get('q')||'',cancer:qs().get('cancer')||'',type:qs().get('type')||''};
   var root=$('#app');
   root.innerHTML=
-   '<section class="hero"><div><span class="kicker">ApuDa DRUG HUB</span><h1>항암제 하나의 모든 것</h1><p>약 이름을 검색하면 <b>기전 → 관련 암종 → 바이오마커 → 공급상태 → 최근 뉴스</b>가 한 화면에 연결됩니다. 같은 약이라도 암종·병기·바이오마커·이전 치료에 따라 쓰이는 조건이 다릅니다.</p></div>'+
+   '<section class="hero"><div><span class="kicker">ApuDa DRUG HUB</span><h1>항암제 하나를 한눈에</h1><p>약 이름을 검색하면 <b>기전 → 관련 암종 → 바이오마커 → 공급상태 → 최근 뉴스</b>가 한 화면에 연결됩니다. 같은 약이라도 암종·병기·바이오마커·이전 치료에 따라 쓰이는 조건이 다릅니다.</p></div>'+
    '<div class="hero-stats"><div><b>'+O.DRUGS.length+'</b><small>약물·요법</small></div><div><b>'+ORDER.length+'</b><small>암종 연결</small></div></div></section>'+
    '<div id="dview"></div>'+
    '<div id="lview"><div class="tools"><label class="search">🔎<input id="q" type="search" placeholder="약 이름·영문명 검색 (예: 펨브롤리주맙, 오시머티닙, HER2)" value="'+esc(st.q)+'"></label>'+

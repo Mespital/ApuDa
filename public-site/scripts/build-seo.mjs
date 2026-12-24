@@ -387,6 +387,7 @@ const paths = [
   '/library/first30/', '/library/faq/', '/library/review/',
   '/library/mini/', '/library/treatment-map/', '/library/drugs/',
   '/library/biomarkers/', '/library/regimens/', '/support/', '/support/v4/',
+  '/library/terms/', '/library/terms/upper-tract/',
   '/news/', '/news/oncology/', '/note-guide/', '/watch/',
   '/privacy/', '/terms/',
   ...[...books.values()].map((b) => '/library/first30/books/' + b.number),
