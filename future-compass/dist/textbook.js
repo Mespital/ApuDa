@@ -120,7 +120,7 @@
     pdfLib = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'vendor/pdfjs/pdf.min.js'; s.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js'; ok(window.pdfjsLib); }; s.onerror = no; document.head.appendChild(s); });
     return pdfLib;
   }
-  function loadPdf(blob) { return lib().then(function (L) { return blob.arrayBuffer().then(function (buf) { return L.getDocument({ data: buf, cMapUrl: 'vendor/pdfjs/cmaps/', cMapPacked: true }).promise; }); }); }
+  function loadPdf(blob) { return lib().then(function (L) { return blob.arrayBuffer().then(function (buf) { return L.getDocument({ data: buf, cMapUrl: 'vendor/pdfjs/cmaps/', cMapPacked: true, isEvalSupported: false }).promise; }); }); }
   function pdfPages(blob) { return loadPdf(blob).then(function (d) { var n = d.numPages; d.destroy(); return n; }); }
 
   /* ---------- 읽기 화면 ---------- */

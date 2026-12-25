@@ -309,9 +309,20 @@ function bindUploadControl(inputId,buttonId,zoneId,handler){
   zone.addEventListener('drop',async e=>{const file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(file)await handler(file)});
 }
 function validateUpload(file,allowed){if(!file)throw new Error('선택된 파일이 없습니다.');if(file.size>20*1024*1024)throw new Error('파일 크기는 20MB 이하만 지원합니다.');const ext=(file.name.split('.').pop()||``).toLowerCase();if(!allowed.includes(ext))throw new Error(`지원하지 않는 파일 형식입니다: .${ext||'없음'}`);return ext}
-function loadScriptOnce(src){return new Promise((resolve,reject)=>{const found=[...document.scripts].find(x=>x.src===src);if(found&&window.XLSX)return resolve();const tag=found||document.createElement('script');const timer=setTimeout(()=>reject(new Error('Excel 분석 모듈 연결 시간이 초과되었습니다.')),10000);tag.onload=()=>{clearTimeout(timer);resolve()};tag.onerror=()=>{clearTimeout(timer);reject(new Error('Excel 분석 모듈을 불러오지 못했습니다.'))};if(!found){tag.src=src;tag.async=true;document.head.appendChild(tag)}})}
-async function ensureXLSX(){if(window.XLSX)return window.XLSX;const sources=['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'];for(const src of sources){try{await loadScriptOnce(src);if(window.XLSX)return window.XLSX}catch(e){}}throw new Error('Excel(.xlsx/.xls) 분석 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하거나 파일을 CSV 형식으로 저장해 업로드하세요.')}
-async function ensurePDFJS(){if(window.pdfjsLib)return window.pdfjsLib;const sources=['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'];for(const src of sources){try{await loadScriptOnce(src);if(window.pdfjsLib)return window.pdfjsLib}catch(e){}}throw new Error('PDF 분석 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하세요.')}
+function loadScriptOnce(src,integrity=''){return new Promise((resolve,reject)=>{const found=[...document.scripts].find(x=>x.src===src);if(found&&window.XLSX)return resolve();const tag=found||document.createElement('script');const fail=msg=>{clearTimeout(timer);if(!found&&tag.parentNode)tag.parentNode.removeChild(tag);reject(new Error(msg))};const timer=setTimeout(()=>fail('Excel 분석 모듈 연결 시간이 초과되었습니다.'),10000);tag.onload=()=>{clearTimeout(timer);resolve()};tag.onerror=()=>fail('Excel 분석 모듈을 불러오지 못했습니다.');if(!found){tag.src=src;tag.async=true;if(integrity){tag.integrity=integrity;tag.crossOrigin='anonymous'}document.head.appendChild(tag)}})}
+// 2026-12-26 보안 패치: xlsx 0.18.5(취약) → SheetJS 공식 CDN 0.20.3(CVE-2023-30533·CVE-2024-22363 수정), pdf.js 3.11.174(CVE-2024-4367) → 4.10.38(수정) ESM 동적 import, tesseract.js 버전 고정+SRI
+const CHECKUP_CDN={
+  xlsx:{url:'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',sri:'sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'},
+  pdfjs:[{lib:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs',worker:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs'},{lib:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs',worker:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs'}],
+  tesseract:{url:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',sri:'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F'}
+};
+let checkupPdfjsPromise=null;
+async function ensureXLSX(){if(window.XLSX)return window.XLSX;try{await loadScriptOnce(CHECKUP_CDN.xlsx.url,CHECKUP_CDN.xlsx.sri)}catch(e){}if(window.XLSX)return window.XLSX;throw new Error('Excel(.xlsx/.xls) 분석 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하거나 파일을 CSV 형식으로 저장해 업로드하세요.')}
+async function ensurePDFJS(){
+  if(window.pdfjsLib)return window.pdfjsLib;
+  if(!checkupPdfjsPromise){checkupPdfjsPromise=(async()=>{for(const c of CHECKUP_CDN.pdfjs){try{const lib=await import(c.lib);if(lib&&lib.getDocument){lib.GlobalWorkerOptions.workerSrc=c.worker;window.checkupPdfWorkerSrc=c.worker;window.pdfjsLib=lib;return lib}}catch(e){}}checkupPdfjsPromise=null;throw new Error('PDF 분석 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하세요.')})()}
+  return checkupPdfjsPromise;
+}
 
 
 function init(){renderNav();renderAll();bindGlobal();showSection(current);updateProgress();}
@@ -595,13 +606,13 @@ function extractLabsFromText(text=''){
 }
 function applyLabValues(values={}){let n=0;for(const [k,v] of Object.entries(values)){if(v!==''&&v!==undefined){state.labs[k]=v;n++}}return n}
 async function ensureTesseract(){
-  if(window.Tesseract)return window.Tesseract;const src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-  await new Promise((resolve,reject)=>{const tag=document.createElement('script');const timer=setTimeout(()=>reject(new Error('OCR 모듈 연결 시간이 초과되었습니다.')),20000);tag.onload=()=>{clearTimeout(timer);resolve()};tag.onerror=()=>{clearTimeout(timer);reject(new Error('OCR 모듈을 불러오지 못했습니다.'))};tag.src=src;tag.async=true;document.head.appendChild(tag)});
+  if(window.Tesseract)return window.Tesseract;const src=CHECKUP_CDN.tesseract.url;
+  await new Promise((resolve,reject)=>{const tag=document.createElement('script');const timer=setTimeout(()=>{tag.remove();reject(new Error('OCR 모듈 연결 시간이 초과되었습니다.'))},20000);tag.onload=()=>{clearTimeout(timer);resolve()};tag.onerror=()=>{clearTimeout(timer);tag.remove();reject(new Error('OCR 모듈을 불러오지 못했습니다.'))};tag.src=src;tag.async=true;tag.integrity=CHECKUP_CDN.tesseract.sri;tag.crossOrigin='anonymous';document.head.appendChild(tag)});
   if(!window.Tesseract)throw new Error('OCR 모듈을 사용할 수 없습니다.');return window.Tesseract;
 }
 async function ocrSource(source){const T=await ensureTesseract();const r=await T.recognize(source,'kor+eng');return r?.data?.text||''}
 async function pdfTextWithOcr(file){
-  const PDFLib=await ensurePDFJS();PDFLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await PDFLib.getDocument({data:await file.arrayBuffer()}).promise;let text='';
+  const PDFLib=await ensurePDFJS();PDFLib.GlobalWorkerOptions.workerSrc=window.checkupPdfWorkerSrc||CHECKUP_CDN.pdfjs[0].worker;const pdf=await PDFLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,enableScripting:false}).promise;let text='';
   for(let i=1;i<=Math.min(pdf.numPages,20);i++){const p=await pdf.getPage(i),c=await p.getTextContent();text+='\n'+c.items.map(x=>x.str).join(' ')}
   if(text.replace(/\s/g,'').length<80){setUploadStatus('healthStatus','스캔형 PDF로 보여 OCR 분석을 진행합니다...');text='';for(let i=1;i<=Math.min(pdf.numPages,3);i++){const p=await pdf.getPage(i),vp=p.getViewport({scale:1.6}),canvas=document.createElement('canvas');canvas.width=vp.width;canvas.height=vp.height;await p.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;text+='\n'+await ocrSource(canvas)}}return text;
 }
@@ -682,7 +693,7 @@ function parseCSV(text){const matrix=parseCSVMatrix(text);if(!matrix.length)retu
 async function handlePDF(file){return handleHealthFile(file)}
 
 function renderResults(){const rec=generateRecommendations();const catalogPlan=buildCatalogRecommendations();const conf=inputConfidence();const choiceCount=catalogPlan.choiceGroups.reduce((s,g)=>s+g.items.length,0);q('[data-section="results"]').innerHTML=`${sectionHead('건강검진 선택 도움 결과','국가검진·추적 필요·회사 선택검진을 구분해 보여줍니다. 회사 패키지 항목은 의료적 필수검사와 분리합니다.',state.updatedAt?`최근 저장 ${new Date(state.updatedAt).toLocaleString('ko-KR')}`:'미저장')}
-<div class="dashboard"><div class="metric"><span>만 나이</span><b>${age()??'-'}</b></div><div class="metric"><span>BMI</span><b>${state.profile.bmi||'-'}</b></div><div class="metric"><span>추적 대상</span><b>${rec.follow.length}</b></div><div class="metric"><span>입력 충분도</span><b>${conf.label}</b><div class="input-confidence">${conf.pct}% · 의료 정확도 점수가 아니라 입력 완성도입니다.</div></div></div>
+<div class="dashboard"><div class="metric"><span>만 나이</span><b>${age()??'-'}</b></div><div class="metric"><span>BMI</span><b>${esc(state.profile.bmi||'-')}</b></div><div class="metric"><span>추적 대상</span><b>${rec.follow.length}</b></div><div class="metric"><span>입력 충분도</span><b>${conf.label}</b><div class="input-confidence">${conf.pct}% · 의료 정확도 점수가 아니라 입력 완성도입니다.</div></div></div>
 <div class="decision-note"><b>자동 매칭</b> 이전 검사 ${state.screenings.length}건 · 이상소견 ${state.findings.length}건 · 이번 선택검사 ${state.catalog.length}개를 비교했습니다. 최근 받은 동일검사는 후순위로, 이상소견과 연결되는 검사는 우선 검토합니다.</div>
 ${state.catalog.length?`<div class="subcard" style="margin-bottom:16px"><h3>회사 패키지 · 선택형 검진 제안</h3>${catalogChoiceHtml(catalogPlan)}</div>`:''}
 ${state.catalog.length?`<div class="subcard" style="margin-bottom:16px"><h3>건강 상태와 연결되는 추가 선택검사</h3>${catalogAdditionalHtml(catalogPlan)}</div>`:''}
@@ -861,10 +872,10 @@ function openPrintReport(){
   </style></head><body>
   <div class="preview-toolbar no-print"><button type="button" onclick="fitOnePage();setTimeout(()=>window.print(),80)">PDF 저장 / 인쇄</button><span id="fitStatus">A4 1페이지 자동 맞춤 중</span></div>
   <div class="sheet"><div class="print-area" id="printArea"><div class="report" id="report">
-  <div class="brand"><div class="brand-left"><div class="logo">A</div><div><h1>ApuDa 아프지만, 다행이다 건강정보</h1><p>맞춤형 건강검진 제안 리포트 · 개인 병력, 복약, 검사 이력, 현재 증상을 종합 반영</p></div></div><div class="meta-top">작성일 ${new Date().toLocaleDateString('ko-KR')}<br>개인식별정보 미저장 · 출생 연·월 ${state.profile.birthMonth||'미확인'}</div></div>
+  <div class="brand"><div class="brand-left"><div class="logo">A</div><div><h1>ApuDa 아프지만, 다행이다 건강정보</h1><p>맞춤형 건강검진 제안 리포트 · 개인 병력, 복약, 검사 이력, 현재 증상을 종합 반영</p></div></div><div class="meta-top">작성일 ${new Date().toLocaleDateString('ko-KR')}<br>개인식별정보 미저장 · 출생 연·월 ${esc(state.profile.birthMonth||'미확인')}</div></div>
   <div class="lead"><h2>건강검진 상담 준비안</h2><p>모든 항목을 A4 한 페이지에 자동 축소하여 배치합니다. 최종 검사 선택과 약물 조정은 담당 의료진과 확인하세요.</p></div>
-  <div class="metrics"><div class="metric"><span>만 나이</span><b>${age()??'-'}</b></div><div class="metric"><span>BMI</span><b>${state.profile.bmi||'-'}</b></div><div class="metric"><span>추적 대상</span><b>${rec.follow.length}</b></div><div class="metric"><span>예상 추가비용</span><b style="font-size:10px">${cost?cost.toLocaleString()+'원':'미입력'}</b></div></div>
-  <div class="section"><h3>기본 요약</h3><ul><li>성별/연령: ${state.profile.sex==='male'?'남성':state.profile.sex==='female'?'여성':'미입력'} / 만 ${age()??'-'}세</li><li>혈압: ${state.profile.bpSys||'-'}/${state.profile.bpDia||'-'} mmHg</li><li>흡연력: ${esc(state.lifestyle.smoking||'미입력')} / ${state.lifestyle.packYears||0} 갑년</li><li>알레르기: ${esc(state.allergies.map(x=>`${x.type||''}-${x.item||''}`).join(', ')||'없음/미입력')}</li></ul></div>
+  <div class="metrics"><div class="metric"><span>만 나이</span><b>${age()??'-'}</b></div><div class="metric"><span>BMI</span><b>${esc(state.profile.bmi||'-')}</b></div><div class="metric"><span>추적 대상</span><b>${rec.follow.length}</b></div><div class="metric"><span>예상 추가비용</span><b style="font-size:10px">${cost?cost.toLocaleString()+'원':'미입력'}</b></div></div>
+  <div class="section"><h3>기본 요약</h3><ul><li>성별/연령: ${state.profile.sex==='male'?'남성':state.profile.sex==='female'?'여성':'미입력'} / 만 ${age()??'-'}세</li><li>혈압: ${esc(state.profile.bpSys||'-')}/${esc(state.profile.bpDia||'-')} mmHg</li><li>흡연력: ${esc(state.lifestyle.smoking||'미입력')} / ${state.lifestyle.packYears||0} 갑년</li><li>알레르기: ${esc(state.allergies.map(x=>`${x.type||''}-${x.item||''}`).join(', ')||'없음/미입력')}</li></ul></div>
   <div class="cards">${printSectionHtml('① 우선 권장·진료 필요',rec.must,'high')}${printSectionHtml('② 추적검사 필요',rec.follow,'follow')}${printSectionHtml('③ 현재 필요성이 낮거나 선별 사용',rec.low,'low')}${printSectionHtml('④ 검사 전 주의사항',rec.caution,'caution')}</div>
   <div class="section"><h3>주요 병력·복약·증상 요약</h3><ul>${riskInfoHtml()}</ul></div>
   <div class="section"><h3>검사 이력 타임라인</h3>${printTimelineHtml()}</div>

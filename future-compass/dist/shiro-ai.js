@@ -95,7 +95,7 @@
   function pdfText(file) {
     var V = '3.11.174', B = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/' + V + '/';
     var load = window.pdfjsLib ? Promise.resolve() : new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = B + 'pdf.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
-    return load.then(function () { pdfjsLib.GlobalWorkerOptions.workerSrc = B + 'pdf.worker.min.js'; return file.arrayBuffer(); }).then(function (buf) { return pdfjsLib.getDocument({ data: buf }).promise; }).then(function (pdf) {
+    return load.then(function () { pdfjsLib.GlobalWorkerOptions.workerSrc = B + 'pdf.worker.min.js'; return file.arrayBuffer(); }).then(function (buf) { return pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise; }).then(function (pdf) {
       var out = [], n = Math.min(pdf.numPages, 80), chain = Promise.resolve();
       for (var i = 1; i <= n; i++) (function (k) { chain = chain.then(function () { return pdf.getPage(k).then(function (pg) { return pg.getTextContent(); }).then(function (tc) { out.push(tc.items.map(function (it) { return it.str; }).join(' ')); }); }); })(i);
       return chain.then(function () { return out.join('\n\n'); });
