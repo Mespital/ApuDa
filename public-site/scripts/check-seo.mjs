@@ -7,7 +7,7 @@ const read = (path) => readFile(join(root, path), 'utf8');
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 const sitemap = await read('sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-// 87 base URLs (84 before /privacy/ and /terms/ joined; 86 before /emergency/ became indexable on 2026-12-24) plus one URL per
+// 89 base URLs (84 before /privacy/ and /terms/ joined; 86 before /emergency/ became indexable on 2026-12-24; 87 before the glossary pages joined on 2026-12-25) plus one URL per
 // editorial FAQ topic page (scripts/faq-topics/*.json).
 const topicMapFiles = (await readdir(join(root, 'scripts/faq-topics')).catch(() => [])).filter((name) => name.endsWith('.json'));
 const topicMaps = new Map();
@@ -16,7 +16,7 @@ for (const file of topicMapFiles) {
   topicMaps.set(map.slug, map.topics);
 }
 const topicPageCount = [...topicMaps.values()].reduce((sum, topics) => sum + topics.length, 0);
-assert(urls.length === 87 + topicPageCount, 'Expected exactly 87 base sitemap URLs plus FAQ topic pages');
+assert(urls.length === 89 + topicPageCount, 'Expected exactly 89 base sitemap URLs plus FAQ topic pages');
 assert(new Set(urls).size === urls.length, 'Sitemap has duplicate URLs');
 assert(urls.every((url) => url.startsWith('https://apuda.app/')), 'Sitemap has an external URL');
 
