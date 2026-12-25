@@ -737,7 +737,7 @@ function screeningEvidence(item,ctx=buildUserHealthContext()){
   if(/유방촬영|mammog/.test(t)&&sex==='female'&&a!==null&&a>=40)return{level:'A',label:'국가검진 연계',note:'국내 유방암 국가검진 연령대입니다.'};
   if(/자궁경부|pap|세포검사/.test(t)&&sex==='female'&&a!==null&&a>=20)return{level:'A',label:'국가검진 연계',note:'국내 자궁경부암 국가검진 연령대입니다.'};
   if(/복부초음파|간초음파/.test(t)&&a!==null&&a>=40&&(ctx.tokens.includes('B형간염')||ctx.tokens.includes('C형간염')))return{level:'A',label:'고위험군 감시 연계',note:'간암 고위험군은 정기 감시 일정 확인이 중요합니다.'};
-  if(/대장내시경|colonoscopy/.test(t)){if(ctx.tokens.includes('대장용종')||ctx.tokens.includes('혈변')||ctx.tokens.includes('흑변'))return{level:'C',label:'추적/진료 맥락',note:'증상이나 과거 용종이 있으면 단순 패키지 선택보다 진료·추적계획 확인이 우선입니다.'};if(a!==null&&a>=50)return{level:'B',label:'선별 선택 가능',note:'국가대장암검진 대상 연령이므로 최근 검사 이력과 함께 선택 여부를 판단합니다.'}}
+  if(/대장내시경|colonoscopy/.test(t)){if(ctx.tokens.includes('대장용종')||ctx.tokens.includes('혈변')||ctx.tokens.includes('흑변'))return{level:'C',label:'추적/진료 맥락',note:'증상이나 과거 용종이 있으면 단순 패키지 선택보다 진료·추적계획 확인이 우선입니다.'};if(a!==null&&a>=50)return{level:'B',label:'선별 선택 가능',note:'국가대장암검진 대상 연령이므로 최근 검사 이력과 함께 선택 여부를 의료진과 상의해 보세요.'}}
   if(/골밀도|dxa/.test(t))return{level:'B',label:'위험도 기반 선택',note:'연령·골절위험·골다공증 병력에 따라 유용성이 달라집니다.'};
   if(/psa|전립선/.test(t))return{level:'B',label:'공동의사결정',note:'PSA는 장단점을 설명받고 개인 선호와 위험도를 반영해 선택합니다.'};
   if(/뇌\s*(mri|mra)|mri|mra|경동맥초음파|심장초음파|관상동맥.*(ct|칼슘)|갑상선초음파|유방초음파|mdct|ct/.test(t))return{level:'C',label:'증상·위험도 기반',note:'무증상 일반인에게 일괄 권고하기보다 증상·과거 소견·위험도에 따라 선택합니다.'};
@@ -862,7 +862,7 @@ function openPrintReport(){
   <div class="preview-toolbar no-print"><button type="button" onclick="fitOnePage();setTimeout(()=>window.print(),80)">PDF 저장 / 인쇄</button><span id="fitStatus">A4 1페이지 자동 맞춤 중</span></div>
   <div class="sheet"><div class="print-area" id="printArea"><div class="report" id="report">
   <div class="brand"><div class="brand-left"><div class="logo">A</div><div><h1>ApuDa 아프지만, 다행이다 건강정보</h1><p>맞춤형 건강검진 제안 리포트 · 개인 병력, 복약, 검사 이력, 현재 증상을 종합 반영</p></div></div><div class="meta-top">작성일 ${new Date().toLocaleDateString('ko-KR')}<br>개인식별정보 미저장 · 출생 연·월 ${state.profile.birthMonth||'미확인'}</div></div>
-  <div class="lead"><h2>건강검진 상담 준비안</h2><p>모든 항목을 A4 한 페이지에 자동 축소하여 배치합니다. 최종 검사 선택과 약물 조정은 반드시 담당 의료진과 확인하세요.</p></div>
+  <div class="lead"><h2>건강검진 상담 준비안</h2><p>모든 항목을 A4 한 페이지에 자동 축소하여 배치합니다. 최종 검사 선택과 약물 조정은 담당 의료진과 확인하세요.</p></div>
   <div class="metrics"><div class="metric"><span>만 나이</span><b>${age()??'-'}</b></div><div class="metric"><span>BMI</span><b>${state.profile.bmi||'-'}</b></div><div class="metric"><span>추적 대상</span><b>${rec.follow.length}</b></div><div class="metric"><span>예상 추가비용</span><b style="font-size:10px">${cost?cost.toLocaleString()+'원':'미입력'}</b></div></div>
   <div class="section"><h3>기본 요약</h3><ul><li>성별/연령: ${state.profile.sex==='male'?'남성':state.profile.sex==='female'?'여성':'미입력'} / 만 ${age()??'-'}세</li><li>혈압: ${state.profile.bpSys||'-'}/${state.profile.bpDia||'-'} mmHg</li><li>흡연력: ${esc(state.lifestyle.smoking||'미입력')} / ${state.lifestyle.packYears||0} 갑년</li><li>알레르기: ${esc(state.allergies.map(x=>`${x.type||''}-${x.item||''}`).join(', ')||'없음/미입력')}</li></ul></div>
   <div class="cards">${printSectionHtml('① 우선 권장·진료 필요',rec.must,'high')}${printSectionHtml('② 추적검사 필요',rec.follow,'follow')}${printSectionHtml('③ 현재 필요성이 낮거나 선별 사용',rec.low,'low')}${printSectionHtml('④ 검사 전 주의사항',rec.caution,'caution')}</div>

@@ -915,7 +915,7 @@
     {
       "n": 56,
       "q": "림프종 환자 보호자, 어떻게 도와야 할까요?",
-      "a": "병원 동행과 진료 내용 기록, 약·검사 일정 관리, 매일 체온 확인을 함께해 주면 큰 도움이 돼요. 38°C 이상 발열 같은 응급 신호와 병원 연락처를 같이 알아 두세요. 보호자도 지치기 쉬우니 역할을 나누고, 필요하면 상담(국가암지식정보센터 1577-8899)을 이용하세요.",
+      "a": "병원 동행과 진료 내용 기록, 약·검사 일정 관리, 매일 체온 확인을 함께해 주면 큰 도움이 돼요. 38°C 이상 발열 같은 응급 신호와 병원 연락처를 같이 알아 두세요. 보호자도 지치기 쉬우니 역할을 나누고, 필요하면 병원 상담팀에 도움을 청하세요. 응급 상황은 119, 진료 관련 문의는 다니는 병원 직통 번호를 이용하세요. 암 정보는 국가암지식정보센터 누리집(www.cancer.go.kr)에서 확인할 수 있어요.",
       "review": {
         "id": "faq.lymphoma.056",
         "version": "20261117-kr-source-v1",
@@ -2105,11 +2105,11 @@
       "evidenceType": "primary-official-medical-source"
     },
     "ncc-cancer-info-line": {
-      "title": "국가암지식정보센터 · 센터 주요사업(1577-8899 전화상담)",
-      "url": "https://www.cancer.go.kr/lay1/S1T587C594/contents.do",
+      "title": "국가암지식정보센터 누리집 · 암 정보 안내",
+      "url": "https://www.cancer.go.kr/index.do",
       "organization": "국립암센터 국가암지식정보센터",
-      "checkedAt": "2026-11-17",
-      "scope": "국가암지식정보센터 암정보 전화상담 1577-8899와 누리집 www.cancer.go.kr",
+      "checkedAt": "2026-12-25",
+      "scope": "국가암지식정보센터 누리집 www.cancer.go.kr의 암 정보. 암정보 전화상담은 2023년 12월 31일 종료",
       "evidenceType": "primary-official-medical-source"
     },
     "lym-lugano-2014": {
