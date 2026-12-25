@@ -19,6 +19,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# 아이콘 링크가 없는 쪽에서 브라우저가 찾는 /favicon.ico (2026-12-25)
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/favicon-32.png"
+  status = 200
+
 [[redirects]]
   from = "/farm/*"
   to = "https://apuda-farm.netlify.app/:splat"
