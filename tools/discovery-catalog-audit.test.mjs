@@ -49,3 +49,19 @@ test('FAQ drift classifier does not label unknown markup safe',async()=>{
   const {classifyFaqDrift}=await import('./discovery-faq-drift.mjs');
   assert.ok(classifyFaqDrift('<html>b</html>','<html>a</html>').categories.includes('UNPARSED_STRUCTURE'));
 });
+
+test('FAQ and guide hubs expose static related-service links',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const paths=['library/faq/index.html','library/first30/index.html'];
+ for(const path of paths){
+  const html=await readFile(new URL('../public-site/'+path,import.meta.url),'utf8');
+  const blocks=[...html.matchAll(/<!-- APUDA DISCOVERY RELATED START -->[\s\S]*?<!-- APUDA DISCOVERY RELATED END -->/g)];
+  assert.equal(blocks.length,1,path);
+  for(const href of ['/library/drugs/','/library/biomarkers/','/library/treatment-map/','/library/regimens/']){
+    assert.equal(blocks[0][0].split('href="'+href+'"').length-1,1,path+' '+href);
+  }
+  assert.ok(blocks[0][0].includes('환자교육용 참고자료'));
+  assert.ok(blocks[0][0].includes('aria-label="관련 의료정보 탐색"'));
+  assert.ok(blocks[0][0].includes(path.includes('/faq/')?'href="/library/first30/"':'href="/library/faq/"'));
+ }
+});
