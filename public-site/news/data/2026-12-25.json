@@ -1,0 +1,407 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-25",
+  "collection_window": {
+    "start": "2026-12-24T09:00:00+09:00",
+    "end": "2026-12-25T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "대원제약, 두 번째 신약 도전…P-CAB '파도원' 품목허가 신청가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 [데일리팜]혁신형 제약 57개사 시대…내년 35곳 ‘생존 테스트’ 분수령도 주요 변화로 확인됐습니다. 전체적으로는 신약·임상 · 정책·급여 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "대원제약, 두 번째 신약 도전…P-CAB '파도원' 품목허가 신청 - 메디파나뉴스",
+      "title": "대원제약, 두 번째 신약 도전…P-CAB '파도원' 품목허가 신청",
+      "category": [
+        "허가",
+        "3상",
+        "임상 3상"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-24T09:48:18+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "대원제약이 국산 12호 신약 '펠루비'에 이어 두 번째 신약 확보에 나섰다. 칼륨 경쟁적 위산분비 억제제(P-CAB) 계열 신약후보물질의 국내 임상 3상을 마치고 품목허가를 신청하면서 소화기 질환 치료제 포트폴리오 확대를 추진한다. 대원제약은 식품의약품안전처에 미란성 위식도역류질환 치료제 '파도원(성분명",
+        "사진=이정수 기자 대원제약이 국산 12호 신약 '펠루비'에 이어 두 번째 신약 확보에 나섰다.",
+        "칼륨 경쟁적 위산분비 억제제(P-CAB) 계열 신약후보물질의 국내 임상 3상을 마치고 품목허가를 신청하면서 소화기 질환 치료제 포트폴리오 확대를 추진한다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425028"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425028"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425028_333707_4750.jpg",
+      "score": 80,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "[데일리팜]혁신형 제약 57개사 시대…내년 35곳 ‘생존 테스트’ 분수령",
+      "title": "[데일리팜]혁신형 제약 57개사 시대…내년 35곳 ‘생존 테스트’ 분수령",
+      "category": [
+        "약가",
+        "복지부",
+        "투자"
+      ],
+      "publishers": [
+        "데일리팜"
+      ],
+      "published_at": "2026-12-24T12:00:57+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "보건복지부의 14년 만의 인증제 전면 개편으로 국내 혁신형 제약기업이 기존 47개사에서 총 57개사로 확대된 가운데 제약·바이오업계 시선은 벌써 다가올 2027년으로 쏠리고 있다. 올해까지는 R&D 투자 기준 상향 유예가 적용됐지만, 내년 만료를 앞둔 35개사부터는 높아진 평가 허들을 그대로 넘어야 하기",
+        "[데일리팜=이정환 기자] 보건복지부의 14년 만의 인증제 전면 개편으로 국내 혁신형 제약기업이 기존 47개사에서 총 57개사로 확대된 가운데 제약·바이오업계 시선은 벌써 다가올 2027년으로 쏠리고 있다.",
+        "올해까지는 R&D 투자 기준 상향 유예가 적용됐지만, 내년 만료를 앞둔 35개사부터는 높아진 평가 허들을 그대로 넘어야 하기 때문이다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.dailypharm.com/user/news/346114"
+      ],
+      "source_links": [
+        {
+          "publisher": "데일리팜",
+          "url": "https://www.dailypharm.com/user/news/346114"
+        }
+      ],
+      "thumbnail_url": "https://vod.dailypharm.com/new_dailypharm/news/thumbnail/2026/12/24/be1c90bb-058b-4658-9b31-e0cf40fe9144.jpg",
+      "score": 58,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "일동제약, P-CAB '큐라잔' 허가 신청…국내외 상용화 추진 - 메디파나뉴스",
+      "title": "일동제약, P-CAB '큐라잔' 허가 신청…국내외 상용화 추진",
+      "category": [
+        "허가"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-24T09:58:04+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "일동제약이 자체 발굴한 칼륨 경쟁적 위산분비 억제제(P-CAB) 계열 신약후보물질 파도프라잔의 상용화에 속도를 낸다. 국내 품목허가 신청을 시작으로 자체 제품 출시와 해외 기술이전 등 사업화 성과 창출에 나설 방침이다. 일동제약은 식품의약품안전처에 소화성궤양용제 '큐라잔(성분명 파도프라잔)'의 품목허가를",
+        "제공=일동제약 일동제약이 자체 발굴한 칼륨 경쟁적 위산분비 억제제(P-CAB) 계열 신약후보물질 파도프라잔의 상용화에 속도를 낸다.",
+        "국내 품목허가 신청을 시작으로 자체 제품 출시와 해외 기술이전 등 사업화 성과 창출에 나설 방침이다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425030"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425030"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425030_333711_5655.jpg",
+      "score": 56,
+      "oncology": null
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "[초점] 신약개발만 잘하면 혁신형?…필수의약품 공급도 경쟁력 - 메디파나뉴스",
+      "title": "[초점] 신약개발만 잘하면 혁신형?…필수의약품 공급도 경쟁력",
+      "category": [
+        "정책",
+        "공급"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-24T20:46:45+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "신약개발과 글로벌 시장 진출로 대변되던 제약산업의 혁신에 새로운 평가 잣대가 더해졌다. 국민에게 필요한 의약품을 얼마나 안정적으로 공급하느냐도 제약기업의 혁신 역량을 평가하는 주요 기준으로 자리 잡게 됐다. 의약품 수급 불안과 해외 원료의약품 의존이 보건의료 현안으로 부상한 가운데 정부가 혁신형 제약기업",
+        "복사하기 국내 의약품 생산시설과 안정적인 의약품 공급망을 형상화한 AI 제작 이미지.",
+        "신약개발과 글로벌 시장 진출로 대변되던 제약산업의 혁신에 새로운 평가 잣대가 더해졌다."
+      ],
+      "importance": "공급 변화는 의약품 접근성과 의료현장 재고 운영, 대체치료 준비에 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425114"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425114"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425114_333819_4257.jpg",
+      "score": 55,
+      "oncology": null
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "병원장들 “비급여 가격 통제, 되레 의료시장 왜곡 초래” - 의학신문",
+      "title": "병원장들 “비급여 가격 통제, 되레 의료시장 왜곡 초래”",
+      "category": [
+        "급여",
+        "병원"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-25T05:45:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=김현기 기자] 정부가 비급여 진료비를 낮추더라도 환자가 실제로 부담하는 의료비까지 줄어들지는 미지수라는 지적이 병원계에서 나왔다.개별 의료행위",
+        "[의학신문·일간보사=김현기 기자] 정부가 비급여 진료비를 낮추더라도 환자가 실제로 부담하는 의료비까지 줄어들지는 미지수라는 지적이 병원계에서 나왔다.",
+        "개별 의료행위의 가격을 제한하면 의료기관이 진료 횟수를 조정하거나 일부 치료를 아예 중단하는 등 예상치 못한 부작용이 나타날 수 있다는 이유에서다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019795"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019795"
+        }
+      ],
+      "thumbnail_url": "https://www.bosa.co.kr/image/logo/snslogotrans_20251212052521.png",
+      "score": 50,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "신약·임상",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+      "examples": [
+        "대원제약, 두 번째 신약 도전…P-CAB '파도원' 품목허가 신청",
+        "일동제약, P-CAB '큐라잔' 허가 신청…국내외 상용화 추진"
+      ]
+    },
+    {
+      "title": "정책·급여",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "[데일리팜]혁신형 제약 57개사 시대…내년 35곳 ‘생존 테스트’ 분수령",
+        "[초점] 신약개발만 잘하면 혁신형?…필수의약품 공급도 경쟁력"
+      ]
+    },
+    {
+      "title": "투자·사업개발",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
+      "examples": [
+        "[데일리팜]혁신형 제약 57개사 시대…내년 35곳 ‘생존 테스트’ 분수령"
+      ]
+    },
+    {
+      "title": "공급·유통",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "의약품 공급 안정성과 유통 대응이 현장 리스크로 부각되는 흐름",
+      "examples": [
+        "[초점] 신약개발만 잘하면 혁신형?…필수의약품 공급도 경쟁력"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": [
+        {
+          "title": "[데일리팜]혁신형 제약 57개사 시대…내년 35곳 ‘생존 테스트’ 분수령",
+          "published_at": "2026-12-24T12:00:57+09:00",
+          "verified": true,
+          "source_url": "https://www.dailypharm.com/user/news/346114"
+        },
+        {
+          "title": "[데일리팜]혁신형 57개사로 확대…대웅·종근당·노바티스 등 10곳 추가",
+          "published_at": "2026-12-24T10:47:33+09:00",
+          "verified": true,
+          "source_url": "https://www.dailypharm.com/user/news/346104"
+        }
+      ]
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "병원장들 “비급여 가격 통제, 되레 의료시장 왜곡 초래”",
+          "published_at": "2026-12-25T05:45:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019795"
+        },
+        {
+          "title": "물치협 “도수치료 급여 초과분 비급여 허용해야”",
+          "published_at": "2026-12-24T20:16:40+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019786"
+        },
+        {
+          "title": "비급여 전면 통제? 의료계 격앙...‘당연지정제 폐지’ 초강수",
+          "published_at": "2026-12-24T15:16:17+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019762"
+        },
+        {
+          "title": "혁신형 제약 신규 인증…약가우대·R&D 성과 선순환 안착할까",
+          "published_at": "2026-12-24T12:59:53+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019748"
+        },
+        {
+          "title": "심평원, AX혁신본부 신설·약제관리실 기능 분화...심사·급여 혁신",
+          "published_at": "2026-12-24T19:13:06+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019783"
+        },
+        {
+          "title": "대전협 “상급종합병원 지정 따른 전공의 수련 대책 마련해야”",
+          "published_at": "2026-12-24T20:16:40+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019787"
+        },
+        {
+          "title": "혁신형 제약기업 복귀한 종근당·대웅 등 주력 의약품 약가 방어 기대",
+          "published_at": "2026-12-24T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019745"
+        },
+        {
+          "title": "단국대병원 이정배 교수, 지역노사민정협력 유공 대통령표창",
+          "published_at": "2026-12-25T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019794"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "대원제약, 두 번째 신약 도전…P-CAB '파도원' 품목허가 신청",
+          "published_at": "2026-12-24T09:48:18+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425028"
+        },
+        {
+          "title": "일동제약, P-CAB '큐라잔' 허가 신청…국내외 상용화 추진",
+          "published_at": "2026-12-24T09:58:04+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425030"
+        },
+        {
+          "title": "[초점] 신약개발만 잘하면 혁신형?…필수의약품 공급도 경쟁력",
+          "published_at": "2026-12-24T20:46:45+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425114"
+        },
+        {
+          "title": "혁신형 제약기업 10곳 새롭게 인증…인증률 17.24%",
+          "published_at": "2026-12-24T10:50:45+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425039"
+        },
+        {
+          "title": "[초점] 유럽 새 의약품법 발효…제약산업 경쟁의 룰이 바뀐다",
+          "published_at": "2026-12-24T09:36:01+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425016"
+        },
+        {
+          "title": "외국계 혁신형 제약기업 6곳으로…국내 기업과 협력에 힘 싣는다",
+          "published_at": "2026-12-24T20:32:19+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425112"
+        },
+        {
+          "title": "난소암 1차 유지요법 선택 기준 '장기 생존'…'린파자' 급여화 주목",
+          "published_at": "2026-12-24T11:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=424930"
+        },
+        {
+          "title": "약가인하 앞둔 제약업계…101개 기업 '유예·제외' 신청",
+          "published_at": "2026-12-24T11:10:01+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425045"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "서울 강동구약, 안전상비약 확대 방침에 반발 \"국민건강 위협\"",
+          "published_at": "2026-12-24T10:29:16+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552052"
+        },
+        {
+          "title": "심평원 약제조직 재편…소수미·김국희 전진배치, 관리·평가 연계 강화",
+          "published_at": "2026-12-24T23:25:57+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552144"
+        },
+        {
+          "title": "경기약사회 \"안전상비약 최대 20개 확대 결정 즉각 철회하라\"",
+          "published_at": "2026-12-24T11:19:33+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552074"
+        },
+        {
+          "title": "혁신형 제약 10곳 신규 합류…노바티스·로슈도 인증 획득",
+          "published_at": "2026-12-24T11:02:09+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552068"
+        },
+        {
+          "title": "\"상비약 확대 즉각 철회하라\"…대약 , 공공심야약국 확충 촉구",
+          "published_at": "2026-12-24T09:54:13+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552034"
+        },
+        {
+          "title": "[현장] \"탈모약 미리 받아두자\"…비대면진료 첫날, 약국에 무슨 일이",
+          "published_at": "2026-12-24T12:30:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552095"
+        },
+        {
+          "title": "전문약사 수련병원 110곳으로…신규 8곳·기존 21곳 전문과목 확대",
+          "published_at": "2026-12-24T12:02:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552082"
+        },
+        {
+          "title": "신약·첨단바이오의약품, 2045 미래 의료 핵심축으로",
+          "published_at": "2026-12-24T16:52:21+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552130"
+        }
+      ]
+    }
+  ],
+  "insight": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름 동시에 정책·급여 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}
