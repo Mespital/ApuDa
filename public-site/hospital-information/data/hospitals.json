@@ -186,7 +186,7 @@
     "name": "화순전남대학교병원",
     "region": "전남",
     "official_url": "https://www.cnuhh.com",
-    "staff_url": "https://www.cnuhh.com/medical/info/dept.cs?mode=doctor"
+    "staff_url": "https://www.cnuhh.com/cnuhh/medical/info/dept.do?mode=doctor"
   },
   {
     "slug": "jbuh",
