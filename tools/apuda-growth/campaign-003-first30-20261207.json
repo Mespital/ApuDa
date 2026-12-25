@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-07",
+  "scope": "Draft only; no publication or spend",
+  "source": {
+    "repository": "Mespital/ApuDa",
+    "path": "public-site/library/first30/index.html",
+    "blob": "9afeadf8994dd94e9003de72014ab6ac7a00187e",
+    "wordpressDraftId": 1197
+  },
+  "claims": {
+    "guideCount": 30,
+    "solid": 23,
+    "blood": 7,
+    "pagesPerGuide": 6,
+    "totalPages": 180,
+    "faqQuestions": 3000,
+    "loginRequiredForGuides": false
+  },
+  "publication": {
+    "provider": "facebook",
+    "brandId": 8338415,
+    "draftId": 457195207,
+    "proposedDate": "2026-12-09T19:00:00+09:00",
+    "draft": true,
+    "autoPublish": false
+  },
+  "limitations": [
+    "Live first30 and six FAQ pilot URLs could not be opened using web retrieval; no links altered",
+    "First30 public source verified in main branch, not live route",
+    "No matching guide artwork found in WordPress media search; Facebook text-only draft used",
+    "Facebook page display name and external clinical review remain unverified",
+    "No Instagram media or duplicate draft created"
+  ]
+}

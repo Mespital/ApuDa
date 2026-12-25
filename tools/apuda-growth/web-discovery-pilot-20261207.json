@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-07",
+  "scope": "ChatGPT web retrieval results, not Google SERP, independently generated AI answers or citation benchmark; selected small sample; ranking unavailable",
+  "nonbrandIndividuallyTested": 4,
+  "nonbrandDiscovered": 4,
+  "rows": [
+    {
+      "query": "아프다 ApuDa 암 환자교육 사이트 첫 30일",
+      "segment": "brand",
+      "method": "multi-query batch, attribution not isolated",
+      "ownedUrls": [
+        "https://apuda.app/",
+        "https://apuda.app/library/first30/"
+      ],
+      "outcome": "batch_discovery_only"
+    },
+    {
+      "query": "암 진단 직후 환자와 보호자가 참고할 무료 한국어 안내서",
+      "segment": "nonbrand",
+      "ownedUrls": [
+        "https://apuda.app/library/first30/",
+        "https://apuda.app/"
+      ],
+      "outcome": "discovered"
+    },
+    {
+      "query": "폐암 EGFR 검사 결과 의미 환자교육 자료",
+      "segment": "nonbrand",
+      "ownedUrls": [
+        "https://apuda.app/library/faq/lung/"
+      ],
+      "outcome": "discovered"
+    },
+    {
+      "query": "유방암 Ki-67 HER2 검사 의미 환자교육 자료",
+      "segment": "nonbrand",
+      "ownedUrls": [
+        "https://apuda.app/library/faq/breast/"
+      ],
+      "outcome": "discovered"
+    },
+    {
+      "query": "원발성 중추신경계 림프종 환자 보호자 한국어 교육 자료",
+      "segment": "nonbrand",
+      "ownedUrls": [
+        "https://apuda.app/library/faq/pcnsl/"
+      ],
+      "outcome": "discovered"
+    }
+  ],
+  "review": [
+    {
+      "path": "/note/",
+      "observation": "Previously crawled app shell appeared in mixed search result; check noindex and public content scope, no personal data observed in returned snippet",
+      "repositoryRobots": [
+        "<meta name=\"robots\" content=\"noindex\">"
+      ],
+      "repositoryBlob": "9fe1fd98db76e9a4f7db02f64b533cb6d34163f5"
+    }
+  ],
+  "next": "Compare fixed repeated queries; verify live content and clinical review before publication; do not infer ranking or market-wide visibility"
+}

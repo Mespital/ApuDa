@@ -1,0 +1,30 @@
+name: ApuDa public release readback
+on:
+  pull_request:
+    paths:
+      - 'tools/apuda-public-release-readback.mjs'
+      - '.github/workflows/apuda-public-release-readback.yml'
+permissions:
+  contents: read
+jobs:
+  public-readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test and read public responses
+        run: |
+          node tools/apuda-public-release-readback.mjs --self-test
+          node tools/apuda-public-release-readback.mjs > "$RUNNER_TEMP/public-release-readback.json"
+          cat "$RUNNER_TEMP/public-release-readback.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apuda-public-release-readback
+          path: ${{ runner.temp }}/public-release-readback.json
+          retention-days: 7
