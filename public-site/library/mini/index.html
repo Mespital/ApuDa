@@ -43,6 +43,7 @@ a{color:inherit;text-decoration:none}
 .toc{position:sticky;top:84px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}.toc b{display:block;font-size:15px;margin-bottom:6px}
 .toc button{display:flex;width:100%;align-items:center;gap:8px;min-height:40px;border:0;border-radius:10px;background:transparent;color:#3e5268;padding:6px 8px;cursor:pointer;text-align:left;font:inherit;font-size:13.5px;line-height:1.35}.toc button:hover{background:var(--soft);color:var(--blue-ink)}.toc button i{flex:0 0 auto;font-style:normal;font-weight:900;color:var(--blue-ink);min-width:1.4em}
 .notice{margin-top:16px;padding:12px 14px;border-radius:14px;background:#eef6ff;color:#3e5268;font-size:13px;line-height:1.65}
+.pdf-phone-notice{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fff8e7;color:#5a4520;font-size:13px;line-height:1.65}
 .lockfade{position:relative;height:120px;margin-top:-120px;background:linear-gradient(rgba(244,248,253,0),#f4f8fd 85%);pointer-events:none;z-index:2}
 .getbook{position:relative;z-index:3;padding:clamp(20px,4vw,30px);border-radius:24px;background:#fff;border:2px solid #cfe0ff;scroll-margin-top:84px}
 .getbook .lk{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--blue-ink);font-size:13px;font-weight:900}
@@ -100,6 +101,7 @@ a{color:inherit;text-decoration:none}
       <p class="lead">처음 진단받은 환자와 보호자를 위한 핵심 정리·질문·행동 가이드예요. 웹에서는 <b>앞부분을 무료로 미리 볼 수 있고</b>, MINI 전체(PDF) 12종도 <b>코드 입력 없이 무료</b>로 받을 수 있어요.</p>
       <div class="meta"><span class="pill">무료 미리보기</span><span class="pill" id="pageCount">미리보기</span><span class="pill">환자·보호자용</span></div>
       <button class="dl-cta" id="downloadBtn2" type="button">⬇ MINI 전체 PDF 받기 <small>코드 없이 무료 다운로드</small></button>
+      <p class="pdf-phone-notice">안내: PDF 본문에 적힌 전화상담 번호는 2023년 12월 31일 종료되었습니다. 응급 시 119, 진료 문의는 담당 병원 직통 번호, 암 정보는 국가암지식정보센터 누리집(cancer.go.kr)을 이용해 주세요.</p>
     </div>
   </section>
   <nav class="cancers" id="cancers" aria-label="암종 선택"></nav>
@@ -121,6 +123,7 @@ a{color:inherit;text-decoration:none}
   <div class="download-card">
     <h2 id="downloadTitle">MINI 전체 PDF 받기</h2>
     <p id="downloadDesc">원하는 암종의 PDF를 무료로 준비하고 있어요. 코드 입력이나 인스타그램 참여가 필요하지 않아요.</p>
+    <p class="pdf-phone-notice">안내: PDF 본문에 적힌 전화상담 번호는 2023년 12월 31일 종료되었습니다. 응급 시 119, 진료 문의는 담당 병원 직통 번호, 암 정보는 국가암지식정보센터 누리집(cancer.go.kr)을 이용해 주세요.</p>
     <div class="error" id="downloadStatus" role="status" aria-live="polite"></div>
     <div class="code-row"><button class="btn primary" id="retryDownload" type="button" hidden>다시 받기</button><a class="btn" id="openPdfLink" target="_blank" rel="noopener" hidden>PDF 열기·저장</a></div>
     <div class="modal-actions"><button class="btn" id="cancelDownload" type="button">닫기</button></div>
@@ -188,7 +191,7 @@ a{color:inherit;text-decoration:none}
       '<h2>「'+esc(d.name)+' 진단 첫 30일」<br><span>코드 없이 바로 다운로드</span></h2>'+
       '<p>치료 흐름, 진료실 질문, 생활관리와 체크리스트가 담긴 MINI '+pdfp+'쪽을 무료로 받을 수 있어요. 로그인이나 SNS 참여가 필요하지 않아요.</p>'+
       '<div class="gb-act"><button class="p" id="gbDownload" type="button">⬇ 무료 PDF 받기</button><a href="/library/faq/?cancer='+slug+'">❓ '+esc(d.name)+' FAQ 보기</a><a href="/library/review/?cancer='+slug+'">자료의 근거·검토정보</a></div>'+
-      '<div class="gb-note">파일은 약 '+(d.file_mb||7)+'MB예요. 다운로드 폴더에서 저장 여부를 확인하세요. 앱 안에서 저장이 안 되면 Safari·Chrome에서 열어 다시 받아 주세요.<br>PDF는 2026.10.06 배포본(v3.2)입니다. <b>이 페이지의 2026.10.19 보완 안내도 함께 읽어 주세요.</b> 실제 암종별 전문의의 검토는 대기 중이며, 개인의 진단·처방을 대신하지 않습니다.</div></section>';
+      '<div class="gb-note"><b>[안내]</b> PDF 본문에 적힌 전화상담 번호는 2023년 12월 31일 종료되었습니다. 응급 시 119, 진료 문의는 담당 병원 직통 번호, 암 정보는 국가암지식정보센터 누리집(cancer.go.kr)을 이용해 주세요.<br>파일은 약 '+(d.file_mb||7)+'MB예요. 다운로드 폴더에서 저장 여부를 확인하세요. 앱 안에서 저장이 안 되면 Safari·Chrome에서 열어 다시 받아 주세요.<br>PDF는 2026.10.06 배포본(v3.2)입니다. <b>이 페이지의 2026.10.19 보완 안내도 함께 읽어 주세요.</b> 실제 암종별 전문의의 검토는 대기 중이며, 개인의 진단·처방을 대신하지 않습니다.</div></section>';
   }
   function render(d){
     var updates=document.getElementById('bookUpdates');updates.innerHTML='<h2 id="bookUpdatesTitle" style="font-size:20px;margin:0 0 8px">함께 읽어 주세요 · 2026.10.19 보완 안내</h2>'+(d.updates||[]).map(function(u,i){return '<details'+(i===0?' open':'')+'><summary style="min-height:44px;cursor:pointer;font-weight:800">'+esc(u.title)+'</summary><p>'+esc(u.text)+'</p></details>';}).join('')+'<p>PDF v3.2 원문 전체의 최신 근거 대조와 실제 전문의 검토는 대기 중입니다. 아래 보완 안내와 <a href="/library/faq/?cancer='+slug+'" style="text-decoration:underline">개정 FAQ</a>를 함께 보세요. <a href="/library/review/?cancer='+slug+'" style="text-decoration:underline">근거·검토 상태</a></p>';
