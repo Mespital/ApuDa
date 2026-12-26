@@ -27,7 +27,7 @@ function addFamilyReturn(html, pathname) {
 
 // 패밀리 공통 화면(2026-12-26): 라인 표시 + 공통 스타일 + 위쪽 패밀리 줄. 원본 사이트는 그대로 둔다.
 const FAMILY_LINES = [['cancer', '/', '암 정보'], ['care', '/care/', '일상 건강'], ['memory', '/memory/', '기억돌봄'], ['pet', '/pet/', '반려동물'], ['farm', '/farm/', '축산']];
-const FAMILY_UI = '<link rel="stylesheet" href="/assets/family/family-ui.css?v=20261226">';
+const FAMILY_UI = '<link rel="stylesheet" href="/assets/family/family-ui.css?v=20261226b">';
 
 function addFamilyUi(html, line) {
   if (!['care', 'pet', 'farm'].includes(line) || html.includes('id="apuda-fam"')) return html;

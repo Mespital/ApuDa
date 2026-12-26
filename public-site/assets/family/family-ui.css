@@ -38,7 +38,7 @@ html[data-apuda-line] :is(.apuda-family-return,.care-family-nav,.pet-vet-strip){
 /* ── 머리글 ── */
 html[data-apuda-line] body :is(.topbar,.care-header){position:relative;top:auto;background:#fff;border-bottom:1px solid var(--rule);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-apuda-line] body :is(.topbar>.wrap,.care-head-inner){display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;min-height:64px;max-width:1160px;padding:8px 20px}
-html[data-apuda-line=care] .home-v2 .care-head-inner{padding-inline:0}
+html[data-apuda-line=care] body.home-v2 .care-header .care-head-inner{padding-inline:0}
 html[data-apuda-line] body :is(.mark .logo,.sign .logo,.foot-sign .logo,.care-brand strong,.footer-grid strong){color:var(--brand);font-weight:800;letter-spacing:-.035em}
 html[data-apuda-line] body :is(.mark .logo,.care-brand strong){font-size:23px;line-height:1.2}
 html[data-apuda-line] body :is(.mark .logo,.sign .logo,.foot-sign .logo,.care-brand strong,.footer-grid strong)>em{color:var(--ink);font-weight:600;font-style:normal}
@@ -52,7 +52,7 @@ html[data-apuda-line] body :is(.nav a,.care-nav a){display:inline-flex;flex-dire
 html[data-apuda-line] body .nav a::before{content:none}
 html[data-apuda-line] body :is(.nav a,.care-nav a):hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
 html[data-apuda-line] body :is(.nav a,.care-nav a):is(.on,[aria-current=page]){background:none;color:var(--ink);font-weight:750;text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) center bottom/calc(100% - 24px) 3px no-repeat}
-html[data-apuda-line=pet] .topbar .nav,html[data-apuda-line=care] body :is(.topbar .nav,.care-nav){display:flex;flex:0 1 auto;width:auto;max-width:100%;margin:0;padding:0;gap:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+html[data-apuda-line=pet] .topbar .nav,html[data-apuda-line=care] body :is(.topbar .nav,.care-nav){display:flex;flex:0 1 auto;width:auto;max-width:calc(100% + 24px);margin:0 -12px;padding:0;gap:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
 html[data-apuda-line] .nav::-webkit-scrollbar{display:none}
 
 /* ── 하위 페이지 첫머리: 라인 색이 화면 끝까지 깔린다 ── */
@@ -161,9 +161,9 @@ html[data-apuda-line=pet] .home .home-main{padding-top:0}
 html[data-apuda-line=pet] .home .home-main>section{margin:0 0 56px}
 html[data-apuda-line=pet] .home .home-hero{display:none}
 html[data-apuda-line=pet] .home .home-panel{padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
-html[data-apuda-line=pet] .home .pet-journey-menu{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:48px;padding:48px 0 0!important;background:var(--field)!important;box-shadow:0 0 0 100vmax var(--field)!important;clip-path:inset(0 -100vmax)}
+html[data-apuda-line=pet] .home .pet-journey-menu{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto 1fr auto;align-items:start;column-gap:48px;padding:64px 0 0!important;background:var(--field)!important;box-shadow:0 0 0 100vmax var(--field)!important;clip-path:inset(0 -100vmax)}
 html[data-apuda-line=pet] .home .pet-journey-menu>*{grid-column:1}
-html[data-apuda-line=pet] .home .pet-journey-menu::after{content:"";grid-column:2;grid-row:1/span 3;align-self:end;width:100%;aspect-ratio:10/11;margin-top:-16px;border-radius:200px 200px 0 0;background:url(/pet/assets/hero/apuda-pet-main.webp) 79.500% 22%/333% auto no-repeat}
+html[data-apuda-line=pet] .home .pet-journey-menu::after{content:"";grid-column:2;grid-row:1/span 3;align-self:end;width:100%;aspect-ratio:10/11;margin-top:-32px;border-radius:200px 200px 0 0;background:url(/pet/assets/hero/apuda-pet-main.webp) 79.500% 22%/333% auto no-repeat}
 html[data-apuda-line=pet] .home .pet-journey-heading .eyebrow{display:none}
 html[data-apuda-line=pet] .home .pet-journey-heading h1{margin:0;color:var(--ink);font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.16;letter-spacing:-.045em;text-wrap:balance}
 html[data-apuda-line=pet] .home .pet-journey-heading p{margin:16px 0 22px;font-size:18px;color:var(--ink)}
