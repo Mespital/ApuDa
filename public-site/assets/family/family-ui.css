@@ -43,12 +43,13 @@ html[data-apuda-line] body :is(.mark .logo,.sign .logo,.foot-sign .logo,.care-br
 html[data-apuda-line] body :is(.mark .logo,.care-brand strong){font-size:23px;line-height:1.2}
 html[data-apuda-line] body :is(.mark .logo,.sign .logo,.foot-sign .logo,.care-brand strong,.footer-grid strong)>em{color:var(--ink);font-weight:600;font-style:normal}
 html[data-apuda-line] .mark .logo::before{content:none}
+html[data-apuda-line=care] .care-brand{min-height:44px}
 html[data-apuda-line] body .mark{padding:0;justify-content:flex-start;min-height:44px;align-items:center}
 html[data-apuda-line] body .mark .sub{padding:0;border:0;background:none;color:var(--muted);font-size:13px;font-weight:500}
 html[data-apuda-line=care] .home-v2 :is(.leaf-logo,.care-brand small,.head-cta){display:none}
 html[data-apuda-line=farm] .nav{background:none}
 @media (min-width:620px){html[data-apuda-line=farm] .nav{right:max(8px,calc((100% - 1120px)/2 - 12px))}html[data-apuda-line=farm] body .nav .wrap{gap:0;padding:0;margin:0}}
-html[data-apuda-line] body :is(.nav a,.care-nav a){display:inline-flex;flex-direction:row;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:0 12px;border-radius:0;background:none;box-shadow:none;color:var(--muted);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+html[data-apuda-line] body :is(.nav a,.care-nav a){flex:none;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:0 12px;border-radius:0;background:none;box-shadow:none;color:var(--muted);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
 html[data-apuda-line] body .nav a::before{content:none}
 html[data-apuda-line] body :is(.nav a,.care-nav a):hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
 html[data-apuda-line] body :is(.nav a,.care-nav a):is(.on,[aria-current=page]){background:none;color:var(--ink);font-weight:750;text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) center bottom/calc(100% - 24px) 3px no-repeat}
@@ -57,7 +58,7 @@ html[data-apuda-line] .nav::-webkit-scrollbar{display:none}
 
 /* ── 하위 페이지 첫머리: 라인 색이 화면 끝까지 깔린다 ── */
 html[data-apuda-line] body :is(.hero,.tool-head,.abouthero,.head-row){position:relative;margin:0 0 28px;padding:44px 0 36px!important;border:0;border-radius:0;background:var(--field);box-shadow:0 0 0 100vmax var(--field);clip-path:inset(0 -100vmax);overflow:visible}
-html[data-apuda-line] body .hero:is(::before,::after),html[data-apuda-line] body .hero h1::after{content:none}
+html[data-apuda-line] body .hero::before,html[data-apuda-line] body .hero::after,html[data-apuda-line] body .hero h1::after{content:none}
 html[data-apuda-line] body :is(.hero,.tool-head,.abouthero) h1{color:var(--ink);font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
 html[data-apuda-line] body :is(.hero,.tool-head,.abouthero)>p:not(.eyebrow){max-width:44em;margin-top:14px;color:var(--ink);font-size:17px;line-height:1.7}
 html[data-apuda-line=pet] body .hero .pet-species-route{margin:20px 0 0;border:1px solid var(--accent);border-radius:var(--r-ctl);background:#fff;color:var(--ink)}
@@ -92,6 +93,8 @@ html[data-apuda-line=care] body :is(#dReset,#dEmpty button,.copybtn){border:1px 
 html[data-apuda-line=care] body .feedback-help-actions .call{background:var(--s1);border-color:var(--s1);color:#fff}
 html[data-apuda-line] body :is(.symp label,.chk label,.chks label,.opt,.hchecks label):has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--tint)}
 html[data-apuda-line] body input:is([type=checkbox],[type=radio]){accent-color:var(--accent)}
+html[data-apuda-line=care] .care-records li{padding:0;border:0}
+html[data-apuda-line=care] .care-records li::before{content:none}
 html[data-apuda-line] body .gate{border:2px solid var(--s1)}
 html[data-apuda-line] body .gate .gh{background:var(--s1);color:#fff;font-size:16px}
 html[data-apuda-line] body .gate .gb{background:#FBEFEC}
@@ -303,7 +306,7 @@ html[data-apuda-line=farm] body .topbar>.wrap{padding-bottom:4px}
 html[data-apuda-line] body :is(.hero,.tool-head,.abouthero,.head-row){padding:32px 0 28px!important;margin-bottom:20px}
 html[data-apuda-line=pet] body>main.wrap:not(.home-main)>section{padding:20px 16px}
 html[data-apuda-line=pet] .home .home-main>section{margin-bottom:44px}
-html[data-apuda-line=pet] .home .pet-journey-menu{display:flex;flex-direction:column;padding-top:28px!important}
+html[data-apuda-line=pet] .home .pet-journey-menu{display:flex;flex-direction:column;align-items:stretch;padding-top:28px!important}
 html[data-apuda-line=pet] .home .pet-journey-menu::after{order:8;align-self:center;width:250px;margin:4px 0 0;aspect-ratio:10/9;border-radius:125px 125px 0 0;background-position:79.500% 20%}
 html[data-apuda-line=pet] .home .pet-journey-menu>.vet-direct{margin:4px 0 16px}
 html[data-apuda-line=pet] .home :is(.pet-emergency-shortcut a,.pet-journey-menu>.vet-direct){display:flex;width:100%;justify-content:center;box-sizing:border-box}
@@ -314,14 +317,16 @@ html[data-apuda-line=pet] .home :is(.urgent-panel ul,.app-grid,.trust-grid,.home
 html[data-apuda-line=pet] .home :is(.urgent-panel,.info-card,.assistant-card){padding:20px!important}
 html[data-apuda-line=pet] .home :is(.pet-now>h2,.vet-finder h2,.quick-panel h2,.assistant-copy h2,.info-card h2),html[data-apuda-line=care] .home-v2 :is(.section-head h2,.hospital-copy h2,.trust-main h2){font-size:24px}
 html[data-apuda-line=farm] body .hero{padding:32px 0 20px!important}
-html[data-apuda-line=farm] body .hero::before{top:auto;bottom:300px;height:250px;background-size:auto 250px;background-position:right -90px bottom;box-shadow:0 300px 0 #6F9C6B}
-html[data-apuda-line=farm] .entries{margin-top:190px}
+html[data-apuda-line=farm] body .hero::before{bottom:345px;height:250px;background-size:auto 250px;background-position:right -90px bottom;box-shadow:0 200px 0 #6F9C6B,0 400px 0 #6F9C6B}
+html[data-apuda-line=farm] .entries{margin-top:210px}
+html[data-apuda-line=farm] body .head-row .farm{margin-top:28px;padding-top:24px;border-top:1px solid rgba(16,31,27,.25)}
 html[data-apuda-line=farm] .notice{padding:24px 20px}
 html[data-apuda-line=farm] .entry .go{display:none}
 html[data-apuda-line=care] .home-v2 .care-shell{width:calc(100% - 40px)}
 html[data-apuda-line=care] .home-v2 .care-hero{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:32px}
 html[data-apuda-line=care] .home-v2 .hero-copy{padding:32px 0 20px}
-html[data-apuda-line=care] .home-v2 .hero-visual{justify-self:center;width:250px;border-radius:125px 125px 0 0;aspect-ratio:10/10}
+html[data-apuda-line=care] .home-v2 .hero-visual{justify-self:center;width:250px;margin-top:4px;border-radius:125px 125px 0 0;aspect-ratio:10/10}
+html[data-apuda-line=care] .home-v2 .hero-visual img{height:132%}
 html[data-apuda-line=care] .home-v2 .hero-actions a{flex:1 1 100%}
 html[data-apuda-line=care] .home-v2 :is(.quick-grid,.trust-grid,.hospital-card){grid-template-columns:minmax(0,1fr)}
 html[data-apuda-line=care] .home-v2 .map-visual{display:none}
