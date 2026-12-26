@@ -18,14 +18,14 @@ html[data-apuda-line],html[data-apuda-line] body{background:var(--paper)}
 html[data-apuda-line] body{color:var(--ink);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 html[data-apuda-line] body::before,html[data-apuda-line] body::after{content:none}
 html[data-apuda-line] :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
-html[data-apuda-line] .wrap{max-width:1040px}
-html[data-apuda-line=pet] main.wrap:not(.home-main),html[data-apuda-line=care] main.wrap{max-width:840px}
-html[data-apuda-line=pet] .home :is(.wrap,footer .wrap,.call .wrap){max-width:1120px}
+html[data-apuda-line]{--pad:20px}
+html[data-apuda-line] body .wrap{max-width:1160px}
+html[data-apuda-line=pet] body main.wrap:not(.home-main),html[data-apuda-line=care] body main.wrap{max-width:880px}
 html[data-apuda-line=care] .home-v2 .care-shell{width:min(1120px,calc(100% - 40px))}
 
 /* ── 패밀리 줄: 지금 있는 방의 문만 열려 있다 ── */
 .apuda-fam{background:var(--deep);font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
-.apuda-fam ul{display:flex;align-items:flex-end;gap:2px;max-width:1120px;margin:0 auto;padding:6px 20px 0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.apuda-fam ul{display:flex;align-items:flex-end;gap:2px;max-width:1160px;margin:0 auto;padding:6px 6px 0;box-sizing:border-box;list-style:none;overflow-x:auto;scrollbar-width:none}
 .apuda-fam ul::-webkit-scrollbar{display:none}
 .apuda-fam li{flex:none}
 .apuda-fam li:last-child{margin-left:auto}
@@ -37,20 +37,21 @@ html[data-apuda-line] :is(.apuda-family-return,.care-family-nav,.pet-vet-strip){
 
 /* ── 머리글 ── */
 html[data-apuda-line] body :is(.topbar,.care-header){position:relative;top:auto;background:#fff;border-bottom:1px solid var(--rule);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-html[data-apuda-line] body :is(.topbar>.wrap,.care-head-inner){display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;min-height:64px;max-width:1120px;padding:8px 20px}
+html[data-apuda-line] body :is(.topbar>.wrap,.care-head-inner){display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;min-height:64px;max-width:1160px;padding:8px 20px}
 html[data-apuda-line=care] .home-v2 .care-head-inner{padding-inline:0}
 html[data-apuda-line] body :is(.mark .logo,.sign .logo,.foot-sign .logo,.care-brand strong,.footer-grid strong){color:var(--brand);font-weight:800;letter-spacing:-.035em}
 html[data-apuda-line] body :is(.mark .logo,.care-brand strong){font-size:23px;line-height:1.2}
-html[data-apuda-line] body :is(.logo,.care-brand strong,.footer-grid strong) em{color:var(--ink);font-weight:600;font-style:normal}
+html[data-apuda-line] body :is(.mark .logo,.sign .logo,.foot-sign .logo,.care-brand strong,.footer-grid strong)>em{color:var(--ink);font-weight:600;font-style:normal}
 html[data-apuda-line] .mark .logo::before{content:none}
 html[data-apuda-line] body .mark{padding:0;justify-content:flex-start;min-height:44px;align-items:center}
 html[data-apuda-line] body .mark .sub{padding:0;border:0;background:none;color:var(--muted);font-size:13px;font-weight:500}
 html[data-apuda-line=care] .home-v2 :is(.leaf-logo,.care-brand small,.head-cta){display:none}
 html[data-apuda-line=farm] .nav{background:none}
+@media (min-width:620px){html[data-apuda-line=farm] .nav{right:max(8px,calc((100% - 1120px)/2 - 12px))}html[data-apuda-line=farm] body .nav .wrap{gap:0;padding:0;margin:0}}
 html[data-apuda-line] body :is(.nav a,.care-nav a){display:inline-flex;flex-direction:row;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:0 12px;border-radius:0;background:none;box-shadow:none;color:var(--muted);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
 html[data-apuda-line] body .nav a::before{content:none}
 html[data-apuda-line] body :is(.nav a,.care-nav a):hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
-html[data-apuda-line] body :is(.nav a,.care-nav a):is(.on,[aria-current=page]){background:none;color:var(--ink);font-weight:750;text-decoration:none;box-shadow:inset 0 -3px 0 var(--accent)}
+html[data-apuda-line] body :is(.nav a,.care-nav a):is(.on,[aria-current=page]){background:none;color:var(--ink);font-weight:750;text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) center bottom/calc(100% - 24px) 3px no-repeat}
 html[data-apuda-line=pet] .topbar .nav,html[data-apuda-line=care] body :is(.topbar .nav,.care-nav){display:flex;flex:0 1 auto;width:auto;max-width:100%;margin:0;padding:0;gap:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
 html[data-apuda-line] .nav::-webkit-scrollbar{display:none}
 
@@ -120,9 +121,9 @@ html[data-apuda-line=farm] body>footer :is(h3,.foot-note,p,a){color:var(--muted)
 
 /* ══ 팜 홈 ══ */
 html[data-apuda-line=farm] body .hero{padding:52px 0 28px!important;isolation:isolate}
-html[data-apuda-line=farm] body .hero::before{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:100vw;height:min(100%,420px);transform:translateX(-50%);background:url(/assets/family/farm-scene.svg) right bottom/cover no-repeat}
+html[data-apuda-line=farm] body .hero::before{content:"";position:absolute;z-index:-1;left:50%;bottom:100px;width:100vw;height:400px;transform:translateX(-50%);background:url(/assets/family/farm-scene.svg) right bottom/cover no-repeat;box-shadow:0 100px 0 #6F9C6B}
 html[data-apuda-line=farm] body .hero>p{max-width:30em!important}
-html[data-apuda-line=farm] .entries{gap:12px;margin-top:172px}
+html[data-apuda-line=farm] .entries{gap:12px;margin-top:212px}
 html[data-apuda-line=farm] .entry{flex-direction:row;align-items:center;gap:14px;padding:18px;border:0}
 html[data-apuda-line=farm] .entry .ebadge{position:relative;width:48px;height:48px;border-radius:12px;font-size:0}
 html[data-apuda-line=farm] .entry .ebadge::before{content:"";width:26px;height:26px;background:#fff;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
@@ -132,21 +133,21 @@ html[data-apuda-line=farm] .entry:nth-child(3){--i:url("data:image/svg+xml,%3Csv
 html[data-apuda-line=farm] .entry b{font-size:17.5px;font-weight:750;line-height:1.35;color:var(--ink)}
 html[data-apuda-line=farm] .entry span span{font-size:14px;line-height:1.5;color:var(--muted)}
 /* 도구는 카드 대신 한 줄씩 읽히는 목록 */
-html[data-apuda-line=farm] .tools{gap:0 40px}
-html[data-apuda-line=farm] .tool{padding:22px 0;border:0;border-top:1px solid var(--rule-firm);border-radius:0;background:none}
-html[data-apuda-line=farm] .tool:hover{background:none;border-color:var(--accent)}
-html[data-apuda-line=farm] .tool:hover h3{text-decoration:underline;text-underline-offset:5px}
-html[data-apuda-line=farm] .tool h3{font-size:20px;letter-spacing:-.025em}
-html[data-apuda-line=farm] .tool p{font-size:15.5px;color:var(--muted)}
-html[data-apuda-line=farm] .tool .tag{color:var(--accent);font-size:15px;font-weight:700}
+html[data-apuda-line=farm] body .tools{gap:0 40px}
+html[data-apuda-line=farm] body .tools .tool{padding:22px 0;border:0;border-top:1px solid var(--rule-firm);border-radius:0;background:none}
+html[data-apuda-line=farm] body .tools .tool:hover{background:none;border-color:var(--accent)}
+html[data-apuda-line=farm] body .tools .tool:hover h3{text-decoration:underline;text-underline-offset:5px}
+html[data-apuda-line=farm] body .tools .tool h3{font-size:20px;letter-spacing:-.025em}
+html[data-apuda-line=farm] body .tools .tool p{font-size:15.5px;color:var(--muted)}
+html[data-apuda-line=farm] body .tools .tool .tag{color:var(--accent);font-size:15px;font-weight:700}
 html[data-apuda-line=farm] .notice{background:var(--deep);border-radius:20px;padding:32px}
 html[data-apuda-line=farm] .notice h2{font-size:26px}
 html[data-apuda-line=farm] .notice :is(p,small){font-size:15.5px;color:#E3ECE6;max-width:52em}
 html[data-apuda-line=farm] .notice .nums a{border-radius:var(--r-ctl);background:#fff;color:var(--s1)}
 html[data-apuda-line=farm] .notice .nums a.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
-html[data-apuda-line=farm] .guide{padding:0;border:0;background:none}
-html[data-apuda-line=farm] .guide h2{font-size:22px}
-html[data-apuda-line=farm] .guide li{font-size:15.5px}
+html[data-apuda-line=farm] body .wrap .guide{padding:0;border:0;background:none}
+html[data-apuda-line=farm] body .wrap .guide h2{font-size:22px}
+html[data-apuda-line=farm] body .wrap .guide li{font-size:15.5px}
 /* 현황판 */
 html[data-apuda-line=farm] body .head-row :is(.summary,.farm){padding-top:0;padding-bottom:0;border-bottom:0}
 html[data-apuda-line=farm] body .head-row .farm{border-color:rgba(16,31,27,.25)}
@@ -174,7 +175,7 @@ html[data-apuda-line=pet] .home .pet-journey-grid{grid-column:1/-1;order:9;posit
 html[data-apuda-line=pet] .home .pet-journey{display:grid;grid-template-columns:48px 1fr;gap:2px 16px;align-content:center;min-height:116px;padding:20px 24px;border:0;border-radius:0;background:#fff;color:var(--ink)}
 html[data-apuda-line=pet] .home .pet-journey+.pet-journey{border-left:1px solid var(--rule)}
 html[data-apuda-line=pet] .home .pet-journey:hover{background:var(--tint)}
-html[data-apuda-line=pet] .home .pet-journey>span{grid-row:span 2;align-self:center;width:48px;height:48px;border-radius:12px;background:var(--c);font-size:0;display:grid;place-items:center}
+html[data-apuda-line=pet] .home .pet-journey>span{grid-row:span 2;align-self:center;width:48px;height:48px;border-radius:12px;background:var(--c);font-size:0;display:flex;align-items:center;justify-content:center}
 html[data-apuda-line=pet] .home .pet-journey>span::before{content:"";width:26px;height:26px;background:#fff;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 html[data-apuda-line=pet] .home .pet-journey.is-urgent{--c:var(--s1);--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3v5a4.5 4.5 0 0 0 9 0V3'/%3E%3Cpath d='M9.500 12.500V15a5 5 0 0 0 10 0v-2'/%3E%3Ccircle cx='19.500' cy='11' r='2'/%3E%3C/svg%3E")}
 html[data-apuda-line=pet] .home .pet-journey.is-care{--c:var(--s3);--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z'/%3E%3C/svg%3E")}
@@ -202,7 +203,7 @@ html[data-apuda-line=pet] .home .app-grid{grid-template-columns:repeat(2,minmax(
 html[data-apuda-line=pet] .home .app-card{min-height:92px;padding:16px 40px 16px 0;border:0;border-top:1px solid var(--rule-firm);border-radius:0;background:none}
 html[data-apuda-line=pet] .home .app-card:hover{transform:none;box-shadow:none;border-color:var(--accent)}
 html[data-apuda-line=pet] .home .app-card:hover b{text-decoration:underline;text-underline-offset:5px}
-html[data-apuda-line=pet] .home .app-icon{width:52px;height:52px;border-radius:50%;background:var(--field);box-shadow:none;font-size:0}
+html[data-apuda-line=pet] .home .app-icon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--field);box-shadow:none;font-size:0}
 html[data-apuda-line=pet] .home .app-icon::before{content:"";width:28px;height:28px;background:var(--accent);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 html[data-apuda-line=pet] .home .app-card[href*=my]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='6' cy='11' rx='1.800' ry='2.300'/%3E%3Cellipse cx='10' cy='6.500' rx='1.800' ry='2.400'/%3E%3Cellipse cx='14.500' cy='6.500' rx='1.800' ry='2.400'/%3E%3Cellipse cx='18.500' cy='11' rx='1.800' ry='2.300'/%3E%3Cpath d='M12.200 11.500c-2.600 0-5 3-5 5.300 0 1.700 1.300 2.700 2.800 2.700.9 0 1.400-.4 2.200-.4s1.400.4 2.300.4c1.500 0 2.800-1 2.800-2.700 0-2.300-2.500-5.300-5.100-5.300z'/%3E%3C/svg%3E")}
 html[data-apuda-line=pet] .home .app-card[href*=records]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v16h16'/%3E%3Cpath d='m7 14 4-4 3 3 5-6'/%3E%3C/svg%3E")}
@@ -242,8 +243,8 @@ html[data-apuda-line=care] .home-v2 .hero-actions a{min-height:56px;display:inli
 html[data-apuda-line=care] .home-v2 .hero-actions .primary{background:var(--accent)}
 html[data-apuda-line=care] .home-v2 .hero-actions .secondary{border-color:var(--accent);color:var(--accent)}
 html[data-apuda-line=care] .home-v2 :is(.hero-trust,.hero-copy .care-map-caption){color:var(--ink);font-size:14px;font-weight:500}
-html[data-apuda-line=care] .home-v2 .hero-visual{min-height:0;aspect-ratio:10/11;border:0;border-radius:200px 200px 0 0;box-shadow:none;background:none}
-html[data-apuda-line=care] .home-v2 .hero-visual img{height:108%;object-position:30% top}
+html[data-apuda-line=care] .home-v2 .hero-visual{min-height:0;aspect-ratio:10/11;border:0;margin-top:32px;border-radius:200px 200px 0 0;box-shadow:none;background:none}
+html[data-apuda-line=care] .home-v2 .hero-visual img{height:108%;object-position:20% top}
 html[data-apuda-line=care] .home-v2 :is(.quick-section,.hospital-section,.trust-section,.family-section){padding:0;margin-bottom:56px}
 html[data-apuda-line=care] .home-v2 :is(.section-head span,.section-kicker,.health-note span){display:none}
 html[data-apuda-line=care] .home-v2 :is(.section-head h2,.hospital-copy h2,.trust-main h2){color:var(--ink);font-size:28px;font-weight:800}
@@ -252,7 +253,7 @@ html[data-apuda-line=care] .home-v2 .quick-grid{grid-template-columns:repeat(2,m
 html[data-apuda-line=care] .home-v2 .quick-card{min-height:100px;padding:16px 4px 16px 0;gap:18px;border:0;border-top:1px solid var(--rule-firm);border-radius:0;background:none;box-shadow:none}
 html[data-apuda-line=care] .home-v2 .quick-card:hover{transform:none;border-color:var(--accent)}
 html[data-apuda-line=care] .home-v2 .quick-card:hover b{text-decoration:underline;text-underline-offset:5px}
-html[data-apuda-line=care] .home-v2 .quick-card .qicon{width:52px;height:52px;border-radius:50%;background:var(--field);box-shadow:none;font-size:0}
+html[data-apuda-line=care] .home-v2 .quick-card .qicon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--field);box-shadow:none;font-size:0}
 html[data-apuda-line=care] .home-v2 .qicon::before{content:"";width:28px;height:28px;background:var(--accent);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 html[data-apuda-line=care] .q-red{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3v5a4.5 4.5 0 0 0 9 0V3'/%3E%3Cpath d='M9.500 12.500V15a5 5 0 0 0 10 0v-2'/%3E%3Ccircle cx='19.500' cy='11' r='2'/%3E%3C/svg%3E")}
 html[data-apuda-line=care] .q-blue{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z'/%3E%3Cpath d='M8 8h8M8 12h5'/%3E%3C/svg%3E")}
@@ -313,7 +314,7 @@ html[data-apuda-line=pet] .home :is(.urgent-panel ul,.app-grid,.trust-grid,.home
 html[data-apuda-line=pet] .home :is(.urgent-panel,.info-card,.assistant-card){padding:20px!important}
 html[data-apuda-line=pet] .home :is(.pet-now>h2,.vet-finder h2,.quick-panel h2,.assistant-copy h2,.info-card h2),html[data-apuda-line=care] .home-v2 :is(.section-head h2,.hospital-copy h2,.trust-main h2){font-size:24px}
 html[data-apuda-line=farm] body .hero{padding:32px 0 20px!important}
-html[data-apuda-line=farm] body .hero::before{height:330px;bottom:auto;top:200px;background-color:#6F9C6B;background-position:78% bottom;height:calc(100% - 200px);background-size:auto 250px;background-position:right -110px top 0;background-repeat:no-repeat}
+html[data-apuda-line=farm] body .hero::before{top:auto;bottom:300px;height:250px;background-size:auto 250px;background-position:right -90px bottom;box-shadow:0 300px 0 #6F9C6B}
 html[data-apuda-line=farm] .entries{margin-top:190px}
 html[data-apuda-line=farm] .notice{padding:24px 20px}
 html[data-apuda-line=farm] .entry .go{display:none}
