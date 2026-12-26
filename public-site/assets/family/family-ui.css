@@ -314,7 +314,9 @@ html[data-apuda-line] body :is(.nav a,.care-nav a):is(.on,[aria-current=page]){c
 /* 제목은 세리프 */
 html[data-apuda-line] body :is(h1,h2,.tool h3,.verdict-title){font-family:var(--serif)!important;font-weight:900!important;letter-spacing:-.045em!important;color:var(--ink)}
 html[data-apuda-line] body :is(.verdict,.sheet-top,.notice,.gate .gh) :is(h1,h2,b){color:inherit}
-html[data-apuda-line=farm] .notice h2{color:#fff!important}
+html[data-apuda-line=farm] :is(.notice,.fambox) h2{color:#fff!important}
+html[data-apuda-line=farm] .fambox{background:var(--deep)}
+html[data-apuda-line=farm] .sortbtns i{color:var(--faint)}
 
 /* 하위 페이지 첫머리 */
 html[data-apuda-line] body :is(.hero,.tool-head,.abouthero,.head-row){position:relative;margin:0 0 32px;padding:52px 0 36px!important;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;box-shadow:none;overflow:visible}
