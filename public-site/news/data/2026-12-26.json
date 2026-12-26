@@ -1,0 +1,303 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-26",
+  "collection_window": {
+    "start": "2026-12-25T09:00:00+09:00",
+    "end": "2026-12-26T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "[결산] 약가유연계약, 반년 만에 66개 적용…이면엔 과제 남아가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 [초점] 감염병 신약 개발만으론 한계…日, 허가 후 매출 보장 검토도 주요 변화로 확인됐습니다. 전체적으로는 투자·사업개발 · 디지털헬스 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "[결산] 약가유연계약, 반년 만에 66개 적용…이면엔 과제 남아 - 메디파나뉴스",
+      "title": "[결산] 약가유연계약, 반년 만에 66개 적용…이면엔 과제 남아",
+      "category": [
+        "급여",
+        "약가",
+        "복지부"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-26T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "낮은 국내 약값에 해외 약가 협상을 고심하던 제약사들이 올해 도입된 약가유연계약제를 잇따라 활용하고 있다. 시행 반년 만에 적용 품목이 66개로 늘어난 가운데, 표시가를 높여 해외 시장을 공략하는 움직임은 더 확산될 전망이다. 25일 메디파나뉴스가 보건복지부 '약제 급여 목록 및 급여 상한금액표' 개정 ",
+        "사진=이정수 기자 낮은 국내 약값에 해외 약가 협상을 고심하던 제약사들이 올해 도입된 약가유연계약제를 잇따라 활용하고 있다.",
+        "시행 반년 만에 적용 품목이 66개로 늘어난 가운데, 표시가를 높여 해외 시장을 공략하는 움직임은 더 확산될 전망이다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425104"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425104"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425104_333806_913.jpg",
+      "score": 66,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "[초점] 감염병 신약 개발만으론 한계…日, 허가 후 매출 보장 검토 - 메디파나뉴스",
+      "title": "[초점] 감염병 신약 개발만으론 한계…日, 허가 후 매출 보장 검토",
+      "category": [
+        "정책",
+        "허가",
+        "투자"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-25T09:35:47+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "감염병 위기에 대비해 백신과 치료제를 개발하더라도 정작 시장에서 충분한 수요가 뒷받침되지 않는다면 제약기업은 연구개발 투자와 생산 기반을 지속적으로 유지하기 어렵다. 감염병 대응 역량을 국가 차원에서 확보하려는 정책적 목표와 기업의 사업성 사이에 간극이 존재하는 것이다. 일본이 이러한 구조적 한계를 극복",
+        "복사하기 일본의 감염병 위기 대응 의약품 개발 및 생산·공급 지원 정책을 상징적으로 구현한 AI 생성 이미지.",
+        "감염병 위기에 대비해 백신과 치료제를 개발하더라도 정작 시장에서 충분한 수요가 뒷받침되지 않는다면 제약기업은 연구개발 투자와 생산 기반을 지속적으로 유지하기 어렵다."
+      ],
+      "importance": "생산·투자 확대는 공급망 안정성과 글로벌 사업 확장, 중장기 생산능력 경쟁과 연결됩니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425126"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425126"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425126_333837_2934.jpg",
+      "score": 62,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "[결산] 상급종병 지정 너머…지역의료를 지탱하는 2차병원 - 메디파나뉴스",
+      "title": "[결산] 상급종병 지정 너머…지역의료를 지탱하는 2차병원",
+      "category": [
+        "합병",
+        "병원"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-26T06:02:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "상급종합병원 지정 결과가 발표될 때마다 의료계의 관심은 새롭게 진입한 병원과 기존 지위를 잃은 병원에 쏠린다. 3년마다 돌아오는 지정평가는 병원 경영은 물론 중장기 발전 전략에도 영향을 미치는 만큼 의료기관으로서는 긴장할 수밖에 없는 과정이다. 그러나 상급종합병원 명단 밖에서도 지역의료를 책임져 온 병원",
+        "사진=AI 생성 이미지 상급종합병원 지정 결과가 발표될 때마다",
+        "의료계의 관심은 새롭게 진입한 병원과 기존 지위를 잃은 병원에 쏠린다."
+      ],
+      "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425085"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425085"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425085_333787_193.jpg",
+      "score": 44,
+      "oncology": null
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "알츠하이머병 치료 경쟁 본격화 '레켐비 이어 키썬라 등장' - 의학신문",
+      "title": "알츠하이머병 치료 경쟁 본격화 '레켐비 이어 키썬라 등장'",
+      "category": [
+        "허가"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-25T23:36:10+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=김상일 기자]레켐비에 이어 새로운 알츠하이머병 질병 조절 치료제가 국내에 등장했다. 한국릴리의 키썬라(성분명 도나네맙)가 식품의약품안전처 허가",
+        "[의학신문·일간보사=김상일 기자]레켐비에 이어 새로운 알츠하이머병 질병 조절 치료제가 국내에 등장했다.",
+        "한국릴리의 키썬라(성분명 도나네맙)가 식품의약품안전처 허가를 받으면서 초기 알츠하이머병 치료 시장에 새로운 변화가 예상된다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019796"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019796"
+        }
+      ],
+      "thumbnail_url": "https://www.bosa.co.kr/image/logo/snslogotrans_20251212052521.png",
+      "score": 36,
+      "oncology": null
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "공동개발 P-CAB, 브랜드는 따로…일동·대원 상업화 전략 - 메디파나뉴스",
+      "title": "공동개발 P-CAB, 브랜드는 따로…일동·대원 상업화 전략",
+      "category": [
+        "허가",
+        "3상",
+        "임상 3상",
+        "라이선스",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-26T06:04:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "일동제약과 대원제약이 공동개발한 칼륨경쟁적 위산분비억제제(P-CAB) 신약을 각각 자체 브랜드로 선보일 계획이다. 공동개발로 상용화 추진 속도와 효율성을 높이고, 출시 후에는 각사가 보유한 소화기계 의약품 판매 기반을 활용하는 전략이다. 24일 양사 공시에 따르면, 일동제약과 대원제약은 공동개발한 파도프",
+        "사진=AI 생성 이미지 일동제약과 대원제약이 공동개발한 칼륨경쟁적 위산분비억제제(P-CAB) 신약을 각각 자체 브랜드로 선보일 계획이다.",
+        "공동개발로 상용화 추진 속도와 효율성을 높이고, 출시 후에는 각사가 보유한 소화기계 의약품 판매 기반을 활용하는 전략이다."
+      ],
+      "importance": "기사에서 사업개발·투자 변화가 함께 확인돼 기업 포트폴리오와 경쟁구도 영향을 살펴볼 필요가 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425100"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425100"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425100_333796_3352.png",
+      "score": 26,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "투자·사업개발",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
+      "examples": [
+        "[초점] 감염병 신약 개발만으론 한계…日, 허가 후 매출 보장 검토",
+        "[결산] 상급종병 지정 너머…지역의료를 지탱하는 2차병원"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "[초점] 감염병 신약 개발만으론 한계…日, 허가 후 매출 보장 검토",
+        "[결산] 상급종병 지정 너머…지역의료를 지탱하는 2차병원"
+      ]
+    },
+    {
+      "title": "신약·임상",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+      "examples": [
+        "[초점] 감염병 신약 개발만으론 한계…日, 허가 후 매출 보장 검토",
+        "알츠하이머병 치료 경쟁 본격화 '레켐비 이어 키썬라 등장'"
+      ]
+    },
+    {
+      "title": "정책·급여",
+      "count": 2,
+      "change": "2건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "[결산] 약가유연계약, 반년 만에 66개 적용…이면엔 과제 남아",
+        "[초점] 감염병 신약 개발만으론 한계…日, 허가 후 매출 보장 검토"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": [
+        {
+          "title": "[데일리팜]비대면진료 시행 초기 혼선…이소트레티노인 버젓이 처방",
+          "published_at": "2026-12-26T06:00:55+09:00",
+          "verified": true,
+          "source_url": "https://www.dailypharm.com/user/news/346137"
+        }
+      ]
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "알츠하이머병 치료 경쟁 본격화 '레켐비 이어 키썬라 등장'",
+          "published_at": "2026-12-25T23:36:10+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019796"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "[결산] 약가유연계약, 반년 만에 66개 적용…이면엔 과제 남아",
+          "published_at": "2026-12-26T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425104"
+        },
+        {
+          "title": "[초점] 감염병 신약 개발만으론 한계…日, 허가 후 매출 보장 검토",
+          "published_at": "2026-12-25T09:35:47+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425126"
+        },
+        {
+          "title": "[결산] 상급종병 지정 너머…지역의료를 지탱하는 2차병원",
+          "published_at": "2026-12-26T06:02:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425085"
+        },
+        {
+          "title": "공동개발 P-CAB, 브랜드는 따로…일동·대원 상업화 전략",
+          "published_at": "2026-12-26T06:04:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425100"
+        },
+        {
+          "title": "환인제약, 내년 경영 승계 마무리 주목…고배당 과세혜택 관건",
+          "published_at": "2026-12-26T06:03:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425118"
+        },
+        {
+          "title": "영진약품, 주식병합·적자사업 정리…내년 경영 정상화 주목",
+          "published_at": "2026-12-26T06:01:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425075"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": []
+    }
+  ],
+  "insight": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름 동시에 디지털헬스 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}

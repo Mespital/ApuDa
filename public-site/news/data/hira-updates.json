@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-25T09:05:12.186141+09:00",
+  "generated_at": "2026-12-26T09:05:08.780909+09:00",
   "window_days": 30,
   "status": "ok",
   "items": [
@@ -69,7 +69,7 @@
       "document_type": "공식 고시·공지",
       "category": "건강보험 기준",
       "department": "수가개발부",
-      "title": "[행위] 의·치과,한방,약국 수가파일('27.1.1.)_비대면 진찰료, 비대면 약국약제비 관련 수가 신설·변경 안내 새글",
+      "title": "[행위] 의·치과,한방,약국 수가파일('27.1.1.)_비대면 진찰료, 비대면 약국약제비 관련 수가 신설·변경 안내",
       "published_at": "2026-12-18T00:00:00+09:00",
       "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12427&brdScnBltNo=4&pgmid=HIRAA020002000100",
       "detail_link_verified": true,
@@ -84,7 +84,7 @@
       "document_type": "공식 고시·공지",
       "category": "건강보험 기준",
       "department": "수가운영부, 수가개발부",
-      "title": "[행위] 고시 제2026-262호「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정 새글",
+      "title": "[행위] 고시 제2026-262호「건강보험 행위 급여·비급여 목록표 및 급여 상대가치점수」 일부개정",
       "published_at": "2026-12-18T00:00:00+09:00",
       "url": "https://www.hira.or.kr/bbsDummy.do?brdBltNo=12426&brdScnBltNo=4&pgmid=HIRAA020002000100",
       "detail_link_verified": true,
