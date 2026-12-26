@@ -25,6 +25,26 @@ function addFamilyReturn(html, pathname) {
     .replace(/<body\b[^>]*>/i, start => start + link);
 }
 
+// 패밀리 공통 화면(2026-12-26): 라인 표시 + 공통 스타일 + 위쪽 패밀리 줄. 원본 사이트는 그대로 둔다.
+const FAMILY_LINES = [['cancer', '/', '암 정보'], ['care', '/care/', '일상 건강'], ['memory', '/memory/', '기억돌봄'], ['pet', '/pet/', '반려동물'], ['farm', '/farm/', '축산']];
+const FAMILY_UI = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&display=swap"><link rel="stylesheet" href="/assets/family/family-ui.css?v=20261226m3">';
+const FAMILY_MAG = '<script src="/assets/family/family-mag.js?v=20261226m3" defer></script>';
+
+function addFamilyUi(html, line, home) {
+  if (!['care', 'pet', 'farm'].includes(line) || html.includes('id="apuda-fam"')) return html;
+  if (!/<html\b[^>]*>/i.test(html) || !/<\/head>/i.test(html) || !/<body\b[^>]*>/i.test(html)) return html;
+  const items = FAMILY_LINES.map(([id, href, name]) =>
+    `<li><a href="${href}"${id === line ? ' aria-current="true"' : ''}>${name}</a></li>`).join('');
+  const bar = `<nav class="apuda-fam" id="apuda-fam" aria-label="아프다 패밀리 서비스"><ul>${items}<li><a href="/family/#${line}">패밀리 전체</a></li></ul></nav>`;
+  // 본문 바로가기 링크가 있으면 키보드 순서상 그 링크가 먼저 오게 둔다.
+  const anchor = /<body\b[^>]*>(?:\s*<nav class="apuda-family-return"[\s\S]*?<\/nav>)?(?:\s*<a\b[^>]*class="[^"]*-skip"[^>]*>[\s\S]*?<\/a>)?/i;
+  // 서비스 화면의 인라인 스타일보다 뒤에 오도록 </head> 바로 앞(되돌아가기 스타일이 있으면 그 앞)에 넣는다.
+  const at = html.includes(FAMILY_STYLE) ? html.indexOf(FAMILY_STYLE) : html.search(/<\/head>/i);
+  return (html.slice(0, at) + FAMILY_UI + (home ? FAMILY_MAG : '') + html.slice(at))
+    .replace(/<html\b/i, start => `${start} data-apuda-line="${line}"`)
+    .replace(anchor, start => start + bar);
+}
+
 export default async (request, context) => {
   const res = await context.next();
   let html = null;
@@ -37,7 +57,7 @@ export default async (request, context) => {
     if (!ctx) return res;
     html = await res.text();
     // The main site owns this link, not the separately deployed service apps.
-    if (request.method === 'GET' && res.ok) html = addFamilyReturn(html, pathname);
+    if (request.method === 'GET' && res.ok) html = addFamilyUi(addFamilyReturn(html, pathname), seg, pathname.replace(/\/$/, '') === '/' + seg);
     if (!html.includes('apuda-bot.js')) {
       const tag = `<script src="/assets/apuda-bot.js" data-context="${ctx}" data-pos="left" defer></script>`;
       html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, tag + '</body>') : html + tag;

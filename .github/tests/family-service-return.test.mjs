@@ -97,3 +97,21 @@ test('memory and cafe entries retain fixed targets to the matching family cards'
     if(slug==='community')assert.ok(page.includes('href="/#floor-5"'));
   }
 });
+
+test('family look and service bar reach every care/pet/farm page once, and nothing else', async () => {
+  const link = '/assets/family/family-ui.css';
+  for (const [path,line] of [['/care/','care'],['/care/check/','care'],['/pet/lost/','pet'],['/farm/common/','farm']]) {
+    const out = await (await get(path)).text();
+    assert.equal(out.split('id="apuda-fam"').length, 2, path);
+    assert.equal(out.split(link).length, 2, path);
+    assert.ok(out.includes('<html data-apuda-line="'+line+'"'));
+    assert.equal(out.split('aria-current="true"').length, 2);
+    assert.ok(out.includes('<header>Original menu</header><main>Original page</main>'));
+    assert.equal(await (await get(path,out)).text(), out);
+  }
+  for (const [path,n] of [['/pet/',2],['/farm',2],['/care/check/',1]]) assert.equal((await (await get(path)).text()).split('/assets/family/family-mag.js').length, n, path);
+  const skip = page.replace('<header>', '<a class="pet-skip" href="#x">본문</a><header>');
+  assert.match(await (await get('/pet/check/',skip)).text(), /<\/a><nav class="apuda-fam"/);
+  for (const path of ['/support/','/risk/','/checkup/']) assert.ok(!(await (await get(path)).text()).includes(link), path);
+  assert.ok(!(await (await get('/pet/',page,404)).text()).includes(link));
+});
