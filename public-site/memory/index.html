@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://apuda.app/memory/og.png">
 <meta property="og:url" content="https://apuda.app/memory/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--p:#0B5FA5;--ph:#094E88;--soft:#E6F0FA;--cv:#F2F6FA;--sf:#FFFFFF;--tx:#16304A;--t2:#475B70;--bd:#D5E1EC;--nt:#5E7186;--ok:#1F6B4C;--okbg:#E7F3EC;--wn:#8A5600;--wnbg:#FFF4D1;--dg:#B42318;--dgbg:#FDECEA;--gold:#F5B301}
 *{box-sizing:border-box}
@@ -215,7 +215,7 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.5}
 pre.txt{margin:0;white-space:pre-wrap;font-family:inherit;font-size:.9375rem;line-height:1.6;background:var(--cv);border:1px solid var(--bd);border-radius:14px;padding:14px;max-height:46vh;overflow:auto}
 @media (prefers-reduced-motion:no-preference){main{animation:fade .18s ease-out}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}}
 /* ===== ApuDa brand layer ===== */
-h1{font-family:'Gowun Batang','Noto Serif KR',serif;font-weight:700;letter-spacing:-.01em}
+h1,.qtext,.big b{font-family:'Noto Serif KR','Nanum Myeongjo',serif;font-weight:900;letter-spacing:-.04em}
 .top{background:var(--p);border-bottom:0;backdrop-filter:none}
 .top .brand b{color:#fff}.top .brand span{color:rgba(255,255,255,.86)}
 .top .chip,.top .iconbtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
@@ -317,6 +317,12 @@ main.withtabs .foot{margin-bottom:-104px;padding-bottom:132px}
 .fam a:focus-visible{outline-color:var(--gold);outline-offset:-4px}
 .canopy.scene{padding-bottom:0;overflow:hidden;gap:10px}
 .canopy.scene img{display:block;width:calc(100% + 40px);height:auto;margin:6px -20px 0;max-width:none}
+/* 패밀리 잡지 문법: 아이보리 바탕, 세리프 제목, 굵은 구분선 */
+:root{--cv:#FFFDF9;--bd:#E4DED4}
+#view>div>h2,.sec-h>h2,.sec>h2{font-family:'Noto Serif KR','Nanum Myeongjo',serif;font-weight:900;letter-spacing:-.04em;font-size:1.4375rem}
+#view>div>h2,.sec{padding-top:14px;border-top:4px solid var(--tx)}
+.card,.item,.lrow,.sw,.habit,.group,.metric,.big,.banner,.canopy .ask{border-radius:6px}
+.btn{border-radius:6px}
 .pick{display:flex;flex-direction:column;gap:14px}
 .big{border-width:1.5px;box-shadow:none}
 .big>span:nth-child(2){flex:1;min-width:0}
@@ -348,7 +354,7 @@ main.withtabs .foot{margin-bottom:-104px;padding-bottom:132px}
 </head>
 <body>
 <div id="app">
-  <nav class="fam" id="fam" aria-label="아프다 패밀리 서비스" hidden><ul><li><a href="/">암 정보</a></li><li><a href="/care/">일상 건강</a></li><li><a href="/memory/" aria-current="true">기억돌봄</a></li><li><a href="/pet/">반려동물</a></li><li><a href="/farm/">축산</a></li></ul></nav>
+  <nav class="fam" id="fam" aria-label="아프다 패밀리 서비스" hidden><ul><li><a href="https://apuda.app/">암 정보</a></li><li><a href="https://apuda.app/care/">일상 건강</a></li><li><a href="/memory/" aria-current="true">기억돌봄</a></li><li><a href="https://apuda.app/pet/">반려동물</a></li><li><a href="https://apuda.app/farm/">축산</a></li></ul></nav>
   <header class="top" id="top"></header>
   <nav class="apuda-family-return" id="memory-family-return" aria-label="아프다 패밀리" hidden><a href="/family/#memory"><span aria-hidden="true">‹</span>패밀리 목록으로 돌아가기</a></nav>
   <main id="view" tabindex="-1"></main>
