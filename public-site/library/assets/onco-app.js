@@ -1,6 +1,8 @@
 (function(){
 'use strict';
 var O=window.APUDA_ONC, C=O.CANCERS, PAGE=document.body.dataset.page;
+// 허브 주소(쿼리 없음)는 HTML의 고정 제목을 유지한다. 검색엔진은 JS가 바꾼 제목을 쓴다.
+var BASE_TITLE=document.title;
 var ORDER=Object.keys(C).sort(function(a,b){return C[a].vol-C[b].vol});
 function coverOf(c){return '/assets/books/first30/'+c+'.webp?v=20261105-landscape-v2'}
 function guideOf(c){return C[c].vol<=12?{href:'/library/mini/?cancer='+c,label:'진단 첫 30일 MINI (무료)'}:{href:'/library/first30/books/'+String(C[c].vol).padStart(2,'0'),label:'진단 첫 30일 핵심안내 (무료)'}}
@@ -156,7 +158,7 @@ function pageDrugs(){
   function route(){
     var id=qs().get('id'), d=id&&DRUG[id];
     $('#lview').style.display=d?'none':'';$('.hero').style.display=d?'none':'';
-    if(d){detail(d);window.scrollTo(0,0)}else{$('#dview').innerHTML='';document.title='ApuDa Drug Hub · 항암제 통합 프로필';list()}
+    if(d){detail(d);window.scrollTo(0,0)}else{$('#dview').innerHTML='';document.title=BASE_TITLE;list()}
   }
   addEventListener('popstate',function(){st.cancer=qs().get('cancer')||'';st.type=qs().get('type')||'';st.q=qs().get('q')||'';$('#q').value=st.q;route()});
   route();
@@ -197,7 +199,7 @@ function pageMarkers(){
     loadNews().then(function(){var el=$('#dnews');if(el)el.innerHTML=newsHtml(newsFor(keys,6))}).catch(function(){});
     document.title=m.name+' 바이오마커 | ApuDa';
   }
-  function route(){var id=qs().get('id'),m=id&&MK[id];$('#lview').style.display=m?'none':'';$('.hero').style.display=m?'none':'';if(m){detail(m);scrollTo(0,0)}else{$('#dview').innerHTML='';document.title='ApuDa 바이오마커 Navigator';list()}}
+  function route(){var id=qs().get('id'),m=id&&MK[id];$('#lview').style.display=m?'none':'';$('.hero').style.display=m?'none':'';if(m){detail(m);scrollTo(0,0)}else{$('#dview').innerHTML='';document.title=BASE_TITLE;list()}}
   addEventListener('popstate',function(){st.cancer=qs().get('cancer')||'';route()});
   route();
 }
@@ -230,7 +232,7 @@ function pageMap(){
       '<div class="sec"><h4>관련 바이오마커</h4><div class="tags">'+markerTags(mks.map(function(m){return m.id}),true)+'</div></div>'+
       '<div class="sec"><h4>관련 약물 <a href="/library/drugs/?cancer='+cur+'" style="margin-left:auto;color:var(--blue);font-size:11px">Drug Hub에서 전체 보기 →</a></h4>'+Object.keys(O.TYPES).filter(function(t){return byType[t]}).map(function(t){return '<div class="drug-group"><b>'+esc(O.TYPES[t].label)+'</b><div class="tags">'+byType[t].map(function(d){return '<a class="tag" href="/library/drugs/?cancer='+cur+'&id='+d.id+'">'+esc(d.ko.replace(/\(.*\)/,''))+'</a>'}).join('')+'</div></div>'}).join('')+'</div>'+
       '<div class="sec"><h4>'+esc(name)+' 더 읽기</h4><div class="mini-links"><a href="'+guideOf(cur).href+'">📖 '+esc(name)+' '+guideOf(cur).label+'<i>→</i></a><a href="/library/faq/?cancer='+cur+'">❓ '+esc(name)+' FAQ<i>→</i></a></div></div></section></aside></div>';
-    document.title=name+' 치료결정 지도 | ApuDa';
+    document.title=qs().has('cancer')?name+' 치료결정 지도 | ApuDa':BASE_TITLE;
     if(scroll){var t=$('#map').getBoundingClientRect().top+scrollY-130;scrollTo({top:t,behavior:'smooth'})}
   }
   addEventListener('popstate',function(){cur=mapCancer();draw()});
