@@ -1,0 +1,141 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-27",
+  "collection_window": {
+    "start": "2026-12-26T09:00:00+09:00",
+    "end": "2026-12-27T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "[제약공시 책갈피] 12월 4주차 - 일동제약·대원제약·ALB바이오 外가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 황호경 연세의료원 미디어홍보센터 소장 부친상도 주요 변화로 확인됐습니다. 전체적으로는 신약·임상 · 의료현장 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "[제약공시 책갈피] 12월 4주차 - 일동제약·대원제약·ALB바이오 外 - 메디파나뉴스",
+      "title": "[제약공시 책갈피] 12월 4주차 - 일동제약·대원제약·ALB바이오 外",
+      "category": [
+        "허가"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-27T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[메디파나뉴스 = 이정수 기자] 2026년 12월 4주차(12.21~12.25)에는 일동제약과 대원제약이 공동개발한 P-CAB 계열 위식도역류질환 신약 '파도프라잔'에 대해 각각 '큐라잔정'과 '파도원정'이라는 품목명으로 국내 품목허가를 동시에 신청했다. 두 회사 모두 내년 허가, 2028년 상용화가 목",
+        "복사하기 [메디파나뉴스 = 이정수 기자] 2026년 12월 4주차(12.21~12.25)에는 일동제약과 대원제약이 공동개발한 P-CAB 계열 위식도역류질환 신약 '파도프라잔'에 대해 각각 '큐라잔정'과 '파도원정'이라는 품목명으로 국내 품목허가를 동시에 신청했다.",
+        "두 회사 모두 내년 허가, 2028년 상용화가 목표다."
+      ],
+      "importance": "허가·규제 변화는 치료 선택지와 제품 출시 시점, 시장 경쟁구도를 바꾸는 핵심 변수입니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425139"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425139"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425139_333850_4210.png",
+      "score": 41,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "황호경 연세의료원 미디어홍보센터 소장 부친상 - 메디파나뉴스",
+      "title": "황호경 연세의료원 미디어홍보센터 소장 부친상",
+      "category": [
+        "병원"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-26T15:58:29+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "황호경 연세의료원 미디어홍보센터 소장의 부친 황치호 씨(향년 88세)가 별세했다. 황원경(상상인증권 상무)·황세경(충남외국인주민통합지원콜센터 팀장)·황호경(세브란스병원 간담췌외과 교수) 부친상, 박수진·양순임·이희령씨 시부상. ▲ 빈소 : 삼척하늘정원 장례식장 특1호실(033-575-4441) ▲ 발인 ",
+        "복사하기 황호경 연세의료원 미디어홍보센터 소장의 부친 황치호 씨(향년 88세)가 별세했다.",
+        "황원경(상상인증권 상무)·황세경(충남외국인주민통합지원콜센터 팀장)·황호경(세브란스병원 간담췌외과 교수) 부친상, 박수진·양순임·이희령씨 시부상."
+      ],
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425138"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425138"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425138_333847_5815.jpg",
+      "score": 12,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "신약·임상",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+      "examples": [
+        "[제약공시 책갈피] 12월 4주차 - 일동제약·대원제약·ALB바이오 外"
+      ]
+    },
+    {
+      "title": "의료현장",
+      "count": 1,
+      "change": "1건의 주요 이슈에서 반복적으로 확인",
+      "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+      "examples": [
+        "황호경 연세의료원 미디어홍보센터 소장 부친상"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": []
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": []
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "[제약공시 책갈피] 12월 4주차 - 일동제약·대원제약·ALB바이오 外",
+          "published_at": "2026-12-27T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425139"
+        },
+        {
+          "title": "황호경 연세의료원 미디어홍보센터 소장 부친상",
+          "published_at": "2026-12-26T15:58:29+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425138"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": []
+    }
+  ],
+  "insight": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름 동시에 의료현장 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}
