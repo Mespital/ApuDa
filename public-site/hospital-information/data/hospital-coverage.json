@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T02:49:05+00:00",
+  "checked_at": "2026-12-27T02:21:02+00:00",
   "registered_hospitals": 30,
   "hospitals_with_matched_doctors": 8,
   "matched_doctors": 489,
@@ -48,9 +48,9 @@
       "official_url": "https://sev.severance.healthcare",
       "official_staff_url": "https://www.severance.healthcare/sev/doctor/doctor.do",
       "matched_doctors": 0,
-      "source_status": "OFFICIAL_DIRECTORY_REACHABLE",
-      "directory_http": 200,
-      "diagnostic": null,
+      "source_status": "REVIEW_REQUIRED",
+      "directory_http": null,
+      "diagnostic": "ConnectTimeout",
       "candidate_links": []
     },
     {
