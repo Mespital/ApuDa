@@ -3,6 +3,7 @@
 import requests,urllib.robotparser,re,json,sys
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
+from cnuhh_tls import verify_bundle
 UA="ApuDaMedicalDirectoryBot/1.0 (+https://apuda.app/)"
 SOURCES=[
  ("ajou-cancer","https://hosp.ajoumc.or.kr","/doctor/profCancerList.do?deptNo=116",["이현우","안미선"]),
@@ -17,6 +18,9 @@ for name,domain,path,who in SOURCES:
  print("\n=== SOURCE",name,domain+path,flush=True)
  try:
   ses=requests.Session();ses.headers.update({"User-Agent":UA})
+  if domain=="https://www.cnuhh.com":
+   # www.cnuhh.com omits its TLS intermediate cert; verify with certifi roots + official Sectigo R36 (cnuhh_tls.py)
+   ses.verify=verify_bundle()
   robots=ses.get(domain+"/robots.txt",timeout=15,allow_redirects=False)
   print("ROBOTS",robots.status_code,flush=True)
   if robots.status_code!=200:continue

@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urljoin,urlparse
 import requests
 from bs4 import BeautifulSoup
+from cnuhh_tls import verify_bundle
 BASE=Path(__file__).resolve().parent.parent/"data"
 UA="ApuDaMedicalDirectoryBot/1.0 (+https://apuda.app/)"
 # www.cnuh.co.kr resets the connection for any User-Agent that contains a bot token, hybrid included
@@ -34,6 +35,9 @@ def inspect(h,counts):
     try:
         ses=requests.Session()
         ses.headers.update({"User-Agent":ua,"Accept":"text/html"})
+        if target.hostname=="www.cnuhh.com":
+            # www.cnuhh.com omits its TLS intermediate cert; verify with certifi roots + official Sectigo R36 (cnuhh_tls.py)
+            ses.verify=verify_bundle()
         response=ses.get(checkHost+"/robots.txt",timeout=12,allow_redirects=False)
         if response.status_code!=200:
             info["diagnostic"]="robots-unverified-"+str(response.status_code)

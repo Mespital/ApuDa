@@ -7,6 +7,7 @@ from urllib.parse import urljoin,urlparse,parse_qs
 import requests
 from bs4 import BeautifulSoup
 from collect_amc import REGEX,clean,clinical_role
+from cnuhh_tls import verify_bundle
 HOST="https://www.cnuhh.com"
 INDEX="/cnuhh/medical/info/dept.do?mode=doctor&pageIndex={}"
 UA="ApuDaMedicalDirectoryBot/1.0 (+https://apuda.app/)"
@@ -40,7 +41,9 @@ def card_parser(card,source,timestamp):
             "cancers":[{"code":code,"role":role} for code in codes]}
 def collect():
     s=requests.Session();s.headers.update({"User-Agent":UA,"Accept":"text/html"})
-    rb=s.get(HOST+"/robots.txt",timeout=17,allow_redirects=False)
+    # www.cnuhh.com omits its TLS intermediate cert: verify against certifi roots + official Sectigo R36 (see cnuhh_tls.py)
+    verify=verify_bundle()
+    rb=s.get(HOST+"/robots.txt",timeout=17,allow_redirects=False,verify=verify)
     if rb.status_code!=200:raise RuntimeError("Hwasun robots policy unavailable")
     parser=urllib.robotparser.RobotFileParser();parser.parse(rb.text.splitlines())
     first=HOST+INDEX.format(1)
@@ -50,7 +53,7 @@ def collect():
     for page in range(1,25):
         url=HOST+INDEX.format(page)
         if not parser.can_fetch(UA,url):raise RuntimeError("Hwasun robots denies page "+str(page))
-        res=s.get(url,timeout=26,allow_redirects=False)
+        res=s.get(url,timeout=26,allow_redirects=False,verify=verify)
         if res.status_code!=200 or urlparse(res.url).hostname!="www.cnuhh.com":
             raise RuntimeError("Official Hwasun page failed "+str(page)+" HTTP="+str(res.status_code))
         soup=BeautifulSoup(res.text,"html.parser")
