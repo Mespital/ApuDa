@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-27T09:04:45.179081+09:00",
+  "generated_at": "2026-12-28T09:04:53.764356+09:00",
   "window": {
-    "start": "2026-11-27T09:00:00+09:00",
-    "end": "2026-12-27T09:00:00+09:00",
+    "start": "2026-11-28T09:00:00+09:00",
+    "end": "2026-12-28T09:00:00+09:00",
     "days": 30,
     "timezone": "Asia/Seoul"
   },
@@ -86,7 +86,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -151,7 +151,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -219,7 +219,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -289,7 +289,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 25
+      "age_days": 26
     },
     {
       "rank": null,
@@ -351,7 +351,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": 3,
@@ -418,7 +418,139 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 24
+      "age_days": 25
+    },
+    {
+      "rank": null,
+      "canonical_issue": "발베사 급여 10개월 만에 FGFR3 동반진단 검사도 급여 - 의학신문",
+      "title": "발베사 급여 10개월 만에 FGFR3 동반진단 검사도 급여",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-28T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 요로상피암 표적치료제 '발베사(성분명 얼다피티닙)'의 투약 대상 환자를 선별하기 위한 FGFR3 단일 유전자검사에 내년부터 건강",
+        "[의학신문·일간보사=이재원 기자] 요로상피암 표적치료제 '발베사(성분명 얼다피티닙)'의 투약 대상 환자를 선별하기 위한 FGFR3 단일 유전자검사에 내년부터 건강보험이 적용된다.",
+        "발베사가 건강보험 급여권에 진입한 지 10개월 만이다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019812"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019812"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019812_420617_5043.jpg",
+      "score": 41,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "요로상피암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [
+          "PD-L1",
+          "CLDN18.2"
+        ],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 80,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가",
+          "바이오마커"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
+    },
+    {
+      "rank": null,
+      "canonical_issue": "항암신약 프루자클라캡슐·텍베일리주, 내년 첫 급여 '눈앞' - 약사공론",
+      "title": "항암신약 프루자클라캡슐·텍베일리주, 내년 첫 급여 '눈앞'",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-28T05:51:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "항암 신약 2개 성분 4품목이 내년 급여목록에 첫 등재될 전망이다.업계에 따르면 내달 1일 신규 등재를 목표로 막바지 절차를 밟고 있는 약제들은 한국다케다제약의",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=552146"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552146"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/552146_455720_2817.png",
+      "score": 50,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "다발골수종",
+          "골수종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [
+          "EGFR"
+        ],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 80,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가",
+          "바이오마커"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -480,7 +612,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": 3,
@@ -547,7 +679,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -611,7 +743,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": 1,
@@ -677,7 +809,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -739,7 +871,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     },
     {
       "rank": null,
@@ -802,7 +934,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -866,7 +998,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -932,7 +1064,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
+      "age_days": 23
     },
     {
       "rank": 2,
@@ -998,7 +1130,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -1064,7 +1196,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -1132,7 +1264,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -1196,7 +1328,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": 4,
@@ -1262,76 +1394,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
-    },
-    {
-      "rank": null,
-      "canonical_issue": "키트루다, 두경부암 치료 20년 만에 변화 이끌었다 - 의학신문",
-      "title": "키트루다, 두경부암 치료 20년 만에 변화 이끌었다",
-      "category": [
-        "수가",
-        "허가",
-        "3상",
-        "임상 3상",
-        "병원"
-      ],
-      "publishers": [
-        "의학신문"
-      ],
-      "published_at": "2026-11-27T09:00:17+09:00",
-      "published_at_verified": true,
-      "summary": [
-        "[의학신문·일간보사=김상일 기자]절제 가능한 국소진행성 두경부암에서 수술 전·후 한국MSD 면역항암제 키트루다(성분명 펨브롤리주맙) 보조요법이 도입되면서 20년간",
-        "[의학신문·일간보사=김상일 기자]절제 가능한 국소진행성 두경부암에서 수술 전·후 한국MSD 면역항암제 키트루다(성분명 펨브롤리주맙) 보조요법이 도입되면서 20년간 정체됐던 치료 전략에 변화가 시작됐다.",
-        "임상 3상에서 PD-L1 양성 환자의 질병 진행·재발 또는 사망 위험을 30% 낮춘 가운데, 진단 초기 PD-L1 검사와 수술 전부터 수술 후까지 이어지는 다학제적 치료 전략의 중요성도 커지고 있다."
-      ],
-      "importance": "기사에서 급여·약가 이슈가 함께 확인돼 시장 접근성과 환자 부담 변화를 후속 확인할 필요가 있습니다.",
-      "source_urls": [
-        "https://www.bosa.co.kr/news/articleView.html?idxno=3017501"
-      ],
-      "source_links": [
-        {
-          "publisher": "의학신문",
-          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017501"
-        }
-      ],
-      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017501_418338_1614.png",
-      "score": 29,
-      "oncology": {
-        "is_oncology": true,
-        "cancer_types": [
-          "두경부암"
-        ],
-        "drug_generic": [],
-        "drug_brand": [],
-        "targets": [],
-        "mechanism": [],
-        "biomarkers": [
-          "PD-L1"
-        ],
-        "trial_name": null,
-        "phase": "3",
-        "line_of_therapy": null,
-        "endpoints": {
-          "orr": null,
-          "pfs": null,
-          "os": null,
-          "hr": null,
-          "grade3plus_ae": null
-        },
-        "approval_status": "허가 관련",
-        "reimbursement_status": null,
-        "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
-        "patient_relevance_score": 72,
-        "patient_relevance_labels": [
-          "허가",
-          "임상결과",
-          "바이오마커"
-        ],
-        "industry_summary": null
-      },
-      "freshness": "30d",
-      "age_days": 30
+      "age_days": 28
     },
     {
       "rank": null,
@@ -1395,7 +1458,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -1457,7 +1520,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -1521,7 +1584,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": 3,
@@ -1583,7 +1646,70 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 24
+      "age_days": 25
+    },
+    {
+      "rank": null,
+      "canonical_issue": "다잘렉스 피하주사 지속 주입재료도 내년부터 급여 적용 - 의학신문",
+      "title": "다잘렉스 피하주사 지속 주입재료도 내년부터 급여 적용",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-28T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 다발골수종 치료제 '다잘렉스 피하주사(성분명 다라투무맙)' 투여에 사용되는 휴대용 일회용 지속 주입재료에 내년부터 건강보험이 적",
+        "[의학신문·일간보사=이재원 기자] 다발골수종 치료제 '다잘렉스 피하주사(성분명 다라투무맙)' 투여에 사용되는 휴대용 일회용 지속 주입재료에 내년부터 건강보험이 적용된다.",
+        "보건복지부는 지난 24일 '요양급여의 적용기준 및 방법에 관한 세부사항' 일부개정 고시를 통해 휴대용 일회용 지속 주입재료의 급여기준을 확대했다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019813"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019813"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019813_420618_5437.jpg",
+      "score": 31,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "다발골수종",
+          "골수종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 56,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "임상결과"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -1645,7 +1771,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 24
+      "age_days": 25
     },
     {
       "rank": null,
@@ -1709,7 +1835,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -1775,7 +1901,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": null,
@@ -1836,7 +1962,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -1898,7 +2024,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -1960,46 +2086,49 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
-      "canonical_issue": "'국가필수의약품 안정공급' 민관 힘 모은다 - 의학신문",
-      "title": "'국가필수의약품 안정공급' 민관 힘 모은다",
+      "canonical_issue": "\"'렉라자' 단독·병용 모두 효과적…폐암 정밀치료 연구 계속돼야\" - 메디파나뉴스",
+      "title": "\"'렉라자' 단독·병용 모두 효과적…폐암 정밀치료 연구 계속돼야\"",
       "category": [
-        "복지부",
-        "공급"
+        "병원"
       ],
       "publishers": [
-        "의학신문"
+        "메디파나뉴스"
       ],
-      "published_at": "2026-11-27T15:26:11+09:00",
+      "published_at": "2026-12-28T06:02:00+09:00",
       "published_at_verified": true,
       "summary": [
-        "[의학신문·일간보사=이정윤 기자] 항암제 등 국가필수의약품 안정공급을 강화하기 위한 민·관 공동 대응체계가 구축된다.식품의약품안전처(처장 오유경)와 보건복지부(장",
-        "[의학신문·일간보사=이정윤 기자] 항암제 등 국가필수의약품 안정공급을 강화하기 위한 민·관 공동 대응체계가 구축된다.",
-        "식품의약품안전처(처장 오유경)와 보건복지부(장관 정은경)는 11월 27일 ‘2026년 제3차 국가필수의약품 안정공급 협의회’를 개최해 국가필수의약품 안정공급을 강화하기 위한 민·관 공동 대응체계를 구축하고, 협의회 운영 방향 등을 논의했다고 밝혔다."
+        "비소세포폐암 치료 전략이 점차 다양해지면서, 연령·유전체 등 환자 특성에 맞춰 가장 적합한 치료 전략을 선택하기 위한 정밀치료 연구도 더 고도화되고 있다. 이 가운데 지난 9월 서울에서 개최된 세계폐암학회 'WCLC 2026'에서 삼성서울병원 혈액종양내과 박세훈 교수 연구팀은 치료 경험이 없는 EGFR ",
+        "사진=메디파나뉴스 비소세포폐암 치료 전략이 점차 다양해지면서, 연령·유전체 등 환자 특성에 맞춰 가장 적합한 치료 전략을 선택하기 위한 정밀치료 연구도 더 고도화되고 있다.",
+        "이 가운데 지난 9월 서울에서 개최된 세계폐암학회 'WCLC 2026'에서 삼성서울병원 혈액종양내과 박세훈 교수 연구팀은 치료 경험이 없는 EGFR 변이 비소세포폐암 환자 149명을 대상으로 한 '렉라자(성분명 레이저티닙)' 1차 단독요법 연구자 주도 임상 결과를 발표했다."
       ],
-      "importance": "공급 변화는 의약품 접근성과 의료현장 재고 운영, 대체치료 준비에 영향을 줄 수 있습니다.",
+      "importance": "의료기관·약국 현장의 변화는 진료 흐름과 환자 경험, 의약품 사용 환경에 직접 영향을 줍니다.",
       "source_urls": [
-        "https://www.bosa.co.kr/news/articleView.html?idxno=3017563"
+        "https://www.medipana.com/news/articleView.html?idxno=425169"
       ],
       "source_links": [
         {
-          "publisher": "의학신문",
-          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017563"
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425169"
         }
       ],
-      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202611/3017563_418387_1118.jpg",
-      "score": 47,
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425169_333891_2349.jpg",
+      "score": 14,
       "oncology": {
         "is_oncology": true,
-        "cancer_types": [],
+        "cancer_types": [
+          "폐암"
+        ],
         "drug_generic": [],
         "drug_brand": [],
         "targets": [],
         "mechanism": [],
-        "biomarkers": [],
+        "biomarkers": [
+          "EGFR"
+        ],
         "trial_name": null,
         "phase": null,
         "line_of_therapy": null,
@@ -2012,16 +2141,16 @@
         },
         "approval_status": null,
         "reimbursement_status": null,
-        "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
-        "patient_relevance_score": 52,
+        "patient_summary": "향후 치료 선택이나 표준치료 논의에 영향을 줄 수 있는 임상 결과입니다.",
+        "patient_relevance_score": 48,
         "patient_relevance_labels": [
-          "허가",
-          "임상결과"
+          "임상결과",
+          "바이오마커"
         ],
         "industry_summary": null
       },
-      "freshness": "30d",
-      "age_days": 30
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -2091,7 +2220,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -2157,7 +2286,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -2218,7 +2347,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -2281,7 +2410,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
@@ -2346,7 +2475,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -2414,7 +2543,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -2477,7 +2606,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 12
+      "age_days": 13
     },
     {
       "rank": 5,
@@ -2537,7 +2666,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -2598,7 +2727,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -2661,7 +2790,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -2722,7 +2851,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -2781,7 +2910,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -2842,7 +2971,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 18
+      "age_days": 19
     },
     {
       "rank": null,
@@ -2904,7 +3033,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 24
+      "age_days": 25
     },
     {
       "rank": null,
@@ -2970,7 +3099,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 25
+      "age_days": 26
     },
     {
       "rank": null,
@@ -3031,7 +3160,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -3090,7 +3219,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -3154,7 +3283,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 5
+      "age_days": 6
     },
     {
       "rank": null,
@@ -3213,7 +3342,70 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
+    },
+    {
+      "rank": null,
+      "canonical_issue": "[해설] 암 생존율 74.4%의 이면…K바이오 항암 신약의 새 승부처 - 메디파나뉴스",
+      "title": "[해설] 암 생존율 74.4%의 이면…K바이오 항암 신약의 새 승부처",
+      "category": [
+        "복지부",
+        "ai"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-27T21:17:22+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "암 치료의 발전은 모든 암종에서 같은 속도로 이뤄지지 않았다. 20여년 전만 해도 20%에 미치지 못했던 폐암의 5년 상대생존율이 40%를 넘어선 반면, 췌장암은 여전히 20%의 문턱을 넘지 못하고 있다. 암환자의 생존기간 연장이라는 성과 이면에 치료가 어려운 암종에 대한 미충족 의료수요가 여전히 자리 ",
+        "복사하기 특정 기업의 실제 연구시설이 아닌 AI 생성 기사 삽화입니다.",
+        "암 치료의 발전은 모든 암종에서 같은 속도로 이뤄지지 않았다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425167"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425167"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425167_333884_739.jpg",
+      "score": 12,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "폐암",
+          "췌장암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "향후 치료 선택이나 표준치료 논의에 영향을 줄 수 있는 임상 결과입니다.",
+        "patient_relevance_score": 28,
+        "patient_relevance_labels": [
+          "임상결과"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -3276,7 +3468,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -3339,7 +3531,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -3401,7 +3593,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -3460,7 +3652,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -3527,7 +3719,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -3588,7 +3780,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
@@ -3651,7 +3843,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     },
     {
       "rank": null,
@@ -3712,7 +3904,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -3773,7 +3965,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -3834,7 +4026,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -3896,7 +4088,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "rank": null,
@@ -3955,7 +4147,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -4014,7 +4206,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 24
+      "age_days": 25
     },
     {
       "rank": null,
@@ -4073,7 +4265,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 24
+      "age_days": 25
     },
     {
       "rank": null,
@@ -4132,7 +4324,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 25
+      "age_days": 26
     },
     {
       "rank": null,
@@ -4197,7 +4389,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -4261,7 +4453,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -4323,7 +4515,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -4384,7 +4576,132 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
+    },
+    {
+      "rank": null,
+      "canonical_issue": "韓 암 사망률 선진국 중 '최저'…5년 생존율 74.4% - 메디파나뉴스",
+      "title": "韓 암 사망률 선진국 중 '최저'…5년 생존율 74.4%",
+      "category": [
+        "복지부"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-27T21:00:46+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "우리나라 암환자의 5년 상대생존율이 74.4%로 높아진 가운데 암 사망률은 국가 단위 사망자료를 보유한 고소득 국가 48개국 중 가장 낮은 것으로 나타났다. 암 진단 이후 치료를 받고 있거나 완치된 국민은 287만명을 넘어섰다. 보건복지부와 국립암센터 중앙암등록본부는 27일 이 같은 내용을 담은 '202",
+        "복사하기 실제 환자의 진료사진이 아닌 AI 생성 이미지 입니다.",
+        "우리나라 암환자의 5년 상대생존율이 74.4%로 높아진 가운데 암 사망률은 국가 단위 사망자료를 보유한 고소득 국가 48개국 중 가장 낮은 것으로 나타났다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425165"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425165"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425165_333882_5720.jpg",
+      "score": 26,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "유방암",
+          "폐암",
+          "위암",
+          "대장암",
+          "갑상선암",
+          "전립선암",
+          "췌장암",
+          "간암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "치료와 직접 관련된 정보인지 기사 원문과 공식 자료를 함께 확인해 주세요.",
+        "patient_relevance_score": 8,
+        "patient_relevance_labels": [],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
+    },
+    {
+      "rank": null,
+      "canonical_issue": "암환자 5년 생존율 74.4%...전립선암 발생 증가·지역 격차 확대 - 의학신문",
+      "title": "암환자 5년 생존율 74.4%...전립선암 발생 증가·지역 격차 확대",
+      "category": [
+        "복지부"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-27T12:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 국내 암환자의 5년 상대생존율이 74.4%까지 상승하고, 암 사망률은 선진국 가운데 가장 낮은 수준을 유지한 것으로 나타났다.국",
+        "[의학신문·일간보사=이재원 기자] 국내 암환자의 5년 상대생존율이 74.4%까지 상승하고, 암 사망률은 선진국 가운데 가장 낮은 수준을 유지한 것으로 나타났다.",
+        "국가암검진을 통한 조기 발견과 치료기술 발전으로 위암·대장암·폐암 등 주요 암종의 발생률 지역 격차도 줄어들었다."
+      ],
+      "importance": "시장·정책·연구개발 흐름을 보여주는 주요 산업 이슈로 후속 정책과 사업 변화 확인이 필요합니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019784"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019784"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019784_420590_3621.jpeg",
+      "score": 10,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "전립선암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "치료와 직접 관련된 정보인지 기사 원문과 공식 자료를 함께 확인해 주세요.",
+        "patient_relevance_score": 8,
+        "patient_relevance_labels": [],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -4445,7 +4762,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -4504,7 +4821,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 6
+      "age_days": 7
     },
     {
       "rank": null,
@@ -4567,7 +4884,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -4624,7 +4941,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -4683,7 +5000,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -4741,7 +5058,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -4801,7 +5118,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 11
+      "age_days": 12
     },
     {
       "rank": null,
@@ -4860,7 +5177,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -4922,7 +5239,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -4981,7 +5298,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
@@ -5041,7 +5358,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "rank": null,
@@ -5098,7 +5415,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "rank": null,
@@ -5156,7 +5473,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     }
   ]
 }
