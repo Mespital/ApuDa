@@ -7,7 +7,7 @@
     "code": "7010087",
     "homepage": "https://seocho.sen.hs.kr/"
   },
-  "checked_at": "2026-12-28T15:57:43.408737+00:00",
+  "checked_at": "2026-12-29T00:35:11.015383+00:00",
   "keyed": true,
   "school_year": 2026,
   "grade": 1,
@@ -622,16 +622,16 @@
         "쿨피스",
         "만다린샐러드"
       ],
-      "kcal": "871.4 Kcal",
+      "kcal": "870.5 Kcal",
       "ntr": {
-        "carb": 114.1,
+        "carb": 114.0,
         "protein": 39.2,
         "fat": 27.0,
-        "vitA": 119.4,
+        "vitA": 118.7,
         "thiamin": 0.5,
         "ribo": 0.5,
-        "vitC": 21.0,
-        "ca": 135.4,
+        "vitC": 20.9,
+        "ca": 134.3,
         "fe": 3.4
       }
     },
@@ -647,17 +647,17 @@
         "배추김치",
         "초코칩찰떡꼬치"
       ],
-      "kcal": "858.0 Kcal",
+      "kcal": "860.9 Kcal",
       "ntr": {
-        "carb": 125.1,
-        "protein": 36.9,
+        "carb": 125.6,
+        "protein": 37.1,
         "fat": 21.4,
-        "vitA": 59.2,
+        "vitA": 61.5,
         "thiamin": 0.9,
         "ribo": 0.3,
-        "vitC": 6.4,
-        "ca": 104.6,
-        "fe": 2.5
+        "vitC": 6.7,
+        "ca": 108.5,
+        "fe": 2.6
       }
     }
   ],
@@ -1145,5 +1145,5 @@
     "NEIS": "true",
     "DATA": "false"
   },
-  "last_success_at": "2026-12-28T15:57:43.408737+00:00"
+  "last_success_at": "2026-12-29T00:35:11.015383+00:00"
 }
