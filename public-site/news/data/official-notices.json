@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-28T09:04:55.163450+09:00",
+  "generated_at": "2026-12-29T09:04:57.188932+09:00",
   "window_days": 30,
   "items": [
     {
@@ -116,30 +116,22 @@
     },
     {
       "agency": "식품의약품안전처",
-      "document_type": "제개정고시",
-      "category": "고시",
-      "title": "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시",
-      "published_at": "2026-12-15T00:00:00+09:00",
-      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15216&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "document_type": "공지",
+      "category": "허가·심사",
+      "title": "나트륨·당류 저감 표시기준 일부개정고시(제2026-84호, 2026.12.14.)관련 적용대상 품목의 나트륨, 당류 평균값",
+      "published_at": "2026-12-14T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_74/view.do?seq=45273&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&Data_stts_gubun=C9999&page=1",
       "attachments": [
         {
           "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15216&data_tp=A&file_seq=1"
+          "url": "https://www.mfds.go.kr/brd/m_74/down.do?brd_id=ntc0003&seq=45273&data_tp=A&file_seq=1"
         },
         {
           "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15216&data_tp=A&file_seq=2"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15216&data_tp=A&file_seq=3"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15216&data_tp=A&file_seq=4"
+          "url": "https://www.mfds.go.kr/brd/m_74/down.do?brd_id=ntc0003&seq=45273&data_tp=A&file_seq=2"
         }
       ],
-      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+      "source_list_url": "https://www.mfds.go.kr/brd/m_74/list.do?Data_stts_gubun=C9999"
     },
     {
       "agency": "식품의약품안전처",

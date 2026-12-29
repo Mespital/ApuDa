@@ -1,0 +1,465 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-29",
+  "collection_window": {
+    "start": "2026-12-28T09:00:00+09:00",
+    "end": "2026-12-29T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대도 주요 변화로 확인됐습니다. 전체적으로는 정책·급여 · 신약·임상 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구 - 의학신문",
+      "title": "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구",
+      "category": [
+        "급여",
+        "허가"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-28T13:18:50+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 전이성 췌장암 치료제 라손크(성분명 다락손라십)가 미국과 유럽에서 잇따라 허가됐으나 국내 품목허가 및 건강보험 등재 추진 일정은",
+        "[의학신문·일간보사=이재원 기자] 전이성 췌장암 치료제 라손크(성분명 다락손라십)가 미국과 유럽에서 잇따라 허가됐으나 국내 품목허가 및 건강보험 등재 추진 일정은 여전히 불투명한 가운데, 환자단체가 정부와 국회에 신속한 국내 도입을 촉구했다.",
+        "특히 긴급도입의약품 지정만으로는 환자의 경제적 부담과 안정적인 공급 문제를 해결하기 어려운 만큼, 품목허가·급여 적정성 평가·약가협상 병행과 희귀질환 치료제 신속등재 시범사업의 항암제 확대를 추진해야 한다는 주장이다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019868"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019868"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019868_420669_3752.jpg",
+      "score": 68,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "췌장암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": "3",
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 98,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가",
+          "임상결과",
+          "지원제도"
+        ],
+        "industry_summary": null
+      }
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대 - 메디파나뉴스",
+      "title": "혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대",
+      "category": [
+        "정책",
+        "약가",
+        "투자"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-28T10:50:05+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "혁신형 제약기업 인증제도가 도입 14년 만에 전면 개편된 이후 실시된 첫 신규 심사에서 높은 진입 장벽이 확인되면서 내년 대규모 재인증을 앞둔 제약바이오기업들의 긴장감도 높아지고 있다. 특히 약가제도 개편에 따라 혁신형 제약기업에 대한 정책적 우대가 강화되면서 인증 획득 및 유지 여부가 기업의 수익성과 ",
+        "복사하기 보건복지부 현판과 JW중외제약 연구원 사진을 AI 도움을 받아 합성한 이미지 혁신형 제약기업 인증제도가 도입 14년 만에 전면 개편된 이후 실시된 첫 신규 심사에서 높은 진입 장벽이 확인되면서 내년 대규모 재인증을 앞둔 제약바이오기업들의 긴장감도 높아지고 있다.",
+        "특히 약가제도 개편에 따라 혁신형 제약기업에 대한 정책적 우대가 강화되면서 인증 획득 및 유지 여부가 기업의 수익성과 연구개발 투자 여력을 좌우할 주요 경영 변수로 부상하고 있다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425205"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425205"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425205_333943_439.jpg",
+      "score": 68,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "의료 AI 건보 정식등재 ‘내년 1분기’ 윤곽…복지부, 항목·기관 성과보상 ‘투트랙’ - 의학신문",
+      "title": "의료 AI 건보 정식등재 ‘내년 1분기’ 윤곽…복지부, 항목·기관 성과보상 ‘투트랙’",
+      "category": [
+        "복지부",
+        "ai"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-29T05:50:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=오인규 기자] 연내 발표가 점쳐졌던 의료 인공지능(AI)의 건강보험 정식등재 방안이 내년 1분기 중 구체적인 체계 안으로 도출돼 운영을 시작할",
+        "[의학신문·일간보사=오인규 기자] 연내 발표가 점쳐졌던 의료 인공지능(AI)의 건강보험 정식등재 방안이 내년 1분기 중 구체적인 체계 안으로 도출돼 운영을 시작할 전망이다.",
+        "정부는 기존 행위별 수가 중심의 항목 등재에 AI 기술의 특수성을 반영하는 한편, 의료기관 단위의 임상 성과와 환자 중심 질을 평가해 지원하는 ‘두 축’의 보상 체계를 함께 설계하고 있어 주목된다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019909"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019909"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019909_420710_2540.jpg",
+      "score": 60,
+      "oncology": null
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "'다잘렉스' 시밀러 한·중 경쟁…셀트리온 임상·헨리우스 판로 확보 - 메디파나뉴스",
+      "title": "'다잘렉스' 시밀러 한·중 경쟁…셀트리온 임상·헨리우스 판로 확보",
+      "category": [
+        "3상",
+        "임상 3상"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-29T07:48:58+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "덴마크 젠맙이 원천 개발하고 존슨앤드존슨(J&J)이 상업화한 블록버스터 다발골수종 치료제 '다잘렉스(성분명 다라투무맙)'를 둘러싸고 한·중 바이오기업 간 바이오시밀러 개발 경쟁이 본격화되고 있다. 셀트리온이 피하주사 바이오시밀러의 글로벌 임상 3상을 진행하며 개발에 속도를 내고 있는 가운데 중국 헨리우스",
+        "복사하기 다잘렉스 바이오시밀러 시장을 둘러싼 한국의 셀트리온과 중국 헨리우스의 경쟁 구도를 상징적으로 표현한 AI 합성 이미지 입니다.",
+        "덴마크 젠맙이 원천 개발하고 존슨앤드존슨(J&J)이 상업화한 블록버스터 다발골수종 치료제 '다잘렉스(성분명 다라투무맙)'를 둘러싸고 한·중 바이오기업 간 바이오시밀러 개발 경쟁이 본격화되고 있다."
+      ],
+      "importance": "주요 임상 결과는 향후 허가·가이드라인·표준치료 변화 가능성을 평가하는 근거가 됩니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425299"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425299"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425299_334054_4029.jpg",
+      "score": 54,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "다발골수종",
+          "골수종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": "3",
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": null,
+        "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
+        "patient_relevance_score": 70,
+        "patient_relevance_labels": [
+          "허가",
+          "안전성",
+          "임상결과"
+        ],
+        "industry_summary": null
+      }
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "[결산] 의약품 허가 건수 9%↑…전문약 중심 증가 뚜렷 - 메디파나뉴스",
+      "title": "[결산] 의약품 허가 건수 9%↑…전문약 중심 증가 뚜렷",
+      "category": [
+        "수가",
+        "허가"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-29T06:04:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "올해 식품의약품안전처의 의약품 허가 건수가 전년 동기 대비 9% 늘었다. 일반의약품 허가는 9개 줄었으나 전문의약품 허가가 123개 늘면서 전체 증가세를 이끌었다. 국내 제약업체 가운데 종근당이 2년 연속 의약품 허가 건수 1위에 올랐고 마더스제약이 뒤를 이었다. 성분별로는 위산분비억제제 '보노프라잔'과",
+        "사진=AI 생성 이미지 올해 식품의약품안전처의 의약품 허가 건수가 전년 동기 대비 9% 늘었다.",
+        "일반의약품 허가는 9개 줄었으나 전문의약품 허가가 123개 늘면서 전체 증가세를 이끌었다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425296"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425296"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425296_334050_1953.png",
+      "score": 54,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "정책·급여",
+      "count": 4,
+      "change": "4건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구",
+        "혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대"
+      ]
+    },
+    {
+      "title": "신약·임상",
+      "count": 4,
+      "change": "4건의 주요 이슈에서 반복적으로 확인",
+      "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+      "examples": [
+        "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구",
+        "의료 AI 건보 정식등재 ‘내년 1분기’ 윤곽…복지부, 항목·기관 성과보상 ‘투트랙’"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 4,
+      "change": "4건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대",
+        "의료 AI 건보 정식등재 ‘내년 1분기’ 윤곽…복지부, 항목·기관 성과보상 ‘투트랙’"
+      ]
+    },
+    {
+      "title": "항암·정밀의료",
+      "count": 2,
+      "change": "2건의 주요 이슈에서 반복적으로 확인",
+      "implication": "바이오마커·기전 중심 정밀의료 경쟁이 치료전략을 세분화하는 흐름",
+      "examples": [
+        "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구",
+        "'다잘렉스' 시밀러 한·중 경쟁…셀트리온 임상·헨리우스 판로 확보"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": [
+        {
+          "title": "[데일리팜]이중약가 비공개 원칙 무색…병원 입찰서 33품목 실제가 노출",
+          "published_at": "2026-12-29T06:00:55+09:00",
+          "verified": true,
+          "source_url": "https://www.dailypharm.com/user/news/346194"
+        }
+      ]
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구",
+          "published_at": "2026-12-28T13:18:50+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019868"
+        },
+        {
+          "title": "의료 AI 건보 정식등재 ‘내년 1분기’ 윤곽…복지부, 항목·기관 성과보상 ‘투트랙’",
+          "published_at": "2026-12-29T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019909"
+        },
+        {
+          "title": "절삭기·유착방지제 포괄수가 편입...원가절감 압력 속 의료 질 유지 관건",
+          "published_at": "2026-12-29T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019898"
+        },
+        {
+          "title": "비급여 가격 통제에 개원가 ‘발칵’ 진료과 불문 반발 확산",
+          "published_at": "2026-12-28T14:51:09+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019880"
+        },
+        {
+          "title": "필수의료 신경외과, 시장 논리 넘어 ‘의료안보’ 관점 접근해야",
+          "published_at": "2026-12-29T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019907"
+        },
+        {
+          "title": "약국에 스며드는 AI '처방 분석부터 복약지도까지'",
+          "published_at": "2026-12-28T22:34:54+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019905"
+        },
+        {
+          "title": "연말연시에도 끊이지 않는 다국적제약사 의약품 품절",
+          "published_at": "2026-12-29T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019558"
+        },
+        {
+          "title": "로토 각막질환 치료제 '버간 점안겔' 日 승인",
+          "published_at": "2026-12-29T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019825"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대",
+          "published_at": "2026-12-28T10:50:05+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425205"
+        },
+        {
+          "title": "[결산] 의약품 허가 건수 9%↑…전문약 중심 증가 뚜렷",
+          "published_at": "2026-12-29T06:04:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425296"
+        },
+        {
+          "title": "'다잘렉스' 시밀러 한·중 경쟁…셀트리온 임상·헨리우스 판로 확보",
+          "published_at": "2026-12-29T07:48:58+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425299"
+        },
+        {
+          "title": "의료 AI의 '두 번째 계곡'…건강보험 정식등재의 난제",
+          "published_at": "2026-12-29T06:01:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425276"
+        },
+        {
+          "title": "의료 AI 수가의 새 공식…기본수가에 '임상 가치' 가산",
+          "published_at": "2026-12-28T16:07:42+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425256"
+        },
+        {
+          "title": "울산대병원 박종하 병원장 연임…\"치료 위해 울산 떠나지 않게\"",
+          "published_at": "2026-12-28T16:20:11+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425257"
+        },
+        {
+          "title": "쓰러지기 전에 '펜스'를…의료 AI가 넓힌 일차의료",
+          "published_at": "2026-12-28T16:38:57+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425261"
+        },
+        {
+          "title": "새해 51품목 급여 진입…국내 제약사 시장 선점 경쟁",
+          "published_at": "2026-12-28T20:35:56+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425292"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "중증근무력증·다발골수종 신약 등 9품목 등재…유연제·RSA 적용",
+          "published_at": "2026-12-29T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552236"
+        },
+        {
+          "title": "[약국에서 바로 쓰는 AI] ChatGPT Work로 외국인 복약상담 준비하기",
+          "published_at": "2026-12-29T05:47:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551923"
+        },
+        {
+          "title": "[2027 달라제는 세무·노무] 약국 살림살이 이렇게 바뀐다",
+          "published_at": "2026-12-29T05:55:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552105"
+        },
+        {
+          "title": "[의약품정책 랜덤박스] AI 시대에 대처하는 약사의 직능",
+          "published_at": "2026-12-29T05:47:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551924"
+        },
+        {
+          "title": "많이 팔려 사용량 늘어난 케이캡 약가인하…린버크 유연계약",
+          "published_at": "2026-12-29T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552238"
+        },
+        {
+          "title": "미프지미소 국내 허가, 현장 정착까지 과제 남아",
+          "published_at": "2026-12-29T05:50:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=551844"
+        },
+        {
+          "title": "비인증 약침제 공동조제 차단…2028년부터 인증 탕전실만 공동이용",
+          "published_at": "2026-12-28T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552214"
+        },
+        {
+          "title": "비대면진료 제도화 첫 연휴…일부 약국 \"오히려 처방 줄었다?\"",
+          "published_at": "2026-12-28T12:04:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552202"
+        }
+      ]
+    }
+  ],
+  "insight": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름 동시에 신약·임상 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}
