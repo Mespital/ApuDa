@@ -1,8 +1,16 @@
 {
-  "checked_at": "2026-12-29T09:16:46.480315+00:00",
-  "last_success_at": "2026-12-29T09:16:46.480315+00:00",
+  "checked_at": "2026-12-29T17:48:06.543770+00:00",
+  "last_success_at": "2026-12-29T17:48:06.543770+00:00",
   "failures": [],
   "articles": [
+    {
+      "title": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "source": "Google",
+      "published_at": "2026-12-29T14:00:00+00:00",
+      "category": "AI·컴퓨팅",
+      "domain": "ai"
+    },
     {
       "title": "How we’re partnering with Japan’s creative community to build AI responsibly",
       "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/",
@@ -234,20 +242,12 @@
       "published_at": "2026-12-17T17:00:00+00:00",
       "category": "AI·컴퓨팅",
       "domain": "ai"
-    },
-    {
-      "title": "What artists taught us about creative tools in 2026",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
-      "source": "Google",
-      "published_at": "2026-12-17T14:00:00+00:00",
-      "category": "AI·컴퓨팅",
-      "domain": "ai"
     }
   ],
   "school": {
     "name": "서초고등학교",
     "grade": 1,
-    "checked_at": "2026-12-29T09:16:46.480315+00:00",
+    "checked_at": "2026-12-29T17:48:06.543770+00:00",
     "homepage": "https://seocho.sen.hs.kr/",
     "events": [
       {
@@ -528,7 +528,7 @@
       }
     ],
     "status": "ok",
-    "last_success_at": "2026-12-29T09:16:46.480315+00:00",
+    "last_success_at": "2026-12-29T17:48:06.543770+00:00",
     "message": "나이스 공개 학사일정 중 1학년 대상 일정입니다. 최종 일정은 학교 공지를 확인하세요."
   }
 }
