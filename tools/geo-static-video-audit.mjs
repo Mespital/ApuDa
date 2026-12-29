@@ -70,10 +70,13 @@ try {
   // Reverse only the reviewed 2026-12-28 llms.txt emergency/glossary/MINI block.
   const llmsCoreBlock = "  '',\n  '## 응급·용어·요약 자료',\n  mdLink('비상구: 119 연락 순서·응급실 찾기', '/emergency/'),\n  mdLink('암 진료 용어·환자 표현 찾기', '/library/terms/'),\n  mdLink('신우·요관암 병리 결과 읽기', '/library/terms/upper-tract/'),\n  mdLink('암 진단 첫 30일 MINI 무료 웹북 (12개 암종)', '/library/mini/'),\n  mdLink('암 진료기관 공식 정보 찾기', '/hospital-information/'),\n  mdLink('암환자 노트 사용법', '/note-guide/'),\n";
   assert.equal(historicalSource.split(llmsCoreBlock).length, 2, 'Expected exactly one reviewed llms core block');
+  // Reverse only the reviewed 2026-12-30 auto-translate view script tag (15-language stage 2) for the historical fingerprint.
+  const autoTranslateTail = '</main><script defer src="/assets/apuda-autotranslate.js?v=20261230"></script></body></html>`;';
+  assert.equal(historicalSource.split(autoTranslateTail).length, 3, 'Expected two reviewed auto-translate script tags');
   const noticeNew = '진단·치료·약물 변경은 담당 의료진과 상의하세요.';
   const noticeOld = '진단·치료·약물 변경은 반드시 담당 의료진과 상의하세요.';
   assert.equal(historicalSource.split(noticeNew).length, 3, 'Expected two reviewed FAQ notice lines');
-  const historicalWithoutDiscovery = historicalSource.replace(discoveryNavigationBlock, '').replace(legalPagesLine, '').replace(emergencyLine, emergencyComment).replace(glossaryLine, '').replace(newsGateLines, newsLineOld).replace(llmsCoreBlock, '').replaceAll(noticeNew, noticeOld);
+  const historicalWithoutDiscovery = historicalSource.replace(discoveryNavigationBlock, '').replace(legalPagesLine, '').replace(emergencyLine, emergencyComment).replace(glossaryLine, '').replace(newsGateLines, newsLineOld).replace(llmsCoreBlock, '').replaceAll(noticeNew, noticeOld).replaceAll(autoTranslateTail, '</main></body></html>`;');
   const blob = createHash('sha1').update('blob ' + Buffer.byteLength(historicalWithoutDiscovery, 'utf8') + '\0').update(historicalWithoutDiscovery).digest('hex');
   assert.equal(blob, '87ad547fda14d580e694e24c7ccab46e3361a1fc', 'Generator changed beyond the verified GEO16 patch; review baseline explicitly');
   await writeFile(generator, baselineSource, 'utf8');
