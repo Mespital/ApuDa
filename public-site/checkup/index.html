@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" translate="no">
 <head>
   <meta charset="UTF-8" />
+<meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>맞춤 건강검진 항목 고르기 · 상담 준비 | ApuDa Check</title>
 <link rel="canonical" href="https://apuda.app/checkup/"><meta property="og:type" content="website"><meta property="og:title" content="맞춤 건강검진 항목 고르기 · 상담 준비 | ApuDa Check"><meta property="og:description" content="개인의 병력, 복약, 과거 검사, 현재 증상을 반영하는 ApuDa 건강검진 상담 준비 도구"><meta property="og:url" content="https://apuda.app/checkup/"><meta property="og:image" content="https://apuda.app/og.jpg">
@@ -838,7 +839,7 @@ function riskInfoHtml(){
 function openPrintReport(){
   const rec=generateRecommendations();
   const cost=rec.must.reduce((s,x)=>s+Number(x.cost||0),0)+rec.follow.reduce((s,x)=>s+Number(x.cost||0),0);
-  const html=`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ApuDa Check 인쇄용 리포트</title><style>
+  const html=`<!DOCTYPE html><html lang="ko" translate="no"><head><meta charset="UTF-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ApuDa Check 인쇄용 리포트</title><style>
   @page{size:A4 portrait;margin:0}
   *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   html,body{margin:0;padding:0;background:#eef2f6;color:#17212f;font-family:Inter,"Pretendard","Noto Sans KR",Arial,sans-serif;line-height:1.35}
