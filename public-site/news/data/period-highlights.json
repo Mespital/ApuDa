@@ -1,7 +1,7 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-29T09:04:56.165727+09:00",
-  "as_of": "2026-12-29T09:00:00+09:00",
+  "generated_at": "2026-12-30T09:04:57.266977+09:00",
+  "as_of": "2026-12-30T09:00:00+09:00",
   "periods": {
     "today": {
       "label": "오늘",
@@ -9,267 +9,208 @@
       "items": [
         {
           "rank": 1,
-          "canonical_issue": "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구 - 의학신문",
-          "title": "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구",
+          "canonical_issue": "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도 - 의학신문",
+          "title": "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도",
           "category": [
+            "정책",
             "급여",
-            "허가"
+            "수가"
           ],
           "publishers": [
             "의학신문"
           ],
-          "published_at": "2026-12-28T13:18:50+09:00",
+          "published_at": "2026-12-29T14:24:53+09:00",
           "published_at_verified": true,
           "summary": [
-            "[의학신문·일간보사=이재원 기자] 전이성 췌장암 치료제 라손크(성분명 다락손라십)가 미국과 유럽에서 잇따라 허가됐으나 국내 품목허가 및 건강보험 등재 추진 일정은",
-            "[의학신문·일간보사=이재원 기자] 전이성 췌장암 치료제 라손크(성분명 다락손라십)가 미국과 유럽에서 잇따라 허가됐으나 국내 품목허가 및 건강보험 등재 추진 일정은 여전히 불투명한 가운데, 환자단체가 정부와 국회에 신속한 국내 도입을 촉구했다.",
-            "특히 긴급도입의약품 지정만으로는 환자의 경제적 부담과 안정적인 공급 문제를 해결하기 어려운 만큼, 품목허가·급여 적정성 평가·약가협상 병행과 희귀질환 치료제 신속등재 시범사업의 항암제 확대를 추진해야 한다는 주장이다."
+            "[의학신문·일간보사=이재원 기자] 내년부터 의료기관의 진료량뿐만 아니라 공공정책 목적 달성 정도와 성과에 따라 건강보험 요양급여비용을 차등 지급할 수 있는 제도적",
+            "[의학신문·일간보사=이재원 기자] 내년부터 의료기관의 진료량뿐만 아니라 공공정책 목적 달성 정도와 성과에 따라 건강보험 요양급여비용을 차등 지급할 수 있는 제도적 기반이 마련된다.",
+            "지역·필수·공공의료 제공에 필요한 인력과 시설, 장비 유지 비용과 의료기관 간 진료협력, 환자 지속관리 등에 대해서도 국민건강보험공단과의 별도 계약을 통해 보상하는 공공정책급여가 도입된다."
           ],
           "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
           "source_urls": [
-            "https://www.bosa.co.kr/news/articleView.html?idxno=3019868"
+            "https://www.bosa.co.kr/news/articleView.html?idxno=3019998"
           ],
           "source_links": [
             {
               "publisher": "의학신문",
-              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019868"
+              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019998"
             }
           ],
-          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019868_420669_3752.jpg",
-          "score": 68,
-          "oncology": {
-            "is_oncology": true,
-            "cancer_types": [
-              "췌장암"
-            ],
-            "drug_generic": [],
-            "drug_brand": [],
-            "targets": [],
-            "mechanism": [],
-            "biomarkers": [],
-            "trial_name": null,
-            "phase": "3",
-            "line_of_therapy": null,
-            "endpoints": {
-              "orr": null,
-              "pfs": null,
-              "os": null,
-              "hr": null,
-              "grade3plus_ae": null
-            },
-            "approval_status": "허가 관련",
-            "reimbursement_status": "급여 관련",
-            "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-            "patient_relevance_score": 98,
-            "patient_relevance_labels": [
-              "급여·접근성",
-              "허가",
-              "임상결과",
-              "지원제도"
-            ],
-            "industry_summary": null
-          }
+          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019998_420789_2329.jpeg",
+          "score": 79,
+          "oncology": null
         },
         {
           "rank": 2,
-          "canonical_issue": "혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대 - 메디파나뉴스",
-          "title": "혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대",
+          "canonical_issue": "[정책동향] 필수의료엔 더 주고 과잉진료엔 제동…의료 대전환 - 메디파나뉴스",
+          "title": "[정책동향] 필수의료엔 더 주고 과잉진료엔 제동…의료 대전환",
           "category": [
             "정책",
-            "약가",
+            "급여",
+            "ai",
+            "디지털헬스"
+          ],
+          "publishers": [
+            "메디파나뉴스"
+          ],
+          "published_at": "2026-12-29T11:50:00+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "2027년 보건의료산업의 경영환경에 적잖은 변화가 예고되고 있다. 정부가 필수·중증의료에 대한 건강보험 보상을 확대하는 한편 과도한 의료 이용과 비급여 진료에 대한 관리를 강화하고 있어서다. 여기에 비대면진료가 제도권에 편입되고 인공지능(AI)이 건강보험 심사와 의료행위 평가체계에 영향을 미치면서 의료기",
+            "복사하기 AI 생성 이미지 2027년 보건의료산업의 경영환경에 적잖은 변화가 예고되고 있다.",
+            "정부가 필수·중증의료에 대한 건강보험 보상을 확대하는 한편 과도한 의료 이용과 비급여 진료에 대한 관리를 강화하고 있어서다."
+          ],
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "source_urls": [
+            "https://www.medipana.com/news/articleView.html?idxno=425298"
+          ],
+          "source_links": [
+            {
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=425298"
+            }
+          ],
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425298_334052_1552.jpg",
+          "score": 79,
+          "oncology": null
+        },
+        {
+          "rank": 3,
+          "canonical_issue": "지아이이노베이션, 두드러기 이어 식품 알레르기 공략 - 메디파나뉴스",
+          "title": "지아이이노베이션, 두드러기 이어 식품 알레르기 공략",
+          "category": [
+            "기술수출",
+            "임상 2상",
+            "2상",
             "투자"
           ],
           "publishers": [
             "메디파나뉴스"
           ],
-          "published_at": "2026-12-28T10:50:05+09:00",
+          "published_at": "2026-12-29T11:02:08+09:00",
           "published_at_verified": true,
           "summary": [
-            "혁신형 제약기업 인증제도가 도입 14년 만에 전면 개편된 이후 실시된 첫 신규 심사에서 높은 진입 장벽이 확인되면서 내년 대규모 재인증을 앞둔 제약바이오기업들의 긴장감도 높아지고 있다. 특히 약가제도 개편에 따라 혁신형 제약기업에 대한 정책적 우대가 강화되면서 인증 획득 및 유지 여부가 기업의 수익성과 ",
-            "복사하기 보건복지부 현판과 JW중외제약 연구원 사진을 AI 도움을 받아 합성한 이미지 혁신형 제약기업 인증제도가 도입 14년 만에 전면 개편된 이후 실시된 첫 신규 심사에서 높은 진입 장벽이 확인되면서 내년 대규모 재인증을 앞둔 제약바이오기업들의 긴장감도 높아지고 있다.",
-            "특히 약가제도 개편에 따라 혁신형 제약기업에 대한 정책적 우대가 강화되면서 인증 획득 및 유지 여부가 기업의 수익성과 연구개발 투자 여력을 좌우할 주요 경영 변수로 부상하고 있다."
+            "지아이이노베이션이 유한양행과 손잡고 알레르기 신약 개발 범위를 만성 자발성 두드러기에서 식품 알레르기로 넓힌다. 유한양행은 다국가 임상 2상을 진행 중인 두드러기 신약 후보물질 '레시게르셉트(GI-301)'에 이어 전임상 단계인 후속 물질 3종까지 확보해 이들 4종을 묶어 글로벌 제약사에 기술수출할 수 ",
+            "복사하기 항체와 식품 알러지 연구, 지아이이노베이션 로고.",
+            "사진=AI 생성 이미지 지아이이노베이션이 유한양행과 손잡고 알레르기 신약 개발 범위를 만성 자발성 두드러기에서 식품 알레르기로 넓힌다."
           ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
           "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=425205"
+            "https://www.medipana.com/news/articleView.html?idxno=425341"
           ],
           "source_links": [
             {
               "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=425205"
+              "url": "https://www.medipana.com/news/articleView.html?idxno=425341"
             }
           ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425205_333943_439.jpg",
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425341_334098_2624.png",
           "score": 68,
           "oncology": null
         },
         {
-          "rank": 3,
-          "canonical_issue": "의료 AI 건보 정식등재 ‘내년 1분기’ 윤곽…복지부, 항목·기관 성과보상 ‘투트랙’ - 의학신문",
-          "title": "의료 AI 건보 정식등재 ‘내년 1분기’ 윤곽…복지부, 항목·기관 성과보상 ‘투트랙’",
+          "rank": 4,
+          "canonical_issue": "[초점] 유한·지아이, '졸레어·듀피젠트' 겨냥…알레르기 신약 승부수 - 메디파나뉴스",
+          "title": "[초점] 유한·지아이, '졸레어·듀피젠트' 겨냥…알레르기 신약 승부수",
           "category": [
-            "복지부",
-            "ai"
+            "임상 2상",
+            "2상"
           ],
           "publishers": [
-            "의학신문"
+            "메디파나뉴스"
           ],
-          "published_at": "2026-12-29T05:50:00+09:00",
+          "published_at": "2026-12-29T09:48:46+09:00",
           "published_at_verified": true,
           "summary": [
-            "[의학신문·일간보사=오인규 기자] 연내 발표가 점쳐졌던 의료 인공지능(AI)의 건강보험 정식등재 방안이 내년 1분기 중 구체적인 체계 안으로 도출돼 운영을 시작할",
-            "[의학신문·일간보사=오인규 기자] 연내 발표가 점쳐졌던 의료 인공지능(AI)의 건강보험 정식등재 방안이 내년 1분기 중 구체적인 체계 안으로 도출돼 운영을 시작할 전망이다.",
-            "정부는 기존 행위별 수가 중심의 항목 등재에 AI 기술의 특수성을 반영하는 한편, 의료기관 단위의 임상 성과와 환자 중심 질을 평가해 지원하는 ‘두 축’의 보상 체계를 함께 설계하고 있어 주목된다."
+            "유한양행은 왜 알레르기 치료제 '레시게르셉트(GI-301·YH35324)'의 글로벌 임상 2상이 진행 중인 시점에 후속 신약 후보물질 3종까지 추가로 확보했을까. 유한양행은 지난 28일 공시를 통해 지아이이노베이션의 전임상 단계 알레르기 신약 후보물질 'GI-305', 'GI-307', 'GI-308'에",
+            "복사하기 유한양행과 지아이이노베이션의 차세대 알레르기 치료제 개발 및 글로벌 시장 경쟁을 형상화한 AI 합성 이미지.",
+            "유한양행은 왜 알레르기 치료제 '레시게르셉트(GI-301·YH35324)'의 글로벌 임상 2상이 진행 중인 시점에 후속 신약 후보물질 3종까지 추가로 확보했을까."
           ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "importance": "기사에서 사업개발·투자 변화가 함께 확인돼 기업 포트폴리오와 경쟁구도 영향을 살펴볼 필요가 있습니다.",
           "source_urls": [
-            "https://www.bosa.co.kr/news/articleView.html?idxno=3019909"
+            "https://www.medipana.com/news/articleView.html?idxno=425320"
           ],
           "source_links": [
             {
-              "publisher": "의학신문",
-              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019909"
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=425320"
             }
           ],
-          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019909_420710_2540.jpg",
-          "score": 60,
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425320_334076_4531.jpg",
+          "score": 50,
           "oncology": null
         },
         {
-          "rank": 4,
-          "canonical_issue": "'다잘렉스' 시밀러 한·중 경쟁…셀트리온 임상·헨리우스 판로 확보 - 메디파나뉴스",
-          "title": "'다잘렉스' 시밀러 한·중 경쟁…셀트리온 임상·헨리우스 판로 확보",
-          "category": [
-            "3상",
-            "임상 3상"
-          ],
-          "publishers": [
-            "메디파나뉴스"
-          ],
-          "published_at": "2026-12-29T07:48:58+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "덴마크 젠맙이 원천 개발하고 존슨앤드존슨(J&J)이 상업화한 블록버스터 다발골수종 치료제 '다잘렉스(성분명 다라투무맙)'를 둘러싸고 한·중 바이오기업 간 바이오시밀러 개발 경쟁이 본격화되고 있다. 셀트리온이 피하주사 바이오시밀러의 글로벌 임상 3상을 진행하며 개발에 속도를 내고 있는 가운데 중국 헨리우스",
-            "복사하기 다잘렉스 바이오시밀러 시장을 둘러싼 한국의 셀트리온과 중국 헨리우스의 경쟁 구도를 상징적으로 표현한 AI 합성 이미지 입니다.",
-            "덴마크 젠맙이 원천 개발하고 존슨앤드존슨(J&J)이 상업화한 블록버스터 다발골수종 치료제 '다잘렉스(성분명 다라투무맙)'를 둘러싸고 한·중 바이오기업 간 바이오시밀러 개발 경쟁이 본격화되고 있다."
-          ],
-          "importance": "주요 임상 결과는 향후 허가·가이드라인·표준치료 변화 가능성을 평가하는 근거가 됩니다.",
-          "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=425299"
-          ],
-          "source_links": [
-            {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=425299"
-            }
-          ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425299_334054_4029.jpg",
-          "score": 54,
-          "oncology": {
-            "is_oncology": true,
-            "cancer_types": [
-              "다발골수종",
-              "골수종"
-            ],
-            "drug_generic": [],
-            "drug_brand": [],
-            "targets": [],
-            "mechanism": [],
-            "biomarkers": [],
-            "trial_name": null,
-            "phase": "3",
-            "line_of_therapy": null,
-            "endpoints": {
-              "orr": null,
-              "pfs": null,
-              "os": null,
-              "hr": null,
-              "grade3plus_ae": null
-            },
-            "approval_status": "허가 관련",
-            "reimbursement_status": null,
-            "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
-            "patient_relevance_score": 70,
-            "patient_relevance_labels": [
-              "허가",
-              "안전성",
-              "임상결과"
-            ],
-            "industry_summary": null
-          }
-        },
-        {
           "rank": 5,
-          "canonical_issue": "[결산] 의약품 허가 건수 9%↑…전문약 중심 증가 뚜렷 - 메디파나뉴스",
-          "title": "[결산] 의약품 허가 건수 9%↑…전문약 중심 증가 뚜렷",
+          "canonical_issue": "오페브·오크레부스 급여 확대…새해 치료 선택지 넓어진다 - 메디파나뉴스",
+          "title": "오페브·오크레부스 급여 확대…새해 치료 선택지 넓어진다",
           "category": [
-            "수가",
-            "허가"
+            "급여",
+            "복지부"
           ],
           "publishers": [
             "메디파나뉴스"
           ],
-          "published_at": "2026-12-29T06:04:00+09:00",
+          "published_at": "2026-12-29T18:18:30+09:00",
           "published_at_verified": true,
           "summary": [
-            "올해 식품의약품안전처의 의약품 허가 건수가 전년 동기 대비 9% 늘었다. 일반의약품 허가는 9개 줄었으나 전문의약품 허가가 123개 늘면서 전체 증가세를 이끌었다. 국내 제약업체 가운데 종근당이 2년 연속 의약품 허가 건수 1위에 올랐고 마더스제약이 뒤를 이었다. 성분별로는 위산분비억제제 '보노프라잔'과",
-            "사진=AI 생성 이미지 올해 식품의약품안전처의 의약품 허가 건수가 전년 동기 대비 9% 늘었다.",
-            "일반의약품 허가는 9개 줄었으나 전문의약품 허가가 123개 늘면서 전체 증가세를 이끌었다."
+            "새해부터 특발성 폐섬유증과 다발성 경화증 등 치료 대안이 제한적이었던 환자들의 의약품 접근성이 한층 개선된다. 새로운 치료제의 건강보험 급여 진입과 함께 기존 의약품의 급여 적용 범위도 확대되면서 희귀·난치성 질환을 비롯한 주요 질환 치료제 시장의 경쟁구도에도 변화가 예상된다. 보건복지부는 29일 '요양",
+            "복사하기 새해 건강보험 급여기준이 확대되는 오페브와 오크레부스.",
+            "AI 합성 이미지로, 포장 세부 표기는 원본과 일부 차이가 있을 수 있음."
           ],
           "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
           "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=425296"
+            "https://www.medipana.com/news/articleView.html?idxno=425394"
           ],
           "source_links": [
             {
               "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=425296"
+              "url": "https://www.medipana.com/news/articleView.html?idxno=425394"
             }
           ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425296_334050_1953.png",
-          "score": 54,
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425394_334178_1137.jpg",
+          "score": 48,
           "oncology": null
         }
       ],
       "trends": [
-        {
-          "title": "정책·급여",
-          "count": 4,
-          "change": "4건의 주요 이슈에서 반복적으로 확인",
-          "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
-          "examples": [
-            "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구",
-            "혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대"
-          ]
-        },
-        {
-          "title": "신약·임상",
-          "count": 4,
-          "change": "4건의 주요 이슈에서 반복적으로 확인",
-          "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
-          "examples": [
-            "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구",
-            "의료 AI 건보 정식등재 ‘내년 1분기’ 윤곽…복지부, 항목·기관 성과보상 ‘투트랙’"
-          ]
-        },
         {
           "title": "디지털헬스",
           "count": 4,
           "change": "4건의 주요 이슈에서 반복적으로 확인",
           "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
           "examples": [
-            "혁신형 제약 '좁은 문'…내년 35곳 재인증 시험대",
-            "의료 AI 건보 정식등재 ‘내년 1분기’ 윤곽…복지부, 항목·기관 성과보상 ‘투트랙’"
+            "[정책동향] 필수의료엔 더 주고 과잉진료엔 제동…의료 대전환",
+            "지아이이노베이션, 두드러기 이어 식품 알레르기 공략"
           ]
         },
         {
-          "title": "항암·정밀의료",
+          "title": "정책·급여",
+          "count": 3,
+          "change": "3건의 주요 이슈에서 반복적으로 확인",
+          "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+          "examples": [
+            "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도",
+            "[정책동향] 필수의료엔 더 주고 과잉진료엔 제동…의료 대전환"
+          ]
+        },
+        {
+          "title": "신약·임상",
           "count": 2,
           "change": "2건의 주요 이슈에서 반복적으로 확인",
-          "implication": "바이오마커·기전 중심 정밀의료 경쟁이 치료전략을 세분화하는 흐름",
+          "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
           "examples": [
-            "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구",
-            "'다잘렉스' 시밀러 한·중 경쟁…셀트리온 임상·헨리우스 판로 확보"
+            "지아이이노베이션, 두드러기 이어 식품 알레르기 공략",
+            "[초점] 유한·지아이, '졸레어·듀피젠트' 겨냥…알레르기 신약 승부수"
+          ]
+        },
+        {
+          "title": "의료현장",
+          "count": 1,
+          "change": "1건의 주요 이슈에서 반복적으로 확인",
+          "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+          "examples": [
+            "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도"
           ]
         }
       ]
@@ -278,6 +219,41 @@
       "label": "최근 7일",
       "description": "최근 7일 핵심 이슈",
       "items": [
+        {
+          "rank": 1,
+          "canonical_issue": "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도 - 의학신문",
+          "title": "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도",
+          "category": [
+            "정책",
+            "급여",
+            "수가"
+          ],
+          "publishers": [
+            "의학신문"
+          ],
+          "published_at": "2026-12-29T14:24:53+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "[의학신문·일간보사=이재원 기자] 내년부터 의료기관의 진료량뿐만 아니라 공공정책 목적 달성 정도와 성과에 따라 건강보험 요양급여비용을 차등 지급할 수 있는 제도적",
+            "[의학신문·일간보사=이재원 기자] 내년부터 의료기관의 진료량뿐만 아니라 공공정책 목적 달성 정도와 성과에 따라 건강보험 요양급여비용을 차등 지급할 수 있는 제도적 기반이 마련된다.",
+            "지역·필수·공공의료 제공에 필요한 인력과 시설, 장비 유지 비용과 의료기관 간 진료협력, 환자 지속관리 등에 대해서도 국민건강보험공단과의 별도 계약을 통해 보상하는 공공정책급여가 도입된다."
+          ],
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "source_urls": [
+            "https://www.bosa.co.kr/news/articleView.html?idxno=3019998"
+          ],
+          "source_links": [
+            {
+              "publisher": "의학신문",
+              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019998"
+            }
+          ],
+          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019998_420789_2329.jpeg",
+          "score": 79,
+          "oncology": null,
+          "report_date": "2026-12-30",
+          "period_rank": 1
+        },
         {
           "rank": 1,
           "canonical_issue": "[초점] 中, 신약 허가 전 보험등재 신청…한국에 던진 화두 - 메디파나뉴스",
@@ -311,7 +287,7 @@
           "score": 81,
           "oncology": null,
           "report_date": "2026-12-28",
-          "period_rank": 1
+          "period_rank": 2
         },
         {
           "rank": 1,
@@ -346,7 +322,43 @@
           "score": 80,
           "oncology": null,
           "report_date": "2026-12-25",
-          "period_rank": 2
+          "period_rank": 3
+        },
+        {
+          "rank": 2,
+          "canonical_issue": "[정책동향] 필수의료엔 더 주고 과잉진료엔 제동…의료 대전환 - 메디파나뉴스",
+          "title": "[정책동향] 필수의료엔 더 주고 과잉진료엔 제동…의료 대전환",
+          "category": [
+            "정책",
+            "급여",
+            "ai",
+            "디지털헬스"
+          ],
+          "publishers": [
+            "메디파나뉴스"
+          ],
+          "published_at": "2026-12-29T11:50:00+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "2027년 보건의료산업의 경영환경에 적잖은 변화가 예고되고 있다. 정부가 필수·중증의료에 대한 건강보험 보상을 확대하는 한편 과도한 의료 이용과 비급여 진료에 대한 관리를 강화하고 있어서다. 여기에 비대면진료가 제도권에 편입되고 인공지능(AI)이 건강보험 심사와 의료행위 평가체계에 영향을 미치면서 의료기",
+            "복사하기 AI 생성 이미지 2027년 보건의료산업의 경영환경에 적잖은 변화가 예고되고 있다.",
+            "정부가 필수·중증의료에 대한 건강보험 보상을 확대하는 한편 과도한 의료 이용과 비급여 진료에 대한 관리를 강화하고 있어서다."
+          ],
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "source_urls": [
+            "https://www.medipana.com/news/articleView.html?idxno=425298"
+          ],
+          "source_links": [
+            {
+              "publisher": "메디파나뉴스",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=425298"
+            }
+          ],
+          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425298_334052_1552.jpg",
+          "score": 79,
+          "oncology": null,
+          "report_date": "2026-12-30",
+          "period_rank": 4
         },
         {
           "rank": 1,
@@ -411,75 +423,6 @@
             "industry_summary": null
           },
           "report_date": "2026-12-29",
-          "period_rank": 3
-        },
-        {
-          "rank": 1,
-          "canonical_issue": "[결산] 약가유연계약, 반년 만에 66개 적용…이면엔 과제 남아 - 메디파나뉴스",
-          "title": "[결산] 약가유연계약, 반년 만에 66개 적용…이면엔 과제 남아",
-          "category": [
-            "급여",
-            "약가",
-            "복지부"
-          ],
-          "publishers": [
-            "메디파나뉴스"
-          ],
-          "published_at": "2026-12-26T06:00:00+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "낮은 국내 약값에 해외 약가 협상을 고심하던 제약사들이 올해 도입된 약가유연계약제를 잇따라 활용하고 있다. 시행 반년 만에 적용 품목이 66개로 늘어난 가운데, 표시가를 높여 해외 시장을 공략하는 움직임은 더 확산될 전망이다. 25일 메디파나뉴스가 보건복지부 '약제 급여 목록 및 급여 상한금액표' 개정 ",
-            "사진=이정수 기자 낮은 국내 약값에 해외 약가 협상을 고심하던 제약사들이 올해 도입된 약가유연계약제를 잇따라 활용하고 있다.",
-            "시행 반년 만에 적용 품목이 66개로 늘어난 가운데, 표시가를 높여 해외 시장을 공략하는 움직임은 더 확산될 전망이다."
-          ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
-          "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=425104"
-          ],
-          "source_links": [
-            {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=425104"
-            }
-          ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425104_333806_913.jpg",
-          "score": 66,
-          "oncology": null,
-          "report_date": "2026-12-26",
-          "period_rank": 4
-        },
-        {
-          "rank": 1,
-          "canonical_issue": "급여 넘어 비급여까지…의약품 가격규제 확대되나 - 메디파나뉴스",
-          "title": "급여 넘어 비급여까지…의약품 가격규제 확대되나",
-          "category": [
-            "급여",
-            "약가"
-          ],
-          "publishers": [
-            "메디파나뉴스"
-          ],
-          "published_at": "2026-12-23T16:10:12+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "정부의 약가제도 개편으로 국내 제약산업의 경영환경 변화가 예고된 가운데, 상대적으로 시장 자율에 맡겨져 왔던 비급여 의약품까지 정부의 가격관리 영역에 포함하는 입법이 추진돼 주목된다. 건강보험 적용 여부와 관계없이 의약품에 대한 가격관리 체계가 확대될 수 있다는 점에서 의료계의 비급여 진료 문제를 넘어 ",
-            "복사하기 비급여 의약품 가격 상한금액 설정을 추진하는 소병훈 더불어민주당 의원.",
-            "정부의 약가제도 개편으로 국내 제약산업의 경영환경 변화가 예고된 가운데, 상대적으로 시장 자율에 맡겨져 왔던 비급여 의약품까지 정부의 가격관리 영역에 포함하는 입법이 추진돼 주목된다."
-          ],
-          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
-          "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=424958"
-          ],
-          "source_links": [
-            {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=424958"
-            }
-          ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424958_333616_70.jpg",
-          "score": 64,
-          "oncology": null,
-          "report_date": "2026-12-24",
           "period_rank": 5
         }
       ],
@@ -490,8 +433,8 @@
           "change": "4건의 주요 이슈에서 반복적으로 확인",
           "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
           "examples": [
-            "[초점] 中, 신약 허가 전 보험등재 신청…한국에 던진 화두",
-            "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구"
+            "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도",
+            "[초점] 中, 신약 허가 전 보험등재 신청…한국에 던진 화두"
           ]
         },
         {
@@ -506,20 +449,21 @@
         },
         {
           "title": "디지털헬스",
-          "count": 1,
-          "change": "1건의 주요 이슈에서 반복적으로 확인",
+          "count": 2,
+          "change": "2건의 주요 이슈에서 반복적으로 확인",
           "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
           "examples": [
-            "[초점] 中, 신약 허가 전 보험등재 신청…한국에 던진 화두"
+            "[초점] 中, 신약 허가 전 보험등재 신청…한국에 던진 화두",
+            "[정책동향] 필수의료엔 더 주고 과잉진료엔 제동…의료 대전환"
           ]
         },
         {
-          "title": "공급·유통",
+          "title": "의료현장",
           "count": 1,
           "change": "1건의 주요 이슈에서 반복적으로 확인",
-          "implication": "의약품 공급 안정성과 유통 대응이 현장 리스크로 부각되는 흐름",
+          "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
           "examples": [
-            "월 5500만원 췌장암 신약 ‘라손크’, 허가·급여 병행 촉구"
+            "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도"
           ]
         }
       ]
@@ -605,6 +549,41 @@
         },
         {
           "rank": 1,
+          "canonical_issue": "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도 - 의학신문",
+          "title": "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도",
+          "category": [
+            "정책",
+            "급여",
+            "수가"
+          ],
+          "publishers": [
+            "의학신문"
+          ],
+          "published_at": "2026-12-29T14:24:53+09:00",
+          "published_at_verified": true,
+          "summary": [
+            "[의학신문·일간보사=이재원 기자] 내년부터 의료기관의 진료량뿐만 아니라 공공정책 목적 달성 정도와 성과에 따라 건강보험 요양급여비용을 차등 지급할 수 있는 제도적",
+            "[의학신문·일간보사=이재원 기자] 내년부터 의료기관의 진료량뿐만 아니라 공공정책 목적 달성 정도와 성과에 따라 건강보험 요양급여비용을 차등 지급할 수 있는 제도적 기반이 마련된다.",
+            "지역·필수·공공의료 제공에 필요한 인력과 시설, 장비 유지 비용과 의료기관 간 진료협력, 환자 지속관리 등에 대해서도 국민건강보험공단과의 별도 계약을 통해 보상하는 공공정책급여가 도입된다."
+          ],
+          "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+          "source_urls": [
+            "https://www.bosa.co.kr/news/articleView.html?idxno=3019998"
+          ],
+          "source_links": [
+            {
+              "publisher": "의학신문",
+              "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019998"
+            }
+          ],
+          "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019998_420789_2329.jpeg",
+          "score": 79,
+          "oncology": null,
+          "report_date": "2026-12-30",
+          "period_rank": 3
+        },
+        {
+          "rank": 1,
           "canonical_issue": "[초점] 中, 신약 허가 전 보험등재 신청…한국에 던진 화두 - 메디파나뉴스",
           "title": "[초점] 中, 신약 허가 전 보험등재 신청…한국에 던진 화두",
           "category": [
@@ -636,7 +615,7 @@
           "score": 81,
           "oncology": null,
           "report_date": "2026-12-28",
-          "period_rank": 3
+          "period_rank": 4
         },
         {
           "rank": 2,
@@ -672,7 +651,7 @@
           "score": 101,
           "oncology": null,
           "report_date": "2026-12-17",
-          "period_rank": 4
+          "period_rank": 5
         },
         {
           "rank": 1,
@@ -707,80 +686,24 @@
           "score": 80,
           "oncology": null,
           "report_date": "2026-12-25",
-          "period_rank": 5
-        },
-        {
-          "rank": 1,
-          "canonical_issue": "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행 - 메디파나뉴스",
-          "title": "한미 '오락솔' 개발 시계 다시 움직인다…내년 글로벌 3상 진행",
-          "category": [
-            "허가",
-            "3상",
-            "임상 3상",
-            "기술수출"
-          ],
-          "publishers": [
-            "메디파나뉴스"
-          ],
-          "published_at": "2026-12-21T08:14:10+09:00",
-          "published_at_verified": true,
-          "summary": [
-            "한미약품이 15년 전 기술수출한 경구용 항암신약 '오락솔(Oraxol)'이 글로벌 상용화를 향한 새로운 도전에 나선다. 미국과 영국에서 잇따라 허가 장벽에 부딪힌 데다 기존 해외 파트너의 파산이라는 악재까지 겪었던 오락솔이 새로운 개발 주체를 만나 글로벌 임상 3상을 다시 추진하면서 기술수출 성과를 실현",
-            "복사하기 사진 속 캡슐은 실제 오락솔 제품이 아닌 기사 이해를 돕기 위한 연출 이미지입니다.",
-            "한미약품이 15년 전 기술수출한 경구용 항암신약 '오락솔(Oraxol)'이 글로벌 상용화를 향한 새로운 도전에 나선다."
-          ],
-          "importance": "사업개발·구조개편은 파이프라인 가치와 자본 배분, 기업 경쟁구도에 직접 영향을 주는 변화입니다.",
-          "source_urls": [
-            "https://www.medipana.com/news/articleView.html?idxno=424650"
-          ],
-          "source_links": [
-            {
-              "publisher": "메디파나뉴스",
-              "url": "https://www.medipana.com/news/articleView.html?idxno=424650"
-            }
-          ],
-          "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424650_333240_1137.jpg",
-          "score": 82,
-          "oncology": {
-            "is_oncology": true,
-            "cancer_types": [
-              "유방암"
-            ],
-            "drug_generic": [],
-            "drug_brand": [],
-            "targets": [],
-            "mechanism": [],
-            "biomarkers": [],
-            "trial_name": null,
-            "phase": "3",
-            "line_of_therapy": null,
-            "endpoints": {
-              "orr": null,
-              "pfs": null,
-              "os": null,
-              "hr": null,
-              "grade3plus_ae": null
-            },
-            "approval_status": "허가 관련",
-            "reimbursement_status": null,
-            "patient_summary": "치료제의 허가 범위나 사용 가능성과 관련된 소식입니다. 국내 실제 사용은 식약처 허가사항을 확인해야 합니다.",
-            "patient_relevance_score": 78,
-            "patient_relevance_labels": [
-              "허가",
-              "안전성",
-              "임상결과"
-            ],
-            "industry_summary": null
-          },
-          "report_date": "2026-12-21",
           "period_rank": 6
         }
       ],
       "trends": [
         {
-          "title": "신약·임상",
+          "title": "정책·급여",
           "count": 5,
           "change": "5건의 주요 이슈에서 반복적으로 확인",
+          "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+          "examples": [
+            "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
+            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡"
+          ]
+        },
+        {
+          "title": "신약·임상",
+          "count": 4,
+          "change": "4건의 주요 이슈에서 반복적으로 확인",
           "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
           "examples": [
             "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
@@ -789,8 +712,8 @@
         },
         {
           "title": "투자·사업개발",
-          "count": 4,
-          "change": "4건의 주요 이슈에서 반복적으로 확인",
+          "count": 3,
+          "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "자본과 파이프라인 확보 경쟁이 사업전략의 핵심이 되는 흐름",
           "examples": [
             "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
@@ -798,23 +721,13 @@
           ]
         },
         {
-          "title": "정책·급여",
-          "count": 4,
-          "change": "4건의 주요 이슈에서 반복적으로 확인",
-          "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
-          "examples": [
-            "대원제약, P-CAB 신약 허가 앞두고 R&D 조직 개편",
-            "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡"
-          ]
-        },
-        {
           "title": "의료현장",
-          "count": 2,
-          "change": "2건의 주요 이슈에서 반복적으로 확인",
+          "count": 3,
+          "change": "3건의 주요 이슈에서 반복적으로 확인",
           "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
           "examples": [
             "임상시험 강국의 딜레마…연구 주도권·신약 접근성은 미흡",
-            "검사 수가·약가 인하에 고혈압학회 우려...“합병증 관리 위축 가능성”"
+            "행위별 수가제 한계 보완...건보 대안적 지불제도 제도화 속도"
           ]
         },
         {
