@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T04:35:34+00:00",
+  "checked_at": "2026-12-30T03:18:36+00:00",
   "registered_hospitals": 30,
   "hospitals_with_matched_doctors": 8,
   "matched_doctors": 489,
@@ -288,9 +288,9 @@
       "official_url": "https://www.pnuyh.or.kr",
       "official_staff_url": null,
       "matched_doctors": 0,
-      "source_status": "ROBOTS_RESTRICTED",
+      "source_status": "REVIEW_REQUIRED",
       "directory_http": null,
-      "diagnostic": "robots-disallows-directory-url",
+      "diagnostic": "ConnectionError",
       "candidate_links": []
     },
     {
