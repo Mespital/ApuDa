@@ -221,7 +221,7 @@ ${pageStyle}</head><body>
 </div>${referenceBox(record)}${topicNav}<nav class="nav" aria-label="다른 암종 FAQ">${nav}</nav>
 <h2>질문과 답변</h2><ol>${questions}</ol>
 <footer>마지막 자료 업데이트: ${escapeHtml(record.updated ?? '미확인')} · <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a><p>© ApuDa · 이 정보는 의료진의 진단·처방을 대신하지 않습니다.</p><p>운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p></footer>
-</main></body></html>`;
+</main><script defer src="/assets/apuda-autotranslate.js?v=20261230"></script></body></html>`;
 }
 
 // Topic-page-only navigation: the next topic in this cancer and the same topic
@@ -291,7 +291,7 @@ ${pageStyle}</head><body>
 <h2>질문과 답변</h2><ol>${renderQuestions(items, record)}</ol>
 ${topicRelated(record, topic, topics)}
 <footer>마지막 자료 업데이트: ${escapeHtml(record.updated ?? '미확인')} · <a href="/library/review/?cancer=${encodeURIComponent(record.slug)}">자료 출처·검토 범위</a><p>© ApuDa · 이 정보는 의료진의 진단·처방을 대신하지 않습니다.</p><p>운영 ApuDa(아프다) · 대표 심헌 · <a href="mailto:apuda.co.kr@gmail.com">문의</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/terms/">이용약관</a></p></footer>
-</main></body></html>`;
+</main><script defer src="/assets/apuda-autotranslate.js?v=20261230"></script></body></html>`;
 }
 
 // Generate a self-contained static HTML version of each interactive FAQ.
