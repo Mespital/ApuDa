@@ -7,3 +7,5 @@
 .apuda-global-home-menu a[aria-current]{background:#eaf3ff;font-weight:800}
 .apuda-global-home-menu small{display:block;margin-top:6px;font-size:12px}
 .apuda-global-home-language :focus-visible{outline:3px solid #0b5fa5;outline-offset:2px}
+.apuda-global-home-langs{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}
+.apuda-global-home-langs a{overflow-wrap:anywhere}
