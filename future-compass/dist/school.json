@@ -7,7 +7,7 @@
     "code": "7010087",
     "homepage": "https://seocho.sen.hs.kr/"
   },
-  "checked_at": "2026-12-31T12:00:07.711128+00:00",
+  "checked_at": "2026-12-31T19:46:05.485472+00:00",
   "keyed": true,
   "school_year": 2026,
   "grade": 1,
@@ -1160,12 +1160,12 @@
     }
   ],
   "status": {
-    "schedule": "ok",
-    "closures": "ok",
-    "term_boundaries": "ok",
-    "meals": "ok",
-    "timetable": "ok",
-    "next_school_year": "not_published"
+    "schedule": "error: URLError",
+    "closures": "error: URLError",
+    "term_boundaries": "error: URLError",
+    "meals": "error: URLError",
+    "timetable": "error: URLError",
+    "next_school_year": "error: URLError"
   },
   "secrets_seen": {
     "NEIS": "true",
