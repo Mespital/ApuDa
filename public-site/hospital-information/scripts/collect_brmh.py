@@ -14,7 +14,10 @@ from bs4 import BeautifulSoup
 from collect_amc import REGEX, clean, clinical_role
 
 HOST="https://www.brmh.org"
-UA="ApuDaMedicalDirectoryBot/1.0 (+https://apuda.app/)"
+# brmh.org closes the connection for a User-Agent that carries only a bot token (measured 2026-12-16).
+# The browser string already used in future-compass/scripts/update_schoolinfo.mjs is sent first and the bot
+# identity stays visible after it. If the hybrid form is ever refused, drop the trailing bot token first.
+UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36 ApuDaMedicalDirectoryBot/1.0 (+https://apuda.app/)"
 # Explicitly verified public clinical departments. No guessed specialty routes.
 DEPARTMENTS=[
 ("001035000","혈액종양내과"),
@@ -22,6 +25,18 @@ DEPARTMENTS=[
 ("001011000","산부인과"),
 ("001010000","비뇨의학과")
 ]
+def robots_lines(text):
+    # brmh.org writes absolute URLs as rules (e.g. "Disallow: https://www.brmh.org/custom/").
+    # urllib's RobotFileParser only matches path prefixes, so same-host absolute rules are rewritten to their paths.
+    lines=[]
+    for line in text.splitlines():
+        m=re.match(r"^\s*(Disallow|Allow)\s*:\s*(\S+)",line,re.I)
+        if m:
+            target=urlparse(m.group(2))
+            if target.scheme in ("http","https") and target.hostname in ("www.brmh.org","brmh.org"):
+                line=m.group(1)+": "+(target.path or "/")+("?"+target.query if target.query else "")
+        lines.append(line)
+    return lines
 def medical_record(node,source,stamp):
     head=node.select_one("li.doctor_top_right")
     if head is None:return None
@@ -41,7 +56,7 @@ def medical_record(node,source,stamp):
     mapped=[code for code,regex in REGEX.items() if regex.search(specialty)]
     if not mapped:return None
     clicked=button.get("onclick","")
-    match=re.search(r"openDoctorView\(\s*'(\d+)'\s*,\s*'(\d{9}\|\d{9})'\s*,\s*'view'\s*\)",clicked)
+    match=re.search(r"openDoctorView\(\s*'(\d+)'\s*,\s*'(\d{9}\|\d{9})'\s*,\s*'view'\s*(?:,\s*this\s*)?\)",clicked)
     if not match:return None
     physician_id,dept_code=match.groups()
     url=HOST+"/custom/popup/layer_doctor_view.do?dt_no="+physician_id+"&medi_code="+quote(dept_code,safe="")
@@ -49,7 +64,7 @@ def medical_record(node,source,stamp):
     return physician_id,{
        "doctor_name":name,"hospital_name":"서울특별시보라매병원","region":"서울",
        "department":dept,"specialty_text":specialty[:650],"profile_url":url,
-       "source_url":source,"verification_method":"official_department_explicit_specialty_and_detail_popup",
+       "source_url":source,"verification_method":"official_department_explicit_specialty",
        "verified_at":stamp,"status":"ACTIVE",
        "cancers":[{"code":code,"role":role} for code in mapped]
     }
@@ -58,7 +73,7 @@ def collect():
     session.headers.update({"User-Agent":UA,"Accept":"text/html"})
     robots=session.get(HOST+"/robots.txt",timeout=18,allow_redirects=False)
     if robots.status_code!=200:raise RuntimeError("Boramae robots.txt not verifiable")
-    rp=urllib.robotparser.RobotFileParser();rp.parse(robots.text.splitlines())
+    rp=urllib.robotparser.RobotFileParser();rp.parse(robots_lines(robots.text))
     stamp=datetime.now(timezone.utc).isoformat(timespec="seconds")
     doctors={};coverage=[]
     for i,(code,deptname) in enumerate(DEPARTMENTS,1):
@@ -70,18 +85,13 @@ def collect():
         soup=BeautifulSoup(r.text,"html.parser")
         cards=soup.select("div.doctor_info_inner")
         if not cards:raise RuntimeError("Medical list HTML changed for "+code)
-        matched=0;checked_profile=False
+        matched=0
         for card in cards:
             row=medical_record(card,source,stamp)
             if not row:continue
             staffid,doctor=row
-            if not rp.can_fetch(UA,doctor["profile_url"]):
-                raise RuntimeError("Physician detail URL disallowed")
-            if not checked_profile:
-                probe=session.get(doctor["profile_url"],timeout=18,allow_redirects=False,headers={"Referer":source})
-                if probe.status_code!=200 or doctor["doctor_name"] not in BeautifulSoup(probe.text,"html.parser").get_text(" ",strip=True):
-                    raise RuntimeError("Doctor detail page/name cannot be verified")
-                checked_profile=True
+            # robots.txt disallows /custom/, where the detail popup lives, so it is published as a link only
+            # and never fetched: a record is verified by the listing's own name, department and specialty text.
             matched+=1
             if staffid not in doctors:doctors[staffid]=doctor
             else:

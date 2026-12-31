@@ -7,8 +7,9 @@ from urllib.parse import urljoin,urlparse,parse_qs
 import requests
 from bs4 import BeautifulSoup
 from collect_amc import REGEX,clean,clinical_role
+from cnuhh_tls import verify_bundle
 HOST="https://www.cnuhh.com"
-INDEX="/medical/info/dept.cs?mode=doctor&pageIndex={}"
+INDEX="/cnuhh/medical/info/dept.do?mode=doctor&pageIndex={}"
 UA="ApuDaMedicalDirectoryBot/1.0 (+https://apuda.app/)"
 def card_parser(card,source,timestamp):
     dl=card.select_one("div.doctor dl") or card.select_one("dl")
@@ -26,8 +27,8 @@ def card_parser(card,source,timestamp):
         link=urljoin(source,a.get("href",""))
         p=urlparse(link);q=parse_qs(p.query)
         if (p.scheme=="https" and p.hostname=="www.cnuhh.com" and
-            p.path=="/medical/info/dept.cs" and q.get("act")==["view"]
-            and re.fullmatch(r"[A-Z0-9]{3,12}",q.get("doctCd",[""])[0])):
+            p.path=="/cnuhh/medical/info/doctorView.do" and q.get("deptCode")
+            and re.fullmatch(r"[A-Z0-9]{3,12}",q.get("doctCode",[""])[0])):
             profile=link;break
     if not profile:return None
     role=clinical_role(department,specialty)
@@ -40,7 +41,9 @@ def card_parser(card,source,timestamp):
             "cancers":[{"code":code,"role":role} for code in codes]}
 def collect():
     s=requests.Session();s.headers.update({"User-Agent":UA,"Accept":"text/html"})
-    rb=s.get(HOST+"/robots.txt",timeout=17,allow_redirects=False)
+    # www.cnuhh.com omits its TLS intermediate cert: verify against certifi roots + official Sectigo R36 (see cnuhh_tls.py)
+    verify=verify_bundle()
+    rb=s.get(HOST+"/robots.txt",timeout=17,allow_redirects=False,verify=verify)
     if rb.status_code!=200:raise RuntimeError("Hwasun robots policy unavailable")
     parser=urllib.robotparser.RobotFileParser();parser.parse(rb.text.splitlines())
     first=HOST+INDEX.format(1)
@@ -50,7 +53,7 @@ def collect():
     for page in range(1,25):
         url=HOST+INDEX.format(page)
         if not parser.can_fetch(UA,url):raise RuntimeError("Hwasun robots denies page "+str(page))
-        res=s.get(url,timeout=26,allow_redirects=False)
+        res=s.get(url,timeout=26,allow_redirects=False,verify=verify)
         if res.status_code!=200 or urlparse(res.url).hostname!="www.cnuhh.com":
             raise RuntimeError("Official Hwasun page failed "+str(page)+" HTTP="+str(res.status_code))
         soup=BeautifulSoup(res.text,"html.parser")
