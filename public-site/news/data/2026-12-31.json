@@ -1,0 +1,407 @@
+{
+  "version": "1.2",
+  "report_date": "2026-12-31",
+  "collection_window": {
+    "start": "2026-12-30T09:00:00+09:00",
+    "end": "2026-12-31T09:00:00+09:00",
+    "timezone": "Asia/Seoul"
+  },
+  "sources": [
+    "데일리팜",
+    "의학신문",
+    "메디파나뉴스",
+    "약사공론"
+  ],
+  "briefing": "2027년 약업계 '약가 인하부터 AI 심사까지' 생존전략 다시 짠다가 오늘 가장 중요한 이슈로 부각됐습니다. 이어 복지부, 올해 마지막 건정심 개최…의료질평가 제도 개선 등도 주요 변화로 확인됐습니다. 전체적으로는 정책·급여 · 디지털헬스 흐름이 두드러집니다.",
+  "top_news": [
+    {
+      "rank": 1,
+      "canonical_issue": "2027년 약업계 '약가 인하부터 AI 심사까지' 생존전략 다시 짠다 - 의학신문",
+      "title": "2027년 약업계 '약가 인하부터 AI 심사까지' 생존전략 다시 짠다",
+      "category": [
+        "정책",
+        "약가",
+        "허가",
+        "ai"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-31T06:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=김상일 기자]2027년 약업계가 약가제도 개편과 신약 접근성 확대, 인공지능(AI)을 활용한 허가·심사체계 전환 등 굵직한 정책 변화와 마주한",
+        "[의학신문·일간보사=김상일 기자]2027년 약업계가 약가제도 개편과 신약 접근성 확대, 인공지능(AI)을 활용한 허가·심사체계 전환 등 굵직한 정책 변화와 마주한다.",
+        "제약산업의 수익구조를 좌우할 약가 인하가 본격화하는 동시에 희귀·중증질환 치료제의 급여 진입 문턱을 낮추고 의약품 심사와 공급체계를 개선하려는 정책도 추진되면서 업계의 대응 전략이 시험대에 오를 전망이다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3019918"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019918"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3019918_420716_5219.png",
+      "score": 86,
+      "oncology": null
+    },
+    {
+      "rank": 2,
+      "canonical_issue": "복지부, 올해 마지막 건정심 개최…의료질평가 제도 개선 등 - 메디파나뉴스",
+      "title": "복지부, 올해 마지막 건정심 개최…의료질평가 제도 개선 등",
+      "category": [
+        "정책",
+        "수가",
+        "복지부"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-30T18:13:02+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "보건복지부는 30일 오전 10시 '2026년 제23차 건강보험정책심의위원회'를 열고 ▲의료질평가지원금 개편 방안 ▲전달체계 시범사업 성과지원 방안 ▲신포괄지불제도 시범사업 개선방안 ▲간호·간병통합서비스 수가 인상(안) ▲심층진료 시범사업 추진계획 ▲중환자실 재활치료 시범사업(안) ▲재활의료기관 4단계 수",
+        "복사하기 보건복지부 이형훈 제2차관이 ' 제20차 건강보험정책심의위원회'를 주재하고 있다.",
+        "제공=보건복지부 보건복지부는 30일 오전 10시 '2026년 제23차 건강보험정책심의위원회'를 열고 ▲의료질평가지원금 개편 방안 ▲전달체계 시범사업 성과지원 방안 ▲신포괄지불제도 시범사업 개선방안 ▲간호·간병통합서비스 수가 인상(안) ▲심층진료 시범사업 추진계획 ▲중환자실 재활치료 시범사업(안) ▲재활의료기관 4단계 수가"
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425497"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425497"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425497_334307_123.jpg",
+      "score": 79,
+      "oncology": null
+    },
+    {
+      "rank": 3,
+      "canonical_issue": "비수도권에 건보공단 직영병원 추진…400병상 규모 유치전 예고 - 메디파나뉴스",
+      "title": "비수도권에 건보공단 직영병원 추진…400병상 규모 유치전 예고",
+      "category": [
+        "정책",
+        "복지부",
+        "병원"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-30T19:42:03+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "국민건강보험공단이 비수도권에 400병상 내외 규모의 직영병원 설립을 추진한다. 현재 유일한 보험자병원인 일산병원에 이어 두 번째로, 지역 필수의료 확충과 건강보험 보상체계 개선을 위한 거점으로 활용될 전망이다. 보건복지부는 30일 제23차 건강보험정책심의위원회(건정심)를 개최하고 이 같은 내용을 담은 보",
+        "복사하기 보건복지부 이형훈 제2차관(우측에서 3번째)이 ' 제20차 건강보험정책심의위원회'를 주재하고 있는 모습과 건보공단 일산병원 전경 사진을 AI도움으로 합성한 이미지.",
+        "국민건강보험공단이 비수도권에 400병상 내외 규모의 직영병원 설립을 추진한다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425517"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425517"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425517_334324_3746.jpg",
+      "score": 70,
+      "oncology": null
+    },
+    {
+      "rank": 4,
+      "canonical_issue": "[초점] 佛, 국산 원료 구매에도 약가우대…한국에 던진 화두 - 메디파나뉴스",
+      "title": "[초점] 佛, 국산 원료 구매에도 약가우대…한국에 던진 화두",
+      "category": [
+        "약가",
+        "허가",
+        "투자"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-30T09:15:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "프랑스가 의약품 원료의 자국 생산기반을 확보하기 위해 국산 원료를 구매하는 제약기업에 약가를 더 보상하기로 했다. 생산시설에 대한 투자 지원을 넘어 안정적인 수요까지 확보해 원료의약품 산업의 지속가능성을 높이겠다는 전략이다. 완제의약품 품목허가권자가 원료를 직접 생산해야 원료직접생산 약가 가산을 인정하고",
+        "복사하기 특정 기업의 실제 생산시설이 아닌 AI 생성 이미지입니다.",
+        "프랑스가 의약품 원료의 자국 생산기반을 확보하기 위해 국산 원료를 구매하는 제약기업에 약가를 더 보상하기로 했다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425412"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425412"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425412_334207_4359.jpg",
+      "score": 68,
+      "oncology": null
+    },
+    {
+      "rank": 5,
+      "canonical_issue": "비수도권에 400병상 규모 제2보험자병원 설립 추진...내년 공모 - 의학신문",
+      "title": "비수도권에 400병상 규모 제2보험자병원 설립 추진...내년 공모",
+      "category": [
+        "합병",
+        "병원"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-30T17:20:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 정부가 비수도권에 400병상 내외의 급성기 종합병원 규모로 제2 보험자병원 설립을 추진한다.현재 유일한 보험자병원인 국민건강보험",
+        "[의학신문·일간보사=이재원 기자] 정부가 비수도권에 400병상 내외의 급성기 종합병원 규모로 제2 보험자병원 설립을 추진한다.",
+        "현재 유일한 보험자병원인 국민건강보험공단 일산병원만으로는 지역별 의료인력 수급과 의료서비스 제공 비용의 차이를 건강보험 보상체계에 충분히 반영하기 어렵다는 판단에서다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3020080"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3020080"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3020080_420873_926.jpg",
+      "score": 59,
+      "oncology": null
+    }
+  ],
+  "trends": [
+    {
+      "title": "정책·급여",
+      "count": 4,
+      "change": "4건의 주요 이슈에서 반복적으로 확인",
+      "implication": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름",
+      "examples": [
+        "2027년 약업계 '약가 인하부터 AI 심사까지' 생존전략 다시 짠다",
+        "복지부, 올해 마지막 건정심 개최…의료질평가 제도 개선 등"
+      ]
+    },
+    {
+      "title": "디지털헬스",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "AI·플랫폼 기반 의료서비스가 제도와 사업모델 변화로 이어지는 흐름",
+      "examples": [
+        "2027년 약업계 '약가 인하부터 AI 심사까지' 생존전략 다시 짠다",
+        "비수도권에 건보공단 직영병원 추진…400병상 규모 유치전 예고"
+      ]
+    },
+    {
+      "title": "의료현장",
+      "count": 3,
+      "change": "3건의 주요 이슈에서 반복적으로 확인",
+      "implication": "병원·약국의 운영 변화가 환자 경험과 전달체계에 반영되는 흐름",
+      "examples": [
+        "복지부, 올해 마지막 건정심 개최…의료질평가 제도 개선 등",
+        "비수도권에 건보공단 직영병원 추진…400병상 규모 유치전 예고"
+      ]
+    },
+    {
+      "title": "신약·임상",
+      "count": 2,
+      "change": "2건의 주요 이슈에서 반복적으로 확인",
+      "implication": "허가·임상 성과가 치료 선택지와 경쟁구도를 바꾸는 흐름",
+      "examples": [
+        "2027년 약업계 '약가 인하부터 AI 심사까지' 생존전략 다시 짠다",
+        "[초점] 佛, 국산 원료 구매에도 약가우대…한국에 던진 화두"
+      ]
+    }
+  ],
+  "outlet_status": [
+    {
+      "publisher": "데일리팜",
+      "homepage_url": "https://www.dailypharm.com/",
+      "items": [
+        {
+          "title": "[데일리팜]케이캡은 미국, 엔블로는 중국…2027년 K신약 승부의 해",
+          "published_at": "2026-12-31T06:00:55+09:00",
+          "verified": true,
+          "source_url": "https://www.dailypharm.com/user/news/346301"
+        }
+      ]
+    },
+    {
+      "publisher": "의학신문",
+      "homepage_url": "https://www.bosa.co.kr/",
+      "items": [
+        {
+          "title": "2027년 약업계 '약가 인하부터 AI 심사까지' 생존전략 다시 짠다",
+          "published_at": "2026-12-31T06:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019918"
+        },
+        {
+          "title": "비수도권에 400병상 규모 제2보험자병원 설립 추진...내년 공모",
+          "published_at": "2026-12-30T17:20:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3020080"
+        },
+        {
+          "title": "내년 2월부터 의원 10분·종합병원 15분 진료 별도 보상",
+          "published_at": "2026-12-30T17:17:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3020071"
+        },
+        {
+          "title": "의료질평가 13년 만에 전면 개편...상종·종합병원 분리평가 공식화",
+          "published_at": "2026-12-30T17:17:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3020065"
+        },
+        {
+          "title": "간호·간병통합서비스 수가 9% 인상...수도권 상종 운영요건 완화",
+          "published_at": "2026-12-30T17:18:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3020077"
+        },
+        {
+          "title": "중환자실 재활치료 별도 수가 도입...회복기 재활 성과보상도 신설",
+          "published_at": "2026-12-30T17:17:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3020073"
+        },
+        {
+          "title": "CT·MRI 수가 인하에 지역 뇌혈관 전문병원 ‘비상’",
+          "published_at": "2026-12-30T12:00:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3019910"
+        },
+        {
+          "title": "상종 구조전환 내년 9000억 성과보상...로봇수술 적합질환자 인정 제외",
+          "published_at": "2026-12-30T17:17:00+09:00",
+          "verified": true,
+          "source_url": "https://www.bosa.co.kr/news/articleView.html?idxno=3020061"
+        }
+      ]
+    },
+    {
+      "publisher": "메디파나뉴스",
+      "homepage_url": "https://www.medipana.com/",
+      "items": [
+        {
+          "title": "복지부, 올해 마지막 건정심 개최…의료질평가 제도 개선 등",
+          "published_at": "2026-12-30T18:13:02+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425497"
+        },
+        {
+          "title": "비수도권에 건보공단 직영병원 추진…400병상 규모 유치전 예고",
+          "published_at": "2026-12-30T19:42:03+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425517"
+        },
+        {
+          "title": "[초점] 佛, 국산 원료 구매에도 약가우대…한국에 던진 화두",
+          "published_at": "2026-12-30T09:15:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425412"
+        },
+        {
+          "title": "같은 약, 다른 가격…적응증별 약가제 도입에 '신중론'",
+          "published_at": "2026-12-30T11:10:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425403"
+        },
+        {
+          "title": "박상민 교수, 신간 'AI는 어떻게 생각하는가' 출간",
+          "published_at": "2026-12-30T16:47:50+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425485"
+        },
+        {
+          "title": "[결산] 코스닥 시총 'TOP 10', 제약·바이오 3곳…1년 새 4곳↓",
+          "published_at": "2026-12-31T06:03:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425528"
+        },
+        {
+          "title": "[결산] 뇌전증약 3개 성분 급여 진입…시장 넓힌 세 갈래 길",
+          "published_at": "2026-12-31T06:02:00+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425513"
+        },
+        {
+          "title": "의약품 입찰 담합에 철퇴…과징금 강화·입찰 제한 확대",
+          "published_at": "2026-12-30T19:06:16+09:00",
+          "verified": true,
+          "source_url": "https://www.medipana.com/news/articleView.html?idxno=425511"
+        }
+      ]
+    },
+    {
+      "publisher": "약사공론",
+      "homepage_url": "https://www.kpanews.co.kr/",
+      "items": [
+        {
+          "title": "정부 지원 1호 '퀘스트란' 재허가, 국내 생산 길 열렸다",
+          "published_at": "2026-12-31T05:53:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552358"
+        },
+        {
+          "title": "공단, 내년 수가협상 앞두고 환산지수 모형 연구…배분체계 개편 착수",
+          "published_at": "2026-12-30T11:12:03+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552316"
+        },
+        {
+          "title": "[비대면진료 약국 실무②] 약 배송은 의무 아니다…어디까지 약사의 책임인가",
+          "published_at": "2026-12-31T05:55:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552284"
+        },
+        {
+          "title": "이영신 KRPIA 부회장 \"한국, 글로벌 신약 개발·출시 우선 국가 돼야\"",
+          "published_at": "2026-12-30T20:59:15+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552350"
+        },
+        {
+          "title": "고혈압·당뇨 관리, 보건소→동네의원으로…만관 체계 바뀐다",
+          "published_at": "2026-12-30T17:13:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552336"
+        },
+        {
+          "title": "[비대면진료 약국 실무①] 새해 달라진 조제수가…처방전 접수부터 청구까지",
+          "published_at": "2026-12-30T12:05:00+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552282"
+        },
+        {
+          "title": "562억 투입 보건의료 R&D 116개 과제 공모…신약개발·CRDMO 집중지원",
+          "published_at": "2026-12-30T15:44:48+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552340"
+        },
+        {
+          "title": "항우울제 과다처방 1430명 집중점검…스타브론정 20만정 처방사례도",
+          "published_at": "2026-12-30T12:02:22+09:00",
+          "verified": true,
+          "source_url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552331"
+        }
+      ]
+    }
+  ],
+  "insight": "제도 변화가 시장 접근성과 현장 운영에 직접 영향을 주는 흐름 동시에 디지털헬스 흐름도 함께 확인돼 단일 이슈보다 복합적인 산업 변화로 보는 것이 적절합니다.",
+  "infographic": {
+    "image_path": null,
+    "generated_at": null,
+    "template_version": "news-card-v1"
+  }
+}

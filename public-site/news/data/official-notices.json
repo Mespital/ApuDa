@@ -1,8 +1,141 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-30T09:04:58.366051+09:00",
+  "generated_at": "2026-12-31T09:04:52.689829+09:00",
   "window_days": 30,
   "items": [
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "의료제품 분야 국가표준(KS) 확인 고시(제2026-97호)",
+      "published_at": "2026-12-31T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15237&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15237&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15237&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "의료제품 분야 국가표준(KS) 폐지 고시(제2026-96호)",
+      "published_at": "2026-12-31T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15236&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15236&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15236&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "의료제품 분야 국가표준(KS) 제정 고시(제2026-95호)",
+      "published_at": "2026-12-31T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15235&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15235&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15235&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "의료제품 분야 국가표준(KS) 개정 고시(제2026-94호)",
+      "published_at": "2026-12-31T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15234&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15234&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15234&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "「축산물의 검사명령에 관한 규정」(식품의약품안전처 고시 제2026-106 호, 2026. 12. 30.) 제정",
+      "published_at": "2026-12-30T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15233&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15233&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15233&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "허가·심사",
+      "title": "'조직은행 허가 및 인체조직 안전관리 등에 관한 규정' 일부개정고시",
+      "published_at": "2026-12-30T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15232&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15232&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15232&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "「바이오의약품 원료물질 및 원료의약품의 수입절차 특례 등에 관한 규정」 제정고시(식품의약품안전처고시 제2026-98호)",
+      "published_at": "2026-12-30T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15231&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15231&data_tp=A&file_seq=1"
+        },
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15231&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
     {
       "agency": "식품의약품안전처",
       "document_type": "제개정고시",
@@ -18,90 +151,6 @@
         {
           "label": "다운받기",
           "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15229&data_tp=A&file_seq=2"
-        }
-      ],
-      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
-    },
-    {
-      "agency": "식품의약품안전처",
-      "document_type": "제개정고시",
-      "category": "허가·심사",
-      "title": "「의료기기 허가·신고·심사 등에 관한 규정」 일부개정고시 알림(제2026-91호, 2026.12.22)",
-      "published_at": "2026-12-22T00:00:00+09:00",
-      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15225&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "attachments": [
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15225&data_tp=A&file_seq=1"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15225&data_tp=A&file_seq=2"
-        }
-      ],
-      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
-    },
-    {
-      "agency": "식품의약품안전처",
-      "document_type": "제개정고시",
-      "category": "고시",
-      "title": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」일부개정고시(제2026-92호,2026.12.22.)",
-      "published_at": "2026-12-22T00:00:00+09:00",
-      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15223&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "attachments": [
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15223&data_tp=A&file_seq=1"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15223&data_tp=A&file_seq=2"
-        }
-      ],
-      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
-    },
-    {
-      "agency": "식품의약품안전처",
-      "document_type": "제개정고시",
-      "category": "고시",
-      "title": "「희귀의약품 지정에 관한 규정」 일부개정 고시 알림",
-      "published_at": "2026-12-18T00:00:00+09:00",
-      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15222&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "attachments": [
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15222&data_tp=A&file_seq=1"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15222&data_tp=A&file_seq=2"
-        }
-      ],
-      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
-    },
-    {
-      "agency": "식품의약품안전처",
-      "document_type": "제개정고시",
-      "category": "고시",
-      "title": "「의약품 제조 및 품질관리에 관한 규정」 일부개정고시(제2026-89호, 2026.12.18.)",
-      "published_at": "2026-12-18T00:00:00+09:00",
-      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15221&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "attachments": [
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15221&data_tp=A&file_seq=1"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15221&data_tp=A&file_seq=2"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15221&data_tp=A&file_seq=3"
-        },
-        {
-          "label": "다운받기",
-          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15221&data_tp=A&file_seq=4"
         }
       ],
       "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
