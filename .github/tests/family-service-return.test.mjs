@@ -123,3 +123,12 @@ test('pet triage page gets the reference-image script once, other pages do not',
   const once = await (await get('/pet/check/')).text();
   assert.equal(await (await get('/pet/check/', once)).text(), once);
 });
+
+test('new pet home gets line colours, channel links and no floor labels; other pages are untouched', async () => {
+  const home = page.replace('<main>Original page</main>', '<main id="home"><img src="assets/hero/apuda-pet-main.webp" width="1600"><a class="tile"><em>1F · 응급</em><strong>지금 아파요</strong></a></main>');
+  const out = await (await get('/pet/', home)).text();
+  assert.ok(out.includes('/assets/family/pet-home-hero.webp') && !out.includes('apuda-pet-main.webp') && !out.includes('1F ·') && out.includes('지금 아파요'));
+  assert.equal(out.split('id="pet-channels"').length, 2);
+  assert.equal(await (await get('/pet/', out)).text(), out);
+  for (const [path, html] of [['/pet/', page], ['/pet/check/', home], ['/care/', home]]) assert.ok(!(await (await get(path, html)).text()).includes('pet-channels'), path);
+});
