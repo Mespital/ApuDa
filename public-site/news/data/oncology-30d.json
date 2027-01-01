@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-31T09:04:51.363598+09:00",
+  "generated_at": "2027-01-01T09:04:48.282711+09:00",
   "window": {
-    "start": "2026-12-01T09:00:00+09:00",
-    "end": "2026-12-31T09:00:00+09:00",
+    "start": "2026-12-02T09:00:00+09:00",
+    "end": "2027-01-01T09:00:00+09:00",
     "days": 30,
     "timezone": "Asia/Seoul"
   },
@@ -86,7 +86,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
+      "age_days": 23
     },
     {
       "rank": null,
@@ -151,7 +151,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": null,
@@ -219,77 +219,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
-    },
-    {
-      "rank": null,
-      "canonical_issue": "한국GSK 다발골수종 치료제 브렌랩 - 의학신문",
-      "title": "한국GSK 다발골수종 치료제 브렌랩",
-      "category": [
-        "급여",
-        "허가",
-        "병원"
-      ],
-      "publishers": [
-        "의학신문"
-      ],
-      "published_at": "2026-12-02T06:00:00+09:00",
-      "published_at_verified": true,
-      "summary": [
-        "[의학신문·일간보사=김상일 기자]다발골수종은 진단 후 초기 치료에는 대부분 반응이 좋지만, 시간이 지나면서 기존 치료에 듣지 않게 되는 재발과 불응을 여러 차례",
-        "[의학신문·일간보사=김상일 기자]다발골수종은 진단 후 초기 치료에는 대부분 반응이 좋지만, 시간이 지나면서 기존 치료에 듣지 않게 되는 재발과 불응을 여러 차례 반복이 발생해 재발 시에는 대부분 이전 치료에 불응한 상태여서, 이전에 사용하지 않은 약제 조합 가운데 효과적이면서 환자 부담이 적은 조합을 골라야 한다.",
-        "충남대학교병원 혈액종양내과 이명원 교수는 “재발과 불응을 거치면서 질병 자체도 진화해 이전보다"
-      ],
-      "importance": "기사에서 급여·약가 이슈가 함께 확인돼 시장 접근성과 환자 부담 변화를 후속 확인할 필요가 있습니다.",
-      "source_urls": [
-        "https://www.bosa.co.kr/news/articleView.html?idxno=3017767"
-      ],
-      "source_links": [
-        {
-          "publisher": "의학신문",
-          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3017767"
-        }
-      ],
-      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3017767_418588_1833.jpg",
-      "score": 17,
-      "oncology": {
-        "is_oncology": true,
-        "cancer_types": [
-          "다발골수종",
-          "골수종"
-        ],
-        "drug_generic": [],
-        "drug_brand": [],
-        "targets": [],
-        "mechanism": [
-          "ADC",
-          "CAR-T"
-        ],
-        "biomarkers": [],
-        "trial_name": null,
-        "phase": null,
-        "line_of_therapy": null,
-        "endpoints": {
-          "orr": null,
-          "pfs": null,
-          "os": null,
-          "hr": null,
-          "grade3plus_ae": null
-        },
-        "approval_status": "허가 관련",
-        "reimbursement_status": "급여 관련",
-        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
-        "patient_relevance_score": 106,
-        "patient_relevance_labels": [
-          "급여·접근성",
-          "허가",
-          "안전성",
-          "임상결과"
-        ],
-        "industry_summary": null
-      },
-      "freshness": "30d",
-      "age_days": 29
+      "age_days": 23
     },
     {
       "rank": 1,
@@ -354,7 +284,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -416,7 +346,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
+      "age_days": 23
     },
     {
       "rank": 3,
@@ -483,7 +413,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "rank": null,
@@ -541,6 +471,71 @@
           "급여·접근성",
           "허가",
           "안전성"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 2
+    },
+    {
+      "rank": null,
+      "canonical_issue": "프루자클라·텍베일리 내년 1월 급여...오페브도 급여 확대 - 의학신문",
+      "title": "프루자클라·텍베일리 내년 1월 급여...오페브도 급여 확대",
+      "category": [
+        "급여"
+      ],
+      "publishers": [
+        "의학신문"
+      ],
+      "published_at": "2026-12-31T12:40:05+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "[의학신문·일간보사=이재원 기자] 전이성 대장암 치료제 프루자클라와 재발 또는 불응성 다발골수종 치료제 텍베일리가 내년 1월부터 건강보험 급여권에 진입한다. 기존",
+        "[의학신문·일간보사=이재원 기자] 전이성 대장암 치료제 프루자클라와 재발 또는 불응성 다발골수종 치료제 텍베일리가 내년 1월부터 건강보험 급여권에 진입한다.",
+        "기존 만성 섬유성 간질성 폐질환 등에 급여가 적용되던 오페브는 특발성 폐섬유증까지 급여 범위가 확대된다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.bosa.co.kr/news/articleView.html?idxno=3020196"
+      ],
+      "source_links": [
+        {
+          "publisher": "의학신문",
+          "url": "https://www.bosa.co.kr/news/articleView.html?idxno=3020196"
+        }
+      ],
+      "thumbnail_url": "https://cdn.bosa.co.kr/news/photo/202612/3020196_420997_3747.jpg",
+      "score": 39,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "대장암",
+          "다발골수종",
+          "골수종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 82,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "안전성",
+          "임상결과"
         ],
         "industry_summary": null
       },
@@ -611,7 +606,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -677,7 +672,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -739,7 +734,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 13
+      "age_days": 14
     },
     {
       "rank": 3,
@@ -806,7 +801,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
+      "age_days": 23
     },
     {
       "rank": null,
@@ -870,7 +865,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -934,7 +929,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": 1,
@@ -1000,7 +995,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     },
     {
       "rank": null,
@@ -1062,7 +1057,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -1125,7 +1120,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -1189,7 +1184,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -1255,7 +1250,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "rank": null,
@@ -1320,8 +1315,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -1388,8 +1383,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": 4,
@@ -1454,7 +1449,72 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
+    },
+    {
+      "rank": null,
+      "canonical_issue": "1월 케이캡·4월 HLB·7월 키트루다SC…K-제약바이오 '결정의 해' - 메디파나뉴스",
+      "title": "1월 케이캡·4월 HLB·7월 키트루다SC…K-제약바이오 '결정의 해'",
+      "category": [
+        "약가",
+        "허가",
+        "기술수출",
+        "약국"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2027-01-01T05:55:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "국내 제약바이오산업이 2027년 중대한 변곡점을 맞는다. 국내에서는 대규모 약가인하가 예고된 가운데 해외에서는 수년간 공들여 온 신약개발과 기술수출 성과가 미국 식품의약국(FDA)의 평가대에 잇따라 오른다. 새해 첫 관문은 HK이노엔의 위식도역류질환 신약 '케이캡'이다. 4월에는 HLB가 간암 신약의 네",
+        "복사하기 ​이미지 속 리보세라닙·캄렐리주맙 및 키트루다SC 용기는 실제 제품 사진이 아닌 AI로 생성한 상징적 이미지입니다.",
+        "국내 제약바이오산업이 2027년 중대한 변곡점을 맞는다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=424924"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=424924"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/424924_333592_315.jpg",
+      "score": 69,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "간암"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": "허가 관련",
+        "reimbursement_status": null,
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 60,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "허가"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "today",
+      "age_days": 0
     },
     {
       "rank": null,
@@ -1516,7 +1576,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -1580,7 +1640,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
+      "age_days": 23
     },
     {
       "rank": 3,
@@ -1642,7 +1702,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "rank": null,
@@ -1705,7 +1765,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -1767,7 +1827,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "rank": null,
@@ -1831,7 +1891,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -1897,7 +1957,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": null,
@@ -1959,7 +2019,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -2021,7 +2081,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -2085,7 +2145,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -2155,7 +2215,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -2221,7 +2281,67 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 24
+      "age_days": 25
+    },
+    {
+      "rank": null,
+      "canonical_issue": "산정특례 대상 희귀질환 77개 신규 지정…전체 1465개로 확대 - 메디파나뉴스",
+      "title": "산정특례 대상 희귀질환 77개 신규 지정…전체 1465개로 확대",
+      "category": [
+        "복지부"
+      ],
+      "publishers": [
+        "메디파나뉴스"
+      ],
+      "published_at": "2026-12-31T12:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "보건복지부는 내년 1월 1일부터 건강보험 산정특례 적용 대상 희귀질환 77개를 신규 지정해 전체 1465개로 확대하고, 극희귀질환 진단과 산정특례 등록을 담당하는 진단요양기관 3곳을 추가 지정한다고 31일 밝혔다. 건강보험 본인일부부담금 산정특례제도는 암이나 희귀질환 등 중증질환자의 고액 진료비 부담을 ",
+        "사진=이정수 기자 보건복지부는 내년 1월 1일부터 건강보험 산정특례 적용 대상 희귀질환 77개를 신규 지정해 전체 1465개로 확대하고, 극희귀질환 진단과 산정특례 등록을 담당하는 진단요양기관 3곳을 추가 지정한다고 31일 밝혔다.",
+        "건강보험 본인일부부담금 산정특례제도는 암이나 희귀질환 등 중증질환자의 고액 진료비 부담을 덜어주기 위해 건강보험이 적용되는 진료비 중 환자 본인부담률을 낮춰주는 제도다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.medipana.com/news/articleView.html?idxno=425574"
+      ],
+      "source_links": [
+        {
+          "publisher": "메디파나뉴스",
+          "url": "https://www.medipana.com/news/articleView.html?idxno=425574"
+        }
+      ],
+      "thumbnail_url": "https://cdn.medipana.com/news/photo/202612/425574_334392_1742.jpg",
+      "score": 40,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": null,
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 46,
+        "patient_relevance_labels": [
+          "급여·접근성",
+          "지원제도"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -2282,7 +2402,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -2345,7 +2465,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -2410,7 +2530,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -2478,7 +2598,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -2541,7 +2661,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 16
+      "age_days": 17
     },
     {
       "rank": 5,
@@ -2601,7 +2721,71 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
+    },
+    {
+      "rank": null,
+      "canonical_issue": "전이성 대장암·다발골수종 치료제 건보 적용…희귀질환 보장성 확대 - 약사공론",
+      "title": "전이성 대장암·다발골수종 치료제 건보 적용…희귀질환 보장성 확대",
+      "category": [
+        "정책",
+        "복지부"
+      ],
+      "publishers": [
+        "약사공론"
+      ],
+      "published_at": "2026-12-31T12:00:00+09:00",
+      "published_at_verified": true,
+      "summary": [
+        "치료 효과가 제한적이거나 약제비 부담으로 치료를 이어가기 어려웠던 중증·희귀질환 환자들의 건강보험 보장성이 확대된다.보건복지부는 건강보험정책심의위원회 심의에 따라",
+        "요약 AI기자 요약봇 요약 정보 인공지능이 자동으로 줄인 '세 줄 요약' 기술을 사용합니다.",
+        "전체 내용을 이해하기 위해서는 기사 본문과 함께 읽어야 합니다."
+      ],
+      "importance": "급여·약가 변화는 환자 접근성과 의료현장 사용량, 제약사의 시장전략에 직접 영향을 줄 수 있습니다.",
+      "source_urls": [
+        "https://www.kpanews.co.kr/news/articleView.html?idxno=552362"
+      ],
+      "source_links": [
+        {
+          "publisher": "약사공론",
+          "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=552362"
+        }
+      ],
+      "thumbnail_url": "https://cdn.kpanews.co.kr/news/photo/202612/552362_455945_2421.jpg",
+      "score": 58,
+      "oncology": {
+        "is_oncology": true,
+        "cancer_types": [
+          "대장암",
+          "다발골수종",
+          "골수종"
+        ],
+        "drug_generic": [],
+        "drug_brand": [],
+        "targets": [],
+        "mechanism": [],
+        "biomarkers": [],
+        "trial_name": null,
+        "phase": null,
+        "line_of_therapy": null,
+        "endpoints": {
+          "orr": null,
+          "pfs": null,
+          "os": null,
+          "hr": null,
+          "grade3plus_ae": null
+        },
+        "approval_status": null,
+        "reimbursement_status": "급여 관련",
+        "patient_summary": "보험 적용이나 치료 접근성과 관련된 변화입니다. 실제 적용 여부는 세부 급여기준을 확인해야 합니다.",
+        "patient_relevance_score": 36,
+        "patient_relevance_labels": [
+          "급여·접근성"
+        ],
+        "industry_summary": null
+      },
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -2659,8 +2843,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "today",
-      "age_days": 0
+      "freshness": "7d",
+      "age_days": 1
     },
     {
       "rank": null,
@@ -2720,7 +2904,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -2783,7 +2967,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -2845,7 +3029,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -2906,7 +3090,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -2969,7 +3153,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -3030,7 +3214,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -3089,7 +3273,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -3150,7 +3334,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 22
+      "age_days": 23
     },
     {
       "rank": null,
@@ -3212,7 +3396,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "rank": null,
@@ -3278,7 +3462,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 29
+      "age_days": 30
     },
     {
       "rank": null,
@@ -3339,7 +3523,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -3405,7 +3589,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 1
+      "age_days": 2
     },
     {
       "rank": null,
@@ -3463,8 +3647,8 @@
         ],
         "industry_summary": null
       },
-      "freshness": "7d",
-      "age_days": 7
+      "freshness": "30d",
+      "age_days": 8
     },
     {
       "rank": null,
@@ -3528,7 +3712,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 9
+      "age_days": 10
     },
     {
       "rank": null,
@@ -3587,7 +3771,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -3648,7 +3832,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 3
+      "age_days": 4
     },
     {
       "rank": null,
@@ -3711,7 +3895,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -3774,7 +3958,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -3837,7 +4021,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -3899,7 +4083,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -3958,7 +4142,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -4025,7 +4209,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "rank": null,
@@ -4086,7 +4270,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -4147,7 +4331,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -4206,7 +4390,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -4269,7 +4453,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 14
+      "age_days": 15
     },
     {
       "rank": null,
@@ -4330,7 +4514,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "rank": null,
@@ -4391,7 +4575,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "rank": null,
@@ -4452,7 +4636,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
@@ -4511,7 +4695,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
@@ -4570,7 +4754,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "rank": null,
@@ -4629,7 +4813,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "rank": null,
@@ -4688,7 +4872,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 29
+      "age_days": 30
     },
     {
       "rank": null,
@@ -4753,7 +4937,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -4817,7 +5001,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -4878,7 +5062,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     },
     {
       "rank": null,
@@ -4937,7 +5121,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 2
+      "age_days": 3
     },
     {
       "rank": null,
@@ -5003,7 +5187,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -5062,7 +5246,7 @@
         "industry_summary": null
       },
       "freshness": "7d",
-      "age_days": 4
+      "age_days": 5
     },
     {
       "rank": null,
@@ -5123,7 +5307,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 8
+      "age_days": 9
     },
     {
       "rank": null,
@@ -5182,7 +5366,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 10
+      "age_days": 11
     },
     {
       "rank": null,
@@ -5245,7 +5429,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -5302,7 +5486,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 19
+      "age_days": 20
     },
     {
       "rank": null,
@@ -5361,7 +5545,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 20
+      "age_days": 21
     },
     {
       "rank": null,
@@ -5419,7 +5603,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 21
+      "age_days": 22
     },
     {
       "rank": null,
@@ -5479,7 +5663,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 15
+      "age_days": 16
     },
     {
       "rank": null,
@@ -5538,7 +5722,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 17
+      "age_days": 18
     },
     {
       "rank": null,
@@ -5600,7 +5784,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 23
+      "age_days": 24
     },
     {
       "rank": null,
@@ -5659,7 +5843,7 @@
         "industry_summary": null
       },
       "freshness": "30d",
-      "age_days": 27
+      "age_days": 28
     }
   ]
 }

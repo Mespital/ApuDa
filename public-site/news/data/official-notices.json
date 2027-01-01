@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-31T09:04:52.689829+09:00",
+  "generated_at": "2027-01-01T09:04:49.660855+09:00",
   "window_days": 30,
   "items": [
     {
@@ -75,6 +75,21 @@
         {
           "label": "다운받기",
           "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15234&data_tp=A&file_seq=2"
+        }
+      ],
+      "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
+    },
+    {
+      "agency": "식품의약품안전처",
+      "document_type": "제개정고시",
+      "category": "고시",
+      "title": "「축산물의 자가품질검사 규정」 개정 고시(식품의약품안전처 고시 제2026-104호, 2026. 12. 30.)",
+      "published_at": "2026-12-30T00:00:00+09:00",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15238&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "attachments": [
+        {
+          "label": "다운받기",
+          "url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15238&data_tp=A&file_seq=1"
         }
       ],
       "source_list_url": "https://www.mfds.go.kr/brd/m_207/list.do"
