@@ -56,7 +56,7 @@ function polishPetHome(html) {
   return html
     .replace(PET_HERO, '<picture><source media="(max-width:640px)" srcset="/assets/family/pet-home-hero-m.webp?v=20270102" width="1080" height="600"><img src="/assets/family/pet-home-hero.webp?v=20270102" width="1600" height="840" alt="ApuDa.pet 아프지만, 다행이다. 반려동물 건강 정보" fetchpriority="high"></picture>')
     .replace(/<em>\s*\dF\s*·[^<]*<\/em>/g, '')
-    .replace(/<\/main>/i, PET_CHANNELS + '</main>');
+    .replace(/<footer\b[^>]*\bsitefoot\b|<\/main>/i, start => PET_CHANNELS + start);
 }
 
 export default async (request, context) => {
