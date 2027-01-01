@@ -1,6 +1,6 @@
 {
  "school": "서초고등학교",
- "updated": "2027-01-01T01:18:23.794Z",
+ "updated": "2027-01-01T09:31:12.193Z",
  "eval": {
   "checked": "2026-12-31T02:19:19.680Z",
   "fetched": "2026-12-29T09:17:28.723Z",
@@ -6953,7 +6953,7 @@
   "unreadable": []
  },
  "news": {
-  "checked": "2027-01-01T01:18:27.785Z",
+  "checked": "2027-01-01T09:31:16.328Z",
   "boards": [
    {
     "name": "공지사항",
@@ -6988,7 +6988,7 @@
   ]
  },
  "programs": {
-  "checked": "2027-01-01T01:18:36.087Z",
+  "checked": "2027-01-01T09:31:25.049Z",
   "items": [
    {
     "id": "P0681",
@@ -7058,7 +7058,7 @@
   "office": "https://gnscedu.sen.go.kr/CMS/about/about03/index.html"
  },
  "exams": {
-  "checked": "2027-01-01T01:18:31.159Z",
+  "checked": "2027-01-01T09:31:20.117Z",
   "mid": {
    "scope": {
     "id": "27502687",
