@@ -445,8 +445,8 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
   </tbody></table>
   <p class="mini">2025년 적용 기준(보건복지부·건강보험공단 2025.8.28 보도자료). 2026년 상한액 표는 위 공단 링크에서 확인할 수 있어요. 내 진료연도나 소득구간이 헷갈리면 공단 1577-1000에 문의하세요.</p>
 
-  <h2 style="margin-top:22px">2026년 기준중위소득(월)</h2>
-  <p>재난적 의료비·긴급복지·소아암 지원에서 참고하는 소득 기준표예요. 일반 건강보험에 가입한 소아암 환자의 지원은 가구 소득과 재산을 함께 확인해요. 이 표만으로 지원 여부를 판단할 수 없어요.</p>
+  <h2 style="margin-top:22px">2027년 기준중위소득(월)</h2>
+  <p>재난적 의료비·긴급복지·소아암 지원에서 참고하는 소득 기준표예요. 일반 건강보험에 가입한 소아암 환자의 지원은 가구 소득과 재산을 함께 확인해요. 이 표만으로 지원 여부를 판단할 수 없어요. 2027년 1월 적용 기준이에요(보건복지부 고시, 2027년 1월 확인).</p>
   <p id="supportMedianFallback">표가 열리지 않으면 <a href="https://www.mohw.go.kr/menu.es?mid=a10708010900" target="_blank" rel="noopener noreferrer">보건복지부 기준중위소득 안내 (새 탭)</a>를 참고하세요.</p>
   <table id="supportMedianTable" hidden><thead><tr><th>가구원</th><th class="r">100%</th><th class="r">75%</th><th class="r">120%</th></tr></thead><tbody id="mi"></tbody></table>
 </section>
@@ -481,8 +481,8 @@ a:focus-visible,.res>button:focus-visible,.skip:focus-visible{outline:3px solid 
 </dialog>
 <script>
 (function(){
-  // 2026 기준중위소득(월, 원) — 보건복지부 고시. 6인 이상은 6인 값 사용
-  var MI={1:2564238,2:4199292,3:5359036,4:6494738,5:7556719,6:8555952};
+  // 2027 기준중위소득(월, 원) — 보건복지부 고시(2027.1.1 적용, 2027년 1월 확인). 6인 이상은 6인 값 사용
+  var MI={1:2736042,2:4480645,3:5718091,4:6929885,5:8063019,6:9129201};
   var S={who:null,ins:null,dx:null,ct:null,hh:null,asset:null,crisis:null};
   var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   function won(m){return Math.round(m).toLocaleString('ko-KR')}
