@@ -440,6 +440,8 @@ html[data-apuda-line=farm] body .head-row .farm{margin-top:28px;padding-top:24px
   html[data-apuda-line=pet] body>footer.bottombar {
     position: fixed; inset: auto 0 0; z-index: 30;
     margin: 0; padding: 2px 8px calc(2px + env(safe-area-inset-bottom));
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
     border: 0; border-top: 1px solid #D7E5DF;
     background: #fff; box-shadow: 0 -2px 10px rgba(18,63,92,.07);
   }
@@ -448,7 +450,7 @@ html[data-apuda-line=farm] body .head-row .farm{margin-top:28px;padding-top:24px
     display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px;
   }
   html[data-apuda-line=pet] body>footer.bottombar a {
-    position: relative; min-width: 0; min-height: 51px; padding: 3px 2px;
+    position: relative; min-width: 0; min-height: calc(var(--pet-dock-h) - 5px); padding: 3px 2px;
     flex-direction: column; justify-content: center; align-items: center; gap: 1px;
     border-radius: 8px; font-size: 14px; line-height: 1.15;
     font-weight: 650; color: #45616A; text-decoration: none; white-space: nowrap;
@@ -470,6 +472,8 @@ html[data-apuda-line=farm] body .head-row .farm{margin-top:28px;padding-top:24px
   html[data-apuda-line=pet] body>footer.bottombar a:hover .ico {transform:none}
   html[data-apuda-line=pet] body:has(>footer.bottombar) #apuda-bot {
     --apuda-fab-lift: var(--pet-dock-h);
+    --apuda-panel-height-reserve: var(--pet-dock-h);
+    --apuda-fab-left-safe: env(safe-area-inset-left);
   }
   html[data-apuda-line=pet] body>footer.bottombar a[href="#home"] { --pet-dock-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2010%209-7%209%207v10h-6v-7H9v7H3z%22%2F%3E%3C%2Fsvg%3E"); }
   html[data-apuda-line=pet] body>footer.bottombar a[href="check/"] { --pet-dock-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203v5a4%204%200%200%200%208%200V3M9%2012v3a5%205%200%200%200%2010%200v-2%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2211%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E"); }
@@ -478,3 +482,74 @@ html[data-apuda-line=farm] body .head-row .farm{margin-top:28px;padding-top:24px
   html[data-apuda-line=pet] body>footer.bottombar a[href="#shelter"] { --pet-dock-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2020s-8-4.8-8-10.4A4.6%204.6%200%200%201%2012%207a4.6%204.6%200%200%201%208%202.6C20%2015.2%2012%2020%2012%2020z%22%2F%3E%3C%2Fsvg%3E"); }
 }
 @media print {html[data-apuda-line=pet] body>footer.bottombar{display:none}}
+
+
+/* Pet home viewport-responsive layout. Keep the original image at 1600:840
+   and the existing symptom/disease/emergency actions in the same DOM order. */
+@media screen {
+  html[data-apuda-line=pet] body:has(>footer.bottombar) main#home.wrap {
+    width:100%; max-width:920px; padding:clamp(12px,2.4vw,24px);
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.hero {
+    display:block; position:relative; aspect-ratio:1600 / 840;
+    margin:0 0 16px; padding:0!important; border:0;
+    border-radius:14px; background:#fff; overflow:hidden;
+    box-shadow:0 4px 16px rgba(18,63,92,.08);
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.hero>img {
+    display:block; width:100%; height:100%; object-fit:contain;
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.quick {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px; margin:0; padding:0; border:0; background:transparent;
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.quick>.tile {
+    min-width:0; overflow-wrap:anywhere;
+  }
+}
+@media screen and (min-width:601px) and (max-width:1023px) {
+  html[data-apuda-line=pet] body:has(>footer.bottombar) {--pet-dock-h:58px}
+  html[data-apuda-line=pet] body>footer.bottombar nav {max-width:600px}
+}
+@media screen and (max-width:600px) {
+  html[data-apuda-line=pet] body:has(>footer.bottombar) {--pet-dock-h:60px}
+  html[data-apuda-line=pet] body>footer.bottombar nav {max-width:none;gap:2px}
+  html[data-apuda-line=pet] body:has(>footer.bottombar) main#home.wrap {
+    padding:12px max(12px,env(safe-area-inset-right)) 16px max(12px,env(safe-area-inset-left));
+  }
+  /* At phone widths the three printed image targets are too close for 44px
+     buttons. Move the very same links/button into a distinct touch row. */
+  html[data-apuda-line=pet] body main#home.wrap>section.hero {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px; aspect-ratio:auto; padding:0 6px 6px!important;
+    border-radius:12px; margin-bottom:12px;
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.hero>img {
+    grid-column:1/-1; width:calc(100% + 12px); margin-inline:-6px;
+    height:auto; aspect-ratio:1600 / 840;
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.hero>.hot {
+    position:static; transform:none; display:flex; align-items:center;
+    justify-content:center; width:100%; min-width:0; min-height:44px;
+    aspect-ratio:auto; padding:6px 2px; border:1px solid #C8DCD5;
+    border-radius:8px; color:#126252; background:#F1F7F3;
+    font-size:14px; line-height:1.25; font-weight:750;
+    text-align:center; white-space:normal;
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.hero>.hot .sr {
+    position:static; width:auto; height:auto; overflow:visible;
+    clip:auto; white-space:normal;
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.hero>.hot.emergency {
+    color:#A8321F; border-color:#E5B3AC; background:#FFF1EF;
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.hero>.hot:focus-visible {
+    outline:3px solid #0B5FA5; outline-offset:-3px;
+  }
+  html[data-apuda-line=pet] body main#home.wrap>section.quick {
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+  }
+}
+@media screen and (max-width:360px), screen and (max-height:500px) and (orientation:landscape) {
+  html[data-apuda-line=pet] body:has(>footer.bottombar) {--pet-dock-h:56px}
+}
