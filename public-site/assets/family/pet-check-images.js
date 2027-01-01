@@ -40,7 +40,7 @@
     items.forEach(function (it) {
       var f = document.createElement('figure'), i = document.createElement('img'), c = document.createElement('figcaption');
       i.src = BASE + it[0] + '.webp'; i.alt = ''; i.width = 640; i.height = 480; i.loading = 'lazy'; i.decoding = 'async';
-      i.onerror = function () { f.remove(); };
+      i.onerror = function () { f.remove(); if (!d.children.length) d.remove(); };
       c.textContent = it[1]; f.appendChild(i); f.appendChild(c); d.appendChild(f);
     });
     return d;
