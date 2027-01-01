@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아프다 자료실 · 릴스 키워드로 찾기 | ApuDa</title>
+<meta name="description" content="아프다 인스타그램 릴스에서 본 키워드를 넣으면 암종별 FAQ, 암 진단 첫 30일 안내, 치료비 지원 정보로 바로 이어져요.">
+<meta name="theme-color" content="#F4F8FF">
+<link rel="canonical" href="https://apuda.app/links/">
+<meta property="og:url" content="https://apuda.app/links/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="아프다 자료실 · 릴스 키워드로 찾기">
+<meta property="og:description" content="릴스에서 본 단어 하나로 암종별 FAQ와 첫 30일 안내를 찾아보세요.">
+<meta property="og:image" content="https://apuda.app/og.jpg">
+<link rel="icon" href="https://apuda.app/favicon-32.png">
+<style>
+html{color-scheme:light}
+:root{
+  --blue:#246BFE; --blue-700:#1855D8; --navy:#102A43; --ink:#10243A;
+  --muted:#5B6B7C; --sky:#EAF3FF; --line:#DCE7F3; --warm:#8A5300;
+  --bg:#F4F8FF; --card:#FFFFFF; --red:#C62828; --red-bg:#FFF1F0;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue-700)}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:10}
+
+/* 상단 */
+header{position:sticky;top:0;z-index:5;background:rgba(244,248,255,.92);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy);font-weight:800;font-size:18px}
+.mark{width:28px;height:28px;border-radius:9px;background:var(--blue);display:grid;place-items:center}
+.mark svg{width:16px;height:16px}
+.brand small{font-weight:600;color:var(--muted);font-size:13px}
+nav a{font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;margin-left:6px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+
+/* 응급 한 줄 */
+.sos{background:var(--red-bg);border:1px solid #F5C6C2;color:#7A1C1C;border-radius:12px;
+  padding:10px 14px;margin:14px 0 0;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sos strong{color:var(--red)}
+.sos a{color:#fff;background:var(--red);font-weight:800;text-decoration:none;border-radius:10px;min-height:44px;min-width:64px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;margin-left:auto}
+
+/* 첫 화면 */
+.hero{padding:26px 0 8px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--blue-700);
+  background:var(--sky);border-radius:999px;padding:4px 10px}
+h1{font-size:28px;line-height:1.35;margin:12px 0 10px;color:var(--navy);letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{color:var(--muted);margin:0 0 18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;
+  border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:active{background:var(--blue-700)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+
+/* 자료실 */
+section{padding:26px 0;scroll-margin-top:64px}
+.label{font-size:13px;font-weight:800;color:var(--warm)}
+h2{font-size:22px;margin:6px 0 8px;color:var(--navy);letter-spacing:-.01em}
+.desc{color:var(--muted);margin:0 0 14px;font-size:15px}
+.vault{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;
+  box-shadow:0 6px 24px rgba(16,42,67,.06)}
+form{display:flex;gap:8px}
+input[type=search]{flex:1;min-width:0;height:52px;border:2px solid var(--line);border-radius:14px;padding:0 14px;
+  font-size:17px;color:var(--ink);background:#fff;font-family:inherit}
+input[type=search]:focus{outline:none;border-color:var(--blue)}
+.privacy{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips p{width:100%;margin:0;font-size:13px;color:var(--muted);font-weight:600}
+.chip{border:1px solid var(--line);background:var(--sky);color:var(--navy);border-radius:999px;
+  padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip:active{background:#d9e8ff}
+#result{margin-top:16px}
+#result:empty{display:none}
+.rhead{font-size:14px;color:var(--muted);margin:0 0 8px}
+.rhead b{color:var(--navy)}
+.item{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;
+  text-decoration:none;color:var(--ink);background:#fff;margin-bottom:8px}
+.item:active{background:var(--sky)}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--sky)}
+.item span.t{display:block;font-weight:700;color:var(--navy);line-height:1.4}
+.item span.s{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.item .go{margin-left:auto;color:var(--blue);font-weight:800}
+.note119{background:var(--red-bg);border-radius:12px;padding:10px 12px;font-size:14px;color:#7A1C1C;margin-bottom:8px}
+.note119 a{color:var(--red);font-weight:700}
+.empty{background:#FFF8EC;border:1px solid #F3DDB5;border-radius:14px;padding:14px;font-size:14.5px}
+.empty p{margin:0 0 8px}
+
+/* 길잡이 카드 */
+.grid{display:grid;gap:10px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;
+  text-decoration:none;color:var(--ink)}
+.card .num{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.08em}
+.card h3{margin:4px 0 4px;font-size:18px;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .more{display:inline-block;margin-top:8px;font-weight:700;color:var(--blue-700);font-size:14px}
+
+/* 암종 목록 */
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 16px}
+summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"펼치기";float:right;font-size:13px;color:var(--blue-700)}
+details[open] summary::after{content:"접기"}
+.types{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:4px 0 16px}
+.types a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;
+  color:var(--navy);font-weight:600;font-size:14.5px;background:#fff}
+
+/* 문의 */
+.contact{background:var(--navy);color:#fff;border-radius:var(--r);padding:20px}
+.contact h2{color:#fff}
+.contact p{color:#C9D6E3;margin:0 0 14px;font-size:15px}
+.contact .addr{color:#fff;font-weight:600;margin:-6px 0 14px}
+.contact .btn.ghost{background:transparent;color:#fff;border-color:#3A5673}
+.contact .btn.primary{background:#fff;color:var(--navy)}
+
+footer{padding:26px 0 40px;font-size:13px;color:var(--muted)}
+footer p{margin:0 0 8px}
+footer a{color:var(--muted)}
+
+@media (min-width:520px){ .grid{grid-template-columns:1fr 1fr} .grid .card:first-child{grid-column:1/-1} .types{grid-template-columns:repeat(3,1fr)} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip" href="#vault">자료실로 바로 가기</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://apuda.app/" aria-label="아프다 홈페이지">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      아프다 <small>ApuDa</small>
+    </a>
+    <nav aria-label="바로가기">
+      <a href="#vault">자료실</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="sos" role="note">
+    <span><strong>위급한 상황</strong>이면 바로 119에 전화하세요.</span> <a href="tel:119" aria-label="119에 전화하기">119 전화</a>
+  </p>
+
+  <div class="hero">
+    <span class="eyebrow">암 환자 · 보호자 정보</span>
+    <h1>릴스에서 본 그 단어,<br><em>여기에 넣으면</em> 자료가 나와요</h1>
+    <p class="lead">아프다 릴스 댓글에 남긴 키워드를 자료실에 입력하세요. 암종별 자주 묻는 질문, 진단 뒤 첫 30일 안내, 치료비 지원 정보로 바로 이어져요.</p>
+    <div class="cta">
+      <a class="btn primary" href="#vault">키워드로 찾기</a>
+      <a class="btn ghost" href="https://www.instagram.com/apuda.app/">인스타 @apuda.app</a>
+    </div>
+  </div>
+
+  <section id="vault" aria-labelledby="vault-title">
+    <span class="label">키워드로 찾기</span>
+    <h2 id="vault-title">키워드 자료실</h2>
+    <p class="desc">예: 간암, 폐암, 지원금, 첫30일. 띄어쓰기나 #은 빼도 돼요.</p>
+    <div class="vault">
+      <form id="f" role="search" autocomplete="off">
+        <label for="q" class="skip">키워드 입력</label>
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" maxlength="30"
+               placeholder="릴스에서 본 키워드" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn primary" type="submit">찾기</button>
+      </form>
+      <p class="privacy">입력한 단어는 이 화면 안에서 자료를 고르는 데만 쓰여요. 이 페이지는 그 단어를 저장하거나 따로 보내지 않아요.</p>
+      <div class="chips" id="chips">
+        <p>자주 찾는 키워드</p>
+      </div>
+      <div id="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="guide-title">
+    <span class="label">이런 자료가 있어요</span>
+    <h2 id="guide-title">아프다에서 찾을 수 있는 것</h2>
+    <div class="grid">
+      <a class="card" href="https://apuda.app/library/faq/">
+        <span class="num">01 · FAQ</span>
+        <h3>암종별 자주 묻는 질문</h3>
+        <p>30개 암종의 검사, 치료 과정, 진료 때 물어볼 점을 질문과 답으로 정리했어요.</p>
+        <span class="more">FAQ 보기 →</span>
+      </a>
+      <a class="card" href="https://apuda.app/library/first30/">
+        <span class="num">02 · 첫 30일</span>
+        <h3>암 진단 첫 30일</h3>
+        <p>진단 직후 한 달 동안 챙길 검사·치료 준비·진료 질문을 암종별로 묶었어요.</p>
+        <span class="more">30권 보기 →</span>
+      </a>
+      <a class="card" href="https://apuda.app/support/">
+        <span class="num">03 · 지원</span>
+        <h3>치료비 지원 찾기</h3>
+        <p>해당될 수 있는 지원 제도를 찾아보고 신청 전에 확인할 점을 볼 수 있어요.</p>
+        <span class="more">지원 찾기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="types-title">
+    <span class="label">암종별</span>
+    <h2 id="types-title">암종으로 바로 가기</h2>
+    <details>
+      <summary>30개 암종 목록</summary>
+      <div class="types" id="types"></div>
+    </details>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="contact">
+      <h2 id="contact-title">제휴·콘텐츠 문의</h2>
+      <p>병원·단체 협업이나 콘텐츠 제안은 메일이나 인스타 DM으로 보내 주세요. 개인 진료 상담은 어렵다는 점 양해 부탁드려요.</p>
+      <p class="addr">apuda.co.kr@gmail.com · 인스타 @apuda.app</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:apuda.co.kr@gmail.com">메일 보내기</a>
+        <a class="btn ghost" href="https://ig.me/m/apuda.app">인스타 DM</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>아프다는 암 환자와 보호자를 위해 건강 정보를 정리해 드리는 서비스예요. 진단이나 치료를 대신하지 않으니, 치료 결정은 꼭 담당 의료진과 상의하세요.</p>
+  <p>© 아프다 ApuDa · <a href="https://apuda.app/">apuda.app</a> · <a href="https://apuda.app/privacy/">개인정보처리방침</a></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var BASE = "https://apuda.app";
+
+  // 30개 암종: 이름, 찾는 말, FAQ 주소 조각, 첫 30일 권 번호 (public-site 저장소·사이트맵 기준)
+  var CANCERS = [
+    ["유방암",["유방암","유방"],"breast","01"],
+    ["폐암",["폐암","폐"],"lung","02"],
+    ["위암",["위암"],"stomach","03"],
+    ["대장암",["대장암","직장암","결장암","대장"],"colorectal","04"],
+    ["갑상선암",["갑상선암","갑상선"],"thyroid","05"],
+    ["신장암",["신장암","콩팥암","신세포암","신장"],"kidney","06"],
+    ["전립선암",["전립선암","전립선"],"prostate","07"],
+    ["췌장암",["췌장암","췌장"],"pancreas","08"],
+    ["담도암·담낭암",["담도암","담낭암","담관암","담도","담낭"],"biliary","09"],
+    ["간암",["간암","간세포암"],"liver","10"],
+    ["림프종",["림프종","비호지킨림프종","비호지킨"],"lymphoma","11"],
+    ["자궁경부암",["자궁경부암","자궁경부"],"cervical","12"],
+    ["난소암",["난소암","난소"],"ovarian","13"],
+    ["자궁내막암",["자궁내막암","자궁체부암","자궁내막"],"endometrial","14"],
+    ["식도암",["식도암","식도"],"esophageal","15"],
+    ["방광암",["방광암","요로상피암","방광"],"bladder","16"],
+    ["고환암",["고환암","고환"],"testicular","17"],
+    ["구강암",["구강암","혀암","구강"],"oral","18"],
+    ["후두암",["후두암","후두"],"laryngeal","19"],
+    ["비인두암",["비인두암","비인두"],"nasopharyngeal","20"],
+    ["악성 흑색종",["흑색종","악성흑색종","멜라노마"],"melanoma","21"],
+    ["연부조직육종",["연부조직육종","육종"],"sarcoma","22"],
+    ["성인 악성 뇌종양",["뇌종양","악성뇌종양","교모세포종","뇌암"],"brain","23"],
+    ["다발성골수종",["다발성골수종","골수종"],"myeloma","24"],
+    ["급성골수성백혈병",["급성골수성백혈병","aml","apl"],"aml","25"],
+    ["급성림프모구백혈병",["급성림프모구백혈병","급성림프구성백혈병","all"],"all","26"],
+    ["만성골수성백혈병",["만성골수성백혈병","cml"],"cml","27"],
+    ["호지킨림프종",["호지킨림프종","호지킨"],"hodgkin","28"],
+    ["원발성 중추신경계 림프종",["중추신경계림프종","원발성중추신경계림프종","pcnsl"],"pcnsl","29"],
+    ["원발불명암",["원발불명암","원발부위불명암"],"cup","30"]
+  ];
+
+  // 주제 키워드
+  var TOPICS = [
+    {k:["첫30일","첫삼십일","30일","첫한달","진단직후","책","무료책"], items:[
+      ["📘","암 진단 첫 30일 · 30권","진단 직후 한 달 동안 챙길 것을 암종별로",BASE+"/library/first30/"]]},
+    {k:["지원금","지원","치료비","의료비","병원비","산정특례","본인부담","지원제도"], items:[
+      ["💳","암 치료비 지원 찾기","해당될 수 있는 지원 제도와 확인할 점",BASE+"/support/"]]},
+    {k:["응급","응급실","비상구","119"], sos:true, items:[
+      ["🚑","비상구 · 응급실 찾기","가까운 응급실 찾기",BASE+"/emergency/"]]},
+    {k:["병원","병원정보","진료기관","암센터"], items:[
+      ["🏥","암 진료기관 공식 정보 찾기","공식 자료로 진료기관 정보 확인",BASE+"/hospital-information/"]]},
+    {k:["검진","건강검진","암검진","국가암검진"], items:[
+      ["🩺","맞춤 건강검진 항목 고르기","검진 항목 고르기와 상담 준비",BASE+"/checkup/"]]},
+    {k:["노트","기록","수첩","환자노트","복약"], items:[
+      ["📝","암환자 노트 사용법","증상·복약·진료 질문 기록하는 법",BASE+"/note-guide/"]]},
+    {k:["커뮤니티","카페","환우","환우회"], items:[
+      ["💬","암환자 카페·환우 커뮤니티","환우 모임과 커뮤니티 안내",BASE+"/community/"]]},
+    {k:["faq","질문","자주묻는질문"], items:[
+      ["❓","암종별 FAQ 전체","30개 암종 자주 묻는 질문",BASE+"/library/faq/"]]},
+    {k:["백혈병"], group:["aml","all","cml"]},
+    {k:["림프"], group:["lymphoma","hodgkin","pcnsl"]},
+    {k:["자궁","자궁암"], group:["cervical","endometrial"]},
+    {k:["아프다","apuda","소개"], items:[
+      ["🏠","아프다 홈","전체 서비스 둘러보기",BASE+"/"],
+      ["ℹ️","아프다 소개","어떤 서비스인지",BASE+"/about/"]]}
+  ];
+
+  var CHIPS = ["간암","폐암","유방암","대장암","위암","지원금","첫30일","응급실"];
+
+  var bySlug = {};
+  CANCERS.forEach(function(c){ bySlug[c[2]] = c; });
+
+  function norm(s){
+    return String(s||"").toLowerCase()
+      .replace(/댓글|키워드/g,"")
+      .replace(/[\s#@'"`~!?.,·\-_/\\()\[\]{}<>:;]+/g,"")
+      .slice(0,30);
+  }
+
+  // 찾는 말 목록: [정규화된 말, 종류, 대상]
+  var INDEX = [];
+  CANCERS.forEach(function(c){ c[1].forEach(function(a){ INDEX.push([norm(a),"c",c]); }); });
+  TOPICS.forEach(function(t){ t.k.forEach(function(a){ INDEX.push([norm(a),"t",t]); }); });
+
+  function cancerItems(c){
+    return [
+      ["❓", c[0]+" FAQ", "검사·치료 과정에서 자주 묻는 질문", BASE+"/library/faq/"+c[2]+"/"],
+      ["📘", c[0]+" 진단 후 첫 30일", "검사·치료 준비·진료 질문", BASE+"/library/first30/books/"+c[3]]
+    ];
+  }
+
+  // 입력 안에 섞여 있어도 잡아도 되는 말: 암으로 끝나는 암종명과 아래 목록만.
+  // "림프"·"갑상선"·"육종" 같은 장기·짧은 말은 완전일치·앞부분 일치만 (림프부종, 골육종, 갑상선기능저하 오인 방지)
+  var LOOSE = ["림프종","비호지킨림프종","호지킨림프종","중추신경계림프종","원발성중추신경계림프종","흑색종","악성흑색종",
+    "연부조직육종","뇌종양","악성뇌종양","교모세포종","다발성골수종","골수종","백혈병","급성골수성백혈병","급성림프모구백혈병",
+    "급성림프구성백혈병","만성골수성백혈병","첫30일","첫삼십일","첫한달","진단직후","무료책","지원금","치료비","의료비","병원비",
+    "산정특례","본인부담","지원제도","응급실","비상구","건강검진","암검진","국가암검진","환자노트","자주묻는질문"].map(norm);
+  function loose(a){ return /[^\x00-\x7f]/.test(a) && a.length >= 2 && (/암$/.test(a) || LOOSE.indexOf(a) !== -1); }
+
+  function search(raw){
+    var q = norm(raw);
+    if(!q) return {items:[], sos:false};
+    // 1) 정확히 같은 말
+    var hit = INDEX.filter(function(e){ return e[0] === q; });
+    // 2) 입력 안에 든 말 모두 (예: "간암첫30일" → 간암 + 첫30일). 더 긴 말에 포함된 짧은 말은 뺌
+    if(!hit.length){
+      var found = INDEX.filter(function(e){ return loose(e[0]) && q.indexOf(e[0]) !== -1; });
+      hit = found.filter(function(e){
+        return !found.some(function(o){ return o[0].length > e[0].length && o[0].indexOf(e[0]) !== -1; });
+      });
+    }
+    // 3) 입력이 어떤 말의 앞부분 (예: "갑상" → 갑상선암)
+    if(!hit.length && q.length >= 2){
+      hit = INDEX.filter(function(e){ return e[0].indexOf(q) === 0; });
+    }
+    var wantsBook = hit.some(function(e){ return e[1]==="t" && TOPICS.indexOf(e[2]) === 0; });
+    hit.sort(function(a,b){ return (a[1]==="c"?0:1) - (b[1]==="c"?0:1); });
+    var out = [], seen = {}, sos = false;
+    hit.forEach(function(e){
+      var key = e[1] + (e[1]==="c" ? e[2][2] : TOPICS.indexOf(e[2]));
+      if(seen[key]) return; seen[key] = 1;
+      if(e[1] === "c"){
+        var ci = cancerItems(e[2]);
+        out = out.concat(wantsBook ? [ci[1], ci[0]] : ci);
+      } else {
+        var t = e[2];
+        if(t.sos) sos = true;
+        if(t.items) out = out.concat(t.items);
+        if(t.group) t.group.forEach(function(s){ var c = bySlug[s]; out.push(["❓", c[0]+" FAQ", "자주 묻는 질문", BASE+"/library/faq/"+s+"/"]); });
+      }
+    });
+    var urls = {};
+    out = out.filter(function(i){ if(urls[i[3]]) return false; urls[i[3]] = 1; return true; });
+    return {items:out.slice(0,8), sos:sos};
+  }
+
+  var res = document.getElementById("result");
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+  function render(raw){
+    res.textContent = "";
+    var shown = String(raw||"").trim().slice(0,30);
+    if(!shown){ return; }
+    var r = search(raw);
+    if(r.sos){
+      var n = el("div","note119");
+      n.appendChild(document.createTextNode("급한 증상이면 검색보다 먼저 "));
+      var a = el("a",null,"119"); a.href = "tel:119"; n.appendChild(a);
+      n.appendChild(document.createTextNode("에 전화하세요."));
+      res.appendChild(n);
+    }
+    if(!r.items.length){
+      var box = el("div","empty");
+      var p = el("p"); p.appendChild(document.createTextNode("‘")); p.appendChild(el("b",null,shown)); p.appendChild(document.createTextNode("’에 맞는 자료를 아직 못 찾았어요. 철자를 확인하거나 아래에서 골라 보세요."));
+      box.appendChild(p);
+      [["암종별 FAQ 전체", BASE+"/library/faq/"],["암 진단 첫 30일 30권", BASE+"/library/first30/"]].forEach(function(x){
+        var a = el("a",null,x[0]+" →"); a.href = x[1]; a.style.display="block"; a.style.fontWeight="700"; box.appendChild(a);
+      });
+      res.appendChild(box);
+      return;
+    }
+    var h = el("p","rhead"); h.appendChild(el("b",null,"‘"+shown+"’")); h.appendChild(document.createTextNode(" 관련 자료 "+r.items.length+"개"));
+    res.appendChild(h);
+    r.items.forEach(function(i){
+      var a = el("a","item"); a.href = i[3];
+      a.appendChild(el("span","ico",i[0])).setAttribute("aria-hidden","true");
+      var d = el("span"); d.appendChild(el("span","t",i[1])); d.appendChild(el("span","s",i[2])); a.appendChild(d);
+      a.appendChild(el("span","go","→")).setAttribute("aria-hidden","true");
+      res.appendChild(a);
+    });
+  }
+
+  var q = document.getElementById("q");
+  document.getElementById("f").addEventListener("submit", function(ev){
+    ev.preventDefault(); render(q.value); q.blur();
+  });
+
+  var chips = document.getElementById("chips");
+  CHIPS.forEach(function(w){
+    var b = el("button","chip",w); b.type = "button";
+    b.addEventListener("click", function(){ q.value = w; render(w); });
+    chips.appendChild(b);
+  });
+
+  var types = document.getElementById("types");
+  CANCERS.forEach(function(c){
+    var a = el("a",null,c[0]); a.href = BASE+"/library/faq/"+c[2]+"/"; types.appendChild(a);
+  });
+
+  // ?k=간암 으로 열면 바로 결과를 보여 줌. 스크립트는 저장·전송하지 않지만, 주소 자체는 호스팅 서버 접속 기록에 남을 수 있음
+  try{
+    var k = new URLSearchParams(location.search).get("k");
+    if(k){ q.value = k.slice(0,30); render(k); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
