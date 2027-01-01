@@ -28,7 +28,7 @@ function addFamilyReturn(html, pathname) {
 // 패밀리 공통 화면(2026-12-26): 라인 표시 + 공통 스타일 + 위쪽 패밀리 줄. 원본 사이트는 그대로 둔다.
 const FAMILY_LINES = [['cancer', '/', '암 정보'], ['care', '/care/', '일상 건강'], ['memory', '/memory/', '기억돌봄'], ['pet', '/pet/', '반려동물'], ['farm', '/farm/', '축산']];
 const FAMILY_UI = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&display=swap"><link rel="stylesheet" href="/assets/family/family-ui.css?v=20270102">';
-const FAMILY_MAG = '<script src="/assets/family/family-mag.js?v=20261226m3" defer></script>';
+const FAMILY_MAG = '<script src="/assets/family/family-mag.js?v=20270102" defer></script>';
 
 function addFamilyUi(html, line, home) {
   if (!['care', 'pet', 'farm'].includes(line) || html.includes('id="apuda-fam"')) return html;
@@ -45,6 +45,20 @@ function addFamilyUi(html, line, home) {
     .replace(anchor, start => start + bar);
 }
 
+// 펫 새 홈(2027-01-02): 대표 그림을 라인 색(보라)으로 바꾸고 폰에서는 간단한 그림을 쓴다. 층 표시를 빼고 블로그·영상 채널 길을 넣는다.
+// 새 홈이 아니면(대표 그림이 없으면) 아무것도 바꾸지 않는다.
+const PET_HERO = /<img\b[^>]*assets\/hero\/apuda-pet-main\.webp[^>]*>/i;
+const PET_CHANNELS = '<section class="pet-channels" id="pet-channels" aria-labelledby="pet-channels-title"><h2 id="pet-channels-title">글과 짧은 영상으로 미리 알아두세요</h2><ul>' +
+  [['https://petblog.apuda.app/', '펫 블로그', '증상과 돌봄 글'], ['https://www.instagram.com/apudapet/', '인스타그램', '카드와 영상'], ['https://www.tiktok.com/@apudapet', '틱톡', '30초 영상'], ['https://www.youtube.com/@apudapet', '유튜브', '30초 영상']]
+    .map(([href, name, note]) => `<li><a href="${href}"${href.includes('apuda.app') ? '' : ' target="_blank" rel="noopener"'}><strong>${name}</strong><small>${note}</small></a></li>`).join('') + '</ul></section>';
+function polishPetHome(html) {
+  if (!PET_HERO.test(html) || html.includes('id="pet-channels"')) return html;
+  return html
+    .replace(PET_HERO, '<picture><source media="(max-width:640px)" srcset="/assets/family/pet-home-hero-m.webp?v=20270102" width="1080" height="600"><img src="/assets/family/pet-home-hero.webp?v=20270102" width="1600" height="840" alt="ApuDa.pet 아프지만, 다행이다. 반려동물 건강 정보" fetchpriority="high"></picture>')
+    .replace(/<em>\s*\dF\s*·[^<]*<\/em>/g, '')
+    .replace(/<\/main>/i, PET_CHANNELS + '</main>');
+}
+
 export default async (request, context) => {
   const res = await context.next();
   let html = null;
@@ -58,6 +72,7 @@ export default async (request, context) => {
     html = await res.text();
     // The main site owns this link, not the separately deployed service apps.
     if (request.method === 'GET' && res.ok) html = addFamilyUi(addFamilyReturn(html, pathname), seg, pathname.replace(/\/$/, '') === '/' + seg);
+    if (request.method === 'GET' && res.ok && pathname.replace(/\/$/, '') === '/pet') html = polishPetHome(html);
     if (!html.includes('apuda-bot.js')) {
       const tag = `<script src="/assets/apuda-bot.js" data-context="${ctx}" data-pos="left" defer></script>`;
       html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, tag + '</body>') : html + tag;

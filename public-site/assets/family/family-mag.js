@@ -3,7 +3,7 @@
 (function () {
   var LINES = {
     care: { title: '가족의 건강을 매일, 다르게.', blog: 'https://careblog.apuda.app', after: '.quick-section', cls: 'mag care-shell' },
-    pet: { title: '반려동물과 함께하는 더 건강한 하루', blog: 'https://petblog.apuda.app', after: '#pet-care', cls: 'mag' },
+    pet: { title: '반려동물과 함께하는 더 건강한 하루', blog: 'https://petblog.apuda.app', after: '#pet-care, #pet-channels', cls: 'mag' },
     farm: { title: '가족이 함께 지키는 건강한 농장', blog: 'https://farmblog.apuda.app', after: '.hero ~ section', cls: 'mag' }
   };
   var line = document.documentElement.getAttribute('data-apuda-line');
