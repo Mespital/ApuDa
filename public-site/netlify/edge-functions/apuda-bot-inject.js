@@ -67,6 +67,11 @@ export default async (request, context) => {
       const lt = '<script src="/assets/apuda-risk-lang.js" defer></script>';
       html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, lt + '</body>') : html + lt;
     }
+    // /pet/check/ 증상 문진: 질문 옆에 참고 이미지를 더한다 (2027-01-02). 판정 로직은 원본 그대로.
+    if (pathname.replace(/\/(?:index\.html)?$/, '') === '/pet/check' && !html.includes('pet-check-images.js')) {
+      const pt = '<script src="/assets/family/pet-check-images.js?v=20270102" defer></script>';
+      html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, pt + '</body>') : html + pt;
+    }
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.delete('content-encoding');

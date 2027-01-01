@@ -115,3 +115,11 @@ test('family look and service bar reach every care/pet/farm page once, and nothi
   for (const path of ['/support/','/risk/','/checkup/']) assert.ok(!(await (await get(path)).text()).includes(link), path);
   assert.ok(!(await (await get('/pet/',page,404)).text()).includes(link));
 });
+
+test('pet triage page gets the reference-image script once, other pages do not', async () => {
+  const count = async path => (await (await get(path)).text()).split('pet-check-images.js').length - 1;
+  for (const path of ['/pet/check', '/pet/check/', '/pet/check/index.html']) assert.equal(await count(path), 1, path);
+  for (const path of ['/pet/', '/pet/disease/', '/care/check/', '/pet/check/extra/']) assert.equal(await count(path), 0, path);
+  const once = await (await get('/pet/check/')).text();
+  assert.equal(await (await get('/pet/check/', once)).text(), once);
+});
