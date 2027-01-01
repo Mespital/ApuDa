@@ -9,6 +9,10 @@ function isPublicPath(p) {
     p === '/news/data' || p.startsWith('/news/data/') ||
     p === '/news/status' || p.startsWith('/news/status/');
 }
+// /news/sitemap.xml is retired. The /news/daily/ briefings sit behind the PIN gate with
+// noindex,nofollow at the edge, so a sitemap for them cannot list indexable pages. Serving
+// the HTML gate page to an XML request made Search Console report "Sitemap is HTML".
+const retiredSitemapPath = (p) => p === '/news/sitemap.xml' || p === '/news/sitemap.xml/' || p === '/news/sitemap_index.xml';
 function safeNext(raw, origin) {
   if (typeof raw !== 'string' || raw.length > 1024 || raw.startsWith('//')) return '/news/';
   try {
@@ -88,6 +92,7 @@ function readCookie(request,name) {
 export default async function handler(request, context) {
   const url=new URL(request.url);
   const path=url.pathname;
+  if(retiredSitemapPath(path)) return new Response('Not Found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow'}});
   if(!restrictedPath(path) || isPublicPath(path)) return context.next();
 
   // Keep sensitive values on the server; only configuration status is shown.

@@ -3,4 +3,5 @@ Allow: /
 
 Sitemap: https://apuda.app/sitemap.xml
 Sitemap: https://apuda.app/farm/sitemap.xml
-Sitemap: https://apuda.app/news/sitemap.xml
+Sitemap: https://apuda.app/pet/sitemap.xml
+Sitemap: https://apuda.app/care/sitemap.xml

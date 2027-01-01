@@ -25,6 +25,10 @@ assert(urls.every((url) => url.startsWith('https://apuda.app/')), 'Sitemap has a
 const robots = await read('robots.txt');
 assert(robots.includes('Sitemap: https://apuda.app/sitemap.xml'), 'Root sitemap missing from robots');
 assert(robots.includes('Sitemap: https://apuda.app/farm/sitemap.xml'), 'Farm sitemap was removed');
+// Family sites are proxied under /pet/* and /care/* (netlify.toml rewrites to apuda-pet / apudacare);
+// both serve their own sitemap.xml, so robots.txt must point at them.
+assert(robots.includes('Sitemap: https://apuda.app/pet/sitemap.xml'), 'Pet sitemap missing from robots');
+assert(robots.includes('Sitemap: https://apuda.app/care/sitemap.xml'), 'Care sitemap missing from robots');
 assert(!urls.some((url) => url.includes('/nonsul/') || url.includes('/note/') || url.includes('/note-v4/') || url.includes('/api/')),
   'Private or noindex route in sitemap');
 // A <lastmod> must track a verifiable page update. Only FAQ pages may carry one, and it
@@ -329,7 +333,10 @@ for (const file of files) {
 assert(questions === 3000, 'Expected 3,000 original FAQ items');
 // Daily news briefing pages (automation/news-bot/build_news_pages.py) use their own
 // sitemap so the daily publisher never rewrites the main sitemap.
-assert(robots.includes('Sitemap: https://apuda.app/news/sitemap.xml'), 'News sitemap missing from robots');
+// The /news/ daily briefings are PIN-gated with noindex,nofollow at the edge (news-access.js),
+// so the news sitemap is retired: it must not be advertised in robots.txt, and the edge
+// function answers /news/sitemap.xml with 404 instead of the HTML gate page.
+assert(!robots.includes('Sitemap: https://apuda.app/news/sitemap.xml'), 'Retired news sitemap must not be listed in robots.txt');
 const newsSitemap = await read('news/sitemap.xml');
 const newsUrls = [...newsSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert(newsUrls.length >= 1 && newsUrls.every((u) => /^https:\/\/apuda\.app\/news\/daily\/(\d{4}-\d{2}-\d{2}\/)?$/.test(u)), 'News sitemap URL pattern');
