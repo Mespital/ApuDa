@@ -132,3 +132,16 @@ test('new pet home gets line colours, channel links and no floor labels; other p
   assert.equal(await (await get('/pet/', out)).text(), out);
   for (const [path, html] of [['/pet/', page], ['/pet/check/', home], ['/care/', home]]) assert.ok(!(await (await get(path, html)).text()).includes('pet-channels'), path);
 });
+
+test('pet symptom check gets the flow upgrade once, and nothing else does', async () => {
+  const js = 'pet-check-upgrade.js', css = 'pet-check-upgrade.css';
+  for (const path of ['/pet/check/','/pet/check','/pet/check/index.html']) {
+    const out = await (await get(path)).text();
+    assert.equal(out.split(js).length, 2, path);
+    assert.equal(out.split(css).length, 2, path);
+    assert.ok(out.indexOf('pet-check-images.js') < out.indexOf(js));
+    assert.equal(await (await get(path,out)).text(), out);
+  }
+  for (const path of ['/pet/','/pet/disease/','/care/check/','/farm/check/']) assert.ok(!(await (await get(path)).text()).includes(js), path);
+  assert.ok(!(await (await get('/pet/check/',page,404)).text()).includes(js));
+});

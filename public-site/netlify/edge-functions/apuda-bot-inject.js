@@ -87,6 +87,11 @@ export default async (request, context) => {
       const pt = '<script src="/assets/family/pet-check-images.js?v=20270102" defer></script>';
       html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, pt + '</body>') : html + pt;
     }
+    // /pet/check/ 사용 흐름 개선: 질문 하나씩, 증상 찾기, 이동 전 처치, 병원 메모 (2027-01-02). 판정 규칙은 원본 그대로.
+    if (request.method === 'GET' && res.ok && pathname.replace(/\/(?:index\.html)?$/, '') === '/pet/check' && !html.includes('pet-check-upgrade.js') && /<\/head>/i.test(html) && /<\/body>/i.test(html)) {
+      html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/family/pet-check-upgrade.css?v=20270102"></head>')
+        .replace(/<\/body>(?![\s\S]*<\/body>)/i, '<script src="/assets/family/pet-check-upgrade.js?v=20270102" defer></script></body>');
+    }
     const headers = new Headers(res.headers);
     headers.delete('content-length');
     headers.delete('content-encoding');
