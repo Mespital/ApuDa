@@ -132,6 +132,7 @@
       prev.textContent = at ? '이전' : '증상 다시 고르기';
       next.textContent = at === n - 1 ? '결과 보기' : done ? '다음' : '잘 모르겠어요';
       next.disabled = at === n - 1 && !any;
+      next.classList.toggle('on', !next.disabled && (done || at === n - 1));
       alertBox.textContent = '';
       if (level(at) === 'now') {
         alertBox.appendChild(el('p', null, '이 답은 바로 병원에 가야 하는 신호예요.'));

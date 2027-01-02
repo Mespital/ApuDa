@@ -1,8 +1,8 @@
 /* ApuDa.pet 증상 문진 화면 개선. pet-check-upgrade.js 가 <html class="pcu"> 를 붙였을 때만 작동한다. */
 .pcu .pcu-hide{display:none!important}
 .pcu :is(.pcu-next,.pcu-prev,.pcu-chip,.pcu-tap,.pcu-row button,.pcu-row a,.pcu-miss button,.pcu-now button){box-sizing:border-box;min-height:48px;padding:10px 18px;border:1px solid var(--rule-firm);border-radius:4px;background:#fff;color:var(--ink);font-size:16px;font-weight:650;line-height:1.35;text-align:center;text-decoration:none;cursor:pointer}
-.pcu :is(.pcu-next,.pcu-tap){border-color:var(--accent,#6D28D9);background:var(--accent,#6D28D9);color:#fff;font-weight:700}
-.pcu .pcu-next:disabled{border-color:var(--rule-firm);background:#EEEAE4;color:var(--muted);cursor:not-allowed}
+.pcu :is(#stepGate .pcu-next,.pcu-nav .pcu-next.on,.pcu-breath .pcu-tap){border-color:var(--accent,#6D28D9);background:var(--accent,#6D28D9);color:#fff;font-weight:700}
+.pcu .pcu-nav .pcu-next:disabled{border-color:var(--rule-firm);background:#EEEAE4;color:var(--muted);cursor:not-allowed}
 .pcu #stepGate .pcu-next{width:100%;margin-top:14px;min-height:54px}
 .pcu .gate .gb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:24px}
 .pcu .gate .gb label{min-height:48px;box-sizing:border-box}
