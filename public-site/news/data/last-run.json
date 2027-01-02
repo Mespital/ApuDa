@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01T09:04:48.553814+09:00",
+  "generated_at": "2027-01-02T09:04:48.202224+09:00",
   "window": {
-    "start": "2026-12-31T09:00:00+09:00",
-    "end": "2027-01-01T09:00:00+09:00"
+    "start": "2027-01-01T09:00:00+09:00",
+    "end": "2027-01-02T09:00:00+09:00"
   },
   "sources": {
     "데일리팜": {
@@ -11,20 +11,20 @@
     },
     "의학신문": {
       "candidates": 80,
-      "in_window_verified": 25
+      "in_window_verified": 8
     },
     "메디파나뉴스": {
       "candidates": 80,
-      "in_window_verified": 21
+      "in_window_verified": 12
     },
     "약사공론": {
       "candidates": 80,
-      "in_window_verified": 4
+      "in_window_verified": 5
     }
   },
-  "merged_count": 51,
+  "merged_count": 26,
   "top_count": 5,
-  "oncology_30d_count": 93,
+  "oncology_30d_count": 90,
   "week_highlight_count": 5,
   "month_highlight_count": 6
 }
