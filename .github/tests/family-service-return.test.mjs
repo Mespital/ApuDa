@@ -143,5 +143,12 @@ test('pet symptom check gets the flow upgrade once, and nothing else does', asyn
     assert.equal(await (await get(path,out)).text(), out);
   }
   for (const path of ['/pet/','/pet/disease/','/care/check/','/farm/check/']) assert.ok(!(await (await get(path)).text()).includes(js), path);
+  const more = 'pet-disease-more.js';
+  for (const path of ['/pet/check/','/pet/disease/']) {
+    const out = await (await get(path)).text();
+    assert.equal(out.split(more).length, 2, path);
+    assert.equal(await (await get(path,out)).text(), out);
+  }
+  assert.ok(!(await (await get('/care/disease/')).text()).includes(more));
   assert.ok(!(await (await get('/pet/check/',page,404)).text()).includes(js));
 });

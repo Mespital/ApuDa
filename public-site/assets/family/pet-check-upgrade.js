@@ -31,6 +31,12 @@
     lump: '혹 멍울 덩어리 종기', mouth: '입냄새 이빨 잇몸 구내염 침 치석', scoot: '엉덩이 똥꼬 항문낭 항문', lick: '발 핥 발사탕 습진 발바닥',
     tremor: '떨림 덜덜 떤다 오한', sneeze: '재채기 콧물 감기 코', trauma: '상처 물림 교통사고 추락 피 출혈 다침 화상', swell: '부음 붓 두드러기 알레르기 벌 쏘'
   };
+  // 고르기 쉬운 그림이 있는 증상. 그림이 생기면 여기에 더한다.
+  var THUMB = {
+    '개': { vomit: 'vomit-yellow', diarrhea: 'dog-upset', noeat: 'dog-noeat', lethargy: 'dog-lethargy', limp: 'dog-limp', skin: 'skin-red', eye: 'dog-eye', ear: 'dog-ear', lick: 'dog-lick', drink: 'dog-drink', mouth: 'dog-gum', sneeze: 'dog-nose', weight: 'dog-weight', bloat: 'dog-belly', trauma: 'dog-pawexam' },
+    '고양이': { vomit: 'vomit-foam', noeat: 'cat-noeat', lethargy: 'cat-lethargy', breath: 'cat-breath', pee: 'cat-litter', eye: 'cat-eye', skin: 'skin-red' }
+  };
+  var D = window.PetDisease;
   var POISON = /초콜|포도|양파|마늘|자일리톨|껌|먹었|삼켰|삼킴|약|백합|중독/;
 
   // 펫 블로그에서 공개된 글만. [동물(빈칸=모두), 주소, 제목]
@@ -41,6 +47,12 @@
     lick: [['개', 'interest-20261230-dog-paw-licking/', '겨울 산책 뒤 발을 핥는다면, 현관에서 볼 것'], ['개', 'news-20261223-winter-paw-respiratory/', '눈길 산책 뒤 발이 따갑다면']],
     ear: [['개', 'interest-20261231-dog-ear-scratching-smell-home-care/', '귀를 자꾸 긁고 냄새가 난다면']],
     hide: [['', 'news-20261229-pet-noise-stress-yearend/', '소음에 불안해한다면, 집에서 먼저 바꿀 것']]
+  };
+
+  // 원본 질환 24가지의 대표 모습(질환 화면과 같은 내용)
+  var BASESIGN = {
+    '개': { '치주질환': '심한 입냄새, 붉은 잇몸, 한쪽으로만 씹기', '슬개골 탈구': '한쪽 뒷다리를 들고 깡충 뛰기, 계단 피하기', '아토피 피부염': '발·귀·배를 긁기, 발이 갈색으로 물듦', '외이염': '귀 냄새, 머리 털기, 갈색 분비물', '위장염': '구토와 설사, 기운 없음', '췌장염': '심한 구토, 배 통증, 처짐', '심장병 (이첨판 폐쇄부전)': '밤 마른기침, 산책을 힘들어함, 쉴 때 빠른 호흡', '기관 허탈': '거위 울음 같은 기침, 흥분할 때 심해짐', '추간판 질환 (디스크)': '등과 목 통증, 안으면 비명, 뒷다리 힘 빠짐', '심장사상충': '기침, 운동을 힘들어함, 체중 감소', '비만': '갈비뼈가 안 만져짐, 허리 굴곡 없음', '파보바이러스 장염': '심한 구토, 피 섞인 설사, 급격한 처짐' },
+    '고양이': { '하부요로기계 질환 (FLUTD)': '화장실에 자주 감, 힘주기, 혈뇨', '만성 신장병': '물과 소변이 늘어남, 체중 감소, 구토', '갑상선 기능 항진증': '잘 먹는데 살이 빠짐, 밤에 울기', '치주질환·구내염': '입냄새, 침 흘림, 먹다가 비명', '상부 호흡기 감염 (허피스·칼리시)': '재채기, 콧물과 눈곱, 식욕 저하', '비대성 심근증 (HCM)': '쉴 때 빠른 호흡, 입 벌린 호흡, 갑작스러운 뒷다리 마비', '헤어볼과 구토': '털뭉치 구토, 헛구역질', '당뇨병': '물과 소변이 늘어남, 잘 먹는데 살이 빠짐', '스트레스성 방광염': '혈뇨, 화장실 밖 실수, 숨기', '비만': '갈비뼈가 안 만져짐, 점프 피하기', '기생충 (내부·외부)': '무른 변, 가려움, 항문 주변의 흰 조각', '이물 섭취 (실·끈)': '반복되는 구토, 식욕 저하, 처짐' }
   };
 
   function $(i) { return document.getElementById(i); }
@@ -86,22 +98,41 @@
     $('symList').after(poison);
     var group = '';
 
+    // 그림이 있는 증상은 그림 칸으로 앞에 모으고, 나머지는 글 단추로 뒤에 둔다.
+    function picture() {
+      var list = $('symList'), T = THUMB[st.sp] || {}, last = null;
+      each(list.children, function (b) {
+        var f = T[b.getAttribute('data-k')]; if (!f || b.querySelector('img')) return;
+        var m = el('img'); m.src = '/assets/family/pet-check/' + f + '.webp'; m.alt = ''; m.width = 640; m.height = 480; m.loading = 'lazy'; m.decoding = 'async';
+        m.onerror = function () { m.remove(); b.classList.remove('pcu-tile'); };
+        b.insertBefore(m, b.firstChild); b.classList.add('pcu-tile');
+        if (last) last.after(b); else list.insertBefore(b, list.firstChild);
+        last = b;
+      });
+    }
+    function named(q) {
+      if (!D || q.length < 2) return [];
+      return D.all(st.sp).filter(function (d) { return d.name.replace(/\s/g, '').indexOf(q) >= 0; });
+    }
     function filter() {
-      var q = inp.value.replace(/\s/g, ''), shown = 0;
+      var q = inp.value.replace(/\s/g, ''), shown = 0, ill = named(q);
       each($('symList').children, function (b) {
         var k = b.getAttribute('data-k'), s = S[k]; if (!s) return;
         var hay = (s.name + s.group).replace(/\s/g, ''), ws = (WORDS[k] || '').split(' ');
-        var hit = !q || hay.indexOf(q) >= 0 || ws.some(function (w) { return w && (q.indexOf(w) >= 0 || (q.length > 1 && w.indexOf(q) >= 0)); });
+        var hit = !q || ill.some(function (d) { return d.sym.indexOf(k) >= 0; }) || hay.indexOf(q) >= 0 || ws.some(function (w) { return w && (q.indexOf(w) >= 0 || (q.length > 1 && w.indexOf(q) >= 0)); });
         var ok = hit && (q || !group || s.group === group);
         b.hidden = !ok; if (ok) shown++;
       });
+      var first = $('symList').querySelector('.pcu-first'); if (first) first.classList.remove('pcu-first');
+      first = $('symList').querySelector('.symbtn:not(.pcu-tile):not([hidden])'); if (first) first.classList.add('pcu-first');
       chips.hidden = !!q;
       poison.classList.toggle('on', POISON.test(q));
-      msg.textContent = !q ? '' : POISON.test(q) ? '먹은 것이 있다면 아래 먹으면 안 되는 것을 먹었어요를 먼저 누르세요.' :
+      msg.textContent = !q ? '' : ill.length && shown && !POISON.test(q) ? ill[0].name + '에서 흔히 보이는 증상이에요. 지금 보이는 것을 고르세요.' : POISON.test(q) ? '먹은 것이 있다면 아래 먹으면 안 되는 것을 먹었어요를 먼저 누르세요.' :
         shown ? shown + '개를 찾았어요.' : '딱 맞는 증상이 없어요. 검색어를 지우고 목록에서 가장 가까운 것을 고르거나, 병원에 전화하세요.';
     }
     function drawChips() {
       var seen = []; each($('symList').children, function (b) { var s = S[b.getAttribute('data-k')]; if (s && seen.indexOf(s.group) < 0) seen.push(s.group); });
+      picture();
       if (seen.indexOf(group) < 0) group = '';
       chips.textContent = '';
       [''].concat(seen).forEach(function (g) {
@@ -111,7 +142,8 @@
       filter();
     }
     inp.addEventListener('input', filter);
-    new MutationObserver(drawChips).observe($('symList'), { childList: true });
+    var mo = new MutationObserver(function () { drawChips(); mo.takeRecords(); });
+    mo.observe($('symList'), { childList: true });
     if ($('symList').children.length) drawChips();
 
     /* 4. 질문을 한 번에 하나씩 */
@@ -220,6 +252,28 @@
       return d;
     }
 
+    // 증상과 이어지는 흔한 질환. 진단이 아니라 병원에서 물어볼 거리로 보여 준다.
+    function illness(vb) {
+      var list = D ? D.forSymptom(st.sp, st.sym) : []; if (!list.length) return null;
+      var d = section('이 증상에 흔한 질환 ' + list.length + '가지'), ul = el('ul', 'pcu-ill');
+      d.appendChild(el('p', 'pcu-illnote', '이 중 하나라는 뜻이 아니에요. 함께 보이는 모습을 견주어 보고 병원에서 물어볼 때 쓰세요.'));
+      list.forEach(function (x, i) {
+        var li = el('li'), a = link('', '', D.url(st.sp, x.name)), full = D.more[st.sp].filter(function (m) { return m[0] === x.name; })[0];
+        if (x.img) { var m = el('img'); m.src = '/assets/family/pet-check/' + x.img + '.webp'; m.alt = ''; m.width = 640; m.height = 480; m.loading = 'lazy'; m.onerror = function () { m.remove(); }; a.appendChild(m); }
+        var t = el('span', 'pcu-illt'); t.appendChild(el('strong', null, x.name));
+        if (x.urgent) t.appendChild(el('small', 'pcu-urgent', '급할 수 있어요'));
+        if (full) t.appendChild(el('span', null, full[2].slice(0, 3).join(', ')));
+        else if (BASESIGN[st.sp][x.name]) t.appendChild(el('span', null, BASESIGN[st.sp][x.name]));
+        a.appendChild(t); li.appendChild(a); li.hidden = i >= 5; ul.appendChild(li);
+      });
+      d.appendChild(ul);
+      if (list.length > 5) {
+        var more = btn('pcu-more', '나머지 ' + (list.length - 5) + '가지 더 보기', function () { var f = ul.children[5].querySelector('a'); each(ul.children, function (li) { li.hidden = false; }); more.remove(); f.focus({ preventScroll: true }); });
+        d.appendChild(more);
+      }
+      return d;
+    }
+
     function fullResult(vb) {
       var s = S[st.sym], pre = $('sumText'), old = $('copyBtn'); if (!s || !pre || !old) return;
       var v = vb.closest('.verdict'), worst = v.classList.contains('now') ? 'now' : v.classList.contains('today') ? 'today' : 'watch';
@@ -247,7 +301,7 @@
         vb.insertBefore(calls, vb.firstChild);
       }
       // 병원에 전할 메모
-      var sum = pre.closest('.summary'), base = pre.textContent, form = el('div', 'pcu-form');
+      var sum = pre.closest('.summary'), ill = illness(vb), base = pre.textContent, form = el('div', 'pcu-form');
       form.appendChild(el('h3', null, '병원에 더 알릴 것'));
       var f1 = el('label', null, '언제부터 그랬나요'), i1 = el('input'); i1.type = 'text'; i1.maxLength = 40; i1.placeholder = '예: 오늘 아침 8시쯤'; i1.value = extra.since; f1.appendChild(i1);
       var f2 = el('label', null, '먹은 것, 먹는 약, 앓던 병'), i2 = el('textarea'); i2.rows = 3; i2.maxLength = 200; i2.placeholder = '예: 어제 새 간식을 먹었어요. 심장약을 먹고 있어요.'; i2.value = extra.memo; f2.appendChild(i2);
@@ -265,6 +319,7 @@
       i2.addEventListener('input', function () { extra.memo = i2.value; update(); });
       form.appendChild(breathTool(update));
       sum.before(form);
+      if (ill && worst !== 'now') form.before(ill);
       // 복사 단추는 원본이 처음 글만 복사하므로 새로 단다.
       var copy = btn('copybtn', '이 내용 복사하기', function () {
         function ok() { copy.textContent = '복사했어요'; setTimeout(function () { copy.textContent = '이 내용 복사하기'; }, 1800); }
@@ -287,6 +342,7 @@
       else if (P) row.appendChild(link('', '아이 등록하고 기록 남기기', '../my/'));
       row.appendChild(btn('', '다른 증상도 확인', function () { go($('stepSym')); var h = $('stepSym').querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); }));
       sum.after(row, saved);
+      if (ill && worst === 'now') saved.after(ill);
       if (miss.length) pre.textContent = text();
       // 급하지 않을 때만 읽을거리
       var posts = worst === 'now' ? [] : (POSTS[st.sym] || []).filter(function (p) { return !p[0] || p[0] === st.sp; });

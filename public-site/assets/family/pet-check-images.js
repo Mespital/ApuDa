@@ -16,7 +16,13 @@
       limp: [[null, [['dog-limp', '한 발을 들고 있어요'], ['paw-cracked', '발바닥이 갈라졌는지 살펴보세요']]]],
       skin: [[/피부 상태/, [['skin-part', '털을 벌려 살펴보세요'], both.skin[0][1][0]]]],
       lick: [[null, [['dog-lick', '발을 자꾸 핥아요']]], [/발 상태/, [['paw-red', '붉고, 털이 침에 물든 발']]], [/발가락 사이/, [['paw-thorn', '발가락 사이에 가시가 박힌 모습']]]],
-      drink: [[null, [['dog-drink', '물그릇을 자주 비워요']]]]
+      drink: [[null, [['dog-drink', '물그릇을 자주 비워요']]]],
+      diarrhea: [[null, [['dog-upset', '속이 불편해 엎드려 있어요']]]],
+      eye: [[/어떤 상태/, [['dog-eye', '눈이 붉고 눈곱이 끼어요']]]],
+      ear: [[/귀 안이/, [['dog-ear', '귀 안이 붉고 갈색 귀지가 있어요']]]],
+      mouth: [[/잇몸 상태/, [['dog-gum', '잇몸이 붉고 치석이 끼었어요']]]],
+      sneeze: [[/콧물은/, [['dog-nose', '맑은 콧물']]]],
+      bloat: [[null, [['dog-belly', '옆에서 배를 살펴보세요']]]]
     },
     '고양이': {
       vomit: both.vomit,
@@ -25,6 +31,7 @@
       breath: [[/어떻게 숨/, [['cat-breath', '목을 빼고 입을 벌려 숨 쉬어요']]]],
       pee: [[null, [['cat-litter', '화장실에서 힘만 줘요']]]],
       constip: [[null, [['cat-litter', '화장실에서 힘만 줘요. 소변은 나오는지 꼭 확인하세요']]]],
+      eye: [[/어떤 상태/, [['cat-eye', '평소의 맑은 눈. 양쪽을 견주어 보세요']]]],
       skin: both.skin
     }
   };

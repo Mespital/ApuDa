@@ -63,3 +63,33 @@
 .pcu .qblock .pcx-note{margin:12px 0 0}
 .pcu .callbtns a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px}
 @media(max-width:359px){.pcu-nav{grid-template-columns:1fr}.pcu-nav .pcu-next{order:-1}}
+
+/* 증상 그림 칸 */
+.pcu #symList{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pcu .symbtn{grid-column:1/-1}
+.pcu .symbtn.pcu-tile{grid-column:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;overflow:hidden}
+.pcu-tile img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--rule)}
+.pcu-tile b{padding:11px 12px 13px;line-height:1.35}
+.pcu .pcu-tile .grp{display:none}
+@media(min-width:700px){.pcu .symbtn:not(.pcu-tile){grid-column:span 2}}
+/* 증상에 흔한 질환 */
+.pcu .pcu-illnote{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--muted)}
+.pcu .verdict ul.pcu-ill{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.pcu .verdict ul.pcu-ill li{margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.pcu .verdict ul.pcu-ill li::before{content:none}
+.pcu-ill a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 0;color:var(--ink);text-decoration:none}
+.pcu-ill a::after{content:"›";flex:none;margin-left:auto;font-size:22px;color:var(--muted)}
+.pcu-ill a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.pcu-ill img{flex:none;width:76px;height:57px;object-fit:cover;border-radius:4px;border:1px solid var(--rule)}
+.pcu-illt{display:block;min-width:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.pcu .verdict .vsec li .pcu-illt strong{display:inline;margin-right:8px;font-size:16.5px;color:var(--ink)}
+.pcu-illt>span{display:block}
+.pcu .pcu-urgent{color:var(--s1);font-weight:700;font-size:14px;white-space:nowrap}
+.pcu p.pcu-urgent{white-space:normal;margin:0 0 12px;font-size:16px;line-height:1.5}
+.pcu .cbtn small.pcu-urgent{display:block;margin-top:4px}
+.pcu-more{width:100%;min-height:50px;margin-top:12px;border:1px solid var(--rule-firm)!important;border-radius:4px;background:#fff;color:var(--ink);font-size:16px;font-weight:650}
+.pcu-fig{margin:16px 0;max-width:420px}
+.pcu-fig img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:1px solid var(--rule)}
+.pcu-fig figcaption{margin-top:8px;font-size:14px;line-height:1.55;color:var(--muted)}
+.pcu .cbtn[hidden]{display:none!important}
+@media(min-width:700px){.pcu #symList{grid-template-columns:repeat(4,minmax(0,1fr))}.pcu .symbtn.pcu-first{grid-column:1/span 2}}
