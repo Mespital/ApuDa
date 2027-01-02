@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2027-01-02T18:31+09:00",
+ "updated": "2027-01-02T20:25+09:00",
  "fixes": [
   {
    "blog": 1,
@@ -776,6 +776,34 @@
    "file": "img/4-toner-pad-daily-use.jpg",
    "sha256": "212607bc7a4ae3566714aa2d0fc96fd0524260eb87fc047952cd6f81df88be65",
    "alt": "붉어진 볼을 토너 패드로 닦으며 걱정하는 여성 그림"
+  },
+  {
+   "blog": 1,
+   "slug": "interest-20270101-vitamin-d-no-blood-check",
+   "file": "img/1-vitamin-d-no-blood-check.jpg",
+   "sha256": "ad3bcda3b43f5d2e5110fc41433d4454bac3498578d27f9b39932ac4dc35eb9c",
+   "alt": "겨울 햇빛이 드는 창가에서 상표 없는 영양제 병을 들고 생각하는 여성을 그린 그림"
+  },
+  {
+   "blog": 1,
+   "slug": "interest-20270101-cold-vs-flu-signs",
+   "file": "img/1-cold-vs-flu-signs.jpg",
+   "sha256": "fb3ee1e2ec236e8821b6298b3543bbf269af2f5f5f72df64f387bea2c5a1809e",
+   "alt": "소파에서 담요를 두르고 볼이 붉게 달아오른 채 체온계를 든 남성, 쑤시는 양쪽 어깨가 붉게 표시된 그림"
+  },
+  {
+   "blog": 1,
+   "slug": "interest-20270101-fasting-glucose-110",
+   "file": "img/1-fasting-glucose-110.jpg",
+   "sha256": "01c4b3e9bf92d7e3b497235f9c75e72cca065873bccc595e502e047df63e4033",
+   "alt": "아침 식탁에서 빈 접시를 앞에 두고 손가락 끝을 찔러 혈당을 재는 중년 남성을 그린 그림"
+  },
+  {
+   "blog": 2,
+   "slug": "interest-20270101-dog-ate-chocolate",
+   "file": "img/2-dog-ate-chocolate.jpg",
+   "sha256": "e17ded22bb842d3e5dc907ab05f42cc242655052ecf5fa6b02b89da3c60eea10",
+   "alt": "바닥에 흩어진 초콜릿 옆에서 갈색 푸들을 붙잡고 급히 전화하는 보호자를 그린 그림"
   }
  ]
 }
