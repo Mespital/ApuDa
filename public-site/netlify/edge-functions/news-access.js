@@ -12,7 +12,10 @@ function isPublicPath(p) {
 // /news/sitemap.xml is retired. The /news/daily/ briefings sit behind the PIN gate with
 // noindex,nofollow at the edge, so a sitemap for them cannot list indexable pages. Serving
 // the HTML gate page to an XML request made Search Console report "Sitemap is HTML".
-const retiredSitemapPath = (p) => p === '/news/sitemap.xml' || p === '/news/sitemap.xml/' || p === '/news/sitemap_index.xml';
+const retiredSitemapPath = (p) => {
+  const normalized = p.replace(/\/+$/, '');
+  return normalized === '/news/sitemap.xml' || normalized === '/news/sitemap_index.xml';
+};
 function safeNext(raw, origin) {
   if (typeof raw !== 'string' || raw.length > 1024 || raw.startsWith('//')) return '/news/';
   try {

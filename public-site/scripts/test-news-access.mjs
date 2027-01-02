@@ -49,9 +49,17 @@ assert.equal(await response.text(),'PUBLIC_NEWS','Public oncology remains access
 response = await request('/news/data/latest.json');
 assert.equal(await response.text(),'PUBLIC_NEWS','Shared oncology data remains accessible');
 
+// Retired news sitemaps must return a plain 404 for both with and without a trailing slash,
+// never the 200 HTML PIN gate page.
+for (const path of ['/news/sitemap.xml', '/news/sitemap.xml/', '/news/sitemap_index.xml', '/news/sitemap_index.xml/']) {
+  response = await request(path);
+  assert.equal(response.status, 404, 'Retired news sitemap must be 404: ' + path);
+  assert.equal(await response.text(), 'Not Found', 'Retired news sitemap body: ' + path);
+}
+
 config.APUDA_NEWS_SESSION_SECRET = '';
 response = await request('/news/');
 assert.equal(response.status,503,'Missing secret must fail closed');
 
 assert.equal(publicRequests,3);
-console.log('PASS 5F news: PIN, proxy-host login, relative redirect, signed session, cross-site protection, public oncology, fail-closed');
+console.log('PASS 5F news: PIN, proxy-host login, relative redirect, signed session, cross-site protection, public oncology, retired sitemap 404, fail-closed');
