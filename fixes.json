@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2027-01-02T20:32+09:00",
+ "updated": "2027-01-02T21:13+09:00",
  "fixes": [
   {
    "blog": 1,
@@ -685,6 +685,20 @@
    "file": "img/2-dog-ate-chocolate.jpg",
    "sha256": "a6a3a2e46b06779c02a9da556e6f5e0fc793ba184e2b6244dd5b2e1d99e48ac2",
    "alt": "바닥에 흩어진 초콜릿 옆에서 갈색 푸들을 붙잡고 급히 전화하는 보호자를 그린 그림"
+  },
+  {
+   "blog": 4,
+   "slug": "interest-20270101-aha-bha-pha-guide",
+   "file": "img/4-aha-bha-pha-guide.jpg",
+   "sha256": "632e24f101702086c04c1526d66df5670f9b5feb737fa00897fd6b68e564f2f4",
+   "alt": "세럼 세 병을 앞에 두고 거칠어진 볼을 만지며 고민하는 여성 그림"
+  },
+  {
+   "blog": 4,
+   "slug": "interest-20270101-retinol-first-use-stinging",
+   "file": "img/4-retinol-first-use-stinging.jpg",
+   "sha256": "9a9765f15fe3ae6df34cdfe0ce068d3ed73326ea489bab80e9977329c9f17ab9",
+   "alt": "밤에 욕실 거울 앞에서 붉고 따가운 볼을 만지는 여성 그림"
   },
   {
    "blog": 1,
