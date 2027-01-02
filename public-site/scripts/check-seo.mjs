@@ -23,8 +23,18 @@ assert(new Set(urls).size === urls.length, 'Sitemap has duplicate URLs');
 assert(urls.every((url) => url.startsWith('https://apuda.app/')), 'Sitemap has an external URL');
 
 const robots = await read('robots.txt');
-assert(robots.includes('Sitemap: https://apuda.app/sitemap.xml'), 'Root sitemap missing from robots');
-assert(robots.includes('Sitemap: https://apuda.app/farm/sitemap.xml'), 'Farm sitemap was removed');
+// A `#` starts a comment anywhere in robots.txt, so only uncommented Sitemap lines count:
+// a URL mentioned only in a comment is not an active directive.
+const robotsSitemaps = robots.split(/\r?\n/)
+  .map((line) => line.replace(/#.*$/, '').trim())
+  .map((line) => line.match(/^Sitemap:\s*(\S+)\s*$/i)?.[1])
+  .filter(Boolean);
+assert(robotsSitemaps.includes('https://apuda.app/sitemap.xml'), 'Root sitemap missing from robots');
+assert(robotsSitemaps.includes('https://apuda.app/farm/sitemap.xml'), 'Farm sitemap was removed');
+// Family sites are proxied under /pet/* and /care/* (netlify.toml rewrites to apuda-pet / apudacare);
+// both serve their own sitemap.xml, so robots.txt must point at them.
+assert(robotsSitemaps.includes('https://apuda.app/pet/sitemap.xml'), 'Pet sitemap missing from robots');
+assert(robotsSitemaps.includes('https://apuda.app/care/sitemap.xml'), 'Care sitemap missing from robots');
 assert(!urls.some((url) => url.includes('/nonsul/') || url.includes('/note/') || url.includes('/note-v4/') || url.includes('/api/')),
   'Private or noindex route in sitemap');
 // A <lastmod> must track a verifiable page update. Only FAQ pages may carry one, and it
@@ -329,7 +339,10 @@ for (const file of files) {
 assert(questions === 3000, 'Expected 3,000 original FAQ items');
 // Daily news briefing pages (automation/news-bot/build_news_pages.py) use their own
 // sitemap so the daily publisher never rewrites the main sitemap.
-assert(robots.includes('Sitemap: https://apuda.app/news/sitemap.xml'), 'News sitemap missing from robots');
+// The /news/ daily briefings are PIN-gated with noindex,nofollow at the edge (news-access.js),
+// so the news sitemap is retired: it must not be advertised in robots.txt, and the edge
+// function answers /news/sitemap.xml with 404 instead of the HTML gate page.
+assert(!robotsSitemaps.includes('https://apuda.app/news/sitemap.xml'), 'Retired news sitemap must not be listed in robots.txt');
 const newsSitemap = await read('news/sitemap.xml');
 const newsUrls = [...newsSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert(newsUrls.length >= 1 && newsUrls.every((u) => /^https:\/\/apuda\.app\/news\/daily\/(\d{4}-\d{2}-\d{2}\/)?$/.test(u)), 'News sitemap URL pattern');
