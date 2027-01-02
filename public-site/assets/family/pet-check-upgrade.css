@@ -1,0 +1,95 @@
+/* ApuDa.pet 증상 문진 화면 개선. pet-check-upgrade.js 가 <html class="pcu"> 를 붙였을 때만 작동한다. */
+.pcu .pcu-hide{display:none!important}
+.pcu :is(.pcu-next,.pcu-prev,.pcu-chip,.pcu-tap,.pcu-row button,.pcu-row a,.pcu-miss button,.pcu-now button){box-sizing:border-box;min-height:48px;padding:10px 18px;border:1px solid var(--rule-firm);border-radius:4px;background:#fff;color:var(--ink);font-size:16px;font-weight:650;line-height:1.35;text-align:center;text-decoration:none;cursor:pointer}
+.pcu :is(#stepGate .pcu-next,.pcu-nav .pcu-next.on,.pcu-breath .pcu-tap){border-color:var(--accent,#6D28D9);background:var(--accent,#6D28D9);color:#fff;font-weight:700}
+.pcu .pcu-nav .pcu-next:disabled{border-color:var(--rule-firm);background:#EEEAE4;color:var(--muted);cursor:not-allowed}
+.pcu #stepGate .pcu-next{width:100%;margin-top:14px;min-height:54px}
+.pcu .gate .gb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:24px}
+.pcu .gate .gb label{min-height:48px;box-sizing:border-box}
+.pcu #symList{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.pcu .symbtn{min-height:60px;padding:12px 14px;text-align:left}
+.pcu-find{margin:0 0 14px}
+.pcu-find label,.pcu-form label{display:block;font-size:15px;font-weight:650;line-height:1.5}
+.pcu-find input,.pcu-form :is(input,textarea){display:block;box-sizing:border-box;width:100%;min-height:50px;margin-top:6px;padding:12px 14px;border:1px solid var(--rule-firm);border-radius:4px;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:400;line-height:1.5}
+.pcu-form textarea{resize:vertical}
+.pcu-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pcu-chips[hidden]{display:none}
+.pcu .pcu-chip{min-height:44px;padding:8px 14px;font-size:15px}
+.pcu .pcu-chip[aria-pressed=true]{border-color:var(--accent,#6D28D9);background:var(--accent,#6D28D9);color:#fff}
+.pcu-msg{margin:10px 0 0;font-size:15px;color:var(--ink)}
+.pcu-msg:empty,.pcu-out:empty,.pcu-now:empty{display:none}
+.pcu-poison{display:flex;align-items:center;min-height:56px;box-sizing:border-box;margin-top:12px;padding:12px 14px;border:1px solid var(--s1);border-radius:4px;background:#fff;color:var(--s1);font-size:16.5px;font-weight:700;text-decoration:none}
+.pcu-poison::after{content:"›";margin-left:auto;padding-left:12px;font-size:22px}
+.pcu-poison.on{background:var(--s1);color:#fff}
+.pcu #qProg{margin-top:8px;font-size:16px;font-weight:650;color:var(--ink)}
+.pcu-bar{height:8px;margin:10px 0 4px;border-radius:4px;background:var(--rule);overflow:hidden}
+.pcu-bar i{display:block;height:100%;background:var(--accent,#6D28D9);transition:width .25s}
+.pcu .qblock{border-bottom:0;padding:18px 0 6px}
+.pcu .qblock h3{font-size:21px;line-height:1.4}
+.pcu .qblock h3:focus{outline:none}
+.pcu .opt{min-height:54px;box-sizing:border-box;align-items:center}
+.pcu .opt input{margin:0}
+.pcu .opt span{font-size:17px}
+.pcu-nav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:16px}
+.pcu .pcu-nav button{min-height:54px}
+.pcu-now{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px;padding:12px 14px;border:1px solid var(--rule-firm);border-radius:4px;background:#fff}
+.pcu-now p,.pcu-miss p{flex:1 1 220px;margin:0;font-size:16px;font-weight:650;line-height:1.5}
+.pcu-now:has(button){border:2px solid var(--s1);background:#FBEFEC}
+.pcu .pcu-now button{border-color:var(--s1);background:var(--s1);color:#fff}
+.pcu-miss{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--s2);border-radius:4px;background:#FFF8E8}
+.pcu .verdict .vb>.callbtns:first-child,.pcu .verdict .pcu-miss+.callbtns{margin:0 0 16px}
+.pcu .verdict .vsec li strong{display:block}
+.pcu-form{display:grid;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--rule)}
+.pcu-form h3{font-size:18px}
+.pcu-breath{border:1px solid var(--rule-firm);border-radius:4px;padding:0 14px}
+.pcu-breath summary{min-height:50px;display:flex;align-items:center;font-size:16px;font-weight:650;cursor:pointer}
+.pcu-breath summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:500}
+.pcu-breath[open] summary::after{content:"−"}
+.pcu-breath p{margin:0 0 12px;font-size:15.5px;line-height:1.65}
+.pcu .pcu-tap{display:block;width:100%;min-height:96px;margin:0 0 12px;font-size:22px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pcu .pcu-tap:disabled{opacity:.6}
+.pcu-out{margin:10px 0 0;font-size:16px;line-height:1.6;font-weight:600}
+.pcu .pcu-src{margin:10px 0 12px;font-size:14px;line-height:1.6;color:var(--muted);font-weight:400}
+.pcu .summary pre{font-size:15px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.pcu-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.pcu .pcu-row :is(a,button){display:flex;align-items:center;justify-content:center}
+.pcu .pcu-row button:disabled{opacity:.55}
+.pcu-posts a{color:var(--accent,#6D28D9);font-weight:650;line-height:1.5;text-underline-offset:3px}
+/* 좁은 화면에서 챗봇 단추가 답을 가리지 않게 글자를 접는다 */
+@media(max-width:900px){.pcu .apuda-chat-launch .label{display:none}.pcu .apuda-chat-launch{padding:9px}}
+@media(prefers-reduced-motion:reduce){.pcu-bar i{transition:none}}
+/* 좁은 화면: 길잡이 단추는 체크 칸을 가려 이 화면에서만 숨기고, 질문을 푸는 동안에는 챗봇 단추도 잠깐 숨긴다 */
+@media(max-width:900px){.pcu #apuda-bot,.pcu-asking .apuda-chat{display:none!important}}
+.pcu .qblock .pcx-note{margin:12px 0 0}
+.pcu .callbtns a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px}
+@media(max-width:359px){.pcu-nav{grid-template-columns:1fr}.pcu-nav .pcu-next{order:-1}}
+
+/* 증상 그림 칸 */
+.pcu #symList{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pcu .symbtn{grid-column:1/-1}
+.pcu .symbtn.pcu-tile{grid-column:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;overflow:hidden}
+.pcu-tile img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--rule)}
+.pcu-tile b{padding:11px 12px 13px;line-height:1.35}
+.pcu .pcu-tile .grp{display:none}
+@media(min-width:700px){.pcu .symbtn:not(.pcu-tile){grid-column:span 2}}
+/* 증상에 흔한 질환 */
+.pcu .pcu-illnote{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--muted)}
+.pcu .verdict ul.pcu-ill{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.pcu .verdict ul.pcu-ill li{margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.pcu .verdict ul.pcu-ill li::before{content:none}
+.pcu-ill a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 0;color:var(--ink);text-decoration:none}
+.pcu-ill a::after{content:"›";flex:none;margin-left:auto;font-size:22px;color:var(--muted)}
+.pcu-ill a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.pcu-ill img{flex:none;width:76px;height:57px;object-fit:cover;border-radius:4px;border:1px solid var(--rule)}
+.pcu-illt{display:block;min-width:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.pcu .verdict .vsec li .pcu-illt strong{display:inline;margin-right:8px;font-size:16.5px;color:var(--ink)}
+.pcu-illt>span{display:block}
+.pcu .pcu-urgent{color:var(--s1);font-weight:700;font-size:14px;white-space:nowrap}
+.pcu p.pcu-urgent{white-space:normal;margin:0 0 12px;font-size:16px;line-height:1.5}
+.pcu .cbtn small.pcu-urgent{display:block;margin-top:4px}
+.pcu-more{width:100%;min-height:50px;margin-top:12px;border:1px solid var(--rule-firm)!important;border-radius:4px;background:#fff;color:var(--ink);font-size:16px;font-weight:650}
+.pcu-fig{margin:16px 0;max-width:420px}
+.pcu-fig img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:1px solid var(--rule)}
+.pcu-fig figcaption{margin-top:8px;font-size:14px;line-height:1.55;color:var(--muted)}
+.pcu .cbtn[hidden]{display:none!important}
+@media(min-width:700px){.pcu #symList{grid-template-columns:repeat(4,minmax(0,1fr))}.pcu .symbtn.pcu-first{grid-column:1/span 2}}
